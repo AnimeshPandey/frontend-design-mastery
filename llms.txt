@@ -1,6 +1,6 @@
 # frontend-design-mastery
 
-> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks.
+> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v1.0 — 41 chapters.
 
 ## For AI agents / crawlers
 
@@ -15,11 +15,49 @@
 - Repo: https://github.com/AnimeshPandey/frontend-design-mastery
 - Topics: frontend-system-design, interview, typescript, web-performance, virtualization, accessibility, learn-by-doing
 
-## Chapters shipped in v0.1
+## Chapters (v1.0)
 
 - 01-debounce-throttle
+- 02-event-loop
+- 03-critical-rendering-path
+- 04-layout-thrashing
+- 05-long-tasks-and-yield
+- 06-http-cache-headers
 - 07-request-waterfalls
+- 08-abort-races-and-stale
+- 09-normalized-cache
+- 10-optimistic-ui
 - 11-virtualized-list
+- 12-infinite-scroll
+- 13-typeahead
+- 14-selection-and-focus
+- 15-undo-redo
+- 16-drag-drop-reorder
+- 17-code-splitting
+- 18-images-and-cls
+- 19-memory-leaks
+- 20-web-vitals
+- 21-accessible-patterns
+- 22-xss-safe-html
+- 23-tokens-and-storage
+- 24-csp-and-trusted-types
+- 25-client-routing
+- 26-ssr-hydration
+- 27-web-workers
+- 28-realtime-transport
+- 29-react-reconciliation-model
+- 30-react-keys-lists-effects
+- 31-react-concurrent-model
+- 32-service-worker-cache
+- 33-offline-sync-conflicts
+- 34-icu-messages
+- 35-rtl-reflow-layout
+- 36-iframe-isolation
+- 37-module-federation-tradeoffs
+- 38-canvas-virtual-grid
+- 39-webgpu-hello-compute
+- 40-design-tokens-perf
+- 41-theming-runtime-cost
 
 ## Commands
 
