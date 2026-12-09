@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lab 32 — service worker capability</title>
+  </head>
+  <body>
+    <pre id="out"></pre>
+    <script>
+      window.__lab = {
+        serviceWorkerInNavigator: "serviceWorker" in navigator,
+        secureContext: window.isSecureContext,
+      };
+      document.getElementById("out").textContent = JSON.stringify(window.__lab);
+    </script>
+  </body>
+</html>

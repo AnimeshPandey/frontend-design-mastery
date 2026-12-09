@@ -8,6 +8,8 @@ An unsized hero loads and shoves the page — Cumulative Layout Shift. Reserving
 
 ## How it works
 
+![Diagram](../assets/18-images-and-cls.svg)
+
 - `layoutShiftScore` ≈ impact × distance (simplified).
 - `ImageSlot` with reserved size keeps the box stable on `load`.
 - Unsized 0×0 → natural size produces CLS > 0.

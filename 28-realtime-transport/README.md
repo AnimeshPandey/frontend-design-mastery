@@ -8,6 +8,8 @@ Flaky networks cause reconnect storms; events need idempotent apply and gap fill
 
 ## How it works
 
+![Diagram](../assets/28-realtime-transport.svg)
+
 SseClient/WsClient models: naive stacked opens vs backoff+jitter; SSE replay from Last-Event-ID.
 
 ## The code

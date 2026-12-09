@@ -8,6 +8,8 @@ Untrusted strings assigned to `innerHTML` (or framework equivalents) become DOM 
 
 ## How it works
 
+![Diagram](../assets/22-xss-safe-html.svg)
+
 - `renderText` → `textContentCalls`, never HTML sink.
 - `renderUnsafeHtml` → increments `executedScripts` for script/on*/javascript: payloads.
 - Trusted HTML is a separate, explicit path.

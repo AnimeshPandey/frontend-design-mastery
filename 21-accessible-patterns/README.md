@@ -8,6 +8,8 @@ Custom modals that leave focus on the page behind them trap keyboard users in th
 
 ## How it works
 
+![Diagram](../assets/21-accessible-patterns.svg)
+
 - `FocusTrap.open(ids, openerId)` focuses the first id.
 - `tab` / Shift+Tab cycle within `ids`.
 - `close` restores the opener id.

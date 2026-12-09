@@ -8,6 +8,8 @@ A page “feels slow” even though the HTML arrived quickly. Often render-block
 
 ## How it works
 
+![Diagram](../assets/03-critical-rendering-path.svg)
+
 Simplified, deterministic rules in this chapter:
 
 1. HTML parse advances over time; blocking JS pauses the parser.

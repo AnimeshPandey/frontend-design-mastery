@@ -8,6 +8,8 @@ A main-thread task longer than ~50 ms is a **long task**. During it, clicks and 
 
 ## How it works
 
+![Diagram](../assets/05-long-tasks-and-yield.svg)
+
 - **`processAll`** — visit every item synchronously; `yields = 0`; one huge task span.
 - **`processChunked`** — process until `budgetMs` is spent, then `await yieldFn()` (a macrotask via the injectable clock). Each item still runs exactly once.
 

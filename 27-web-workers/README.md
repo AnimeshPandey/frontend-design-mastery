@@ -8,6 +8,8 @@ Parsing multi-MB JSON on the main thread creates long tasks and jank.
 
 ## How it works
 
+![Diagram](../assets/27-web-workers.svg)
+
 WorkerPool model: main path blocks for job cost; worker path blocks only postMessage overhead.
 
 ## The code

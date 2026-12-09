@@ -8,6 +8,8 @@ Host+remote either duplicate React (bytes) or share a singleton (version couplin
 
 ## How it works
 
+![Diagram](../assets/37-module-federation-tradeoffs.svg)
+
 FederationModel compares shared vs isolated bundle bytes; remote fail keeps host up.
 
 ## The code

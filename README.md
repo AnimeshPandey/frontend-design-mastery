@@ -1,9 +1,14 @@
 # frontend-design-mastery
 
 [![CI](https://github.com/AnimeshPandey/frontend-design-mastery/actions/workflows/ci.yml/badge.svg)](https://github.com/AnimeshPandey/frontend-design-mastery/actions/workflows/ci.yml)
+[![Labs](https://github.com/AnimeshPandey/frontend-design-mastery/actions/workflows/labs.yml/badge.svg)](https://github.com/AnimeshPandey/frontend-design-mastery/actions/workflows/labs.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node 20+](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
+
+<p align="center">
+  <img src="assets/banner.svg" alt="frontend-design-mastery — run the trade-offs" width="800" />
+</p>
 
 **Most frontend resources tell you how the browser works. This one lets you run the trade-offs.**
 
@@ -31,11 +36,13 @@ npm install
 npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
-npm run demo -- 18          # infinite scroll
-npm test                    # 100+ unit tests across 41 chapters
+npm run demo -- 12          # infinite scroll
+npm test                    # 100+ unit tests across 41 chapters + designs
 ```
 
-**Have an hour?** Read [START_HERE.md](START_HERE.md) — three predict-then-run stops.
+**Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
+
+Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): `npm run labs`
 
 ## Chapters (v1.0 — 41)
 

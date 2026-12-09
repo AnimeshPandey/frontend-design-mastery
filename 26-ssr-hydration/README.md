@@ -8,6 +8,8 @@
 
 ## How it works
 
+![Diagram](../assets/26-ssr-hydration.svg)
+
 HydrationModel checksums / token-compares server HTML to client render and counts mismatches.
 
 ## The code

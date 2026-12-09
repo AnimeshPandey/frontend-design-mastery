@@ -8,6 +8,8 @@ Without an inline theme blocker, first paint uses the wrong scheme then flips (F
 
 ## How it works
 
+![Diagram](../assets/41-theming-runtime-cost.svg)
+
 bootWithoutBlocker counts FOUC frames; bootWithBlocker → 0; contrast audit flags fg===bg.
 
 ## The code

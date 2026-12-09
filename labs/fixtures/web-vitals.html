@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lab 20 — web vitals hooks</title>
+  </head>
+  <body>
+    <h1 id="hero">Hero</h1>
+    <button id="btn">Click</button>
+    <pre id="out"></pre>
+    <script>
+      const marks = [];
+      performance.mark("lab-start");
+      document.getElementById("btn").addEventListener("click", () => {
+        const t0 = performance.now();
+        while (performance.now() - t0 < 5) {}
+        marks.push({ type: "inp-proxy", ms: performance.now() - t0 });
+        document.getElementById("out").textContent = JSON.stringify(marks);
+      });
+      window.__lab = {
+        hero: document.getElementById("hero").textContent,
+        markCount: performance.getEntriesByType("mark").length,
+      };
+    </script>
+  </body>
+</html>

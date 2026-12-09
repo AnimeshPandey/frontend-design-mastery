@@ -8,6 +8,8 @@ GPU helps large numeric work but needs feature detection and a CPU fallback.
 
 ## How it works
 
+![Diagram](../assets/39-webgpu-hello-compute.svg)
+
 WebGpuModel times CPU vs fake GPU sum; unavailable adapter → fallback-cpu.
 
 ## The code

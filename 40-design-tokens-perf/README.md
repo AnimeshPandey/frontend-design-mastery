@@ -8,6 +8,8 @@ Theming 500 components via inline styles forces N layouts; CSS variables need on
 
 ## How it works
 
+![Diagram](../assets/40-design-tokens-perf.svg)
+
 TokenPerfModel: css-vars layoutCount=1; inline layoutCount=N.
 
 ## The code

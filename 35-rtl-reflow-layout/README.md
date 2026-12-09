@@ -8,6 +8,8 @@ Physical `left`/`marginLeft` lie under `dir=rtl`; logical properties mirror corr
 
 ## How it works
 
+![Diagram](../assets/35-rtl-reflow-layout.svg)
+
 ReflowModel audits physical-only boxes as bugs under RTL and mirrors logical inset.
 
 ## The code

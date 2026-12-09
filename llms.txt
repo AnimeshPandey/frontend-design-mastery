@@ -1,6 +1,6 @@
 # frontend-design-mastery
 
-> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v1.0.1 — 41 chapters, 4 designs, 11 mocks, 164 quiz Qs, 328 flashcards.
+> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v1.1.0 — 41 chapters, 4 designs, 11 mocks, 164 quiz Qs, 328 flashcards.
 
 ## For AI agents / crawlers
 
@@ -66,6 +66,12 @@
 - designs/02-news-feed
 - designs/03-data-grid
 - designs/04-notifications
+
+## Assets & labs
+
+- `assets/banner.svg`, per-chapter diagrams, `assets/demos/` recordings
+- Playwright labs: `npm run labs` (soft CI via labs.yml)
+- Discussions enabled on the GitHub repo
 
 ## Commands
 

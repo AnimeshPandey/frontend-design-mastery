@@ -14,5 +14,5 @@
     "types": ["node", "vitest/globals"]
   },
   "include": ["lib/**/*.ts", "scripts/**/*.ts", "quiz/**/*.ts", "quiz.ts", "**/*.ts"],
-  "exclude": ["node_modules", "**/challenges.test.ts"]
+  "exclude": ["node_modules", "**/challenges.test.ts", "**/*.lab.spec.ts", "playwright.config.ts"]
 }
