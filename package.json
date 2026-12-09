@@ -40,11 +40,12 @@
     "check:readme": "tsx scripts/check-readme-output.ts",
     "typecheck": "tsc --noEmit",
     "quiz": "tsx quiz.ts",
-    "ci": "npm run typecheck && npm run test && npm run check:readme && npm run check:flashcards && npm run test:challenges-should-fail",
+    "ci": "npm run typecheck && npm run test && npm run check:readme && npm run check:flashcards && npm run check:contract && npm run test:challenges-should-fail",
     "flashcards": "tsx scripts/make-flashcards.ts",
     "check:flashcards": "tsx scripts/check-flashcards.ts",
     "labs": "playwright test",
-    "make:banner": "tsx scripts/make-banner.ts"
+    "make:banner": "tsx scripts/make-banner.ts",
+    "check:contract": "tsx scripts/check-chapter-contract.ts"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",

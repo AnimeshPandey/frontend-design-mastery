@@ -1,0 +1,216 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ROOT = resolve(import.meta.dirname, "..");
+const HEADINGS = [
+  "The problem",
+  "How it works",
+  "The code",
+  "Run it",
+  "Trade-offs",
+  "How it's done in production",
+  "Interview angle",
+  "Red flags",
+  "Challenges",
+  "Go further",
+];
+const BOILERPLATE = [
+  "Shipping the “obvious” approach without a metric",
+  "Ignoring the challenge APIs until production pages",
+  "Patterns mirror browser APIs and common libraries",
+  "See interview prompts and red flags",
+  "Adjacent chapters in STUDY_PLAN",
+  "Re-run the demo after changing one constant",
+];
+const MOCK_BANNED = ["PrimarySurface", "assume a concrete answer", "Say assumptions out loud"];
+
+const violations = new Map<string, string[]>();
+const fail = (rule: string, where: string, detail: string) => {
+  const list = violations.get(rule) ?? [];
+  list.push(`${where}: ${detail}`);
+  violations.set(rule, list);
+};
+
+const norm = (s: string) => s.replace(/[’‘]/g, "'");
+const words = (s: string) => s.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+
+function sections(md: string): Map<string, string> {
+  const out = new Map<string, string>();
+  let name: string | undefined;
+  let buf: string[] = [];
+  const flush = () => {
+    if (name !== undefined) out.set(name, buf.join("\n"));
+  };
+  for (const line of norm(md).split(/\r?\n/)) {
+    const m = line.match(/^## (.+?)\s*$/);
+    if (m) {
+      flush();
+      name = m[1]!;
+      buf = [];
+    } else buf.push(line);
+  }
+  flush();
+  return out;
+}
+
+function numbered(body: string): string[] {
+  return body
+    .split("\n")
+    .map((l) => l.trim().match(/^\d+\.\s+(.*)$/)?.[1])
+    .filter((x): x is string => x !== undefined);
+}
+
+function bullets(body: string): string[] {
+  return body
+    .split("\n")
+    .map((l) => l.trim().match(/^[-*]\s+(.*)$/)?.[1])
+    .filter((x): x is string => x !== undefined);
+}
+
+function challengeNames(dir: string): Set<string> {
+  const file = join(ROOT, dir, "challenges.test.ts");
+  const names = new Set<string>();
+  if (!existsSync(file)) return names;
+  const src = readFileSync(file, "utf8");
+  for (const m of src.matchAll(/const\s*\{([^}]+)\}\s*=\s*await import\(/g)) {
+    for (const part of m[1]!.split(",")) {
+      const id = part.split(":")[0]!.trim();
+      if (id) names.add(id);
+    }
+  }
+  return names;
+}
+
+function resultNumbers(dir: string): Set<string> {
+  const md = readFileSync(join(ROOT, dir, "README.md"), "utf8");
+  const block = md.match(/<!-- demo-output:start -->[\s\S]*?<!-- demo-output:end -->/)?.[0] ?? "";
+  const result = block.match(/^RESULT:[\s\S]*?(?=\n```)/m)?.[0] ?? "";
+  return new Set(result.match(/\d[\d,.]*/g)?.map((n) => n.replace(/[.,]+$/, "")) ?? []);
+}
+
+const chapters = readdirSync(ROOT, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && /^\d{2}-[a-z0-9-]+$/.test(d.name))
+  .map((d) => d.name)
+  .sort();
+
+for (const dir of chapters) {
+  const md = readFileSync(join(ROOT, dir, "README.md"), "utf8");
+  const sec = sections(md);
+  const heads = [...sec.keys()];
+  if (heads.join("|") !== HEADINGS.join("|")) {
+    fail("headings", dir, `expected the 10 H2s in order, got: ${heads.join(", ")}`);
+  }
+  for (const name of ["The problem", "How it works", "Trade-offs"]) {
+    const body = (sec.get(name) ?? "").replace(/!\[[^\]]*\]\([^)]*\)/g, "");
+    const n = words(body);
+    if (n < 30) fail("prose depth", dir, `"${name}" has ${n} words (need ≥30)`);
+  }
+  const qs = numbered(sec.get("Interview angle") ?? "");
+  if (qs.length !== 8) fail("interview questions", dir, `${qs.length} items (need exactly 8)`);
+  qs.forEach((q, i) => {
+    const text = q.split(/\*Hint:\*|\*Follow-up:\*/)[0]!.trim();
+    if (words(text) < 5) fail("interview questions", dir, `item ${i + 1} is a label, not a question: "${text}"`);
+    if (!/\*Hint:\*\s*\S+(\s+\S+){4,}/.test(q)) fail("interview hints", dir, `item ${i + 1} has no *Hint:* of ≥5 words`);
+    if (!/\*Follow-up:\*\s*\S+/.test(q)) fail("interview hints", dir, `item ${i + 1} has no *Follow-up:*`);
+  });
+  const flags = bullets(sec.get("Red flags") ?? "").length;
+  if (flags < 4) fail("red flags", dir, `${flags} bullets (need ≥4)`);
+  const links = new Set(
+    (sec.get("How it's done in production") ?? "").match(/https:\/\/[^\s)>\]]+/g)?.map((u) => u.replace(/[.,;]+$/, "")),
+  );
+  if (links.size < 3) fail("production links", dir, `${links.size} distinct https links (need ≥3)`);
+  const challenges = numbered(sec.get("Challenges") ?? "");
+  const known = challengeNames(dir);
+  if (challenges.length !== 2) fail("challenges", dir, `${challenges.length} items (need exactly 2)`);
+  challenges.forEach((c, i) => {
+    const id = c.match(/`([A-Za-z_$][\w$]*)`/)?.[1];
+    if (!id) fail("challenges", dir, `item ${i + 1} names no backticked function`);
+    else if (!known.has(id)) fail("challenges", dir, `item ${i + 1} names \`${id}\`, not imported by challenges.test.ts`);
+  });
+  for (const s of BOILERPLATE) {
+    if (norm(md).includes(norm(s))) fail("boilerplate", dir, `contains "${s}"`);
+  }
+}
+
+const tsvPath = join(ROOT, "flashcards/frontend-design-mastery.tsv");
+if (existsSync(tsvPath)) {
+  const rows = readFileSync(tsvPath, "utf8").trim().split(/\r?\n/).slice(1);
+  const seen = new Map<string, number>();
+  for (const row of rows) {
+    const [q = "", hint = "", follow = "", tag = ""] = row.split("\t");
+    seen.set(hint, (seen.get(hint) ?? 0) + 1);
+    if (words(hint) < 5) fail("flashcards", tag, `hint under 5 words: "${hint}"`);
+    if (!follow.trim()) fail("flashcards", tag, `no follow_up for "${q}"`);
+  }
+  for (const [hint, n] of seen) if (n > 1) fail("flashcards", "all", `hint repeated ${n}×: "${hint}"`);
+} else fail("flashcards", "flashcards/frontend-design-mastery.tsv", "missing");
+
+const { QUESTIONS } = (await import(pathToFileURL(join(ROOT, "quiz/questions.ts")).href)) as {
+  QUESTIONS: [string, string, string[], number, string][];
+};
+const perChapter = new Map<string, number>();
+const slots = [0, 0, 0, 0];
+const stems = new Map<string, Set<string>>();
+const wrongUse = new Map<string, number>();
+for (const [ch, prompt, options, answer] of QUESTIONS) {
+  perChapter.set(ch, (perChapter.get(ch) ?? 0) + 1);
+  slots[answer] = (slots[answer] ?? 0) + 1;
+  const stem = prompt.replace(/\b\d{2}\b/g, "NN");
+  const set = stems.get(stem) ?? new Set<string>();
+  set.add(ch);
+  stems.set(stem, set);
+  options.forEach((o, i) => {
+    if (i !== answer) wrongUse.set(o, (wrongUse.get(o) ?? 0) + 1);
+  });
+}
+for (const dir of chapters) {
+  const ch = dir.slice(0, 2);
+  const n = perChapter.get(ch) ?? 0;
+  if (n !== 4) fail("quiz", ch, `${n} questions (need 4)`);
+}
+slots.forEach((n, i) => {
+  if (QUESTIONS.length && n / QUESTIONS.length > 0.4) {
+    fail("quiz", "answers", `slot ${i} holds ${n} of ${QUESTIONS.length} answers (max 40%)`);
+  }
+});
+for (const [stem, set] of stems) if (set.size > 3) fail("quiz", "prompts", `stem used in ${set.size} chapters: "${stem}"`);
+for (const [opt, n] of wrongUse) if (n > 3) fail("quiz", "options", `wrong option reused ${n}×: "${opt}"`);
+
+const mockDir = join(ROOT, "interviews");
+const mocks = readdirSync(mockDir).filter((f) => /^\d{2}-.+\.md$/.test(f)).sort();
+if (mocks.length !== 11) fail("mocks", "interviews", `${mocks.length} mock files (need 11)`);
+for (const file of mocks) {
+  const md = readFileSync(join(mockDir, file), "utf8");
+  const sec = sections(md);
+  const clarify = numbered(sec.get("Clarifying questions") ?? "").length;
+  if (!sec.has("Time box") || !/\|\s*-+\s*\|/.test(sec.get("Time box") ?? "")) fail("mocks", file, "no time-box table");
+  if (clarify < 8) fail("mocks", file, `${clarify} clarifying questions (need ≥8)`);
+  if (bullets(sec.get("Red flags") ?? "").length < 5) fail("mocks", file, "red flags under 5");
+  if (numbered(sec.get("Follow-ups") ?? "").length < 5) fail("mocks", file, "follow-ups under 5");
+  const endpoints = md.match(/`(GET|POST|PUT|PATCH|DELETE) \/[^`]*`/g)?.length ?? 0;
+  if (endpoints < 2) fail("mocks", file, `${endpoints} endpoints in code format (need ≥2)`);
+  let good = 0;
+  for (const item of (sec.get("Deep dives") ?? "").split(/\n(?=[-*] )/)) {
+    const ref = item.match(/\.\.\/(\d{2}-[a-z0-9-]+)\//)?.[1];
+    if (!ref || !existsSync(join(ROOT, ref, "README.md"))) continue;
+    const nums = resultNumbers(ref);
+    const hit = [...nums].some((n) => new RegExp(`(^|[^\\d])${n.replace(/\./g, "\\.")}($|[^\\d])`).test(item));
+    if (hit) good++;
+  }
+  if (good < 3) fail("mocks", file, `${good} deep dives quote a RESULT number from the cited chapter (need ≥3)`);
+  for (const s of MOCK_BANNED) if (md.includes(s)) fail("mocks", file, `contains generic text "${s}"`);
+}
+
+if (violations.size) {
+  let total = 0;
+  for (const [rule, list] of violations) {
+    total += list.length;
+    console.error(`\n[${rule}] ${list.length} violation(s)`);
+    for (const v of list.slice(0, 40)) console.error(`  ${v}`);
+    if (list.length > 40) console.error(`  … ${list.length - 40} more`);
+  }
+  console.error(`\nContract check failed: ${total} violation(s) across ${violations.size} rule(s).`);
+  process.exit(1);
+}
+console.log(`OK: contract holds for ${chapters.length} chapters, ${mocks.length} mocks, ${QUESTIONS.length} quiz questions.`);
