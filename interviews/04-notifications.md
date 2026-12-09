@@ -1,90 +1,86 @@
-# Interview 04 · Design notifications panel
+# Interview 04 · Design a notifications panel
 
-> 45-minute frontend system design mock. Chapters: 01, 08, 10, 21.
-
-Paired design: [designs/04-notifications](../designs/04-notifications/)
+> 45-minute frontend system design mock. Chapters: 01, 08, 09, 10, 21, 28. Paired design: [designs/04-notifications](../designs/04-notifications/).
 
 ## Time box
 
-| Step | Minutes |
-|------|---------|
-| Clarify | 5 |
-| Estimate (client cost) | 5 |
-| API & client model | 5 |
-| Component tree | 10 |
-| Deep dives | 15 |
-| Wrap | 5 |
+| Step | Minutes | Must show |
+|------|---------|-----------|
+| Clarify | 5 | In-app and push, grouping, read state, realtime |
+| Estimate | 5 | Burst rate, UI updates, announcements |
+| API and client model | 5 | Cursor list, read endpoint, event stream |
+| Component tree | 10 | Bell, panel, list, live region |
+| Deep dives | 15 | Coalescing, optimistic read, aborts, announcements, reconnect |
+| Wrap | 5 | Badge math, polling fallback, metrics |
 
 ## Clarifying questions
 
-1. In-app + push?
-2. Group by actor?
-3. Realtime?
-4. Mark-all-read?
-5. Mobile sheet?
-6. Retention?
-7. Sound?
-8. Admin vs user?
+1. What surfaces notifications? → An in-app bell with an unread badge, plus optional web push.
+2. How are they grouped? → By actor and object, for example "Ada and 4 others liked your post".
+3. What does reading do? → Opening an item marks it read, and there is a "mark all read" action.
+4. How fresh must they be? → New items within a couple of seconds through a server push stream.
+5. How bursty is it? → A launch event can produce about 50 events per second for a user.
+6. What happens offline? → Show the last known list, queue read actions and sync on reconnect.
+7. Who can see them? → Only the signed-in user; the stream is authenticated.
+8. Is there a badge cap? → The badge shows up to 99 and then 99+.
+9. How long do items live? → 90 days, with older ones loaded by cursor.
 
-### Sample assumptions
+## Client-cost estimate
 
-- In-app + push? → assume a concrete answer before estimating
-- Group by actor? → assume a concrete answer before estimating
-- Realtime? → assume a concrete answer before estimating
-- Mark-all-read? → assume a concrete answer before estimating
+- **Burst:** 50 events per second would trigger 50 renders per second if each event painted, so coalesce into batches of about 100 ms: roughly 10 updates per second at most.
+- **DOM:** the panel shows about 10 rows at a time, and the list is virtualized once it passes a few hundred items.
+- **Announcements:** a screen reader cannot absorb 50 messages per second, so announce one coalesced unread count per batch.
+- **Store:** notifications are entities by id, so a read action updates the row and the badge from the same data.
 
-## Client-cost estimate (example)
+## API and client model
 
-Say assumptions out loud: DOM budget for visible rows, requests/min after debounce, main-thread >50ms is a long task, memory for unbounded caches.
-
-Work a sketch: viewport rows × nodes/row; keystroke rate × debounce; media weight.
-
-## API & client model
-
-Sketch endpoints + normalized entities + cache keys. Prefer ids in lists, entities in a store ([09-normalized-cache](../09-normalized-cache/)).
+- `GET /notifs?cursor=` returns `{ items, nextCursor, unreadCount }`.
+- `POST /notifs/read` marks `{ ids }` or everything read and is idempotent.
+- The server stream sends `notif` events with ids over SSE or WebSocket, and the client replays from the last event id after a drop.
+- Client state: a normalized store, a coalescing buffer, an optimistic queue for read actions and the last applied event id.
 
 ## Component tree
 
+```text
+BellButton (badge = unread count)
+  NotificationsPanel
+    VirtualList
+      NotificationRow (actor group, text, read state)
+    StatusRegion (polite live region: "5 unread notifications")
+CoalescingBuffer -> EntityStore -> OptimisticRead
 ```
-Route
-  Shell
-    PrimarySurface
-      VirtualWindow / Form / Stream
-    LiveRegion / FocusTrap as needed
-```
-
-Wire data flow arrows verbally: user event → optimistic state → network → confirm/rollback.
 
 ## Deep dives
 
-- [01-debounce-throttle](../01-debounce-throttle/) — run the demo and cite the RESULT number
-- [10-optimistic-ui](../10-optimistic-ui/) — run the demo and cite the RESULT number
-- [21-accessible-patterns](../21-accessible-patterns/) — run the demo and cite the RESULT number
-- [08-abort-races-and-stale](../08-abort-races-and-stale/) — run the demo and cite the RESULT number
+- [01 debounce and throttle](../01-debounce-throttle/) — 200 events collapse to 1 call with a 300 ms debounce against 21 for a 100 ms throttle, so a short debounce coalesces a burst into one UI update.
+- [10 optimistic UI](../10-optimistic-ui/) — an optimistic read paints at 0 ms against 200 ms for a pessimistic one, and a failed request restores the exact snapshot.
+- [08 abort, races and stale results](../08-abort-races-and-stale/) — 1 request is aborted and 0 remain in flight, so rapid read and unread toggles cancel the superseded server calls.
+- [21 accessible patterns](../21-accessible-patterns/) — a polite live region recorded 2 announcements for the scripted flow, so announce the settled count and not every raw event.
+- [28 realtime transport](../28-realtime-transport/) — 20 drops cost 20 opens without backoff and 4 with it, and an SSE replay delivered the 2 missed events, so reconnect with jitter and Last-Event-ID.
 
-## Strong answer outline
+The design demo coalesces a burst of 50 events at 50 per second into 5 visible rows with 1 UI update, rolls back a failed read, and aborts 7 of 8 rapid toggles.
 
-Coalesce bursts; optimistic mark-read; abort rapid toggles; polite live region.
+## Accessibility and security
 
-Practice aloud in 2 minutes before the deep dives.
+Use a polite live region for the unread count and announce rollbacks. Make the bell a real button with an accessible name that includes the count, and keep focus in the panel when items update. Notification text can come from other users, so render it as text. Authenticate the stream, refresh the token before it expires because a socket outlives its credential, and never put tokens in the URL of an SSE connection.
 
 ## Wrap
 
-Bottlenecks, a11y (focus, announcements), security (XSS, tokens), metrics (LCP/INP/CLS). Name what you would measure first in production.
+Compute the badge from the store, not from a separate counter, so optimistic reads and server events cannot disagree. Fall back to polling with backoff if the stream is blocked, and never poll every second forever. Track delivery latency, coalescing ratio, rollback rate and stream reconnects.
 
 ## Red flags
 
-- Skipping AbortController / latest-wins
-- Mounting huge lists without virtualization
-- Debouncing irreversible actions
-- Tokens in localStorage
-- Ignoring CLS from unsized media
-- await-in-loop waterfalls without justification
+- Announcing every raw event to screen readers
+- Rendering once per incoming event during a burst
+- A badge counter that can drift from the list
+- Polling every second with no backoff
+- No rollback when marking read fails
 
 ## Follow-ups
 
-1. What breaks on a low-end Android phone?
-2. How do you test races with a fake clock?
-3. Where does SSR change the design?
-4. What is the losing alternative you rejected?
-5. Which demo number would you cite under pressure?
+1. How do you group "and 4 others" without losing the individual events?
+2. What does "mark all read" do to items that arrive while the request is in flight?
+3. How do you keep several open tabs consistent?
+4. How would web push change the unread count?
+5. What do you show if the stream is blocked by a proxy?
+6. How would you test the burst with a fake clock?
