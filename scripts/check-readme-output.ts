@@ -26,8 +26,17 @@ function chapterDirs(): string[] {
     .sort();
 }
 
-function runDemo(chapter: string): string {
-  const demo = join(ROOT, chapter, "demo.ts");
+function designDirs(): string[] {
+  const designsRoot = join(ROOT, "designs");
+  if (!existsSync(designsRoot)) return [];
+  return readdirSync(designsRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && /^\d{2}-[a-z0-9-]+$/.test(d.name))
+    .map((d) => join("designs", d.name))
+    .sort();
+}
+
+function runDemo(relDir: string): string {
+  const demo = join(ROOT, relDir, "demo.ts");
   const tsxCli = join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
   if (!existsSync(tsxCli)) {
     throw new Error("tsx is not installed (node_modules/tsx/dist/cli.mjs missing)");
@@ -40,30 +49,31 @@ function runDemo(chapter: string): string {
   });
   if (result.status !== 0) {
     throw new Error(
-      `${chapter}: demo failed\n${result.stderr || result.stdout || result.error}`,
+      `${relDir}: demo failed\n${result.stderr || result.stdout || result.error}`,
     );
   }
   return result.stdout ?? "";
 }
 
 const problems: string[] = [];
-for (const chapter of chapterDirs()) {
-  const readmePath = join(ROOT, chapter, "README.md");
+const targets = [...chapterDirs(), ...designDirs()];
+for (const relDir of targets) {
+  const readmePath = join(ROOT, relDir, "README.md");
   let readme: string;
   try {
     readme = readFileSync(readmePath, "utf8");
   } catch {
-    problems.push(`${chapter}: missing README.md`);
+    problems.push(`${relDir}: missing README.md`);
     continue;
   }
   const m = readme.match(BLOCK);
   if (!m) {
-    problems.push(`${chapter}: expected 1 demo-output block`);
+    problems.push(`${relDir}: expected 1 demo-output block`);
     continue;
   }
   let actual: string[];
   try {
-    actual = normalise(runDemo(chapter));
+    actual = normalise(runDemo(relDir));
   } catch (e) {
     problems.push(String(e));
     continue;
@@ -71,7 +81,7 @@ for (const chapter of chapterDirs()) {
   const expected = normalise(m[1] ?? "");
   if (expected.join("\n") !== actual.join("\n")) {
     problems.push(
-      `${chapter}: README output differs from demo\n--- expected ---\n${expected.join("\n")}\n--- actual ---\n${actual.join("\n")}`,
+      `${relDir}: README output differs from demo\n--- expected ---\n${expected.join("\n")}\n--- actual ---\n${actual.join("\n")}`,
     );
   }
 }
@@ -80,5 +90,7 @@ if (problems.length) {
   console.error(problems.join("\n\n"));
   process.exit(1);
 }
-console.log(`OK: ${chapterDirs().length} chapter README demos match.`);
+console.log(
+  `OK: ${chapterDirs().length} chapter + ${designDirs().length} design README demos match.`,
+);
 void pathToFileURL;

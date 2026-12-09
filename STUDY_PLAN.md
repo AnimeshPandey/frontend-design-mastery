@@ -1,55 +1,82 @@
-# Study plan (v1.0 — 41 chapters)
+# Study plan (v1.0 — ~8 weeks)
 
-Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud.
+Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki (`flashcards/cards.tsv`).
 
-## All chapters
+**Daily budget:** 1–2 hours.
 
-- [ ] [01 · Debounce & Throttle](01-debounce-throttle/)
-- [ ] [02 · Event Loop](02-event-loop/)
-- [ ] [03 · Critical Rendering Path](03-critical-rendering-path/)
-- [ ] [04 · Layout Thrashing](04-layout-thrashing/)
-- [ ] [05 · Long Tasks & Yield](05-long-tasks-and-yield/)
-- [ ] [06 · HTTP Cache Headers](06-http-cache-headers/)
-- [ ] [07 · Request Waterfalls](07-request-waterfalls/)
-- [ ] [08 · Abort, Races & Stale](08-abort-races-and-stale/)
-- [ ] [09 · Normalized Cache](09-normalized-cache/)
-- [ ] [10 · Optimistic UI](10-optimistic-ui/)
-- [ ] [11 · Virtualized List](11-virtualized-list/)
-- [ ] [12 · Infinite Scroll](12-infinite-scroll/)
-- [ ] [13 · Typeahead](13-typeahead/)
-- [ ] [14 · Selection & Focus](14-selection-and-focus/)
-- [ ] [15 · Undo / Redo](15-undo-redo/)
-- [ ] [16 · Drag & Drop Reorder](16-drag-drop-reorder/)
-- [ ] [17 · Code Splitting](17-code-splitting/)
-- [ ] [18 · Images & CLS](18-images-and-cls/)
-- [ ] [19 · Memory Leaks](19-memory-leaks/)
-- [ ] [20 · Web Vitals](20-web-vitals/)
-- [ ] [21 · Accessible Patterns](21-accessible-patterns/)
-- [ ] [22 · XSS & Safe HTML](22-xss-safe-html/)
-- [ ] [23 · Tokens & Storage](23-tokens-and-storage/)
-- [ ] [24 · CSP & Trusted Types](24-csp-and-trusted-types/)
-- [ ] [25 · Client Routing](25-client-routing/)
-- [ ] [26 · SSR & Hydration](26-ssr-hydration/)
-- [ ] [27 · Web Workers](27-web-workers/)
-- [ ] [28 · Realtime Transport](28-realtime-transport/)
-- [ ] [29 · React Reconciliation Model](29-react-reconciliation-model/)
-- [ ] [30 · React Keys, Lists & Effects](30-react-keys-lists-effects/)
-- [ ] [31 · React Concurrent Model](31-react-concurrent-model/)
-- [ ] [32 · Service Worker Cache](32-service-worker-cache/)
-- [ ] [33 · Offline Sync & Conflicts](33-offline-sync-conflicts/)
-- [ ] [34 · ICU Messages](34-icu-messages/)
-- [ ] [35 · RTL Reflow & Layout](35-rtl-reflow-layout/)
-- [ ] [36 · iframe Isolation](36-iframe-isolation/)
-- [ ] [37 · Module Federation Tradeoffs](37-module-federation-tradeoffs/)
-- [ ] [38 · Canvas Virtual Grid](38-canvas-virtual-grid/)
-- [ ] [39 · WebGPU Hello Compute](39-webgpu-hello-compute/)
-- [ ] [40 · Design Tokens Perf](40-design-tokens-perf/)
-- [ ] [41 · Theming Runtime Cost](41-theming-runtime-cost/)
+## Week 1 — Scheduling + HTTP mental model
 
-## Tracks
+| Day | Unit |
+|-----|------|
+| 1 | [01 debounce-throttle](01-debounce-throttle/) |
+| 2 | [02 event-loop](02-event-loop/) |
+| 3 | [03 critical-rendering-path](03-critical-rendering-path/) |
+| 4 | [04 layout-thrashing](04-layout-thrashing/) |
+| 5 | [05 long-tasks-and-yield](05-long-tasks-and-yield/) |
+| 6 | [06 http-cache-headers](06-http-cache-headers/) |
+| 7 | Quiz Part 1 (`npm run quiz -- 01` … `06`) + [CHEATSHEET](CHEATSHEET.md) rows 01–06 |
 
-- **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22
+## Week 2 — Data + typeahead mastery
+
+| Day | Unit |
+|-----|------|
+| 8 | [07 request-waterfalls](07-request-waterfalls/) |
+| 9 | [08 abort-races-and-stale](08-abort-races-and-stale/) |
+| 10 | [09 normalized-cache](09-normalized-cache/) |
+| 11 | [10 optimistic-ui](10-optimistic-ui/) |
+| 12 | [13 typeahead](13-typeahead/) |
+| 13 | [11 virtualized-list](11-virtualized-list/) |
+| 14 | [Mock 01](interviews/01-typeahead.md) + [Design 01](designs/01-typeahead/) |
+
+## Week 3 — Interaction + media
+
+| Day | Unit |
+|-----|------|
+| 15 | [12 infinite-scroll](12-infinite-scroll/) |
+| 16 | [14 selection-and-focus](14-selection-and-focus/) |
+| 17 | [15 undo-redo](15-undo-redo/) |
+| 18 | [16 drag-drop-reorder](16-drag-drop-reorder/) |
+| 19 | [17 code-splitting](17-code-splitting/) |
+| 20 | [18 images-and-cls](18-images-and-cls/) |
+| 21 | Mocks [02](interviews/02-news-feed.md) + [03](interviews/03-photo-gallery.md); [Design 02](designs/02-news-feed/) |
+
+## Week 4 — Perf, a11y, security
+
+| Day | Unit |
+|-----|------|
+| 22 | [19 memory-leaks](19-memory-leaks/) |
+| 23 | [20 web-vitals](20-web-vitals/) |
+| 24 | [21 accessible-patterns](21-accessible-patterns/) |
+| 25 | [22 xss-safe-html](22-xss-safe-html/) |
+| 26 | [23 tokens-and-storage](23-tokens-and-storage/) |
+| 27 | [24 csp-and-trusted-types](24-csp-and-trusted-types/) |
+| 28 | Mocks [05](interviews/05-data-grid.md) + [08](interviews/08-chat-client.md); [Design 03](designs/03-data-grid/) |
+
+## Week 5 — App architecture & realtime
+
+| Day | Unit |
+|-----|------|
+| 29 | [25 client-routing](25-client-routing/) |
+| 30 | [26 ssr-hydration](26-ssr-hydration/) |
+| 31 | [27 web-workers](27-web-workers/) |
+| 32 | [28 realtime-transport](28-realtime-transport/) |
+| 33 | Mock [06](interviews/06-live-dashboard.md) + [10](interviews/10-product-page.md) |
+| 34 | Mock [11](interviews/11-collaborative-comments.md) + [Design 04](designs/04-notifications/) |
+| 35 | Mocks [04](interviews/04-notifications.md), [07](interviews/07-checkout-form.md), [09](interviews/09-file-uploader.md); `npm run quiz -- --all` |
+
+## Weeks 6–8 — Packs (Parts 7–12)
+
+| Week | Chapters |
+|------|----------|
+| 6 | [29](29-react-reconciliation-model/)–[31](31-react-concurrent-model/) React models |
+| 7 | [32](32-service-worker-cache/)–[35](35-rtl-reflow-layout/) offline + i18n/RTL |
+| 8 | [36](36-iframe-isolation/)–[41](41-theming-runtime-cost/) MFE, graphics, tokens; flashcard catch-up; night-before [CHEATSHEET](CHEATSHEET.md) |
+
+## Short tracks
+
+- **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
 - **Perf:** 03–05, 17–20, 27
 - **A11y + security:** 14, 21–24
-- **Architecture:** 25–28
-- **Packs:** 29–41
+- **Architecture:** 25–28, 17, 07, 09
+
+See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).
