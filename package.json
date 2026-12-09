@@ -1,0 +1,51 @@
+{
+  "name": "frontend-design-mastery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runnable frontend system design curriculum: TypeScript demos, challenges, and interview mocks for web performance, data fetching, virtualization, accessibility, and browser fundamentals.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "frontend",
+    "frontend-system-design",
+    "system-design",
+    "interview",
+    "typescript",
+    "web-performance",
+    "virtualization",
+    "accessibility",
+    "debounce",
+    "event-loop",
+    "learn-by-doing",
+    "coding-interview"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnimeshPandey/frontend-design-mastery.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AnimeshPandey/frontend-design-mastery/issues"
+  },
+  "homepage": "https://github.com/AnimeshPandey/frontend-design-mastery#readme",
+  "license": "MIT",
+  "author": "Animesh Pandey",
+  "scripts": {
+    "demo": "tsx scripts/run-demo.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:challenges": "vitest run --config vitest.challenges.config.ts",
+    "test:challenges-should-fail": "tsx scripts/expect-challenges-fail.ts",
+    "check:readme": "tsx scripts/check-readme-output.ts",
+    "typecheck": "tsc --noEmit",
+    "quiz": "tsx quiz.ts",
+    "ci": "npm run typecheck && npm run test && npm run check:readme && npm run test:challenges-should-fail"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

@@ -1,0 +1,71 @@
+/**
+ * Sequential vs parallel vs DAG fetch timing with an injectable network.
+ */
+import type { FakeNetwork } from "../lib/fake-network.js";
+
+export type FetchFn = (url: string) => Promise<unknown>;
+
+export async function fetchSequential(
+  urls: string[],
+  fetchImpl: FetchFn,
+): Promise<{ results: unknown[]; elapsedMs: number; startedAt: number; endedAt: number }> {
+  const startedAt = performanceNow();
+  const results: unknown[] = [];
+  for (const url of urls) {
+    results.push(await fetchImpl(url));
+  }
+  const endedAt = performanceNow();
+  return { results, startedAt, endedAt, elapsedMs: endedAt - startedAt };
+}
+
+export async function fetchParallel(
+  urls: string[],
+  fetchImpl: FetchFn,
+): Promise<{ results: unknown[]; elapsedMs: number }> {
+  const startedAt = performanceNow();
+  const results = await Promise.all(urls.map((u) => fetchImpl(u)));
+  const endedAt = performanceNow();
+  return { results, elapsedMs: endedAt - startedAt };
+}
+
+/** nodes: id -> { url, deps: id[] }. Returns elapsed along the critical path. */
+export async function fetchDag(
+  nodes: Record<string, { url: string; deps: string[] }>,
+  fetchImpl: FetchFn,
+): Promise<{ results: Record<string, unknown>; elapsedMs: number }> {
+  const startedAt = performanceNow();
+  const results: Record<string, unknown> = {};
+  const inflight = new Map<string, Promise<unknown>>();
+
+  const run = (id: string): Promise<unknown> => {
+    const existing = inflight.get(id);
+    if (existing) return existing;
+    const node = nodes[id];
+    if (!node) throw new Error(`unknown node ${id}`);
+    const p = (async () => {
+      await Promise.all(node.deps.map(run));
+      const value = await fetchImpl(node.url);
+      results[id] = value;
+      return value;
+    })();
+    inflight.set(id, p);
+    return p;
+  };
+
+  await Promise.all(Object.keys(nodes).map(run));
+  const endedAt = performanceNow();
+  return { results, elapsedMs: endedAt - startedAt };
+}
+
+export function networkFetch(net: FakeNetwork): FetchFn {
+  return (url) => net.fetch(url);
+}
+
+/** Fake-clock aware "now" injected by demos via global override — default Date. */
+let nowFn = () => Date.now();
+export function setNow(fn: () => number): void {
+  nowFn = fn;
+}
+function performanceNow(): number {
+  return nowFn();
+}
