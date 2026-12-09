@@ -1,0 +1,92 @@
+# 05 · Long Tasks & Yield
+
+> One 10k-item sync loop blocks input; chunking with a budget creates yield opportunities.
+
+## The problem
+
+A main-thread task longer than ~50 ms is a **long task**. During it, clicks and keypresses wait — Interaction to Next Paint (INP) suffers. Teams often `JSON.parse` multi‑MB payloads or sort huge arrays in one shot, then wonder why the UI feels frozen after fetch resolves.
+
+## How it works
+
+- **`processAll`** — visit every item synchronously; `yields = 0`; one huge task span.
+- **`processChunked`** — process until `budgetMs` is spent, then `await yieldFn()` (a macrotask via the injectable clock). Each item still runs exactly once.
+
+Demos use `fakeClock` so spans are exact milliseconds of simulated work, not wall noise.
+
+## The code
+
+- [`processAll`](long-tasks-and-yield.ts) / [`processChunked`](long-tasks-and-yield.ts)
+- [`clockYield`](long-tasks-and-yield.ts) — `setTimeout(0)` on the injected clock
+
+## Run it
+
+```bash
+npx tsx 05-long-tasks-and-yield/demo.ts
+npx vitest run 05-long-tasks-and-yield
+```
+
+<!-- demo-output:start -->
+```text
+SIMULATION: 10000 items, 1 ms cost each; chunk budget 8 ms
+[1/3] One long task vs cooperative chunks
+strategy        yields  max task span ms  chunks
+--------------  ------  ----------------  ------
+processAll      0       10000             1     
+processChunked  1249    8                 1250  
+[2/3] What changed
+  processAll held the thread for the full item count with 0 yields.
+  Chunking yielded 1249 times so input could run between slices.
+[3/3] What the numbers mean
+  Long tasks block input; budgets near a frame (~8–16 ms) keep INP healthier.
+
+RESULT: processAll max span 10000 ms (0 yields); chunked max span 8 ms (1249 yields).
+        10000 items: chunking trades a little overhead for responsiveness.
+```
+<!-- demo-output:end -->
+
+**Experiment:** Raise budget to 50 ms. How do yields and max span change?
+
+## Trade-offs
+
+| | One long task | Chunk + yield | Web Worker |
+|---|---|---|---|
+| Latency to finish | Lowest overhead | Slightly higher | Transfer/serialization cost |
+| Input during work | Blocked | Can run between chunks | Main thread free |
+| Fit | Tiny sync work | Medium CPU on UI thread | Heavy CPU / large parse |
+
+## How it's done in production
+
+- [Long Tasks API](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming) / INP on web.dev
+- `scheduler.yield` (where available) and cooperative scheduling
+- Framework concurrent features are production notes — same underlying need to yield
+
+## Interview angle
+
+1. Define a long task and why 50 ms matters. *Follow-up:* Relate to INP.
+2. How do you break a 200 ms loop without Workers?
+3. `requestIdleCallback` vs chunking with rAF — trade-offs?
+4. When should you move work to a Web Worker instead of yielding?
+5. How would you schedule “nice to have” work vs input handlers?
+6. What is cooperative multitasking in the browser?
+7. How do frameworks’ concurrent features relate to yielding? (conceptual)
+8. How do you test that chunking keeps frames available (model)?
+
+## Red flags
+
+- Multi‑MB `JSON.parse` on the main thread without worker/chunk
+- Sorting 100k rows in a click handler synchronously
+- Yielding so finely that overhead dominates (measure)
+
+## Challenges
+
+1. **`processWithSchedulerYield`** — model `scheduler.yield` with priority hints.
+2. **`PriorityChunkQueue`** — high-priority chunks before low.
+
+```bash
+npx vitest run --config vitest.challenges.config.ts 05-long-tasks-and-yield
+```
+
+## Go further
+
+- Chapter 02 event loop — yields are macrotask boundaries
+- Chapter 27 web workers (roadmap) for off-main-thread CPU
