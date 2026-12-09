@@ -1,29 +1,31 @@
-/**
- * Pedagogical integrity: challenge suites must NOT be fully green on clean main.
- */
 import { spawnSync } from "node:child_process";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const result = spawnSync(
-  "npx",
-  ["vitest", "run", "--config", "vitest.challenges.config.ts"],
-  {
-    cwd: ROOT,
-    encoding: "utf8",
-    env: { ...process.env, FORCE_COLOR: "0" },
-  },
+const vitest = join(ROOT, "node_modules", "vitest", "vitest.mjs");
+const report = join(tmpdir(), `fdm-challenges-${process.pid}.json`);
+
+spawnSync(
+  process.execPath,
+  [vitest, "run", "--config", "vitest.challenges.config.ts", "--reporter=json", `--outputFile=${report}`],
+  { cwd: ROOT, encoding: "utf8", env: { ...process.env, FORCE_COLOR: "0" } },
 );
 
-const out = `${result.stdout ?? ""}\n${result.stderr ?? ""}`;
-const failed = result.status !== 0;
-
-if (!failed) {
-  console.error(
-    "Challenges unexpectedly passed. Do not commit solved challenges on main.",
-  );
+if (!existsSync(report)) {
+  console.error("Challenge run produced no report.");
   process.exit(1);
 }
 
-console.log("OK: challenges fail on clean tree (as intended).");
-void out;
+type File = { name: string; assertionResults: { status: string }[] };
+const files = (JSON.parse(readFileSync(report, "utf8")) as { testResults: File[] }).testResults;
+const spoiled = files.filter((f) => !f.assertionResults.some((a) => a.status === "failed"));
+
+if (!files.length || spoiled.length) {
+  console.error(
+    `Challenge files with no failing test (solved on main?): ${spoiled.map((f) => f.name.replace(ROOT, "")).join(", ") || "none ran"}`,
+  );
+  process.exit(1);
+}
+console.log(`OK: every challenge file fails on a clean tree (${files.length} files).`);
