@@ -56,22 +56,27 @@ RESULT: fetches 3; pages [p0,p1,p2]; items 6; done=true.
 | Deep links / SEO | Harder | Easier |
 | Failure UX | Retry without dup pages | Retry a page number |
 
+Infinite scroll trades navigability for flow: there are no stable page numbers, deep links are harder and the footer is unreachable. Pair it with a visible end state, and consider a Load more button for lists that must be crawlable.
+
 ## How it's done in production
 
 - [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
 - Cursor pagination on most social feed APIs
 - Prefetch next page when the sentinel is within `rootMargin`
+- MDN [`rootMargin`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin) — how far before the sentinel the callback fires
+- Google Search Central [Pagination and incremental page loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading) — what crawlers can and cannot see
+- Slack Engineering [Evolving API pagination](https://slack.engineering/evolving-api-pagination-at-slack/) — why Slack moved from offsets to cursors
 
 ## Interview angle
 
-1. Offset vs cursor pagination for an infinite feed? *Follow-up:* Deletes mid-list.
-2. Prevent duplicate page loads under rapid scroll.
-3. Bidirectional chat history scroll — design.
-4. Restore scroll position when returning to a feed?
-5. IntersectionObserver rootMargin tuning.
-6. Error retry UX without dup pages.
-7. SEO implications of infinite scroll.
-8. Prefetch next page — when?
+1. Offset vs cursor pagination for an infinite feed? *Hint:* Cursors anchor to a position, so inserts and deletes do not shift pages the way offsets do, avoiding duplicates and gaps. *Follow-up:* Deletes mid-list.
+2. Prevent duplicate page loads under rapid scroll. *Hint:* A loading lock returns immediately while a fetch is in flight, and a pageKey set refuses a key that was already appended. *Follow-up:* Where does the lock live when two components share the feed?
+3. Bidirectional chat history scroll — design. *Hint:* Keep cursors for both directions, prepend while preserving the scroll offset, and cap loaded pages to bound memory. *Follow-up:* How do you stop the viewport jumping when older messages prepend?
+4. Restore scroll position when returning to a feed? *Hint:* Persist the cursor list and scroll offset in the router or a cache, then rehydrate the same pages before restoring position. *Follow-up:* What if the feed changed while the user was away?
+5. How do you tune IntersectionObserver rootMargin for a feed? *Hint:* A positive bottom margin fires the sentinel before the user arrives, hiding latency; larger margins prefetch more but waste data. *Follow-up:* How would you pick the margin from measured fetch latency?
+6. Error retry UX without dup pages. *Hint:* Keep the failed cursor, show an inline retry and reuse the same page key, so a successful retry appends exactly once. *Follow-up:* Should failures retry automatically with backoff?
+7. SEO implications of infinite scroll. *Hint:* Crawlers do not scroll, so content beyond the first load needs crawlable paginated URLs or a Load more link fallback. *Follow-up:* How would you expose page URLs without breaking the feed UX?
+8. When should you prefetch the next page? *Hint:* When the sentinel is within a margin of the end and the connection is fast, since prefetching spends data to hide latency. *Follow-up:* How do you avoid prefetching on metered connections?
 
 ## Red flags
 

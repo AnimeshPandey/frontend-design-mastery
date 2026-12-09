@@ -60,33 +60,39 @@ RESULT: optimistic paint 0 ms / confirm 200 ms; pessimistic paint 200 ms.
 | Complexity | Snapshots, ordering, conflicts | Simpler |
 | Bad fit | Payments, irreversible deletes without undo | High-trust low-latency LAN apps |
 
+Optimistic updates trade correctness risk for perceived speed: you now own rollback, ordering and duplicate-submit protection. Watch the rollback rate; if it climbs, the optimism is lying to users and a pessimistic flow is the honest choice.
+
 ## How it's done in production
 
 - Relay / Facebook eng blogs on optimistic updates
 - Linear-style UX: assume success, toast on failure
 - Track rollback rate as a product metric
+- React docs [`useOptimistic`](https://react.dev/reference/react/useOptimistic) — the framework primitive for the same idea
+- TanStack Query [optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates) — snapshot, mutate, roll back on error
+- Apollo Client [optimistic UI](https://www.apollographql.com/docs/react/performance/optimistic-ui) — optimistic responses layered over the cache
 
 ## Interview angle
 
-1. When is optimistic UI worth the complexity? *Follow-up:* When is it wrong?
-2. Design rollback for failed “like”.
-3. Out-of-order server acks — how do you reconcile?
-4. How do you keep a11y announcements correct during optimistic flips?
-5. Optimistic create with temporary client ids — migration to server ids?
-6. Contrast with offline-first queues.
-7. How do you prevent double-submit while optimistic?
-8. Metrics: track rollback rate — why?
+1. When is optimistic UI worth the complexity? *Hint:* When failure is rare, the action is reversible and latency is noticeable, as with likes, toggles and reordering. *Follow-up:* When is it wrong?
+2. Design rollback for failed “like”. *Hint:* Snapshot the prior state on apply and, on failure, restore that snapshot and show a short error so the UI never keeps a lie. *Follow-up:* What if two likes are in flight and only the first fails?
+3. Out-of-order server acks — how do you reconcile? *Hint:* Tag each mutation with an id and sequence number and apply confirms in order, so a late ack cannot overwrite newer state. *Follow-up:* How does the ordered queue in the first challenge decide?
+4. How do you keep a11y announcements correct during optimistic flips? *Hint:* Announce the settled state through a polite live region and announce rollbacks, so screen reader users are never told something untrue. *Follow-up:* Would you announce the optimistic flip itself at all?
+5. Optimistic create with temporary client ids — migration to server ids? *Hint:* Show the item under a temporary id, swap in the server id on confirm and remap references such as selection and list order. *Follow-up:* How do you keep the DOM node stable across the id swap?
+6. How does optimistic UI differ from an offline-first outbox? *Hint:* Optimistic UI assumes the network answers soon and rolls back on failure, while an outbox persists intent and replays it after reconnecting. *Follow-up:* Where do idempotency keys belong in each approach?
+7. How do you prevent double-submit while optimistic? *Hint:* Ignore or disable the control while an operation with that id is pending, and make the server request idempotent. *Follow-up:* Why is a client-side flag alone not enough?
+8. Metrics: track rollback rate — why? *Hint:* A rising rollback rate means users saw state that was not true, so it measures the real cost of optimism. *Follow-up:* What rollback rate would make you switch to a pessimistic flow?
 
 ## Red flags
 
 - Optimistic delete without undo / error toast
 - Confirming out-of-order without a merge strategy
 - No snapshot — “rollback” that recomputes wrong state
+- Leaving the control enabled so rapid taps double-submit the same mutation
 
 ## Challenges
 
-1. **`OrderedOptimisticQueue`** — out-of-order confirm without clobbering newer state.
-2. **confirm + merge hook** — merge server payload on confirm.
+1. **`OrderedOptimisticQueue`** — out-of-order confirm without clobbering newer optimistic state.
+2. **`OptimisticQueue`** — extend `confirm(id, { server, merge })` so a merge hook folds the server payload into local state.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 10-optimistic-ui
