@@ -4,13 +4,13 @@
 
 ## The problem
 
-String concat breaks plurals across locales and opens XSS sinks.
+Building a sentence by concatenating strings, such as the count plus the word items, works in English and fails elsewhere: Polish has different forms for 1, 2 to 4 and 5 or more, and word order changes between languages. Interpolating user text into a message is also an injection route when the result goes into HTML. A message format with plural and select rules, plus escaped interpolation, fixes both.
 
 ## How it works
 
 ![Diagram](../assets/34-icu-messages.svg)
 
-Catalog formatter picks plural categories (EN/PL) and HTML-escapes interpolations.
+A `Catalog` maps message keys to a string, a `PluralForms` object (`one`, `few`, `many`, `other`) or a `SelectForms` object. The formatter picks the plural category for the locale and count, substitutes `#` with the number, and escapes interpolated values with `escapeHtml`, which reports how many characters it escaped. The demo prints English one and other forms and Polish one, few and many forms such as `3 elementy` and `5 elementów`, and shows that formatting `<img src=x onerror=alert(1)>` as a name is escaped instead of opening a sink.
 
 ## The code
 
@@ -49,32 +49,39 @@ RESULT: PL few(3)="3 elementy"; escaped=2 in safe hello.
 
 ## Trade-offs
 
-See interview prompts and red flags — measure before adopting the heavier path.
+ICU message syntax is the widely supported standard, so translators and tools understand it, but nested plural and select forms get hard to read and need review by speakers. Fluent handles grammar with more expressive messages and a smaller ecosystem. Shipping every locale in the bundle is simple but heavy, so load catalogs lazily per locale, and use pseudo-localization to find hard-coded strings and layout overflow before translations arrive.
 
 ## How it's done in production
 
-Patterns mirror browser APIs and common libraries; this chapter ships a falsifiable model, not a framework binding.
+- ICU [Formatting messages](https://unicode-org.github.io/icu/userguide/format_parse/messages/) — the plural and select syntax this chapter models
+- FormatJS [`intl-messageformat`](https://formatjs.github.io/docs/intl-messageformat/) — an ICU formatter for JavaScript
+- MDN [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) — the platform's plural category selector
+- CLDR [Plural rules](https://cldr.unicode.org/index/cldr-spec/plural-rules) — where the one, few and many categories are defined
+- [Project Fluent](https://projectfluent.org/) — the alternative message format with richer grammar
 
 ## Interview angle
 
-1. Why concat fails i18n.
-2. ICU vs Fluent.
-3. Bundling catalogs.
-4. Pseudo-localization.
-5. XSS via interpolation (22).
-6. Locale negotiation.
-7. Number/date formatting.
-8. Split catalogs / lazy locales.
+1. Why does string concatenation fail for internationalization? *Hint:* Word order, gender and plural forms differ by language, so a translatable unit must be a whole sentence with placeholders. *Follow-up:* How do you handle a sentence with two plurals?
+2. How do ICU message format and Fluent compare? *Hint:* ICU is the common standard with plural and select syntax, while Fluent allows richer grammar per message but has a smaller ecosystem. *Follow-up:* When would you choose Fluent?
+3. How do you bundle and ship message catalogs? *Hint:* Ship one catalog per locale, loaded on demand, and fall back to a default locale for missing keys. *Follow-up:* What do you show while a catalog loads?
+4. What is pseudo-localization, and when do you use it? *Hint:* Transform source strings into accented, padded, bracketed text to reveal hard-coded strings and layout overflow before translation. *Follow-up:* What would the pseudo-locale have caught in a real app?
+5. How can message interpolation lead to XSS (chapter 22)? *Hint:* If a formatted message is assigned to innerHTML, interpolated user text becomes markup, so escape values or render them as text. *Follow-up:* Where is the safest place to escape?
+6. How does locale negotiation work? *Hint:* Match the user's preferred languages to supported locales, with a fallback chain and an explicit saved user override. *Follow-up:* What if the saved preference is not supported?
+7. How do you format numbers and dates correctly per locale? *Hint:* Use Intl.NumberFormat and Intl.DateTimeFormat with the locale and explicit options, never manual separators. *Follow-up:* How do you test across locales in CI?
+8. How do you split catalogs and lazy-load locales? *Hint:* Split by locale and by feature, load the active locale first, and cache catalogs with content hashes. *Follow-up:* How do you keep catalogs and code in sync?
 
 ## Red flags
 
-- Shipping the “obvious” approach without a metric from the demo
-- Ignoring the challenge APIs until production pages
+- Building sentences by concatenating translated fragments
+- Hard-coding English plural rules such as appending an s
+- Inserting interpolated values into HTML without escaping them
+- Formatting numbers, dates and currencies by hand instead of with Intl
+- Shipping every locale in the main bundle
 
 ## Challenges
 
-1. Nested select+plural.
-2. Pseudo-localization.
+1. **`formatIcu`** — format nested `select` and `plural` messages, such as a gender choice wrapping a count.
+2. **`pseudoLocalize`** — pad and bracket a string to expose hard-coded text and overflow.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 34-icu-messages
@@ -82,5 +89,7 @@ npx vitest run --config vitest.challenges.config.ts 34-icu-messages
 
 ## Go further
 
-- Adjacent chapters in STUDY_PLAN weeks 6–8
-- Re-run the demo after changing one constant; predict first
+- Chapter 22 (XSS and safe HTML) — why interpolation is a sink
+- Chapter 35 (RTL and reflow layout) — mirrored layout and font swaps per locale
+- Chapter 17 (code splitting) — lazy-loading catalogs per locale
+- Chapter 18 (images and CLS) — text expansion that shifts layout
