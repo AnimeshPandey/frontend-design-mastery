@@ -8,6 +8,8 @@ Bearer tokens in `localStorage` are trivial to exfiltrate under XSS. **httpOnly*
 
 ## How it works
 
+![Diagram](../assets/23-tokens-and-storage.svg)
+
 - Model `localStorage` + cookie jar.
 - `documentCookie()` omits httpOnly cookies.
 - `xssExfiltrate` shows what page JS can steal.

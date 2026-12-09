@@ -8,6 +8,8 @@
 
 ## How it works
 
+![Diagram](../assets/38-canvas-virtual-grid.svg)
+
 windowGrid computes drawCalls for the viewport; hitTest maps coordinates to `row:col`.
 
 ## The code

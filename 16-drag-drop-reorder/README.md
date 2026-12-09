@@ -8,6 +8,8 @@ Reorderable lists often ship mouse-only HTML5 DnD, drop focus on release, and oc
 
 ## How it works
 
+![Diagram](../assets/16-drag-drop-reorder.svg)
+
 - `beginDrag` → `hoverAt` → `drop` or `cancel`.
 - `cancel` restores the pre-drag order.
 - `moveWithKeyboard` applies the same permutation class.

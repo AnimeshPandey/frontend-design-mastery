@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lab 04 — layout thrash</title>
+    <style>
+      .box {
+        width: 40px;
+        height: 20px;
+        margin: 1px;
+        display: inline-block;
+        background: #3dd6c3;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <pre id="out"></pre>
+    <script>
+      const root = document.getElementById("root");
+      const N = 200;
+      for (let i = 0; i < N; i++) {
+        const el = document.createElement("div");
+        el.className = "box";
+        root.appendChild(el);
+      }
+      const boxes = [...root.children];
+
+      function interleaved() {
+        let reads = 0;
+        for (const el of boxes) {
+          el.style.height = "22px";
+          reads += el.offsetHeight;
+        }
+        return reads;
+      }
+      function batched() {
+        for (const el of boxes) el.style.height = "24px";
+        let reads = 0;
+        for (const el of boxes) reads += el.offsetHeight;
+        return reads;
+      }
+      const a = interleaved();
+      const b = batched();
+      document.getElementById("out").textContent = JSON.stringify({
+        nodes: boxes.length,
+        interleavedSum: a,
+        batchedSum: b,
+      });
+      window.__lab = { nodes: boxes.length, interleavedSum: a, batchedSum: b };
+    </script>
+  </body>
+</html>

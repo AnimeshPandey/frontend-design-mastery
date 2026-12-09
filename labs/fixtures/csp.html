@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'nonce-lab'; style-src 'unsafe-inline';"
+    />
+    <title>Lab 24 — CSP</title>
+  </head>
+  <body>
+    <pre id="out"></pre>
+    <script nonce="lab">
+      let inlineBlocked = false;
+      try {
+        const s = document.createElement("script");
+        s.textContent = "window.__evil = 1";
+        document.body.appendChild(s);
+        inlineBlocked = window.__evil !== 1;
+      } catch {
+        inlineBlocked = true;
+      }
+      window.__lab = {
+        cspMeta: !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'),
+        inlineBlocked,
+      };
+      document.getElementById("out").textContent = JSON.stringify(window.__lab);
+    </script>
+  </body>
+</html>

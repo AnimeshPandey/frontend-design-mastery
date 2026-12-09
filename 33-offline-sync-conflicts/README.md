@@ -8,6 +8,8 @@ Offline writes must replay once and surface version conflicts instead of silentl
 
 ## How it works
 
+![Diagram](../assets/33-offline-sync-conflicts.svg)
+
 Outbox with idempotency keys; replay applies or records conflicts when baseVersion ≠ server.
 
 ## The code

@@ -8,6 +8,8 @@ A feed sentinel fires `IntersectionObserver` callbacks as fast as the user fling
 
 ## How it works
 
+![Diagram](../assets/12-infinite-scroll.svg)
+
 - **Cursor** — each page returns `nextCursor` (or `null` when done).
 - **Loading lock** — while a fetch is in flight, extra `loadMore` calls return immediately.
 - **pageKey set** — refuse to append a key you have already seen.

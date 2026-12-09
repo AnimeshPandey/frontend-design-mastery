@@ -8,6 +8,8 @@ A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHe
 
 ## How it works
 
+![Diagram](../assets/04-layout-thrashing.svg)
+
 `LayoutModel` tracks dirty state:
 
 - **write** — mutates style/DOM, marks dirty (no layout yet)

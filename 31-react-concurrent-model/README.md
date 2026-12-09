@@ -8,6 +8,8 @@ Urgent clicks should preempt low-priority list transitions; Suspense needs a tim
 
 ## How it works
 
+![Diagram](../assets/31-react-concurrent-model.svg)
+
 Scheduler flushes urgent before transition; Suspense tracks fallback-visible ms under fake delay.
 
 ## The code

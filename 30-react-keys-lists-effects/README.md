@@ -8,6 +8,8 @@ Index keys attach local state to positions; missing effect cleanup leaks listene
 
 ## How it works
 
+![Diagram](../assets/30-react-keys-lists-effects.svg)
+
 reconcileList(index|stable) counts swaps; effect models show cleanup vs leak.
 
 ## The code

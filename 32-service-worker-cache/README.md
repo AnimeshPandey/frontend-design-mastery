@@ -8,6 +8,8 @@ Offline shells and update UX need a clear install → waiting → activate model
 
 ## How it works
 
+![Diagram](../assets/32-service-worker-cache.svg)
+
 ServiceWorkerModel precaches, serves cache-first, and skipWaiting activates the waiting worker.
 
 ## The code

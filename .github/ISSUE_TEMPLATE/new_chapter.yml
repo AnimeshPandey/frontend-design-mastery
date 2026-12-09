@@ -1,0 +1,19 @@
+name: New chapter proposal
+description: Propose a chapter only if you have a falsifiable demo claim
+title: "Chapter proposal: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Demo claim (one sentence)
+      description: Must be falsifiable with a RESULT number
+      placeholder: "Same 200 keys → debounce fires 1 time; throttle fires N times"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this is not covered by an existing chapter
+    validations:
+      required: true

@@ -8,6 +8,8 @@ A global search box fires `input` on every key. A fast typist produces ~10 event
 
 ## How it works
 
+![Diagram](../assets/01-debounce-throttle.svg)
+
 **Debounce.** Restart a timer on every call. When the timer finally fires after `waitMs` of quiet, invoke with the **last** arguments. Perfect for search-as-you-type.
 
 **Throttle.** Guarantee a maximum call rate. With `leading: true`, the first call in a window runs immediately; `trailing: true` catches the last call near the end of the window. Perfect for scroll/resize handlers.

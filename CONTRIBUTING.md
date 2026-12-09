@@ -18,11 +18,17 @@ NN-kebab-name/
   demo.ts
   <name>.test.ts
   challenges.test.ts
+  # optional: <name>.lab.spec.ts + labs/fixtures (soft CI)
 ```
+
+Diagrams: opaque SVG under `assets/NN-slug.svg` using the curriculum palette (see `scripts/make-banner.ts`). Link from “How it works”.
+
+Browser labs (`npm run labs`) are optional and must not become the only proof of a claim.
 
 ## PR checklist
 
 - [ ] Falsifiable RESULT in the demo
 - [ ] README output synced
 - [ ] Unit tests pass; challenges still fail
+- [ ] Flashcards/quiz updated if interview Qs changed
 - [ ] `npm run ci` green

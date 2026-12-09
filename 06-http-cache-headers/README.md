@@ -8,6 +8,8 @@ APIs return `Cache-Control: no-store` on hashed static assets, or omit validator
 
 ## How it works
 
+![Diagram](../assets/06-http-cache-headers.svg)
+
 `evaluate(request, stored, now)`:
 
 | Outcome | Meaning |

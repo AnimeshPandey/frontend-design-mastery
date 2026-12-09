@@ -8,6 +8,8 @@ A like button that waits 200 ms RTT feels broken. Optimistic UI updates local st
 
 ## How it works
 
+![Diagram](../assets/10-optimistic-ui.svg)
+
 `OptimisticQueue<S>`:
 
 - `apply(id, next)` — store snapshot, set state to `next` immediately

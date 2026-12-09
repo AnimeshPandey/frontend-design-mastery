@@ -8,6 +8,8 @@ Interviewers ask: sync code, `Promise.then`, `setTimeout(fn, 0)` — what order?
 
 ## How it works
 
+![Diagram](../assets/02-event-loop.svg)
+
 One **task** (macrotask) runs to completion. Then the engine drains the **microtask** queue completely (Promise reactions, `queueMicrotask`). Only then may the next macrotask run (timers, I/O, message ports). Rendering opportunities sit between tasks — a tight microtask chain can starve paint.
 
 This chapter uses a discrete queue model so order is deterministic and CI-stable.

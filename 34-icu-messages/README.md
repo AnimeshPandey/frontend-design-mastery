@@ -8,6 +8,8 @@ String concat breaks plurals across locales and opens XSS sinks.
 
 ## How it works
 
+![Diagram](../assets/34-icu-messages.svg)
+
 Catalog formatter picks plural categories (EN/PL) and HTML-escapes interpolations.
 
 ## The code
