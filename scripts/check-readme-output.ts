@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const BLOCK =
-  /<!-- demo-output:start -->\s*```[a-z]*\n([\s\S]*?)```\s*<!-- demo-output:end -->/;
+  /<!-- demo-output:start -->\s*```[a-z]*\r?\n([\s\S]*?)```\s*<!-- demo-output:end -->/;
 
 function normalise(text: string): string[] {
   return text
