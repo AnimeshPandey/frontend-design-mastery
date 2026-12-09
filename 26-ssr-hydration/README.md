@@ -4,13 +4,13 @@
 
 ## The problem
 
-`Date.now()` / `Math.random()` in render make server HTML disagree with the client — React hydration warnings, broken event handlers.
+A server-rendered page ships HTML that the browser paints before any JavaScript runs. Hydration then attaches handlers by re-rendering on the client and expecting the same output. If the client render reads `Date.now()` or `Math.random()`, or touches `window` on first render, it produces different HTML, and the framework must discard or patch the server markup: wasted work, flicker and sometimes broken interactivity.
 
 ## How it works
 
 ![Diagram](../assets/26-ssr-hydration.svg)
 
-HydrationModel checksums / token-compares server HTML to client render and counts mismatches.
+`createHydrationModel().hydrate(serverHtml, clientRender, props)` runs the client render function and compares its output with the server HTML using a checksum and a coarse text-node diff. It returns `mismatches`, whether it threw, and both HTML strings. `renderWithNow` embeds a clock value in the markup, so a drifting clock produces a mismatch, while `renderStable` embeds a fixed value and always matches. In the demo a drifting clock yields 1 mismatch, stable inputs yield 0, and ten renders that read a random value yield 10.
 
 ## The code
 
@@ -45,32 +45,37 @@ RESULT: Date.now → 1 mismatch(es); stable → 0; random×10 → 10.
 
 ## Trade-offs
 
-See interview prompts and red flags — measure before adopting the heavier path.
+SSR improves first paint and crawlability but adds server cost, a TTFB dependency on data, and hydration CPU on the client, which can hurt INP on mid-tier phones. Static generation or incremental regeneration removes per-request server work for pages that rarely change. Streaming sends the shell early so LCP does not wait for the slowest data, and selective hydration lets interactive islands wake up before heavy ones.
 
 ## How it's done in production
 
-Patterns mirror browser APIs and common libraries; this chapter ships a falsifiable model, not a framework binding.
+- web.dev [Rendering on the Web](https://web.dev/articles/rendering-on-the-web) — SSR, static, streaming and client rendering compared
+- React [`hydrateRoot`](https://react.dev/reference/react-dom/client/hydrateRoot) — what React expects to match and what it does on a mismatch
+- React [`renderToPipeableStream`](https://react.dev/reference/react-dom/server/renderToPipeableStream) — streaming the shell, then Suspense boundaries
+- web.dev [Time to First Byte](https://web.dev/articles/ttfb) — the cost SSR adds before any HTML arrives
 
 ## Interview angle
 
-1. When do you SSR? *Follow-up:* When not?
-2. What is a hydration mismatch?
-3. Streaming SSR for LCP.
-4. Selective hydration.
-5. Auth-gated SSR caching pitfalls.
-6. Client-only libraries.
-7. SSG/ISR vs SSR.
-8. Measure TTFB vs hydration CPU.
+1. When do you server-render a page? *Hint:* When first paint, crawlability or link previews matter and the data is fast enough that TTFB does not erase the gain. *Follow-up:* When not?
+2. What is a hydration mismatch, and how does the demo produce one? *Hint:* The client render produces different HTML from the server, such as from Date.now or Math.random, which the demo counts as 1 and 10 mismatches. *Follow-up:* How would you fix the Date.now case?
+3. How does streaming SSR improve LCP? *Hint:* The server flushes the shell and fast regions first, so the browser can paint the LCP element before slow data finishes. *Follow-up:* What does the user see if the slow region fails?
+4. What is the mental model for selective or progressive hydration? *Hint:* Hydrate interactive islands in priority order, such as navigation before ads, so user input is handled sooner. *Follow-up:* What if the user clicks an island that has not hydrated yet?
+5. What are the caching pitfalls of auth-gated SSR? *Hint:* Personalised HTML must not be cached under a shared key, so vary on the session or render a static shell and fetch private data on the client. *Follow-up:* How would a CDN key include the auth state safely?
+6. How do you load client-only libraries in a server-rendered page? *Hint:* Load them dynamically after hydration or behind a client-only boundary, so the first client render matches the server. *Follow-up:* What layout shift does a late client-only widget cause?
+7. When do SSG or ISR beat SSR for product pages? *Hint:* When content changes rarely, a prebuilt or incrementally regenerated page serves from the edge with no per-request render. *Follow-up:* How do you revalidate when content changes?
+8. How do you weigh TTFB against hydration CPU on mid-tier phones? *Hint:* Measure server TTFB and client hydration time on a throttled mid-tier device and compare with a client-only baseline. *Follow-up:* Which metric moves first if hydration is too heavy?
 
 ## Red flags
 
-- Shipping the “obvious” approach without a metric from the demo
-- Ignoring the challenge APIs until production pages
+- Reading window, localStorage or the current time during the first client render without a guard
+- Choosing SSR for SEO without measuring TTFB and LCP against a client-only build
+- Caching auth-dependent HTML under a shared CDN key
+- Writing random or time-based values into server HTML
 
 ## Challenges
 
-1. Streaming SSR chunk order.
-2. Selective hydration priority.
+1. **`createStreamingHydration`** — accept chunks with `pushChunk`, and expose the in-order `flushed()` HTML and `chunkCount()`.
+2. **`createSelectiveHydration`** — `register(id, { priority })` islands and return the next one to hydrate from `next()`, lowest priority number first.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 26-ssr-hydration
@@ -78,5 +83,7 @@ npx vitest run --config vitest.challenges.config.ts 26-ssr-hydration
 
 ## Go further
 
-- Adjacent chapters in STUDY_PLAN weeks 6–8
-- Re-run the demo after changing one constant; predict first
+- Chapter 03 (critical rendering path) — what the browser does with the HTML it receives
+- Chapter 17 (code splitting) — the chunks the server and client must agree on
+- Chapter 24 (CSP and Trusted Types) — per-response nonces with SSR
+- Chapter 31 (React concurrent model) — Suspense boundaries and selective hydration
