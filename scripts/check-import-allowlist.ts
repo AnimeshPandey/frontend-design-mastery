@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const CHAPTER_EDGES: Record<string, string[]> = { "13": ["01", "08"] };
@@ -33,7 +33,7 @@ for (const owner of owners) {
         if (BANNED.test(spec)) problems.push(`${where}: framework import`);
         continue;
       }
-      const target = relative(ROOT, resolve(dirname(file), spec)).split("/");
+      const target = relative(ROOT, resolve(dirname(file), spec)).split(sep);
       const top = target[0]!;
       if (top === "lib" || (!isDesign && top === owner)) continue;
       if (isDesign) {
