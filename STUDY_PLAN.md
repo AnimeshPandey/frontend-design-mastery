@@ -2,7 +2,7 @@
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki (`flashcards/frontend-design-mastery.tsv`).
 
-**Daily budget:** 1–2 hours.
+**Daily budget:** 1–2 hours; mock and design days run 2–3 hours. A mock may cite chapters you have not reached yet as preview items; day 35 revisits them.
 
 ## Week 1 — Scheduling + HTTP mental model
 
@@ -50,7 +50,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 25 | [22 xss-safe-html](22-xss-safe-html/) |
 | 26 | [23 tokens-and-storage](23-tokens-and-storage/) |
 | 27 | [24 csp-and-trusted-types](24-csp-and-trusted-types/) |
-| 28 | Mocks [05](interviews/05-data-grid.md) + [08](interviews/08-chat-client.md); [Design 03](designs/03-data-grid/) |
+| 28 | Mock [05](interviews/05-data-grid.md); [Design 03](designs/03-data-grid/) |
 
 ## Week 5 — App architecture & realtime
 
@@ -61,7 +61,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 31 | [27 web-workers](27-web-workers/) |
 | 32 | [28 realtime-transport](28-realtime-transport/) |
 | 33 | Mock [06](interviews/06-live-dashboard.md) + [10](interviews/10-product-page.md) |
-| 34 | Mock [11](interviews/11-collaborative-comments.md) + [Design 04](designs/04-notifications/) |
+| 34 | Mocks [08](interviews/08-chat-client.md) + [11](interviews/11-collaborative-comments.md); [Design 04](designs/04-notifications/) |
 | 35 | Mocks [04](interviews/04-notifications.md), [07](interviews/07-checkout-form.md), [09](interviews/09-file-uploader.md); `npm run quiz -- --all` |
 
 ## Weeks 6–8 — Packs (Parts 7–12)

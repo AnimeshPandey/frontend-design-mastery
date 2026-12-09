@@ -6,8 +6,10 @@
 2. Chapter demos must be deterministic (inject clock / rng / fake network).
 3. README demo output must match `npx tsx <chapter>/demo.ts` — enforced by `npm run check:readme`.
 4. `challenges.test.ts` must **fail** on clean `main`.
-5. No React/Vue/Svelte in core chapters (see AGENTS.md for the React-pack exception).
+5. No React, Vue or Svelte anywhere. Chapters 29–31 model React behaviour in plain TypeScript.
 6. ~100–180 lines per implementation file when possible.
+7. Every chapter README meets the contract in `npm run check:contract`: the ten sections in order, eight interview questions each with a `*Hint:*` and a `*Follow-up:*`, at least four red flags, at least three primary-source links, and two challenges that name the functions their tests import.
+8. Chapters import only `lib/*` (and, for chapter 13, chapters 01 and 08); designs import chapters; nothing imports a design. Enforced by `npm run check:imports`.
 
 ## Chapter shape
 
@@ -30,5 +32,6 @@ Browser labs (`npm run labs`) are optional and must not become the only proof of
 - [ ] Falsifiable RESULT in the demo
 - [ ] README output synced
 - [ ] Unit tests pass; challenges still fail
-- [ ] Flashcards/quiz updated if interview Qs changed
+- [ ] Flashcards regenerated (`npm run flashcards`) and quiz updated if interview Qs changed
+- [ ] `npm run check:contract` and `npm run check:imports` pass
 - [ ] `npm run ci` green

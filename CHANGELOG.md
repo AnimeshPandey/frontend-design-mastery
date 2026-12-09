@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.0
+
+- Contract checker (`npm run check:contract`): every chapter README, the flashcards, the quiz and all 11 mocks are checked against the curriculum rules in CI.
+- Chapters 01–41 now each carry at least three primary-source links, at least four red flags, challenges that name their APIs, and eight interview questions with a hint and a follow-up. Chapters 25–41 got full problem, how-it-works and trade-off prose.
+- Flashcards are generated from those hints and follow-ups, in a single `flashcards/frontend-design-mastery.tsv`.
+- The quiz is 164 chapter-specific questions with correct answers spread evenly across the four slots.
+- All 11 mocks are full scripts with estimates, endpoints, component trees, deep dives that quote chapter demo numbers, accessibility and security notes.
+- Designs 01 and 04 compose the real chapters; design 04's rapid-toggle aborts are now real aborted requests.
+- Challenge guard fails when any single challenge file passes; import allowlist enforced in CI; chapter 26's demo uses the seeded RNG.
+
 ## v1.1.0
 
 - Banner and per-chapter diagrams for all 41 chapters and the 4 designs.
