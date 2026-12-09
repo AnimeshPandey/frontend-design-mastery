@@ -66,23 +66,28 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 - [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) HTTP Caching
 - Chrome DevTools Network: Size = “(disk cache)” / 304
 - CDNs and browsers both cache — HTML vs hashed assets differ
+- MDN [HTTP caching guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) — freshness, validation and heuristics
+- MDN [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) — every directive this chapter evaluates
+- web.dev [Prevent unnecessary network requests with the HTTP Cache](https://web.dev/articles/http-cache) — header recipes for assets and HTML
+- web.dev [Keeping things fresh with stale-while-revalidate](https://web.dev/articles/stale-while-revalidate) — the UX behind the first challenge
 
 ## Interview angle
 
-1. Explain max-age vs Expires vs ETag. *Follow-up:* What is a 304?
-2. When do you choose no-store vs no-cache?
-3. How does `Vary: Accept-Encoding` / Cookie break cache hit rate?
-4. Design cache headers for hashed JS (`app.abc123.js`) vs `index.html`.
-5. What is stale-while-revalidate UX-wise?
-6. How do CDNs and browser caches differ for HTML?
-7. How would a Service Worker change your header strategy? (high level)
-8. How do you debug “why didn’t it cache?” in DevTools?
+1. Explain max-age vs Expires vs ETag. *Hint:* max-age is a relative freshness lifetime that supersedes the absolute Expires date, and ETag is the validator used once freshness ends. *Follow-up:* What is a 304?
+2. When do you choose no-store vs no-cache? *Hint:* no-store forbids keeping any copy, for sensitive data, while no-cache allows storing but forces revalidation before each reuse. *Follow-up:* Which one fits an account page with personal data?
+3. How does `Vary: Accept-Encoding` / Cookie break cache hit rate? *Hint:* Each distinct value of a varied header creates its own cache entry, so Vary: Cookie fragments a shared cache per user. *Follow-up:* How would you keep personalisation from varying the whole page?
+4. Design cache headers for hashed JS (`app.abc123.js`) vs `index.html`. *Hint:* Hashed JS gets a long max-age with immutable because its URL changes per release, while index.html uses no-cache so it always revalidates. *Follow-up:* What goes wrong if index.html is cached for a day?
+5. What does stale-while-revalidate mean for the user experience? *Hint:* The user gets the cached copy instantly while a background request refreshes it for the next view. *Follow-up:* What does the user see if the background refresh fails?
+6. How do CDNs and browser caches differ for HTML? *Hint:* A CDN is shared across users and honours s-maxage and purges, while a browser cache is private and follows max-age. *Follow-up:* How do you purge HTML at the edge after a release?
+7. How would a Service Worker change your header strategy? (high level) *Hint:* A service worker can answer from its own cache whatever the headers say, so headers then govern the worker's own fetches and updates. *Follow-up:* Why must the service worker script itself avoid long caching?
+8. How do you debug “why didn’t it cache?” in DevTools? *Hint:* Read the response headers for Cache-Control, Vary and validators and check the Network size column for disk cache or 304. *Follow-up:* What does the DevTools disable-cache checkbox change?
 
 ## Red flags
 
 - `Cache-Control: no-store` on static hashed assets
 - No validators and short max-age on hot APIs without measuring
 - Ignoring `Vary` when personalizing responses
+- Giving index.html a long max-age so users keep pointing at old asset hashes
 
 ## Challenges
 

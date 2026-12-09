@@ -61,23 +61,27 @@ RESULT: processAll max span 10000 ms (0 yields); chunked max span 8 ms (1249 yie
 - [Long Tasks API](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming) / INP on web.dev
 - `scheduler.yield` (where available) and cooperative scheduling
 - Framework concurrent features are production notes — same underlying need to yield
+- web.dev [Interaction to Next Paint](https://web.dev/articles/inp) — the field metric long tasks degrade
+- web.dev [Optimize long tasks](https://web.dev/articles/optimize-long-tasks) — break up, yield, prioritise
+- MDN [`scheduler.yield()`](https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield) — the native yield this chapter models
 
 ## Interview angle
 
-1. Define a long task and why 50 ms matters. *Follow-up:* Relate to INP.
-2. How do you break a 200 ms loop without Workers?
-3. `requestIdleCallback` vs chunking with rAF — trade-offs?
-4. When should you move work to a Web Worker instead of yielding?
-5. How would you schedule “nice to have” work vs input handlers?
-6. What is cooperative multitasking in the browser?
-7. How do frameworks’ concurrent features relate to yielding? (conceptual)
-8. How do you test that chunking keeps frames available (model)?
+1. Define a long task and why 50 ms matters. *Hint:* A task that blocks the main thread for more than 50 ms; beyond that, input and paint wait long enough for users to feel lag. *Follow-up:* Relate to INP.
+2. How do you break a 200 ms loop without Workers? *Hint:* Process in chunks under a time budget and yield to the event loop between chunks so input and paint can run. *Follow-up:* How do you choose the time budget per chunk?
+3. `requestIdleCallback` vs chunking with rAF — trade-offs? *Hint:* Idle callbacks run only when the browser is idle and can be starved, while rAF chunks are frame-aligned and suit visual work. *Follow-up:* Which would you use to flush analytics beacons?
+4. When should you move work to a Web Worker instead of yielding? *Hint:* When the work is pure CPU, long, and does not need the DOM, a worker removes it from the main thread entirely. *Follow-up:* What does postMessage cost for a large payload?
+5. How would you schedule “nice to have” work vs input handlers? *Hint:* Run input handlers at user-blocking priority and push optional work to idle or background priority so it can be deferred. *Follow-up:* How does scheduler.postTask express those priorities?
+6. What is cooperative multitasking in the browser? *Hint:* Tasks must yield voluntarily because the main thread cannot be preempted, so every chunk has to be short. *Follow-up:* What happens when one task refuses to yield?
+7. How do frameworks’ concurrent features relate to yielding? (conceptual) *Hint:* They slice rendering work into small units and yield between them, the same chunk-and-yield idea applied to rendering. *Follow-up:* Does concurrent rendering remove the need for your own chunking?
+8. How do you test that chunking keeps frames available (model)? *Hint:* Run the model on a fake clock and assert the longest span between yields stays under budget while every item is processed once. *Follow-up:* Which demo number proves it, max span or yield count?
 
 ## Red flags
 
 - Multi‑MB `JSON.parse` on the main thread without worker/chunk
 - Sorting 100k rows in a click handler synchronously
 - Yielding so finely that overhead dominates (measure)
+- Treating a Web Worker as a free fix without counting the postMessage cost
 
 ## Challenges
 

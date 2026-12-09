@@ -66,23 +66,27 @@ RESULT: view="ab"; aborted 1; inFlight after abort=0.
 - [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) on `fetch`
 - TanStack Query / SWR cancellation patterns
 - Pair with chapter 01 debounce on the input side
+- MDN [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) — `abort()`, `timeout()` and `any()`
+- TanStack Query [query cancellation](https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation) — a production take on latest-wins
+- MDN [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) — how `fetch` consumes the signal
 
 ## Interview angle
 
-1. User types fast; responses return out of order — what breaks? *Follow-up:* Two fixes.
-2. Implement latest-wins without AbortController — what’s worse?
-3. When do you abort vs ignore?
-4. How do you dedupe identical in-flight GETs?
-5. How should retries interact with aborted signals?
-6. Race-safe optimistic update confirm — pitfalls?
-7. How do you test races with a fake clock/network?
-8. Where do races hide besides fetch (IndexedDB, postMessage)?
+1. User types fast; responses return out of order — what breaks? *Hint:* An older slow response can arrive last and overwrite the newer result, so the UI shows data for a query the user already replaced. *Follow-up:* Two fixes.
+2. Implement latest-wins without AbortController — what’s worse? *Hint:* Tag each request with a generation id and ignore stale responses; the network work still completes, wasting bandwidth and server load. *Follow-up:* How does the in-flight count differ between ignoring and aborting?
+3. When do you abort vs ignore? *Hint:* Abort when the request is expensive and its result is useless; ignore when you cannot cancel or still want to cache the response. *Follow-up:* Which would you choose for a mutation, and why?
+4. How do you dedupe identical in-flight GETs? *Hint:* Key requests by method and URL and share one promise among callers until it settles, then clear the entry. *Follow-up:* What happens to the shared request if one caller aborts?
+5. How should retries interact with aborted signals? *Hint:* Check signal.aborted before every retry and never retry after an abort, or you resurrect work the user cancelled. *Follow-up:* How do you keep retry backoff itself cancellable?
+6. Race-safe optimistic update confirm — pitfalls? *Hint:* A late confirm for an older mutation can overwrite newer state, so confirms must be matched by operation id and ordering. *Follow-up:* How does chapter 10's queue handle that?
+7. How do you test races with a fake clock/network? *Hint:* Script latencies so an early request resolves last, advance the fake clock and assert the view matches only the newest query. *Follow-up:* How do you assert that aborted requests release their in-flight slots?
+8. Where do races hide besides fetch (IndexedDB, postMessage)? *Hint:* Any async API with out-of-order completion, such as IndexedDB, postMessage replies and timers, needs the same ownership check. *Follow-up:* How would you version a postMessage reply to detect a stale answer?
 
 ## Red flags
 
 - Ignoring out-of-order fetch responses
 - Showing a spinner forever after abort
 - Retrying after the user navigated away / aborted
+- Treating AbortError as a failure and showing an error toast
 
 ## Challenges
 

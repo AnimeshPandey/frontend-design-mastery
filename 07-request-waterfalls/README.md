@@ -54,31 +54,36 @@ Parallelism needs care: thundering herds, browser connection limits, and backend
 
 ## How it's done in production
 
-- [web.dev: Avoid network waterfalls](https://web.dev/articles/rail)
+- [web.dev: RAIL performance model](https://web.dev/articles/rail)
 - HTTP/2 multiplexing helps but does not fix sequential `await`
 - Framework loaders (Remix, Next, TanStack Router) move fetches earlier — still measure
+- MDN [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) — parallel fetch with fail-fast
+- MDN [`Promise.allSettled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled) — partial-failure isolation, the second challenge
+- MDN [`rel=preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect) — warm a connection before the request exists
+- React docs [`Suspense`](https://react.dev/reference/react/Suspense) — how data libraries avoid hiding waterfalls in components
 
 ## Interview angle
 
-1. Sketch a waterfall from a bad effect chain. *Follow-up:* fix it.
-2. When is sequential fetch correct?
-3. How do you compute the critical path of a fetch DAG?
-4. Client vs BFF aggregation — trade-offs?
-5. Cap concurrency to 4 — why?
-6. Preload next-route data — how?
-7. How do waterfalls interact with SSR/TTFB?
-8. Quote a demo number in an interview answer.
+1. Sketch a waterfall from a bad effect chain. *Hint:* A parent effect fetches, the child mounts only after the data arrives and fetches its own data, so each step waits for the previous render. *Follow-up:* How does moving the fetches into the route loader change the timeline?
+2. When is sequential fetch correct? *Hint:* When a request genuinely needs the previous response, such as an id or token, so the dependency forces the order. *Follow-up:* How do you spot a dependency that is not real?
+3. How do you compute the critical path of a fetch DAG? *Hint:* Take the longest chain by summed latency along dependency edges; total time equals that chain, not the sum of all requests. *Follow-up:* In the demo, which chain makes the DAG take 400 ms?
+4. Client vs BFF aggregation — trade-offs? *Hint:* A BFF collapses round trips and hides fan-out from slow clients but adds a hop to own, while client aggregation is simpler but exposes latency. *Follow-up:* When would GraphQL be the aggregation layer instead?
+5. Cap concurrency to 4 — why? *Hint:* Browsers and servers throttle per-origin connections, so firing 50 requests just queues them and delays the important ones. *Follow-up:* How would you prioritise critical requests inside the pool?
+6. How do you preload data for the next route before the user clicks? *Hint:* Start the route's fetch on hover or intent, or in the route loader, and cache it so navigation reads an in-flight or finished request. *Follow-up:* What do you do when the user never navigates?
+7. How do waterfalls interact with SSR/TTFB? *Hint:* Server-side waterfalls add to TTFB because HTML cannot stream until data resolves, so parallel fetching matters even more. *Follow-up:* How does streaming SSR hide a slow dependency?
+8. Quote a demo number in an interview answer. *Hint:* Quote the scripted result, such as three 200 ms calls taking 600 ms sequentially but 200 ms in parallel, and state the assumption. *Follow-up:* How would that number change with a concurrency cap of 2?
 
 ## Red flags
 
 - `await` in a loop over independent resources
 - Waterfalls hidden inside child components mounting late
 - Ignoring connection limits when firing 50 parallel calls
+- Starting a fetch only after a component mounts instead of when the route is known
 
 ## Challenges
 
-1. **`fetchPool(urls, fetch, limit)`** — concurrency cap.
-2. **`fetchSettled`** — partial failure isolation (`fulfilled` / `rejected` per URL).
+1. **`fetchPool`** — `fetchPool(urls, fetch, limit)` runs the requests with at most `limit` in flight.
+2. **`fetchSettled`** — partial failure isolation, returning `fulfilled` or `rejected` for each URL.
 
 ## Go further
 
