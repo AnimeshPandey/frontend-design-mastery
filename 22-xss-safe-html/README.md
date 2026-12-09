@@ -6,6 +6,8 @@
 
 Untrusted strings assigned to `innerHTML` (or framework equivalents) become DOM XSS. A **text** sink stores data; an HTML sink parses markup and can run handlers/scripts. Measure with sink counters.
 
+Frameworks escape by default, but escape hatches such as dangerouslySetInnerHTML and URL attributes still reach the same sinks.
+
 ## How it works
 
 ![Diagram](../assets/22-xss-safe-html.svg)
@@ -13,6 +15,8 @@ Untrusted strings assigned to `innerHTML` (or framework equivalents) become DOM 
 - `renderText` → `textContentCalls`, never HTML sink.
 - `renderUnsafeHtml` → increments `executedScripts` for script/on*/javascript: payloads.
 - Trusted HTML is a separate, explicit path.
+
+The unsafe path models what the browser would do with markup: a script tag, an inline handler or a javascript: URL counts as an execution. The text path never builds markup, so its execution count stays at zero by construction.
 
 ## The code
 
@@ -52,22 +56,28 @@ RESULT: innerHTML execs=1; textContent execs=0.
 | Rich content | Not enough | Comments/markdown |
 | Mistakes | Rare | Easy to allow a dangerous tag |
 
+Escaping is the default for text, and sanitizing is only for content that must keep markup and must come from a maintained library with an allowlist. Even then, pair it with CSP so one missed tag is not a full compromise.
+
 ## How it's done in production
 
 - OWASP XSS Prevention
 - DOMPurify (production)
 - Trusted Types (chapter 24)
+- OWASP [Cross Site Scripting](https://owasp.org/www-community/attacks/xss/) — stored, reflected and DOM variants
+- OWASP [XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) — output encoding rules by context
+- [DOMPurify](https://github.com/cure53/DOMPurify) — the maintained sanitizer to use instead of a regex
+- MDN [`innerHTML` security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) — why `textContent` is the safe default
 
 ## Interview angle
 
-1. Show a DOM XSS and fix it. *Follow-up:* Framework escaping limits.
-2. Is innerHTML ever OK?
-3. Sanitize vs escape.
-4. Markdown-to-HTML risks.
-5. javascript: / data: in href.
-6. CSP as mitigation — not enough.
-7. Safe typeahead highlights.
-8. UGC HTML threat model.
+1. Show a DOM XSS and fix it. *Hint:* Assigning location.hash to innerHTML runs attacker markup; render it with textContent or a text node instead. *Follow-up:* Framework escaping limits.
+2. When, if ever, is innerHTML acceptable? *Hint:* Only for trusted, static or sanitized strings through an explicit, reviewed path, never for raw user input. *Follow-up:* Who reviews that path?
+3. What is the difference between sanitizing and escaping? *Hint:* Escaping turns markup into inert text, while sanitizing keeps allowed markup and strips the dangerous parts. *Follow-up:* Which one do you apply first, and when?
+4. What are the risks in a markdown-to-HTML pipeline? *Hint:* Markdown can embed raw HTML and link URLs, so render a safe subset and sanitize URLs and any HTML output. *Follow-up:* Where would you put the sanitizer in the pipeline?
+5. Why are javascript: and data: URLs dangerous in href attributes? *Hint:* They run script or load attacker-controlled documents when followed, so allow only http, https and mailto. *Follow-up:* What else could appear in a URL attribute?
+6. Why is CSP a mitigation and not a complete fix? *Hint:* CSP limits what injected script can do but does not remove the injection, and misconfigured policies are common. *Follow-up:* What does a nonce add?
+7. How do typeahead highlights stay safe from XSS? *Hint:* Return match ranges and build mark elements from text nodes, so user text never becomes markup. *Follow-up:* Why does escaping the query alone fall short?
+8. How do you threat-model user-generated HTML in comments? *Hint:* List sources, sinks and audience, then choose sanitization, CSP and Trusted Types layers for the highest-risk path. *Follow-up:* How do you handle stored XSS from old data?
 
 ## Red flags
 
@@ -78,8 +88,8 @@ RESULT: innerHTML execs=1; textContent execs=0.
 
 ## Challenges
 
-1. **`sanitizeUrl`** — block javascript:/data:.
-2. **`renderMarkdownSafe`** — subset without raw HTML.
+1. **`sanitizeUrl`** — block javascript: and data: schemes and return a safe URL.
+2. **`renderMarkdownSafe`** — render a markdown subset that never emits raw HTML.
 
 ## Go further
 

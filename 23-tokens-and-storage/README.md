@@ -14,6 +14,8 @@ Bearer tokens in `localStorage` are trivial to exfiltrate under XSS. **httpOnly*
 - `documentCookie()` omits httpOnly cookies.
 - `xssExfiltrate` shows what page JS can steal.
 
+The page's JavaScript can read `localStorage` and `document.cookie`, but the cookie jar hides entries flagged httpOnly from the second. The exfiltration helper returns exactly what an injected script could send to an attacker.
+
 ## The code
 
 - [`createBrowserStorage`](tokens-and-storage.ts)
@@ -53,22 +55,28 @@ RESULT: localStorage stolen=true; httpOnly stolen=false; document.cookie blocked
 | CSRF | Usually N/A for bearer | Must mitigate |
 | Mobile/WebView | Easy | Cookie rules vary |
 
+HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and tokens address. Neither option rescues an app that has XSS, because injected script can still act as the user, so storage choice is a damage limit and not a fix.
+
 ## How it's done in production
 
 - OWASP Session Management
 - RFC 6265bis / cookie prefixes
 - `Secure` + `SameSite`
+- OWASP [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) — cookie attributes and rotation
+- MDN [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) — `Secure`, `HttpOnly` and `SameSite` in practice
+- IETF [RFC 6265bis draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) — the current cookie spec, including `SameSite` and prefixes
+- OWASP [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) — double-submit and header checks
 
 ## Interview angle
 
-1. Where do you store session tokens? *Follow-up:* WebView.
-2. Why localStorage fails under XSS.
-3. CSRF with cookie sessions.
-4. SameSite=Lax vs Strict vs None.
-5. Refresh token rotation UX.
-6. Silent renew risks.
-7. Logout: what must clear?
-8. Realtime WS auth interaction.
+1. Where do you store session tokens, and why? *Hint:* Prefer a Secure, HttpOnly, SameSite cookie for the session, because page script cannot read it. *Follow-up:* What changes in a mobile WebView?
+2. Why do localStorage tokens fail under XSS? *Hint:* Any injected script can read localStorage and send the token away, as the demo shows with stolen true. *Follow-up:* Would a short-lived token change the answer?
+3. How do you defend a cookie-based session against CSRF? *Hint:* Combine SameSite cookies with an anti-CSRF token or a custom header check, and verify the Origin. *Follow-up:* Why is a CORS policy not a CSRF defence?
+4. How do SameSite Lax, Strict and None differ? *Hint:* Strict never sends cross-site, Lax sends on top-level navigations, and None sends everywhere but requires Secure. *Follow-up:* Which setting is the browser default today?
+5. How should refresh token rotation behave for the user? *Hint:* Issue a new refresh token on each use, invalidate the old one and treat reuse as theft, without logging users out on benign retries. *Follow-up:* What does the user see when a stolen token is detected?
+6. What are the risks of silent token renewal in an iframe? *Hint:* Third-party cookie blocking breaks it, and the embedded flow widens the attack surface and complicates CSP. *Follow-up:* What replaces iframe renewal?
+7. What must be cleared on logout? *Hint:* Server session, cookies, local and session storage, caches and any in-memory tokens, plus a server-side revoke. *Follow-up:* How do you log out other devices?
+8. How does cookie authentication interact with a realtime WebSocket? *Hint:* The handshake carries cookies, so check Origin and refresh auth before expiry, because a socket outlives the token. *Follow-up:* How do you re-authenticate without dropping the socket?
 
 ## Red flags
 
@@ -79,8 +87,8 @@ RESULT: localStorage stolen=true; httpOnly stolen=false; document.cookie blocked
 
 ## Challenges
 
-1. **`createRefreshRotator`** — rotate + invalidate.
-2. **`createCsrfGuard`** — double-submit vs cross-site.
+1. **`createRefreshRotator`** — rotate refresh tokens and invalidate the previous one.
+2. **`createCsrfGuard`** — compare double-submit tokens against cross-site requests.
 
 ## Go further
 

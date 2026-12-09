@@ -15,6 +15,8 @@ Custom modals that leave focus on the page behind them trap keyboard users in th
 - `close` restores the opener id.
 - `LiveRegion.announce` appends polite messages.
 
+Focus is stored as an id rather than a node, so the model stays framework-free. `close` restores the exact opener id saved on `open`, and the live region keeps an ordered log of what a screen reader would hear.
+
 ## The code
 
 - [`createFocusTrap`](accessible-patterns.ts)
@@ -61,22 +63,27 @@ RESULT: cycle cancel→confirm→close-x→cancel→close-x; restored=open-modal
 | Restore | Must save opener | Same |
 | Nested | Stack traps carefully | Harder |
 
+A trap alone does not hide the page behind it from assistive tech, so pair it with inert or aria-modal. Nested dialogs need a stack of traps and openers, otherwise closing the inner one drops focus to the page.
+
 ## How it's done in production
 
 - APG [Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 - ARIA live regions
 - `inert` attribute
+- MDN [ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) — polite, assertive, and when announcements are dropped
+- MDN [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) — native modal behaviour, focus handling and `inert` backdrop
+- MDN [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) — respecting motion settings in carousels and dialogs
 
 ## Interview angle
 
-1. Accessible modal. *Follow-up:* Nested popovers.
-2. Polite vs assertive live regions.
-3. Focus restore after close.
-4. Defend a custom widget vs APG.
-5. Reduced motion carousels.
-6. Contrast vs info-not-by-color.
-7. axe + keyboard — enough?
-8. Notifications + live regions.
+1. How would you build an accessible modal dialog? *Hint:* Use role dialog with aria-modal, move focus in, trap Tab, close on Escape and restore focus to the opener. *Follow-up:* Nested popovers.
+2. When do you use polite versus assertive live regions? *Hint:* Polite waits for the screen reader to finish and suits status updates, while assertive interrupts and is reserved for urgent errors. *Follow-up:* Which would you use for a form validation error?
+3. Why does focus restoration after close matter? *Hint:* Without it, keyboard and screen reader users are dropped at the top of the page and lose their place. *Follow-up:* How do you restore focus if the opener was removed?
+4. How do you defend a custom widget when an APG pattern exists? *Hint:* Start from the APG pattern and justify each deviation with a user need, keeping the same roles, states and keys. *Follow-up:* What would make you reject the APG pattern?
+5. How should reduced-motion preferences change a carousel? *Hint:* Respect prefers-reduced-motion by pausing auto-advance and removing slide animations while keeping controls reachable. *Follow-up:* What if the carousel carries essential content?
+6. How do you avoid conveying information by colour alone, and check contrast? *Hint:* Add text, icons or patterns to colour cues and verify at least 4.5:1 contrast for body text. *Follow-up:* Where does contrast fail most often in design systems?
+7. Are axe and a keyboard pass enough to call a dialog accessible? *Hint:* No; automated tools catch only part of the issues, so add a keyboard walkthrough and a screen reader pass. *Follow-up:* What would you add to a CI gate?
+8. How does a notifications panel use live regions? *Hint:* A polite region announces coalesced counts such as three unread notifications instead of every raw event. *Follow-up:* How do you stop announcement spam during a burst?
 
 ## Red flags
 
@@ -87,8 +94,8 @@ RESULT: cycle cancel→confirm→close-x→cancel→close-x; restored=open-modal
 
 ## Challenges
 
-1. **`createNestedFocusTrap`** — nested traps.
-2. **`createQueuedLiveRegion`** — assertive clears polite.
+1. **`createNestedFocusTrap`** — a stack of traps, so closing the inner dialog returns focus to the outer one.
+2. **`createQueuedLiveRegion`** — an assertive message clears the queued polite ones.
 
 ## Go further
 

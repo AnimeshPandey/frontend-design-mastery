@@ -14,6 +14,8 @@ XSS mitigations stack: escaping, sanitization, **CSP**, and **Trusted Types**. A
 - Nonce allowlist for inline.
 - `createTtHtmlSink(true)` rejects strings; accepts `TrustedHTML`.
 
+A policy is parsed into directives, and each script attempt is checked against `script-src` as inline, external or `eval`. A nonce on the policy allows a matching inline script, and a Trusted Types sink throws when it receives a plain string.
+
 ## The code
 
 - [`evaluateScript`](csp-and-trusted-types.ts)
@@ -58,22 +60,28 @@ RESULT: inline blocked=true; string sink rejected=true; TrustedHTML assigns=1.
 | Breakage | Can brick the app | Safe to deploy first |
 | TT | Hard fails bad sinks | Adopt gradually |
 
+Enforcing CSP can break pages that rely on inline code, so ship report-only first and read the reports. Trusted Types adds a second gate at the sink, but adopting it means every HTML assignment needs a policy.
+
 ## How it's done in production
 
 - MDN Content Security Policy
 - W3C Trusted Types
 - Nonce pipelines with SSR (ch 26)
+- MDN [Content Security Policy guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) — directives, nonces and hashes
+- W3C [Trusted Types](https://www.w3.org/TR/trusted-types/) — the sink-guarding spec this chapter models
+- web.dev [Mitigate XSS with a strict CSP](https://web.dev/articles/strict-csp) — nonce-based policy with `strict-dynamic`
+- MDN [`Content-Security-Policy-Report-Only`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only) — roll out without breaking pages
 
 ## Interview angle
 
-1. Draft a strict CSP for a SPA. *Follow-up:* Third parties.
-2. Nonce vs hash for inline.
-3. What TT solves beyond CSP?
-4. Report-only first — what do you look for?
-5. Classic CSP bypasses (awareness).
-6. SSR/hydration nonces.
-7. Enforcement vs breakage.
-8. Measure XSS blocked in prod.
+1. How would you draft a strict CSP for a single-page app? *Hint:* Use a nonce-based script-src with strict-dynamic, no unsafe-inline, object-src none and base-uri none, and test it in report-only first. *Follow-up:* Third parties.
+2. When do you choose a nonce over a hash for inline scripts? *Hint:* Nonces suit dynamic server-rendered pages with a fresh value per response, while hashes suit static inline blocks that never change. *Follow-up:* What breaks nonces on a CDN-cached page?
+3. What problem does Trusted Types solve beyond CSP? *Hint:* Trusted Types guards the DOM sinks themselves, so injected strings that never touch a script URL still cannot reach innerHTML. *Follow-up:* What does a Trusted Types policy actually do?
+4. What do you look for when you deploy CSP in report-only mode first? *Hint:* Look for legitimate inline code, third-party scripts and extensions that would break, and tune the policy until reports go quiet. *Follow-up:* How long do you leave report-only on?
+5. Which classic CSP bypasses should you know about? *Hint:* Allowlisted JSONP endpoints, open redirects, user-uploaded scripts on allowed origins and base tag injection. *Follow-up:* Which of these does strict-dynamic address?
+6. How do SSR and hydration affect CSP nonces? *Hint:* Each response needs a fresh nonce, and cached HTML or streamed chunks must carry the matching value. *Follow-up:* What happens to a streamed chunk without a nonce?
+7. How do you weigh enforcement against breakage risk? *Hint:* Run report-only, fix violations, then enforce progressively per route, keeping an easy rollback. *Follow-up:* What is your rollback if enforcement breaks checkout?
+8. How do you measure the XSS attempts CSP blocks in production? *Hint:* Collect report-to or report-uri violations, group them by directive and blocked URI, and separate extension noise from real attacks. *Follow-up:* How do you stop reports from becoming a DoS vector?
 
 ## Red flags
 
@@ -84,8 +92,8 @@ RESULT: inline blocked=true; string sink rejected=true; TrustedHTML assigns=1.
 
 ## Challenges
 
-1. **`createNoncePipeline`** — per-request nonces.
-2. **`createCspMode`** — report-only vs enforce metrics.
+1. **`createNoncePipeline`** — a fresh nonce per request, attached to allowed inline scripts.
+2. **`createCspMode`** — report-only versus enforce, with violation metrics.
 
 ## Go further
 
