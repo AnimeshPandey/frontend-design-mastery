@@ -101,7 +101,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 11 mocks: [interviews/](interviews/). Quiz: `npm run quiz` (164 MCQs). Flashcards: [flashcards/cards.tsv](flashcards/cards.tsv) (328). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 11 mocks: [interviews/](interviews/). Quiz: `npm run quiz` (164 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (328). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 

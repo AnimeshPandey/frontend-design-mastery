@@ -1,5 +1,5 @@
 /**
- * Regenerates flashcards/cards.tsv from chapter Interview angle sections.
+ * Regenerates flashcards/frontend-design-mastery.tsv from chapter Interview angle sections.
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
@@ -46,5 +46,5 @@ for (const name of chapters) {
 }
 
 mkdirSync(resolve(root, "flashcards"), { recursive: true });
-writeFileSync(resolve(root, "flashcards/cards.tsv"), rows.join("\n") + "\n");
+writeFileSync(resolve(root, "flashcards/frontend-design-mastery.tsv"), rows.join("\n") + "\n");
 console.log(`Wrote ${rows.length - 1} flashcards.`);

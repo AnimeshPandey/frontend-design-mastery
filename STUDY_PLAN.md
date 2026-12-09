@@ -1,6 +1,6 @@
 # Study plan (v1.0 — ~8 weeks)
 
-Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki (`flashcards/cards.tsv`).
+Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki (`flashcards/frontend-design-mastery.tsv`).
 
 **Daily budget:** 1–2 hours.
 

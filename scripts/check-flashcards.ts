@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const chapters = readdirSync(root).filter((n) => /^\d{2}-/.test(n));
 const expected = chapters.length * 8;
-const tsv = readFileSync(resolve(root, "flashcards/cards.tsv"), "utf8");
+const tsv = readFileSync(resolve(root, "flashcards/frontend-design-mastery.tsv"), "utf8");
 const rows = tsv
   .trim()
   .split(/\r?\n/)
