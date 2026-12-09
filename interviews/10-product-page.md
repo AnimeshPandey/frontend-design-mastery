@@ -1,89 +1,85 @@
-# Interview 10 · Design e-commerce product page
+# Interview 10 · Design an e-commerce product page
 
 > 45-minute frontend system design mock. Chapters: 06, 07, 17, 18, 20, 26.
 
-
 ## Time box
 
-| Step | Minutes |
-|------|---------|
-| Clarify | 5 |
-| Estimate (client cost) | 5 |
-| API & client model | 5 |
-| Component tree | 10 |
-| Deep dives | 15 |
-| Wrap | 5 |
+| Step | Minutes | Must show |
+|------|---------|-----------|
+| Clarify | 5 | SEO, variants, reviews, device class, personalization |
+| Estimate | 5 | TTFB, LCP image, request waterfall, cache strategy |
+| API and client model | 5 | Product JSON, reviews cursor, inventory |
+| Component tree | 10 | Server page, gallery, variant form, hydrated islands |
+| Deep dives | 15 | Rendering, LCP, deferral, caching, field metrics |
+| Wrap | 5 | Hydration risks, layout stability, metrics |
 
 ## Clarifying questions
 
-1. SEO critical?
-2. Variants?
-3. Reviews?
-4. Mid-tier mobile?
-5. SSR?
-6. Personalization?
-7. Inventory realtime?
-8. A/B?
+1. How important is SEO? → Critical: product pages are the landing pages from search.
+2. What varies per user? → Price and stock by region and a signed-in discount; everything else is shared.
+3. What are variants? → Size and colour pickers that change the image, price and availability.
+4. How are reviews shown? → A summary at the top and a paginated list below the fold.
+5. Which devices? → Mid-tier mobile on 4G is the budget device.
+6. How fresh is stock? → Within a minute, but the page need not be rebuilt for it.
+7. Is the gallery interactive? → Swipe and zoom on the main image.
+8. What about third-party scripts? → Analytics and a reviews widget, both non-critical.
+9. Is the cart on the page? → An add-to-cart island that must work as early as possible.
 
-### Sample assumptions
+## Client-cost estimate
 
-- SEO critical? → assume a concrete answer before estimating
-- Variants? → assume a concrete answer before estimating
-- Reviews? → assume a concrete answer before estimating
-- Mid-tier mobile? → assume a concrete answer before estimating
+- **Rendering:** a server-rendered page puts the title, price and hero image in the first HTML, so LCP does not wait for client JavaScript.
+- **LCP:** the hero image is the LCP element, so it must not be lazy-loaded and needs high fetch priority and reserved dimensions.
+- **Requests:** the critical JSON should be one request, because three sequential 200 ms calls would add 600 ms before anything renders.
+- **JavaScript:** the first load carries only the gallery and add-to-cart code, with reviews and recommendations deferred.
 
-## Client-cost estimate (example)
+## API and client model
 
-Say assumptions out loud: DOM budget for visible rows, requests/min after debounce, main-thread >50ms is a long task, memory for unbounded caches.
-
-Work a sketch: viewport rows × nodes/row; keystroke rate × debounce; media weight.
-
-## API & client model
-
-Sketch endpoints + normalized entities + cache keys. Prefer ids in lists, entities in a store ([09-normalized-cache](../09-normalized-cache/)).
+- `GET /products/:id` returns title, variants, media and price for the default region, cacheable at the edge.
+- `GET /products/:id/reviews?cursor=` returns a page of reviews and the rating summary.
+- `GET /products/:id/inventory?variant=` returns stock and personalised price, fetched on the client after hydration.
+- Client state: the selected variant in the URL, an entity store for variants, a reviews list by cursor and an optimistic cart.
 
 ## Component tree
 
+```text
+ProductPage (server-rendered, streamed)
+  Gallery (hero image first, reserved box)
+  VariantForm (island: hydrates early)
+  AddToCart (island)
+  ReviewsSection (lazy chunk, loads when near the viewport)
+  Recommendations (deferred, no layout shift)
 ```
-Route
-  Shell
-    PrimarySurface
-      VirtualWindow / Form / Stream
-    LiveRegion / FocusTrap as needed
-```
-
-Wire data flow arrows verbally: user event → optimistic state → network → confirm/rollback.
 
 ## Deep dives
 
-- [26-ssr-hydration](../26-ssr-hydration/) — run the demo and cite the RESULT number
-- [18-images-and-cls](../18-images-and-cls/) — run the demo and cite the RESULT number
-- [07-request-waterfalls](../07-request-waterfalls/) — run the demo and cite the RESULT number
-- [17-code-splitting](../17-code-splitting/) — run the demo and cite the RESULT number
+- [26 SSR and hydration](../26-ssr-hydration/) — a drifting clock gives 1 mismatch, stable inputs give 0 and ten random renders give 10, so randomised recommendations must not be rendered into server HTML.
+- [18 images and CLS](../18-images-and-cls/) — an unsized image scores a CLS of 1.0000 and a reserved box scores 0.0000, so the gallery and the reviews insertion reserve their space.
+- [17 code splitting](../17-code-splitting/) — the initial download is 60 B with lazy routes excluded, a cold load waits 8 ms and a preloaded one waits 0 ms, so reviews are a lazy chunk preloaded when the section nears the viewport.
+- [06 HTTP cache headers](../06-http-cache-headers/) — at t=30 s a max-age=60 response is a HIT with no network and at t=90 s it revalidates, so the HTML gets a short shared cache while personalised data is fetched separately.
+- [07 request waterfalls](../07-request-waterfalls/) — sequential steps cost 600 ms against 200 ms in parallel, so product, reviews summary and inventory are requested together, not one after another.
+- [20 web vitals](../20-web-vitals/) — the demo's LCP is hero-img at 900 ms and a long task lifts INP from 40 ms to 260 ms, so field data per template decides whether the page is healthy.
 
-## Strong answer outline
+## Accessibility and security
 
-SSR + hydration; LCP image reserved; defer reviews chunk; avoid hydration mismatch.
-
-Practice aloud in 2 minutes before the deep dives.
+Give every image meaningful alt text, make the variant pickers a labelled radio group, keep the gallery operable by keyboard, and announce price and stock changes politely. Reviews are user-generated, so render them as text and sanitise any rich content. Do not put personalised data in shared HTML, and send a CSP that restricts third-party scripts.
 
 ## Wrap
 
-Bottlenecks, a11y (focus, announcements), security (XSS, tokens), metrics (LCP/INP/CLS). Name what you would measure first in production.
+Watch hydration cost on mid-tier phones, because SSR trades TTFB and CPU for faster first paint. Reserve space for late content such as reviews and recommendations to keep CLS at 0, and defer third-party scripts. Track LCP, CLS, INP and TTFB per template, plus conversion by device.
 
 ## Red flags
 
-- Skipping AbortController / latest-wins
-- Mounting huge lists without virtualization
-- Debouncing irreversible actions
-- Tokens in localStorage
-- Ignoring CLS from unsized media
-- await-in-loop waterfalls without justification
+- A client-only product page for a page that must rank
+- Hydration mismatches from random or time-based recommendations
+- Layout shift when reviews or ads insert above content
+- Lazy-loading the LCP image
+- Caching personalised HTML under a shared key
 
 ## Follow-ups
 
-1. What breaks on a low-end Android phone?
-2. How do you test races with a fake clock?
-3. Where does SSR change the design?
-4. What is the losing alternative you rejected?
-5. Which demo number would you cite under pressure?
+1. How do you keep price correct when the cached HTML is minutes old?
+2. When would static generation with revalidation beat per-request SSR?
+3. How do you make the variant picker work before hydration finishes?
+4. What do you do about a third-party reviews widget that blocks the main thread?
+5. How would you roll out a new template safely?
+6. What would you measure to prove the page is fast for real users?

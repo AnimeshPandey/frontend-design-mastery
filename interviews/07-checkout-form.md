@@ -1,89 +1,86 @@
-# Interview 07 · Design multi-step checkout UI
+# Interview 07 · Design a multi-step checkout
 
 > 45-minute frontend system design mock. Chapters: 08, 10, 15, 21, 23, 25.
 
-
 ## Time box
 
-| Step | Minutes |
-|------|---------|
-| Clarify | 5 |
-| Estimate (client cost) | 5 |
-| API & client model | 5 |
-| Component tree | 10 |
-| Deep dives | 15 |
-| Wrap | 5 |
+| Step | Minutes | Must show |
+|------|---------|-----------|
+| Clarify | 5 | Steps, guest checkout, payment provider, device class |
+| Estimate | 5 | Step transitions, request count, payment idempotency |
+| API and client model | 5 | Cart, address, session, confirm |
+| Component tree | 10 | Stepper, forms, review, pay button, focus per step |
+| Deep dives | 15 | Pessimistic pay, in-step undo, session security, error announcements, timeout races |
+| Wrap | 5 | Cart persistence, failure recovery, metrics |
 
 ## Clarifying questions
 
-1. Guest checkout?
-2. Payment iframe?
-3. Mobile web?
-4. Cart persistence?
-5. Address autocomplete?
-6. Taxes?
-7. A11y errors?
-8. SEO?
+1. How many steps? → Three: shipping address, delivery and payment, then review.
+2. Is guest checkout allowed? → Yes, with an optional account created afterwards.
+3. How are cards captured? → By the payment provider's hosted fields in an iframe; card numbers never reach our DOM.
+4. Which devices? → Mobile web first, so touch targets and the on-screen keyboard matter.
+5. Single-page or multi-page steps? → A single-page flow with real URLs per step so Back works.
+6. What happens on refresh? → The cart and entered address survive; card fields do not.
+7. What must never happen? → A double charge, or a charge with no confirmation shown.
+8. How are errors shown? → Inline per field, plus a summary that is announced to screen readers.
+9. Which regions? → Several countries, so address fields and validation vary.
 
-### Sample assumptions
+## Client-cost estimate
 
-- Guest checkout? → assume a concrete answer before estimating
-- Payment iframe? → assume a concrete answer before estimating
-- Mobile web? → assume a concrete answer before estimating
-- Cart persistence? → assume a concrete answer before estimating
+- **Steps:** 3 steps are about 3 route transitions, with the cart and totals recomputed on every change.
+- **Network:** about 6 to 8 requests in total: cart, address validation, shipping options, session creation and confirmation.
+- **Payment:** one confirm call per attempt, always with an idempotency key so a retry cannot charge twice.
+- **DOM:** forms of under 50 fields, so there is no virtualization problem; the risk is correctness and accessibility.
 
-## Client-cost estimate (example)
+## API and client model
 
-Say assumptions out loud: DOM budget for visible rows, requests/min after debounce, main-thread >50ms is a long task, memory for unbounded caches.
-
-Work a sketch: viewport rows × nodes/row; keystroke rate × debounce; media weight.
-
-## API & client model
-
-Sketch endpoints + normalized entities + cache keys. Prefer ids in lists, entities in a store ([09-normalized-cache](../09-normalized-cache/)).
+- `GET /cart` returns line items, totals and shipping options for the session.
+- `POST /checkout/session` creates a payment session and returns the provider token plus an idempotency key.
+- `POST /checkout/confirm` finalises the order with `{ sessionId, idempotencyKey }` and is safe to retry.
+- Client state: a form draft persisted per step, the cart entity, a single `payStatus` of idle, pending, succeeded or failed, and a dirty flag for the navigation blocker.
 
 ## Component tree
 
+```text
+CheckoutRoute (/checkout/shipping | /delivery | /review)
+  Stepper (aria-current on the active step)
+  StepForm (inline errors, error summary region)
+  PaymentFrame (provider iframe)
+  ReviewSummary
+  PayButton (disabled while pending, never debounced)
+FocusManager (moves focus to the step heading on change)
 ```
-Route
-  Shell
-    PrimarySurface
-      VirtualWindow / Form / Stream
-    LiveRegion / FocusTrap as needed
-```
-
-Wire data flow arrows verbally: user event → optimistic state → network → confirm/rollback.
 
 ## Deep dives
 
-- [10-optimistic-ui](../10-optimistic-ui/) — run the demo and cite the RESULT number
-- [23-tokens-and-storage](../23-tokens-and-storage/) — run the demo and cite the RESULT number
-- [25-client-routing](../25-client-routing/) — run the demo and cite the RESULT number
-- [21-accessible-patterns](../21-accessible-patterns/) — run the demo and cite the RESULT number
+- [10 optimistic UI](../10-optimistic-ui/) — an optimistic flow paints at 0 ms and a pessimistic one at 200 ms, and payment is the case where you wait: show a pending state and confirm only when the server does.
+- [15 undo and redo](../15-undo-redo/) — coalesced typing gives an undo depth of 1 and 100 edits undo and redo to the same state, so address edits within a step can be undone without a server call.
+- [25 client routing](../25-client-routing/) — 50 scroll restores and 1 blocked navigation show a dirty-form blocker, so leaving a half-filled step asks before discarding it.
+- [21 accessible patterns](../21-accessible-patterns/) — a polite live region recorded 2 announcements in the scripted flow, so validation summaries are announced and focus moves to the first error.
+- [08 abort, races and stale results](../08-abort-races-and-stale/) — 1 request is aborted and 0 remain in flight, so a timed-out confirm cannot later overwrite a newer retry.
+- [23 tokens and storage](../23-tokens-and-storage/) — an XSS payload reads the localStorage token but cannot read an HttpOnly cookie, so the session lives in a Secure, HttpOnly, SameSite cookie with a CSRF token on the confirm call.
 
-## Strong answer outline
+## Accessibility and security
 
-Pessimistic pay; dirty navigation blocker; httpOnly session; announce errors; no debounced Pay.
-
-Practice aloud in 2 minutes before the deep dives.
+Move focus to the new step's heading and announce the step change, tie each error to its field with `aria-describedby`, and never rely on colour alone. Keep card data inside the provider's iframe so it never touches our DOM or logs, send CSRF tokens on state-changing calls, and make confirm idempotent on the server as well: client-side protection alone is not enough.
 
 ## Wrap
 
-Bottlenecks, a11y (focus, announcements), security (XSS, tokens), metrics (LCP/INP/CLS). Name what you would measure first in production.
+Persist the draft but never card fields, keep the pay button disabled while a request is pending, and offer a clear recovery path when confirm times out: look up the order by idempotency key before asking the user to retry. Track step drop-off, validation error rate, payment failure rate and time to confirm.
 
 ## Red flags
 
-- Skipping AbortController / latest-wins
-- Mounting huge lists without virtualization
-- Debouncing irreversible actions
-- Tokens in localStorage
-- Ignoring CLS from unsized media
-- await-in-loop waterfalls without justification
+- A debounced Pay button
+- Session or payment tokens in localStorage
+- Losing the cart or address on refresh
+- Retrying a payment without an idempotency key
+- Errors that are shown visually but never announced
 
 ## Follow-ups
 
-1. What breaks on a low-end Android phone?
-2. How do you test races with a fake clock?
-3. Where does SSR change the design?
-4. What is the losing alternative you rejected?
-5. Which demo number would you cite under pressure?
+1. What do you show when confirm times out and you do not know whether it succeeded?
+2. How do you handle a price change between review and pay?
+3. How would you support 3-D Secure redirects without losing state?
+4. What changes for guest versus signed-in checkout?
+5. How would you validate addresses without blocking typing?
+6. How do you test the double-click case?

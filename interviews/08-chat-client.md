@@ -1,89 +1,86 @@
-# Interview 08 · Design chat client UI
+# Interview 08 · Design a chat client
 
-> 45-minute frontend system design mock. Chapters: 08, 09, 10, 12, 14, 21, 28.
-
+> 45-minute frontend system design mock. Chapters: 08, 09, 10, 12, 14, 21, 28, 33 (optional).
 
 ## Time box
 
-| Step | Minutes |
-|------|---------|
-| Clarify | 5 |
-| Estimate (client cost) | 5 |
-| API & client model | 5 |
-| Component tree | 10 |
-| Deep dives | 15 |
-| Wrap | 5 |
+| Step | Minutes | Must show |
+|------|---------|-----------|
+| Clarify | 5 | Rooms, receipts, media, offline, presence |
+| Estimate | 5 | History size, message rate, reconnect cost |
+| API and client model | 5 | History cursor, send, stream, presence |
+| Component tree | 10 | Virtualized messages, composer, connection banner |
+| Deep dives | 15 | Ordering and gap fill, history scroll, optimistic send, composer accessibility, offline outbox |
+| Wrap | 5 | Failure UI, metrics |
 
 ## Clarifying questions
 
-1. 1:1 + groups?
-2. Receipts?
-3. Image paste?
-4. Offline compose?
-5. E2E crypto?
-6. Moderation?
-7. Presence?
-8. Search history?
+1. Which conversations exist? → One-to-one chats and groups of up to 200 people.
+2. Are there read receipts? → Delivered and read states per message, aggregated for groups.
+3. Can users paste images? → Yes, uploaded in the background with a placeholder bubble.
+4. Does it work offline? → Users can compose offline and sends sync later.
+5. How is presence shown? → An online dot and a typing indicator, with a short TTL.
+6. How long is history? → Years, loaded by cursor in both directions.
+7. How fast is a busy room? → Up to about 5 messages per second in a large group.
+8. What about encryption? → End-to-end is out of scope here, but the client must not log message bodies.
+9. Which clients? → Desktop and mobile web, one session per tab.
 
-### Sample assumptions
+## Client-cost estimate
 
-- 1:1 + groups? → assume a concrete answer before estimating
-- Receipts? → assume a concrete answer before estimating
-- Image paste? → assume a concrete answer before estimating
-- Offline compose? → assume a concrete answer before estimating
+- **History:** thousands of messages per room, so the list is virtualized and loaded bidirectionally by cursor.
+- **Stream:** about 5 messages per second is cheap to apply if each is an id-keyed entity update, and expensive if each re-renders the whole list.
+- **Reconnects:** a mobile client drops often, and an instant reconnect on every drop would hammer the gateway, so backoff with jitter is required.
+- **Memory:** cap loaded pages per room and evict the far end.
 
-## Client-cost estimate (example)
+## API and client model
 
-Say assumptions out loud: DOM budget for visible rows, requests/min after debounce, main-thread >50ms is a long task, memory for unbounded caches.
-
-Work a sketch: viewport rows × nodes/row; keystroke rate × debounce; media weight.
-
-## API & client model
-
-Sketch endpoints + normalized entities + cache keys. Prefer ids in lists, entities in a store ([09-normalized-cache](../09-normalized-cache/)).
+- `GET /rooms/:id/messages?before=` returns a page of messages older than a cursor, and `after=` returns newer ones.
+- `POST /rooms/:id/messages` sends `{ clientId, text }`, with the client id acting as an idempotency key.
+- The WebSocket stream carries `message`, `receipt` and `presence` events with monotonically increasing ids.
+- Client state: messages as entities by id, per-room id lists, a pending map keyed by `clientId`, the last applied event id and the outbox.
 
 ## Component tree
 
+```text
+ChatRoute
+  ConnectionBanner (connecting, offline, stale)
+  MessageVirtualList (bidirectional window, jump to latest)
+    MessageBubble (status: sending, sent, failed)
+  Composer (textarea, send, attachment)
+  PresenceBar
+StreamClient (backoff + jitter, Last-Event-ID) -> EntityStore -> OptimisticQueue
 ```
-Route
-  Shell
-    PrimarySurface
-      VirtualWindow / Form / Stream
-    LiveRegion / FocusTrap as needed
-```
-
-Wire data flow arrows verbally: user event → optimistic state → network → confirm/rollback.
 
 ## Deep dives
 
-- [28-realtime-transport](../28-realtime-transport/) — run the demo and cite the RESULT number
-- [12-infinite-scroll](../12-infinite-scroll/) — run the demo and cite the RESULT number
-- [10-optimistic-ui](../10-optimistic-ui/) — run the demo and cite the RESULT number
-- [09-normalized-cache](../09-normalized-cache/) — run the demo and cite the RESULT number
+- [28 realtime transport](../28-realtime-transport/) — 20 drops cost 20 opens without backoff against 4 with it, and a replay delivered the 2 missed events, so ordering and gap fill come from event ids.
+- [12 infinite scroll](../12-infinite-scroll/) — rapid triggers produce 3 fetches and 6 items with no duplicate pages, so loading older history is locked and keyed, with a jump-to-latest control for the other direction.
+- [10 optimistic UI](../10-optimistic-ui/) — an optimistic send paints at 0 ms against 200 ms pessimistically, so the bubble appears instantly with a sending state and flips to sent or failed.
+- [14 selection and focus](../14-selection-and-focus/) — one tabIndex of 0 and an active index of 0 give a single tab stop, so the composer and message list are navigable without trapping focus.
+- [33 offline sync and conflicts](../33-offline-sync-conflicts/) — 9 of 10 queued writes apply and 1 conflicts on replay, and a second replay applies none, so sends made offline survive reload and are never duplicated.
+- [09 normalized cache](../09-normalized-cache/) — 1 updateEntity updates every view that shows an entity, so a receipt change updates the bubble and the room preview together.
 
-## Strong answer outline
+## Accessibility and security
 
-WS ordering + gap fill; infinite history; optimistic send; composer a11y.
-
-Practice aloud in 2 minutes before the deep dives.
+Announce new messages through a polite live region without interrupting typing, expose each message's sender and time, keep focus in the composer after sending, and make the status of a failed message reachable by keyboard. Messages are untrusted text: render them as text, sanitise link previews, and show external URLs with their real host. Authenticate the socket, refresh the token before it expires, and avoid putting message bodies in logs or analytics.
 
 ## Wrap
 
-Bottlenecks, a11y (focus, announcements), security (XSS, tokens), metrics (LCP/INP/CLS). Name what you would measure first in production.
+Show a connection banner rather than silent failure, mark messages as failed with a retry action, and keep the outbox in persistent storage. Track send latency, delivery success, reconnect rate, gap-fill volume and message render time in large rooms.
 
 ## Red flags
 
-- Skipping AbortController / latest-wins
-- Mounting huge lists without virtualization
-- Debouncing irreversible actions
-- Tokens in localStorage
-- Ignoring CLS from unsized media
-- await-in-loop waterfalls without justification
+- Using timestamps as the only ordering key
+- Reconnecting immediately on every drop
+- No pending or failed state for sent messages
+- Mounting the whole history in the DOM
+- Retrying sends without a client id, so messages duplicate
 
 ## Follow-ups
 
-1. What breaks on a low-end Android phone?
-2. How do you test races with a fake clock?
-3. Where does SSR change the design?
-4. What is the losing alternative you rejected?
-5. Which demo number would you cite under pressure?
+1. How do you order messages when two clients send at the same moment?
+2. What happens to the scroll position when older history prepends?
+3. How would you show read receipts in a group of 200?
+4. How do you keep several tabs from each holding a socket?
+5. What do you do when the server cannot replay from your last event id?
+6. How would you test the reconnect storm?
