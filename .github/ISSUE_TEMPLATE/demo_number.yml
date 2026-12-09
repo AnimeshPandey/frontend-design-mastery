@@ -1,0 +1,28 @@
+name: Demo number looks wrong
+description: Report a mismatched or unrealistic demo RESULT
+title: "[demo] "
+labels: ["bug"]
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter folder
+      placeholder: 01-debounce-throttle
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you got (paste demo output)
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS + Node version
