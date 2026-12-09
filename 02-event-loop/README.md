@@ -65,23 +65,26 @@ RESULT: classic order: sync → promise-then → timeout-0.
 - HTML Living Standard [event loop](https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model)
 - Jake Archibald [In the loop](https://www.youtube.com/watch?v=cCOL7MC8GrY)
 - Chrome Performance panel: Long Tasks sit on the main-thread task track
+- MDN [The event loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) — the JavaScript-side model this chapter simulates
+- MDN [Using microtasks](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide) — when `queueMicrotask` beats a timer
 
 ## Interview angle
 
-1. In what order do `setTimeout(0)`, `Promise.then`, and sync code run? *Follow-up:* Where does `queueMicrotask` fit?
-2. Why can a tight Promise chain starve rendering?
-3. What is a “rendering opportunity” in the HTML event loop?
-4. How does `async/await` map onto microtasks?
-5. Why is `setTimeout(fn, 0)` not “next frame”?
-6. How would you explain jank from a long sync `JSON.parse` using the event loop model?
-7. What happens if a microtask schedules another microtask forever?
-8. How do browsers decide when to paint relative to tasks?
+1. In what order do `setTimeout(0)`, `Promise.then`, and sync code run? *Hint:* Sync code finishes first, then every microtask drains, then the next timer task runs; setTimeout(0) is a macrotask. *Follow-up:* Where does `queueMicrotask` fit?
+2. Why can a tight Promise chain starve rendering? *Hint:* The engine drains the whole microtask queue before it may render, so a chain that keeps enqueueing never yields a frame. *Follow-up:* How would you break the chain so a paint can get through?
+3. What is a “rendering opportunity” in the HTML event loop? *Hint:* A point between tasks where the browser may update rendering; it is not guaranteed after every single task. *Follow-up:* Which callbacks run inside that rendering step?
+4. How does `async/await` map onto microtasks? *Hint:* Each await schedules its continuation as a promise reaction, so the code after await runs as a microtask. *Follow-up:* Where does the code after await run relative to a setTimeout(0)?
+5. Why is `setTimeout(fn, 0)` not “next frame”? *Hint:* It queues a clamped timer task unrelated to the frame schedule; use requestAnimationFrame for paint-aligned work. *Follow-up:* When would you choose rAF over setTimeout for an animation?
+6. How would you explain jank from a long sync `JSON.parse` using the event loop model? *Hint:* The parse is one uninterruptible task, so input and paint tasks wait in the queue until it finishes. *Follow-up:* How would you split or offload that parse?
+7. What happens if a microtask schedules another microtask forever? *Hint:* The microtask queue never empties, so timers, input and rendering never run and the tab freezes. *Follow-up:* How does the starvation guard in the second challenge detect it?
+8. How do browsers decide when to paint relative to tasks? *Hint:* They aim for the display refresh, about 16.7 ms at 60 Hz, and render between tasks when something changed. *Follow-up:* Why can a 100 ms task still drop frames when the next task is empty?
 
 ## Red flags
 
 - “Async means parallel”
 - Assuming `setTimeout(0)` runs before Promises
 - Blocking the main thread with sync parse and blaming “the network”
+- Chaining microtasks in a loop and expecting the page to stay responsive
 
 ## Challenges
 
