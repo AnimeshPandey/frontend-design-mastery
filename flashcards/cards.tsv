@@ -1,0 +1,329 @@
+question	answer_hint	follow_up	tags
+When do you choose debounce over throttle for a search box?	Answer aloud; cite the chapter RESULT line.	scroll progress bar?	ch01
+How do you test debounce with a fake clock?	Answer aloud; cite the chapter RESULT line.		ch01
+Why is debouncing a Pay button dangerous?	Answer aloud; cite the chapter RESULT line.		ch01
+What does trailing-edge throttle buy you?	Answer aloud; cite the chapter RESULT line.		ch01
+Where should debounce live — component or API client?	Answer aloud; cite the chapter RESULT line.		ch01
+How do you cancel a pending debounced call on navigation?	Answer aloud; cite the chapter RESULT line.		ch01
+Compare `maxWait` to plain debounce.	Answer aloud; cite the chapter RESULT line.		ch01
+How does debounce compose with AbortController for typeahead?	Answer aloud; cite the chapter RESULT line.		ch01
+In what order do `setTimeout(0)`, `Promise.then`, and sync code run?	Answer aloud; cite the chapter RESULT line.	Where does `queueMicrotask` fit?	ch02
+Why can a tight Promise chain starve rendering?	Answer aloud; cite the chapter RESULT line.		ch02
+What is a “rendering opportunity” in the HTML event loop?	Answer aloud; cite the chapter RESULT line.		ch02
+How does `async/await` map onto microtasks?	Answer aloud; cite the chapter RESULT line.		ch02
+Why is `setTimeout(fn, 0)` not “next frame”?	Answer aloud; cite the chapter RESULT line.		ch02
+How would you explain jank from a long sync `JSON.parse` using the event loop model?	Answer aloud; cite the chapter RESULT line.		ch02
+What happens if a microtask schedules another microtask forever?	Answer aloud; cite the chapter RESULT line.		ch02
+How do browsers decide when to paint relative to tasks?	Answer aloud; cite the chapter RESULT line.		ch02
+Walk from HTML bytes to first paint.	Answer aloud; cite the chapter RESULT line.	Where does CSS block?	ch03
+async vs defer vs blocking script — pick for analytics vs app bootstrap.	Answer aloud; cite the chapter RESULT line.		ch03
+How do preload and prefetch differ?	Answer aloud; cite the chapter RESULT line.		ch03
+Why can one CSS file delay LCP even if the LCP image is ready?	Answer aloud; cite the chapter RESULT line.		ch03
+How do you measure CRP in DevTools?	Answer aloud; cite the chapter RESULT line.		ch03
+What does “render-blocking” mean for fonts?	Answer aloud; cite the chapter RESULT line.		ch03
+When is inline critical CSS worth it?	Answer aloud; cite the chapter RESULT line.		ch03
+How does HTTP/2 or HTTP/3 change CRP tactics?	Answer aloud; cite the chapter RESULT line.		ch03
+What is layout thrashing? Show a 3-line example.	Answer aloud; cite the chapter RESULT line.	How do you fix it?	ch04
+Why does reading `offsetHeight` after writes flush layout?	Answer aloud; cite the chapter RESULT line.		ch04
+How would you structure a scroll-linked animation to avoid thrash?	Answer aloud; cite the chapter RESULT line.		ch04
+When is `transform`/`opacity` preferable to top/left?	Answer aloud; cite the chapter RESULT line.		ch04
+How do you detect thrashing in Performance panel?	Answer aloud; cite the chapter RESULT line.		ch04
+Does React automatically prevent thrashing? Why/why not?	Answer aloud; cite the chapter RESULT line.		ch04
+How does virtualization interact with layout cost?	Answer aloud; cite the chapter RESULT line.		ch04
+What is CSS `contain` and when does it help?	Answer aloud; cite the chapter RESULT line.		ch04
+Define a long task and why 50 ms matters.	Answer aloud; cite the chapter RESULT line.	Relate to INP.	ch05
+How do you break a 200 ms loop without Workers?	Answer aloud; cite the chapter RESULT line.		ch05
+`requestIdleCallback` vs chunking with rAF — trade-offs?	Answer aloud; cite the chapter RESULT line.		ch05
+When should you move work to a Web Worker instead of yielding?	Answer aloud; cite the chapter RESULT line.		ch05
+How would you schedule “nice to have” work vs input handlers?	Answer aloud; cite the chapter RESULT line.		ch05
+What is cooperative multitasking in the browser?	Answer aloud; cite the chapter RESULT line.		ch05
+How do frameworks’ concurrent features relate to yielding? (conceptual)	Answer aloud; cite the chapter RESULT line.		ch05
+How do you test that chunking keeps frames available (model)?	Answer aloud; cite the chapter RESULT line.		ch05
+Explain max-age vs Expires vs ETag.	Answer aloud; cite the chapter RESULT line.	What is a 304?	ch06
+When do you choose no-store vs no-cache?	Answer aloud; cite the chapter RESULT line.		ch06
+How does `Vary: Accept-Encoding` / Cookie break cache hit rate?	Answer aloud; cite the chapter RESULT line.		ch06
+Design cache headers for hashed JS (`app.abc123.js`) vs `index.html`.	Answer aloud; cite the chapter RESULT line.		ch06
+What is stale-while-revalidate UX-wise?	Answer aloud; cite the chapter RESULT line.		ch06
+How do CDNs and browser caches differ for HTML?	Answer aloud; cite the chapter RESULT line.		ch06
+How would a Service Worker change your header strategy? (high level)	Answer aloud; cite the chapter RESULT line.		ch06
+How do you debug “why didn’t it cache?” in DevTools?	Answer aloud; cite the chapter RESULT line.		ch06
+Sketch a waterfall from a bad effect chain.	Answer aloud; cite the chapter RESULT line.	fix it.	ch07
+When is sequential fetch correct?	Answer aloud; cite the chapter RESULT line.		ch07
+How do you compute the critical path of a fetch DAG?	Answer aloud; cite the chapter RESULT line.		ch07
+Client vs BFF aggregation — trade-offs?	Answer aloud; cite the chapter RESULT line.		ch07
+Cap concurrency to 4 — why?	Answer aloud; cite the chapter RESULT line.		ch07
+Preload next-route data — how?	Answer aloud; cite the chapter RESULT line.		ch07
+How do waterfalls interact with SSR/TTFB?	Answer aloud; cite the chapter RESULT line.		ch07
+Quote a demo number in an interview answer.	Answer aloud; cite the chapter RESULT line.		ch07
+User types fast; responses return out of order — what breaks?	Answer aloud; cite the chapter RESULT line.	Two fixes.	ch08
+Implement latest-wins without AbortController — what’s worse?	Answer aloud; cite the chapter RESULT line.		ch08
+When do you abort vs ignore?	Answer aloud; cite the chapter RESULT line.		ch08
+How do you dedupe identical in-flight GETs?	Answer aloud; cite the chapter RESULT line.		ch08
+How should retries interact with aborted signals?	Answer aloud; cite the chapter RESULT line.		ch08
+Race-safe optimistic update confirm — pitfalls?	Answer aloud; cite the chapter RESULT line.		ch08
+How do you test races with a fake clock/network?	Answer aloud; cite the chapter RESULT line.		ch08
+Where do races hide besides fetch (IndexedDB, postMessage)?	Answer aloud; cite the chapter RESULT line.		ch08
+Why normalize API responses in a client store?	Answer aloud; cite the chapter RESULT line.	Cost of not normalizing.	ch09
+How do you update a user name shown in 12 lists?	Answer aloud; cite the chapter RESULT line.		ch09
+Design keys for entities without stable ids.	Answer aloud; cite the chapter RESULT line.		ch09
+How do you handle deletes / tombstones?	Answer aloud; cite the chapter RESULT line.		ch09
+Pagination + normalization — where do page lists live?	Answer aloud; cite the chapter RESULT line.		ch09
+When is denormalized server-state OK?	Answer aloud; cite the chapter RESULT line.		ch09
+Compare normalized cache to “keep server HTML fragments”.	Answer aloud; cite the chapter RESULT line.		ch09
+How do GraphQL clients approach this? (prod)	Answer aloud; cite the chapter RESULT line.		ch09
+When is optimistic UI worth the complexity?	Answer aloud; cite the chapter RESULT line.	When is it wrong?	ch10
+Design rollback for failed “like”.	Answer aloud; cite the chapter RESULT line.		ch10
+Out-of-order server acks — how do you reconcile?	Answer aloud; cite the chapter RESULT line.		ch10
+How do you keep a11y announcements correct during optimistic flips?	Answer aloud; cite the chapter RESULT line.		ch10
+Optimistic create with temporary client ids — migration to server ids?	Answer aloud; cite the chapter RESULT line.		ch10
+Contrast with offline-first queues.	Answer aloud; cite the chapter RESULT line.		ch10
+How do you prevent double-submit while optimistic?	Answer aloud; cite the chapter RESULT line.		ch10
+Metrics: track rollback rate — why?	Answer aloud; cite the chapter RESULT line.		ch10
+Design a 100k-row feed — DOM strategy?	Answer aloud; cite the chapter RESULT line.	measure success.	ch11
+How do you pick overscan?	Answer aloud; cite the chapter RESULT line.		ch11
+Variable heights — approaches?	Answer aloud; cite the chapter RESULT line.		ch11
+Keyboard / screen reader issues?	Answer aloud; cite the chapter RESULT line.		ch11
+`scrollToIndex` with estimates?	Answer aloud; cite the chapter RESULT line.		ch11
+Horizontal matrices — what changes?	Answer aloud; cite the chapter RESULT line.		ch11
+When is pagination better?	Answer aloud; cite the chapter RESULT line.		ch11
+How do property tests catch off-by-one windows?	Answer aloud; cite the chapter RESULT line.		ch11
+Offset vs cursor pagination for an infinite feed?	Answer aloud; cite the chapter RESULT line.	Deletes mid-list.	ch12
+Prevent duplicate page loads under rapid scroll.	Answer aloud; cite the chapter RESULT line.		ch12
+Bidirectional chat history scroll — design.	Answer aloud; cite the chapter RESULT line.		ch12
+Restore scroll position when returning to a feed?	Answer aloud; cite the chapter RESULT line.		ch12
+IntersectionObserver rootMargin tuning.	Answer aloud; cite the chapter RESULT line.		ch12
+Error retry UX without dup pages.	Answer aloud; cite the chapter RESULT line.		ch12
+SEO implications of infinite scroll.	Answer aloud; cite the chapter RESULT line.		ch12
+Prefetch next page — when?	Answer aloud; cite the chapter RESULT line.		ch12
+Design autocomplete for global search.	Answer aloud; cite the chapter RESULT line.	Mobile keyboard.	ch13
+Where do you put caching — HTTP, memory LRU, both?	Answer aloud; cite the chapter RESULT line.		ch13
+Combobox a11y essentials.	Answer aloud; cite the chapter RESULT line.		ch13
+How do you avoid XSS in highlights?	Answer aloud; cite the chapter RESULT line.		ch13
+Ranking: client vs server?	Answer aloud; cite the chapter RESULT line.		ch13
+Analytics impressions without flooding.	Answer aloud; cite the chapter RESULT line.		ch13
+Offline / slow-2G behavior.	Answer aloud; cite the chapter RESULT line.		ch13
+Compose debounce + abort — draw the pipeline.	Answer aloud; cite the chapter RESULT line.		ch13
+Keyboard-navigable list.	Answer aloud; cite the chapter RESULT line.	Multi-select.	ch14
+aria-activedescendant vs moving DOM focus.	Answer aloud; cite the chapter RESULT line.		ch14
+Focus when virtualizing?	Answer aloud; cite the chapter RESULT line.		ch14
+Nested widgets (menu in dialog).	Answer aloud; cite the chapter RESULT line.		ch14
+Skip links and landmarks.	Answer aloud; cite the chapter RESULT line.		ch14
+Mouse + keyboard parity.	Answer aloud; cite the chapter RESULT line.		ch14
+Testing focus management.	Answer aloud; cite the chapter RESULT line.		ch14
+Red flag: removing outlines.	Answer aloud; cite the chapter RESULT line.		ch14
+Design undo for a text editor.	Answer aloud; cite the chapter RESULT line.	Coalesce typing.	ch15
+Command vs memento — memory.	Answer aloud; cite the chapter RESULT line.		ch15
+Multi-step transaction undo.	Answer aloud; cite the chapter RESULT line.		ch15
+Collaborative editing — why naive stacks fail.	Answer aloud; cite the chapter RESULT line.		ch15
+Undo across async optimistic ops.	Answer aloud; cite the chapter RESULT line.		ch15
+Persist undo stack? Privacy?	Answer aloud; cite the chapter RESULT line.		ch15
+Selective / non-linear undo.	Answer aloud; cite the chapter RESULT line.		ch15
+Testing inverse correctness.	Answer aloud; cite the chapter RESULT line.		ch15
+Design reorderable list.	Answer aloud; cite the chapter RESULT line.	Touch.	ch16
+Why HTML5 DnD is often avoided.	Answer aloud; cite the chapter RESULT line.		ch16
+Keyboard alternative for a11y.	Answer aloud; cite the chapter RESULT line.		ch16
+Auto-scroll near edges.	Answer aloud; cite the chapter RESULT line.		ch16
+Multi-select drag.	Answer aloud; cite the chapter RESULT line.		ch16
+Droppable zones + cancel.	Answer aloud; cite the chapter RESULT line.		ch16
+Virtualization + drag preview.	Answer aloud; cite the chapter RESULT line.		ch16
+Announce reorder to SR users.	Answer aloud; cite the chapter RESULT line.		ch16
+Split a mid-size SPA.	Answer aloud; cite the chapter RESULT line.	Critical path?	ch17
+Preload vs prefetch.	Answer aloud; cite the chapter RESULT line.		ch17
+Shared dependency duplication.	Answer aloud; cite the chapter RESULT line.		ch17
+Import-on-visible.	Answer aloud; cite the chapter RESULT line.		ch17
+Bundle budgets in CI.	Answer aloud; cite the chapter RESULT line.		ch17
+Splitting vs SSR/hydration.	Answer aloud; cite the chapter RESULT line.		ch17
+Microfrontends vs lazy routes.	Answer aloud; cite the chapter RESULT line.		ch17
+Measure before/after.	Answer aloud; cite the chapter RESULT line.		ch17
+Stop CLS from images.	Answer aloud; cite the chapter RESULT line.	Ads/embeds.	ch18
+LCP image loading strategy.	Answer aloud; cite the chapter RESULT line.		ch18
+srcset + sizes example.	Answer aloud; cite the chapter RESULT line.		ch18
+AVIF/WebP negotiation.	Answer aloud; cite the chapter RESULT line.		ch18
+LQIP without shift.	Answer aloud; cite the chapter RESULT line.		ch18
+Background vs <img> for LCP.	Answer aloud; cite the chapter RESULT line.		ch18
+`picture` art direction.	Answer aloud; cite the chapter RESULT line.		ch18
+Verify CLS in field data.	Answer aloud; cite the chapter RESULT line.		ch18
+SPA memory grows on navigation — diagnose.	Answer aloud; cite the chapter RESULT line.	Tools.	ch19
+Classic effect leak patterns.	Answer aloud; cite the chapter RESULT line.		ch19
+Detached DOM retained by closures.	Answer aloud; cite the chapter RESULT line.		ch19
+Caches without bounds.	Answer aloud; cite the chapter RESULT line.		ch19
+WebSocket cleanup on leave.	Answer aloud; cite the chapter RESULT line.		ch19
+Heap snapshot methodology.	Answer aloud; cite the chapter RESULT line.		ch19
+WeakRef — when useful?	Answer aloud; cite the chapter RESULT line.		ch19
+How demos assert flat listeners?	Answer aloud; cite the chapter RESULT line.		ch19
+Explain LCP/INP/CLS to a PM.	Answer aloud; cite the chapter RESULT line.	Thresholds.	ch20
+Lab 100 but field poor — why?	Answer aloud; cite the chapter RESULT line.		ch20
+Attribute bad INP to a long task.	Answer aloud; cite the chapter RESULT line.		ch20
+What element became LCP?	Answer aloud; cite the chapter RESULT line.		ch20
+CLS from fonts vs images.	Answer aloud; cite the chapter RESULT line.		ch20
+Performance budgets.	Answer aloud; cite the chapter RESULT line.		ch20
+Third-party scripts vs INP.	Answer aloud; cite the chapter RESULT line.		ch20
+Correlate RUM with releases.	Answer aloud; cite the chapter RESULT line.		ch20
+Accessible modal.	Answer aloud; cite the chapter RESULT line.	Nested popovers.	ch21
+Polite vs assertive live regions.	Answer aloud; cite the chapter RESULT line.		ch21
+Focus restore after close.	Answer aloud; cite the chapter RESULT line.		ch21
+Defend a custom widget vs APG.	Answer aloud; cite the chapter RESULT line.		ch21
+Reduced motion carousels.	Answer aloud; cite the chapter RESULT line.		ch21
+Contrast vs info-not-by-color.	Answer aloud; cite the chapter RESULT line.		ch21
+axe + keyboard — enough?	Answer aloud; cite the chapter RESULT line.		ch21
+Notifications + live regions.	Answer aloud; cite the chapter RESULT line.		ch21
+Show a DOM XSS and fix it.	Answer aloud; cite the chapter RESULT line.	Framework escaping limits.	ch22
+Is innerHTML ever OK?	Answer aloud; cite the chapter RESULT line.		ch22
+Sanitize vs escape.	Answer aloud; cite the chapter RESULT line.		ch22
+Markdown-to-HTML risks.	Answer aloud; cite the chapter RESULT line.		ch22
+javascript: / data: in href.	Answer aloud; cite the chapter RESULT line.		ch22
+CSP as mitigation — not enough.	Answer aloud; cite the chapter RESULT line.		ch22
+Safe typeahead highlights.	Answer aloud; cite the chapter RESULT line.		ch22
+UGC HTML threat model.	Answer aloud; cite the chapter RESULT line.		ch22
+Where do you store session tokens?	Answer aloud; cite the chapter RESULT line.	WebView.	ch23
+Why localStorage fails under XSS.	Answer aloud; cite the chapter RESULT line.		ch23
+CSRF with cookie sessions.	Answer aloud; cite the chapter RESULT line.		ch23
+SameSite=Lax vs Strict vs None.	Answer aloud; cite the chapter RESULT line.		ch23
+Refresh token rotation UX.	Answer aloud; cite the chapter RESULT line.		ch23
+Silent renew risks.	Answer aloud; cite the chapter RESULT line.		ch23
+Logout: what must clear?	Answer aloud; cite the chapter RESULT line.		ch23
+Realtime WS auth interaction.	Answer aloud; cite the chapter RESULT line.		ch23
+Draft a strict CSP for a SPA.	Answer aloud; cite the chapter RESULT line.	Third parties.	ch24
+Nonce vs hash for inline.	Answer aloud; cite the chapter RESULT line.		ch24
+What TT solves beyond CSP?	Answer aloud; cite the chapter RESULT line.		ch24
+Report-only first — what do you look for?	Answer aloud; cite the chapter RESULT line.		ch24
+Classic CSP bypasses (awareness).	Answer aloud; cite the chapter RESULT line.		ch24
+SSR/hydration nonces.	Answer aloud; cite the chapter RESULT line.		ch24
+Enforcement vs breakage.	Answer aloud; cite the chapter RESULT line.		ch24
+Measure XSS blocked in prod.	Answer aloud; cite the chapter RESULT line.		ch24
+Design client routing for a dashboard.	Answer aloud; cite the chapter RESULT line.	Deep links.	ch25
+Scroll restoration strategy.	Answer aloud; cite the chapter RESULT line.		ch25
+Route loaders vs waterfalls (07).	Answer aloud; cite the chapter RESULT line.		ch25
+Code-split per route (17).	Answer aloud; cite the chapter RESULT line.		ch25
+Dirty-form blockers.	Answer aloud; cite the chapter RESULT line.		ch25
+Nested layouts.	Answer aloud; cite the chapter RESULT line.		ch25
+MPA vs SPA vs hybrid.	Answer aloud; cite the chapter RESULT line.		ch25
+Back button + modal routes.	Answer aloud; cite the chapter RESULT line.		ch25
+When do you SSR?	Answer aloud; cite the chapter RESULT line.	When not?	ch26
+What is a hydration mismatch?	Answer aloud; cite the chapter RESULT line.		ch26
+Streaming SSR for LCP.	Answer aloud; cite the chapter RESULT line.		ch26
+Selective hydration.	Answer aloud; cite the chapter RESULT line.		ch26
+Auth-gated SSR caching pitfalls.	Answer aloud; cite the chapter RESULT line.		ch26
+Client-only libraries.	Answer aloud; cite the chapter RESULT line.		ch26
+SSG/ISR vs SSR.	Answer aloud; cite the chapter RESULT line.		ch26
+Measure TTFB vs hydration CPU.	Answer aloud; cite the chapter RESULT line.		ch26
+What work belongs in a Worker?	Answer aloud; cite the chapter RESULT line.		ch27
+Structured clone vs transferable.	Answer aloud; cite the chapter RESULT line.		ch27
+Design a pool for image decode.	Answer aloud; cite the chapter RESULT line.		ch27
+Cancel a running job.	Answer aloud; cite the chapter RESULT line.		ch27
+SharedWorker vs dedicated.	Answer aloud; cite the chapter RESULT line.		ch27
+OffscreenCanvas mention.	Answer aloud; cite the chapter RESULT line.		ch27
+Debugging Worker perf.	Answer aloud; cite the chapter RESULT line.		ch27
+Yield vs worker decision tree (05).	Answer aloud; cite the chapter RESULT line.		ch27
+Choose WS vs SSE vs long-poll.	Answer aloud; cite the chapter RESULT line.		ch28
+Backoff + jitter why?	Answer aloud; cite the chapter RESULT line.		ch28
+Exactly-once UI over at-least-once.	Answer aloud; cite the chapter RESULT line.		ch28
+Presence sketch.	Answer aloud; cite the chapter RESULT line.		ch28
+Auth expiry mid-socket.	Answer aloud; cite the chapter RESULT line.		ch28
+Backpressure.	Answer aloud; cite the chapter RESULT line.		ch28
+SSE Last-Event-ID.	Answer aloud; cite the chapter RESULT line.		ch28
+Offline outbound queue.	Answer aloud; cite the chapter RESULT line.		ch28
+When does React re-render a child?	Answer aloud; cite the chapter RESULT line.		ch29
+memo/bailout.	Answer aloud; cite the chapter RESULT line.		ch29
+Keys vs reconciliation.	Answer aloud; cite the chapter RESULT line.		ch29
+Render phase purity.	Answer aloud; cite the chapter RESULT line.		ch29
+Commit side effects.	Answer aloud; cite the chapter RESULT line.		ch29
+Why index keys break state.	Answer aloud; cite the chapter RESULT line.		ch29
+Concurrent interruption (31).	Answer aloud; cite the chapter RESULT line.		ch29
+Measuring re-renders.	Answer aloud; cite the chapter RESULT line.		ch29
+Why are index keys dangerous?	Answer aloud; cite the chapter RESULT line.		ch30
+Stable id strategies.	Answer aloud; cite the chapter RESULT line.		ch30
+useEffect cleanup rules.	Answer aloud; cite the chapter RESULT line.		ch30
+Strict Mode double-invoke.	Answer aloud; cite the chapter RESULT line.		ch30
+deps array pitfalls.	Answer aloud; cite the chapter RESULT line.		ch30
+Layout vs paint effects.	Answer aloud; cite the chapter RESULT line.		ch30
+List virtualization + keys (11).	Answer aloud; cite the chapter RESULT line.		ch30
+Measuring listener growth (19).	Answer aloud; cite the chapter RESULT line.		ch30
+startTransition vs setState.	Answer aloud; cite the chapter RESULT line.		ch31
+Suspense waterfalls vs 07.	Answer aloud; cite the chapter RESULT line.		ch31
+Hydration + Suspense (26).	Answer aloud; cite the chapter RESULT line.		ch31
+When concurrent doesn’t help.	Answer aloud; cite the chapter RESULT line.		ch31
+Lanes intuition.	Answer aloud; cite the chapter RESULT line.		ch31
+Tearing risks.	Answer aloud; cite the chapter RESULT line.		ch31
+useDeferredValue.	Answer aloud; cite the chapter RESULT line.		ch31
+Measuring INP under transitions.	Answer aloud; cite the chapter RESULT line.		ch31
+Precache budget.	Answer aloud; cite the chapter RESULT line.		ch32
+Bypass for APIs.	Answer aloud; cite the chapter RESULT line.		ch32
+Update/reload UX.	Answer aloud; cite the chapter RESULT line.		ch32
+Security scope.	Answer aloud; cite the chapter RESULT line.		ch32
+Contrast HTTP cache (06).	Answer aloud; cite the chapter RESULT line.		ch32
+skipWaiting risks.	Answer aloud; cite the chapter RESULT line.		ch32
+Versioned caches.	Answer aloud; cite the chapter RESULT line.		ch32
+Measuring hit ratio.	Answer aloud; cite the chapter RESULT line.		ch32
+Optimistic offline vs chapter 10.	Answer aloud; cite the chapter RESULT line.		ch33
+Sync ordering.	Answer aloud; cite the chapter RESULT line.		ch33
+Auth expiry while offline.	Answer aloud; cite the chapter RESULT line.		ch33
+Storage quotas.	Answer aloud; cite the chapter RESULT line.		ch33
+Idempotency keys.	Answer aloud; cite the chapter RESULT line.		ch33
+Conflict UI patterns.	Answer aloud; cite the chapter RESULT line.		ch33
+Background Sync API.	Answer aloud; cite the chapter RESULT line.		ch33
+Partial replay failures.	Answer aloud; cite the chapter RESULT line.		ch33
+Why concat fails i18n.	Answer aloud; cite the chapter RESULT line.		ch34
+ICU vs Fluent.	Answer aloud; cite the chapter RESULT line.		ch34
+Bundling catalogs.	Answer aloud; cite the chapter RESULT line.		ch34
+Pseudo-localization.	Answer aloud; cite the chapter RESULT line.		ch34
+XSS via interpolation (22).	Answer aloud; cite the chapter RESULT line.		ch34
+Locale negotiation.	Answer aloud; cite the chapter RESULT line.		ch34
+Number/date formatting.	Answer aloud; cite the chapter RESULT line.		ch34
+Split catalogs / lazy locales.	Answer aloud; cite the chapter RESULT line.		ch34
+Logical CSS properties.	Answer aloud; cite the chapter RESULT line.		ch35
+Numbers/dates locale.	Answer aloud; cite the chapter RESULT line.		ch35
+Font loading per script.	Answer aloud; cite the chapter RESULT line.		ch35
+Screenshot testing RTL.	Answer aloud; cite the chapter RESULT line.		ch35
+Physical vs logical bugs.	Answer aloud; cite the chapter RESULT line.		ch35
+Bidirectional text.	Answer aloud; cite the chapter RESULT line.		ch35
+Reflow cost of locale switch.	Answer aloud; cite the chapter RESULT line.		ch35
+Component library RTL support.	Answer aloud; cite the chapter RESULT line.		ch35
+When iframe vs JS integration.	Answer aloud; cite the chapter RESULT line.		ch36
+Resize/perf.	Answer aloud; cite the chapter RESULT line.		ch36
+a11y across frames.	Answer aloud; cite the chapter RESULT line.		ch36
+Cookie partitioning.	Answer aloud; cite the chapter RESULT line.		ch36
+sandbox tokens.	Answer aloud; cite the chapter RESULT line.		ch36
+postMessage provenance.	Answer aloud; cite the chapter RESULT line.		ch36
+CSP frame-ancestors.	Answer aloud; cite the chapter RESULT line.		ch36
+Payment iframes.	Answer aloud; cite the chapter RESULT line.		ch36
+When not to MFE.	Answer aloud; cite the chapter RESULT line.		ch37
+Contract versioning.	Answer aloud; cite the chapter RESULT line.		ch37
+SSR+MFE pain (26).	Answer aloud; cite the chapter RESULT line.		ch37
+Security of remote code.	Answer aloud; cite the chapter RESULT line.		ch37
+Shared singleton risks.	Answer aloud; cite the chapter RESULT line.		ch37
+Deploy independence.	Answer aloud; cite the chapter RESULT line.		ch37
+Failure isolation.	Answer aloud; cite the chapter RESULT line.		ch37
+Measuring duplicate bytes.	Answer aloud; cite the chapter RESULT line.		ch37
+When canvas vs DOM.	Answer aloud; cite the chapter RESULT line.		ch38
+Screen reader mirror.	Answer aloud; cite the chapter RESULT line.		ch38
+DPI scaling.	Answer aloud; cite the chapter RESULT line.		ch38
+vs virtual DOM grid (11).	Answer aloud; cite the chapter RESULT line.		ch38
+Dirty rects.	Answer aloud; cite the chapter RESULT line.		ch38
+Hit testing.	Answer aloud; cite the chapter RESULT line.		ch38
+Pointer vs keyboard.	Answer aloud; cite the chapter RESULT line.		ch38
+Memory of offscreen buffers.	Answer aloud; cite the chapter RESULT line.		ch38
+Feature detection.	Answer aloud; cite the chapter RESULT line.		ch39
+Memory limits.	Answer aloud; cite the chapter RESULT line.		ch39
+Security.	Answer aloud; cite the chapter RESULT line.		ch39
+Why most UI stays DOM/canvas2d.	Answer aloud; cite the chapter RESULT line.		ch39
+Upload vs kernel cost.	Answer aloud; cite the chapter RESULT line.		ch39
+When GPU doesn’t help.	Answer aloud; cite the chapter RESULT line.		ch39
+Fallback UX.	Answer aloud; cite the chapter RESULT line.		ch39
+Measuring GPU wins.	Answer aloud; cite the chapter RESULT line.		ch39
+Token tiers.	Answer aloud; cite the chapter RESULT line.		ch40
+Runtime theming.	Answer aloud; cite the chapter RESULT line.		ch40
+SSR class themes (26).	Answer aloud; cite the chapter RESULT line.		ch40
+Measuring style recalc.	Answer aloud; cite the chapter RESULT line.		ch40
+CSS vars vs JS theme.	Answer aloud; cite the chapter RESULT line.		ch40
+Bundle size of token graphs.	Answer aloud; cite the chapter RESULT line.		ch40
+Cascade cost.	Answer aloud; cite the chapter RESULT line.		ch40
+Design-system packaging.	Answer aloud; cite the chapter RESULT line.		ch40
+Avoiding theme flash.	Answer aloud; cite the chapter RESULT line.		ch41
+System vs user pref.	Answer aloud; cite the chapter RESULT line.		ch41
+a11y contrast.	Answer aloud; cite the chapter RESULT line.		ch41
+CSS vs canvas theming (38).	Answer aloud; cite the chapter RESULT line.		ch41
+prefers-color-scheme.	Answer aloud; cite the chapter RESULT line.		ch41
+Class on html.	Answer aloud; cite the chapter RESULT line.		ch41
+Storage of theme pref.	Answer aloud; cite the chapter RESULT line.		ch41
+Measuring FOUC frames.	Answer aloud; cite the chapter RESULT line.		ch41
