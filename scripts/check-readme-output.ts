@@ -2,8 +2,9 @@
  * Fail if a chapter README demo-output block differs from a real demo run.
  */
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const BLOCK =
@@ -12,6 +13,7 @@ const BLOCK =
 function normalise(text: string): string[] {
   return text
     .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
     .trimEnd()
     .split("\n")
     .map((l) => l.replace(/\s+$/g, ""));
@@ -26,14 +28,20 @@ function chapterDirs(): string[] {
 
 function runDemo(chapter: string): string {
   const demo = join(ROOT, chapter, "demo.ts");
-  const result = spawnSync("npx", ["tsx", demo], {
+  const tsxCli = join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
+  if (!existsSync(tsxCli)) {
+    throw new Error("tsx is not installed (node_modules/tsx/dist/cli.mjs missing)");
+  }
+  const result = spawnSync(process.execPath, [tsxCli, demo], {
     cwd: ROOT,
     encoding: "utf8",
-    env: { ...process.env, FORCE_COLOR: "0", TZ: "UTC" },
+    env: { ...process.env, FORCE_COLOR: "0", TZ: "UTC", npm_config_loglevel: "silent" },
     timeout: 60_000,
   });
   if (result.status !== 0) {
-    throw new Error(`${chapter}: demo failed\n${result.stderr}`);
+    throw new Error(
+      `${chapter}: demo failed\n${result.stderr || result.stdout || result.error}`,
+    );
   }
   return result.stdout ?? "";
 }
@@ -73,3 +81,4 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`OK: ${chapterDirs().length} chapter README demos match.`);
+void pathToFileURL;
