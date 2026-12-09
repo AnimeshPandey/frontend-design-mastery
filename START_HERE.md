@@ -44,4 +44,4 @@ Then read [11-virtualized-list](11-virtualized-list/).
 
 ## Next
 
-Follow [STUDY_PLAN.md](STUDY_PLAN.md), skim [CHEATSHEET.md](CHEATSHEET.md), or open an issue if a demo number looks wrong.
+v1.0 ships **41 chapters**. After these three stops, pick a track in [STUDY_PLAN.md](STUDY_PLAN.md), skim [CHEATSHEET.md](CHEATSHEET.md), or `npm run quiz -- --answers`. Open an issue if a demo number looks wrong.
