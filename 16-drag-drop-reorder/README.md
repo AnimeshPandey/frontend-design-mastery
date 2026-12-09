@@ -15,6 +15,8 @@ Reorderable lists often ship mouse-only HTML5 DnD, drop focus on release, and oc
 - `moveWithKeyboard` applies the same permutation class.
 - `isPermutation` checks no loss/dup.
 
+The controller never touches the DOM: pointer and keyboard handlers both reduce to the same moves on an array of ids, which is what makes the permutation check easy. Hover only previews the target position, and the order commits on drop.
+
 ## The code
 
 - [`createReorderController`](drag-drop-reorder.ts)
@@ -56,22 +58,28 @@ RESULT: drag 3→7: abcdefgh → abcefghd; cancel noop; keyboard still a permuta
 | Touch | Conflicts with scroll | Safer |
 | A11y | Needs SR announcements | Easier baseline |
 
+Pointer-driven reorder feels direct but fights touch scrolling and needs announcements for screen reader users. Explicit move controls and keyboard shortcuts are more discoverable for assistive tech and should ship alongside dragging, not instead of it.
+
 ## How it's done in production
 
 - Prefer pointer events over HTML5 DnD for lists
 - APG sortable list patterns
 - Announce reorder to screen readers
+- MDN [Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) — one model for mouse, touch and pen
+- MDN [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API) — what the native API gives you and where it stops
+- MDN [`setPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) — keep receiving moves when the pointer leaves the item
+- MDN [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action) — stop the browser scrolling instead of dragging
 
 ## Interview angle
 
-1. Design reorderable list. *Follow-up:* Touch.
-2. Why HTML5 DnD is often avoided.
-3. Keyboard alternative for a11y.
-4. Auto-scroll near edges.
-5. Multi-select drag.
-6. Droppable zones + cancel.
-7. Virtualization + drag preview.
-8. Announce reorder to SR users.
+1. How would you design a reorderable list? *Hint:* Keep order as an array of ids, drive pointer and keyboard through the same move function, and let cancel restore the original order. *Follow-up:* What changes on touch devices?
+2. Why do many teams avoid the HTML5 drag-and-drop API? *Hint:* Native DnD has weak touch support, little control over the drag image, no built-in keyboard path and inconsistent behaviour across browsers. *Follow-up:* When is HTML5 DnD still the right tool, such as file drops?
+3. What keyboard alternative does accessibility require, and how do you build it? *Hint:* Offer keyboard moves such as Alt+Arrow, or explicit move buttons, that apply the same permutation as dragging. *Follow-up:* How do you announce the new position after a keyboard move?
+4. How do you auto-scroll when dragging near the list edges? *Hint:* Compute scroll speed from the pointer's distance to the container edge and scroll each frame while a drag is active. *Follow-up:* How do you stop the scroll when the pointer leaves the container?
+5. How would you support dragging a multi-selection? *Hint:* Treat the selected block as one unit, remove it, insert it at the target and keep its internal order. *Follow-up:* What if the target lies inside the selection?
+6. How do droppable zones and cancel semantics work? *Hint:* Each zone accepts a set of ids, and dropping outside any zone or pressing Escape restores the pre-drag order. *Follow-up:* How do you show that a drop target is invalid?
+7. How do you combine virtualization with a drag preview? *Hint:* Render the drag preview in a separate layer and compute targets from item offsets, since offscreen rows are not mounted. *Follow-up:* What happens when the drag target row is not mounted?
+8. How do you announce a reorder to screen reader users? *Hint:* Send a polite live-region message such as moved item 3 to position 7 of 12 after each committed move. *Follow-up:* Would you also announce intermediate hover positions?
 
 ## Red flags
 

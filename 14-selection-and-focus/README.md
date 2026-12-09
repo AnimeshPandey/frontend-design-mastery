@@ -15,6 +15,8 @@ A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. 
 - `aria-activedescendant` tracks the active option id.
 - Tab enters/exits the widget once.
 
+The active option is tracked by id rather than DOM focus, so the container keeps focus while screen readers announce the highlighted option. Home and End jump to the ends, and selection is separate state from the active item.
+
 ## The code
 
 - [`createListbox`](selection-and-focus.ts) / `RovingTabindex`
@@ -62,22 +64,27 @@ RESULT: activeIndex=0; tabIndex=0 count=1; aria-activedescendant=option-0.
 | Implementation | Index + tabIndex sync | Simpler but worse UX |
 | Virtualization | Must sync window ↔ active | Same problem, worse |
 
+Roving tabindex asks you to keep two things in sync, the active index and the tabIndex attributes, and it needs extra care once rows are virtualized. aria-activedescendant keeps real focus on the container, which suits long lists but behaves less consistently across screen readers.
+
 ## How it's done in production
 
 - WAI-ARIA APG [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
 - `aria-activedescendant` vs moving DOM focus
 - Chapter 11: keep active row mounted or scroll it into the window
+- WAI-ARIA APG [Developing a keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) — roving tabindex vs `aria-activedescendant`
+- MDN [`aria-activedescendant`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-activedescendant) — what assistive tech announces
+- MDN [`tabindex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) — why `0` and `-1` are the only values you need
 
 ## Interview angle
 
-1. Keyboard-navigable list. *Follow-up:* Multi-select.
-2. aria-activedescendant vs moving DOM focus.
-3. Focus when virtualizing?
-4. Nested widgets (menu in dialog).
-5. Skip links and landmarks.
-6. Mouse + keyboard parity.
-7. Testing focus management.
-8. Red flag: removing outlines.
+1. How would you implement a keyboard-navigable list? *Hint:* Use a roving tabindex or aria-activedescendant, handle Arrow, Home and End, and keep exactly one tab stop. *Follow-up:* Multi-select.
+2. When do you use aria-activedescendant instead of moving DOM focus? *Hint:* activedescendant keeps real focus on the container and suits virtualization, while moving focus is sturdier for screen readers but needs the row to exist. *Follow-up:* What breaks if the active row unmounts?
+3. How do you manage focus when the list is virtualized? *Hint:* Keep the active row mounted or scroll it into the window, and expose aria-setsize and aria-posinset so the full length is announced. *Follow-up:* How do you move to an item that is not rendered yet?
+4. What are the focus rules for nested widgets, such as a menu inside a dialog? *Hint:* Focus moves into the innermost widget on open, Escape returns it to the opener, and the outer composite keeps its own tab stop. *Follow-up:* Who owns the Escape key?
+5. When do skip links and landmark roles matter in a UI design interview? *Hint:* Skip links bypass repeated navigation and landmarks let screen reader users jump regions, which matters once a page has several composites. *Follow-up:* Where would the skip link point on a dashboard?
+6. How do you keep mouse and keyboard selection in parity? *Hint:* A click sets the same active and selected state that arrow keys set, so one state machine serves both inputs. *Follow-up:* How do you handle shift-click range selection from the keyboard?
+7. How do you test focus management? *Hint:* Assert document.activeElement or aria-activedescendant after each key event, and test the single tab stop in a real browser lab. *Follow-up:* What can a unit test not tell you about focus?
+8. Why is removing focus outlines a red flag, and what replaces them? *Hint:* Keyboard users lose their place without a visible indicator, so keep or restyle the outline instead of removing it. *Follow-up:* What contrast does a focus ring need?
 
 ## Red flags
 
