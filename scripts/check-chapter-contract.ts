@@ -73,8 +73,8 @@ function challengeNames(dir: string): Set<string> {
   const names = new Set<string>();
   if (!existsSync(file)) return names;
   const src = readFileSync(file, "utf8");
-  for (const m of src.matchAll(/const\s*\{([^}]+)\}\s*=\s*await import\(/g)) {
-    for (const part of m[1]!.split(",")) {
+  for (const m of src.matchAll(/(?:const\s*\{([^}]+)\}\s*=\s*await import\(|import\s*\{([^}]+)\}\s*from\s*["']\.\/)/g)) {
+    for (const part of (m[1] ?? m[2])!.split(",")) {
       const id = part.split(":")[0]!.trim();
       if (id) names.add(id);
     }
@@ -207,8 +207,9 @@ if (violations.size) {
   for (const [rule, list] of violations) {
     total += list.length;
     console.error(`\n[${rule}] ${list.length} violation(s)`);
-    for (const v of list.slice(0, 40)) console.error(`  ${v}`);
-    if (list.length > 40) console.error(`  … ${list.length - 40} more`);
+    const limit = process.env.CONTRACT_ALL ? list.length : 40;
+    for (const v of list.slice(0, limit)) console.error(`  ${v}`);
+    if (list.length > limit) console.error(`  … ${list.length - limit} more (CONTRACT_ALL=1 shows all)`);
   }
   console.error(`\nContract check failed: ${total} violation(s) across ${violations.size} rule(s).`);
   process.exit(1);
