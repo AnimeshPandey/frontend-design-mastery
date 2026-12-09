@@ -4,13 +4,13 @@
 
 ## The problem
 
-Unsandboxed iframes and unchecked `postMessage` accept spoofed origins.
+Embedding third-party or separately owned UI in an iframe isolates its DOM, styles and JavaScript from the host, which is why payment forms, ads and widgets live there. Isolation only holds if you configure it. An iframe without the sandbox attribute runs with full script powers, and a page that trusts any postMessage it receives can be steered by any other window that knows how to send one.
 
 ## How it works
 
 ![Diagram](../assets/36-iframe-isolation.svg)
 
-Sandbox without `allow-scripts` blocks sinks; origin checks drop spoofs to 0.
+`createIframeModel()` holds the iframe's `sandbox` tokens and answers `runScript()` with whether a script would run and why: with no tokens scripts are blocked, and `allow-scripts` lets them run. `postMessage(msg, { checkOrigin, allowedOrigin })` accepts or rejects a message by comparing its `origin`, and the model counts `accepted`, `rejected` and `spoofAccepted`. In the demo an empty sandbox blocks scripts, ten messages with no origin check accept 5 spoofs, and the same ten with a check accept 5 genuine messages and reject the 5 spoofs.
 
 ## The code
 
@@ -46,32 +46,38 @@ RESULT: scripts blocked=true; spoofAccepted no-check=5 check=0.
 
 ## Trade-offs
 
-See interview prompts and red flags — measure before adopting the heavier path.
+Iframes give the strongest isolation available in the browser, including separate origins and optionally separate processes, but each one costs memory and load time, resizing needs a message bridge, and accessibility and focus cross a frame boundary awkwardly. JavaScript-level integration is lighter and shares state, but a bug or compromise in one team's code affects the whole page. Use frames for untrusted or independently deployed UI, and verify every message you receive.
 
 ## How it's done in production
 
-Patterns mirror browser APIs and common libraries; this chapter ships a falsifiable model, not a framework binding.
+- MDN [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) — `sandbox`, `allow`, `loading` and `referrerpolicy`
+- MDN [`Window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) — origin checks and the target-origin argument
+- MDN [State partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning) — why embedded cookies and storage behave differently now
+- WHATWG HTML [iframe sandbox](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox) — the normative list of sandbox flags
 
 ## Interview angle
 
-1. When iframe vs JS integration.
-2. Resize/perf.
-3. a11y across frames.
-4. Cookie partitioning.
-5. sandbox tokens.
-6. postMessage provenance.
-7. CSP frame-ancestors.
-8. Payment iframes.
+1. When do you choose an iframe over JavaScript-level integration? *Hint:* Use an iframe for untrusted or independently deployed UI that needs hard isolation, and share code directly when teams trust each other. *Follow-up:* What does isolation cost you in performance?
+2. How do you handle iframe resizing and its performance cost? *Hint:* Have the frame post its height to the host, verify the origin, and cap the number of frames since each one costs memory and load time. *Follow-up:* How do you avoid a layout shift on load?
+3. How do you keep content accessible across frames? *Hint:* Give each frame a title, manage focus on entry and exit, and avoid trapping keyboard users inside an embedded document. *Follow-up:* How do you name frames for screen readers?
+4. What does cookie partitioning change for embedded content? *Hint:* Third-party cookies and storage are keyed by the top-level site, so an embedded session no longer carries across sites. *Follow-up:* How does the Storage Access API fit in?
+5. Which sandbox tokens matter, and which combinations are dangerous? *Hint:* allow-scripts enables script and allow-same-origin keeps the real origin, and together on untrusted content they let it lift its own sandbox. *Follow-up:* Which token would you add for a payment frame?
+6. How do you establish postMessage provenance? *Hint:* Check event.origin against an allowlist and validate the message shape, as the demo's 5 rejected spoofs show. *Follow-up:* Why not use a wildcard target origin?
+7. How do CSP frame-ancestors and frame-src protect you? *Hint:* frame-ancestors controls who may embed you and frame-src controls what you may embed, so clickjacking and unwanted embeds are blocked. *Follow-up:* How would you report violations?
+8. How do payment iframes isolate card data? *Hint:* The card fields live in a provider-origin frame, so the host page never sees the card number, which narrows your compliance scope. *Follow-up:* What can the host page still influence?
 
 ## Red flags
 
-- Shipping the “obvious” approach without a metric from the demo
-- Ignoring the challenge APIs until production pages
+- Embedding third-party content in an iframe with no sandbox attribute
+- Combining allow-scripts and allow-same-origin on content you do not control, which lets it remove its own sandbox
+- Handling postMessage without checking event.origin and the message shape
+- Posting messages to a wildcard target origin when the data is sensitive
+- Ignoring keyboard focus and accessible names for embedded frames
 
 ## Challenges
 
-1. Resize observer bridge.
-2. N-iframe cost model.
+1. **`createResizeBridge`** — accept height messages only from `allowedOrigin`, so `height()` ignores spoofed ones.
+2. **`iframeCost`** — a cost model in which memory grows with the number of frames.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 36-iframe-isolation
@@ -79,5 +85,7 @@ npx vitest run --config vitest.challenges.config.ts 36-iframe-isolation
 
 ## Go further
 
-- Adjacent chapters in STUDY_PLAN weeks 6–8
-- Re-run the demo after changing one constant; predict first
+- Chapter 22 (XSS and safe HTML) — the sinks isolation is protecting
+- Chapter 24 (CSP and Trusted Types) — frame-ancestors and frame-src
+- Chapter 37 (module federation tradeoffs) — the lighter alternative and its cost
+- Chapter 23 (tokens and storage) — what cookie partitioning does to embedded sessions
