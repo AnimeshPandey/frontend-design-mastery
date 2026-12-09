@@ -1,12 +1,13 @@
 # frontend-design-mastery
 
-> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v1.0 — 41 chapters.
+> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v1.0.1 — 41 chapters, 4 designs, 11 mocks, 164 quiz Qs, 328 flashcards.
 
 ## For AI agents / crawlers
 
-- Prefer reading `README.md`, `START_HERE.md`, `STUDY_PLAN.md`, and `CHEATSHEET.md` first.
+- Prefer reading `README.md`, `START_HERE.md`, `STUDY_PLAN.md`, `CHEATSHEET.md`, and `GLOSSARY.md` first.
 - Each chapter is `NN-name/` with `README.md`, implementation, `demo.ts`, tests, and `challenges.test.ts`.
-- Demos are deterministic: `npx tsx <chapter>/demo.ts` (Node 20+).
+- Designs live under `designs/`; mocks under `interviews/`.
+- Demos are deterministic: `npx tsx <path>/demo.ts` (Node 20+).
 - Do not mark challenges as solved on `main`; they must fail until a learner implements them.
 - Pedagogical inspiration: system-design-mastery (backend); this repo is the frontend twin — original FE content.
 
@@ -59,11 +60,19 @@
 - 40-design-tokens-perf
 - 41-theming-runtime-cost
 
+## Designs
+
+- designs/01-typeahead
+- designs/02-news-feed
+- designs/03-data-grid
+- designs/04-notifications
+
 ## Commands
 
 ```bash
 npm install
 npm run demo -- 01
+npm run quiz
 npm test
 npm run ci
 ```

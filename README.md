@@ -83,8 +83,18 @@ npm test                    # 100+ unit tests across 41 chapters
 | 40 | [40 · Design Tokens Perf](40-design-tokens-perf/) | css-vars layouts 1; inline layouts 500 (500 components). |
 | 41 | [41 · Theming Runtime Cost](41-theming-runtime-cost/) | FOUC frames without blocker 2; with blocker 0; contrast fails 1. |
 
-Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md).
+Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
+## Designs & mocks
+
+| Design | Proves | Mock |
+|--------|--------|------|
+| [01 Typeahead](designs/01-typeahead/) | Debounce + abort vs stale paints + cache hits | [Interview 01](interviews/01-typeahead.md) |
+| [02 News feed](designs/02-news-feed/) | Virtual window, pages without dups, like rollback | [Interview 02](interviews/02-news-feed.md) |
+| [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
+| [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
+
+All 11 mocks: [interviews/](interviews/). Quiz: `npm run quiz` (164 MCQs). Flashcards: [flashcards/cards.tsv](flashcards/cards.tsv) (328). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -106,7 +116,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md).
 5. Build both challenges (`challenges.test.ts` fails until you implement them).
 6. Answer the interview questions out loud.
 
-[STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [llms.txt](llms.txt) · [AGENTS.md](AGENTS.md)
+[STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md) · [llms.txt](llms.txt) · [AGENTS.md](AGENTS.md)
 
 ## Quality bar
 
