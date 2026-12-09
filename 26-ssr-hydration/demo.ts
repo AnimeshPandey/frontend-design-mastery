@@ -1,4 +1,5 @@
 import { result, section, table } from "../lib/demo-format.js";
+import { mulberry32 } from "../lib/rng.js";
 import {
   createHydrationModel,
   renderStable,
@@ -6,6 +7,7 @@ import {
 } from "./ssr-hydration.js";
 
 const model = createHydrationModel();
+const rng = mulberry32();
 
 // Server rendered at t=1000
 const serverNow = renderWithNow("ts", () => 1000);
@@ -21,7 +23,7 @@ let randomMismatches = 0;
 const m2 = createHydrationModel();
 for (let i = 0; i < 10; i++) {
   const s = renderWithNow("r", () => 1);
-  const r = m2.hydrate(s, () => renderWithNow("r", () => Math.floor(Math.random() * 1e9)), {});
+  const r = m2.hydrate(s, () => renderWithNow("r", () => Math.floor(rng.next() * 1e9)), {});
   randomMismatches += r.mismatches;
 }
 
