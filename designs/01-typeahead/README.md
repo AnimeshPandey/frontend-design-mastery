@@ -1,6 +1,6 @@
 # Design 01 · Typeahead
 
-> Composes chapters (01 debounce, 08 abort/latest-wins, 13 typeahead) into one interview-shaped product surface.
+> Composes chapters (01 debounce, 13 typeahead with its latest-wins guard) into one interview-shaped product surface.
 
 ## The problem
 
@@ -8,7 +8,7 @@ You need a runnable mini-system that cites chapter demos by number — not a fra
 
 ## How it is composed
 
-01 debounce, 08 abort/latest-wins, 13 typeahead.
+01 debounce (the naive path, abort off) and 13 typeahead (debounce + latest-wins + cache, abort on).
 
 Pairs with [interview 01](../../interviews/01-typeahead.md).
 
@@ -21,7 +21,7 @@ npx vitest run designs/01-typeahead
 
 <!-- demo-output:start -->
 ```text
-SIMULATION: Design 01 typeahead (compose 01+08+13)
+SIMULATION: Design 01 typeahead (compose 01+13)
 [A] baseline type stars @100ms/key, debounce 200, latency 80
   requests=1 cacheHits=0 last=stars stale=0
 [B] abort OFF — early sta slow, stars fast

@@ -1,11 +1,10 @@
-/**
- * Design 04 — Notifications: debounce coalesce (01) + abort (08) + optimistic (10) + live region (21).
- */
 import { debounce } from "../../01-debounce-throttle/debounce-throttle.js";
+import { LatestOnlyFetcher } from "../../08-abort-races-and-stale/abort-races-and-stale.js";
 import { OptimisticQueue } from "../../10-optimistic-ui/optimistic-ui.js";
 import { createLiveRegion } from "../../21-accessible-patterns/accessible-patterns.js";
 import type { Clock } from "../../lib/clock.js";
 import { realClock } from "../../lib/clock.js";
+import { createFakeNetwork } from "../../lib/fake-network.js";
 
 export type Notif = { id: string; text: string; read: boolean };
 
@@ -15,7 +14,7 @@ export type NotificationsApp = {
   markRead(id: string): void;
   confirmRead(id: string): void;
   failRead(id: string): void;
-  toggleReadRapid(id: string, times: number): void;
+  toggleReadRapid(id: string, times: number): Promise<void>;
   readonly visible: ReadonlyArray<Notif>;
   readonly uiUpdates: number;
   readonly abortedToggles: number;
@@ -28,14 +27,14 @@ export function createNotificationsApp(opts: {
 }): NotificationsApp {
   const clock = opts.clock ?? realClock();
   const live = createLiveRegion("polite");
+  const net = createFakeNetwork({ clock, latencyMs: 80 });
+  const toggles = new LatestOnlyFetcher(net);
   const store = new Map<string, Notif>();
   const optimistic = new OptimisticQueue<{ read: Record<string, boolean> }>({
     read: {},
   });
   let uiUpdates = 0;
-  let abortedToggles = 0;
   let pendingBatch: Array<{ id: string; text: string }> = [];
-  let toggleGen = 0;
 
   const materialize = (): Notif[] =>
     [...store.values()].map((n) => ({
@@ -87,28 +86,15 @@ export function createNotificationsApp(opts: {
       optimistic.rollback(`read-${id}`);
       paint();
     },
-    toggleReadRapid(id, times) {
-      let localGen = 0;
-      for (let i = 0; i < times; i++) {
-        const gen = ++toggleGen;
-        localGen = gen;
-        // simulate in-flight toggle superseded
-        if (i < times - 1) abortedToggles++;
-        else if (gen === toggleGen) {
-          const cur = optimistic.getState();
-          const next = !(cur.read[id] ?? store.get(id)?.read ?? false);
-          const opId = `tog-${id}-${gen}`;
-          try {
-            optimistic.apply(opId, {
-              read: { ...cur.read, [id]: next },
-            });
-            optimistic.confirm(opId);
-          } catch {
-            abortedToggles++;
-          }
-        }
-      }
-      void localGen;
+    async toggleReadRapid(id, times) {
+      let last: Promise<unknown> = Promise.resolve();
+      for (let i = 0; i < times; i++) last = toggles.search(`toggle:${id}:${i}`);
+      await last;
+      const cur = optimistic.getState();
+      const next = !(cur.read[id] ?? store.get(id)?.read ?? false);
+      const opId = `tog-${id}`;
+      optimistic.apply(opId, { read: { ...cur.read, [id]: next } });
+      optimistic.confirm(opId);
       paint();
     },
     get visible() {
@@ -118,7 +104,7 @@ export function createNotificationsApp(opts: {
       return uiUpdates;
     },
     get abortedToggles() {
-      return abortedToggles;
+      return net.history().filter((r) => r.aborted).length;
     },
     get announcements() {
       return live.log.length;

@@ -22,7 +22,9 @@ async function main() {
   const afterFail = app.visible.find((n) => n.id === id)!.read;
   console.log(`[B] mark-read optimistic=${optimisticRead} after fail=${afterFail}`);
 
-  app.toggleReadRapid(id, 8);
+  const toggled = app.toggleReadRapid(id, 8);
+  await advanceAsync(clock, 100);
+  await toggled;
   console.log(`[C] rapid toggles aborted=${app.abortedToggles}`);
 
   console.log(`[D] live region announcements=${app.announcements}`);

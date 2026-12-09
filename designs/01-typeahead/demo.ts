@@ -36,7 +36,7 @@ async function scripted(
 }
 
 async function main() {
-  console.log("SIMULATION: Design 01 typeahead (compose 01+08+13)");
+  console.log("SIMULATION: Design 01 typeahead (compose 01+13)");
 
   const A = await scripted("stars", {
     debounceMs: 200,

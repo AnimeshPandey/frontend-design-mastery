@@ -27,4 +27,17 @@ describe("design 04 notifications-app", () => {
     app.failRead("a");
     expect(app.visible[0]!.read).toBe(false);
   });
+
+  it("supersedes rapid toggles with real aborted requests and one final flip", async () => {
+    const clock = fakeClock(0);
+    const app = createNotificationsApp({ coalesceMs: 0, clock });
+    app.push({ id: "a", text: "hi" });
+    app.flush();
+    await advanceAsync(clock, 1);
+    const done = app.toggleReadRapid("a", 5);
+    await advanceAsync(clock, 100);
+    await done;
+    expect(app.abortedToggles).toBe(4);
+    expect(app.visible[0]!.read).toBe(true);
+  });
 });

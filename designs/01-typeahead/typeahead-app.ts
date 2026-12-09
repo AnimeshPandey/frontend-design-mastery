@@ -1,7 +1,5 @@
-/**
- * Design 01 — Typeahead composition of ch 01 (debounce), 08 (abort/latest-wins), 13.
- */
 import { debounce } from "../../01-debounce-throttle/debounce-throttle.js";
+import { createTypeahead } from "../../13-typeahead/typeahead.js";
 import type { Clock } from "../../lib/clock.js";
 import { realClock } from "../../lib/clock.js";
 
@@ -13,7 +11,6 @@ export type SearchFn = (
 export type TypeaheadAppOptions = {
   debounceMs: number;
   search: SearchFn;
-  /** When false, overlapping responses can overwrite (stale paints). */
   abortEnabled?: boolean;
   clock?: Clock;
   onPaint?: (query: string, results: string[]) => void;
@@ -31,102 +28,63 @@ export type TypeaheadApp = {
 
 export function createTypeaheadApp(opts: TypeaheadAppOptions): TypeaheadApp {
   const clock = opts.clock ?? realClock();
-  const abortEnabled = opts.abortEnabled !== false;
-  const cache = new Map<string, string[]>();
-  let controller: AbortController | undefined;
-  let generation = 0;
-  let requestCount = 0;
-  let cacheHits = 0;
+  let typed = "";
+  let painted = "";
+  let results: string[] = [];
   let stalePaints = 0;
-  let lastQuery = "";
-  let lastResults: string[] = [];
+  let naiveRequests = 0;
   let disposed = false;
 
-  const paint = (query: string, results: string[], gen: number) => {
+  const paint = (query: string, r: string[]) => {
     if (disposed) return;
-    if (abortEnabled && gen !== generation) {
-      stalePaints++;
-      return;
-    }
-    if (!abortEnabled && query !== lastQuery && lastQuery !== "" && gen < generation) {
-      // late response for an older query while a newer query is current
-      stalePaints++;
-    }
-    lastQuery = query;
-    lastResults = results;
-    opts.onPaint?.(query, results);
+    if (query !== typed) stalePaints++;
+    painted = query;
+    results = r;
+    opts.onPaint?.(query, r);
   };
 
-  const runSearch = async (query: string) => {
-    if (disposed) return;
-    const cached = cache.get(query);
-    if (cached) {
-      cacheHits++;
-      const gen = generation;
-      paint(query, cached, gen);
-      return;
-    }
+  const safe =
+    opts.abortEnabled === false
+      ? undefined
+      : createTypeahead({ debounceMs: opts.debounceMs, search: opts.search, clock, onResults: paint });
 
-    if (abortEnabled) controller?.abort();
-    controller = new AbortController();
-    const gen = ++generation;
-    lastQuery = query;
-    requestCount++;
-    try {
-      const results = await opts.search(
-        query,
-        abortEnabled ? controller.signal : undefined,
+  const naive = safe
+    ? undefined
+    : debounce(
+        (q: string) => {
+          naiveRequests++;
+          void opts.search(q, undefined).then((r) => paint(q, r));
+        },
+        opts.debounceMs,
+        clock,
       );
-      if (disposed) return;
-      if (abortEnabled && gen !== generation) return;
-      if (!abortEnabled && gen !== generation) {
-        // apply anyway — demonstrates stale overwrite
-        stalePaints++;
-      }
-      cache.set(query, results);
-      lastQuery = query;
-      lastResults = results;
-      opts.onPaint?.(query, results);
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      throw err;
-    }
-  };
-
-  const debounced = debounce(
-    (query: string) => {
-      void runSearch(query);
-    },
-    opts.debounceMs,
-    clock,
-  );
 
   return {
     get requestCount() {
-      return requestCount;
+      return safe ? safe.requestCount : naiveRequests;
     },
     get cacheHits() {
-      return cacheHits;
+      return safe?.cacheHits ?? 0;
     },
     get stalePaints() {
       return stalePaints;
     },
     get lastQuery() {
-      return lastQuery;
+      return painted || typed;
     },
     get lastResults() {
-      return lastResults;
+      return results;
     },
-    input(query: string) {
+    input(query) {
       if (disposed) return;
-      lastQuery = query;
-      debounced(query);
+      typed = query;
+      if (safe) safe.input(query);
+      else naive?.(query);
     },
     dispose() {
       disposed = true;
-      debounced.cancel();
-      controller?.abort();
-      generation++;
+      safe?.dispose();
+      naive?.cancel();
     },
   };
 }
