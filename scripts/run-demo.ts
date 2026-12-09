@@ -24,7 +24,8 @@ if (!existsSync(resolve(dir, "demo.ts"))) {
   dir = resolve(root, found.name);
 }
 
-const result = spawnSync("npx", ["tsx", resolve(dir, "demo.ts")], {
+const tsxCli = resolve(root, "node_modules", "tsx", "dist", "cli.mjs");
+const result = spawnSync(process.execPath, [tsxCli, resolve(dir, "demo.ts")], {
   cwd: root,
   stdio: "inherit",
   env: { ...process.env, FORCE_COLOR: "0", TZ: "UTC" },
