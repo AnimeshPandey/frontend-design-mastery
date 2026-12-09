@@ -1,62 +1,59 @@
 /**
- * Quick self-check across the curriculum.
- *   npm run quiz
+ * Curriculum quiz — 4 MCQs × 41 chapters = 164.
  *
- * Answers print after each prompt when run interactively; this CLI
- * also supports --answers for a flash pass.
+ *   npm run quiz              # 10 random
+ *   npm run quiz -- 01        # chapter 01 only
+ *   npm run quiz -- --all     # every question
+ *   npm run quiz -- --answers # show answers (with any mode)
  */
-const bank = [
-  {
-    q: "200 keys in 2s, debounce 300ms after last key — how many fetches?",
-    a: "1 (chapter 01)",
-  },
-  {
-    q: "Three independent 200ms requests with await-in-loop — total ms?",
-    a: "600 (chapter 07)",
-  },
-  {
-    q: "50k rows, viewport 600px, row 36px, overscan 3, mid-list — ~DOM nodes?",
-    a: "23 (chapter 11)",
-  },
-  {
-    q: "macrotask vs microtask: which drains first after the current stack?",
-    a: "Microtasks (Promise.then / queueMicrotask) before next macrotask (chapter 02)",
-  },
-  {
-    q: "Layout thrash: read offsetHeight then write style in a tight loop — fix?",
-    a: "Batch reads then writes (or rAF); avoid interleaved forced reflows (chapter 04)",
-  },
-  {
-    q: "Stale response after abort: what must you ignore?",
-    a: "Results from aborted/superseded requests (chapter 08)",
-  },
-  {
-    q: "Optimistic UI rolled back — what should the user see?",
-    a: "Previous confirmed state + error signal (chapter 10)",
-  },
-  {
-    q: "XSS via innerHTML of user text — safer default?",
-    a: "textContent / sanitized markup; never trust raw HTML (chapter 22)",
-  },
-  {
-    q: "SSR HTML mismatches client first paint — symptom?",
-    a: "Hydration mismatch / warning; UI flicker or broken event handlers (chapter 26)",
-  },
-  {
-    q: "Web Vitals: which metric tracks visual stability?",
-    a: "CLS — Cumulative Layout Shift (chapter 20)",
-  },
-] as const;
+import { QUESTIONS, type Q } from "./quiz/questions.js";
 
-const showAnswers = process.argv.includes("--answers");
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]!;
+    a[i] = a[j]!;
+    a[j] = tmp;
+  }
+  return a;
+}
 
-console.log("frontend-design-mastery quiz (10 questions)\n");
-bank.forEach((item, i) => {
-  console.log(`${i + 1}. ${item.q}`);
-  if (showAnswers) console.log(`   → ${item.a}`);
-  else console.log("   (think, then re-run with --answers)\n");
-});
+const args = process.argv.slice(2).filter((a) => a !== "--");
+const showAnswers = args.includes("--answers");
+const all = args.includes("--all");
+const chapter = args.find((a) => /^\d{1,2}$/.test(a));
+
+let pool: Q[] = QUESTIONS;
+if (chapter) {
+  const padded = chapter.padStart(2, "0");
+  pool = QUESTIONS.filter((q) => q[0] === padded);
+}
+if (!all && !chapter) {
+  pool = shuffle(pool).slice(0, 10);
+} else if (all && !chapter) {
+  pool = QUESTIONS;
+}
+
+console.log(
+  `frontend-design-mastery quiz — ${pool.length} of ${QUESTIONS.length} questions\n`,
+);
+
+let i = 0;
+for (const [ch, prompt, options, answerIndex, explanation] of pool) {
+  i += 1;
+  console.log(`${i}. [ch${ch}] ${prompt}`);
+  options.forEach((opt, idx) => {
+    const mark =
+      showAnswers && idx === answerIndex ? "→" : " ";
+    console.log(`   ${mark} ${String.fromCharCode(65 + idx)}. ${opt}`);
+  });
+  if (showAnswers) console.log(`   (${explanation})\n`);
+  else console.log("");
+}
+
 if (!showAnswers) {
-  console.log("\nReveal: npm run quiz -- --answers");
-  console.log("Demos:  npm run demo -- NN   Study: STUDY_PLAN.md");
+  console.log("Reveal: npm run quiz -- --answers");
+  console.log("By chapter: npm run quiz -- 13");
+  console.log("All: npm run quiz -- --all");
 }

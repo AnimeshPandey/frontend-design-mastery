@@ -1,0 +1,59 @@
+# Mock interviews
+
+Practice the SDM-shaped **45-minute** frontend system design loop. Every mock below links back to runnable chapter demos — quote numbers you personally ran.
+
+## Time box (every mock)
+
+| Step | Minutes | Must show |
+|------|---------|-----------|
+| Clarify | 5 | Device class, offline, a11y, realtime, i18n |
+| Estimate | 5 | DOM nodes, requests/min, JS KB, memory |
+| API & client model | 5 | Endpoints + entities + cache keys |
+| High-level / component tree | 10 | Boxes + data flow |
+| Deep dives | 15 | Cite chapter demos by number |
+| Wrap | 5 | Bottlenecks, a11y, security, metrics |
+
+## Clarifying-question bank
+
+**Product / scope:** mobile vs desktop, offline, realtime, i18n/RTL, SEO/SSR, admin vs consumer.
+
+**Constraints:** low-end devices, INP/LCP budgets, third-party scripts, browser matrix.
+
+**Data:** list sizes (10² vs 10⁵), read/write ratio, media-heavy.
+
+**Abuse / safety:** user HTML, cookie vs token auth, client rate limits.
+
+## Client-cost toolkit
+
+- **DOM:** visible rows × nodes/row; flag > ~1–2k interactive nodes without virtualization.
+- **Network:** keystrokes × debounce; feed pages × scroll rate.
+- **Main thread:** anything > 50ms is a long task.
+- **Memory:** entities × bytes; warn on unbounded caches.
+
+## Index
+
+| # | Prompt | Chapters |
+|---|--------|----------|
+| 01 | [Design autocomplete](01-typeahead.md) | 01, 07, 08, 09, 13, 14 |
+| 02 | [Design infinite news feed](02-news-feed.md) | 09, 10, 11, 12, 18 |
+| 03 | [Design photo gallery/lightbox](03-photo-gallery.md) | 11, 14, 17, 18 |
+| 04 | [Design notifications panel](04-notifications.md) | 01, 08, 10, 21 |
+| 05 | [Design spreadsheet/data grid](05-data-grid.md) | 04, 05, 11, 14, 15 |
+| 06 | [Design live metrics dashboard](06-live-dashboard.md) | 05, 07, 08, 09, 20, 28 |
+| 07 | [Design multi-step checkout UI](07-checkout-form.md) | 08, 10, 15, 21, 23, 25 |
+| 08 | [Design chat client UI](08-chat-client.md) | 08, 09, 10, 12, 14, 21, 28 |
+| 09 | [Design resumable file uploader](09-file-uploader.md) | 05, 08, 10, 20, 22, 27 |
+| 10 | [Design e-commerce product page](10-product-page.md) | 06, 07, 17, 18, 20, 26 |
+| 11 | [Design collaborative comments](11-collaborative-comments.md) | 08, 09, 10, 15, 23, 28 |
+
+## Red-flag bank
+
+- No `AbortController` / ignoring stale responses
+- Virtualization skipped for 100k rows
+- CLS shrug (“images will load”)
+- JWT in `localStorage`
+- Missing focus restore after modal/lightbox
+- `await` in a loop creating waterfalls
+- Debounce on Pay / destructive buttons
+- Mounting every notification event into a live region
+- Claiming OT/CRDT without a sync story

@@ -42,6 +42,18 @@ npm run demo -- 11
 
 Then read [11-virtualized-list](11-virtualized-list/).
 
+## Stop 4: whole design (20 min)
+
+A user types fast; responses return out of order.
+
+**Guess:** What UI bug appears without abort/latest-wins? Roughly how many wrong paints in the scripted design demo?
+
+```bash
+npx tsx designs/01-typeahead/demo.ts
+```
+
+Then read [designs/01-typeahead](designs/01-typeahead/) and skim [interviews/01-typeahead.md](interviews/01-typeahead.md).
+
 ## Next
 
-v1.0 ships **41 chapters**. After these three stops, pick a track in [STUDY_PLAN.md](STUDY_PLAN.md), skim [CHEATSHEET.md](CHEATSHEET.md), or `npm run quiz -- --answers`. Open an issue if a demo number looks wrong.
+v1.0 ships **41 chapters**, **4 designs**, **11 mocks**, **164 quiz Qs**, **328 flashcards**. Pick a track in [STUDY_PLAN.md](STUDY_PLAN.md), skim [CHEATSHEET.md](CHEATSHEET.md), or `npm run quiz -- --answers`. Open an issue if a demo number looks wrong.
