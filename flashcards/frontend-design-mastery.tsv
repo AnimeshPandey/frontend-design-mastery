@@ -1,329 +1,329 @@
 question	answer_hint	follow_up	tags
-When do you choose debounce over throttle for a search box?	Answer aloud; cite the chapter RESULT line.	scroll progress bar?	ch01
-How do you test debounce with a fake clock?	Answer aloud; cite the chapter RESULT line.		ch01
-Why is debouncing a Pay button dangerous?	Answer aloud; cite the chapter RESULT line.		ch01
-What does trailing-edge throttle buy you?	Answer aloud; cite the chapter RESULT line.		ch01
-Where should debounce live — component or API client?	Answer aloud; cite the chapter RESULT line.		ch01
-How do you cancel a pending debounced call on navigation?	Answer aloud; cite the chapter RESULT line.		ch01
-Compare `maxWait` to plain debounce.	Answer aloud; cite the chapter RESULT line.		ch01
-How does debounce compose with AbortController for typeahead?	Answer aloud; cite the chapter RESULT line.		ch01
-In what order do `setTimeout(0)`, `Promise.then`, and sync code run?	Answer aloud; cite the chapter RESULT line.	Where does `queueMicrotask` fit?	ch02
-Why can a tight Promise chain starve rendering?	Answer aloud; cite the chapter RESULT line.		ch02
-What is a “rendering opportunity” in the HTML event loop?	Answer aloud; cite the chapter RESULT line.		ch02
-How does `async/await` map onto microtasks?	Answer aloud; cite the chapter RESULT line.		ch02
-Why is `setTimeout(fn, 0)` not “next frame”?	Answer aloud; cite the chapter RESULT line.		ch02
-How would you explain jank from a long sync `JSON.parse` using the event loop model?	Answer aloud; cite the chapter RESULT line.		ch02
-What happens if a microtask schedules another microtask forever?	Answer aloud; cite the chapter RESULT line.		ch02
-How do browsers decide when to paint relative to tasks?	Answer aloud; cite the chapter RESULT line.		ch02
-Walk from HTML bytes to first paint.	Answer aloud; cite the chapter RESULT line.	Where does CSS block?	ch03
-async vs defer vs blocking script — pick for analytics vs app bootstrap.	Answer aloud; cite the chapter RESULT line.		ch03
-How do preload and prefetch differ?	Answer aloud; cite the chapter RESULT line.		ch03
-Why can one CSS file delay LCP even if the LCP image is ready?	Answer aloud; cite the chapter RESULT line.		ch03
-How do you measure CRP in DevTools?	Answer aloud; cite the chapter RESULT line.		ch03
-What does “render-blocking” mean for fonts?	Answer aloud; cite the chapter RESULT line.		ch03
-When is inline critical CSS worth it?	Answer aloud; cite the chapter RESULT line.		ch03
-How does HTTP/2 or HTTP/3 change CRP tactics?	Answer aloud; cite the chapter RESULT line.		ch03
-What is layout thrashing? Show a 3-line example.	Answer aloud; cite the chapter RESULT line.	How do you fix it?	ch04
-Why does reading `offsetHeight` after writes flush layout?	Answer aloud; cite the chapter RESULT line.		ch04
-How would you structure a scroll-linked animation to avoid thrash?	Answer aloud; cite the chapter RESULT line.		ch04
-When is `transform`/`opacity` preferable to top/left?	Answer aloud; cite the chapter RESULT line.		ch04
-How do you detect thrashing in Performance panel?	Answer aloud; cite the chapter RESULT line.		ch04
-Does React automatically prevent thrashing? Why/why not?	Answer aloud; cite the chapter RESULT line.		ch04
-How does virtualization interact with layout cost?	Answer aloud; cite the chapter RESULT line.		ch04
-What is CSS `contain` and when does it help?	Answer aloud; cite the chapter RESULT line.		ch04
-Define a long task and why 50 ms matters.	Answer aloud; cite the chapter RESULT line.	Relate to INP.	ch05
-How do you break a 200 ms loop without Workers?	Answer aloud; cite the chapter RESULT line.		ch05
-`requestIdleCallback` vs chunking with rAF — trade-offs?	Answer aloud; cite the chapter RESULT line.		ch05
-When should you move work to a Web Worker instead of yielding?	Answer aloud; cite the chapter RESULT line.		ch05
-How would you schedule “nice to have” work vs input handlers?	Answer aloud; cite the chapter RESULT line.		ch05
-What is cooperative multitasking in the browser?	Answer aloud; cite the chapter RESULT line.		ch05
-How do frameworks’ concurrent features relate to yielding? (conceptual)	Answer aloud; cite the chapter RESULT line.		ch05
-How do you test that chunking keeps frames available (model)?	Answer aloud; cite the chapter RESULT line.		ch05
-Explain max-age vs Expires vs ETag.	Answer aloud; cite the chapter RESULT line.	What is a 304?	ch06
-When do you choose no-store vs no-cache?	Answer aloud; cite the chapter RESULT line.		ch06
-How does `Vary: Accept-Encoding` / Cookie break cache hit rate?	Answer aloud; cite the chapter RESULT line.		ch06
-Design cache headers for hashed JS (`app.abc123.js`) vs `index.html`.	Answer aloud; cite the chapter RESULT line.		ch06
-What is stale-while-revalidate UX-wise?	Answer aloud; cite the chapter RESULT line.		ch06
-How do CDNs and browser caches differ for HTML?	Answer aloud; cite the chapter RESULT line.		ch06
-How would a Service Worker change your header strategy? (high level)	Answer aloud; cite the chapter RESULT line.		ch06
-How do you debug “why didn’t it cache?” in DevTools?	Answer aloud; cite the chapter RESULT line.		ch06
-Sketch a waterfall from a bad effect chain.	Answer aloud; cite the chapter RESULT line.	fix it.	ch07
-When is sequential fetch correct?	Answer aloud; cite the chapter RESULT line.		ch07
-How do you compute the critical path of a fetch DAG?	Answer aloud; cite the chapter RESULT line.		ch07
-Client vs BFF aggregation — trade-offs?	Answer aloud; cite the chapter RESULT line.		ch07
-Cap concurrency to 4 — why?	Answer aloud; cite the chapter RESULT line.		ch07
-Preload next-route data — how?	Answer aloud; cite the chapter RESULT line.		ch07
-How do waterfalls interact with SSR/TTFB?	Answer aloud; cite the chapter RESULT line.		ch07
-Quote a demo number in an interview answer.	Answer aloud; cite the chapter RESULT line.		ch07
-User types fast; responses return out of order — what breaks?	Answer aloud; cite the chapter RESULT line.	Two fixes.	ch08
-Implement latest-wins without AbortController — what’s worse?	Answer aloud; cite the chapter RESULT line.		ch08
-When do you abort vs ignore?	Answer aloud; cite the chapter RESULT line.		ch08
-How do you dedupe identical in-flight GETs?	Answer aloud; cite the chapter RESULT line.		ch08
-How should retries interact with aborted signals?	Answer aloud; cite the chapter RESULT line.		ch08
-Race-safe optimistic update confirm — pitfalls?	Answer aloud; cite the chapter RESULT line.		ch08
-How do you test races with a fake clock/network?	Answer aloud; cite the chapter RESULT line.		ch08
-Where do races hide besides fetch (IndexedDB, postMessage)?	Answer aloud; cite the chapter RESULT line.		ch08
-Why normalize API responses in a client store?	Answer aloud; cite the chapter RESULT line.	Cost of not normalizing.	ch09
-How do you update a user name shown in 12 lists?	Answer aloud; cite the chapter RESULT line.		ch09
-Design keys for entities without stable ids.	Answer aloud; cite the chapter RESULT line.		ch09
-How do you handle deletes / tombstones?	Answer aloud; cite the chapter RESULT line.		ch09
-Pagination + normalization — where do page lists live?	Answer aloud; cite the chapter RESULT line.		ch09
-When is denormalized server-state OK?	Answer aloud; cite the chapter RESULT line.		ch09
-Compare normalized cache to “keep server HTML fragments”.	Answer aloud; cite the chapter RESULT line.		ch09
-How do GraphQL clients approach this? (prod)	Answer aloud; cite the chapter RESULT line.		ch09
-When is optimistic UI worth the complexity?	Answer aloud; cite the chapter RESULT line.	When is it wrong?	ch10
-Design rollback for failed “like”.	Answer aloud; cite the chapter RESULT line.		ch10
-Out-of-order server acks — how do you reconcile?	Answer aloud; cite the chapter RESULT line.		ch10
-How do you keep a11y announcements correct during optimistic flips?	Answer aloud; cite the chapter RESULT line.		ch10
-Optimistic create with temporary client ids — migration to server ids?	Answer aloud; cite the chapter RESULT line.		ch10
-Contrast with offline-first queues.	Answer aloud; cite the chapter RESULT line.		ch10
-How do you prevent double-submit while optimistic?	Answer aloud; cite the chapter RESULT line.		ch10
-Metrics: track rollback rate — why?	Answer aloud; cite the chapter RESULT line.		ch10
-Design a 100k-row feed — DOM strategy?	Answer aloud; cite the chapter RESULT line.	measure success.	ch11
-How do you pick overscan?	Answer aloud; cite the chapter RESULT line.		ch11
-Variable heights — approaches?	Answer aloud; cite the chapter RESULT line.		ch11
-Keyboard / screen reader issues?	Answer aloud; cite the chapter RESULT line.		ch11
-`scrollToIndex` with estimates?	Answer aloud; cite the chapter RESULT line.		ch11
-Horizontal matrices — what changes?	Answer aloud; cite the chapter RESULT line.		ch11
-When is pagination better?	Answer aloud; cite the chapter RESULT line.		ch11
-How do property tests catch off-by-one windows?	Answer aloud; cite the chapter RESULT line.		ch11
-Offset vs cursor pagination for an infinite feed?	Answer aloud; cite the chapter RESULT line.	Deletes mid-list.	ch12
-Prevent duplicate page loads under rapid scroll.	Answer aloud; cite the chapter RESULT line.		ch12
-Bidirectional chat history scroll — design.	Answer aloud; cite the chapter RESULT line.		ch12
-Restore scroll position when returning to a feed?	Answer aloud; cite the chapter RESULT line.		ch12
-IntersectionObserver rootMargin tuning.	Answer aloud; cite the chapter RESULT line.		ch12
-Error retry UX without dup pages.	Answer aloud; cite the chapter RESULT line.		ch12
-SEO implications of infinite scroll.	Answer aloud; cite the chapter RESULT line.		ch12
-Prefetch next page — when?	Answer aloud; cite the chapter RESULT line.		ch12
-Design autocomplete for global search.	Answer aloud; cite the chapter RESULT line.	Mobile keyboard.	ch13
-Where do you put caching — HTTP, memory LRU, both?	Answer aloud; cite the chapter RESULT line.		ch13
-Combobox a11y essentials.	Answer aloud; cite the chapter RESULT line.		ch13
-How do you avoid XSS in highlights?	Answer aloud; cite the chapter RESULT line.		ch13
-Ranking: client vs server?	Answer aloud; cite the chapter RESULT line.		ch13
-Analytics impressions without flooding.	Answer aloud; cite the chapter RESULT line.		ch13
-Offline / slow-2G behavior.	Answer aloud; cite the chapter RESULT line.		ch13
-Compose debounce + abort — draw the pipeline.	Answer aloud; cite the chapter RESULT line.		ch13
-Keyboard-navigable list.	Answer aloud; cite the chapter RESULT line.	Multi-select.	ch14
-aria-activedescendant vs moving DOM focus.	Answer aloud; cite the chapter RESULT line.		ch14
-Focus when virtualizing?	Answer aloud; cite the chapter RESULT line.		ch14
-Nested widgets (menu in dialog).	Answer aloud; cite the chapter RESULT line.		ch14
-Skip links and landmarks.	Answer aloud; cite the chapter RESULT line.		ch14
-Mouse + keyboard parity.	Answer aloud; cite the chapter RESULT line.		ch14
-Testing focus management.	Answer aloud; cite the chapter RESULT line.		ch14
-Red flag: removing outlines.	Answer aloud; cite the chapter RESULT line.		ch14
-Design undo for a text editor.	Answer aloud; cite the chapter RESULT line.	Coalesce typing.	ch15
-Command vs memento — memory.	Answer aloud; cite the chapter RESULT line.		ch15
-Multi-step transaction undo.	Answer aloud; cite the chapter RESULT line.		ch15
-Collaborative editing — why naive stacks fail.	Answer aloud; cite the chapter RESULT line.		ch15
-Undo across async optimistic ops.	Answer aloud; cite the chapter RESULT line.		ch15
-Persist undo stack? Privacy?	Answer aloud; cite the chapter RESULT line.		ch15
-Selective / non-linear undo.	Answer aloud; cite the chapter RESULT line.		ch15
-Testing inverse correctness.	Answer aloud; cite the chapter RESULT line.		ch15
-Design reorderable list.	Answer aloud; cite the chapter RESULT line.	Touch.	ch16
-Why HTML5 DnD is often avoided.	Answer aloud; cite the chapter RESULT line.		ch16
-Keyboard alternative for a11y.	Answer aloud; cite the chapter RESULT line.		ch16
-Auto-scroll near edges.	Answer aloud; cite the chapter RESULT line.		ch16
-Multi-select drag.	Answer aloud; cite the chapter RESULT line.		ch16
-Droppable zones + cancel.	Answer aloud; cite the chapter RESULT line.		ch16
-Virtualization + drag preview.	Answer aloud; cite the chapter RESULT line.		ch16
-Announce reorder to SR users.	Answer aloud; cite the chapter RESULT line.		ch16
-Split a mid-size SPA.	Answer aloud; cite the chapter RESULT line.	Critical path?	ch17
-Preload vs prefetch.	Answer aloud; cite the chapter RESULT line.		ch17
-Shared dependency duplication.	Answer aloud; cite the chapter RESULT line.		ch17
-Import-on-visible.	Answer aloud; cite the chapter RESULT line.		ch17
-Bundle budgets in CI.	Answer aloud; cite the chapter RESULT line.		ch17
-Splitting vs SSR/hydration.	Answer aloud; cite the chapter RESULT line.		ch17
-Microfrontends vs lazy routes.	Answer aloud; cite the chapter RESULT line.		ch17
-Measure before/after.	Answer aloud; cite the chapter RESULT line.		ch17
-Stop CLS from images.	Answer aloud; cite the chapter RESULT line.	Ads/embeds.	ch18
-LCP image loading strategy.	Answer aloud; cite the chapter RESULT line.		ch18
-srcset + sizes example.	Answer aloud; cite the chapter RESULT line.		ch18
-AVIF/WebP negotiation.	Answer aloud; cite the chapter RESULT line.		ch18
-LQIP without shift.	Answer aloud; cite the chapter RESULT line.		ch18
-Background vs <img> for LCP.	Answer aloud; cite the chapter RESULT line.		ch18
-`picture` art direction.	Answer aloud; cite the chapter RESULT line.		ch18
-Verify CLS in field data.	Answer aloud; cite the chapter RESULT line.		ch18
-SPA memory grows on navigation — diagnose.	Answer aloud; cite the chapter RESULT line.	Tools.	ch19
-Classic effect leak patterns.	Answer aloud; cite the chapter RESULT line.		ch19
-Detached DOM retained by closures.	Answer aloud; cite the chapter RESULT line.		ch19
-Caches without bounds.	Answer aloud; cite the chapter RESULT line.		ch19
-WebSocket cleanup on leave.	Answer aloud; cite the chapter RESULT line.		ch19
-Heap snapshot methodology.	Answer aloud; cite the chapter RESULT line.		ch19
-WeakRef — when useful?	Answer aloud; cite the chapter RESULT line.		ch19
-How demos assert flat listeners?	Answer aloud; cite the chapter RESULT line.		ch19
-Explain LCP/INP/CLS to a PM.	Answer aloud; cite the chapter RESULT line.	Thresholds.	ch20
-Lab 100 but field poor — why?	Answer aloud; cite the chapter RESULT line.		ch20
-Attribute bad INP to a long task.	Answer aloud; cite the chapter RESULT line.		ch20
-What element became LCP?	Answer aloud; cite the chapter RESULT line.		ch20
-CLS from fonts vs images.	Answer aloud; cite the chapter RESULT line.		ch20
-Performance budgets.	Answer aloud; cite the chapter RESULT line.		ch20
-Third-party scripts vs INP.	Answer aloud; cite the chapter RESULT line.		ch20
-Correlate RUM with releases.	Answer aloud; cite the chapter RESULT line.		ch20
-Accessible modal.	Answer aloud; cite the chapter RESULT line.	Nested popovers.	ch21
-Polite vs assertive live regions.	Answer aloud; cite the chapter RESULT line.		ch21
-Focus restore after close.	Answer aloud; cite the chapter RESULT line.		ch21
-Defend a custom widget vs APG.	Answer aloud; cite the chapter RESULT line.		ch21
-Reduced motion carousels.	Answer aloud; cite the chapter RESULT line.		ch21
-Contrast vs info-not-by-color.	Answer aloud; cite the chapter RESULT line.		ch21
-axe + keyboard — enough?	Answer aloud; cite the chapter RESULT line.		ch21
-Notifications + live regions.	Answer aloud; cite the chapter RESULT line.		ch21
-Show a DOM XSS and fix it.	Answer aloud; cite the chapter RESULT line.	Framework escaping limits.	ch22
-Is innerHTML ever OK?	Answer aloud; cite the chapter RESULT line.		ch22
-Sanitize vs escape.	Answer aloud; cite the chapter RESULT line.		ch22
-Markdown-to-HTML risks.	Answer aloud; cite the chapter RESULT line.		ch22
-javascript: / data: in href.	Answer aloud; cite the chapter RESULT line.		ch22
-CSP as mitigation — not enough.	Answer aloud; cite the chapter RESULT line.		ch22
-Safe typeahead highlights.	Answer aloud; cite the chapter RESULT line.		ch22
-UGC HTML threat model.	Answer aloud; cite the chapter RESULT line.		ch22
-Where do you store session tokens?	Answer aloud; cite the chapter RESULT line.	WebView.	ch23
-Why localStorage fails under XSS.	Answer aloud; cite the chapter RESULT line.		ch23
-CSRF with cookie sessions.	Answer aloud; cite the chapter RESULT line.		ch23
-SameSite=Lax vs Strict vs None.	Answer aloud; cite the chapter RESULT line.		ch23
-Refresh token rotation UX.	Answer aloud; cite the chapter RESULT line.		ch23
-Silent renew risks.	Answer aloud; cite the chapter RESULT line.		ch23
-Logout: what must clear?	Answer aloud; cite the chapter RESULT line.		ch23
-Realtime WS auth interaction.	Answer aloud; cite the chapter RESULT line.		ch23
-Draft a strict CSP for a SPA.	Answer aloud; cite the chapter RESULT line.	Third parties.	ch24
-Nonce vs hash for inline.	Answer aloud; cite the chapter RESULT line.		ch24
-What TT solves beyond CSP?	Answer aloud; cite the chapter RESULT line.		ch24
-Report-only first — what do you look for?	Answer aloud; cite the chapter RESULT line.		ch24
-Classic CSP bypasses (awareness).	Answer aloud; cite the chapter RESULT line.		ch24
-SSR/hydration nonces.	Answer aloud; cite the chapter RESULT line.		ch24
-Enforcement vs breakage.	Answer aloud; cite the chapter RESULT line.		ch24
-Measure XSS blocked in prod.	Answer aloud; cite the chapter RESULT line.		ch24
-Design client routing for a dashboard.	Answer aloud; cite the chapter RESULT line.	Deep links.	ch25
-Scroll restoration strategy.	Answer aloud; cite the chapter RESULT line.		ch25
-Route loaders vs waterfalls (07).	Answer aloud; cite the chapter RESULT line.		ch25
-Code-split per route (17).	Answer aloud; cite the chapter RESULT line.		ch25
-Dirty-form blockers.	Answer aloud; cite the chapter RESULT line.		ch25
-Nested layouts.	Answer aloud; cite the chapter RESULT line.		ch25
-MPA vs SPA vs hybrid.	Answer aloud; cite the chapter RESULT line.		ch25
-Back button + modal routes.	Answer aloud; cite the chapter RESULT line.		ch25
-When do you SSR?	Answer aloud; cite the chapter RESULT line.	When not?	ch26
-What is a hydration mismatch?	Answer aloud; cite the chapter RESULT line.		ch26
-Streaming SSR for LCP.	Answer aloud; cite the chapter RESULT line.		ch26
-Selective hydration.	Answer aloud; cite the chapter RESULT line.		ch26
-Auth-gated SSR caching pitfalls.	Answer aloud; cite the chapter RESULT line.		ch26
-Client-only libraries.	Answer aloud; cite the chapter RESULT line.		ch26
-SSG/ISR vs SSR.	Answer aloud; cite the chapter RESULT line.		ch26
-Measure TTFB vs hydration CPU.	Answer aloud; cite the chapter RESULT line.		ch26
-What work belongs in a Worker?	Answer aloud; cite the chapter RESULT line.		ch27
-Structured clone vs transferable.	Answer aloud; cite the chapter RESULT line.		ch27
-Design a pool for image decode.	Answer aloud; cite the chapter RESULT line.		ch27
-Cancel a running job.	Answer aloud; cite the chapter RESULT line.		ch27
-SharedWorker vs dedicated.	Answer aloud; cite the chapter RESULT line.		ch27
-OffscreenCanvas mention.	Answer aloud; cite the chapter RESULT line.		ch27
-Debugging Worker perf.	Answer aloud; cite the chapter RESULT line.		ch27
-Yield vs worker decision tree (05).	Answer aloud; cite the chapter RESULT line.		ch27
-Choose WS vs SSE vs long-poll.	Answer aloud; cite the chapter RESULT line.		ch28
-Backoff + jitter why?	Answer aloud; cite the chapter RESULT line.		ch28
-Exactly-once UI over at-least-once.	Answer aloud; cite the chapter RESULT line.		ch28
-Presence sketch.	Answer aloud; cite the chapter RESULT line.		ch28
-Auth expiry mid-socket.	Answer aloud; cite the chapter RESULT line.		ch28
-Backpressure.	Answer aloud; cite the chapter RESULT line.		ch28
-SSE Last-Event-ID.	Answer aloud; cite the chapter RESULT line.		ch28
-Offline outbound queue.	Answer aloud; cite the chapter RESULT line.		ch28
-When does React re-render a child?	Answer aloud; cite the chapter RESULT line.		ch29
-memo/bailout.	Answer aloud; cite the chapter RESULT line.		ch29
-Keys vs reconciliation.	Answer aloud; cite the chapter RESULT line.		ch29
-Render phase purity.	Answer aloud; cite the chapter RESULT line.		ch29
-Commit side effects.	Answer aloud; cite the chapter RESULT line.		ch29
-Why index keys break state.	Answer aloud; cite the chapter RESULT line.		ch29
-Concurrent interruption (31).	Answer aloud; cite the chapter RESULT line.		ch29
-Measuring re-renders.	Answer aloud; cite the chapter RESULT line.		ch29
-Why are index keys dangerous?	Answer aloud; cite the chapter RESULT line.		ch30
-Stable id strategies.	Answer aloud; cite the chapter RESULT line.		ch30
-useEffect cleanup rules.	Answer aloud; cite the chapter RESULT line.		ch30
-Strict Mode double-invoke.	Answer aloud; cite the chapter RESULT line.		ch30
-deps array pitfalls.	Answer aloud; cite the chapter RESULT line.		ch30
-Layout vs paint effects.	Answer aloud; cite the chapter RESULT line.		ch30
-List virtualization + keys (11).	Answer aloud; cite the chapter RESULT line.		ch30
-Measuring listener growth (19).	Answer aloud; cite the chapter RESULT line.		ch30
-startTransition vs setState.	Answer aloud; cite the chapter RESULT line.		ch31
-Suspense waterfalls vs 07.	Answer aloud; cite the chapter RESULT line.		ch31
-Hydration + Suspense (26).	Answer aloud; cite the chapter RESULT line.		ch31
-When concurrent doesn’t help.	Answer aloud; cite the chapter RESULT line.		ch31
-Lanes intuition.	Answer aloud; cite the chapter RESULT line.		ch31
-Tearing risks.	Answer aloud; cite the chapter RESULT line.		ch31
-useDeferredValue.	Answer aloud; cite the chapter RESULT line.		ch31
-Measuring INP under transitions.	Answer aloud; cite the chapter RESULT line.		ch31
-Precache budget.	Answer aloud; cite the chapter RESULT line.		ch32
-Bypass for APIs.	Answer aloud; cite the chapter RESULT line.		ch32
-Update/reload UX.	Answer aloud; cite the chapter RESULT line.		ch32
-Security scope.	Answer aloud; cite the chapter RESULT line.		ch32
-Contrast HTTP cache (06).	Answer aloud; cite the chapter RESULT line.		ch32
-skipWaiting risks.	Answer aloud; cite the chapter RESULT line.		ch32
-Versioned caches.	Answer aloud; cite the chapter RESULT line.		ch32
-Measuring hit ratio.	Answer aloud; cite the chapter RESULT line.		ch32
-Optimistic offline vs chapter 10.	Answer aloud; cite the chapter RESULT line.		ch33
-Sync ordering.	Answer aloud; cite the chapter RESULT line.		ch33
-Auth expiry while offline.	Answer aloud; cite the chapter RESULT line.		ch33
-Storage quotas.	Answer aloud; cite the chapter RESULT line.		ch33
-Idempotency keys.	Answer aloud; cite the chapter RESULT line.		ch33
-Conflict UI patterns.	Answer aloud; cite the chapter RESULT line.		ch33
-Background Sync API.	Answer aloud; cite the chapter RESULT line.		ch33
-Partial replay failures.	Answer aloud; cite the chapter RESULT line.		ch33
-Why concat fails i18n.	Answer aloud; cite the chapter RESULT line.		ch34
-ICU vs Fluent.	Answer aloud; cite the chapter RESULT line.		ch34
-Bundling catalogs.	Answer aloud; cite the chapter RESULT line.		ch34
-Pseudo-localization.	Answer aloud; cite the chapter RESULT line.		ch34
-XSS via interpolation (22).	Answer aloud; cite the chapter RESULT line.		ch34
-Locale negotiation.	Answer aloud; cite the chapter RESULT line.		ch34
-Number/date formatting.	Answer aloud; cite the chapter RESULT line.		ch34
-Split catalogs / lazy locales.	Answer aloud; cite the chapter RESULT line.		ch34
-Logical CSS properties.	Answer aloud; cite the chapter RESULT line.		ch35
-Numbers/dates locale.	Answer aloud; cite the chapter RESULT line.		ch35
-Font loading per script.	Answer aloud; cite the chapter RESULT line.		ch35
-Screenshot testing RTL.	Answer aloud; cite the chapter RESULT line.		ch35
-Physical vs logical bugs.	Answer aloud; cite the chapter RESULT line.		ch35
-Bidirectional text.	Answer aloud; cite the chapter RESULT line.		ch35
-Reflow cost of locale switch.	Answer aloud; cite the chapter RESULT line.		ch35
-Component library RTL support.	Answer aloud; cite the chapter RESULT line.		ch35
-When iframe vs JS integration.	Answer aloud; cite the chapter RESULT line.		ch36
-Resize/perf.	Answer aloud; cite the chapter RESULT line.		ch36
-a11y across frames.	Answer aloud; cite the chapter RESULT line.		ch36
-Cookie partitioning.	Answer aloud; cite the chapter RESULT line.		ch36
-sandbox tokens.	Answer aloud; cite the chapter RESULT line.		ch36
-postMessage provenance.	Answer aloud; cite the chapter RESULT line.		ch36
-CSP frame-ancestors.	Answer aloud; cite the chapter RESULT line.		ch36
-Payment iframes.	Answer aloud; cite the chapter RESULT line.		ch36
-When not to MFE.	Answer aloud; cite the chapter RESULT line.		ch37
-Contract versioning.	Answer aloud; cite the chapter RESULT line.		ch37
-SSR+MFE pain (26).	Answer aloud; cite the chapter RESULT line.		ch37
-Security of remote code.	Answer aloud; cite the chapter RESULT line.		ch37
-Shared singleton risks.	Answer aloud; cite the chapter RESULT line.		ch37
-Deploy independence.	Answer aloud; cite the chapter RESULT line.		ch37
-Failure isolation.	Answer aloud; cite the chapter RESULT line.		ch37
-Measuring duplicate bytes.	Answer aloud; cite the chapter RESULT line.		ch37
-When canvas vs DOM.	Answer aloud; cite the chapter RESULT line.		ch38
-Screen reader mirror.	Answer aloud; cite the chapter RESULT line.		ch38
-DPI scaling.	Answer aloud; cite the chapter RESULT line.		ch38
-vs virtual DOM grid (11).	Answer aloud; cite the chapter RESULT line.		ch38
-Dirty rects.	Answer aloud; cite the chapter RESULT line.		ch38
-Hit testing.	Answer aloud; cite the chapter RESULT line.		ch38
-Pointer vs keyboard.	Answer aloud; cite the chapter RESULT line.		ch38
-Memory of offscreen buffers.	Answer aloud; cite the chapter RESULT line.		ch38
-Feature detection.	Answer aloud; cite the chapter RESULT line.		ch39
-Memory limits.	Answer aloud; cite the chapter RESULT line.		ch39
-Security.	Answer aloud; cite the chapter RESULT line.		ch39
-Why most UI stays DOM/canvas2d.	Answer aloud; cite the chapter RESULT line.		ch39
-Upload vs kernel cost.	Answer aloud; cite the chapter RESULT line.		ch39
-When GPU doesn’t help.	Answer aloud; cite the chapter RESULT line.		ch39
-Fallback UX.	Answer aloud; cite the chapter RESULT line.		ch39
-Measuring GPU wins.	Answer aloud; cite the chapter RESULT line.		ch39
-Token tiers.	Answer aloud; cite the chapter RESULT line.		ch40
-Runtime theming.	Answer aloud; cite the chapter RESULT line.		ch40
-SSR class themes (26).	Answer aloud; cite the chapter RESULT line.		ch40
-Measuring style recalc.	Answer aloud; cite the chapter RESULT line.		ch40
-CSS vars vs JS theme.	Answer aloud; cite the chapter RESULT line.		ch40
-Bundle size of token graphs.	Answer aloud; cite the chapter RESULT line.		ch40
-Cascade cost.	Answer aloud; cite the chapter RESULT line.		ch40
-Design-system packaging.	Answer aloud; cite the chapter RESULT line.		ch40
-Avoiding theme flash.	Answer aloud; cite the chapter RESULT line.		ch41
-System vs user pref.	Answer aloud; cite the chapter RESULT line.		ch41
-a11y contrast.	Answer aloud; cite the chapter RESULT line.		ch41
-CSS vs canvas theming (38).	Answer aloud; cite the chapter RESULT line.		ch41
-prefers-color-scheme.	Answer aloud; cite the chapter RESULT line.		ch41
-Class on html.	Answer aloud; cite the chapter RESULT line.		ch41
-Storage of theme pref.	Answer aloud; cite the chapter RESULT line.		ch41
-Measuring FOUC frames.	Answer aloud; cite the chapter RESULT line.		ch41
+When do you choose debounce over throttle for a search box?	Debounce waits for a pause, so only the final query reaches the network; throttle would still send mid-word queries.	What changes for a scroll-driven progress bar?	ch01
+How do you test debounce with a fake clock?	Inject a Clock, call the debounced function, advance the fake clock past waitMs and assert exactly one call with the last arguments.	How do you prove no call fires before waitMs has elapsed?	ch01
+Why is debouncing a Pay button dangerous?	Debounce delays and collapses clicks, so a payment can feel dead or lose a click; payments need an immediate, idempotent submit.	How do you prevent a double charge without relying on debounce?	ch01
+What does trailing-edge throttle buy you?	It guarantees the last value in a burst is delivered, so the UI ends in the correct final state.	What bug appears if you throttle with trailing switched off?	ch01
+Where should debounce live — component or API client?	Debounce user intent in the input component and keep the API client free of timing, so other callers are not silently delayed.	Where would you put it for a search hook shared by three screens?	ch01
+How do you cancel a pending debounced call on navigation?	Expose cancel() and call it from the teardown path so a timer cannot fire against an unmounted view.	What leaks if you forget to cancel on a route change?	ch01
+When does adding `maxWait` to a debounce actually matter?	Plain debounce can starve forever during continuous input; maxWait forces a call at least every N milliseconds.	Name a UI where starvation hurts, such as autosave while typing.	ch01
+How does debounce compose with AbortController for typeahead?	Debounce limits how often requests start, while abort cancels the previous in-flight one so only the latest response can paint.	If you could keep only one of the two, which fixes stale results?	ch01
+In what order do `setTimeout(0)`, `Promise.then`, and sync code run?	Sync code finishes first, then every microtask drains, then the next timer task runs; setTimeout(0) is a macrotask.	Where does `queueMicrotask` fit?	ch02
+Why can a tight Promise chain starve rendering?	The engine drains the whole microtask queue before it may render, so a chain that keeps enqueueing never yields a frame.	How would you break the chain so a paint can get through?	ch02
+What is a “rendering opportunity” in the HTML event loop?	A point between tasks where the browser may update rendering; it is not guaranteed after every single task.	Which callbacks run inside that rendering step?	ch02
+How does `async/await` map onto microtasks?	Each await schedules its continuation as a promise reaction, so the code after await runs as a microtask.	Where does the code after await run relative to a setTimeout(0)?	ch02
+Why is `setTimeout(fn, 0)` not “next frame”?	It queues a clamped timer task unrelated to the frame schedule; use requestAnimationFrame for paint-aligned work.	When would you choose rAF over setTimeout for an animation?	ch02
+How would you explain jank from a long sync `JSON.parse` using the event loop model?	The parse is one uninterruptible task, so input and paint tasks wait in the queue until it finishes.	How would you split or offload that parse?	ch02
+What happens if a microtask schedules another microtask forever?	The microtask queue never empties, so timers, input and rendering never run and the tab freezes.	How does the starvation guard in the second challenge detect it?	ch02
+How do browsers decide when to paint relative to tasks?	They aim for the display refresh, about 16.7 ms at 60 Hz, and render between tasks when something changed.	Why can a 100 ms task still drop frames when the next task is empty?	ch02
+Walk from HTML bytes to first paint.	Parse HTML into the DOM and CSS into the CSSOM, combine them into a render tree, then lay out and paint; CSS blocks the render tree, not DOM building.	Where does CSS block?	ch03
+async vs defer vs blocking script — pick for analytics vs app bootstrap.	Analytics is non-critical so async fits; app bootstrap that needs the DOM uses defer; blocking scripts pause the parser.	What breaks if two async scripts depend on each other?	ch03
+How do preload and prefetch differ?	Preload fetches something this page needs at high priority; prefetch fetches for a likely future navigation at low priority.	Which one risks stealing bandwidth from the LCP image?	ch03
+Why can one CSS file delay LCP even if the LCP image is ready?	The browser will not paint until the CSSOM is ready, so a slow blocking stylesheet holds back every paint including the image.	How would you shorten the CSS critical path?	ch03
+How do you measure CRP in DevTools?	Use the Performance panel to see when CSS finishes, when parsing resumes and when the FCP and LCP markers fire.	Which number in the demo corresponds to the FCP marker?	ch03
+What does “render-blocking” mean for fonts?	Text may be invisible or swapped until the font arrives, depending on font-display, which moves first meaningful text paint.	When is font-display: optional the right choice?	ch03
+When is inline critical CSS worth it?	When a small above-the-fold slice removes a blocking round trip and the rest of the CSS can load asynchronously.	What do you lose on repeat visits compared with a cached stylesheet?	ch03
+How does HTTP/2 or HTTP/3 change CRP tactics?	Multiplexing makes many small requests cheaper, but CSS is still render-blocking, so bundling choices change while blocking rules do not.	Does HTTP/2 make inlining critical CSS pointless?	ch03
+What is layout thrashing? Show a 3-line example.	Interleaving style writes with geometry reads forces a synchronous layout each time, for example write height then read offsetHeight in a loop.	How do you fix it?	ch04
+Why does reading `offsetHeight` after writes flush layout?	The browser must return up-to-date geometry, so it recalculates layout immediately instead of waiting for the next frame.	Which other properties force the same flush?	ch04
+How would you structure a scroll-linked animation to avoid thrash?	Read scroll position once per frame inside requestAnimationFrame, then apply every write using transform.	Why not read the position inside the scroll event itself?	ch04
+When is `transform`/`opacity` preferable to top/left?	They are compositor-friendly and skip layout, while top and left trigger layout on every frame.	What does will-change cost you?	ch04
+How do you detect thrashing in Performance panel?	Look for repeated purple Layout blocks with a forced reflow warning inside a single task.	Which stack frame points at the culprit?	ch04
+Does React automatically prevent thrashing? Why/why not?	No; React batches renders, but your own effects and refs can still interleave DOM reads and writes.	Where would you place measurement code in a React component?	ch04
+How does virtualization interact with layout cost?	Fewer DOM nodes means each forced layout touches less of the tree, so both cost per layout and node count drop.	Does virtualizing remove the need to batch reads and writes?	ch04
+What is CSS `contain` and when does it help?	contain promises that a subtree's layout and paint cannot affect the rest, so changes inside need not re-lay out the page.	What is the risk of contain: size on content with dynamic height?	ch04
+Define a long task and why 50 ms matters.	A task that blocks the main thread for more than 50 ms; beyond that, input and paint wait long enough for users to feel lag.	Relate to INP.	ch05
+How do you break a 200 ms loop without Workers?	Process in chunks under a time budget and yield to the event loop between chunks so input and paint can run.	How do you choose the time budget per chunk?	ch05
+`requestIdleCallback` vs chunking with rAF — trade-offs?	Idle callbacks run only when the browser is idle and can be starved, while rAF chunks are frame-aligned and suit visual work.	Which would you use to flush analytics beacons?	ch05
+When should you move work to a Web Worker instead of yielding?	When the work is pure CPU, long, and does not need the DOM, a worker removes it from the main thread entirely.	What does postMessage cost for a large payload?	ch05
+How would you schedule “nice to have” work vs input handlers?	Run input handlers at user-blocking priority and push optional work to idle or background priority so it can be deferred.	How does scheduler.postTask express those priorities?	ch05
+What is cooperative multitasking in the browser?	Tasks must yield voluntarily because the main thread cannot be preempted, so every chunk has to be short.	What happens when one task refuses to yield?	ch05
+How do frameworks’ concurrent features relate to yielding? (conceptual)	They slice rendering work into small units and yield between them, the same chunk-and-yield idea applied to rendering.	Does concurrent rendering remove the need for your own chunking?	ch05
+How do you test that chunking keeps frames available (model)?	Run the model on a fake clock and assert the longest span between yields stays under budget while every item is processed once.	Which demo number proves it, max span or yield count?	ch05
+Explain max-age vs Expires vs ETag.	max-age is a relative freshness lifetime that supersedes the absolute Expires date, and ETag is the validator used once freshness ends.	What is a 304?	ch06
+When do you choose no-store vs no-cache?	no-store forbids keeping any copy, for sensitive data, while no-cache allows storing but forces revalidation before each reuse.	Which one fits an account page with personal data?	ch06
+How does `Vary: Accept-Encoding` / Cookie break cache hit rate?	Each distinct value of a varied header creates its own cache entry, so Vary: Cookie fragments a shared cache per user.	How would you keep personalisation from varying the whole page?	ch06
+Design cache headers for hashed JS (`app.abc123.js`) vs `index.html`.	Hashed JS gets a long max-age with immutable because its URL changes per release, while index.html uses no-cache so it always revalidates.	What goes wrong if index.html is cached for a day?	ch06
+What does stale-while-revalidate mean for the user experience?	The user gets the cached copy instantly while a background request refreshes it for the next view.	What does the user see if the background refresh fails?	ch06
+How do CDNs and browser caches differ for HTML?	A CDN is shared across users and honours s-maxage and purges, while a browser cache is private and follows max-age.	How do you purge HTML at the edge after a release?	ch06
+How would a Service Worker change your header strategy? (high level)	A service worker can answer from its own cache whatever the headers say, so headers then govern the worker's own fetches and updates.	Why must the service worker script itself avoid long caching?	ch06
+How do you debug “why didn’t it cache?” in DevTools?	Read the response headers for Cache-Control, Vary and validators and check the Network size column for disk cache or 304.	What does the DevTools disable-cache checkbox change?	ch06
+Sketch a waterfall from a bad effect chain.	A parent effect fetches, the child mounts only after the data arrives and fetches its own data, so each step waits for the previous render.	How does moving the fetches into the route loader change the timeline?	ch07
+When is sequential fetch correct?	When a request genuinely needs the previous response, such as an id or token, so the dependency forces the order.	How do you spot a dependency that is not real?	ch07
+How do you compute the critical path of a fetch DAG?	Take the longest chain by summed latency along dependency edges; total time equals that chain, not the sum of all requests.	In the demo, which chain makes the DAG take 400 ms?	ch07
+Client vs BFF aggregation — trade-offs?	A BFF collapses round trips and hides fan-out from slow clients but adds a hop to own, while client aggregation is simpler but exposes latency.	When would GraphQL be the aggregation layer instead?	ch07
+Cap concurrency to 4 — why?	Browsers and servers throttle per-origin connections, so firing 50 requests just queues them and delays the important ones.	How would you prioritise critical requests inside the pool?	ch07
+How do you preload data for the next route before the user clicks?	Start the route's fetch on hover or intent, or in the route loader, and cache it so navigation reads an in-flight or finished request.	What do you do when the user never navigates?	ch07
+How do waterfalls interact with SSR/TTFB?	Server-side waterfalls add to TTFB because HTML cannot stream until data resolves, so parallel fetching matters even more.	How does streaming SSR hide a slow dependency?	ch07
+Quote a demo number in an interview answer.	Quote the scripted result, such as three 200 ms calls taking 600 ms sequentially but 200 ms in parallel, and state the assumption.	How would that number change with a concurrency cap of 2?	ch07
+User types fast; responses return out of order — what breaks?	An older slow response can arrive last and overwrite the newer result, so the UI shows data for a query the user already replaced.	Two fixes.	ch08
+Implement latest-wins without AbortController — what’s worse?	Tag each request with a generation id and ignore stale responses; the network work still completes, wasting bandwidth and server load.	How does the in-flight count differ between ignoring and aborting?	ch08
+When do you abort vs ignore?	Abort when the request is expensive and its result is useless; ignore when you cannot cancel or still want to cache the response.	Which would you choose for a mutation, and why?	ch08
+How do you dedupe identical in-flight GETs?	Key requests by method and URL and share one promise among callers until it settles, then clear the entry.	What happens to the shared request if one caller aborts?	ch08
+How should retries interact with aborted signals?	Check signal.aborted before every retry and never retry after an abort, or you resurrect work the user cancelled.	How do you keep retry backoff itself cancellable?	ch08
+Race-safe optimistic update confirm — pitfalls?	A late confirm for an older mutation can overwrite newer state, so confirms must be matched by operation id and ordering.	How does chapter 10's queue handle that?	ch08
+How do you test races with a fake clock/network?	Script latencies so an early request resolves last, advance the fake clock and assert the view matches only the newest query.	How do you assert that aborted requests release their in-flight slots?	ch08
+Where do races hide besides fetch (IndexedDB, postMessage)?	Any async API with out-of-order completion, such as IndexedDB, postMessage replies and timers, needs the same ownership check.	How would you version a postMessage reply to detect a stale answer?	ch08
+Why normalize API responses in a client store?	Each entity lives once under its id, so one write updates every list that references it and the copies cannot drift.	Cost of not normalizing.	ch09
+How do you update a user name shown in 12 lists?	Call updateEntity once for the user id; each list holds only ids, so all 12 views read the new name on their next join.	How do subscribers learn which lists to re-render?	ch09
+Design keys for entities without stable ids.	Build a compound key from type plus natural fields, or assign a client-generated id and map it to the server id on arrival.	What happens to lists when a temporary id is replaced?	ch09
+How do you handle deletes / tombstones?	Mark the entity deleted instead of removing it so list ids still resolve, then garbage-collect once nothing references it.	How does listIntegrity report a missing id?	ch09
+Pagination + normalization — where do page lists live?	Lists of ids per query or cursor live beside the entity map; pages append ids while entities merge into the shared store.	How do you merge a page that overlaps the previous one?	ch09
+When is denormalized server-state OK?	When data is read-only, shown in one place and replaced wholesale on refetch, so there is no fan-out to keep consistent.	What signal tells you to migrate to a normalized store?	ch09
+Compare normalized cache to “keep server HTML fragments”.	Fragments are simplest but cannot update one field across views, while a normalized cache supports targeted and optimistic writes.	When are server-rendered fragments the better choice?	ch09
+How do GraphQL clients approach this? (prod)	Apollo and Relay normalize by __typename plus id into a flat cache and rebuild query results from references.	What do they do when an object has no id?	ch09
+When is optimistic UI worth the complexity?	When failure is rare, the action is reversible and latency is noticeable, as with likes, toggles and reordering.	When is it wrong?	ch10
+Design rollback for failed “like”.	Snapshot the prior state on apply and, on failure, restore that snapshot and show a short error so the UI never keeps a lie.	What if two likes are in flight and only the first fails?	ch10
+Out-of-order server acks — how do you reconcile?	Tag each mutation with an id and sequence number and apply confirms in order, so a late ack cannot overwrite newer state.	How does the ordered queue in the first challenge decide?	ch10
+How do you keep a11y announcements correct during optimistic flips?	Announce the settled state through a polite live region and announce rollbacks, so screen reader users are never told something untrue.	Would you announce the optimistic flip itself at all?	ch10
+Optimistic create with temporary client ids — migration to server ids?	Show the item under a temporary id, swap in the server id on confirm and remap references such as selection and list order.	How do you keep the DOM node stable across the id swap?	ch10
+How does optimistic UI differ from an offline-first outbox?	Optimistic UI assumes the network answers soon and rolls back on failure, while an outbox persists intent and replays it after reconnecting.	Where do idempotency keys belong in each approach?	ch10
+How do you prevent double-submit while optimistic?	Ignore or disable the control while an operation with that id is pending, and make the server request idempotent.	Why is a client-side flag alone not enough?	ch10
+Metrics: track rollback rate — why?	A rising rollback rate means users saw state that was not true, so it measures the real cost of optimism.	What rollback rate would make you switch to a pessimistic flow?	ch10
+Design a 100k-row feed — DOM strategy?	Window the list with a spacer for total height and mount only the visible rows plus overscan, so DOM size stays constant.	measure success.	ch11
+How do you pick overscan?	Choose enough rows to cover the fastest expected fling between frames; too little flashes blank, too much wastes nodes.	How would you detect blanking in a real browser?	ch11
+How do you handle variable row heights, and what are the pitfalls?	Estimate a height, measure rendered rows and cache them, then correct offsets; the pitfall is scroll jumps when estimates change.	How do you stop the scrollbar jumping as measurements land?	ch11
+What keyboard and screen reader problems does virtualization cause?	Offscreen rows do not exist for find-in-page or assistive tech, so you need focus management plus aria-rowcount and index hints.	How do you keep find-in-page useful for a log viewer?	ch11
+How does scrollToIndex work when row heights are only estimated?	Compute an offset from measured heights plus estimates for the rest, scroll there, then re-measure and correct after render.	What do you show while the correction settles?	ch11
+What changes when you virtualize a horizontal matrix or grid?	You window columns as well as rows, so the visible range becomes a rectangle and both axes need spacers and overscan.	How do sticky headers and frozen columns complicate it?	ch11
+When is pagination a better choice than virtualization?	When shareable row URLs, SEO, find-in-page or accessibility matter more than seamless scrolling, pages are simpler and more robust.	Could you combine pages with virtualization inside each page?	ch11
+How do property tests catch off-by-one windows?	Generate random scroll positions with a seeded RNG and assert every visible index falls inside start to end.	Which invariant would catch an overscan bug at the end of the list?	ch11
+Offset vs cursor pagination for an infinite feed?	Cursors anchor to a position, so inserts and deletes do not shift pages the way offsets do, avoiding duplicates and gaps.	Deletes mid-list.	ch12
+Prevent duplicate page loads under rapid scroll.	A loading lock returns immediately while a fetch is in flight, and a pageKey set refuses a key that was already appended.	Where does the lock live when two components share the feed?	ch12
+Bidirectional chat history scroll — design.	Keep cursors for both directions, prepend while preserving the scroll offset, and cap loaded pages to bound memory.	How do you stop the viewport jumping when older messages prepend?	ch12
+Restore scroll position when returning to a feed?	Persist the cursor list and scroll offset in the router or a cache, then rehydrate the same pages before restoring position.	What if the feed changed while the user was away?	ch12
+How do you tune IntersectionObserver rootMargin for a feed?	A positive bottom margin fires the sentinel before the user arrives, hiding latency; larger margins prefetch more but waste data.	How would you pick the margin from measured fetch latency?	ch12
+Error retry UX without dup pages.	Keep the failed cursor, show an inline retry and reuse the same page key, so a successful retry appends exactly once.	Should failures retry automatically with backoff?	ch12
+SEO implications of infinite scroll.	Crawlers do not scroll, so content beyond the first load needs crawlable paginated URLs or a Load more link fallback.	How would you expose page URLs without breaking the feed UX?	ch12
+When should you prefetch the next page?	When the sentinel is within a margin of the end and the connection is fast, since prefetching spends data to hide latency.	How do you avoid prefetching on metered connections?	ch12
+Design autocomplete for global search.	Debounce input, abort the in-flight request, cache by query, paint only the latest generation and expose results through an accessible combobox.	Mobile keyboard.	ch13
+Where do you put caching — HTTP, memory LRU, both?	Use the HTTP cache for cross-session reuse and a small in-memory LRU for instant backspace and retype, which is what the demo's cache hits measure.	How big should the LRU be, and what evicts first?	ch13
+What are the accessibility essentials of the combobox pattern?	An input with role combobox, a listbox popup, aria-expanded, aria-controls and aria-activedescendant, so focus stays in the input.	How do you announce the result count to screen readers?	ch13
+How do you avoid XSS in highlights?	Return highlight ranges as offsets and render text nodes with marks, never concatenate user text into an HTML string.	Why is escaping the query alone not enough?	ch13
+Should ranking happen on the client or the server?	Rank on the server where the full catalogue and signals live, and re-rank on the client only for recents and local boosts.	What do you do when cached order disagrees with fresh results?	ch13
+How do you record impressions without flooding analytics?	Log one impression per settled result set and batch or sample it, instead of firing an event per keystroke.	How do you attribute a selection to its query and rank?	ch13
+What should typeahead do offline or on slow 2G?	Serve cached prefixes, show a clear offline state, lengthen the debounce on slow links and never block typing on the network.	Would you queue the query to replay on reconnect?	ch13
+Compose debounce + abort — draw the pipeline.	Keystroke to debounce to cache lookup, then fetch with an abort signal, then a generation check before paint.	Where does each of the two chapters guard against a different failure?	ch13
+How would you implement a keyboard-navigable list?	Use a roving tabindex or aria-activedescendant, handle Arrow, Home and End, and keep exactly one tab stop.	Multi-select.	ch14
+When do you use aria-activedescendant instead of moving DOM focus?	activedescendant keeps real focus on the container and suits virtualization, while moving focus is sturdier for screen readers but needs the row to exist.	What breaks if the active row unmounts?	ch14
+How do you manage focus when the list is virtualized?	Keep the active row mounted or scroll it into the window, and expose aria-setsize and aria-posinset so the full length is announced.	How do you move to an item that is not rendered yet?	ch14
+What are the focus rules for nested widgets, such as a menu inside a dialog?	Focus moves into the innermost widget on open, Escape returns it to the opener, and the outer composite keeps its own tab stop.	Who owns the Escape key?	ch14
+When do skip links and landmark roles matter in a UI design interview?	Skip links bypass repeated navigation and landmarks let screen reader users jump regions, which matters once a page has several composites.	Where would the skip link point on a dashboard?	ch14
+How do you keep mouse and keyboard selection in parity?	A click sets the same active and selected state that arrow keys set, so one state machine serves both inputs.	How do you handle shift-click range selection from the keyboard?	ch14
+How do you test focus management?	Assert document.activeElement or aria-activedescendant after each key event, and test the single tab stop in a real browser lab.	What can a unit test not tell you about focus?	ch14
+Why is removing focus outlines a red flag, and what replaces them?	Keyboard users lose their place without a visible indicator, so keep or restyle the outline instead of removing it.	What contrast does a focus ring need?	ch14
+Design undo for a text editor.	Model each edit as a command with apply and invert, coalesce adjacent typing into one step and bound the stack.	Coalesce typing.	ch15
+How do commands and mementos compare on memory?	Commands store small diffs and need correct inverses, while mementos store full snapshots, which is trivial but memory-heavy.	At what document size do snapshots stop being viable?	ch15
+How do you undo a multi-step transaction as one step?	Group several commands between beginTransaction and commitTransaction so a single undo reverts them all.	What if a command inside the transaction throws?	ch15
+Collaborative editing — why naive stacks fail.	A local stack would undo other people's edits, so collaborative undo needs per-user operations transformed against remote changes with OT or CRDTs.	Whose edit should an undo revert?	ch15
+How should undo behave across async optimistic operations?	Undoing an optimistic operation must also cancel or compensate the pending server request, or the two states diverge.	How does chapter 10's rollback interact with the undo stack?	ch15
+Should you persist the undo stack, and what are the privacy risks?	Persisting lets users undo after a reload but can retain sensitive deleted text, so scope and expire it.	What would you redact before saving?	ch15
+What makes selective, non-linear undo hard?	Selective undo reverts a command in the middle and must rebase later commands on the new state, which can conflict.	What happens to a later command that depended on the removed one?	ch15
+How do you test that every command's inverse is correct?	For any command sequence, apply then invert must restore the exact prior state, which a property test can check on random sequences.	What state does the golden 100-edit round trip compare?	ch15
+How would you design a reorderable list?	Keep order as an array of ids, drive pointer and keyboard through the same move function, and let cancel restore the original order.	What changes on touch devices?	ch16
+Why do many teams avoid the HTML5 drag-and-drop API?	Native DnD has weak touch support, little control over the drag image, no built-in keyboard path and inconsistent behaviour across browsers.	When is HTML5 DnD still the right tool, such as file drops?	ch16
+What keyboard alternative does accessibility require, and how do you build it?	Offer keyboard moves such as Alt+Arrow, or explicit move buttons, that apply the same permutation as dragging.	How do you announce the new position after a keyboard move?	ch16
+How do you auto-scroll when dragging near the list edges?	Compute scroll speed from the pointer's distance to the container edge and scroll each frame while a drag is active.	How do you stop the scroll when the pointer leaves the container?	ch16
+How would you support dragging a multi-selection?	Treat the selected block as one unit, remove it, insert it at the target and keep its internal order.	What if the target lies inside the selection?	ch16
+How do droppable zones and cancel semantics work?	Each zone accepts a set of ids, and dropping outside any zone or pressing Escape restores the pre-drag order.	How do you show that a drop target is invalid?	ch16
+How do you combine virtualization with a drag preview?	Render the drag preview in a separate layer and compute targets from item offsets, since offscreen rows are not mounted.	What happens when the drag target row is not mounted?	ch16
+How do you announce a reorder to screen reader users?	Send a polite live-region message such as moved item 3 to position 7 of 12 after each committed move.	Would you also announce intermediate hover positions?	ch16
+How would you split a mid-size single-page app into chunks?	Split by route first, keep the entry to the shell plus router, lazy-load heavy routes and widgets, and preload the likely next route.	What belongs on the critical path?	ch17
+How do preload and prefetch differ for next-page JavaScript?	Preload fetches a chunk needed soon at high priority and prefetch fetches for a probable navigation at idle priority; the demo's preload wait drops from 8 ms to 0.	Which one risks wasting bandwidth on mobile?	ch17
+What causes shared dependency duplication across chunks, and how do you fix it?	A library imported by two lazy chunks is bundled into both unless the bundler extracts a shared chunk, which is then downloaded once.	How do you check that a shared chunk is attributed once?	ch17
+When would you import a module only once it becomes visible?	For heavy widgets below the fold, start the import when an IntersectionObserver sentinel becomes visible.	What do you show while the chunk loads?	ch17
+How do you enforce a bundle budget in CI?	Fail the build when the entry or a per-route gzip size exceeds a set limit, using a size checker in the pipeline.	Where would you set the first budget number?	ch17
+How does code splitting interact with SSR and hydration?	Server HTML needs the same chunks the client hydrates, so lazy components must be preloaded or hydrated on demand to avoid a fallback flash.	What goes wrong if a hydrating component's chunk is not loaded yet?	ch17
+When do microfrontends beat lazy-loaded routes?	Microfrontends help when teams must deploy independently, at the price of duplicated runtime and coordination, while lazy routes keep one build.	What is the runtime cost of shipping two copies of a framework?	ch17
+How do you measure the before and after of a split in a lab?	Compare initial bytes, route navigation wait and LCP before and after, using the same throttled profile.	Which lab metric would you not trust here?	ch17
+How do you stop images from causing layout shift?	Reserve each image's box with width and height attributes or aspect-ratio, so the browser knows the size before bytes arrive.	What about ads and embeds whose size is unknown?	ch18
+What loading strategy should the LCP image use?	Do not lazy-load it, give it fetchpriority high, size it with srcset and consider a preload when discovery is late.	When is a preload hint harmful?	ch18
+How do srcset and sizes work together, with an example?	srcset lists candidate widths and sizes states the slot's layout width, so the browser picks the smallest adequate file for the device pixel ratio.	What happens if sizes is omitted?	ch18
+How do you negotiate AVIF or WebP formats?	Offer sources in a picture element or negotiate through the Accept header, and keep a JPEG fallback.	How do you keep the CDN cache from fragmenting?	ch18
+How can a low-quality image placeholder avoid layout shift?	Render the blurred placeholder inside the same reserved box and swap the source, so no dimension changes on load.	How do you avoid a placeholder that costs more than it saves?	ch18
+Is a CSS background image or an img element better for LCP?	An img is found by the preload scanner and carries an intrinsic size, while CSS backgrounds are discovered late and are harder to prioritise.	How does image-set change that answer?	ch18
+When would you use the picture element for art direction?	Use picture with media-conditioned sources when the crop or composition changes by viewport, not just the resolution.	What does the browser do if no source matches?	ch18
+How do you verify CLS in field data?	Collect CLS with the web-vitals library or CrUX and attribute shifts to elements, since lab runs miss late content.	Which element does the layout-shift attribution point to?	ch18
+How would you diagnose a single-page app whose memory grows on navigation?	Reproduce with repeated navigations, take heap snapshots before and after, and compare retained detached nodes and listeners.	Which DevTools views would you use?	ch19
+What are the classic effect-cleanup leak patterns?	Subscribing or adding listeners in an effect without returning a cleanup, or capturing stale props in long-lived callbacks.	How would you catch it in a code review?	ch19
+How can closures keep detached DOM nodes alive?	A listener or timer holding a closure over a removed node keeps the node and its subtree reachable until the callback is released.	How do you find the retaining path in a snapshot?	ch19
+How do you bound a cache that would otherwise grow without limit?	Cap size with LRU or TTL eviction, so memory is bounded by policy and not by usage.	What do you evict first?	ch19
+What must you clean up for WebSockets and EventSource when leaving a route?	Close the socket or source and remove its handlers on unmount, otherwise it keeps the page's state alive and keeps firing.	How do you avoid a reconnect storm when the route remounts?	ch19
+What is a sound heap snapshot methodology?	Force a GC, snapshot, perform the action several times, snapshot again and diff by constructor and retained size.	Why force a GC before each snapshot?	ch19
+When is WeakRef useful, and when is it not?	WeakRef suits caches of recomputable objects, but collection timing is unspecified, so it must never carry correctness.	What breaks if the target is collected mid-use?	ch19
+How does the demo assert that listener counts stay flat?	It runs 50 mount and unmount cycles and compares live listener counts with and without cleanup, 100 versus 2 in the demo.	Why is a count a better assertion than a heap size?	ch19
+How would you explain LCP, INP and CLS to a product manager?	LCP is when the main content appears, INP is how quickly the page responds to input, and CLS is how much the layout jumps.	What are the good thresholds?	ch20
+Why can a Lighthouse score of 100 coexist with poor field data?	Lighthouse is one simulated device and network, while field data covers real devices, long sessions and interactions it never performs.	Which field metric would you check first?	ch20
+How do you attribute a bad INP to a specific long task?	Use INP attribution to find the interaction, then match it to the long tasks and scripts that overlapped its input delay.	How do you tell input delay from processing time?	ch20
+How do you find which element became the LCP?	Read the LCP entry's element attribution from a PerformanceObserver, as with the demo's hero image at 900 ms.	What if the LCP element changes between page loads?	ch20
+How do font, image and inserted-content shifts differ in their CLS causes?	Images shift when unsized, fonts when swapped with different metrics, and inserted content when it pushes existing content down.	Which fix is cheapest for each?	ch20
+How do you set and enforce performance budgets?	Pick thresholds from field percentiles, track them per release and fail CI or alert when they regress.	Which percentile do you gate on?	ch20
+How do third-party scripts affect INP?	They add main-thread tasks and handlers outside your control, lengthening input delay and processing time.	How would you contain a slow tag?	ch20
+How do you correlate real-user monitoring with releases?	Tag real-user beacons with the release id and compare metric distributions before and after each deploy.	How do you avoid confusing a release with a seasonal change?	ch20
+How would you build an accessible modal dialog?	Use role dialog with aria-modal, move focus in, trap Tab, close on Escape and restore focus to the opener.	Nested popovers.	ch21
+When do you use polite versus assertive live regions?	Polite waits for the screen reader to finish and suits status updates, while assertive interrupts and is reserved for urgent errors.	Which would you use for a form validation error?	ch21
+Why does focus restoration after close matter?	Without it, keyboard and screen reader users are dropped at the top of the page and lose their place.	How do you restore focus if the opener was removed?	ch21
+How do you defend a custom widget when an APG pattern exists?	Start from the APG pattern and justify each deviation with a user need, keeping the same roles, states and keys.	What would make you reject the APG pattern?	ch21
+How should reduced-motion preferences change a carousel?	Respect prefers-reduced-motion by pausing auto-advance and removing slide animations while keeping controls reachable.	What if the carousel carries essential content?	ch21
+How do you avoid conveying information by colour alone, and check contrast?	Add text, icons or patterns to colour cues and verify at least 4.5:1 contrast for body text.	Where does contrast fail most often in design systems?	ch21
+Are axe and a keyboard pass enough to call a dialog accessible?	No; automated tools catch only part of the issues, so add a keyboard walkthrough and a screen reader pass.	What would you add to a CI gate?	ch21
+How does a notifications panel use live regions?	A polite region announces coalesced counts such as three unread notifications instead of every raw event.	How do you stop announcement spam during a burst?	ch21
+Show a DOM XSS and fix it.	Assigning location.hash to innerHTML runs attacker markup; render it with textContent or a text node instead.	Framework escaping limits.	ch22
+When, if ever, is innerHTML acceptable?	Only for trusted, static or sanitized strings through an explicit, reviewed path, never for raw user input.	Who reviews that path?	ch22
+What is the difference between sanitizing and escaping?	Escaping turns markup into inert text, while sanitizing keeps allowed markup and strips the dangerous parts.	Which one do you apply first, and when?	ch22
+What are the risks in a markdown-to-HTML pipeline?	Markdown can embed raw HTML and link URLs, so render a safe subset and sanitize URLs and any HTML output.	Where would you put the sanitizer in the pipeline?	ch22
+Why are javascript: and data: URLs dangerous in href attributes?	They run script or load attacker-controlled documents when followed, so allow only http, https and mailto.	What else could appear in a URL attribute?	ch22
+Why is CSP a mitigation and not a complete fix?	CSP limits what injected script can do but does not remove the injection, and misconfigured policies are common.	What does a nonce add?	ch22
+How do typeahead highlights stay safe from XSS?	Return match ranges and build mark elements from text nodes, so user text never becomes markup.	Why does escaping the query alone fall short?	ch22
+How do you threat-model user-generated HTML in comments?	List sources, sinks and audience, then choose sanitization, CSP and Trusted Types layers for the highest-risk path.	How do you handle stored XSS from old data?	ch22
+Where do you store session tokens, and why?	Prefer a Secure, HttpOnly, SameSite cookie for the session, because page script cannot read it.	What changes in a mobile WebView?	ch23
+Why do localStorage tokens fail under XSS?	Any injected script can read localStorage and send the token away, as the demo shows with stolen true.	Would a short-lived token change the answer?	ch23
+How do you defend a cookie-based session against CSRF?	Combine SameSite cookies with an anti-CSRF token or a custom header check, and verify the Origin.	Why is a CORS policy not a CSRF defence?	ch23
+How do SameSite Lax, Strict and None differ?	Strict never sends cross-site, Lax sends on top-level navigations, and None sends everywhere but requires Secure.	Which setting is the browser default today?	ch23
+How should refresh token rotation behave for the user?	Issue a new refresh token on each use, invalidate the old one and treat reuse as theft, without logging users out on benign retries.	What does the user see when a stolen token is detected?	ch23
+What are the risks of silent token renewal in an iframe?	Third-party cookie blocking breaks it, and the embedded flow widens the attack surface and complicates CSP.	What replaces iframe renewal?	ch23
+What must be cleared on logout?	Server session, cookies, local and session storage, caches and any in-memory tokens, plus a server-side revoke.	How do you log out other devices?	ch23
+How does cookie authentication interact with a realtime WebSocket?	The handshake carries cookies, so check Origin and refresh auth before expiry, because a socket outlives the token.	How do you re-authenticate without dropping the socket?	ch23
+How would you draft a strict CSP for a single-page app?	Use a nonce-based script-src with strict-dynamic, no unsafe-inline, object-src none and base-uri none, and test it in report-only first.	Third parties.	ch24
+When do you choose a nonce over a hash for inline scripts?	Nonces suit dynamic server-rendered pages with a fresh value per response, while hashes suit static inline blocks that never change.	What breaks nonces on a CDN-cached page?	ch24
+What problem does Trusted Types solve beyond CSP?	Trusted Types guards the DOM sinks themselves, so injected strings that never touch a script URL still cannot reach innerHTML.	What does a Trusted Types policy actually do?	ch24
+What do you look for when you deploy CSP in report-only mode first?	Look for legitimate inline code, third-party scripts and extensions that would break, and tune the policy until reports go quiet.	How long do you leave report-only on?	ch24
+Which classic CSP bypasses should you know about?	Allowlisted JSONP endpoints, open redirects, user-uploaded scripts on allowed origins and base tag injection.	Which of these does strict-dynamic address?	ch24
+How do SSR and hydration affect CSP nonces?	Each response needs a fresh nonce, and cached HTML or streamed chunks must carry the matching value.	What happens to a streamed chunk without a nonce?	ch24
+How do you weigh enforcement against breakage risk?	Run report-only, fix violations, then enforce progressively per route, keeping an easy rollback.	What is your rollback if enforcement breaks checkout?	ch24
+How do you measure the XSS attempts CSP blocks in production?	Collect report-to or report-uri violations, group them by directive and blocked URI, and separate extension noise from real attacks.	How do you stop reports from becoming a DoS vector?	ch24
+How would you design client routing for a dashboard application?	Map URLs to route definitions with params, keep history entries with scroll positions, and make every screen reachable by URL.	How do deep links survive a cold load?	ch25
+What is your scroll restoration strategy?	Save scrollY in each history entry before leaving and restore it on back or forward after content renders, as the demo's 50 restores show.	What do you do when the list height changed meanwhile?	ch25
+How do route loaders compare with fetching inside components?	Loaders start data fetching at navigation time, so parent and child requests run in parallel instead of after each render.	Where do loader errors render?	ch25
+How do you code-split per route without showing blank screens?	Preload the likely next chunk on hover or idle and keep the previous view or a skeleton visible while the chunk loads.	What if the chunk fails to load?	ch25
+How do dirty-form navigation blockers work?	Mark the form dirty, have navigate return blocked and let the UI offer stay, discard or save; also guard beforeunload for tab closes.	How do you handle the browser's own back button?	ch25
+How do nested layouts share chrome between routes?	Routes declare a layout chain, so shared chrome stays mounted and only the child outlet changes.	How do layouts affect focus on navigation?	ch25
+How do you choose between MPA, SPA and a hybrid?	Choose MPA for content and SEO, SPA for app-like state and transitions, and a hybrid when a content shell wraps an interactive app.	What would push you from SPA to hybrid?	ch25
+How should the back button behave with modal routes?	Opening a modal pushes a history entry so Back closes it, and a cold load of that URL shows the modal over its background route.	What does Forward do after Back closed the modal?	ch25
+When do you server-render a page?	When first paint, crawlability or link previews matter and the data is fast enough that TTFB does not erase the gain.	When not?	ch26
+What is a hydration mismatch, and how does the demo produce one?	The client render produces different HTML from the server, such as from Date.now or Math.random, which the demo counts as 1 and 10 mismatches.	How would you fix the Date.now case?	ch26
+How does streaming SSR improve LCP?	The server flushes the shell and fast regions first, so the browser can paint the LCP element before slow data finishes.	What does the user see if the slow region fails?	ch26
+What is the mental model for selective or progressive hydration?	Hydrate interactive islands in priority order, such as navigation before ads, so user input is handled sooner.	What if the user clicks an island that has not hydrated yet?	ch26
+What are the caching pitfalls of auth-gated SSR?	Personalised HTML must not be cached under a shared key, so vary on the session or render a static shell and fetch private data on the client.	How would a CDN key include the auth state safely?	ch26
+How do you load client-only libraries in a server-rendered page?	Load them dynamically after hydration or behind a client-only boundary, so the first client render matches the server.	What layout shift does a late client-only widget cause?	ch26
+When do SSG or ISR beat SSR for product pages?	When content changes rarely, a prebuilt or incrementally regenerated page serves from the edge with no per-request render.	How do you revalidate when content changes?	ch26
+How do you weigh TTFB against hydration CPU on mid-tier phones?	Measure server TTFB and client hydration time on a throttled mid-tier device and compare with a client-only baseline.	Which metric moves first if hydration is too heavy?	ch26
+What work belongs in a Web Worker, and what does not?	Pure CPU work such as parsing, decoding and sorting belongs in a worker, while anything needing the DOM, or tiny work, does not.	Which task in your own app would you move first?	ch27
+How do structured clone and transferable objects differ in cost?	Structured clone copies the whole payload in time proportional to its size, while transferring an ArrayBuffer moves ownership in near-constant time.	When is cloning still acceptable?	ch27
+How would you design a worker pool for image decode jobs?	Size the pool near the core count, queue jobs, transfer buffers and reuse workers so startup cost is paid once.	How many workers would you start on a 4-core phone?	ch27
+How do you cancel a running worker job?	Send a cancel message that the worker checks between chunks, or terminate the worker and respawn it for a hard stop.	What happens to results that arrive after the cancel?	ch27
+When would you use a SharedWorker instead of a dedicated worker?	When several tabs or iframes must share one connection or cache, since a SharedWorker serves all of them from one thread.	What is the browser support caveat?	ch27
+Where does OffscreenCanvas fit with workers?	A worker can draw to a transferred OffscreenCanvas, keeping heavy rendering off the main thread.	What does the main thread still own?	ch27
+How do you debug worker performance?	Use the Performance panel's worker tracks and measure message size, queue wait and main-thread blocked time.	Which demo number shows the main-thread win?	ch27
+How do you decide between yielding and moving work to a worker?	Yield when the work is short and needs the DOM, and use a worker when it is long, pure CPU and its payload can be transferred cheaply.	What overhead does the pool add that yielding avoids?	ch27
+How do you choose between WebSocket, SSE and long polling?	Pick WebSocket for bidirectional low-latency traffic like chat, SSE for one-way feeds such as notifications, and long polling when proxies block both.	What changes behind a corporate proxy?	ch28
+Why does reconnect need backoff with jitter?	Without them every client retries together, so a brief outage becomes a synchronized storm; the demo shows 20 opens versus 4.	What is a sensible cap on the backoff?	ch28
+How do you get exactly-once UI effects over at-least-once messages?	Give every event an id, remember the last applied id and ignore duplicates, so replays and retries are harmless.	Where do you persist the last applied id?	ch28
+How would you sketch a presence system?	Clients send heartbeats with a TTL, the server keeps the last-seen time per user, and the UI shows a user as away after the TTL.	How do you handle a tab closed without a goodbye?	ch28
+What happens when authentication expires in the middle of a socket?	Refresh the token before it expires and re-authenticate the connection, because a socket outlives the credential it was opened with.	Do you reconnect or refresh in place?	ch28
+What do you do about backpressure when the UI cannot keep up?	Buffer with a cap, coalesce or drop the oldest updates, and ask the server to slow down if the protocol allows it.	Which updates are safe to drop?	ch28
+How does SSE replay with Last-Event-ID work?	The browser sends the last event id on reconnect and the server replays everything after it, which the demo does for 2 events.	What if the server's buffer no longer holds that id?	ch28
+How do you queue outbound messages while offline and sync later?	Persist messages in an outbox with idempotency keys and replay them in order on reconnect, marking each as sent or failed.	How do you show failed messages to the user?	ch28
+When does React re-render a child component?	When its parent renders and it is not bailed out, or when its own state or context changes; props equality matters only if you opt in with memo.	Which of those can you control from the parent?	ch29
+How do memo and bailouts work, and when do they fail?	memo skips a child whose props are shallow-equal, which fails when a new object, array or function is passed on every render.	How do you stabilise a callback prop?	ch29
+How do keys interact with reconciliation?	Keys identify children across renders, so a moved item is matched and keeps its state instead of being destroyed and recreated.	What happens to state when a key changes?	ch29
+Why must the render phase be pure?	React may call render more than once or discard the result, so side effects there cause duplicate or lost effects.	How does Strict Mode surface violations?	ch29
+When do side effects from a commit run?	After the DOM is updated, in the commit phase: layout effects first, then passive effects after paint.	Where would you read layout before paint?	ch29
+Why do array index keys break component state?	State attaches to position, so inserting or reordering items makes a row inherit another row's state.	When is an index key actually fine?	ch29
+How does interruptible rendering change the picture (see chapter 31)?	Render can pause or restart, which is why it must be pure, while only the commit is atomic.	What guarantees remain for the commit phase?	ch29
+How do you measure unnecessary re-renders?	Use the React profiler and render counts to find components that re-render with unchanged output, then fix the cause before adding memo.	What would you fix first if one subtree dominates?	ch29
+Why are index keys dangerous in a list that can reorder?	State attaches to position, so reordering or inserting moves local state onto the wrong row, which the demo shows as 2 swaps.	When is an index key actually safe?	ch30
+How do you choose stable ids when the data has none?	Use a server id, or generate one when the item is created and keep it with the item, never at render time.	What breaks if the id changes after an edit?	ch30
+What are the rules for effect cleanup?	Every setup that subscribes, schedules or fetches must return a cleanup that undoes it, so unmount and re-run leave nothing behind.	How do you test that cleanup actually ran?	ch30
+Why does Strict Mode run effects twice in development?	It mounts, unmounts and mounts again to expose effects that are not symmetric, such as a missing cleanup.	What does the double invoke not catch?	ch30
+What are the common pitfalls of the dependency array?	Omitting a value gives a stale closure, while an unstable object or function dependency re-runs the effect on every render.	How do you avoid the dependency instead of silencing the lint?	ch30
+How do layout effects differ from passive effects?	Layout effects run synchronously after DOM mutation and before paint, and passive effects run after paint.	When would you reach for a layout effect?	ch30
+How do keys behave in a virtualized list (chapter 11)?	Rows unmount and mount while scrolling, so a stable key keeps the right state with the right item.	Where should per-row state live then?	ch30
+How do you measure listener growth from a leaky effect (chapter 19)?	Count live listeners across repeated mounts and unmounts, as the demo does: 5 leaked versus 0 after cleanup.	Why is a count a better assertion than a heap size?	ch30
+When do you use startTransition instead of setState?	Use a transition for non-urgent updates such as filtering a big list, so an urgent update like typing commits first.	What does the user see in between?	ch31
+How do Suspense waterfalls relate to chapter 07?	Sibling boundaries that suspend in sequence delay each other, so start fetches early and render in parallel to avoid a waterfall.	Where do you start the fetch to avoid it?	ch31
+How do hydration and Suspense interact (chapter 26)?	Suspense boundaries let the server stream and the client hydrate parts independently, so interactive regions can wake before slow ones.	What if a boundary has not hydrated when it is clicked?	ch31
+When does concurrent rendering not help?	When the cost is a slow handler, the network or a layout-heavy commit, since only render work can be deferred.	What would you optimise instead?	ch31
+What is the intuition behind lanes and priorities?	Updates carry a priority, the scheduler picks the highest-priority pending lane, and lower lanes wait or restart.	What happens to a transition when an urgent update arrives?	ch31
+What is tearing, and how do you avoid it?	Different parts of the UI show different values for the same external state during an interrupted render; use a store with a consistent snapshot API.	Which API does React provide for external stores?	ch31
+What does useDeferredValue do, and how does it differ from a transition?	useDeferredValue lets a value lag behind the urgent one without a manual state update, while a transition wraps an update you control.	When would you choose the deferred value?	ch31
+How do you measure INP while transitions are running?	Profile interactions during transitions and check that input delay stays low and the deferred render does not block the next input.	Which trace track shows the interrupted render?	ch31
+How large should a precache budget be, and what goes in it?	Precache only the shell and critical assets that make the first offline load work, since every byte is paid on install and on each update.	What do you do when the budget is exceeded?	ch32
+How do you keep API requests out of a cache-first strategy?	Route by URL in the fetch handler so /api uses network-first or network-only, and never match it with the static asset rule.	How do you handle an API response that is safe to cache?	ch32
+What update and reload UX do you give users when a new worker is waiting?	Detect the waiting worker, tell the user an update is ready and reload on their consent instead of swapping code under a running page.	What if the user never reloads?	ch32
+What does a service worker's scope allow, and what security limits apply?	A worker controls pages under its scope and requires HTTPS, and a compromised one can intercept every request, so keep the script and scope tight.	Why must the script URL not be cached for long?	ch32
+How does a service worker cache differ from the HTTP cache (chapter 06)?	It is programmable and ignores header rules, so you decide freshness in code, while the HTTP cache follows response headers.	Which layer would you debug first?	ch32
+What are the risks of skipWaiting?	It activates the new worker while old pages still run old code, which can break assumptions between page and worker.	How would you migrate stored data safely across versions?	ch32
+How do you version caches and clean up old ones?	Name caches with a version, and on activate delete every cache that is not in the current allowlist.	What happens to open pages when their cache is deleted?	ch32
+How do you measure cache hit ratio in practice?	Count hits and misses in the fetch handler and report them, as the demo does with 5 hits and 2 misses for a 0.71 ratio.	How would you segment the ratio by strategy?	ch32
+How does offline optimistic UI differ from chapter 10's online version?	Online optimistic UI rolls back on failure, while offline the change stays queued and must survive a reload until the server accepts it.	What does the user see while the change is queued?	ch33
+How do you order replayed mutations?	Preserve per-entity order and dependencies, so a child is never sent before its parent and later edits do not overtake earlier ones.	How do you represent dependencies in the outbox?	ch33
+What happens when authentication expires while the user is offline?	Keep the outbox, mark it as waiting for sign-in and replay after re-authentication instead of dropping or failing the writes.	Which of their edits might be rejected after sign-in?	ch33
+How do storage quotas affect an outbox?	The outbox competes with other storage and can be evicted, so cap its size, compact edits to the same field and warn the user.	What do you drop first when space runs out?	ch33
+What are idempotency keys, and who generates them?	A unique key per logical operation, generated on the client when the user acts, lets the server ignore a retried request.	How long does the server remember a key?	ch33
+What conflict UI patterns would you offer?	Show both versions and let the user choose, merge field by field when it is safe, or keep the server value and offer to reapply theirs.	When is automatic merge unsafe?	ch33
+What does the Background Sync API give you, and what does it not?	It retries a registered task when connectivity returns, but support is limited and it does not resolve conflicts or ordering for you.	What is your fallback where it is unsupported?	ch33
+How do you handle a replay that fails halfway through?	Track each mutation's status, remove only acknowledged ones and retry the rest with their original idempotency keys.	How does the demo's second replay prove idempotency?	ch33
+Why does string concatenation fail for internationalization?	Word order, gender and plural forms differ by language, so a translatable unit must be a whole sentence with placeholders.	How do you handle a sentence with two plurals?	ch34
+How do ICU message format and Fluent compare?	ICU is the common standard with plural and select syntax, while Fluent allows richer grammar per message but has a smaller ecosystem.	When would you choose Fluent?	ch34
+How do you bundle and ship message catalogs?	Ship one catalog per locale, loaded on demand, and fall back to a default locale for missing keys.	What do you show while a catalog loads?	ch34
+What is pseudo-localization, and when do you use it?	Transform source strings into accented, padded, bracketed text to reveal hard-coded strings and layout overflow before translation.	What would the pseudo-locale have caught in a real app?	ch34
+How can message interpolation lead to XSS (chapter 22)?	If a formatted message is assigned to innerHTML, interpolated user text becomes markup, so escape values or render them as text.	Where is the safest place to escape?	ch34
+How does locale negotiation work?	Match the user's preferred languages to supported locales, with a fallback chain and an explicit saved user override.	What if the saved preference is not supported?	ch34
+How do you format numbers and dates correctly per locale?	Use Intl.NumberFormat and Intl.DateTimeFormat with the locale and explicit options, never manual separators.	How do you test across locales in CI?	ch34
+How do you split catalogs and lazy-load locales?	Split by locale and by feature, load the active locale first, and cache catalogs with content hashes.	How do you keep catalogs and code in sync?	ch34
+How do logical CSS properties differ from physical ones?	Logical properties use start and end relative to the writing direction, so margin-inline-start flips automatically while margin-left does not.	Which properties have no logical equivalent?	ch35
+How do you format numbers and dates for RTL locales?	Use Intl formatters with the locale, since digits, separators and field order differ, and isolate embedded numbers with bidi isolation.	How do you keep a phone number from being reordered?	ch35
+How do you load fonts per script without layout shift?	Subset fonts per script, preload the active one and set size-adjust or matching fallback metrics so the swap does not shift text.	What does font-display change here?	ch35
+How do you screenshot-test RTL layouts?	Render key screens with dir=rtl in CI and compare against baselines, plus a pseudo-locale with long strings.	What changes in snapshots when strings expand?	ch35
+What are physical-versus-logical bugs, and how does the audit find them?	A physical left stays on the left in RTL, so the audit flags it, as in the demo's 2 bugs, while logical offsets mirror correctly.	How would you fix the physical case without forking the stylesheet?	ch35
+How does bidirectional text behave when mixed with Latin?	The Unicode bidi algorithm reorders runs for display, so embedded Latin stays left-to-right inside an RTL paragraph unless isolated.	When do you need bdi or isolation?	ch35
+What is the reflow cost of switching locale at runtime?	Changing dir invalidates layout for the subtree, so cost scales with box count, 10 for 5 boxes in the model, and it should happen before first paint.	Where do you read the user's locale before first paint?	ch35
+How do you make a component library RTL-ready?	Use logical properties everywhere, flip directional icons through a class, and test each component in both directions.	Which icons must not mirror?	ch35
+When do you choose an iframe over JavaScript-level integration?	Use an iframe for untrusted or independently deployed UI that needs hard isolation, and share code directly when teams trust each other.	What does isolation cost you in performance?	ch36
+How do you handle iframe resizing and its performance cost?	Have the frame post its height to the host, verify the origin, and cap the number of frames since each one costs memory and load time.	How do you avoid a layout shift on load?	ch36
+How do you keep content accessible across frames?	Give each frame a title, manage focus on entry and exit, and avoid trapping keyboard users inside an embedded document.	How do you name frames for screen readers?	ch36
+What does cookie partitioning change for embedded content?	Third-party cookies and storage are keyed by the top-level site, so an embedded session no longer carries across sites.	How does the Storage Access API fit in?	ch36
+Which sandbox tokens matter, and which combinations are dangerous?	allow-scripts enables script and allow-same-origin keeps the real origin, and together on untrusted content they let it lift its own sandbox.	Which token would you add for a payment frame?	ch36
+How do you establish postMessage provenance?	Check event.origin against an allowlist and validate the message shape, as the demo's 5 rejected spoofs show.	Why not use a wildcard target origin?	ch36
+How do CSP frame-ancestors and frame-src protect you?	frame-ancestors controls who may embed you and frame-src controls what you may embed, so clickjacking and unwanted embeds are blocked.	How would you report violations?	ch36
+How do payment iframes isolate card data?	The card fields live in a provider-origin frame, so the host page never sees the card number, which narrows your compliance scope.	What can the host page still influence?	ch36
+When should you not use microfrontends?	When one team ships one product on one release train, since the runtime coupling and tooling cost buy no independence.	What would be a better split for that team?	ch37
+How do you version the contract between host and remote?	Expose a small versioned interface, reject incompatible contracts at load time and keep old versions alive during a rollout.	How long do you support the old contract?	ch37
+What makes SSR with microfrontends painful (chapter 26)?	The server must resolve and render remotes too, and hydration needs the same remote versions as the HTML, which multiplies failure modes.	Where do shared remotes get cached?	ch37
+How do you secure code that is loaded from a remote?	Load only from allowlisted origins over HTTPS, pin or integrity-check versions where possible and use CSP to limit script sources.	What does subresource integrity not cover?	ch37
+What are the risks of shared singletons?	Two copies of React break hooks and context, so the host must guarantee one instance and compatible versions.	How do you enforce a single instance?	ch37
+How does federation deliver deploy independence, and what does it cost?	Teams deploy on their own schedule, at the price of runtime version coupling, shared dependencies and harder end-to-end testing.	Which tests catch version skew?	ch37
+How do you isolate a failing remote?	Wrap each remote in an error boundary with a fallback and a timeout, so the demo's down checkout leaves the host and admin working.	What does the user see when a remote times out?	ch37
+How do you measure duplicated bytes?	Compare total bytes in shared and isolated modes, such as 290,000 versus 390,000, and report the duplicated package names.	Which duplicates are worth removing first?	ch37
+When do you choose canvas over the DOM for a grid?	When thousands of simple cells are visible at once and the DOM's per-node cost dominates, and you accept rebuilding accessibility yourself.	What is the cut-off in visible cells?	ch38
+How do you make a canvas grid usable with a screen reader?	Keep a hidden DOM mirror of the focused or visible cells with roles, labels and a live announcement, so assistive tech has something to read.	How do you keep the mirror in sync cheaply?	ch38
+How do you handle device pixel ratio and DPI scaling?	Scale the backing store by devicePixelRatio and the context by the same factor, while keeping the CSS size unchanged for crisp text.	What changes when the user zooms the page?	ch38
+How does a canvas grid compare with a virtualized DOM grid (chapter 11)?	A virtualized DOM grid keeps accessibility and selection at a cost per visible node, while canvas costs per draw call but needs its own semantics.	Which would you pick for 20,000 visible cells?	ch38
+How do dirty rectangles reduce redraw cost?	Track which cells changed and clear and redraw only those rectangles, as in the challenge where 3 dirty cells cost 3 draws.	When is a full redraw cheaper?	ch38
+How does hit testing map a pointer position to a cell?	Divide the pixel offset plus the scroll offset by the cell size to get row and column, as the demo's click resolving to cell 101:5.	What changes with variable row heights?	ch38
+How do pointer and keyboard interaction work together on a canvas?	Pointer events hit-test to a cell and the keyboard moves the active cell, and both update the same selection state and mirror.	How do you show focus on a canvas?	ch38
+What is the memory cost of offscreen buffers?	Each offscreen canvas holds width times height times four bytes, so cache sparingly and release buffers you no longer need.	When would you move drawing to a worker?	ch38
+How do you feature-detect WebGPU and choose a path?	Check navigator.gpu, request an adapter and device, and fall back to a CPU path when any step is missing, as sumAuto does.	What do you do when requestAdapter returns null?	ch39
+What memory limits apply to GPU buffers?	Devices expose limits on buffer sizes and bindings, so chunk large data and check the limits instead of assuming desktop-class memory.	How would you split a 2 GB dataset?	ch39
+What are the security considerations of exposing the GPU to web pages?	GPU access widens the attack surface and fingerprinting, so browsers gate it behind validation, isolation and permission-like policies.	What would you restrict for untrusted content?	ch39
+Why does most UI work stay on the DOM or 2D canvas?	UI is dominated by layout, text and small updates that the DOM and 2D canvas already handle, while the GPU needs large uniform parallel work.	What would change your mind for a charting library?	ch39
+How do you compare upload cost with kernel cost?	Time the upload and the kernel separately; a speed-up exists only when kernel savings exceed the copy cost.	Which cost dominates for ten million floats?	ch39
+When does the GPU not help?	Small arrays, branch-heavy code and workloads that bounce results back to JavaScript often lose to the CPU.	How would you detect a slow path at runtime?	ch39
+What should the fallback experience be?	Offer the same result on the CPU, possibly slower, and avoid blocking the UI while it runs.	How do you tell the user it is slower?	ch39
+How do you measure a GPU win honestly?	Benchmark on real devices with warm-up runs and realistic sizes, report medians, and remember the demo's numbers are model constants.	Why are model constants not a benchmark?	ch39
+How do you structure token tiers, from primitive to semantic?	Primitives name raw values, semantic tokens name intent such as text-primary, and component tokens bind intent to a part, so themes remap only the semantic tier.	What belongs in the component tier?	ch40
+How do you theme at runtime without a rebuild?	Define tokens as CSS custom properties and swap their values on the root or a scope, so one cascade pass restyles everything.	How do you animate a theme change?	ch40
+How do class-based themes work with SSR (chapter 26)?	Render the theme class on html in the server HTML so the first paint is already themed and no client style writes are needed.	What if the user changes theme after load?	ch40
+How do you measure style recalculation cost?	Record a Performance trace around the switch and read the Recalculate Style and Layout counts, as the demo's 1 versus 500.	Which counter exposes forced layout?	ch40
+When do CSS variables beat a JavaScript theme object?	Variables win when many elements share values and you switch often, while a JS object suits logic that needs the values in script.	When would you read a variable in script?	ch40
+How do you keep the token graph from bloating bundles?	Ship only referenced tokens per page or theme, split by tier, and generate the output from a single source.	How would you detect unused tokens?	ch40
+What does the cascade cost when themes nest?	Each scope that redefines variables creates a new cascade context, so deep nesting adds lookups and makes values harder to trace.	When would you scope a theme to a subtree?	ch40
+How do you package tokens for a design system?	Publish tokens from one source in a standard format and generate CSS, JS and native outputs from it.	How do you version a token change?	ch40
+How do you avoid a theme flash on first load?	Run a tiny inline script in the head that reads the stored or system preference and sets the theme before first paint, cutting the demo's 2 flash frames to 0.	What does the blocking script cost you?	ch41
+How do system and user theme preferences interact?	An explicit user choice should win over the system setting, and the system value applies only when the user picked automatic.	How do you offer a way back to automatic?	ch41
+How do you check accessibility contrast across themes?	Check text and UI component contrast ratios for every theme against WCAG thresholds, in the audit and in CI.	Which colour pairs fail most often?	ch41
+How do you theme a canvas, compared with CSS (chapter 38)?	A canvas does not inherit CSS, so read the resolved theme tokens in script and redraw when the theme changes.	What redraw triggers do you wire up?	ch41
+How does prefers-color-scheme work, and how do you react to changes?	The media query reflects the OS setting and a matchMedia listener fires when it changes, so update the theme if the user chose system.	What happens to a tab that stays open overnight?	ch41
+Why put the theme as a class on the html element?	A class on the root scopes all variables for the whole page and can be set in server HTML and by the early script before any render.	What if two tabs disagree?	ch41
+Where should the theme preference be stored?	Use localStorage for client-only apps, or a cookie so the server can render the right theme into the first HTML.	What changes under a strict CSP?	ch41
+How do you measure theme flash in frames?	Capture a filmstrip or trace of the first frames and count those painted in the wrong theme, as foucFrames does.	How would you catch this regression in CI?	ch41
