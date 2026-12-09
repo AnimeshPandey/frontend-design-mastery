@@ -4,13 +4,13 @@
 
 ## The problem
 
-Without an inline theme blocker, first paint uses the wrong scheme then flips (FOUC).
+Dark mode needs the right theme applied before the first paint. If the page paints with the default theme and a script switches it after hydration, users see a flash of the wrong theme and the repaint costs work. The preference also has two sources, the operating system and an explicit user choice, and colours must stay legible whichever theme wins.
 
 ## How it works
 
 ![Diagram](../assets/41-theming-runtime-cost.svg)
 
-bootWithoutBlocker counts FOUC frames; bootWithBlocker → 0; contrast audit flags fg===bg.
+`createThemingModel()` resolves a `ThemeMode` of `light`, `dark` or `system` from the user's setting and the system's `prefers-color-scheme`. `bootWithoutBlocker` models applying the theme after the app loads and counts the `foucFrames` painted in the wrong theme, while `bootWithBlocker` models a small inline script in the head that reads the stored preference and sets the theme before first paint. `auditContrast(pairs)` counts foreground and background pairs that fail a contrast threshold. In the demo, the default boot paints 2 wrong-theme frames and the blocker boot paints 0, and the audit finds 1 failing pair.
 
 ## The code
 
@@ -43,32 +43,39 @@ RESULT: FOUC frames without blocker 2; with blocker 0; contrast fails 1.
 
 ## Trade-offs
 
-See interview prompts and red flags — measure before adopting the heavier path.
+An inline blocking script guarantees no flash but adds a few hundred bytes of render-blocking JavaScript that must run before the page paints. Following the system preference alone needs no storage but ignores users who choose differently, while storing a choice needs a precedence rule and a cookie if the server renders the page. Theme changes repaint the page, so paint containment can limit the cost, and every theme needs its own contrast check.
 
 ## How it's done in production
 
-Patterns mirror browser APIs and common libraries; this chapter ships a falsifiable model, not a framework binding.
+- MDN [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) — reading and reacting to the system setting
+- web.dev [`prefers-color-scheme`: hello darkness, my old friend](https://web.dev/articles/prefers-color-scheme) — building dark mode without a flash
+- MDN [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme) — telling the browser which themes the page supports
+- W3C [WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) — the thresholds the audit checks
+- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/contain) — limiting how much a theme repaint touches
 
 ## Interview angle
 
-1. Avoiding theme flash.
-2. System vs user pref.
-3. a11y contrast.
-4. CSS vs canvas theming (38).
-5. prefers-color-scheme.
-6. Class on html.
-7. Storage of theme pref.
-8. Measuring FOUC frames.
+1. How do you avoid a theme flash on first load? *Hint:* Run a tiny inline script in the head that reads the stored or system preference and sets the theme before first paint, cutting the demo's 2 flash frames to 0. *Follow-up:* What does the blocking script cost you?
+2. How do system and user theme preferences interact? *Hint:* An explicit user choice should win over the system setting, and the system value applies only when the user picked automatic. *Follow-up:* How do you offer a way back to automatic?
+3. How do you check accessibility contrast across themes? *Hint:* Check text and UI component contrast ratios for every theme against WCAG thresholds, in the audit and in CI. *Follow-up:* Which colour pairs fail most often?
+4. How do you theme a canvas, compared with CSS (chapter 38)? *Hint:* A canvas does not inherit CSS, so read the resolved theme tokens in script and redraw when the theme changes. *Follow-up:* What redraw triggers do you wire up?
+5. How does prefers-color-scheme work, and how do you react to changes? *Hint:* The media query reflects the OS setting and a matchMedia listener fires when it changes, so update the theme if the user chose system. *Follow-up:* What happens to a tab that stays open overnight?
+6. Why put the theme as a class on the html element? *Hint:* A class on the root scopes all variables for the whole page and can be set in server HTML and by the early script before any render. *Follow-up:* What if two tabs disagree?
+7. Where should the theme preference be stored? *Hint:* Use localStorage for client-only apps, or a cookie so the server can render the right theme into the first HTML. *Follow-up:* What changes under a strict CSP?
+8. How do you measure theme flash in frames? *Hint:* Capture a filmstrip or trace of the first frames and count those painted in the wrong theme, as foucFrames does. *Follow-up:* How would you catch this regression in CI?
 
 ## Red flags
 
-- Shipping the “obvious” approach without a metric from the demo
-- Ignoring the challenge APIs until production pages
+- Applying the theme only after hydration, which flashes the wrong theme
+- Ignoring an explicit user choice and following only the system setting
+- Storing the preference where the server cannot read it, so server HTML always flashes
+- Checking contrast in one theme only
+- Using colour alone to carry meaning in either theme
 
 ## Challenges
 
-1. Paint containment theme islands.
-2. System vs user pref precedence.
+1. **`themeRepaint`** — with `contain` set, a theme switch paints fewer than all `nodes`.
+2. **`resolveTheme`** — an explicit user preference wins over the system preference.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 41-theming-runtime-cost
@@ -76,5 +83,7 @@ npx vitest run --config vitest.challenges.config.ts 41-theming-runtime-cost
 
 ## Go further
 
-- Adjacent chapters in STUDY_PLAN weeks 6–8
-- Re-run the demo after changing one constant; predict first
+- Chapter 26 (SSR and hydration) — server HTML that already carries the theme
+- Chapter 40 (design tokens and performance) — the tokens a theme switch rewrites
+- Chapter 38 (canvas virtual grid) — theming content that is drawn rather than styled
+- Chapter 18 (images and CLS) — other first-paint shifts to avoid
