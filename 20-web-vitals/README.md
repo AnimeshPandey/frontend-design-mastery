@@ -14,6 +14,8 @@ Teams optimize FPS while users feel bad **INP**, or celebrate Lighthouse while C
 - **INP** — worst interaction; long tasks overlapping clicks inflate it.
 - **CLS** — sum of shift scores on the trace.
 
+The synthetic trace is a list of paints, interactions, long tasks and shifts with timestamps. Each metric is computed from it with its textbook rule, so changing one event moves exactly the metric it should.
+
 ## The code
 
 - [`largestContentfulPaint`](web-vitals.ts)
@@ -59,22 +61,28 @@ RESULT: LCP=hero-img@900ms; INP 40→260 ms; CLS 0.17.
 | Risk | Overfit to Lighthouse | Noisy but user-true |
 | Use | Debug | Gate releases |
 
+Lab runs are repeatable and good for debugging a regression, but they use one device and network. Field data from real users decides whether a release is healthy, so gate budgets on field percentiles rather than a single Lighthouse score.
+
 ## How it's done in production
 
 - web-vitals library
 - CrUX methodology
 - Good thresholds: LCP / INP / CLS on web.dev
+- web.dev [Web Vitals](https://web.dev/articles/vitals) — the three metrics and their good, needs-improvement and poor thresholds
+- [`web-vitals`](https://github.com/GoogleChrome/web-vitals) library — how field data is collected, including attribution builds
+- Chrome [CrUX methodology](https://developer.chrome.com/docs/crux/methodology) — what the 75th-percentile field numbers actually mean
+- web.dev [Interaction to Next Paint](https://web.dev/articles/inp) — input delay, processing time and presentation delay
 
 ## Interview angle
 
-1. Explain LCP/INP/CLS to a PM. *Follow-up:* Thresholds.
-2. Lab 100 but field poor — why?
-3. Attribute bad INP to a long task.
-4. What element became LCP?
-5. CLS from fonts vs images.
-6. Performance budgets.
-7. Third-party scripts vs INP.
-8. Correlate RUM with releases.
+1. How would you explain LCP, INP and CLS to a product manager? *Hint:* LCP is when the main content appears, INP is how quickly the page responds to input, and CLS is how much the layout jumps. *Follow-up:* What are the good thresholds?
+2. Why can a Lighthouse score of 100 coexist with poor field data? *Hint:* Lighthouse is one simulated device and network, while field data covers real devices, long sessions and interactions it never performs. *Follow-up:* Which field metric would you check first?
+3. How do you attribute a bad INP to a specific long task? *Hint:* Use INP attribution to find the interaction, then match it to the long tasks and scripts that overlapped its input delay. *Follow-up:* How do you tell input delay from processing time?
+4. How do you find which element became the LCP? *Hint:* Read the LCP entry's element attribution from a PerformanceObserver, as with the demo's hero image at 900 ms. *Follow-up:* What if the LCP element changes between page loads?
+5. How do font, image and inserted-content shifts differ in their CLS causes? *Hint:* Images shift when unsized, fonts when swapped with different metrics, and inserted content when it pushes existing content down. *Follow-up:* Which fix is cheapest for each?
+6. How do you set and enforce performance budgets? *Hint:* Pick thresholds from field percentiles, track them per release and fail CI or alert when they regress. *Follow-up:* Which percentile do you gate on?
+7. How do third-party scripts affect INP? *Hint:* They add main-thread tasks and handlers outside your control, lengthening input delay and processing time. *Follow-up:* How would you contain a slow tag?
+8. How do you correlate real-user monitoring with releases? *Hint:* Tag real-user beacons with the release id and compare metric distributions before and after each deploy. *Follow-up:* How do you avoid confusing a release with a seasonal change?
 
 ## Red flags
 
@@ -85,8 +93,8 @@ RESULT: LCP=hero-img@900ms; INP 40→260 ms; CLS 0.17.
 
 ## Challenges
 
-1. **`attributeLcp`** — element timing name.
-2. **`interactionToNextPaintFiltered`** — exclusion rules.
+1. **`attributeLcp`** — report the LCP element's name from element timing.
+2. **`interactionToNextPaintFiltered`** — compute INP with simplified interaction exclusion rules.
 
 ## Go further
 

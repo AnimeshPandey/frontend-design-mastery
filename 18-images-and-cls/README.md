@@ -6,6 +6,8 @@
 
 An unsized hero loads and shoves the page — Cumulative Layout Shift. Reserving the **aspect box** (`width`/`height` or CSS aspect-ratio) means the load paints pixels without moving neighbors.
 
+Late banners, ads and web fonts shift layout in the same way, so image dimensions are the first fix and not the only one.
+
 ## How it works
 
 ![Diagram](../assets/18-images-and-cls.svg)
@@ -13,6 +15,8 @@ An unsized hero loads and shoves the page — Cumulative Layout Shift. Reserving
 - `layoutShiftScore` ≈ impact × distance (simplified).
 - `ImageSlot` with reserved size keeps the box stable on `load`.
 - Unsized 0×0 → natural size produces CLS > 0.
+
+The chapter's score multiplies the fraction of the viewport that moved by the distance it moved, then sums the shifts. A slot with reserved width and height has its final box before the bytes arrive, so the load event moves nothing.
 
 ## The code
 
@@ -53,22 +57,28 @@ RESULT: unsized CLS 1.0000; reserved CLS 0.0000.
 | Markup | Need dims or aspect-ratio | “Simple” |
 | LCP | Still optimize priority | Heroes hurt both CLS and UX |
 
+Reserving space costs a little markup and a decision about aspect ratio, but it is the cheapest CLS fix there is. LCP is a separate problem: the hero still needs high fetch priority, the right size and no lazy loading.
+
 ## How it's done in production
 
 - web.dev CLS
 - HTML width/height attributes history
 - Don't `loading=lazy` your LCP image
+- web.dev [Cumulative Layout Shift](https://web.dev/articles/cls) — definition, thresholds and the score formula
+- web.dev [Optimize CLS](https://web.dev/articles/optimize-cls) — images, ads, fonts and dynamic content fixes
+- web.dev [Browser-level image lazy-loading](https://web.dev/articles/browser-level-image-lazy-loading) — and why not to apply it to the LCP image
+- MDN [Responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images) — `srcset`, `sizes` and `picture`
 
 ## Interview angle
 
-1. Stop CLS from images. *Follow-up:* Ads/embeds.
-2. LCP image loading strategy.
-3. srcset + sizes example.
-4. AVIF/WebP negotiation.
-5. LQIP without shift.
-6. Background vs <img> for LCP.
-7. `picture` art direction.
-8. Verify CLS in field data.
+1. How do you stop images from causing layout shift? *Hint:* Reserve each image's box with width and height attributes or aspect-ratio, so the browser knows the size before bytes arrive. *Follow-up:* What about ads and embeds whose size is unknown?
+2. What loading strategy should the LCP image use? *Hint:* Do not lazy-load it, give it fetchpriority high, size it with srcset and consider a preload when discovery is late. *Follow-up:* When is a preload hint harmful?
+3. How do srcset and sizes work together, with an example? *Hint:* srcset lists candidate widths and sizes states the slot's layout width, so the browser picks the smallest adequate file for the device pixel ratio. *Follow-up:* What happens if sizes is omitted?
+4. How do you negotiate AVIF or WebP formats? *Hint:* Offer sources in a picture element or negotiate through the Accept header, and keep a JPEG fallback. *Follow-up:* How do you keep the CDN cache from fragmenting?
+5. How can a low-quality image placeholder avoid layout shift? *Hint:* Render the blurred placeholder inside the same reserved box and swap the source, so no dimension changes on load. *Follow-up:* How do you avoid a placeholder that costs more than it saves?
+6. Is a CSS background image or an img element better for LCP? *Hint:* An img is found by the preload scanner and carries an intrinsic size, while CSS backgrounds are discovered late and are harder to prioritise. *Follow-up:* How does image-set change that answer?
+7. When would you use the picture element for art direction? *Hint:* Use picture with media-conditioned sources when the crop or composition changes by viewport, not just the resolution. *Follow-up:* What does the browser do if no source matches?
+8. How do you verify CLS in field data? *Hint:* Collect CLS with the web-vitals library or CrUX and attribute shifts to elements, since lab runs miss late content. *Follow-up:* Which element does the layout-shift attribution point to?
 
 ## Red flags
 
@@ -79,8 +89,8 @@ RESULT: unsized CLS 1.0000; reserved CLS 0.0000.
 
 ## Challenges
 
-1. **`pickSrcSet`** — density-aware candidate.
-2. **`createLqipSlot`** — blur-up without shift.
+1. **`pickSrcSet`** — choose the smallest candidate that satisfies the slot width at a given device pixel ratio.
+2. **`createLqipSlot`** — a blur-up placeholder that swaps to the full image without shifting layout.
 
 ## Go further
 
