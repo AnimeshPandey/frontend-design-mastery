@@ -8,6 +8,8 @@ Typeahead fires `/search?q=a` then `/search?q=ab`. The slow “a” response ret
 
 ## How it works
 
+![Diagram](../assets/08-abort-races-and-stale.svg)
+
 `LatestOnlyFetcher`:
 
 1. Each `search` bumps a generation and aborts the previous `AbortController`.

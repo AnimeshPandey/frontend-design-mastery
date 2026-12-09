@@ -8,6 +8,8 @@ Without a mental model of bailout, teams over-memoize or re-render whole trees.
 
 ## How it works
 
+![Diagram](../assets/29-react-reconciliation-model.svg)
+
 Pure reconciler: shallow props equal ⇒ bailout and zero child work; prop change walks children.
 
 ## The code

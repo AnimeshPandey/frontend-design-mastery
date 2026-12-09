@@ -8,6 +8,8 @@ Storing a full document snapshot per keystroke burns memory and makes Undo painf
 
 ## How it works
 
+![Diagram](../assets/15-undo-redo.svg)
+
 - Each `Command` has `apply` / `invert` (and optional `coalesce`).
 - `execute` pushes undo, clears redo.
 - Within `coalesceWindowMs`, compatible commands merge.

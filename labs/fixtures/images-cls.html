@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lab 18 — images CLS</title>
+    <style>
+      .unsized img {
+        display: block;
+        width: 100%;
+      }
+      .sized {
+        aspect-ratio: 16 / 9;
+        background: #12151a;
+      }
+      .sized img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="unsized" id="unsized">
+      <p>Above</p>
+      <img id="late" alt="" width="800" height="450" />
+      <p id="below">Below (shifts when image appears without reserve in some paths)</p>
+    </section>
+    <section class="sized" id="sized">
+      <img alt="" width="800" height="450" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+    </section>
+    <pre id="out"></pre>
+    <script>
+      const sized = document.getElementById("sized");
+      const box = sized.getBoundingClientRect();
+      window.__lab = {
+        reservedHeight: Math.round(box.height),
+        hasAspect: getComputedStyle(sized).aspectRatio !== "auto",
+      };
+      document.getElementById("out").textContent = JSON.stringify(window.__lab);
+    </script>
+  </body>
+</html>

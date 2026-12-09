@@ -8,6 +8,8 @@ API responses are nested trees. The UI clones the same user into a feed, a leade
 
 ## How it works
 
+![Diagram](../assets/09-normalized-cache.svg)
+
 `EntityStore`:
 
 - `upsert` / `updateEntity` — single source of truth per id

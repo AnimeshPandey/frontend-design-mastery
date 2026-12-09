@@ -8,6 +8,8 @@ SPAs own history: deep links, back/forward scroll, dirty-form leave blockers.
 
 ## How it works
 
+![Diagram](../assets/25-client-routing.svg)
+
 RouterModel stack of `{pathname,scrollY}`, param match, blocker when dirty.
 
 ## The code

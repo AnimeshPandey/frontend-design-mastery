@@ -8,6 +8,8 @@ Teams optimize FPS while users feel bad **INP**, or celebrate Lighthouse while C
 
 ## How it works
 
+![Diagram](../assets/20-web-vitals.svg)
+
 - **LCP** — paint event with largest size.
 - **INP** — worst interaction; long tasks overlapping clicks inflate it.
 - **CLS** — sum of shift scores on the trace.

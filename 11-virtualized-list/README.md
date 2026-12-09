@@ -8,6 +8,8 @@ A feed, log viewer, or spreadsheet has 50,000 rows. Mounting one DOM node per ro
 
 ## How it works
 
+![Diagram](../assets/11-virtualized-list.svg)
+
 Given `rowHeight`, `viewportHeight`, and `scrollTop`:
 
 1. `totalHeight = rowCount * rowHeight` — keeps the scrollbar honest via a spacer.

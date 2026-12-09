@@ -8,6 +8,8 @@ Unsandboxed iframes and unchecked `postMessage` accept spoofed origins.
 
 ## How it works
 
+![Diagram](../assets/36-iframe-isolation.svg)
+
 Sandbox without `allow-scripts` blocks sinks; origin checks drop spoofs to 0.
 
 ## The code

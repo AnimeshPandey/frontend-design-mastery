@@ -8,6 +8,8 @@ A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. 
 
 ## How it works
 
+![Diagram](../assets/14-selection-and-focus.svg)
+
 - Exactly one item has `tabIndex=0`; others `-1`.
 - Arrow keys change `activeIndex` (optional wrap).
 - `aria-activedescendant` tracks the active option id.

@@ -1,0 +1,19 @@
+name: Challenge too hard or ambiguous
+description: Link the failing tests and describe the ambiguity
+title: "Challenge: "
+labels: ["question"]
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter folder
+      placeholder: 13-typeahead
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is unclear
+      description: Paste the challenge test names and expected behavior
+    validations:
+      required: true

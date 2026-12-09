@@ -8,6 +8,8 @@ XSS mitigations stack: escaping, sanitization, **CSP**, and **Trusted Types**. A
 
 ## How it works
 
+![Diagram](../assets/24-csp-and-trusted-types.svg)
+
 - `parseCsp` + `evaluateScript` for inline/external/eval attempts.
 - Nonce allowlist for inline.
 - `createTtHtmlSink(true)` rejects strings; accepts `TrustedHTML`.

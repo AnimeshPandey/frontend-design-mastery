@@ -8,6 +8,8 @@ Global search fires on every key. Without control you hammer the API, race respo
 
 ## How it works
 
+![Diagram](../assets/13-typeahead.svg)
+
 - **Debounce** — wait for a quiet period before searching.
 - **Abort** — cancel the in-flight request when a newer query runs.
 - **Cache** — identical queries skip the network.

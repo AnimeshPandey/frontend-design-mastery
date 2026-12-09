@@ -8,6 +8,8 @@ A page needs user, config, and feature flags. The code does `await getUser(); aw
 
 ## How it works
 
+![Diagram](../assets/07-request-waterfalls.svg)
+
 - **Sequential** — each `await` starts after the previous finishes. Elapsed ≈ sum of latencies.
 - **Parallel** — `Promise.all` starts all at once. Elapsed ≈ max latency.
 - **DAG** — express dependencies (`c` needs `a` and `b`). Elapsed ≈ longest path, not the sum of every node.
