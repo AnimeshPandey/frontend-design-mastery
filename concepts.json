@@ -5313,5 +5313,77 @@
       "loop",
       "repeat"
     ]
+  },
+  {
+    "concept": "jitter buffer",
+    "chapter": "95",
+    "also": [
+      "28"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "jitter buffer",
+      "packet"
+    ]
+  },
+  {
+    "concept": "adaptive playout delay",
+    "chapter": "95",
+    "also": [
+      "60"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "percentile",
+      "adaptive"
+    ]
+  },
+  {
+    "concept": "barge-in detection",
+    "chapter": "95",
+    "also": [
+      "28"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "barge-in",
+      "interruption"
+    ]
+  },
+  {
+    "concept": "ducking before stopping",
+    "chapter": "95",
+    "also": [
+      "28"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "duck",
+      "backchannel"
+    ]
+  },
+  {
+    "concept": "truncating history to playback",
+    "chapter": "95",
+    "also": [
+      "89"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "truncat",
+      "audio_end_ms"
+    ]
+  },
+  {
+    "concept": "audio off the main thread",
+    "chapter": "95",
+    "also": [
+      "27"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "audioworklet",
+      "main thread"
+    ]
   }
 ]
