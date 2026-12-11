@@ -49,11 +49,12 @@ describe("fetch machine", () => {
     for (let seed = 1; seed <= 40; seed++) {
       const events = script(mulberry32(seed), 2_000);
       let s = fetchMachine.initial;
+      let bad = 0;
       for (const e of events) {
         s = fetchMachine.transition(s, e);
-        expect(valid.has(s)).toBe(true);
-        expect(isImpossible(flagsOf(s))).toBe(false);
+        if (!valid.has(s) || isImpossible(flagsOf(s))) bad++;
       }
+      expect(bad).toBe(0);
       const r = explore(events);
       expect(r.machine.impossibleSteps).toBe(0);
       expect(r.machine.lateApplied).toBe(0);
