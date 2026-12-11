@@ -133,3 +133,81 @@ export function show(us: Upload[], s: Show) {
   }
   return { badgedBroken, badgedUntrusted, aiAsNotAi };
 }
+
+type By = "ai" | "human";
+
+export function createAttributedText() {
+  let spans: { by: By; text: string }[] = [];
+  const length = () => spans.reduce((n, s) => n + s.text.length, 0);
+  const chars = () => spans.flatMap((s) => [...s.text].map((c) => ({ c, by: s.by })));
+  // ponytail: rebuilds spans per edit, O(n); use a rope or tree for long documents.
+  const rebuild = (cs: { c: string; by: By }[]) => {
+    spans = [];
+    for (const { c, by } of cs) {
+      const last = spans[spans.length - 1];
+      if (last && last.by === by) last.text += c;
+      else spans.push({ by, text: c });
+    }
+  };
+  return {
+    length,
+    insert(at: number, text: string, by: By) {
+      if (by !== "ai" && by !== "human") throw new RangeError(`unknown author: ${String(by)}`);
+      if (!Number.isInteger(at) || at < 0 || at > length()) throw new RangeError("position outside the text");
+      const cs = chars();
+      cs.splice(at, 0, ...[...text].map((c) => ({ c, by })));
+      rebuild(cs);
+    },
+    remove(at: number, n: number) {
+      if (!Number.isInteger(at) || !Number.isInteger(n) || at < 0 || n < 0 || at + n > length()) throw new RangeError("range outside the text");
+      const cs = chars();
+      cs.splice(at, n);
+      rebuild(cs);
+    },
+    spans: () => spans.map((s) => ({ ...s })),
+    paragraphs() {
+      const out: { text: string; aiShare: number; label: string }[] = [];
+      let text = "";
+      let ai = 0;
+      const flush = () => {
+        const share = text.length === 0 ? 0 : Math.round((ai / text.length) * 100) / 100;
+        out.push({ text, aiShare: share, label: share >= 0.5 ? "AI-generated" : share > 0 ? "AI-assisted" : "" });
+        text = "";
+        ai = 0;
+      };
+      const cs = chars();
+      for (let i = 0; i < cs.length; i++) {
+        if (cs[i]!.c === "\n" && cs[i + 1]?.c === "\n") {
+          flush();
+          i++;
+          continue;
+        }
+        text += cs[i]!.c;
+        if (cs[i]!.by === "ai") ai++;
+      }
+      flush();
+      return out;
+    },
+  };
+}
+
+const SOURCE = "http://cv.iptc.org/newscodes/digitalsourcetype/";
+const LABELS: Record<string, string> = {
+  trainedAlgorithmicMedia: "Created with AI",
+  compositeWithTrainedAlgorithmicMedia: "Edited with AI",
+  compositeSynthetic: "Edited with AI",
+  digitalCapture: "Captured with a camera",
+  computationalCapture: "Captured with a camera",
+};
+
+export function credentialBadge(
+  asset: { hash: string; manifest?: { signer: string; signatureValid: boolean; boundHash: string; digitalSourceType?: string } },
+  trust: Set<string>,
+) {
+  const m = asset.manifest;
+  if (!m) return { status: "none", label: "No content credentials" };
+  if (!m.signatureValid || m.boundHash !== asset.hash) return { status: "invalid", label: "Content credentials do not match this file" };
+  if (!trust.has(m.signer)) return { status: "untrusted", signer: m.signer, label: "Signed by an issuer we do not recognize" };
+  const t = m.digitalSourceType?.startsWith(SOURCE) ? m.digitalSourceType.slice(SOURCE.length) : "";
+  return { status: "verified", signer: m.signer, label: (Object.hasOwn(LABELS, t) && LABELS[t]) || "Source not stated" };
+}
