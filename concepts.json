@@ -4741,5 +4741,75 @@
       "code owners",
       "boundar"
     ]
+  },
+  {
+    "concept": "SSE framing across network reads",
+    "chapter": "87",
+    "also": [
+      "28"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "network read",
+      "line buffer"
+    ]
+  },
+  {
+    "concept": "per-frame render batching",
+    "chapter": "87",
+    "also": [
+      "05"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "per frame",
+      "requestanimationframe"
+    ]
+  },
+  {
+    "concept": "incremental markdown parsing",
+    "chapter": "87",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "open block",
+      "incremental"
+    ]
+  },
+  {
+    "concept": "unclosed markdown at the stream tail",
+    "chapter": "87",
+    "also": [
+      "22"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "raw markdown",
+      "unclosed"
+    ]
+  },
+  {
+    "concept": "aborting a stream",
+    "chapter": "87",
+    "also": [
+      "08"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "abortcontroller",
+      "stop"
+    ]
+  },
+  {
+    "concept": "main-thread budget while streaming",
+    "chapter": "87",
+    "also": [
+      "83"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "main thread",
+      "low-end phone"
+    ]
   }
 ]
