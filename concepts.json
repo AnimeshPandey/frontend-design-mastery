@@ -2206,5 +2206,55 @@
       "paint",
       "containment"
     ]
+  },
+  {
+    "concept": "fine-grained signals",
+    "chapter": "43",
+    "also": [
+      "29",
+      "31"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "signal",
+      "computed",
+      "effect"
+    ]
+  },
+  {
+    "concept": "push-dirty, pull-value propagation",
+    "chapter": "43",
+    "also": [
+      "29"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "push-dirty",
+      "pull-value",
+      "stale"
+    ]
+  },
+  {
+    "concept": "glitch-free diamond",
+    "chapter": "43",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "glitch",
+      "diamond"
+    ]
+  },
+  {
+    "concept": "dirty checking digest",
+    "chapter": "43",
+    "also": [
+      "29"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "dirty checking",
+      "digest",
+      "ttl"
+    ]
   }
 ]
