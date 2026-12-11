@@ -80,3 +80,56 @@ export function createFederationModel(): FederationModel {
     },
   };
 }
+
+type Semver = [number, number, number];
+const parseSemver = (v: string): Semver => {
+  const [a = 0, b = 0, c = 0] = v.replace(/^[~^=v]/, "").split(".").map(Number);
+  return [a, b, c];
+};
+const cmp = (a: Semver, b: Semver) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+
+export function satisfies(version: string, range: string): boolean {
+  const v = parseSemver(version);
+  const r = parseSemver(range);
+  if (range.startsWith("^")) return v[0] === r[0] && (r[0] > 0 || v[1] === r[1]) && cmp(v, r) >= 0;
+  if (range.startsWith("~")) return v[0] === r[0] && v[1] === r[1] && cmp(v, r) >= 0;
+  return cmp(v, r) === 0;
+}
+
+export type RangedPackage = Package & { range?: string };
+
+export function createRangedFederation() {
+  const host = new Map<string, RangedPackage>();
+  const remotes = new Map<string, Package[]>();
+  return {
+    registerHost(pkgs: RangedPackage[]) {
+      for (const p of pkgs) host.set(p.name, p);
+    },
+    registerRemote(name: string, pkgs: Package[]) {
+      remotes.set(name, pkgs);
+    },
+    bundleBytes(_mode: "shared") {
+      const duplicated: string[] = [];
+      let bytes = [...host.values()].reduce((s, p) => s + p.bytes, 0);
+      for (const [remote, pkgs] of remotes) {
+        for (const p of pkgs) {
+          const h = host.get(p.name);
+          if (h && satisfies(p.version, h.range ?? h.version)) continue;
+          duplicated.push(`${remote}:${p.name}@${p.version}`);
+          bytes += p.bytes;
+        }
+      }
+      return { bytes, duplicated };
+    },
+  };
+}
+
+export function createContractGate(opts: { hostContract: number; supportsPrevious?: boolean }) {
+  return {
+    acceptRemote(remote: { contract: number }) {
+      const ok =
+        remote.contract === opts.hostContract || (opts.supportsPrevious === true && remote.contract === opts.hostContract - 1);
+      return { ok, reason: ok ? "compatible" : `contract ${remote.contract} not supported by host ${opts.hostContract}` };
+    },
+  };
+}

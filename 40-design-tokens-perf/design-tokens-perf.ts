@@ -56,3 +56,17 @@ export function createTokenPerfModel(initial: Theme = {}): TokenPerfModel {
     },
   };
 }
+
+export function tokenBundleSize(opts: { used: string[]; graph: Record<string, number> }): number {
+  let bytes = 0;
+  for (const name of new Set(opts.used)) {
+    const size = opts.graph[name];
+    if (size === undefined) throw new Error(`unknown token: ${name}`);
+    bytes += size;
+  }
+  return bytes;
+}
+
+export function ssrThemeSwitch(opts: { components: number; theme: string }) {
+  return { classOnHtml: opts.theme, styleWrites: 0, componentsTouched: 0, components: opts.components };
+}

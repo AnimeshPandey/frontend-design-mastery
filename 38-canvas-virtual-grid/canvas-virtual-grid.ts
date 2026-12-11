@@ -57,3 +57,23 @@ export function hitTest(
   if (row < 0 || col < 0 || row >= rows || col >= cols) return null;
   return { row, col, id: `${row}:${col}` };
 }
+
+export function dirtyDraw(opts: { cells: number; dirty: number[] }) {
+  const valid = new Set(opts.dirty.filter((i) => Number.isInteger(i) && i >= 0 && i < opts.cells));
+  return { drawCalls: valid.size, skipped: opts.cells - valid.size };
+}
+
+export function createA11yMirror() {
+  let active: { row: number; col: number; value?: string } | null = null;
+  return {
+    focus(row: number, col: number, value?: string) {
+      active = { row, col, value };
+    },
+    activeId: () => (active ? `r${active.row}c${active.col}` : null),
+    announcement(): string {
+      if (!active) return "";
+      const base = `Row ${active.row}, column ${active.col}`;
+      return active.value === undefined ? base : `${base}: ${active.value}`;
+    },
+  };
+}

@@ -104,3 +104,41 @@ export function createReflowModel(initial: "ltr" | "rtl" = "ltr"): ReflowModel {
     },
   };
 }
+
+const RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+const LTR = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]/;
+
+export function bidiReorder(text: string, base: "ltr" | "rtl" = "ltr") {
+  const runs: { text: string; dir: "ltr" | "rtl" }[] = [];
+  const add = (chunk: string, dir: "ltr" | "rtl") => {
+    const last = runs.at(-1);
+    if (last && last.dir === dir) last.text += chunk;
+    else if (chunk) runs.push({ text: chunk, dir });
+  };
+  let neutrals = "";
+  for (const ch of text) {
+    const dir = RTL.test(ch) ? "rtl" : LTR.test(ch) ? "ltr" : null;
+    if (dir === null) {
+      neutrals += ch;
+      continue;
+    }
+    const prev = runs.at(-1)?.dir ?? base;
+    add(neutrals, prev === dir ? dir : base);
+    neutrals = "";
+    add(ch, dir);
+  }
+  add(neutrals, base);
+  const ordered = base === "rtl" ? [...runs].reverse() : runs;
+  const visual = ordered.map((r) => (r.dir === "rtl" ? [...r.text].reverse().join("") : r.text)).join("");
+  return { runs, visual };
+}
+
+export function localeFontCls(opts: { beforeHeight: number; afterHeight: number; linesBelow?: number; viewportHeight?: number }): number {
+  const vh = opts.viewportHeight ?? 800;
+  const lines = opts.linesBelow ?? 10;
+  const delta = Math.abs(opts.afterHeight - opts.beforeHeight);
+  if (delta === 0) return 0;
+  const impact = Math.min(1, (lines * opts.afterHeight + delta * lines) / vh);
+  const distance = Math.min(1, (delta * lines) / vh);
+  return impact * distance;
+}

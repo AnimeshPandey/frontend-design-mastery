@@ -86,3 +86,31 @@ export function makeFloatRange(n: number): Float64Array {
   for (let i = 0; i < n; i++) a[i] = i % 10;
   return a;
 }
+
+export function createUploadBudget(opts: { maxBytes: number }) {
+  let used = 0;
+  return {
+    upload(data: ArrayBufferView) {
+      if (used + data.byteLength > opts.maxBytes) {
+        return { ok: false, used, reason: `upload of ${data.byteLength} B exceeds the ${opts.maxBytes} B budget` };
+      }
+      used += data.byteLength;
+      return { ok: true, used };
+    },
+    release(bytes: number) {
+      used = Math.max(0, used - bytes);
+    },
+    used: () => used,
+  };
+}
+
+export function detectWebGpu(env: { hasNavigatorGpu: boolean; adapter?: boolean; device?: boolean }) {
+  const steps: string[] = [];
+  if (!env.hasNavigatorGpu) return { path: "cpu" as const, steps, failedAt: "navigator.gpu" };
+  steps.push("navigator.gpu");
+  if (env.adapter === false) return { path: "cpu" as const, steps, failedAt: "requestAdapter" };
+  steps.push("adapter");
+  if (env.device === false) return { path: "cpu" as const, steps, failedAt: "requestDevice" };
+  steps.push("device", "queue");
+  return { path: "gpu" as const, steps, failedAt: null };
+}

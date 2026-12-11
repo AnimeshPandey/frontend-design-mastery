@@ -60,3 +60,28 @@ export function createIframeModel(): IframeModel {
     spoofAccepted: () => spoofAccepted,
   };
 }
+
+export function createResizeBridge(opts: { allowedOrigin: string; maxHeight?: number }) {
+  let height = 0;
+  let rejected = 0;
+  return {
+    onMessage(ev: { origin: string; data: unknown }) {
+      const h = (ev.data as { h?: unknown } | null)?.h;
+      if (ev.origin !== opts.allowedOrigin || typeof h !== "number" || !Number.isFinite(h) || h < 0) {
+        rejected++;
+        return;
+      }
+      height = Math.min(h, opts.maxHeight ?? 10_000);
+    },
+    height: () => height,
+    rejected: () => rejected,
+  };
+}
+
+/** Illustrative per-frame costs: a fresh document, JS realm and layout tree each. */
+const FRAME_MB = 12;
+const FRAME_BOOT_MS = 30;
+
+export function iframeCost(count: number) {
+  return { memoryMb: count * FRAME_MB, bootMs: count * FRAME_BOOT_MS, realms: count };
+}

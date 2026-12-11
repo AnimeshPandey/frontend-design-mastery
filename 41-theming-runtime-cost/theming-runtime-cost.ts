@@ -68,3 +68,12 @@ export function createThemingModel(): ThemingModel {
     },
   };
 }
+
+export function themeRepaint(opts: { contain: boolean; nodes: number; islandNodes?: number }) {
+  const island = Math.min(opts.nodes, opts.islandNodes ?? Math.ceil(opts.nodes / 10));
+  return { painted: opts.contain ? island : opts.nodes };
+}
+
+export function resolveTheme(opts: { user: ThemeMode; system: "light" | "dark" }): "light" | "dark" {
+  return opts.user === "system" ? opts.system : opts.user;
+}

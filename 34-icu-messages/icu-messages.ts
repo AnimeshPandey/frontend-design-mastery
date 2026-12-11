@@ -103,3 +103,74 @@ export function formatMessage(
 export function unsafeConcat(parts: string[]): string {
   return parts.join("");
 }
+
+type IcuNode = string | { arg: string; kind?: "plural" | "select"; options: Record<string, IcuNode[]> };
+
+function parseIcu(src: string, i = 0, depth = 0): [IcuNode[], number] {
+  const out: IcuNode[] = [];
+  let text = "";
+  while (i < src.length) {
+    const ch = src[i]!;
+    if (ch === "}" && depth > 0) break;
+    if (ch !== "{") {
+      text += ch;
+      i++;
+      continue;
+    }
+    if (text) out.push(text);
+    text = "";
+    const close = src.indexOf("}", i);
+    const head = src.slice(i + 1, close === -1 ? src.length : close);
+    const parts = head.split(",").map((p) => p.trim());
+    if (parts.length === 1 || !["plural", "select"].includes(parts[1] ?? "")) {
+      out.push({ arg: parts[0]!, options: {} });
+      i = close + 1;
+      continue;
+    }
+    const kind = parts[1] as "plural" | "select";
+    i = src.indexOf(",", src.indexOf(",", i + 1) + 1) + 1;
+    const options: Record<string, IcuNode[]> = {};
+    while (i < src.length) {
+      while (/\s/.test(src[i]!)) i++;
+      if (src[i] === "}") break;
+      const open = src.indexOf("{", i);
+      const key = src.slice(i, open).trim();
+      const [body, end] = parseIcu(src, open + 1, depth + 1);
+      options[key] = body;
+      i = end + 1;
+    }
+    out.push({ arg: parts[0]!, kind, options });
+    i++;
+  }
+  if (text) out.push(text);
+  return [out, i];
+}
+
+function renderIcu(nodes: IcuNode[], args: Record<string, string | number>, locale: string, hash?: string): string {
+  return nodes
+    .map((n) => {
+      if (typeof n === "string") return hash === undefined ? n : n.replace(/#/g, hash);
+      const value = args[n.arg];
+      if (!n.kind) return escapeHtml(String(value ?? "")).text;
+      if (n.kind === "select") return renderIcu(n.options[String(value)] ?? n.options.other ?? [], args, locale, hash);
+      const num = Number(value);
+      const exact = n.options[`=${num}`];
+      const branch = exact ?? n.options[new Intl.PluralRules(locale).select(num)] ?? n.options.other ?? [];
+      return renderIcu(branch, args, locale, new Intl.NumberFormat(locale).format(num));
+    })
+    .join("");
+}
+
+export function formatIcu(pattern: string, args: Record<string, string | number>, locale = "en"): string {
+  return renderIcu(parseIcu(pattern)[0], args, locale);
+}
+
+const ACCENTS: Record<string, string> = {
+  a: "å", e: "é", i: "î", o: "ö", u: "ü", c: "ç", n: "ñ", s: "š", y: "ý", z: "ž",
+  A: "Å", E: "É", I: "Î", O: "Ö", U: "Ü", C: "Ç", N: "Ñ", S: "Š", Y: "Ý", Z: "Ž",
+};
+
+export function pseudoLocalize(text: string, expansion = 0.4): string {
+  const body = text.replace(/\{[^}]*\}|./g, (m) => (m.length > 1 ? m : (ACCENTS[m] ?? m)));
+  return `[${body} ${"~".repeat(Math.max(1, Math.ceil(text.length * expansion)))}]`;
+}
