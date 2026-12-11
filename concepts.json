@@ -4675,5 +4675,71 @@
       "risk",
       "debt"
     ]
+  },
+  {
+    "concept": "conway's law",
+    "chapter": "86",
+    "also": [
+      "66"
+    ],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "conway",
+      "communication"
+    ]
+  },
+  {
+    "concept": "stream-aligned teams",
+    "chapter": "86",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "stream-aligned",
+      "product area"
+    ]
+  },
+  {
+    "concept": "platform team as a service",
+    "chapter": "86",
+    "also": [
+      "65"
+    ],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "platform team",
+      "versioned releases"
+    ]
+  },
+  {
+    "concept": "co-change clustering",
+    "chapter": "86",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "co-change",
+      "cluster"
+    ]
+  },
+  {
+    "concept": "cross-team change rate",
+    "chapter": "86",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "cross teams",
+      "lead time"
+    ]
+  },
+  {
+    "concept": "code ownership enforcement",
+    "chapter": "86",
+    "also": [
+      "66"
+    ],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "code owners",
+      "boundar"
+    ]
   }
 ]
