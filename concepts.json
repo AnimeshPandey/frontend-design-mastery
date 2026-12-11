@@ -4349,5 +4349,71 @@
       "no-store",
       "eligible"
     ]
+  },
+  {
+    "concept": "cdn cache key normalization",
+    "chapter": "81",
+    "also": [
+      "06"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "cache key",
+      "tracking parameters"
+    ]
+  },
+  {
+    "concept": "origin shield",
+    "chapter": "81",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "origin shield",
+      "shield"
+    ]
+  },
+  {
+    "concept": "stale-while-revalidate at the edge",
+    "chapter": "81",
+    "also": [
+      "06"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "stale-while-revalidate",
+      "background"
+    ]
+  },
+  {
+    "concept": "vary and personalised caching",
+    "chapter": "81",
+    "also": [
+      "26"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "vary: cookie",
+      "variant"
+    ]
+  },
+  {
+    "concept": "surrogate-key purge",
+    "chapter": "81",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "surrogate key",
+      "purge"
+    ]
+  },
+  {
+    "concept": "request collapsing",
+    "chapter": "81",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "collapse",
+      "concurrent"
+    ]
   }
 ]
