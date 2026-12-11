@@ -255,4 +255,8 @@ export const QUESTIONS: Q[] = [
   ["62", "How should a daily 9:00 meeting be stored so it stays at 9:00 across DST changes?", ["As a UTC instant plus 24 hours per day","As a local wall time with an IANA zone name, expanded per day","As a fixed offset such as -05:00","As minutes since midnight UTC"], 1, "UTC storage drifted on 238 of 365 days."],
   ["62", "What happens to a 2:30 local meeting on the night clocks spring forward, per RFC 5545?", ["It is dropped","It runs twice","It moves forward by the gap, to 3:30","It moves back to 1:30"], 2, "Repeated autumn times take the earlier instant."],
   ["62", "In the chapter 62 demo, on how many days does a correctly stored New York meeting move for London attendees?", ["0","238","365","28"], 3, "The US and UK change clocks on different weekends."],
+  ["63", "Roughly how many 256-pixel tiles does a 1024 × 768 map viewport need past zoom 3?", ["16 to 20, whatever the zoom","4^z","One per city","About 1,000"], 0, "The world grows, the view does not."],
+  ["63", "What does a prefetch ring around the viewport trade?", ["Nothing","More tile requests for fewer blank tiles while panning","Lower zoom for faster rendering","Labels for geometry"], 1, "One ring cut blank tile-frames from 3785 to 567 for 232 more requests."],
+  ["63", "Why can prefetching make things worse with a small tile cache?", ["Prefetched tiles are larger","Browsers block prefetch","Prefetched tiles evict tiles that are about to be needed again","The CDN refuses repeated requests"], 2, "A 48-tile cache made 1608 requests in the demo."],
+  ["63", "In the chapter 63 demo, how many blank tile-frames does the pan show without prefetching?", ["207","567","1141","3785"], 3, "With a 256-tile cache hitting 89.5% of lookups."],
 ];

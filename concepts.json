@@ -3209,5 +3209,68 @@
     "terms": [
       "all-day"
     ]
+  },
+  {
+    "concept": "map tiles and tile coordinates",
+    "chapter": "63",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "tile",
+      "z/x/y",
+      "zoom"
+    ]
+  },
+  {
+    "concept": "tile prefetch ring",
+    "chapter": "63",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "prefetch",
+      "ring"
+    ]
+  },
+  {
+    "concept": "tile cache eviction",
+    "chapter": "63",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "lru",
+      "evict"
+    ]
+  },
+  {
+    "concept": "Web Mercator",
+    "chapter": "63",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "web mercator",
+      "antimeridian"
+    ]
+  },
+  {
+    "concept": "label collision",
+    "chapter": "63",
+    "also": [
+      "59"
+    ],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "label",
+      "collision"
+    ]
+  },
+  {
+    "concept": "raster versus vector tiles",
+    "chapter": "63",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "raster",
+      "vector tile"
+    ]
   }
 ]
