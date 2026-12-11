@@ -88,3 +88,38 @@ export const viaReleases = (prs: PR[]): PR[] =>
     const product = p.modules.filter((m) => !SHARED.includes(m));
     return { modules: product.length ? product : p.modules };
   });
+
+export function rebalance(prs: PR[], own: Ownership, maxSwaps: number) {
+  const current = { ...own };
+  const crossing = (o: Ownership) => prs.filter((p) => new Set(p.modules.map((m) => o[m])).size >= 2).length;
+  const swaps: [string, string][] = [];
+  const names = Object.keys(current).sort();
+  let now = crossing(current);
+  while (swaps.length < maxSwaps) {
+    let best: { a: string; b: string; score: number } | null = null;
+    for (let i = 0; i < names.length; i++)
+      for (let j = i + 1; j < names.length; j++) {
+        const [a, b] = [names[i]!, names[j]!];
+        if (current[a] === current[b]) continue;
+        const trial = { ...current, [a]: current[b]!, [b]: current[a]! };
+        const score = crossing(trial);
+        if (score < now && (!best || score < best.score)) best = { a, b, score };
+      }
+    if (!best) break;
+    [current[best.a], current[best.b]] = [current[best.b]!, current[best.a]!];
+    swaps.push([best.a, best.b]);
+    now = best.score;
+  }
+  return { swaps, share: now / prs.length };
+}
+
+export function teamApiViolations(deps: [string, string][], own: Ownership, allowed: string[]) {
+  const out = new Set<string>();
+  for (const [from, to] of deps) {
+    for (const m of [from, to]) if (!own[m]) out.add(`unowned: ${m}`);
+    if (!own[from] || !own[to] || own[from] === own[to]) continue;
+    const link = `${own[from]} -> ${own[to]}`;
+    if (!allowed.includes(link)) out.add(`${from} -> ${to} (${link})`);
+  }
+  return [...out].sort();
+}
