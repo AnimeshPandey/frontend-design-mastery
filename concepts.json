@@ -3895,5 +3895,73 @@
       "id token",
       "nonce"
     ]
+  },
+  {
+    "concept": "transitive dependency reach",
+    "chapter": "74",
+    "also": [
+      "66"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "transitive",
+      "installs"
+    ]
+  },
+  {
+    "concept": "lockfiles and minimum release age",
+    "chapter": "74",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "lockfile",
+      "release age"
+    ]
+  },
+  {
+    "concept": "subresource integrity",
+    "chapter": "74",
+    "also": [
+      "24"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "integrity",
+      "sri"
+    ]
+  },
+  {
+    "concept": "evergreen third-party scripts",
+    "chapter": "74",
+    "also": [
+      "36"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "evergreen",
+      "sandboxed iframe"
+    ]
+  },
+  {
+    "concept": "dependency confusion",
+    "chapter": "74",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "dependency confusion",
+      "private registry"
+    ]
+  },
+  {
+    "concept": "third-party main-thread budget",
+    "chapter": "74",
+    "also": [
+      "20"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "blocking time",
+      "facade"
+    ]
   }
 ]
