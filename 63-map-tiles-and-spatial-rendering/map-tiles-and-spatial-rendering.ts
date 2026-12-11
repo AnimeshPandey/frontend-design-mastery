@@ -84,3 +84,44 @@ export function simulatePan(seed: number, o: PanOptions): PanResult {
   }
   return r;
 }
+
+const MAX_LAT = 85.0511287798066;
+
+export function lonLatToWorld(lon: number, lat: number, z: number): [number, number] {
+  const size = TILE * 2 ** z;
+  const phi = (Math.max(-MAX_LAT, Math.min(MAX_LAT, lat)) * Math.PI) / 180;
+  return [((lon + 180) / 360) * size, ((1 - Math.log(Math.tan(phi) + 1 / Math.cos(phi)) / Math.PI) / 2) * size];
+}
+
+export function worldToLonLat(x: number, y: number, z: number): [number, number] {
+  const size = TILE * 2 ** z;
+  return [(x / size) * 360 - 180, (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / size))) * 180) / Math.PI];
+}
+
+export function lonLatToTile(lon: number, lat: number, z: number): Tile {
+  const n = 2 ** z;
+  const [x, y] = lonLatToWorld(lon, lat, z);
+  return { z, x: Math.min(n - 1, Math.floor(x / TILE)), y: Math.min(n - 1, Math.max(0, Math.floor(y / TILE))) };
+}
+
+export type Label = { id: number; x: number; y: number; w: number; h: number; priority: number };
+
+/** Highest priority first, ties by id; a grid of 64-pixel cells keeps collision checks local. */
+export function placeLabels(labels: Label[]): number[] {
+  const CELL = 64;
+  const grid = new Map<string, Label[]>();
+  const cells = (l: Label) => {
+    const out: string[] = [];
+    for (let i = Math.floor(l.x / CELL); i <= Math.floor((l.x + l.w) / CELL); i++)
+      for (let j = Math.floor(l.y / CELL); j <= Math.floor((l.y + l.h) / CELL); j++) out.push(`${i},${j}`);
+    return out;
+  };
+  const hit = (a: Label, b: Label) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const kept: number[] = [];
+  for (const l of [...labels].sort((a, b) => b.priority - a.priority || a.id - b.id)) {
+    if (cells(l).some((c) => grid.get(c)?.some((o) => hit(o, l)))) continue;
+    for (const c of cells(l)) (grid.get(c) ?? grid.set(c, []).get(c)!).push(l);
+    kept.push(l.id);
+  }
+  return kept.sort((a, b) => a - b);
+}
