@@ -3833,5 +3833,67 @@
       "vary",
       "shared cache"
     ]
+  },
+  {
+    "concept": "pkce code verifier and s256 challenge",
+    "chapter": "73",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "pkce",
+      "verifier"
+    ]
+  },
+  {
+    "concept": "oauth state parameter",
+    "chapter": "73",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "state",
+      "forged callback"
+    ]
+  },
+  {
+    "concept": "public clients without a secret",
+    "chapter": "73",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "public client",
+      "client secret"
+    ]
+  },
+  {
+    "concept": "refresh token rotation with reuse detection",
+    "chapter": "73",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "rotation",
+      "family"
+    ]
+  },
+  {
+    "concept": "backend-for-frontend token handling",
+    "chapter": "73",
+    "also": [
+      "47"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "backend-for-frontend",
+      "httponly"
+    ]
+  },
+  {
+    "concept": "openid connect id token validation",
+    "chapter": "73",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "id token",
+      "nonce"
+    ]
   }
 ]
