@@ -66,3 +66,38 @@ export function streaming(shellMs: number, boundaries: Boundary[], stream: boole
   const slowest = Math.max(shellMs, ...boundaries.map((b) => b.dataMs));
   return [{ name: "shell", at: stream ? shellMs : slowest }, ...boundaries.map((b) => ({ name: b.name, at: stream ? Math.max(shellMs, b.dataMs) : slowest }))];
 }
+
+type SlotNode = { id: string; codeKB: number; interactive: boolean; slot?: boolean; children: SlotNode[] };
+
+export function placeBoundaries(tree: SlotNode) {
+  const boundaries: string[] = [];
+  let clientKB = 0;
+  const walk = (node: SlotNode, inClient: boolean) => {
+    let client = inClient && !node.slot;
+    if (!client && node.interactive) {
+      boundaries.push(node.id);
+      client = true;
+    }
+    if (client) clientKB += node.codeKB;
+    for (const child of node.children) walk(child, client);
+  };
+  walk(tree, false);
+  return { boundaries, clientKB };
+}
+
+export function streamOrder(shellMs: number, boundaries: { id: string; parent: string | null; readyMs: number }[]) {
+  const at = new Map<string, number>([["shell", shellMs]]);
+  const resolve = (id: string): number => {
+    const known = at.get(id);
+    if (known !== undefined) return known;
+    const b = boundaries.find((x) => x.id === id)!;
+    const t = Math.max(b.readyMs, resolve(b.parent ?? "shell"));
+    at.set(id, t);
+    return t;
+  };
+  const depth = (id: string): number => {
+    const b = boundaries.find((x) => x.id === id);
+    return b?.parent ? 1 + depth(b.parent) : 0;
+  };
+  return [{ id: "shell", at: shellMs }, ...boundaries.map((b) => ({ id: b.id, at: resolve(b.id) })).sort((a, b) => a.at - b.at || depth(a.id) - depth(b.id))];
+}
