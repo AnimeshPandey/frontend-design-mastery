@@ -77,3 +77,49 @@ export function sharedCache(rng: Rng, requests: number, ttl: number, varyOrigin:
   }
   return { hits, blocked };
 }
+
+export function createOriginMatcher(patterns: string[]) {
+  const rules = patterns.map((p) => {
+    const wild = p.includes("://*.");
+    const u = new URL(wild ? p.replace("://*.", "://wildcard.") : p);
+    return { protocol: u.protocol, port: u.port, host: wild ? u.hostname.slice("wildcard".length) : u.hostname, wild };
+  });
+  return (origin: string): string | null => {
+    let u: URL;
+    try {
+      u = new URL(origin);
+    } catch {
+      return null;
+    }
+    if (u.pathname !== "/" || u.search || u.hash || u.username) return null;
+    const ok = rules.some(
+      (r) =>
+        r.protocol === u.protocol &&
+        r.port === u.port &&
+        (r.wild ? u.hostname.endsWith(r.host) && u.hostname.length > r.host.length : u.hostname === r.host),
+    );
+    return ok ? origin : null;
+  };
+}
+
+type Req = { url: string; headers: Record<string, string> };
+type Res = { body: string; headers: Record<string, string> };
+
+export function createVaryCache() {
+  const lower = (h: Record<string, string>) => Object.fromEntries(Object.entries(h).map(([k, v]) => [k.toLowerCase(), v]));
+  const store = new Map<string, { vary: string[]; values: (string | undefined)[]; res: Res }[]>();
+  const select = (req: Req, vary: string[]) => vary.map((n) => lower(req.headers)[n]);
+  return {
+    put(req: Req, res: Res) {
+      const vary = (lower(res.headers).vary ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+      const values = select(req, vary);
+      const list = (store.get(req.url) ?? []).filter((e) => e.vary.join() !== vary.join() || e.values.join("\0") !== values.join("\0"));
+      store.set(req.url, [...list, { vary, values, res }]);
+    },
+    match(req: Req): Res | undefined {
+      return store
+        .get(req.url)
+        ?.find((e) => !e.vary.includes("*") && select(req, e.vary).every((v, i) => v === e.values[i]))?.res;
+    },
+  };
+}
