@@ -1,3 +1,4 @@
+import type { Clock } from "../lib/clock.js";
 import type { Rng } from "../lib/rng.js";
 
 const MIN = 60_000;
@@ -64,3 +65,50 @@ export const STRATEGIES: Strategy[] = [
 ];
 
 export { HOUR, MIN };
+
+export function createVersionPoller(opts: {
+  clock: Clock;
+  intervalMs: number;
+  current: string;
+  fetchVersion(): string;
+  isFormDirty(): boolean;
+}) {
+  let latest = opts.current;
+  let polls = 0;
+  let timer: number | null = null;
+  const tick = () => {
+    polls++;
+    latest = opts.fetchVersion();
+    timer = opts.clock.setTimeout(tick, opts.intervalMs);
+  };
+  timer = opts.clock.setTimeout(tick, opts.intervalMs);
+  const updateAvailable = () => latest !== opts.current;
+  return {
+    updateAvailable,
+    polls: () => polls,
+    onNavigate: (): "reload" | "stay" => (updateAvailable() && !opts.isFormDirty() ? "reload" : "stay"),
+    stop() {
+      if (timer !== null) opts.clock.clearTimeout(timer);
+      timer = null;
+    },
+  };
+}
+
+type Field = { type: string; required?: boolean };
+type Schema = { request: Record<string, Field>; response: Record<string, Field> };
+
+export function breakingChanges(oldSchema: Schema, newSchema: Schema): string[] {
+  const out: string[] = [];
+  for (const [name, f] of Object.entries(newSchema.request)) {
+    const prev = oldSchema.request[name];
+    if (!prev && f.required) out.push(`request.${name}: new required field`);
+    else if (prev && prev.type !== f.type) out.push(`request.${name}: type ${prev.type} -> ${f.type}`);
+    else if (prev && !prev.required && f.required) out.push(`request.${name}: became required`);
+  }
+  for (const [name, f] of Object.entries(oldSchema.response)) {
+    const next = newSchema.response[name];
+    if (!next) out.push(`response.${name}: removed`);
+    else if (next.type !== f.type) out.push(`response.${name}: type ${f.type} -> ${next.type}`);
+  }
+  return out.sort();
+}
