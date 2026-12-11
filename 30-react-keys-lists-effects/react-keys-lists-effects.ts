@@ -104,3 +104,25 @@ export function createLeakyEffectModel(): EffectHandle {
     unmount: () => 0,
   };
 }
+
+export function checkExhaustiveDeps(opts: { bodyRefs: string[]; depArray: string[]; stable?: string[] }): string[] {
+  const deps = new Set(opts.depArray);
+  const stable = new Set(opts.stable ?? []);
+  return [...new Set(opts.bodyRefs)].filter((r) => !deps.has(r) && !stable.has(r));
+}
+
+export function createPhaseModel() {
+  const layout: string[] = [];
+  const passive: string[] = [];
+  return {
+    scheduleLayout(label: string) {
+      layout.push(label);
+    },
+    scheduleEffect(label: string) {
+      passive.push(label);
+    },
+    flush(): string[] {
+      return [...layout.splice(0), ...passive.splice(0)];
+    },
+  };
+}

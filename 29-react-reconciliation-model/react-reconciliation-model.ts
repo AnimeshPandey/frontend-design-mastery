@@ -93,3 +93,63 @@ export function createReconciler(): Reconciler {
     },
   };
 }
+
+export type KeyedStats = { creates: number; moves: number; deletes: number; updates: number };
+
+export function createKeyedReconciler() {
+  let prev: VNode | null = null;
+  const keyOf = (n: VNode, i: number) => n.key ?? `#${i}`;
+  const diff = (oldNode: VNode | null, next: VNode, s: KeyedStats) => {
+    if (!oldNode || oldNode.type !== next.type) {
+      s.creates++;
+      for (const c of next.children) diff(null, c, s);
+      return;
+    }
+    if (!propsEqual(oldNode.props, next.props)) s.updates++;
+    const oldIndex = new Map(oldNode.children.map((c, i) => [keyOf(c, i), i]));
+    const used = new Set<number>();
+    next.children.forEach((child, i) => {
+      const j = oldIndex.get(keyOf(child, i));
+      if (j === undefined) {
+        diff(null, child, s);
+        return;
+      }
+      used.add(j);
+      if (j !== i) s.moves++;
+      diff(oldNode.children[j]!, child, s);
+    });
+    s.deletes += oldNode.children.length - used.size;
+  };
+  return {
+    render(tree: VNode): KeyedStats {
+      const s: KeyedStats = { creates: 0, moves: 0, deletes: 0, updates: 0 };
+      diff(prev, tree, s);
+      prev = tree;
+      return s;
+    },
+  };
+}
+
+export function createMemoReconciler(compare: (a: Record<string, unknown>, b: Record<string, unknown>) => boolean) {
+  let prev: VNode | null = null;
+  const diff = (oldNode: VNode | null, next: VNode, s: DiffStats) => {
+    s.renders++;
+    if (oldNode && oldNode.type === next.type && (oldNode.key ?? null) === (next.key ?? null) && compare(oldNode.props, next.props)) {
+      s.bailouts++;
+      return;
+    }
+    s.commits++;
+    next.children.forEach((c, i) => {
+      s.childWork++;
+      diff(oldNode?.children[i] ?? null, c, s);
+    });
+  };
+  return {
+    render(tree: VNode): DiffStats {
+      const s: DiffStats = { renders: 0, childWork: 0, bailouts: 0, commits: 0 };
+      diff(prev, tree, s);
+      prev = tree;
+      return s;
+    },
+  };
+}

@@ -95,3 +95,69 @@ export function createWorkerPool(opts: {
     },
   };
 }
+
+export function createSharedWorkerHub() {
+  let port: { id: string; clients: Set<string> } | null = null;
+  let workers = 0;
+  return {
+    connect(clientId: string) {
+      if (!port) {
+        port = { id: "shared-worker-port", clients: new Set() };
+        workers++;
+      }
+      port.clients.add(clientId);
+      return { clientId, port };
+    },
+    disconnect(clientId: string) {
+      port?.clients.delete(clientId);
+      if (port && port.clients.size === 0) {
+        port = null;
+        workers--;
+      }
+    },
+    workerCount: () => workers,
+  };
+}
+
+export function createCancellablePool(opts: { size: number; clock?: Clock }) {
+  const clock = opts.clock ?? realClock();
+  const size = Math.max(1, opts.size);
+  const queue: { job: Job; resolve: (r: JobResult) => void }[] = [];
+  const running = new Map<string, { timer: number; resolve: (r: JobResult) => void }>();
+  const done = (id: string, completed: boolean, resolve: (r: JobResult) => void) =>
+    resolve({ id, completed, mainBlockedMs: 0, usedWorker: true });
+  const pump = () => {
+    while (running.size < size && queue.length > 0) {
+      const { job, resolve } = queue.shift()!;
+      const timer = clock.setTimeout(() => {
+        running.delete(job.id);
+        done(job.id, true, resolve);
+        pump();
+      }, job.mainBlockedMs);
+      running.set(job.id, { timer, resolve });
+    }
+  };
+  return {
+    enqueue(job: Job): Promise<JobResult> {
+      return new Promise<JobResult>((resolve) => {
+        queue.push({ job, resolve });
+        pump();
+      });
+    },
+    cancel(id: string): boolean {
+      const r = running.get(id);
+      if (r) {
+        clock.clearTimeout(r.timer);
+        running.delete(id);
+        done(id, false, r.resolve);
+        pump();
+        return true;
+      }
+      const i = queue.findIndex((q) => q.job.id === id);
+      if (i < 0) return false;
+      done(id, false, queue.splice(i, 1)[0]!.resolve);
+      return true;
+    },
+    pending: () => queue.length + running.size,
+  };
+}

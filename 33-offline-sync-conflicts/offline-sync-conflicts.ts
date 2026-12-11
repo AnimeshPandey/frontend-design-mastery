@@ -85,3 +85,60 @@ export function createOfflineSync(): OfflineSync {
     serverGet: (id) => server.get(id),
   };
 }
+
+export function createLwwSync() {
+  const server = new Map<string, { value: string; ts: number }>();
+  const outbox: { idempotencyKey: string; entityId: string; value: string; ts: number }[] = [];
+  const seen = new Set<string>();
+  return {
+    setServer(entityId: string, record: { value: string; ts: number }) {
+      server.set(entityId, { ...record });
+    },
+    enqueue(m: { idempotencyKey: string; entityId: string; value: string; ts: number }) {
+      outbox.push({ ...m });
+    },
+    replay() {
+      let applied = 0;
+      let discarded = 0;
+      let duplicatesSkipped = 0;
+      for (const m of outbox.splice(0)) {
+        if (seen.has(m.idempotencyKey)) {
+          duplicatesSkipped++;
+          continue;
+        }
+        seen.add(m.idempotencyKey);
+        const current = server.get(m.entityId);
+        if (current && current.ts >= m.ts) discarded++;
+        else {
+          server.set(m.entityId, { value: m.value, ts: m.ts });
+          applied++;
+        }
+      }
+      return { applied, discarded, duplicatesSkipped };
+    },
+    serverGet: (entityId: string) => server.get(entityId),
+  };
+}
+
+export function createDependentOutbox() {
+  const items: { id: string; dependsOn: string | null; value: string }[] = [];
+  return {
+    enqueue(m: { id: string; dependsOn: string | null; value: string }) {
+      items.push({ ...m });
+    },
+    replayOrder(): string[] {
+      const ids = new Set(items.map((m) => m.id));
+      const done = new Set<string>();
+      const order: string[] = [];
+      while (order.length < items.length) {
+        const ready = items.find(
+          (m) => !done.has(m.id) && (m.dependsOn === null || done.has(m.dependsOn) || !ids.has(m.dependsOn)),
+        );
+        if (!ready) throw new Error("outbox has a dependency cycle");
+        done.add(ready.id);
+        order.push(ready.id);
+      }
+      return order;
+    },
+  };
+}

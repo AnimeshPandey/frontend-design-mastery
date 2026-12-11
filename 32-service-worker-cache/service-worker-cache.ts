@@ -118,3 +118,34 @@ export function skipWaitingUncontrolledCount(
 ): number {
   return claimed ? 0 : clientsBefore;
 }
+
+export function createSwrCache() {
+  const cache = new Map<string, string>();
+  const revalidations: string[] = [];
+  return {
+    put(url: string, body: string) {
+      cache.set(url, body);
+    },
+    navigate(url: string): { from: "cache" | "network"; body: string | undefined; revalidating: boolean } {
+      const body = cache.get(url);
+      if (body === undefined) return { from: "network", body: undefined, revalidating: false };
+      revalidations.push(url);
+      return { from: "cache", body, revalidating: true };
+    },
+    revalidate(url: string, body: string) {
+      cache.set(url, body);
+    },
+    pendingRevalidations: (): readonly string[] => revalidations,
+  };
+}
+
+export function createSmartSw(opts?: { initialClients?: number }) {
+  const sw = createServiceWorkerModel(opts);
+  return {
+    ...sw,
+    navigate(url: string, strategy?: CacheStrategy): NavigateResult {
+      const path = new URL(url, "https://app.invalid").pathname;
+      return sw.navigate(url, path.startsWith("/api/") ? "network-first" : (strategy ?? "cache-first"));
+    },
+  };
+}

@@ -184,3 +184,59 @@ export function createWsClient(opts?: {
     opts?.reconnect ?? {},
   );
 }
+
+export function createWsClientWithHeartbeat(opts: { clock?: Clock; pingMs: number; timeoutMs: number }) {
+  const clock = opts.clock ?? realClock();
+  let connected = false;
+  let lastPong = 0;
+  let pings = 0;
+  let timer: number | undefined;
+  const beat = () => {
+    timer = clock.setTimeout(() => {
+      if (!connected) return;
+      if (clock.now() - lastPong >= opts.timeoutMs) {
+        connected = false;
+        return;
+      }
+      pings++;
+      beat();
+    }, opts.pingMs);
+  };
+  return {
+    connect() {
+      connected = true;
+      lastPong = clock.now();
+      beat();
+    },
+    pong() {
+      lastPong = clock.now();
+    },
+    disconnect() {
+      connected = false;
+      if (timer !== undefined) clock.clearTimeout(timer);
+    },
+    isConnected: () => connected,
+    pingsSent: () => pings,
+  };
+}
+
+export function createAuthedWs(opts: { token: string }) {
+  let token = opts.token;
+  let connected = false;
+  let opens = 0;
+  const sent: string[] = [];
+  return {
+    connect() {
+      connected = true;
+      opens++;
+    },
+    refreshToken(next: string) {
+      token = next;
+      if (connected) sent.push(JSON.stringify({ type: "auth", token: next }));
+    },
+    token: () => token,
+    isConnected: () => connected,
+    opens: () => opens,
+    sent: (): readonly string[] => sent,
+  };
+}

@@ -1,7 +1,7 @@
 /**
  * React concurrent MODEL (no react package) — transition vs urgent; Suspense timing.
  */
-import type { Clock } from "../lib/clock.js";
+import type { Clock, FakeClock } from "../lib/clock.js";
 import { realClock } from "../lib/clock.js";
 
 export type Update = {
@@ -119,4 +119,35 @@ export function createSuspense(clock: Clock = realClock()): SuspenseModel {
       showing = false;
     },
   };
+}
+
+export type Lane = "urgent" | "transition";
+
+export function createTearingProbe() {
+  const committed = new Map<string, unknown>();
+  const pending = new Map<string, Map<Lane, unknown>>();
+  return {
+    write(key: string, value: unknown, lane: Lane) {
+      const lanes = pending.get(key) ?? new Map<Lane, unknown>();
+      lanes.set(lane, value);
+      pending.set(key, lanes);
+    },
+    commit(key: string) {
+      const lanes = pending.get(key);
+      if (!lanes) return;
+      committed.set(key, lanes.get("transition") ?? lanes.get("urgent"));
+      pending.delete(key);
+    },
+    read: (key: string) => committed.get(key),
+    torn(key: string): boolean {
+      return new Set(pending.get(key)?.values() ?? []).size > 1;
+    },
+  };
+}
+
+export function measureSuspenseGraph(clock: FakeClock, mode: "sequential" | "parallel", durationsMs: number[]): number {
+  const start = clock.now();
+  if (mode === "sequential") for (const d of durationsMs) clock.advance(d);
+  else clock.advance(Math.max(0, ...durationsMs));
+  return clock.now() - start;
 }
