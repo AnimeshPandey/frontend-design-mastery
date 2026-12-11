@@ -1,3 +1,4 @@
+import type { Clock } from "../lib/clock.js";
 export type Resource = {
   name: string;
   fields: Record<string, number>;
@@ -121,4 +122,39 @@ export async function resolveOrders(n: number, batching: boolean): Promise<numbe
   const orders = await fetchOrders();
   await Promise.all(orders.map((o) => (batching ? loader(o.customerId) : fetchCustomer(o.customerId))));
   return calls;
+}
+
+export function createBatcher<V>(opts: { clock: Clock; windowMs: number; send(keys: string[]): Record<string, V> }) {
+  let pending = new Map<string, { resolve(v: V): void }[]>();
+  let timer: number | null = null;
+  const flush = () => {
+    timer = null;
+    const batch = pending;
+    pending = new Map();
+    const values = opts.send([...batch.keys()]);
+    for (const [k, waiters] of batch) waiters.forEach((w) => w.resolve(values[k]!));
+  };
+  return {
+    load: (key: string) =>
+      new Promise<V>((resolve) => {
+        pending.set(key, [...(pending.get(key) ?? []), { resolve }]);
+        timer ??= opts.clock.setTimeout(flush, opts.windowMs);
+      }),
+  };
+}
+
+export function resolvePartial(resolvers: Record<string, () => unknown>, opts: { required: string[] }) {
+  const data: Record<string, unknown> = {};
+  const errors: { path: string[]; message: string }[] = [];
+  let fatal = false;
+  for (const [field, resolve] of Object.entries(resolvers)) {
+    try {
+      data[field] = resolve();
+    } catch (e) {
+      data[field] = null;
+      errors.push({ path: [field], message: (e as Error).message });
+      if (opts.required.includes(field)) fatal = true;
+    }
+  }
+  return { data: fatal ? null : data, errors };
 }
