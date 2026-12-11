@@ -10,3 +10,4 @@ test-results/
 .turbo/
 *.tsbuildinfo
 .progress.json
+link-report.md
