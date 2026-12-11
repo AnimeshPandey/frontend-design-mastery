@@ -60,3 +60,36 @@ export function gap(l: Loss, how: Failover): number {
   if (l.kind === "close") return RECONNECT_MS;
   return how === "Web Locks, wait for the lock" ? l.frozenMs : HEARTBEAT_MS * MISSED + RECONNECT_MS;
 }
+
+export function electLeader(events: { type: "open" | "close" | "steal"; tab: string }[]): (string | null)[] {
+  let holder: string | null = null;
+  let queue: string[] = [];
+  return events.map(({ type, tab }) => {
+    if (type === "open") {
+      if (holder === null) holder = tab;
+      else if (holder !== tab && !queue.includes(tab)) queue.push(tab);
+    } else if (type === "close") {
+      if (holder === tab) holder = queue.shift() ?? null;
+      else queue = queue.filter((t) => t !== tab);
+    } else if (holder !== tab) {
+      queue = queue.filter((t) => t !== tab);
+      if (holder !== null) queue.push(holder);
+      holder = tab;
+    }
+    return holder;
+  });
+}
+
+export function dedupe(notifications: { tab: string; id: string; t: number }[], seen: string[], delayMs: number): { tab: string; id: string }[] {
+  const claims = new Map<string, { tab: string; t: number }[]>();
+  const shown: { tab: string; id: string }[] = [];
+  const ordered = [...notifications].sort((a, b) => a.t - b.t || (a.tab < b.tab ? -1 : a.tab > b.tab ? 1 : 0));
+  for (const n of ordered) {
+    if (seen.includes(n.id)) continue;
+    const prior = claims.get(n.id) ?? [];
+    if (prior.some((c) => (c.tab === n.tab ? c.t <= n.t : c.t + delayMs <= n.t))) continue;
+    shown.push({ tab: n.tab, id: n.id });
+    claims.set(n.id, [...prior, { tab: n.tab, t: n.t }]);
+  }
+  return shown;
+}
