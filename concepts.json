@@ -5820,5 +5820,77 @@
       "circular reference",
       "cycle"
     ]
+  },
+  {
+    "concept": "query merging",
+    "chapter": "102",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "mergeexact",
+      "same dataset"
+    ]
+  },
+  {
+    "concept": "visible widgets first",
+    "chapter": "102",
+    "also": [
+      "07"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "above the fold",
+      "page order"
+    ]
+  },
+  {
+    "concept": "columnar results",
+    "chapter": "102",
+    "also": [
+      "61"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "apache arrow",
+      "record batches"
+    ]
+  },
+  {
+    "concept": "cross-filtering",
+    "chapter": "102",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "cross-filter",
+      "selection"
+    ]
+  },
+  {
+    "concept": "local analytical engine",
+    "chapter": "102",
+    "also": [
+      "82"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "duckdb-wasm",
+      "extract"
+    ]
+  },
+  {
+    "concept": "roll-ups of additive measures",
+    "chapter": "102",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "additive",
+      "roll-up"
+    ]
   }
 ]
