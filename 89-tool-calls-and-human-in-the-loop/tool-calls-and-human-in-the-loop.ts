@@ -158,3 +158,135 @@ export function approvals(calls: Call[], ask: (r: Risk) => boolean) {
   }
   return { prompts, unconsented, wrongIrreversible, expectedThrough, lastRead: prompts ? catchChance(prompts - 1) : 0 };
 }
+
+export function parsePartialJson(text: string): unknown {
+  let i = 0;
+  const ws = () => {
+    while (i < text.length && " \t\n\r".includes(text[i]!)) i++;
+  };
+  const end = () => i >= text.length;
+  const fail = (): never => {
+    throw new SyntaxError(`unexpected ${JSON.stringify(text[i])} at ${i}`);
+  };
+  const CUT = Symbol("cut");
+  const str = (): string => {
+    i++;
+    let out = "";
+    while (!end()) {
+      const ch = text[i]!;
+      if (ch === '"') {
+        i++;
+        return out;
+      }
+      if (ch !== "\\") {
+        out += ch;
+        i++;
+        continue;
+      }
+      const esc = text[i + 1];
+      if (esc === undefined) return (i = text.length), out;
+      if (esc === "u") {
+        const hex = text.slice(i + 2, i + 6);
+        if (hex.length < 4 && /^[0-9a-fA-F]*$/.test(hex)) return (i = text.length), out;
+        if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail();
+        out += String.fromCharCode(parseInt(hex, 16));
+        i += 6;
+        continue;
+      }
+      const map: Record<string, string> = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
+      if (!(esc in map)) fail();
+      out += map[esc]!;
+      i += 2;
+    }
+    return out;
+  };
+  const value = (): unknown => {
+    ws();
+    if (end()) return CUT;
+    const ch = text[i]!;
+    if (ch === "{") {
+      i++;
+      const obj: Record<string, unknown> = {};
+      for (let first = true; ; first = false) {
+        ws();
+        if (end()) return obj;
+        if (text[i] === "}" && first) return i++, obj;
+        if (!first) {
+          if (text[i] === "}") return i++, obj;
+          if (text[i] !== ",") fail();
+          i++;
+          ws();
+          if (end()) return obj;
+        }
+        if (text[i] !== '"') fail();
+        const key = str();
+        ws();
+        if (end()) return obj;
+        if (text[i] !== ":") fail();
+        i++;
+        const v = value();
+        if (v === CUT) return obj;
+        obj[key] = v;
+      }
+    }
+    if (ch === "[") {
+      i++;
+      const arr: unknown[] = [];
+      for (let first = true; ; first = false) {
+        ws();
+        if (end()) return arr;
+        if (text[i] === "]") return i++, arr;
+        if (!first) {
+          if (text[i] !== ",") fail();
+          i++;
+        }
+        const v = value();
+        if (v === CUT) return arr;
+        arr.push(v);
+      }
+    }
+    if (ch === '"') return str();
+    for (const [word, v] of [["true", true], ["false", false], ["null", null]] as const) {
+      const rest = text.slice(i, i + word.length);
+      if (rest === word) return (i += word.length), v;
+      if (word.startsWith(rest) && i + rest.length === text.length) return (i = text.length), CUT;
+    }
+    const m = /^-?(?:0|[1-9]\d*)?(?:\.\d*)?(?:[eE][+-]?\d*)?/.exec(text.slice(i))![0];
+    if (!m) fail();
+    i += m.length;
+    const valid = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(m)?.[0];
+    if (!valid) return end() ? CUT : fail();
+    if (valid.length < m.length && !end()) fail();
+    return Number(valid);
+  };
+  const v = value();
+  ws();
+  if (!end()) fail();
+  return v === CUT ? undefined : v;
+}
+
+type Interrupt = { id: string; reason: string; toolCallId?: string; expiresAt?: string };
+type ResumeEntry = { interruptId: string; status: string; payload?: unknown };
+
+export function checkResume(interrupts: Interrupt[], entries: ResumeEntry[], now: string) {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const known = new Set(interrupts.map((x) => x.id));
+  for (const e of entries) if (!known.has(e.interruptId)) warnings.push(`entry for unknown interrupt ${e.interruptId} ignored`);
+  for (const x of interrupts) {
+    const mine = entries.filter((e) => e.interruptId === x.id);
+    if (!mine.length) {
+      errors.push(`interrupt ${x.id} is uncovered: answer or abandon it`);
+      continue;
+    }
+    if (mine.length > 1) {
+      errors.push(`interrupt ${x.id} has duplicate entries`);
+      continue;
+    }
+    const e = mine[0]!;
+    if (e.status !== "resolved" && e.status !== "cancelled") errors.push(`interrupt ${x.id}: status must be resolved or cancelled`);
+    else if ("payload" in e && e.payload === null) errors.push(`interrupt ${x.id}: payload must not be null`);
+    else if (e.status === "resolved" && x.expiresAt !== undefined && Date.parse(x.expiresAt) <= Date.parse(now)) errors.push(`interrupt ${x.id} expired: it can only be abandoned`);
+  }
+  return { errors, warnings };
+}
