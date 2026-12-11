@@ -3394,5 +3394,65 @@
     "terms": [
       "declaration"
     ]
+  },
+  {
+    "concept": "layer boundary rules",
+    "chapter": "66",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "layer",
+      "boundary rule"
+    ]
+  },
+  {
+    "concept": "dependency cycles",
+    "chapter": "66",
+    "also": [
+      "64"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "cycle"
+    ]
+  },
+  {
+    "concept": "blast radius",
+    "chapter": "66",
+    "also": [
+      "65"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "blast radius"
+    ]
+  },
+  {
+    "concept": "instability metric",
+    "chapter": "66",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "instability"
+    ]
+  },
+  {
+    "concept": "violation baseline ratchet",
+    "chapter": "66",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "baseline"
+    ]
+  },
+  {
+    "concept": "strongly connected components",
+    "chapter": "66",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "strongly connected",
+      "tarjan"
+    ]
   }
 ]
