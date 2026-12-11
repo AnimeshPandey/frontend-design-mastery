@@ -158,3 +158,66 @@ export function indexScene(scene: Scene, cell = 100): Grid {
   for (const id of scene.shapes) grid.insert(id, scene.bounds(id));
   return grid;
 }
+
+type QuadNode = { box: Box; items: Array<[number, Box]>; kids: QuadNode[] | null };
+
+export function createQuadtree(bounds: Box, capacity = 8, maxDepth = 10) {
+  const root: QuadNode = { box: bounds, items: [], kids: null };
+  let compared = 0;
+  const fits = (inner: Box, outer: Box) => inner.x0 >= outer.x0 && inner.x1 <= outer.x1 && inner.y0 >= outer.y0 && inner.y1 <= outer.y1;
+  const split = (n: QuadNode) => {
+    const { x0, y0, x1, y1 } = n.box;
+    const [mx, my] = [(x0 + x1) / 2, (y0 + y1) / 2];
+    n.kids = [
+      { box: { x0, y0, x1: mx, y1: my }, items: [], kids: null },
+      { box: { x0: mx, y0, x1, y1: my }, items: [], kids: null },
+      { box: { x0, y0: my, x1: mx, y1 }, items: [], kids: null },
+      { box: { x0: mx, y0: my, x1, y1 }, items: [], kids: null },
+    ];
+    const keep: Array<[number, Box]> = [];
+    for (const it of n.items) {
+      const kid = n.kids.find((k) => fits(it[1], k.box));
+      if (kid) kid.items.push(it);
+      else keep.push(it);
+    }
+    n.items = keep;
+  };
+  const insert = (n: QuadNode, it: [number, Box], depth: number): void => {
+    if (n.kids) {
+      const kid = n.kids.find((k) => fits(it[1], k.box));
+      if (kid) return insert(kid, it, depth + 1);
+    }
+    n.items.push(it);
+    if (!n.kids && n.items.length > capacity && depth < maxDepth) split(n);
+  };
+  return {
+    insert: (id: number, box: Box) => insert(root, [id, box], 0),
+    query(box: Box): number[] {
+      compared = 0;
+      const out: number[] = [];
+      const walk = (n: QuadNode) => {
+        for (const [id, b] of n.items) {
+          compared++;
+          if (intersects(b, box)) out.push(id);
+        }
+        for (const k of n.kids ?? []) if (intersects(k.box, box)) walk(k);
+      };
+      walk(root);
+      return out;
+    },
+    compared: () => compared,
+  };
+}
+
+export function snap(moving: Box, others: Box[], threshold: number) {
+  const pick = (mine: number[], theirs: number[][]) => {
+    let best: { d: number; at: number } | null = null;
+    for (const t of theirs) for (const a of mine) for (const b of t) if (Math.abs(b - a) <= threshold && (!best || Math.abs(b - a) < Math.abs(best.d))) best = { d: b - a, at: b };
+    return best;
+  };
+  const xs = (b: Box) => [b.x0, (b.x0 + b.x1) / 2, b.x1];
+  const ys = (b: Box) => [b.y0, (b.y0 + b.y1) / 2, b.y1];
+  const x = pick(xs(moving), others.map(xs));
+  const y = pick(ys(moving), others.map(ys));
+  return { dx: x?.d ?? 0, dy: y?.d ?? 0, xGuide: x?.at ?? null, yGuide: y?.at ?? null };
+}
