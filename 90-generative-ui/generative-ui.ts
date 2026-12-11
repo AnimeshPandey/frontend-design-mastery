@@ -154,3 +154,66 @@ export function renderCatalog(root: Node, mode: "reject message" | "fallback per
   if (mode === "reject message" && issues.length) return { html: `<p class="error">This answer could not be shown.</p>`, issues, warnings, degraded: count, lost: true };
   return { html, issues, warnings, degraded, lost: false };
 }
+
+type Schema = Record<string, any>;
+const typeOf = (v: unknown) => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
+const fits = (t: string, v: unknown) => (t === "integer" ? Number.isInteger(v) : t === typeOf(v));
+const ptr = (k: string | number) => `/${String(k).replace(/~/g, "~0").replace(/\//g, "~1")}`;
+const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+export function validateSchema(schema: Schema, value: unknown, path = ""): { path: string; keyword: string }[] {
+  const out: { path: string; keyword: string }[] = [];
+  const fail = (keyword: string, at = path) => out.push({ path: at, keyword });
+  if (schema.type !== undefined && ![schema.type].flat().some((t: string) => fits(t, value))) return [{ path, keyword: "type" }];
+  if (schema.enum && !schema.enum.some((x: unknown) => same(x, value))) fail("enum");
+  if ("const" in schema && !same(schema.const, value)) fail("const");
+  if (typeof value === "string") {
+    const len = [...value].length;
+    if (schema.minLength !== undefined && len < schema.minLength) fail("minLength");
+    if (schema.maxLength !== undefined && len > schema.maxLength) fail("maxLength");
+    if (schema.pattern !== undefined && !new RegExp(schema.pattern, "u").test(value)) fail("pattern");
+  }
+  if (typeof value === "number") {
+    if (schema.minimum !== undefined && value < schema.minimum) fail("minimum");
+    if (schema.maximum !== undefined && value > schema.maximum) fail("maximum");
+    if (schema.exclusiveMinimum !== undefined && value <= schema.exclusiveMinimum) fail("exclusiveMinimum");
+    if (schema.exclusiveMaximum !== undefined && value >= schema.exclusiveMaximum) fail("exclusiveMaximum");
+  }
+  if (Array.isArray(value)) {
+    if (schema.minItems !== undefined && value.length < schema.minItems) fail("minItems");
+    if (schema.maxItems !== undefined && value.length > schema.maxItems) fail("maxItems");
+    if (schema.items) value.forEach((x, i) => out.push(...validateSchema(schema.items, x, path + ptr(i))));
+  }
+  if (typeOf(value) === "object") {
+    const obj = value as Record<string, unknown>;
+    if ((schema.required ?? []).some((k: string) => !(k in obj))) fail("required");
+    const props = schema.properties ?? {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (k in props) out.push(...validateSchema(props[k], v, path + ptr(k)));
+      else if (schema.additionalProperties === false) fail("additionalProperties", path + ptr(k));
+      else if (typeOf(schema.additionalProperties) === "object") out.push(...validateSchema(schema.additionalProperties, v, path + ptr(k)));
+    }
+  }
+  return out;
+}
+
+type Flat = { id: string; type: string; props: Record<string, unknown>; children?: string[] };
+
+export function assemble(rootId: string, messages: Flat[]): { tree: Node; pending: string[] } {
+  const byId = new Map<string, Flat>();
+  for (const m of messages) byId.set(m.id, m);
+  const pending: string[] = [];
+  const placed = new Set<string>();
+  const build = (id: string, path: string[]): Node => {
+    if (path.includes(id)) throw new Error(`cycle through ${id}`);
+    if (placed.has(id)) throw new Error(`component ${id} placed twice`);
+    placed.add(id);
+    const m = byId.get(id);
+    if (!m) {
+      pending.push(id);
+      return { type: "Placeholder", props: { id } };
+    }
+    return { type: m.type, props: m.props, ...(m.children ? { children: m.children.map((c) => build(c, [...path, id])) } : {}) };
+  };
+  return { tree: build(rootId, []), pending };
+}
