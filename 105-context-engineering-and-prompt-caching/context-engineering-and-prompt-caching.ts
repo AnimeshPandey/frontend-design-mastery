@@ -207,3 +207,69 @@ export function agent(runs: Step[][], how: Clearing) {
   const avg = (f: (x: (typeof r)[number]) => number) => r.reduce((s, x) => s + f(x), 0) / r.length;
   return { dollars: avg((x) => x.dollars), peak: Math.max(...r.map((x) => x.peak)), readShare: avg((x) => x.readShare), compactions: avg((x) => x.compactions) };
 }
+
+export type CacheBlock = { id: string; tokens: number; breakpoint?: boolean };
+export type CacheRequest = { at: number; ttl?: number; blocks: CacheBlock[] };
+
+export function cacheUsage(requests: CacheRequest[], { minTokens = 1_024 } = {}): Usage[] {
+  const live = new Map<string, number>();
+  return requests.map(({ at, ttl = 300, blocks }) => {
+    const bps = blocks.flatMap((b, i) => (b.breakpoint ? [i] : []));
+    if (bps.length > 4) throw new RangeError(`${bps.length} breakpoints; the limit is 4`);
+    const keys: string[] = [];
+    const cum: number[] = [];
+    blocks.forEach((b, i) => {
+      keys.push(`${keys[i - 1] ?? ""}\u0000${b.id}:${b.tokens}`);
+      cum.push((cum[i - 1] ?? 0) + b.tokens);
+    });
+    const total = cum.at(-1) ?? 0;
+    const renew = (i: number) => live.set(keys[i]!, Math.max(live.get(keys[i]!) ?? 0, at + ttl));
+    let read = 0;
+    for (const bp of bps)
+      for (let i = bp; i >= Math.max(0, bp - 19); i--)
+        if ((live.get(keys[i]!) ?? -1) > at) {
+          read = Math.max(read, cum[i]!);
+          renew(i);
+          break;
+        }
+    const eligible = bps.filter((i) => cum[i]! >= minTokens);
+    eligible.forEach(renew);
+    const write = Math.max(0, (eligible.length ? cum[eligible.at(-1)!]! : 0) - read);
+    return { read, write, input: total - read - write };
+  });
+}
+
+export type PackItem = { id: string; tokens: number; value: number; summary?: { tokens: number; value: number }; pinned?: boolean };
+
+export function packContext(items: PackItem[], budget: number) {
+  const pinned = items.reduce((s, it) => s + (it.pinned ? it.tokens : 0), 0);
+  if (pinned > budget) throw new RangeError(`pinned items need ${pinned} tokens; the budget is ${budget}`);
+  let best = new Float64Array(budget + 1).fill(-Infinity);
+  best[0] = 0;
+  const picks: Int8Array[] = [];
+  for (const it of items) {
+    const options: [number, number, number][] = it.pinned ? [[it.tokens, it.value, 1]] : [[0, 0, 0], [it.tokens, it.value, 1]];
+    if (it.summary && !it.pinned) options.push([it.summary.tokens, it.summary.value, 2]);
+    const next = new Float64Array(budget + 1).fill(-Infinity);
+    const pick = new Int8Array(budget + 1);
+    for (let t = 0; t <= budget; t++)
+      for (const [cost, value, kind] of options)
+        if (t >= cost && best[t - cost]! + value > next[t]!) {
+          next[t] = best[t - cost]! + value;
+          pick[t] = kind;
+        }
+    best = next;
+    picks.push(pick);
+  }
+  let tokens = 0;
+  for (let t = 1; t <= budget; t++) if (best[t]! > best[tokens]! + 1e-9) tokens = t;
+  const value = Math.round(best[tokens]! * 1e9) / 1e9;
+  const chosen: { id: string; as: "full" | "summary" }[] = [];
+  for (let i = items.length - 1, t = tokens; i >= 0; i--) {
+    const it = items[i]!;
+    const kind = picks[i]![t];
+    if (kind === 1) (chosen.push({ id: it.id, as: "full" }), (t -= it.tokens));
+    if (kind === 2) (chosen.push({ id: it.id, as: "summary" }), (t -= it.summary!.tokens));
+  }
+  return { chosen: chosen.reverse(), tokens, value };
+}
