@@ -56,13 +56,13 @@ A schema with normalization makes every document have one canonical shape, which
 
 ## How it's done in production
 
-- [ProseMirror guide](https://prosemirror.net/docs/guide/) — schemas, steps, transforms and position mapping, the model this chapter copies
-- [ProseMirror reference](https://prosemirror.net/docs/ref/) — `StepMap`, `Mapping`, `mapResult` and `assoc` in detail
-- Marijn Haverbeke, [Collaborative editing in ProseMirror](https://marijnhaverbeke.nl/blog/collaborative-editing.html) — why steps and maps make collaboration work
-- [Slate: normalizing](https://docs.slatejs.org/concepts/11-normalizing) — schema constraints enforced after every change
-- [Lexical: editor state](https://lexical.dev/docs/concepts/editor-state) — an immutable document model separate from the DOM
-- [W3C Input Events Level 2](https://www.w3.org/TR/input-events-2/) and [MDN: beforeinput](https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event) — how a view turns keystrokes into steps
-- [MDN: the paste event](https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event) and [MDN: HTML Sanitizer API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API) — reading pasted HTML and making it safe before coercion
+- [ProseMirror guide](https://prosemirror.net/docs/guide/): schemas, steps, transforms and position mapping, the model this chapter copies
+- [ProseMirror reference](https://prosemirror.net/docs/ref/): `StepMap`, `Mapping`, `mapResult` and `assoc` in detail
+- Marijn Haverbeke, [Collaborative editing in ProseMirror](https://marijnhaverbeke.nl/blog/collaborative-editing.html): why steps and maps make collaboration work
+- [Slate: normalizing](https://docs.slatejs.org/concepts/11-normalizing): schema constraints enforced after every change
+- [Lexical: editor state](https://lexical.dev/docs/concepts/editor-state): an immutable document model separate from the DOM
+- [W3C Input Events Level 2](https://www.w3.org/TR/input-events-2/) and [MDN: beforeinput](https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event): how a view turns keystrokes into steps
+- [MDN: the paste event](https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event) and [MDN: HTML Sanitizer API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API): reading pasted HTML and making it safe before coercion
 
 ## Interview angle
 
@@ -86,8 +86,8 @@ A schema with normalization makes every document have one canonical shape, which
 
 ## Challenges
 
-1. **`mapResult` and `invertMap`** — map a position through a list of maps and also report whether the content it pointed at was deleted (the side chosen by `assoc` decides at the edges), and invert a map so positions that were not deleted map back to where they started.
-2. **`coercePaste`** — turn a pasted tree of tags and text into schema-valid blocks: `p`, `div` and `li` become paragraphs, `h1` to `h6` headings, `b`/`strong`, `i`/`em` and `code` become marks, `script` and `style` are dropped with their content, other tags are unwrapped, text outside a block gets its own paragraph, and blocks with no text are dropped.
+1. **`mapResult` and `invertMap`**: map a position through a list of maps and also report whether the content it pointed at was deleted (the side chosen by `assoc` decides at the edges), and invert a map so positions that were not deleted map back to where they started.
+2. **`coercePaste`**: turn a pasted tree of tags and text into schema-valid blocks: `p`, `div` and `li` become paragraphs, `h1` to `h6` headings, `b`/`strong`, `i`/`em` and `code` become marks, `script` and `style` are dropped with their content, other tags are unwrapped, text outside a block gets its own paragraph, and blocks with no text are dropped.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 58-rich-text-document-model
@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo) — inverted steps as the undo history
-- Chapter 22 (XSS-safe HTML) — sanitizing pasted HTML before it is coerced
-- Chapter 57 (CRDT and OT basics) — the sequence underneath a collaborative document
-- Chapter 59 (scene graph and canvas editor) — a document model for shapes instead of text
-- [ProseMirror guide: document transformations](https://prosemirror.net/docs/guide/) — the full step and mapping design
+- Chapter 15 (undo and redo): inverted steps as the undo history
+- Chapter 22 (XSS-safe HTML): sanitizing pasted HTML before it is coerced
+- Chapter 57 (CRDT and OT basics): the sequence underneath a collaborative document
+- Chapter 59 (scene graph and canvas editor): a document model for shapes instead of text
+- [ProseMirror guide: document transformations](https://prosemirror.net/docs/guide/): the full step and mapping design

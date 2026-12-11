@@ -38,9 +38,9 @@ Relaxed durability lowers the commit cost further. SQLite compiled to WebAssembl
 
 ## The code
 
-- [`views`, `session`, `BOOTSTRAPS`, `boot`](sync-engines-and-client-databases.ts) — three ways to bootstrap a 50,000-issue workspace
-- [`Row`, `Op`, `apply`, `SYNCS`, `sync`](sync-engines-and-client-databases.ts) — pending edits against server pokes
-- [`writeRows`](sync-engines-and-client-databases.ts) — IndexedDB batch size against read waits and redone rows
+- [`views`, `session`, `BOOTSTRAPS`, `boot`](sync-engines-and-client-databases.ts): three ways to bootstrap a 50,000-issue workspace
+- [`Row`, `Op`, `apply`, `SYNCS`, `sync`](sync-engines-and-client-databases.ts): pending edits against server pokes
+- [`writeRows`](sync-engines-and-client-databases.ts): IndexedDB batch size against read waits and redone rows
 
 ## Run it
 
@@ -87,13 +87,13 @@ A local-first client makes every interaction instant and keeps working offline. 
 
 ## How it's done in production
 
-- [Linear: scaling the Linear sync engine](https://linear.app/now/scaling-the-linear-sync-engine) — a local object graph synced in the background, and what changes as workspaces grow
-- [Replicache: how it works](https://doc.replicache.dev/concepts/how-it-works) — pending mutations, server pokes and rebasing on confirmed state
-- [Zero: introduction](https://zero.rocicorp.dev/docs/introduction) — query-driven sync into a client cache
-- [ElectricSQL: shapes](https://electric-sql.com/docs/guides/shapes) — syncing defined subsets of a Postgres database
-- [Figma: how multiplayer works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/) — a server-authoritative model with optimistic local edits
-- [SQLite Wasm: persistent storage](https://sqlite.org/wasm/doc/trunk/persistence.md) — SQLite on the origin private file system
-- [MDN: IDBTransaction.durability](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/durability) — trading commit cost against crash safety
+- [Linear: scaling the Linear sync engine](https://linear.app/now/scaling-the-linear-sync-engine): a local object graph synced in the background, and what changes as workspaces grow
+- [Replicache: how it works](https://doc.replicache.dev/concepts/how-it-works): pending mutations, server pokes and rebasing on confirmed state
+- [Zero: introduction](https://zero.rocicorp.dev/docs/introduction): query-driven sync into a client cache
+- [ElectricSQL: shapes](https://electric-sql.com/docs/guides/shapes): syncing defined subsets of a Postgres database
+- [Figma: how multiplayer works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/): a server-authoritative model with optimistic local edits
+- [SQLite Wasm: persistent storage](https://sqlite.org/wasm/doc/trunk/persistence.md): SQLite on the origin private file system
+- [MDN: IDBTransaction.durability](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/durability): trading commit cost against crash safety
 
 ## Interview angle
 
@@ -117,8 +117,8 @@ A local-first client makes every interaction instant and keeps working offline. 
 
 ## Challenges
 
-1. **`rebase`** — given confirmed rows, pending mutations (`create`, `set`, `add` to a list, `inc`, `delete`) and a server delta with changed rows (`null` for deleted) and the last mutation id it applied, return the new confirmed rows, the mutations still pending, and the view: confirmed rows with pending mutations replayed. Skip mutations on rows that no longer exist, never add a list item twice, and never modify the inputs.
-2. **`syncPlan`** — given the open queries and the queries already synced, decide which can be answered locally and which must go to the server. A synced query covers a new one on the same table when its filter is the same or broader; one with a limit covers only the same filter with an equal or smaller limit. A query fetched earlier in the plan counts as synced.
+1. **`rebase`**: given confirmed rows, pending mutations (`create`, `set`, `add` to a list, `inc`, `delete`) and a server delta with changed rows (`null` for deleted) and the last mutation id it applied, return the new confirmed rows, the mutations still pending, and the view: confirmed rows with pending mutations replayed. Skip mutations on rows that no longer exist, never add a list item twice, and never modify the inputs.
+2. **`syncPlan`**: given the open queries and the queries already synced, decide which can be answered locally and which must go to the server. A synced query covers a new one on the same table when its filter is the same or broader; one with a limit covers only the same filter with an equal or smaller limit. A query fetched earlier in the plan counts as synced.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 99-sync-engines-and-client-databases
@@ -128,7 +128,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 33 (offline sync and conflicts) — queues, retries and conflict policies
-- Chapter 46 (query cache and invalidation) — the fetch-on-navigate model a sync engine replaces
-- Chapter 57 (CRDT and OT basics) — merging without an authoritative server
-- Chapter 96 (authorization in the UI) — revocation when the data already sits on the device
+- Chapter 33 (offline sync and conflicts): queues, retries and conflict policies
+- Chapter 46 (query cache and invalidation): the fetch-on-navigate model a sync engine replaces
+- Chapter 57 (CRDT and OT basics): merging without an authoritative server
+- Chapter 96 (authorization in the UI): revocation when the data already sits on the device

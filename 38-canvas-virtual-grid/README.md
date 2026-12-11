@@ -52,10 +52,10 @@ Canvas wins when many simple cells are visible at once, because one draw per cel
 
 ## How it's done in production
 
-- MDN [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) — the 2D drawing model this chapter windows
-- MDN [Optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) — layering, dirty regions and avoiding state changes
-- MDN [`devicePixelRatio`](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio) — scaling the backing store for crisp text
-- MDN [`OffscreenCanvas`](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas) — moving drawing off the main thread
+- MDN [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API): the 2D drawing model this chapter windows
+- MDN [Optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas): layering, dirty regions and avoiding state changes
+- MDN [`devicePixelRatio`](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio): scaling the backing store for crisp text
+- MDN [`OffscreenCanvas`](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas): moving drawing off the main thread
 
 ## Interview angle
 
@@ -78,8 +78,8 @@ Canvas wins when many simple cells are visible at once, because one draw per cel
 
 ## Challenges
 
-1. **`dirtyDraw`** — redraw only the changed cells, so three dirty cells cost three draw calls.
-2. **`createA11yMirror`** — expose the focused cell through a screen reader mirror whose `announcement()` names its row and column.
+1. **`dirtyDraw`**: redraw only the changed cells, so three dirty cells cost three draw calls.
+2. **`createA11yMirror`**: expose the focused cell through a screen reader mirror whose `announcement()` names its row and column.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 38-canvas-virtual-grid
@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 11 (virtualized list) — the DOM windowing alternative
-- Chapter 14 (selection and focus) — the keyboard model the mirror needs
-- Chapter 27 (web workers) — OffscreenCanvas and off-thread drawing
-- Chapter 41 (theming runtime cost) — theming pixels you draw yourself
+- Chapter 11 (virtualized list): the DOM windowing alternative
+- Chapter 14 (selection and focus): the keyboard model the mirror needs
+- Chapter 27 (web workers): OffscreenCanvas and off-thread drawing
+- Chapter 41 (theming runtime cost): theming pixels you draw yourself

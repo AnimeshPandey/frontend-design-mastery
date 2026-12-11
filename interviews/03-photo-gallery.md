@@ -51,12 +51,12 @@ AlbumRoute
 
 ## Deep dives
 
-- [11 virtualized list](../11-virtualized-list/) — a naive list mounts 50,000 nodes while the window mounts 23, so a 10,000-photo grid mounts only the visible rows.
-- [18 images and CLS](../18-images-and-cls/) — an unsized image scores a CLS of 1.0000 and a reserved box scores 0.0000, so every thumbnail and the lightbox image declare their size from the API.
-- [21 accessible patterns](../21-accessible-patterns/) — closing the dialog restores focus to open-modal-btn and records 2 polite announcements, so closing a lightbox returns focus to the thumbnail that opened it.
-- [14 selection and focus](../14-selection-and-focus/) — one tabIndex of 0 makes the grid a single tab stop, with arrows moving between thumbnails.
-- [17 code splitting](../17-code-splitting/) — the initial download is 60 B because lazy routes stay out, a cold navigation waits 8 ms and a preloaded one waits 0 ms, so the lightbox is a lazy chunk preloaded on thumbnail hover.
-- [08 abort, races and stale results](../08-abort-races-and-stale/) — 1 request is aborted and 0 remain in flight, so rapid arrow presses cancel image loads for photos the user has already passed.
+- [11 virtualized list](../11-virtualized-list/): a naive list mounts 50,000 nodes while the window mounts 23, so a 10,000-photo grid mounts only the visible rows.
+- [18 images and CLS](../18-images-and-cls/): an unsized image scores a CLS of 1.0000 and a reserved box scores 0.0000, so every thumbnail and the lightbox image declare their size from the API.
+- [21 accessible patterns](../21-accessible-patterns/): closing the dialog restores focus to open-modal-btn and records 2 polite announcements, so closing a lightbox returns focus to the thumbnail that opened it.
+- [14 selection and focus](../14-selection-and-focus/): one tabIndex of 0 makes the grid a single tab stop, with arrows moving between thumbnails.
+- [17 code splitting](../17-code-splitting/): the initial download is 60 B because lazy routes stay out, a cold navigation waits 8 ms and a preloaded one waits 0 ms, so the lightbox is a lazy chunk preloaded on thumbnail hover.
+- [08 abort, races and stale results](../08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so rapid arrow presses cancel image loads for photos the user has already passed.
 
 ## Accessibility and security
 

@@ -54,10 +54,10 @@ Iframes give the strongest isolation available in the browser, including separat
 
 ## How it's done in production
 
-- MDN [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) — `sandbox`, `allow`, `loading` and `referrerpolicy`
-- MDN [`Window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) — origin checks and the target-origin argument
-- MDN [State partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning) — why embedded cookies and storage behave differently now
-- WHATWG HTML [iframe sandbox](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox) — the normative list of sandbox flags
+- MDN [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe): `sandbox`, `allow`, `loading` and `referrerpolicy`
+- MDN [`Window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage): origin checks and the target-origin argument
+- MDN [State partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning): why embedded cookies and storage behave differently now
+- WHATWG HTML [iframe sandbox](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox): the normative list of sandbox flags
 
 ## Interview angle
 
@@ -80,8 +80,8 @@ Iframes give the strongest isolation available in the browser, including separat
 
 ## Challenges
 
-1. **`createResizeBridge`** — accept height messages only from `allowedOrigin`, so `height()` ignores spoofed ones.
-2. **`iframeCost`** — a cost model in which memory grows with the number of frames.
+1. **`createResizeBridge`**: accept height messages only from `allowedOrigin`, so `height()` ignores spoofed ones.
+2. **`iframeCost`**: a cost model in which memory grows with the number of frames.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 36-iframe-isolation
@@ -91,7 +91,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 (XSS and safe HTML) — the sinks isolation is protecting
-- Chapter 24 (CSP and Trusted Types) — frame-ancestors and frame-src
-- Chapter 37 (module federation tradeoffs) — the lighter alternative and its cost
-- Chapter 23 (tokens and storage) — what cookie partitioning does to embedded sessions
+- Chapter 22 (XSS and safe HTML): the sinks isolation is protecting
+- Chapter 24 (CSP and Trusted Types): frame-ancestors and frame-src
+- Chapter 37 (module federation tradeoffs): the lighter alternative and its cost
+- Chapter 23 (tokens and storage): what cookie partitioning does to embedded sessions

@@ -69,10 +69,10 @@ Pointer-driven reorder feels direct but fights touch scrolling and needs announc
 - Prefer pointer events over HTML5 DnD for lists
 - APG sortable list patterns
 - Announce reorder to screen readers
-- MDN [Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) — one model for mouse, touch and pen
-- MDN [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API) — what the native API gives you and where it stops
-- MDN [`setPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) — keep receiving moves when the pointer leaves the item
-- MDN [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action) — stop the browser scrolling instead of dragging
+- MDN [Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events): one model for mouse, touch and pen
+- MDN [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API): what the native API gives you and where it stops
+- MDN [`setPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture): keep receiving moves when the pointer leaves the item
+- MDN [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action): stop the browser scrolling instead of dragging
 
 ## Interview angle
 
@@ -94,8 +94,8 @@ Pointer-driven reorder feels direct but fights touch scrolling and needs announc
 
 ## Challenges
 
-1. **`createMultiReorder`** — move a selection block.
-2. **`createAutoScrollReorder`** — edge auto-scroll model.
+1. **`createMultiReorder`**: move a selection block.
+2. **`createAutoScrollReorder`**: edge auto-scroll model.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/16-drag-drop-reorder).
 

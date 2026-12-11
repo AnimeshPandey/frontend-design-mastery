@@ -16,9 +16,9 @@ A single-page app on `https://app.example.com` calls its API on `https://api.exa
 
 ## The code
 
-- [`isSimple`, `makeSession`, `countRequests`](cors-and-preflight.ts) — which calls are preflighted and what the preflight cache saves
-- [`LEGIT`, `ATTACKER`, `POLICIES`, `credentialedReads`](cors-and-preflight.ts) — origin checks against real and attacker origins
-- [`sharedCache`](cors-and-preflight.ts) — a shared cache with and without `Vary: Origin`
+- [`isSimple`, `makeSession`, `countRequests`](cors-and-preflight.ts): which calls are preflighted and what the preflight cache saves
+- [`LEGIT`, `ATTACKER`, `POLICIES`, `credentialedReads`](cors-and-preflight.ts): origin checks against real and attacker origins
+- [`sharedCache`](cors-and-preflight.ts): a shared cache with and without `Vary: Origin`
 
 ## Run it
 
@@ -62,12 +62,12 @@ Serving the API from the app's own origin (a `/api` path routed by the CDN or a 
 
 ## How it's done in production
 
-- [Fetch standard: the CORS protocol](https://fetch.spec.whatwg.org/#http-cors-protocol) — the rules browsers implement for preflights, credentials and the preflight cache
-- [MDN: Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) and [`Access-Control-Max-Age`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age) — headers, simple requests and the browser caps on max-age
-- [MDN: CORS-safelisted request headers](https://developer.mozilla.org/en-US/docs/Glossary/CORS-safelisted_request_header) — which headers keep a request simple
-- [PortSwigger Web Security Academy: CORS](https://portswigger.net/web-security/cors) — origin reflection, `null` origin and parsing mistakes as real vulnerabilities
-- [MDN: `Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) — how shared caches key responses on request headers
-- [RFC 6454: The Web Origin Concept](https://www.rfc-editor.org/rfc/rfc6454) — what an origin is and how it is serialized
+- [Fetch standard: the CORS protocol](https://fetch.spec.whatwg.org/#http-cors-protocol): the rules browsers implement for preflights, credentials and the preflight cache
+- [MDN: Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) and [`Access-Control-Max-Age`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age): headers, simple requests and the browser caps on max-age
+- [MDN: CORS-safelisted request headers](https://developer.mozilla.org/en-US/docs/Glossary/CORS-safelisted_request_header): which headers keep a request simple
+- [PortSwigger Web Security Academy: CORS](https://portswigger.net/web-security/cors): origin reflection, `null` origin and parsing mistakes as real vulnerabilities
+- [MDN: `Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary): how shared caches key responses on request headers
+- [RFC 6454: The Web Origin Concept](https://www.rfc-editor.org/rfc/rfc6454): what an origin is and how it is serialized
 
 ## Interview angle
 
@@ -90,8 +90,8 @@ Serving the API from the app's own origin (a `/api` path routed by the CDN or a 
 
 ## Challenges
 
-1. **`createOriginMatcher`** — an origin allowlist with exact entries and `https://*.example.com` wildcards that checks scheme, port and the host boundary, and returns the origin to echo or `null`.
-2. **`createVaryCache`** — a shared cache that stores one response per combination of the request headers named in `Vary`, matches header names case-insensitively, and never serves a `Vary: *` response.
+1. **`createOriginMatcher`**: an origin allowlist with exact entries and `https://*.example.com` wildcards that checks scheme, port and the host boundary, and returns the origin to echo or `null`.
+2. **`createVaryCache`**: a shared cache that stores one response per combination of the request headers named in `Vary`, matches header names case-insensitively, and never serves a `Vary: *` response.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 72-cors-and-preflight
@@ -101,7 +101,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers) — freshness and shared caches, which `Vary` builds on
-- Chapter 23 (tokens and storage) — cookies against bearer tokens, and what each means for CORS and CSRF
-- Chapter 47 (API styles and BFF) — a backend-for-frontend on the app's origin
-- [OWASP: testing CORS](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/07-Testing_Cross_Origin_Resource_Sharing) — a checklist for reviewing a CORS configuration
+- Chapter 06 (HTTP cache headers): freshness and shared caches, which `Vary` builds on
+- Chapter 23 (tokens and storage): cookies against bearer tokens, and what each means for CORS and CSRF
+- Chapter 47 (API styles and BFF): a backend-for-frontend on the app's origin
+- [OWASP: testing CORS](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/07-Testing_Cross_Origin_Resource_Sharing): a checklist for reviewing a CORS configuration

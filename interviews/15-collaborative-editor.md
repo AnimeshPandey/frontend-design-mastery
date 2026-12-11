@@ -57,11 +57,11 @@ EditorRoute
 
 ## Deep dives
 
-- [57 CRDT and OT basics](../57-crdt-and-ot-basics/) — index operations applied as they arrive leave replicas agreeing in 0 of 1000 delivery orders, and a sequence CRDT agrees and keeps every edit in 1000 of 1000, so edits are never sent as raw positions; with a central server either OT or a CRDT works, and offline-first editing tips the choice towards a CRDT.
-- [58 rich-text document model](../58-rich-text-document-model/) — a model that never normalizes breaks a schema invariant in 1000 of 1000 states, and a selection kept as raw offsets stays on its word in 15 of 1000 seeds against 1000 when mapped through each step, so the document has one canonical shape and every comment anchor and remote cursor is mapped through every step.
-- [28 realtime transport](../28-realtime-transport/) — reconnecting with backoff opens 4 sockets where a naive client opens 20, and replay from the last event id fills gaps after drops, so the editor keeps one socket per document and asks for operations after its last acknowledged version on reconnect.
-- [33 offline sync conflicts](../33-offline-sync-conflicts/) — the outbox applies 9 offline mutations once and skips duplicates on replay, so operations made offline carry client ids and sequence numbers and the server ignores ones it has already applied.
-- [15 undo and redo](../15-undo-redo/) — coalescing typing turns "hello" into an undo depth of 1, so undo groups a burst of typing into one step and reverts only the current user's own steps, expressed as new operations rather than a rewind of shared history.
+- [57 CRDT and OT basics](../57-crdt-and-ot-basics/): index operations applied as they arrive leave replicas agreeing in 0 of 1000 delivery orders, and a sequence CRDT agrees and keeps every edit in 1000 of 1000, so edits are never sent as raw positions; with a central server either OT or a CRDT works, and offline-first editing tips the choice towards a CRDT.
+- [58 rich-text document model](../58-rich-text-document-model/): a model that never normalizes breaks a schema invariant in 1000 of 1000 states, and a selection kept as raw offsets stays on its word in 15 of 1000 seeds against 1000 when mapped through each step, so the document has one canonical shape and every comment anchor and remote cursor is mapped through every step.
+- [28 realtime transport](../28-realtime-transport/): reconnecting with backoff opens 4 sockets where a naive client opens 20, and replay from the last event id fills gaps after drops, so the editor keeps one socket per document and asks for operations after its last acknowledged version on reconnect.
+- [33 offline sync conflicts](../33-offline-sync-conflicts/): the outbox applies 9 offline mutations once and skips duplicates on replay, so operations made offline carry client ids and sequence numbers and the server ignores ones it has already applied.
+- [15 undo and redo](../15-undo-redo/): coalescing typing turns "hello" into an undo depth of 1, so undo groups a burst of typing into one step and reverts only the current user's own steps, expressed as new operations rather than a rewind of shared history.
 
 ## Accessibility and security
 

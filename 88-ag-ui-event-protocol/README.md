@@ -26,12 +26,12 @@ AG-UI is an open protocol for exactly this stream: the events an agent backend s
 
 ## The code
 
-- [`FAMILIES`, `EVENT_TYPES`, `familyOf`](ag-ui-event-protocol.ts) — AG-UI 1.0's 31 event types in eight families
-- [`createClient`, `apply`, `finish`, `run`](ag-ui-event-protocol.ts) — the reducer: lifecycle, open ids, outcomes, unknown types and malformed values
-- [`applyPatchLite`](ag-ui-event-protocol.ts) — `add`, `replace` and `remove` for `STATE_DELTA`
-- [`agentRun`](ag-ui-event-protocol.ts) — one run with a plan, an interleaved tool call, its result and an answer
-- [`bespoke`](ag-ui-event-protocol.ts) — the hand-rolled reducer it is compared with
-- [`restreamHistory`, `snapshotHistory`](ag-ui-event-protocol.ts) — two ways to restate a thread after a reload
+- [`FAMILIES`, `EVENT_TYPES`, `familyOf`](ag-ui-event-protocol.ts): AG-UI 1.0's 31 event types in eight families
+- [`createClient`, `apply`, `finish`, `run`](ag-ui-event-protocol.ts): the reducer: lifecycle, open ids, outcomes, unknown types and malformed values
+- [`applyPatchLite`](ag-ui-event-protocol.ts): `add`, `replace` and `remove` for `STATE_DELTA`
+- [`agentRun`](ag-ui-event-protocol.ts): one run with a plan, an interleaved tool call, its result and an answer
+- [`bespoke`](ag-ui-event-protocol.ts): the hand-rolled reducer it is compared with
+- [`restreamHistory`, `snapshotHistory`](ag-ui-event-protocol.ts): two ways to restate a thread after a reload
 
 ## Run it
 
@@ -88,11 +88,11 @@ A protocol costs a little: more event types than a bespoke stream, explicit ids 
 
 ## How it's done in production
 
-- [AG-UI 1.0: events](https://docs.ag-ui.com/spec/1.0/events) and [run lifecycle](https://docs.ag-ui.com/spec/1.0/events/lifecycle) — the 31 event types, what may start and end a run, and the three outcomes
-- [AG-UI 1.0: the streaming pattern](https://docs.ag-ui.com/spec/1.0/basic/patterns/streaming) — open, content and close, interleaving, and the chunked form with its first-chunk and conflicting-repeat rules
-- [AG-UI 1.0: processing model](https://docs.ag-ui.com/spec/1.0/basic/processing) — unrecognised material is dropped or stripped; a malformed known value is fatal
-- [AG-UI 1.0: snapshots and deltas](https://docs.ag-ui.com/spec/1.0/basic/patterns/snapshots), [state events](https://docs.ag-ui.com/spec/1.0/events/state) and [the HTTP and SSE binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse) — replacing, amending, reconciling messages by id, and why there is no `Last-Event-ID` resumption
-- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902) and [RFC 6901: JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901) — the patch operations, atomicity, and `~0` and `~1` escaping
+- [AG-UI 1.0: events](https://docs.ag-ui.com/spec/1.0/events) and [run lifecycle](https://docs.ag-ui.com/spec/1.0/events/lifecycle): the 31 event types, what may start and end a run, and the three outcomes
+- [AG-UI 1.0: the streaming pattern](https://docs.ag-ui.com/spec/1.0/basic/patterns/streaming): open, content and close, interleaving, and the chunked form with its first-chunk and conflicting-repeat rules
+- [AG-UI 1.0: processing model](https://docs.ag-ui.com/spec/1.0/basic/processing): unrecognised material is dropped or stripped; a malformed known value is fatal
+- [AG-UI 1.0: snapshots and deltas](https://docs.ag-ui.com/spec/1.0/basic/patterns/snapshots), [state events](https://docs.ag-ui.com/spec/1.0/events/state) and [the HTTP and SSE binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse): replacing, amending, reconciling messages by id, and why there is no `Last-Event-ID` resumption
+- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902) and [RFC 6901: JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901): the patch operations, atomicity, and `~0` and `~1` escaping
 
 ## Interview angle
 
@@ -115,8 +115,8 @@ A protocol costs a little: more event types than a bespoke stream, explicit ids 
 
 ## Challenges
 
-1. **`expandChunks`** — expand `TEXT_MESSAGE_CHUNK` and `TOOL_CALL_CHUNK` into start, content and end events: synthesise the opener from the first chunk, close the item when a different item or any other event arrives (except `RAW`, activity events, `REASONING_ENCRYPTED_VALUE` and `SUBAGENT_STARTED`), and reject a first chunk missing its identifiers or a continuation that contradicts its opener.
-2. **`applyPatch`** — implement RFC 6902 in full: `add`, `remove`, `replace`, `move`, `copy` and `test`, JSON Pointer escaping, the `-` index, deep equality for `test`, and atomic failure that leaves the input untouched.
+1. **`expandChunks`**: expand `TEXT_MESSAGE_CHUNK` and `TOOL_CALL_CHUNK` into start, content and end events: synthesise the opener from the first chunk, close the item when a different item or any other event arrives (except `RAW`, activity events, `REASONING_ENCRYPTED_VALUE` and `SUBAGENT_STARTED`), and reject a first chunk missing its identifiers or a continuation that contradicts its opener.
+2. **`applyPatch`**: implement RFC 6902 in full: `add`, `remove`, `replace`, `move`, `copy` and `test`, JSON Pointer escaping, the `-` index, deep equality for `test`, and atomic failure that leaves the input untouched.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 88-ag-ui-event-protocol
@@ -126,7 +126,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 87 (streaming LLM output) — parsing the SSE stream these events arrive on
-- Chapter 89 (tool calls and human in the loop) — frontend tools, `pendingToolCallIds` and interrupts
-- Chapter 91 (shared agent state) — when the user and the agent edit the same state
-- Chapter 49 (deployment skew and versioning) — old clients meeting newer servers
+- Chapter 87 (streaming LLM output): parsing the SSE stream these events arrive on
+- Chapter 89 (tool calls and human in the loop): frontend tools, `pendingToolCallIds` and interrupts
+- Chapter 91 (shared agent state): when the user and the agent edit the same state
+- Chapter 49 (deployment skew and versioning): old clients meeting newer servers

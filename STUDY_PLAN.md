@@ -2,20 +2,20 @@
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
-| **Foundations** | L3 Senior | 1–8 | 01–41 (Parts 1–12) | 01–11 | explain every demo number in [CHEATSHEET.md](CHEATSHEET.md) and pass `npm run quiz -- --level L3` |
-| **Architect** | L4–L5 | 9–12 | 42–71 (Parts 13–16) | 12–17, 20 | run a 45-minute mock at the Staff bar in [LEVELS.md](interviews/LEVELS.md) |
-| **Staff** | L5–L6 | 13–15 | 72–86 (Parts 17–19) plus the [architecture kit](architecture-kit/) | 18, 19, 21, 22 | write an ADR that passes the chapter 84 lint and defend it in a review |
-| **Agentic** | L4–L6 | 16 | 87–95 (Part 20) plus [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) | 23, 24 | run mock 23 at the Staff bar and explain, with demo numbers, why ADR 0007 chose AG-UI |
-| **Enterprise** | L5–L6 | 17 | 96–104 (Part 21) plus [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) | 25, 26, 27 | run mock 25 at the Staff bar and defend ADR 0008's sync engine with demo numbers |
-| **AI product** | L5–L6 | 18 | 105–113 (Part 22) plus [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) | 28, 29, 30 | run mock 30 at the Staff bar and defend ADR 0010's token exchange with demo numbers |
+| **Foundations** | L3 Senior | 1-8 | 01-41 (Parts 1-12) | 01-11 | explain every demo number in [CHEATSHEET.md](CHEATSHEET.md) and pass `npm run quiz -- --level L3` |
+| **Architect** | L4-L5 | 9-12 | 42-71 (Parts 13-16) | 12-17, 20 | run a 45-minute mock at the Staff bar in [LEVELS.md](interviews/LEVELS.md) |
+| **Staff** | L5-L6 | 13-15 | 72-86 (Parts 17-19) plus the [architecture kit](architecture-kit/) | 18, 19, 21, 22 | write an ADR that passes the chapter 84 lint and defend it in a review |
+| **Agentic** | L4-L6 | 16 | 87-95 (Part 20) plus [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) | 23, 24 | run mock 23 at the Staff bar and explain, with demo numbers, why ADR 0007 chose AG-UI |
+| **Enterprise** | L5-L6 | 17 | 96-104 (Part 21) plus [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) | 25, 26, 27 | run mock 25 at the Staff bar and defend ADR 0008's sync engine with demo numbers |
+| **AI product** | L5-L6 | 18 | 105-113 (Part 22) plus [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) | 28, 29, 30 | run mock 30 at the Staff bar and defend ADR 0010's token exchange with demo numbers |
 
-Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, and the AI product track needs Foundations and Agentic. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, and the AI product track needs Foundations and Agentic. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
-**Daily budget:** 1–2 hours; mock and design days run 2–3 hours. A mock may cite chapters you have not reached yet as preview items; day 35 revisits them.
+**Daily budget:** 1-2 hours; mock and design days run 2-3 hours. A mock may cite chapters you have not reached yet as preview items; day 35 revisits them.
 
-## Week 1 — Scheduling + HTTP mental model
+## Week 1: Scheduling + HTTP mental model
 
 | Day | Unit |
 |-----|------|
@@ -25,9 +25,9 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 4 | [04 layout-thrashing](04-layout-thrashing/) |
 | 5 | [05 long-tasks-and-yield](05-long-tasks-and-yield/) |
 | 6 | [06 http-cache-headers](06-http-cache-headers/) |
-| 7 | Quiz Part 1 (`npm run quiz -- 01` … `06`) + [CHEATSHEET](CHEATSHEET.md) rows 01–06 |
+| 7 | Quiz Part 1 (`npm run quiz -- 01` … `06`) + [CHEATSHEET](CHEATSHEET.md) rows 01-06 |
 
-## Week 2 — Data + typeahead mastery
+## Week 2: Data + typeahead mastery
 
 | Day | Unit |
 |-----|------|
@@ -39,7 +39,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 13 | [11 virtualized-list](11-virtualized-list/) |
 | 14 | [Mock 01](interviews/01-typeahead.md) + [Design 01](designs/01-typeahead/) |
 
-## Week 3 — Interaction + media
+## Week 3: Interaction + media
 
 | Day | Unit |
 |-----|------|
@@ -51,7 +51,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 20 | [18 images-and-cls](18-images-and-cls/) |
 | 21 | Mocks [02](interviews/02-news-feed.md) + [03](interviews/03-photo-gallery.md); [Design 02](designs/02-news-feed/) |
 
-## Week 4 — Perf, a11y, security
+## Week 4: Perf, a11y, security
 
 | Day | Unit |
 |-----|------|
@@ -63,7 +63,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 27 | [24 csp-and-trusted-types](24-csp-and-trusted-types/) |
 | 28 | Mock [05](interviews/05-data-grid.md); [Design 03](designs/03-data-grid/) |
 
-## Week 5 — App architecture & realtime
+## Week 5: App architecture & realtime
 
 | Day | Unit |
 |-----|------|
@@ -75,15 +75,15 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 34 | Mocks [08](interviews/08-chat-client.md) + [11](interviews/11-collaborative-comments.md); [Design 04](designs/04-notifications/) |
 | 35 | Mocks [04](interviews/04-notifications.md), [07](interviews/07-checkout-form.md), [09](interviews/09-file-uploader.md); `npm run quiz -- --all` |
 
-## Weeks 6–8 — Packs (Parts 7–12)
+## Weeks 6-8: Packs (Parts 7-12)
 
 | Week | Chapters |
 |------|----------|
-| 6 | [29](29-react-reconciliation-model/)–[31](31-react-concurrent-model/) React models |
-| 7 | [32](32-service-worker-cache/)–[35](35-rtl-reflow-layout/) offline + i18n/RTL |
-| 8 | [36](36-iframe-isolation/)–[41](41-theming-runtime-cost/) MFE, graphics, tokens; flashcard catch-up; night-before [CHEATSHEET](CHEATSHEET.md) |
+| 6 | [29](29-react-reconciliation-model/) to [31](31-react-concurrent-model/) React models |
+| 7 | [32](32-service-worker-cache/) to [35](35-rtl-reflow-layout/) offline + i18n/RTL |
+| 8 | [36](36-iframe-isolation/) to [41](41-theming-runtime-cost/) MFE, graphics, tokens; flashcard catch-up; night-before [CHEATSHEET](CHEATSHEET.md) |
 
-## Week 9 — Client state and data (Part 13)
+## Week 9: Client state and data (Part 13)
 
 | Day | Unit |
 |-----|------|
@@ -95,7 +95,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 62 | [47 api-styles-and-bff](47-api-styles-and-bff/) + [48 url-state-and-deep-linking](48-url-state-and-deep-linking/) |
 | 63 | Mock [12](interviews/12-faceted-search.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 
-## Week 10 — Delivery and reliability (Part 14)
+## Week 10: Delivery and reliability (Part 14)
 
 | Day | Unit |
 |-----|------|
@@ -107,7 +107,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 69 | [56 slos-and-error-budgets](56-slos-and-error-budgets/) |
 | 70 | Mocks [13](interviews/13-analytics-sdk.md) and [14](interviews/14-feature-flag-client.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 
-## Week 11 — Collaboration, editors and media (Part 15)
+## Week 11: Collaboration, editors and media (Part 15)
 
 | Day | Unit |
 |-----|------|
@@ -119,7 +119,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 76 | Mocks [15](interviews/15-collaborative-editor.md) and [16](interviews/16-whiteboard-design-tool.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 | 77 | Mocks [17](interviews/17-video-player.md), [18](interviews/18-email-client.md) and [19](interviews/19-calendar-app.md) |
 
-## Week 12 — Platform architecture (Part 16)
+## Week 12: Platform architecture (Part 16)
 
 | Day | Unit |
 |-----|------|
@@ -130,7 +130,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 82 | Mock [20](interviews/20-microfrontend-platform.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 | 83 | Mock [21](interviews/21-frontend-platform-org.md), then draft an ADR with the [architecture kit](architecture-kit/) |
 
-## Week 13 — Security, identity and privacy (Part 17)
+## Week 13: Security, identity and privacy (Part 17)
 
 | Day | Unit |
 |-----|------|
@@ -141,7 +141,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 88 | [77 cross-origin-isolation](77-cross-origin-isolation/) |
 | 89 | Mock [22](interviews/22-auth-and-session.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 
-## Week 14 — Advanced rendering and delivery (Part 18)
+## Week 14: Advanced rendering and delivery (Part 18)
 
 | Day | Unit |
 |-----|------|
@@ -152,7 +152,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 94 | [82 http-transport-and-prioritization](82-http-transport-and-prioritization/) |
 | 95 | [83 adaptive-loading-and-device-tiers](83-adaptive-loading-and-device-tiers/), then run the [labs](labs/README.md) on all three engines |
 
-## Week 15 — Architecture leadership (Part 19)
+## Week 15: Architecture leadership (Part 19)
 
 | Day | Unit |
 |-----|------|
@@ -162,7 +162,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 99 | Read two [worked ADRs](architecture-kit/README.md#worked-adrs) and the [review checklist](architecture-kit/review-checklist.md) |
 | 100 | Write an ADR for a decision in your own codebase with the [template](architecture-kit/adr-template.md), and pick its [fitness function](architecture-kit/fitness-functions.md) |
 
-## Week 16 — Agentic AI interfaces (Part 20)
+## Week 16: Agentic AI interfaces (Part 20)
 
 | Day | Unit |
 |-----|------|
@@ -177,7 +177,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 109 | [95 voice-and-realtime-agents](95-voice-and-realtime-agents/) |
 | 110 | [Mock 23](interviews/23-ai-copilot-panel.md) and [mock 24](interviews/24-multi-agent-console.md), then read [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) |
 
-## Week 17 — Enterprise application architecture (Part 21)
+## Week 17: Enterprise application architecture (Part 21)
 
 | Day | Unit |
 |-----|------|
@@ -192,7 +192,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 119 | [104 desktop-shells-and-long-lived-clients](104-desktop-shells-and-long-lived-clients/) |
 | 120 | [Mock 25](interviews/25-instant-issue-tracker.md), [mock 26](interviews/26-dashboard-builder.md) or [mock 27](interviews/27-workflow-agent-builder.md), then read [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) |
 
-## Week 18 — AI product engineering (Part 22)
+## Week 18: AI product engineering (Part 22)
 
 | Day | Unit |
 |-----|------|
@@ -209,19 +209,19 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 
 ## Short tracks
 
-- **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
-- **Perf:** 03–05, 17–20, 27
-- **A11y + security:** 14, 21–24
-- **Architecture:** 25–28, 17, 07, 09
-- **Client state:** 42–48, then 09, 10, 33
-- **Delivery and reliability:** 49–56, then 20, 26, 28
-- **Collaboration and media:** 57–63, then 15, 28, 33, 38
-- **Platform architecture:** 64–71, then 17, 37, 40, 54
-- **Security, identity and privacy:** 72–77, then 22, 23, 24, 36
-- **Advanced rendering and delivery:** 78–83, then 03, 06, 17, 20, 26
-- **Architecture leadership:** 84–86, then the [architecture kit](architecture-kit/), 65, 66, 67
-- **Agentic AI and AG-UI:** 87–95, then 02, 05, 22, 28, 36, 44, and mocks 23–24
-- **Enterprise applications:** 96–104, then 33, 42, 46, 49, 71, and mocks 25–27
-- **AI product engineering:** 105–113, then 87, 89, 92, 96, 50, 51, and mocks 28–30
+- **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01-02
+- **Perf:** 03-05, 17-20, 27
+- **A11y + security:** 14, 21-24
+- **Architecture:** 25-28, 17, 07, 09
+- **Client state:** 42-48, then 09, 10, 33
+- **Delivery and reliability:** 49-56, then 20, 26, 28
+- **Collaboration and media:** 57-63, then 15, 28, 33, 38
+- **Platform architecture:** 64-71, then 17, 37, 40, 54
+- **Security, identity and privacy:** 72-77, then 22, 23, 24, 36
+- **Advanced rendering and delivery:** 78-83, then 03, 06, 17, 20, 26
+- **Architecture leadership:** 84-86, then the [architecture kit](architecture-kit/), 65, 66, 67
+- **Agentic AI and AG-UI:** 87-95, then 02, 05, 22, 28, 36, 44, and mocks 23-24
+- **Enterprise applications:** 96-104, then 33, 42, 46, 49, 71, and mocks 25-27
+- **AI product engineering:** 105-113, then 87, 89, 92, 96, 50, 51, and mocks 28-30
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

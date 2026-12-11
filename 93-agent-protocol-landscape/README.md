@@ -18,10 +18,10 @@ One support product now speaks five protocols. The chat app talks to its agent o
 
 ## The code
 
-- [`PROTOCOLS`](agent-protocol-landscape.ts) — which protocol connects which parties, what it carries, and how it negotiates
-- [`VERSIONS`, `fleet`, `STRATEGIES`, `connect`](agent-protocol-landscape.ts) — client and server pairs on mixed versions, with and without negotiation
-- [`SANDBOX`, `traffic`](agent-protocol-landscape.ts) — `postMessage` traffic from a view, another app in the same sandbox and an ad frame
-- [`contractOk`, `HANDLERS`, `accepts`](agent-protocol-landscape.ts) — origin, source window and contract checks on the host's listener
+- [`PROTOCOLS`](agent-protocol-landscape.ts): which protocol connects which parties, what it carries, and how it negotiates
+- [`VERSIONS`, `fleet`, `STRATEGIES`, `connect`](agent-protocol-landscape.ts): client and server pairs on mixed versions, with and without negotiation
+- [`SANDBOX`, `traffic`](agent-protocol-landscape.ts): `postMessage` traffic from a view, another app in the same sandbox and an ad frame
+- [`contractOk`, `HANDLERS`, `accepts`](agent-protocol-landscape.ts): origin, source window and contract checks on the host's listener
 
 ## Run it
 
@@ -75,12 +75,12 @@ Supporting several protocol versions on a server lets old clients keep working, 
 
 ## How it's done in production
 
-- [AG-UI: MCP, A2A and AG-UI](https://docs.ag-ui.com/agentic-protocols) — how the three protocols divide the work
-- [MCP specification 2026-07-28: versioning and compatibility](https://modelcontextprotocol.io/specification/2026-07-28/basic/lifecycle) — per-request versions, `UnsupportedProtocolVersionError` and extension negotiation
-- [MCP Apps overview](https://modelcontextprotocol.io/extensions/apps/overview) and [specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) — the sandbox proxy, `ui/initialize` and the `ui/*` methods
-- [A2A specification](https://a2a-protocol.org/latest/specification/) — Agent Cards, tasks and streaming
-- [A2UI](https://a2ui.org/) — declarative UI from agents rendered with the host's components
-- [MDN: window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) and [the iframe element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) — checking `origin` and `source`, and the `sandbox` attribute
+- [AG-UI: MCP, A2A and AG-UI](https://docs.ag-ui.com/agentic-protocols): how the three protocols divide the work
+- [MCP specification 2026-07-28: versioning and compatibility](https://modelcontextprotocol.io/specification/2026-07-28/basic/lifecycle): per-request versions, `UnsupportedProtocolVersionError` and extension negotiation
+- [MCP Apps overview](https://modelcontextprotocol.io/extensions/apps/overview) and [specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx): the sandbox proxy, `ui/initialize` and the `ui/*` methods
+- [A2A specification](https://a2a-protocol.org/latest/specification/): Agent Cards, tasks and streaming
+- [A2UI](https://a2ui.org/): declarative UI from agents rendered with the host's components
+- [MDN: window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) and [the iframe element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe): checking `origin` and `source`, and the `sandbox` attribute
 
 ## Interview angle
 
@@ -103,8 +103,8 @@ Supporting several protocol versions on a server lets old clients keep working, 
 
 ## Challenges
 
-1. **`validateMessage`** — check a view's `postMessage` against the JSON-RPC contract and return what is wrong: the object shape, `jsonrpc`, the `id`, responses with exactly one of `result` or `error`, the method allowlist, requests only before initialization, `ui/initialize` as a request, and the rules for sizes, links, display modes and tool calls.
-2. **`negotiate`** — pick the highest protocol version both sides support, or fail naming the server's versions, and keep each extension only when both sides support it with compatible settings, intersecting list settings and reporting the dropped extensions.
+1. **`validateMessage`**: check a view's `postMessage` against the JSON-RPC contract and return what is wrong: the object shape, `jsonrpc`, the `id`, responses with exactly one of `result` or `error`, the method allowlist, requests only before initialization, `ui/initialize` as a request, and the rules for sizes, links, display modes and tool calls.
+2. **`negotiate`**: pick the highest protocol version both sides support, or fail naming the server's versions, and keep each extension only when both sides support it with compatible settings, intersecting list settings and reporting the dropped extensions.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 93-agent-protocol-landscape
@@ -114,7 +114,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation) — origins, `sandbox` and message channels
-- Chapter 71 (plugin and extension architecture) — capability negotiation and versioned host APIs
-- Chapter 88 (AG-UI event protocol) — the agent-to-app edge in detail
-- Chapter 90 (generative UI) — catalog rendering versus sandboxed HTML
+- Chapter 36 (iframe isolation): origins, `sandbox` and message channels
+- Chapter 71 (plugin and extension architecture): capability negotiation and versioned host APIs
+- Chapter 88 (AG-UI event protocol): the agent-to-app edge in detail
+- Chapter 90 (generative UI): catalog rendering versus sandboxed HTML

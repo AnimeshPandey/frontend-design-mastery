@@ -60,11 +60,11 @@ A machine makes impossible states unrepresentable and puts every transition in o
 
 ## How it's done in production
 
-- Stately, [State machines and statecharts](https://stately.ai/docs/state-machines-and-statecharts) — the XState model of states, events and transitions
-- Stately, [History states](https://stately.ai/docs/history-states) and [Delayed transitions](https://stately.ai/docs/delayed-transitions) — the two statechart features the challenges build
-- W3C [SCXML](https://www.w3.org/TR/scxml/) — the standard statechart semantics: compound states, history and transition selection
-- [statecharts.dev](https://statecharts.dev/) — why statecharts, with worked examples and the vocabulary
-- Kent C. Dodds, [Stop using isLoading booleans](https://kentcdodds.com/blog/stop-using-isloading-booleans) — the boolean problem in React components
+- Stately, [State machines and statecharts](https://stately.ai/docs/state-machines-and-statecharts): the XState model of states, events and transitions
+- Stately, [History states](https://stately.ai/docs/history-states) and [Delayed transitions](https://stately.ai/docs/delayed-transitions): the two statechart features the challenges build
+- W3C [SCXML](https://www.w3.org/TR/scxml/): the standard statechart semantics: compound states, history and transition selection
+- [statecharts.dev](https://statecharts.dev/): why statecharts, with worked examples and the vocabulary
+- Kent C. Dodds, [Stop using isLoading booleans](https://kentcdodds.com/blog/stop-using-isloading-booleans): the boolean problem in React components
 
 ## Interview angle
 
@@ -88,8 +88,8 @@ A machine makes impossible states unrepresentable and puts every transition in o
 
 ## Challenges
 
-1. **`createHierarchicalMachine`** — an interpreted machine with compound states named `parent.child`, events bubbling from child to parent, and `history: true` resuming the last child on re-entry; `send(event)` returns the new value and `value()` reads it.
-2. **`createTimedMachine`** — a machine whose states can declare `after: { ms: target }`, scheduled on a `Clock`; leaving the state cancels its timers, and `pendingTimers()` reports how many are live.
+1. **`createHierarchicalMachine`**: an interpreted machine with compound states named `parent.child`, events bubbling from child to parent, and `history: true` resuming the last child on re-entry; `send(event)` returns the new value and `value()` reads it.
+2. **`createTimedMachine`**: a machine whose states can declare `after: { ms: target }`, scheduled on a `Clock`; leaving the state cancels its timers, and `pendingTimers()` reports how many are live.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 44-state-machines-and-statecharts
@@ -99,7 +99,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 08 (abort, races and stale responses) — the request-id half of the late-response problem
-- Chapter 10 (optimistic UI) — states for pending, confirmed and rolled-back writes
-- Chapter 42 (state taxonomy and ownership) — where a machine's state lives
-- David Harel, "Statecharts: a visual formalism for complex systems" (1987) — the paper that introduced hierarchy, concurrency and history
+- Chapter 08 (abort, races and stale responses): the request-id half of the late-response problem
+- Chapter 10 (optimistic UI): states for pending, confirmed and rolled-back writes
+- Chapter 42 (state taxonomy and ownership): where a machine's state lives
+- David Harel, "Statecharts: a visual formalism for complex systems" (1987): the paper that introduced hierarchy, concurrency and history

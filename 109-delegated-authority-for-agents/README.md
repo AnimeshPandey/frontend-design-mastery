@@ -10,7 +10,7 @@ An enterprise assistant acts for its users across four APIs: mail, CRM, files an
 - **The background jobs used a service account.** It could act on any user's data: all 788 injected actions ran, 408 of them on other users' data, and the log could not say for whom.
 - **Sub-agents received the token the assistant received.** Every service in the chain held a token that worked at every other service: 2,534 such tokens per 1,000 chains.
 
-An agent is a client acting for a user, not the user and not itself. Chapter 73 gave a browser a token for its user; this chapter gives an agent a token for one task.
+An agent acts for one user on one task, and its tokens should say exactly that. Chapter 73 gave a browser a token for its user; this chapter gives an agent a token for one task.
 
 ## How it works
 
@@ -45,9 +45,9 @@ Each new token nests the previous `act` inside its own, so the last token record
 
 ## The code
 
-- [`runs`, `TOKENS`, `token`](delegated-authority-for-agents.ts) — what the agent calls APIs with
-- [`agentTasks`, `ASK`, `ask`](delegated-authority-for-agents.ts) — when the agent asks the person
-- [`chains`, `CHAIN`, `chain`](delegated-authority-for-agents.ts) — how authority passes down a chain of agents
+- [`runs`, `TOKENS`, `token`](delegated-authority-for-agents.ts): what the agent calls APIs with
+- [`agentTasks`, `ASK`, `ask`](delegated-authority-for-agents.ts): when the agent asks the person
+- [`chains`, `CHAIN`, `chain`](delegated-authority-for-agents.ts): how authority passes down a chain of agents
 
 ## Run it
 
@@ -88,20 +88,20 @@ RESULT: with the user's own token 380 of 788 injected actions ran and the log na
 <!-- demo-output:end -->
 ## Trade-offs
 
-Exchanging tokens adds a call to the authorization server for every task and every hop, 53.0 ms a chain here; caching an exchanged token for the rest of a task keeps that down without widening it. Short lifetimes need agents that can get a new token mid-task, and sender-constrained tokens need agents that keep a private key safe. Per-action approval protects irreversible actions but makes the agent wait for a person, so long-running agents need to park the task and resume (chapter 110). The line between a write and a consequential action is a product decision, not a technical one, and it needs an owner. Checking `may_act` means someone has to decide, per user or per tenant, which agents may act for whom.
+Exchanging tokens adds a call to the authorization server for every task and every hop, 53.0 ms a chain here; caching an exchanged token for the rest of a task keeps that down without widening it. Short lifetimes need agents that can get a new token mid-task, and sender-constrained tokens need agents that keep a private key safe. Per-action approval protects irreversible actions but makes the agent wait for a person, so long-running agents need to park the task and resume (chapter 110). The line between a write and a consequential action is a product decision, and someone has to own it. Checking `may_act` means someone has to decide, per user or per tenant, which agents may act for whom.
 
 **Model limits:** a prompt injection asks for one random scope, for another user's data half the time; scopes map one-to-one to APIs; a leaked token is used for its whole lifetime at every API it reaches; the chance a person notices a bad action is fixed per prompt style and falls with the number of prompts in one task, not across days; chains fail independently at each hop; exchange latency is a fixed 15 ms.
 
 ## How it's done in production
 
-- [RFC 8693: OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693) — subject and actor tokens, the `act` and `may_act` claims
-- [RFC 8707: Resource Indicators](https://www.rfc-editor.org/rfc/rfc8707) and [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449) — audience-bound and sender-constrained tokens
-- [RFC 9396: Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396) and [OpenID CIBA](https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html) — asking the user to approve one described action on another device
-- [RFC 9728: Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728) — how an agent finds the authorization server for an API
-- [MCP: authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices) — resource indicators, audience checks and the ban on token passthrough
-- [RFC 9700: OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700) — restricted audiences and sender-constrained tokens
-- [OAuth identity chaining](https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/) — delegation across trust domains, still a draft
-- [OWASP: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — the risk this chapter limits
+- [RFC 8693: OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693): subject and actor tokens, the `act` and `may_act` claims
+- [RFC 8707: Resource Indicators](https://www.rfc-editor.org/rfc/rfc8707) and [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449): audience-bound and sender-constrained tokens
+- [RFC 9396: Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396) and [OpenID CIBA](https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html): asking the user to approve one described action on another device
+- [RFC 9728: Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728): how an agent finds the authorization server for an API
+- [MCP: authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices): resource indicators, audience checks and the ban on token passthrough
+- [RFC 9700: OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700): restricted audiences and sender-constrained tokens
+- [OAuth identity chaining](https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/): delegation across trust domains, still a draft
+- [OWASP: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): the risk this chapter limits
 
 ## Interview angle
 
@@ -126,8 +126,8 @@ Exchanging tokens adds a call to the authorization server for every task and eve
 
 ## Challenges
 
-1. **`exchange`** — exchange a subject token for a narrower one, as an authorization server would. Refuse, in this order: `invalid_grant` if the subject token has expired or the actor is not in its audience; `unauthorized_client` if the actor is not in its `may_act` (none means nobody may act); `invalid_target` for a resource the policy does not know; `invalid_request` if the new chain of actors would be deeper than `maxDepth`; `invalid_scope` if a requested scope is not in the subject token or not accepted by the resource, or no scope is left. Without requested scopes, take the subject's scopes the resource accepts, in the subject's order. The new token keeps the subject, has the resource as its only audience, expires at the earliest of the subject's expiry and now plus the requested lifetime capped at `maxLifetime`, nests the previous `act` inside a new one for the actor, and carries `may_act` only when the request names who may act next. Return it with `issued_token_type`.
-2. **`chainValid`** — check a chain of tokens from the user's token to the last exchanged one. The first token must have no `act`. For each later token, fail at that hop, in this order, with `subject changed`, `act chain broken` (its `act` does not nest the previous token's `act` exactly), `not the audience` (its actor is not in the previous token's audience), `actor not allowed` (not in the previous token's `may_act`), `scope widened` or `lifetime extended`; then `expired` at the last hop if it has expired. On success return the actors from the first delegate to the current one; throw a `RangeError` for an empty chain.
+1. **`exchange`**: exchange a subject token for a narrower one, as an authorization server would. Refuse, in this order: `invalid_grant` if the subject token has expired or the actor is not in its audience; `unauthorized_client` if the actor is not in its `may_act` (none means nobody may act); `invalid_target` for a resource the policy does not know; `invalid_request` if the new chain of actors would be deeper than `maxDepth`; `invalid_scope` if a requested scope is not in the subject token or not accepted by the resource, or no scope is left. Without requested scopes, take the subject's scopes the resource accepts, in the subject's order. The new token keeps the subject, has the resource as its only audience, expires at the earliest of the subject's expiry and now plus the requested lifetime capped at `maxLifetime`, nests the previous `act` inside a new one for the actor, and carries `may_act` only when the request names who may act next. Return it with `issued_token_type`.
+2. **`chainValid`**: check a chain of tokens from the user's token to the last exchanged one. The first token must have no `act`. For each later token, fail at that hop, in this order, with `subject changed`, `act chain broken` (its `act` does not nest the previous token's `act` exactly), `not the audience` (its actor is not in the previous token's audience), `actor not allowed` (not in the previous token's `may_act`), `scope widened` or `lifetime extended`; then `expired` at the last hop if it has expired. On success return the actors from the first delegate to the current one; throw a `RangeError` for an empty chain.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 109-delegated-authority-for-agents
@@ -137,7 +137,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 73 (OAuth, OIDC and PKCE for SPAs) — the tokens this chapter narrows
-- Chapter 89 (tool calls and the human in the loop) — approvals from the agent's side
-- Chapter 108 (apps that agents can use) — knowing which agent is calling
-- [ADR 0010](../architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) — the decision record for exchanged, down-scoped agent tokens
+- Chapter 73 (OAuth, OIDC and PKCE for SPAs): the tokens this chapter narrows
+- Chapter 89 (tool calls and the human in the loop): approvals from the agent's side
+- Chapter 108 (apps that agents can use): knowing which agent is calling
+- [ADR 0010](../architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md): the decision record for exchanged, down-scoped agent tokens

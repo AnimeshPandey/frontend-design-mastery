@@ -53,12 +53,12 @@ StreamClient (backoff + jitter, Last-Event-ID) -> EntityStore -> OptimisticQueue
 
 ## Deep dives
 
-- [28 realtime transport](../28-realtime-transport/) — 20 drops cost 20 opens without backoff against 4 with it, and a replay delivered the 2 missed events, so ordering and gap fill come from event ids.
-- [12 infinite scroll](../12-infinite-scroll/) — rapid triggers produce 3 fetches and 6 items with no duplicate pages, so loading older history is locked and keyed, with a jump-to-latest control for the other direction.
-- [10 optimistic UI](../10-optimistic-ui/) — an optimistic send paints at 0 ms against 200 ms pessimistically, so the bubble appears instantly with a sending state and flips to sent or failed.
-- [14 selection and focus](../14-selection-and-focus/) — one tabIndex of 0 and an active index of 0 give a single tab stop, so the composer and message list are navigable without trapping focus.
-- [33 offline sync and conflicts](../33-offline-sync-conflicts/) — 9 of 10 queued writes apply and 1 conflicts on replay, and a second replay applies none, so sends made offline survive reload and are never duplicated.
-- [09 normalized cache](../09-normalized-cache/) — 1 updateEntity updates every view that shows an entity, so a receipt change updates the bubble and the room preview together.
+- [28 realtime transport](../28-realtime-transport/): 20 drops cost 20 opens without backoff against 4 with it, and a replay delivered the 2 missed events, so ordering and gap fill come from event ids.
+- [12 infinite scroll](../12-infinite-scroll/): rapid triggers produce 3 fetches and 6 items with no duplicate pages, so loading older history is locked and keyed, with a jump-to-latest control for the other direction.
+- [10 optimistic UI](../10-optimistic-ui/): an optimistic send paints at 0 ms against 200 ms pessimistically, so the bubble appears instantly with a sending state and flips to sent or failed.
+- [14 selection and focus](../14-selection-and-focus/): one tabIndex of 0 and an active index of 0 give a single tab stop, so the composer and message list are navigable without trapping focus.
+- [33 offline sync and conflicts](../33-offline-sync-conflicts/): 9 of 10 queued writes apply and 1 conflicts on replay, and a second replay applies none, so sends made offline survive reload and are never duplicated.
+- [09 normalized cache](../09-normalized-cache/): 1 updateEntity updates every view that shows an entity, so a receipt change updates the bubble and the room preview together.
 
 ## Accessibility and security
 

@@ -55,12 +55,12 @@ Stride sampling is the cheapest and keeps points evenly spaced in time, which is
 
 ## How it's done in production
 
-- Sveinn Steinarsson, [flot-downsample](https://github.com/sveinn-steinarsson/flot-downsample) — the reference LTTB implementation from the thesis that introduced it
-- Jugel et al., [M4: a visualization-oriented time series data aggregation](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf) — min, max, first and last per pixel column, and why it is lossless for line charts
-- [Prometheus HTTP API: range queries](https://prometheus.io/docs/prometheus/latest/querying/api/) — the `step` parameter that makes the server return one point per pixel-sized interval
-- [Apache ECharts options](https://echarts.apache.org/en/option.html) — the line series `sampling` option offers `lttb`, `min`, `max` and `average`
-- [uPlot](https://github.com/leeoniya/uPlot) — a small, fast canvas chart designed for very large time series
-- [MDN: optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) and [MDN: using web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) — drawing fewer, larger paths and moving the downsampling off the main thread
+- Sveinn Steinarsson, [flot-downsample](https://github.com/sveinn-steinarsson/flot-downsample): the reference LTTB implementation from the thesis that introduced it
+- Jugel et al., [M4: a visualization-oriented time series data aggregation](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf): min, max, first and last per pixel column, and why it is lossless for line charts
+- [Prometheus HTTP API: range queries](https://prometheus.io/docs/prometheus/latest/querying/api/): the `step` parameter that makes the server return one point per pixel-sized interval
+- [Apache ECharts options](https://echarts.apache.org/en/option.html): the line series `sampling` option offers `lttb`, `min`, `max` and `average`
+- [uPlot](https://github.com/leeoniya/uPlot): a small, fast canvas chart designed for very large time series
+- [MDN: optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) and [MDN: using web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers): drawing fewer, larger paths and moving the downsampling off the main thread
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ Stride sampling is the cheapest and keeps points evenly spaced in time, which is
 
 ## Challenges
 
-1. **`createStreamingMinMax`** — the min/max downsampler as a stream: `push(y)` one value at a time, `take()` returns the indexes ready so far, and `flush()` closes a partial last bucket; its output must equal `minMax` on the same data.
-2. **`createPyramid`** — precompute min/max levels, each half the size of the one below, so `range(from, to)` answers min and max over any index range by reading at most 34 cells for 100,000 points, and `columns(from, to, width)` returns one min/max per pixel column.
+1. **`createStreamingMinMax`**: the min/max downsampler as a stream: `push(y)` one value at a time, `take()` returns the indexes ready so far, and `flush()` closes a partial last bucket; its output must equal `minMax` on the same data.
+2. **`createPyramid`**: precompute min/max levels, each half the size of the one below, so `range(from, to)` answers min and max over any index range by reading at most 34 cells for 100,000 points, and `columns(from, to, width)` returns one min/max per pixel column.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 61-timeseries-downsampling-and-charts
@@ -95,8 +95,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 11 (virtualized list) — rendering only what is visible, applied to rows
-- Chapter 27 (web workers) — moving the downsampling off the main thread
-- Chapter 38 (canvas virtual grid) — drawing large data sets on canvas
-- Chapter 60 (adaptive bitrate) — another pipeline that trades fidelity for throughput
-- Jugel et al., [M4](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf) — the formal argument for pixel-aware aggregation
+- Chapter 11 (virtualized list): rendering only what is visible, applied to rows
+- Chapter 27 (web workers): moving the downsampling off the main thread
+- Chapter 38 (canvas virtual grid): drawing large data sets on canvas
+- Chapter 60 (adaptive bitrate): another pipeline that trades fidelity for throughput
+- Jugel et al., [M4](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf): the formal argument for pixel-aware aggregation

@@ -34,9 +34,9 @@ Weights live in the Cache API, IndexedDB or the origin private file system (WebL
 
 ## The code
 
-- [`sessions`, `PATHS`, `path`](models-in-the-browser.ts) — where the model runs, and who can use the feature
-- [`DOWNLOAD`, `download`](models-in-the-browser.ts) — when to download model weights
-- [`tasks`, `ROUTE`, `routeTasks`](models-in-the-browser.ts) — which requests run on the device
+- [`sessions`, `PATHS`, `path`](models-in-the-browser.ts): where the model runs, and who can use the feature
+- [`DOWNLOAD`, `download`](models-in-the-browser.ts): when to download model weights
+- [`tasks`, `ROUTE`, `routeTasks`](models-in-the-browser.ts): which requests run on the device
 
 ## Run it
 
@@ -83,12 +83,12 @@ On-device models save cloud cost and keep text on the device, but only on device
 
 ## How it's done in production
 
-- [Chrome: built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis) and [getting started](https://developer.chrome.com/docs/ai/get-started) — which APIs are stable, hardware requirements, `availability()` and user activation
-- [Chrome: Prompt API](https://developer.chrome.com/docs/ai/prompt-api), [Summarizer API](https://developer.chrome.com/docs/ai/summarizer-api) and [Translator API](https://developer.chrome.com/docs/ai/translator-api) — sessions, context windows, download progress and streaming
-- [The Prompt API explainer](https://webmachinelearning.github.io/prompt-api/) and [MDN: Translator](https://developer.mozilla.org/en-US/docs/Web/API/Translator) — the API as specified and documented outside Chrome
-- [WebLLM](https://github.com/mlc-ai/web-llm), [Transformers.js](https://huggingface.co/docs/transformers.js/index) and [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) — running open models with WebGPU or WebAssembly
-- [WebNN](https://www.w3.org/TR/webnn/) and [MDN: WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) — the lower-level APIs underneath
-- [MDN: storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) and [Range requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests) — where weights live, and resuming their download
+- [Chrome: built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis) and [getting started](https://developer.chrome.com/docs/ai/get-started): which APIs are stable, hardware requirements, `availability()` and user activation
+- [Chrome: Prompt API](https://developer.chrome.com/docs/ai/prompt-api), [Summarizer API](https://developer.chrome.com/docs/ai/summarizer-api) and [Translator API](https://developer.chrome.com/docs/ai/translator-api): sessions, context windows, download progress and streaming
+- [The Prompt API explainer](https://webmachinelearning.github.io/prompt-api/) and [MDN: Translator](https://developer.mozilla.org/en-US/docs/Web/API/Translator): the API as specified and documented outside Chrome
+- [WebLLM](https://github.com/mlc-ai/web-llm), [Transformers.js](https://huggingface.co/docs/transformers.js/index) and [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/): running open models with WebGPU or WebAssembly
+- [WebNN](https://www.w3.org/TR/webnn/) and [MDN: WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API): the lower-level APIs underneath
+- [MDN: storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) and [Range requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests): where weights live, and resuming their download
 
 ## Interview angle
 
@@ -113,8 +113,8 @@ On-device models save cloud cost and keep text on the device, but only on device
 
 ## Challenges
 
-1. **`choosePath`** — decide where a request runs, taking the first rule that applies: the built-in model if it is `available` and the task fits it; the built-in model if it is `downloadable` or `downloading`, the task fits, the device is online and the person can wait (download only when `downloadable`); a WebGPU model that is cached; a WebGPU model to download if the device has WebGPU, is online on an unmetered connection, the person can wait and free storage is at least 1.2 times the model's size; the cloud if the request may leave the device and the device is online; otherwise `none`. Return `{ path, download }`.
-2. **`downloadPlan`** — plan the rest of a download of `total` bytes in chunks of `chunk` bytes, given the byte ranges already stored (half-open, possibly unsorted, overlapping or past the end). A chunk counts as stored only if the stored ranges cover all of it. Return the missing chunks merged into ascending ranges, the HTTP `Range` header for each (`bytes=start-end`, with an inclusive end) and the total bytes; throw a `RangeError` if the bytes exceed `freeBytes` or the chunk size is not positive.
+1. **`choosePath`**: decide where a request runs, taking the first rule that applies: the built-in model if it is `available` and the task fits it; the built-in model if it is `downloadable` or `downloading`, the task fits, the device is online and the person can wait (download only when `downloadable`); a WebGPU model that is cached; a WebGPU model to download if the device has WebGPU, is online on an unmetered connection, the person can wait and free storage is at least 1.2 times the model's size; the cloud if the request may leave the device and the device is online; otherwise `none`. Return `{ path, download }`.
+2. **`downloadPlan`**: plan the rest of a download of `total` bytes in chunks of `chunk` bytes, given the byte ranges already stored (half-open, possibly unsorted, overlapping or past the end). A chunk counts as stored only if the stored ranges cover all of it. Return the missing chunks merged into ascending ranges, the HTTP `Range` header for each (`bytes=start-end`, with an inclusive end) and the total bytes; throw a `RangeError` if the bytes exceed `freeBytes` or the chunk size is not positive.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 112-models-in-the-browser
@@ -124,7 +124,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 39 (WebGPU hello compute) — the GPU API these models run on
-- Chapter 83 (adaptive loading and device tiers) — choosing what to load per device
-- Chapter 27 (web workers) — keeping inference off the main thread
-- Chapter 111 (the model gateway) — the cloud path every on-device feature still needs
+- Chapter 39 (WebGPU hello compute): the GPU API these models run on
+- Chapter 83 (adaptive loading and device tiers): choosing what to load per device
+- Chapter 27 (web workers): keeping inference off the main thread
+- Chapter 111 (the model gateway): the cloud path every on-device feature still needs

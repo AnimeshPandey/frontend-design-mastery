@@ -54,10 +54,10 @@ CSS variables make runtime switching cheap and keep tokens in one place, but a l
 
 ## How it's done in production
 
-- MDN [Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) — inheritance, scope and fallbacks
-- Design Tokens Community Group [Format module](https://www.designtokens.org/tr/drafts/format/) — the draft interchange format for tokens
-- MDN [The CSS cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade) — how a variable's final value is resolved
-- [Style Dictionary](https://styledictionary.com/) — generating CSS, JavaScript and native outputs from one token source
+- MDN [Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties): inheritance, scope and fallbacks
+- Design Tokens Community Group [Format module](https://www.designtokens.org/tr/drafts/format/): the draft interchange format for tokens
+- MDN [The CSS cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade): how a variable's final value is resolved
+- [Style Dictionary](https://styledictionary.com/): generating CSS, JavaScript and native outputs from one token source
 
 ## Interview angle
 
@@ -80,8 +80,8 @@ CSS variables make runtime switching cheap and keep tokens in one place, but a l
 
 ## Challenges
 
-1. **`tokenBundleSize`** — sum only the tokens a page actually references from the graph.
-2. **`ssrThemeSwitch`** — apply a theme with a class on `html` and zero inline style writes.
+1. **`tokenBundleSize`**: sum only the tokens a page actually references from the graph.
+2. **`ssrThemeSwitch`**: apply a theme with a class on `html` and zero inline style writes.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 40-design-tokens-perf
@@ -91,7 +91,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 04 (layout thrashing) — why per-node writes force layout
-- Chapter 41 (theming runtime cost) — avoiding the flash before the theme applies
-- Chapter 26 (SSR and hydration) — class-based themes in server HTML
-- Chapter 35 (RTL and reflow layout) — logical spacing tokens
+- Chapter 04 (layout thrashing): why per-node writes force layout
+- Chapter 41 (theming runtime cost): avoiding the flash before the theme applies
+- Chapter 26 (SSR and hydration): class-based themes in server HTML
+- Chapter 35 (RTL and reflow layout): logical spacing tokens

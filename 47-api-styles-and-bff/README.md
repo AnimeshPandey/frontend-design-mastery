@@ -57,12 +57,12 @@ REST resources are simple to build, cache at every HTTP layer (chapter 06) and e
 
 ## How it's done in production
 
-- GraphQL, [Execution](https://graphql.org/learn/execution/) and [Performance](https://graphql.org/learn/performance/) — resolvers, the N+1 problem and batching
-- GraphQL spec, [Handling field errors](https://spec.graphql.org/October2021/#sec-Handling-Field-Errors) — partial results, error paths and null propagation
-- [DataLoader](https://github.com/graphql/dataloader) — batching and caching keys collected in one tick
-- Sam Newman, [Backends for frontends](https://samnewman.io/patterns/architectural/bff/) — the BFF pattern and who should own it
-- Microsoft Azure Architecture Center, [Backends for Frontends pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) — when to use it and the issues to consider
-- IETF [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110) — methods and caching semantics that REST endpoints get for free
+- GraphQL, [Execution](https://graphql.org/learn/execution/) and [Performance](https://graphql.org/learn/performance/): resolvers, the N+1 problem and batching
+- GraphQL spec, [Handling field errors](https://spec.graphql.org/October2021/#sec-Handling-Field-Errors): partial results, error paths and null propagation
+- [DataLoader](https://github.com/graphql/dataloader): batching and caching keys collected in one tick
+- Sam Newman, [Backends for frontends](https://samnewman.io/patterns/architectural/bff/): the BFF pattern and who should own it
+- Microsoft Azure Architecture Center, [Backends for Frontends pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends): when to use it and the issues to consider
+- IETF [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110): methods and caching semantics that REST endpoints get for free
 
 ## Interview angle
 
@@ -86,8 +86,8 @@ REST resources are simple to build, cache at every HTTP layer (chapter 06) and e
 
 ## Challenges
 
-1. **`createBatcher`** — collect keys for `windowMs` on a `Clock`, deduplicate them, and send one batch per window; each `load(key)` resolves with its own value.
-2. **`resolvePartial`** — run field resolvers, set a failed field to null and record `{ path, message }`; if a field listed in `required` fails, return `data: null` with the error.
+1. **`createBatcher`**: collect keys for `windowMs` on a `Clock`, deduplicate them, and send one batch per window; each `load(key)` resolves with its own value.
+2. **`resolvePartial`**: run field resolvers, set a failed field to null and record `{ path, message }`; if a field listed in `required` fails, return `data: null` with the error.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 47-api-styles-and-bff
@@ -97,7 +97,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers) — what REST responses get from the cache layers
-- Chapter 07 (request waterfalls) — the client-side chains this chapter moves to the server
-- Chapter 46 (query cache and invalidation) — caching what any of these APIs return
-- Roy Fielding, [REST APIs must be hypertext-driven](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) — what REST meant by its author
+- Chapter 06 (HTTP cache headers): what REST responses get from the cache layers
+- Chapter 07 (request waterfalls): the client-side chains this chapter moves to the server
+- Chapter 46 (query cache and invalidation): caching what any of these APIs return
+- Roy Fielding, [REST APIs must be hypertext-driven](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven): what REST meant by its author

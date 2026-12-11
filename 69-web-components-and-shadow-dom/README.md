@@ -16,8 +16,8 @@ A platform team ships a `<date-picker>` custom element so that apps built with d
 
 ## The code
 
-- [`el`, `matches`, `inShadowTree`, `pageRulesReaching`](web-components-and-shadow-dom.ts) — which page rules reach a component's internals
-- [`inheritedFromHost`, `INHERITED`, `styleCost`](web-components-and-shadow-dom.ts) — what still crosses the boundary, and the cost of per-instance styles
+- [`el`, `matches`, `inShadowTree`, `pageRulesReaching`](web-components-and-shadow-dom.ts): which page rules reach a component's internals
+- [`inheritedFromHost`, `INHERITED`, `styleCost`](web-components-and-shadow-dom.ts): what still crosses the boundary, and the cost of per-instance styles
 
 ## Run it
 
@@ -54,12 +54,12 @@ A shadow root gives real style and DOM encapsulation, which is what a component 
 
 ## How it's done in production
 
-- [MDN: using shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) — attaching a shadow root, encapsulation and what crosses the boundary
-- [MDN: `adoptedStyleSheets`](https://developer.mozilla.org/en-US/docs/Web/API/Document/adoptedStyleSheets) — sharing one constructed stylesheet across documents and shadow roots
-- [MDN: `::part()`](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) and [MDN: inheritance](https://developer.mozilla.org/en-US/docs/Web/CSS/Inheritance) — the deliberate styling hooks and the properties that inherit anyway
-- [MDN: `ElementInternals`](https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals) and [web.dev: more capable form controls](https://web.dev/articles/more-capable-form-controls) — form-associated custom elements
-- [WHATWG DOM: find slottables](https://dom.spec.whatwg.org/#find-slotables) and [MDN: templates and slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots) — the slot assignment algorithm and its everyday use
-- [Lit: styles](https://lit.dev/docs/components/styles/) — a widely used web-component library that shares adopted stylesheets across instances
+- [MDN: using shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM): attaching a shadow root, encapsulation and what crosses the boundary
+- [MDN: `adoptedStyleSheets`](https://developer.mozilla.org/en-US/docs/Web/API/Document/adoptedStyleSheets): sharing one constructed stylesheet across documents and shadow roots
+- [MDN: `::part()`](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) and [MDN: inheritance](https://developer.mozilla.org/en-US/docs/Web/CSS/Inheritance): the deliberate styling hooks and the properties that inherit anyway
+- [MDN: `ElementInternals`](https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals) and [web.dev: more capable form controls](https://web.dev/articles/more-capable-form-controls): form-associated custom elements
+- [WHATWG DOM: find slottables](https://dom.spec.whatwg.org/#find-slotables) and [MDN: templates and slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots): the slot assignment algorithm and its everyday use
+- [Lit: styles](https://lit.dev/docs/components/styles/): a widely used web-component library that shares adopted stylesheets across instances
 
 ## Interview angle
 
@@ -82,8 +82,8 @@ A shadow root gives real style and DOM encapsulation, which is what a component 
 
 ## Challenges
 
-1. **`assignSlots`** — the slot assignment algorithm: each child goes to the first slot named in its `slot` attribute, text and unnamed elements to the first default slot, children naming a missing slot stay unassigned, and a slot with nothing assigned shows its fallback.
-2. **`createForm`, `createControl`** — a form-associated control: a value that the form submits under its name, `required` and custom validity that block submission, disabled and nameless controls left out, and reset back to the default value.
+1. **`assignSlots`**: the slot assignment algorithm: each child goes to the first slot named in its `slot` attribute, text and unnamed elements to the first default slot, children naming a missing slot stay unassigned, and a slot with nothing assigned shows its fallback.
+2. **`createForm`, `createControl`**: a form-associated control: a value that the form submits under its name, `required` and custom validity that block submission, disabled and nameless controls left out, and reset back to the default value.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 69-web-components-and-shadow-dom
@@ -93,8 +93,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 40 (design tokens and performance) — custom properties as the theming channel into a shadow root
-- Chapter 41 (theming runtime cost) — what switching themes costs across many components
-- Chapter 68 (component API design) — parts and custom properties are API and follow the same versioning rules
-- Chapter 36 (iframe isolation) — the stronger, costlier boundary when style isolation is not enough
-- [MDN: using shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) — the reference for everything above
+- Chapter 40 (design tokens and performance): custom properties as the theming channel into a shadow root
+- Chapter 41 (theming runtime cost): what switching themes costs across many components
+- Chapter 68 (component API design): parts and custom properties are API and follow the same versioning rules
+- Chapter 36 (iframe isolation): the stronger, costlier boundary when style isolation is not enough
+- [MDN: using shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM): the reference for everything above

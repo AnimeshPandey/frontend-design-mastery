@@ -31,7 +31,7 @@
 - **Flaky tests:** with 50 tests failing randomly 2% of the time, about 64% of clean runs go red; at 400 runs a week that is over 250 needless reruns.
 - **Performance:** a budget of 170 KB of JavaScript per route for the consumer app and LCP under 2.5 s at the 75th percentile, checked per pull request.
 - **Ownership:** 25 teams and about 60 areas of code; every area needs exactly one owning team for alerts and reviews.
-- **Platform team size:** about 8–10% of front-end engineers, so 16–20 people across build, design system and observability.
+- **Platform team size:** about 8-10% of front-end engineers, so 16-20 people across build, design system and observability.
 
 ## API and client model
 
@@ -62,13 +62,13 @@ Governance
 
 ## Deep dives
 
-- [65 monorepo and build caching](../65-monorepo-and-build-caching/) — one change rebuilt 8 of 60 packages with affected-only builds and an API-keyed cache averaged 2.8, with mean wall time 55 s against 308 s, so the first platform investment is the task graph and a remote cache, before any repository split.
-- [54 testing architecture](../54-testing-architecture/) — a flaky suite turned 63.9% of clean runs red, retry once 2.0%, and quarantine plus retry 0.3% while still catching 92.2% of real bugs, so flaky tests are quarantined automatically with an owner and a deadline, never deleted silently.
-- [55 performance regression and budgets](../55-performance-regression-and-budgets/) — a single run caught 67.1% of 5% regressions with 25.0% false alarms, the median of 15 runs 82.4% at 4.1%, so performance gates use repeated runs and robust statistics, or teams learn to ignore them.
-- [66 dependency graph health](../66-dependency-graph-health/) — with no check 57 of 104 modules ended up in cycles after a year, with a layer rule plus a cycle check 0, so boundaries are rules in CI with a baseline that only shrinks.
-- [67 migration strategies](../67-migration-strategies/) — busiest-first moved 76.9% of traffic by sprint 3, and a 5% canary cut the worst exposure to 0.1%, so the old framework is replaced route by route without a feature freeze.
-- [56 SLOs and error budgets](../56-slos-and-error-budgets/) — a naive threshold raised 87 alerts in a healthy month and multi-window burn-rate alerts none, so each team gets SLOs on its routes and burn-rate alerts routed through the ownership file.
-- [68 component API design](../68-component-api-design/) — 326 of 550 breaking prop changes removed nothing, so the design system's public API is a reviewed report and breaking changes ship only in planned majors with codemods.
+- [65 monorepo and build caching](../65-monorepo-and-build-caching/): one change rebuilt 8 of 60 packages with affected-only builds and an API-keyed cache averaged 2.8, with mean wall time 55 s against 308 s, so the first platform investment is the task graph and a remote cache, before any repository split.
+- [54 testing architecture](../54-testing-architecture/): a flaky suite turned 63.9% of clean runs red, retry once 2.0%, and quarantine plus retry 0.3% while still catching 92.2% of real bugs, so flaky tests are quarantined automatically with an owner and a deadline, never deleted silently.
+- [55 performance regression and budgets](../55-performance-regression-and-budgets/): a single run caught 67.1% of 5% regressions with 25.0% false alarms, the median of 15 runs 82.4% at 4.1%, so performance gates use repeated runs and robust statistics, or teams learn to ignore them.
+- [66 dependency graph health](../66-dependency-graph-health/): with no check 57 of 104 modules ended up in cycles after a year, with a layer rule plus a cycle check 0, so boundaries are rules in CI with a baseline that only shrinks.
+- [67 migration strategies](../67-migration-strategies/): busiest-first moved 76.9% of traffic by sprint 3, and a 5% canary cut the worst exposure to 0.1%, so the old framework is replaced route by route without a feature freeze.
+- [56 SLOs and error budgets](../56-slos-and-error-budgets/): a naive threshold raised 87 alerts in a healthy month and multi-window burn-rate alerts none, so each team gets SLOs on its routes and burn-rate alerts routed through the ownership file.
+- [68 component API design](../68-component-api-design/): 326 of 550 breaking prop changes removed nothing, so the design system's public API is a reviewed report and breaking changes ship only in planned majors with codemods.
 
 ## Accessibility and security
 
@@ -76,7 +76,7 @@ Accessibility is a platform concern: design-system components carry the keyboard
 
 ## Wrap
 
-Sequence by leverage: build caching and flaky-test quarantine first (they return hours a week to every engineer), then ownership and field telemetry, then budgets and SLOs, then boundary rules and the migration. Measure the platform with lead time, deploy frequency, change failure rate, time to restore, CI minutes per change, flaky-test rate, and route-level vitals. Stop the weekly release train once per-area deploys and automatic rollback are in place.
+Order the work by the time it gives back: build caching and flaky-test quarantine first (they return hours a week to every engineer), then ownership and field telemetry, then budgets and SLOs, then boundary rules and the migration. Measure the platform with lead time, deploy frequency, change failure rate, time to restore, CI minutes per change, flaky-test rate, and route-level vitals. Stop the weekly release train once per-area deploys and automatic rollback are in place.
 
 ## Level expectations
 
@@ -86,7 +86,7 @@ Scored against [LEVELS.md](LEVELS.md).
 - **Senior:** Adds performance budgets and field metrics per route, with checks in pull requests.
 - **Senior:** Uses the design system for accessibility and consistency, with automated checks in CI.
 - **Staff:** Designs ownership end to end: one team per area, used by reviews, alerts and error triage.
-- **Staff:** Plans the framework migration route by route with flags and canaries, and sequences platform work by leverage.
+- **Staff:** Plans the framework migration route by route with flags and canaries, and orders platform work by the engineering time it saves.
 - **Staff:** Sets SLOs and burn-rate alerts per team so incidents are found before customers report them.
 - **Principal:** Sizes and charters the platform team, and decides what it builds, buys or stops supporting.
 - **Principal:** Defines the decision process (RFCs, ADRs, deprecation policy) so 25 teams can change shared foundations without a central bottleneck.

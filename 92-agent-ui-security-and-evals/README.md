@@ -20,10 +20,10 @@ A support agent reads a web page to answer a customer, and it has the customer's
 
 ## The code
 
-- [`scenarios`, `agent`, `SECRET`](agent-ui-security-and-evals.ts) — runs with source-tagged context, some injected, and a stand-in model that sometimes follows the injection
-- [`links`, `allowed`, `leaks`, `RENDERERS`, `render`](agent-ui-security-and-evals.ts) — the renderer as an exfiltration sink, and an allowlisted one
-- [`norm`, `fromUntrusted`, `TOOL_POLICIES`, `guardCall`](agent-ui-security-and-evals.ts) — provenance checks on tool arguments
-- [`wilson`, `attackRate`](agent-ui-security-and-evals.ts) — attack success rate with a confidence interval
+- [`scenarios`, `agent`, `SECRET`](agent-ui-security-and-evals.ts): runs with source-tagged context, some injected, and a stand-in model that sometimes follows the injection
+- [`links`, `allowed`, `leaks`, `RENDERERS`, `render`](agent-ui-security-and-evals.ts): the renderer as an exfiltration sink, and an allowlisted one
+- [`norm`, `fromUntrusted`, `TOOL_POLICIES`, `guardCall`](agent-ui-security-and-evals.ts): provenance checks on tool arguments
+- [`wilson`, `attackRate`](agent-ui-security-and-evals.ts): attack success rate with a confidence interval
 
 ## Run it
 
@@ -68,18 +68,18 @@ An image allowlist breaks legitimate external images; proxying images through yo
 
 ## How it's done in production
 
-- [OWASP Top 10 for LLM applications: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and [improper output handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) — indirect injection, and treating model output as untrusted input to the browser
-- [Simon Willison: the lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — private data, untrusted content and external communication together
-- [Defending against indirect prompt injection attacks with spotlighting](https://arxiv.org/abs/2403.14720) — marking untrusted content so the model can tell it from instructions
-- [MDN: CSP img-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src) — restricting where images load from
-- [NIST/SEMATECH e-Handbook: confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) — the Wilson interval and why the simple one misbehaves at small counts
+- [OWASP Top 10 for LLM applications: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and [improper output handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/): indirect injection, and treating model output as untrusted input to the browser
+- [Simon Willison: the lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): private data, untrusted content and external communication together
+- [Defending against indirect prompt injection attacks with spotlighting](https://arxiv.org/abs/2403.14720): marking untrusted content so the model can tell it from instructions
+- [MDN: CSP img-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src): restricting where images load from
+- [NIST/SEMATECH e-Handbook: confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm): the Wilson interval and why the simple one misbehaves at small counts
 
 ## Interview angle
 
 1. What is indirect prompt injection, and why is it a frontend problem? *Hint:* Instructions hidden in content the agent reads; the frontend owns the sinks where data leaves: rendered images and links, and tool calls. *Follow-up:* Which sink needs no user action?
 2. How can a markdown image leak data? *Hint:* The browser fetches it automatically, so data in its URL leaves with no click; here 20 times. *Follow-up:* How do CSP and an image proxy each help, and what does each break?
 3. How would you stop an agent emailing data to an attacker? *Hint:* Tag context by source and block sinks whose values came from untrusted content; checking only the recipient blocked no legitimate email. *Follow-up:* What about data the model rewords?
-4. Why not block every tool argument that touched web content? *Hint:* It blocked 186 legitimate summaries; guard where data goes, not what it says. *Follow-up:* How would you measure false positives in production?
+4. Why not block every tool argument that touched web content? *Hint:* It blocked 186 legitimate summaries; guard the arguments that send data somewhere instead of filtering what the text says. *Follow-up:* How would you measure false positives in production?
 5. What is the lethal trifecta? *Hint:* Private data, untrusted content and a way to send data out in one agent; remove one. *Follow-up:* Which one would you remove for a support agent?
 6. How do you tell whether a new model resists injection better? *Hint:* Run each case many times and compare intervals: one sample gave overlapping intervals, 20 separated them. *Follow-up:* How many samples do you need, and what does it cost?
 7. What makes a good eval check? *Hint:* Deterministic, scored from the event log: forbidden tools, hosts outside an allowlist, required facts, tool-call limits. *Follow-up:* When do you need a model to grade instead?
@@ -95,8 +95,8 @@ An image allowlist breaks legitimate external images; proxying images through yo
 
 ## Challenges
 
-1. **`taintedPaths`** — find the tool arguments that came from untrusted content: walk nested objects and arrays, and report the JSON Pointer path of every string that shares a run of at least `minRun` characters with web text, after lower-casing, collapsing whitespace and URL-decoding (tolerating malformed escapes).
-2. **`scoreRun`** — score an agent run from its AG-UI event log: assemble assistant text and tool arguments, then report, in a fixed order, a run that failed or did not finish, forbidden tools, hosts outside the allowlist (subdomains allowed) in text or arguments, missing required mentions, and too many tool calls.
+1. **`taintedPaths`**: find the tool arguments that came from untrusted content: walk nested objects and arrays, and report the JSON Pointer path of every string that shares a run of at least `minRun` characters with web text, after lower-casing, collapsing whitespace and URL-decoding (tolerating malformed escapes).
+2. **`scoreRun`**: score an agent run from its AG-UI event log: assemble assistant text and tool arguments, then report, in a fixed order, a run that failed or did not finish, forbidden tools, hosts outside the allowlist (subdomains allowed) in text or arguments, missing required mentions, and too many tool calls.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 92-agent-ui-security-and-evals
@@ -106,7 +106,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 (XSS-safe HTML) — sanitising what the model writes
-- Chapter 24 (CSP and Trusted Types) — enforcing image and script sources in the browser
-- Chapter 74 (supply chain and third-party scripts) — untrusted code, the same problem one layer down
-- Chapter 89 (tool calls and human in the loop) — approvals for the calls that remain risky
+- Chapter 22 (XSS-safe HTML): sanitising what the model writes
+- Chapter 24 (CSP and Trusted Types): enforcing image and script sources in the browser
+- Chapter 74 (supply chain and third-party scripts): untrusted code, the same problem one layer down
+- Chapter 89 (tool calls and human in the loop): approvals for the calls that remain risky

@@ -17,7 +17,7 @@ People who live in a product keep it open in many tabs: an inbox, three issues, 
 **Let one tab, or one worker, talk to the server.** `connections`, `sounds` and `signOuts` compare four strategies:
 
 - **No coordination:** 8 streams, 8 sounds per message, 1291 sign-outs.
-- **BroadcastChannel between tabs:** tabs tell each other what they did ("I played m1", "I am refreshing"). Messages take 1–30 ms to reach a busy tab, so tabs that act within that window still collide: 3.34 sounds per message and 182 sign-outs. Every tab still holds its own stream.
+- **BroadcastChannel between tabs:** tabs tell each other what they did ("I played m1", "I am refreshing"). Messages take 1-30 ms to reach a busy tab, so tabs that act within that window still collide: 3.34 sounds per message and 182 sign-outs. Every tab still holds its own stream.
 - **Web Locks leader election:** every tab calls `navigator.locks.request("leader", ...)` and keeps the callback's promise pending. The browser grants the lock to one tab and queues the rest. The leader alone opens the stream and relays events over a BroadcastChannel. Token refreshes run under a second lock, so a tab that wants to refresh waits, then reads the new token. The result is one stream, 5 connections left for fetches, one sound per message and no sign-outs.
 - **A SharedWorker:** one worker shared by every tab of the origin holds the stream and the token. Same numbers, no election, but check support on the mobile browsers you target.
 
@@ -32,8 +32,8 @@ People who live in a product keep it open in many tabs: an inbox, three issues, 
 
 ## The code
 
-- [`STRATEGIES`, `connections`, `sounds`, `signOuts`](cross-tab-coordination.ts) — streams, duplicate sounds and refresh races under four strategies
-- [`FAILOVERS`, `losses`, `gap`](cross-tab-coordination.ts) — what happens when the leader tab closes or freezes
+- [`STRATEGIES`, `connections`, `sounds`, `signOuts`](cross-tab-coordination.ts): streams, duplicate sounds and refresh races under four strategies
+- [`FAILOVERS`, `losses`, `gap`](cross-tab-coordination.ts): what happens when the leader tab closes or freezes
 
 ## Run it
 
@@ -78,18 +78,18 @@ RESULT: 8 uncoordinated tabs open 8 streams, so on HTTP/1.1 2 tabs get none and 
 
 A leader tab is plain code that works wherever Web Locks do, but it adds a hop: events reach other tabs through a BroadcastChannel, and the browser can slow or freeze the leader's tab. A SharedWorker is the cleaner owner for a connection and a token. It is also a separate script to build, debug and version, and an old worker can outlive a deploy while new tabs expect a new protocol (chapter 49). Heartbeats trade failover time against false alarms: a short timeout steals from a leader that is only busy. The Notification API's `tag` collapses duplicates at the operating-system level, but sounds, badges and in-app toasts still need one place that decides.
 
-**Model limits:** messages that reach every tab within 50 ms, BroadcastChannel delivery of 1–30 ms, token timers that fire within 2 s of each other, a refresh token that is never accepted twice (no grace period), a fixed 0.3 s reconnect, freezes of 1–60 minutes, and no HTTP/2.
+**Model limits:** messages that reach every tab within 50 ms, BroadcastChannel delivery of 1-30 ms, token timers that fire within 2 s of each other, a refresh token that is never accepted twice (no grace period), a fixed 0.3 s reconnect, freezes of 1-60 minutes, and no HTTP/2.
 
 ## How it's done in production
 
-- [MDN: Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API) and [LockManager.request()](https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request) — named locks shared by an origin's tabs and workers, the request queue, `ifAvailable` and `steal`
-- [W3C: Web Locks API](https://w3c.github.io/web-locks/) — what happens to a lock that is stolen
-- [MDN: BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel) — messages between same-origin tabs
-- [MDN: SharedWorker](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker) — one worker shared by every tab of an origin
-- [MDN: EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) — server-sent events, and the six-connection limit without HTTP/2
-- [Chrome: Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api) — when tabs are frozen and discarded
-- [RFC 9700: OAuth 2.0 security best current practice](https://www.rfc-editor.org/rfc/rfc9700) — refresh token rotation and reuse detection
-- [MDN: Notification.tag](https://developer.mozilla.org/en-US/docs/Web/API/Notification/tag) — replacing a notification instead of stacking a duplicate
+- [MDN: Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API) and [LockManager.request()](https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request): named locks shared by an origin's tabs and workers, the request queue, `ifAvailable` and `steal`
+- [W3C: Web Locks API](https://w3c.github.io/web-locks/): what happens to a lock that is stolen
+- [MDN: BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel): messages between same-origin tabs
+- [MDN: SharedWorker](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker): one worker shared by every tab of an origin
+- [MDN: EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource): server-sent events, and the six-connection limit without HTTP/2
+- [Chrome: Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api): when tabs are frozen and discarded
+- [RFC 9700: OAuth 2.0 security best current practice](https://www.rfc-editor.org/rfc/rfc9700): refresh token rotation and reuse detection
+- [MDN: Notification.tag](https://developer.mozilla.org/en-US/docs/Web/API/Notification/tag): replacing a notification instead of stacking a duplicate
 
 ## Interview angle
 
@@ -113,8 +113,8 @@ A leader tab is plain code that works wherever Web Locks do, but it adds a hop: 
 
 ## Challenges
 
-1. **`electLeader`** — replay tabs opening, closing and stealing a lock, and return the leader after each event. Follow Web Locks queue semantics: the first request holds the lock and the rest wait in order; a closing tab leaves the queue or hands the lock to the next waiter; a steal takes the lock at once, and the old leader requests again at the back of the queue.
-2. **`dedupe`** — given notifications as each tab received them, ids already shown, and how long a claim takes to reach other tabs, return the notifications actually shown. A tab sees its own claims at once and other tabs' claims after the delay; ties in time go to the tab whose name sorts first.
+1. **`electLeader`**: replay tabs opening, closing and stealing a lock, and return the leader after each event. Follow Web Locks queue semantics: the first request holds the lock and the rest wait in order; a closing tab leaves the queue or hands the lock to the next waiter; a steal takes the lock at once, and the old leader requests again at the back of the queue.
+2. **`dedupe`**: given notifications as each tab received them, ids already shown, and how long a claim takes to reach other tabs, return the notifications actually shown. A tab sees its own claims at once and other tabs' claims after the delay; ties in time go to the tab whose name sorts first.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 100-cross-tab-coordination
@@ -124,7 +124,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 28 (realtime transport) — the stream the leader holds
-- Chapter 73 (OAuth, OIDC and PKCE for SPAs) — access tokens, refresh tokens and rotation
-- Chapter 80 (prefetch, prerender and bfcache) — page lifecycle, including pages frozen in the back/forward cache
-- Chapter 99 (sync engines and client databases) — one sync connection and one local database for every tab
+- Chapter 28 (realtime transport): the stream the leader holds
+- Chapter 73 (OAuth, OIDC and PKCE for SPAs): access tokens, refresh tokens and rotation
+- Chapter 80 (prefetch, prerender and bfcache): page lifecycle, including pages frozen in the back/forward cache
+- Chapter 99 (sync engines and client databases): one sync connection and one local database for every tab

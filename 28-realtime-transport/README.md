@@ -52,11 +52,11 @@ WebSocket is bidirectional and low-overhead for chat and collaboration, but need
 
 ## How it's done in production
 
-- MDN [WebSockets API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) — the browser API and its lack of automatic reconnect
-- MDN [Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) — `EventSource`, event ids and automatic retry
-- WHATWG [Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) — the `Last-Event-ID` reconnection rules
-- IETF [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) — the WebSocket protocol, including ping and pong frames
-- AWS Builders' Library [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) — why jitter matters
+- MDN [WebSockets API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API): the browser API and its lack of automatic reconnect
+- MDN [Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events): `EventSource`, event ids and automatic retry
+- WHATWG [Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html): the `Last-Event-ID` reconnection rules
+- IETF [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455): the WebSocket protocol, including ping and pong frames
+- AWS Builders' Library [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/): why jitter matters
 
 ## Interview angle
 
@@ -79,8 +79,8 @@ WebSocket is bidirectional and low-overhead for chat and collaboration, but need
 
 ## Challenges
 
-1. **`createWsClientWithHeartbeat`** — send pings every `pingMs` and drop the connection when none is answered within `timeoutMs`.
-2. **`createAuthedWs`** — `refreshToken(token)` swaps the credential while `isConnected()` stays true.
+1. **`createWsClientWithHeartbeat`**: send pings every `pingMs` and drop the connection when none is answered within `timeoutMs`.
+2. **`createAuthedWs`**: `refreshToken(token)` swaps the credential while `isConnected()` stays true.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 28-realtime-transport
@@ -90,7 +90,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 01 (debounce and throttle) — the same coalescing idea on the input side
-- Chapter 10 (optimistic UI) — reconciling local state with server acknowledgements
-- Chapter 23 (tokens and storage) — expiring auth on a long-lived socket
-- Chapter 33 (offline sync and conflicts) — an outbox for messages sent while disconnected
+- Chapter 01 (debounce and throttle): the same coalescing idea on the input side
+- Chapter 10 (optimistic UI): reconciling local state with server acknowledgements
+- Chapter 23 (tokens and storage): expiring auth on a long-lived socket
+- Chapter 33 (offline sync and conflicts): an outbox for messages sent while disconnected

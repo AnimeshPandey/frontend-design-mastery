@@ -28,10 +28,10 @@ The client cache changes only what people see. The data is decided on the server
 
 ## The code
 
-- [`Store`, `check`](authorization-in-the-ui.ts) — relationship tuples and a check that follows usersets, implied relations and parents, with a cycle guard
-- [`workspace`, `bundled`, `STRATEGIES`, `screen`](authorization-in-the-ui.ts) — a seeded workspace and four ways to decide a screen's buttons
-- [`POLICIES`, `revocations`, `revoke`, `readMix`, `checkLatency`](authorization-in-the-ui.ts) — revocations with a document open, client caches, pushes and server consistency
-- [`chain`](authorization-in-the-ui.ts) — folder depth against tuple reads
+- [`Store`, `check`](authorization-in-the-ui.ts): relationship tuples and a check that follows usersets, implied relations and parents, with a cycle guard
+- [`workspace`, `bundled`, `STRATEGIES`, `screen`](authorization-in-the-ui.ts): a seeded workspace and four ways to decide a screen's buttons
+- [`POLICIES`, `revocations`, `revoke`, `readMix`, `checkLatency`](authorization-in-the-ui.ts): revocations with a document open, client caches, pushes and server consistency
+- [`chain`](authorization-in-the-ui.ts): folder depth against tuple reads
 
 ## Run it
 
@@ -80,11 +80,11 @@ Batching and embedding permissions trade freshness for speed, and a decision cac
 
 ## How it's done in production
 
-- [Zanzibar: Google's consistent, global authorization system](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/) — relationship tuples, usersets, zookies and the new enemy problem
-- [AuthZed: new enemies](https://authzed.com/blog/new-enemies) and [SpiceDB API consistency](https://authzed.com/docs/reference/api-consistency) — ZedTokens and when to ask for full consistency
-- [OpenFGA concepts](https://openfga.dev/docs/fga), [consistency](https://openfga.dev/docs/interacting/consistency) and [relationship queries](https://openfga.dev/docs/interacting/relationship-queries) — check, batch check and list-objects
-- [Cedar policy language](https://www.cedarpolicy.com/) — attribute and role policies as code, analysable before deploy
-- [OWASP authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [broken access control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/) — deny by default and enforce on the server
+- [Zanzibar: Google's consistent, global authorization system](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/): relationship tuples, usersets, zookies and the new enemy problem
+- [AuthZed: new enemies](https://authzed.com/blog/new-enemies) and [SpiceDB API consistency](https://authzed.com/docs/reference/api-consistency): ZedTokens and when to ask for full consistency
+- [OpenFGA concepts](https://openfga.dev/docs/fga), [consistency](https://openfga.dev/docs/interacting/consistency) and [relationship queries](https://openfga.dev/docs/interacting/relationship-queries): check, batch check and list-objects
+- [Cedar policy language](https://www.cedarpolicy.com/): attribute and role policies as code, analysable before deploy
+- [OWASP authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [broken access control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/): deny by default and enforce on the server
 
 ## Interview angle
 
@@ -108,8 +108,8 @@ Batching and embedding permissions trade freshness for speed, and a decision cac
 
 ## Challenges
 
-1. **`checkBatch`** — answer view, edit, share and delete checks written as `doc:x1#edit@user:ana` against tuples written as `folder:f#editor@group:eng#member`. Follow parents, nested groups and implied relations (owner implies editor implies viewer), survive group cycles without caching a wrong answer, and look up each object and relation at most once per batch, reporting how many lookups you made.
-2. **`staleDecisions`** — replay grants, revokes and button renders through a client decision cache with a time-to-live, and report the times a button was shown although access had been revoked, or hidden although it had been granted. With `pushRevokes`, a revoke clears that person's cached decisions for that object only.
+1. **`checkBatch`**: answer view, edit, share and delete checks written as `doc:x1#edit@user:ana` against tuples written as `folder:f#editor@group:eng#member`. Follow parents, nested groups and implied relations (owner implies editor implies viewer), survive group cycles without caching a wrong answer, and look up each object and relation at most once per batch, reporting how many lookups you made.
+2. **`staleDecisions`**: replay grants, revokes and button renders through a client decision cache with a time-to-live, and report the times a button was shown although access had been revoked, or hidden although it had been granted. With `pushRevokes`, a revoke clears that person's cached decisions for that object only.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 96-authorization-in-the-ui
@@ -119,7 +119,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 46 (query cache and invalidation) — the same freshness questions for data
-- Chapter 73 (OAuth, OIDC and PKCE for SPAs) — what the token can and cannot tell the UI
-- Chapter 28 (realtime transport) — the channel that pushes revocations
-- Chapter 48 (URL state and deep links) — a shared link opened by someone without access
+- Chapter 46 (query cache and invalidation): the same freshness questions for data
+- Chapter 73 (OAuth, OIDC and PKCE for SPAs): what the token can and cannot tell the UI
+- Chapter 28 (realtime transport): the channel that pushes revocations
+- Chapter 48 (URL state and deep links): a shared link opened by someone without access

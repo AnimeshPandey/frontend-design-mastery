@@ -15,7 +15,7 @@
 
 ## Clarifying questions
 
-1. Which product is this inside? → A project-management web app: boards, tasks, budgets and comments, used by teams of 5–500.
+1. Which product is this inside? → A project-management web app: boards, tasks, budgets and comments, used by teams of 5-500.
 2. What can the copilot read? → The current board, tasks the user can see, linked documents, and web pages the user pastes.
 3. What can it change? → Create, move and edit tasks; reassign people; change budgets; send a summary email. Deleting tasks and sending email are irreversible.
 4. Does the copilot run in the browser or on a server? → The agent runs on the company's server and calls a hosted model; some tools run in the browser because they need the user's open board.
@@ -29,7 +29,7 @@
 ## Client-cost estimate
 
 - **Runs:** 2 million a day, peaking at 120 a second; 30% call at least one tool.
-- **Stream:** about 40 tokens a second for 10–20 seconds per answer, so 400–800 events per run.
+- **Stream:** about 40 tokens a second for 10-20 seconds per answer, so 400-800 events per run.
 - **Render cost:** re-rendering the transcript on every token keeps a low-end main thread busy most of the stream; the budget is one render per frame and parsing only the open block.
 - **Tool calls:** about 2 per tool-using run; 1 in 4 is irreversible and needs a decision from the user.
 - **Shared state:** a board of 200 tasks is about 60 KB as JSON; the agent sends a change every few seconds while it works.
@@ -59,12 +59,12 @@ BoardStateBridge (applies STATE_DELTA atomically, keyed by task id, rebases over
 
 ## Deep dives
 
-- [87 streaming LLM output](../87-streaming-llm-output/) — splitting SSE reads on blank lines lost 180 of 817 events while a line buffer kept all 817, and a render per token kept a low-end main thread busy for 7,593 ms of a 9.4 s stream against 1,435 ms with one render per frame and parsing only the open block, so the panel buffers lines, renders once a frame and parses only the open block.
-- [88 AG-UI event protocol](../88-ag-ui-event-protocol/) — a hand-rolled reducer put 41 characters of the answer into a tool bubble and spun forever after a dropped connection, and replaying history as old messages duplicated 469 characters against 0 with snapshots, so the client uses the AG-UI reducer, shows failed and truncated runs, and reconnects with a messages and state snapshot.
-- [89 tool calls and human in the loop](../89-tool-calls-and-human-in-the-loop/) — acting on arguments before TOOL_CALL_END ran 331 of 376 calls with truncated arguments, and asking only for irreversible calls showed 91 prompts instead of 376 while letting fewer wrong ones through, so tool cards act only on complete arguments and approvals are asked by risk.
-- [90 generative UI](../90-generative-ui/) — setting the agent's HTML as innerHTML ran attacker code in 16 of 400 replies, while a component catalog with a props schema ran none and per-node fallback still showed all 400, so generated views come only from the catalog with validated props.
-- [91 shared agent state](../91-shared-agent-state/) — positional patches put 441 writes on the wrong task while the user edited, and a non-atomic applier created or destroyed $540 of budget, so board state is keyed by task id and every delta applies atomically or not at all.
-- [92 agent UI security and evals](../92-agent-ui-security-and-evals/) — rendering model markdown as-is leaked data 20 times with no click, and checking only the recipient of an email blocked 0 legitimate emails while stopping every leak, so images load only from the app's hosts and sinks check where their values came from.
+- [87 streaming LLM output](../87-streaming-llm-output/): splitting SSE reads on blank lines lost 180 of 817 events while a line buffer kept all 817, and a render per token kept a low-end main thread busy for 7,593 ms of a 9.4 s stream against 1,435 ms with one render per frame and parsing only the open block, so the panel buffers lines, renders once a frame and parses only the open block.
+- [88 AG-UI event protocol](../88-ag-ui-event-protocol/): a hand-rolled reducer put 41 characters of the answer into a tool bubble and spun forever after a dropped connection, and replaying history as old messages duplicated 469 characters against 0 with snapshots, so the client uses the AG-UI reducer, shows failed and truncated runs, and reconnects with a messages and state snapshot.
+- [89 tool calls and human in the loop](../89-tool-calls-and-human-in-the-loop/): acting on arguments before TOOL_CALL_END ran 331 of 376 calls with truncated arguments, and asking only for irreversible calls showed 91 prompts instead of 376 while letting fewer wrong ones through, so tool cards act only on complete arguments and approvals are asked by risk.
+- [90 generative UI](../90-generative-ui/): setting the agent's HTML as innerHTML ran attacker code in 16 of 400 replies, while a component catalog with a props schema ran none and per-node fallback still showed all 400, so generated views come only from the catalog with validated props.
+- [91 shared agent state](../91-shared-agent-state/): positional patches put 441 writes on the wrong task while the user edited, and a non-atomic applier created or destroyed $540 of budget, so board state is keyed by task id and every delta applies atomically or not at all.
+- [92 agent UI security and evals](../92-agent-ui-security-and-evals/): rendering model markdown as-is leaked data 20 times with no click, and checking only the recipient of an email blocked 0 legitimate emails while stopping every leak, so images load only from the app's hosts and sinks check where their values came from.
 
 ## Accessibility and security
 

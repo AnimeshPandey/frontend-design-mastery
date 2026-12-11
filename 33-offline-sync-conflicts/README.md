@@ -52,12 +52,12 @@ Last-write-wins is simple and loses data silently when two people edit the same 
 
 ## How it's done in production
 
-- MDN [Background Synchronization API](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API) — retrying queued work when connectivity returns
-- MDN [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) — where a persistent outbox actually lives
-- MDN [Storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) — why an outbox can disappear
-- web.dev [The Offline Cookbook](https://web.dev/articles/offline-cookbook) — background sync and outbox patterns
-- Stripe [Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — how a production API deduplicates retries
-- Ink & Switch [Local-first software](https://www.inkandswitch.com/essay/local-first/) — the case for owning data on the device
+- MDN [Background Synchronization API](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API): retrying queued work when connectivity returns
+- MDN [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API): where a persistent outbox actually lives
+- MDN [Storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria): why an outbox can disappear
+- web.dev [The Offline Cookbook](https://web.dev/articles/offline-cookbook): background sync and outbox patterns
+- Stripe [Idempotent requests](https://docs.stripe.com/api/idempotent_requests): how a production API deduplicates retries
+- Ink & Switch [Local-first software](https://www.inkandswitch.com/essay/local-first/): the case for owning data on the device
 
 ## Interview angle
 
@@ -80,8 +80,8 @@ Last-write-wins is simple and loses data silently when two people edit the same 
 
 ## Challenges
 
-1. **`createLwwSync`** — last-write-wins by timestamp, so the newer `ts` replaces the server value.
-2. **`createDependentOutbox`** — `replayOrder()` returns parents before the children that depend on them.
+1. **`createLwwSync`**: last-write-wins by timestamp, so the newer `ts` replaces the server value.
+2. **`createDependentOutbox`**: `replayOrder()` returns parents before the children that depend on them.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 33-offline-sync-conflicts
@@ -91,7 +91,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 10 (optimistic UI) — the online counterpart of the outbox
-- Chapter 28 (realtime transport) — ordering and gap fill for incoming events
-- Chapter 32 (service worker cache) — offline reads that pair with offline writes
-- Chapter 15 (undo and redo) — why undo across synced edits is hard
+- Chapter 10 (optimistic UI): the online counterpart of the outbox
+- Chapter 28 (realtime transport): ordering and gap fill for incoming events
+- Chapter 32 (service worker cache): offline reads that pair with offline writes
+- Chapter 15 (undo and redo): why undo across synced edits is hard

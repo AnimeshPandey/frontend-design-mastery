@@ -6,7 +6,7 @@
 
 ## The problem
 
-An unsized hero loads and shoves the page — Cumulative Layout Shift. Reserving the **aspect box** (`width`/`height` or CSS aspect-ratio) means the load paints pixels without moving neighbors.
+An unsized hero loads and shoves the page down, which counts as Cumulative Layout Shift. Reserving the **aspect box** (`width`/`height` or CSS aspect-ratio) means the load paints pixels without moving neighbors.
 
 Late banners, ads and web fonts shift layout in the same way, so image dimensions are the first fix and not the only one.
 
@@ -56,7 +56,7 @@ RESULT: unsized CLS 1.0000; reserved CLS 0.0000.
 | | Reserved box | Unsized |
 |---|---|---|
 | CLS | 0 on load | Often large |
-| Markup | Need dims or aspect-ratio | “Simple” |
+| Markup | Need dims or aspect-ratio | "Simple" |
 | LCP | Still optimize priority | Heroes hurt both CLS and UX |
 
 Reserving space costs a little markup and a decision about aspect ratio, but it is the cheapest CLS fix there is. LCP is a separate problem: the hero still needs high fetch priority, the right size and no lazy loading.
@@ -68,10 +68,10 @@ Reserving space costs a little markup and a decision about aspect ratio, but it 
 - web.dev CLS
 - HTML width/height attributes history
 - Don't `loading=lazy` your LCP image
-- web.dev [Cumulative Layout Shift](https://web.dev/articles/cls) — definition, thresholds and the score formula
-- web.dev [Optimize CLS](https://web.dev/articles/optimize-cls) — images, ads, fonts and dynamic content fixes
-- web.dev [Browser-level image lazy-loading](https://web.dev/articles/browser-level-image-lazy-loading) — and why not to apply it to the LCP image
-- MDN [Responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images) — `srcset`, `sizes` and `picture`
+- web.dev [Cumulative Layout Shift](https://web.dev/articles/cls): definition, thresholds and the score formula
+- web.dev [Optimize CLS](https://web.dev/articles/optimize-cls): images, ads, fonts and dynamic content fixes
+- web.dev [Browser-level image lazy-loading](https://web.dev/articles/browser-level-image-lazy-loading): and why not to apply it to the LCP image
+- MDN [Responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images): `srcset`, `sizes` and `picture`
 
 ## Interview angle
 
@@ -93,8 +93,8 @@ Reserving space costs a little markup and a decision about aspect ratio, but it 
 
 ## Challenges
 
-1. **`pickSrcSet`** — choose the smallest candidate that satisfies the slot width at a given device pixel ratio.
-2. **`createLqipSlot`** — a blur-up placeholder that swaps to the full image without shifting layout.
+1. **`pickSrcSet`**: choose the smallest candidate that satisfies the slot width at a given device pixel ratio.
+2. **`createLqipSlot`**: a blur-up placeholder that swaps to the full image without shifting layout.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/18-images-and-cls).
 

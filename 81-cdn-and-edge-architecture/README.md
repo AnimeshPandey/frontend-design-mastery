@@ -18,10 +18,10 @@ Keying the cache by the full URL gives a 33.8% edge hit rate and 132,308 origin 
 
 ## The code
 
-- [`traffic`, `zipf`](cdn-and-edge-architecture.ts) — requests with skewed popularity and tracking parameters
-- [`normalize`, `cacheKey`](cdn-and-edge-architecture.ts) — the cache key, raw, normalised, varied on the cookie, or an edge variant
-- [`simulate`, `LAT`, `TTL`, `SWR`](cdn-and-edge-architecture.ts) — edge, shield and origin with stale-while-revalidate and purges
-- [`taggedWith`](cdn-and-edge-architecture.ts) — surrogate keys for targeted purges
+- [`traffic`, `zipf`](cdn-and-edge-architecture.ts): requests with skewed popularity and tracking parameters
+- [`normalize`, `cacheKey`](cdn-and-edge-architecture.ts): the cache key, raw, normalised, varied on the cookie, or an edge variant
+- [`simulate`, `LAT`, `TTL`, `SWR`](cdn-and-edge-architecture.ts): edge, shield and origin with stale-while-revalidate and purges
+- [`taggedWith`](cdn-and-edge-architecture.ts): surrogate keys for targeted purges
 
 ## Run it
 
@@ -65,13 +65,13 @@ A normalised cache key trades correctness risk for hit rate: dropping a paramete
 
 ## How it's done in production
 
-- [RFC 9111: HTTP caching](https://www.rfc-editor.org/rfc/rfc9111) and [MDN: `Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) — what shared caches may store and for how long
-- [RFC 5861: `stale-while-revalidate`](https://www.rfc-editor.org/rfc/rfc5861) and [web.dev: keeping things fresh](https://web.dev/articles/stale-while-revalidate) — serving stale content while refreshing
-- [Cloudflare: cache keys](https://developers.cloudflare.com/cache/how-to/cache-keys/) and [MDN: `Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Vary) — what decides whether two requests share an entry
-- [Fastly: shielding](https://developer.fastly.com/learning/concepts/shielding/) — an origin shield in front of the origin
-- [Fastly: purging with surrogate keys](https://docs.fastly.com/en/guides/purging-api-cache-with-surrogate-keys) — targeted invalidation by tag
-- [Cloudflare Workers](https://developers.cloudflare.com/workers/) — code at the edge that can rewrite cache keys and assemble variants
-- [RFC 9211: the `Cache-Status` header](https://www.rfc-editor.org/rfc/rfc9211) — reporting hits, misses and stale responses per cache layer
+- [RFC 9111: HTTP caching](https://www.rfc-editor.org/rfc/rfc9111) and [MDN: `Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control): what shared caches may store and for how long
+- [RFC 5861: `stale-while-revalidate`](https://www.rfc-editor.org/rfc/rfc5861) and [web.dev: keeping things fresh](https://web.dev/articles/stale-while-revalidate): serving stale content while refreshing
+- [Cloudflare: cache keys](https://developers.cloudflare.com/cache/how-to/cache-keys/) and [MDN: `Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Vary): what decides whether two requests share an entry
+- [Fastly: shielding](https://developer.fastly.com/learning/concepts/shielding/): an origin shield in front of the origin
+- [Fastly: purging with surrogate keys](https://docs.fastly.com/en/guides/purging-api-cache-with-surrogate-keys): targeted invalidation by tag
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/): code at the edge that can rewrite cache keys and assemble variants
+- [RFC 9211: the `Cache-Status` header](https://www.rfc-editor.org/rfc/rfc9211): reporting hits, misses and stale responses per cache layer
 
 ## Interview angle
 
@@ -94,8 +94,8 @@ A normalised cache key trades correctness risk for hit rate: dropping a paramete
 
 ## Challenges
 
-1. **`allowlistKey`** — build a cache key from an allowlist of query parameters: drop everything else, sort by name and value, keep repeated values, normalise host case, default ports, dot segments, percent-encoding and fragments.
-2. **`createCollapsingCache`** — collapse concurrent misses: while a fetch for a key is in flight, later requests wait for it instead of starting another, and fresh entries are hits until the TTL ends.
+1. **`allowlistKey`**: build a cache key from an allowlist of query parameters: drop everything else, sort by name and value, keep repeated values, normalise host case, default ports, dot segments, percent-encoding and fragments.
+2. **`createCollapsingCache`**: collapse concurrent misses: while a fetch for a key is in flight, later requests wait for it instead of starting another, and fresh entries are hits until the TTL ends.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 81-cdn-and-edge-architecture
@@ -105,7 +105,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers) — the headers every layer here reads
-- Chapter 26 (SSR and hydration) — the pages being cached
-- Chapter 72 (CORS and preflight) — why `Vary: Origin` matters for shared caches
-- [web.dev: time to first byte](https://web.dev/articles/ttfb) — where the edge shows up in field metrics
+- Chapter 06 (HTTP cache headers): the headers every layer here reads
+- Chapter 26 (SSR and hydration): the pages being cached
+- Chapter 72 (CORS and preflight): why `Vary: Origin` matters for shared caches
+- [web.dev: time to first byte](https://web.dev/articles/ttfb): where the edge shows up in field metrics

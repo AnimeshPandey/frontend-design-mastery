@@ -52,12 +52,12 @@ OT keeps operations as positions and repairs them with transform functions, shif
 
 ## How it's done in production
 
-- [crdt.tech](https://crdt.tech/) — papers, implementations and introductions to CRDTs
-- Shapiro, Preguiça, Baquero and Zawirski, [A comprehensive study of convergent and commutative replicated data types](https://hal.inria.fr/inria-00555588/document) — the formal basis, including sequence types
-- Martin Kleppmann, [CRDTs: the hard parts](https://martin.kleppmann.com/2020/07/06/crdt-hard-parts-hydra.html) — interleaving, moves and tombstone costs
-- [Yjs docs](https://docs.yjs.dev/) and [Automerge](https://automerge.org/docs/hello/) — production CRDT libraries used in browsers
-- Ink & Switch, [Local-first software](https://www.inkandswitch.com/local-first/) — why CRDTs matter for offline and peer-to-peer apps
-- Figma, [How Figma's multiplayer technology works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/) — a server-ordered design that is neither pure OT nor a full CRDT
+- [crdt.tech](https://crdt.tech/): papers, implementations and introductions to CRDTs
+- Shapiro, Preguiça, Baquero and Zawirski, [A comprehensive study of convergent and commutative replicated data types](https://hal.inria.fr/inria-00555588/document): the formal basis, including sequence types
+- Martin Kleppmann, [CRDTs: the hard parts](https://martin.kleppmann.com/2020/07/06/crdt-hard-parts-hydra.html): interleaving, moves and tombstone costs
+- [Yjs docs](https://docs.yjs.dev/) and [Automerge](https://automerge.org/docs/hello/): production CRDT libraries used in browsers
+- Ink & Switch, [Local-first software](https://www.inkandswitch.com/local-first/): why CRDTs matter for offline and peer-to-peer apps
+- Figma, [How Figma's multiplayer technology works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/): a server-ordered design that is neither pure OT nor a full CRDT
 
 ## Interview angle
 
@@ -81,8 +81,8 @@ OT keeps operations as positions and repairs them with transform functions, shif
 
 ## Challenges
 
-1. **`createRgaWithGc`** — the same sequence with a `gc(versionVectors)` method that removes a tombstone once every replica's version vector has seen its delete and no character hangs off it, returning how many it removed.
-2. **`interleaves`** — report whether two concurrently typed words failed to stay contiguous in the merged text; the test also checks that this chapter's CRDT never interleaves concurrent typing.
+1. **`createRgaWithGc`**: the same sequence with a `gc(versionVectors)` method that removes a tombstone once every replica's version vector has seen its delete and no character hangs off it, returning how many it removed.
+2. **`interleaves`**: report whether two concurrently typed words failed to stay contiguous in the merged text; the test also checks that this chapter's CRDT never interleaves concurrent typing.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 57-crdt-and-ot-basics
@@ -92,7 +92,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo) — command history, which collaboration makes per user
-- Chapter 28 (realtime transport) — delivering operations to every replica
-- Chapter 33 (offline sync conflicts) — the outbox that sends operations after being offline
-- Chapter 58 (rich-text document model) — a structured document on top of a sequence
+- Chapter 15 (undo and redo): command history, which collaboration makes per user
+- Chapter 28 (realtime transport): delivering operations to every replica
+- Chapter 33 (offline sync conflicts): the outbox that sends operations after being offline
+- Chapter 58 (rich-text document model): a structured document on top of a sequence

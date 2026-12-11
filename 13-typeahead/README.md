@@ -12,14 +12,14 @@ Global search fires on every key. Without control you hammer the API, race respo
 
 ![Diagram](../assets/13-typeahead.svg)
 
-- **Debounce** — wait for a quiet period before searching.
-- **Abort** — cancel the in-flight request when a newer query runs.
-- **Cache** — identical queries skip the network. A cache hit still aborts the in-flight search, so an older, slower response cannot paint over it.
-- **Latest-wins** — only the current generation may paint.
+- **Debounce**: wait for a quiet period before searching.
+- **Abort**: cancel the in-flight request when a newer query runs.
+- **Cache**: identical queries skip the network. A cache hit still aborts the in-flight search, so an older, slower response cannot paint over it.
+- **Latest-wins**: only the current generation may paint.
 
 ## The code
 
-- [`createTypeahead`](typeahead.ts) — composes [`debounce`](../01-debounce-throttle/debounce-throttle.ts)
+- [`createTypeahead`](typeahead.ts): composes [`debounce`](../01-debounce-throttle/debounce-throttle.ts)
 
 ## Run it
 
@@ -68,19 +68,19 @@ Debounce buys fewer requests at the cost of a short pause before results appear,
 - ARIA APG [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 - HTTP cache + memory LRU together
 - Reach UI / Radix combobox patterns
-- MDN [`combobox` role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role) — the attributes the input and popup must carry
-- MDN [`compositionend`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event) — wait for IME composition before searching
+- MDN [`combobox` role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role): the attributes the input and popup must carry
+- MDN [`compositionend`](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event): wait for IME composition before searching
 
 ## Interview angle
 
 1. Design autocomplete for global search. *Hint:* Debounce input, abort the in-flight request, cache by query, paint only the latest generation and expose results through an accessible combobox. *Follow-up:* Mobile keyboard.
-2. Where do you put caching — HTTP, memory LRU, both? *Hint:* Use the HTTP cache for cross-session reuse and a small in-memory LRU for instant backspace and retype, which is what the demo's cache hits measure. *Follow-up:* How big should the LRU be, and what evicts first?
+2. Where do you put caching: the HTTP cache, an in-memory LRU, or both? *Hint:* Use the HTTP cache for cross-session reuse and a small in-memory LRU for instant backspace and retype, which is what the demo's cache hits measure. *Follow-up:* How big should the LRU be, and what evicts first?
 3. What are the accessibility essentials of the combobox pattern? *Hint:* An input with role combobox, a listbox popup, aria-expanded, aria-controls and aria-activedescendant, so focus stays in the input. *Follow-up:* How do you announce the result count to screen readers?
 4. How do you avoid XSS in highlights? *Hint:* Return highlight ranges as offsets and render text nodes with marks, never concatenate user text into an HTML string. *Follow-up:* Why is escaping the query alone not enough?
 5. Should ranking happen on the client or the server? *Hint:* Rank on the server where the full catalogue and signals live, and re-rank on the client only for recents and local boosts. *Follow-up:* What do you do when cached order disagrees with fresh results?
 6. How do you record impressions without flooding analytics? *Hint:* Log one impression per settled result set and batch or sample it, instead of firing an event per keystroke. *Follow-up:* How do you attribute a selection to its query and rank?
 7. What should typeahead do offline or on slow 2G? *Hint:* Serve cached prefixes, show a clear offline state, lengthen the debounce on slow links and never block typing on the network. *Follow-up:* Would you queue the query to replay on reconnect?
-8. Compose debounce + abort — draw the pipeline. *Hint:* Keystroke to debounce to cache lookup, then fetch with an abort signal, then a generation check before paint. *Follow-up:* Where does each of the two chapters guard against a different failure?
+8. Draw the pipeline that composes debounce and abort. *Hint:* Keystroke to debounce to cache lookup, then fetch with an abort signal, then a generation check before paint. *Follow-up:* Where does each of the two chapters guard against a different failure?
 
 ## Red flags
 
@@ -91,8 +91,8 @@ Debounce buys fewer requests at the cost of a short pause before results appear,
 
 ## Challenges
 
-1. **`createTypeaheadLru`** — bound the cache with LRU eviction.
-2. **`highlightRanges`** — safe ranges, not HTML strings.
+1. **`createTypeaheadLru`**: bound the cache with LRU eviction.
+2. **`highlightRanges`**: safe ranges, not HTML strings.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/13-typeahead).
 

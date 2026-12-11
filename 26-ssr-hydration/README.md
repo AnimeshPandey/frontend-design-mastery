@@ -53,10 +53,10 @@ SSR improves first paint and crawlability but adds server cost, a TTFB dependenc
 
 ## How it's done in production
 
-- web.dev [Rendering on the Web](https://web.dev/articles/rendering-on-the-web) — SSR, static, streaming and client rendering compared
-- React [`hydrateRoot`](https://react.dev/reference/react-dom/client/hydrateRoot) — what React expects to match and what it does on a mismatch
-- React [`renderToPipeableStream`](https://react.dev/reference/react-dom/server/renderToPipeableStream) — streaming the shell, then Suspense boundaries
-- web.dev [Time to First Byte](https://web.dev/articles/ttfb) — the cost SSR adds before any HTML arrives
+- web.dev [Rendering on the Web](https://web.dev/articles/rendering-on-the-web): SSR, static, streaming and client rendering compared
+- React [`hydrateRoot`](https://react.dev/reference/react-dom/client/hydrateRoot): what React expects to match and what it does on a mismatch
+- React [`renderToPipeableStream`](https://react.dev/reference/react-dom/server/renderToPipeableStream): streaming the shell, then Suspense boundaries
+- web.dev [Time to First Byte](https://web.dev/articles/ttfb): the cost SSR adds before any HTML arrives
 
 ## Interview angle
 
@@ -78,8 +78,8 @@ SSR improves first paint and crawlability but adds server cost, a TTFB dependenc
 
 ## Challenges
 
-1. **`createStreamingHydration`** — accept chunks with `pushChunk`, and expose the in-order `flushed()` HTML and `chunkCount()`.
-2. **`createSelectiveHydration`** — `register(id, { priority })` islands and return the next one to hydrate from `next()`, lowest priority number first.
+1. **`createStreamingHydration`**: accept chunks with `pushChunk`, and expose the in-order `flushed()` HTML and `chunkCount()`.
+2. **`createSelectiveHydration`**: `register(id, { priority })` islands and return the next one to hydrate from `next()`, lowest priority number first.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 26-ssr-hydration
@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 03 (critical rendering path) — what the browser does with the HTML it receives
-- Chapter 17 (code splitting) — the chunks the server and client must agree on
-- Chapter 24 (CSP and Trusted Types) — per-response nonces with SSR
-- Chapter 31 (React concurrent model) — Suspense boundaries and selective hydration
+- Chapter 03 (critical rendering path): what the browser does with the HTML it receives
+- Chapter 17 (code splitting): the chunks the server and client must agree on
+- Chapter 24 (CSP and Trusted Types): per-response nonces with SSR
+- Chapter 31 (React concurrent model): Suspense boundaries and selective hydration

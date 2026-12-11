@@ -16,10 +16,10 @@ A product page has an image carousel, a 3D viewer and a chat widget: 2520 KB, 13
 
 ## The code
 
-- [`TIERS`, `NETS`, `VARIANTS`](adaptive-loading-and-device-tiers.ts) — device tiers, networks and the two versions of the page
-- [`visitors`](adaptive-loading-and-device-tiers.ts) — a visitor population, with client hints missing on some browsers
-- [`loadMs`, `killed`](adaptive-loading-and-device-tiers.ts) — load time and memory kills per visitor
-- [`decide`, `evaluate`](adaptive-loading-and-device-tiers.ts) — five strategies and their p75 load, kills and full-experience share
+- [`TIERS`, `NETS`, `VARIANTS`](adaptive-loading-and-device-tiers.ts): device tiers, networks and the two versions of the page
+- [`visitors`](adaptive-loading-and-device-tiers.ts): a visitor population, with client hints missing on some browsers
+- [`loadMs`, `killed`](adaptive-loading-and-device-tiers.ts): load time and memory kills per visitor
+- [`decide`, `evaluate`](adaptive-loading-and-device-tiers.ts): five strategies and their p75 load, kills and full-experience share
 
 ## Run it
 
@@ -54,18 +54,18 @@ RESULT: p75 load 14.7 s with the full page for everyone (1009 tabs killed for me
 
 ## Trade-offs
 
-Adapting at the server with client hints decides before any bytes are sent, but the hints are missing on some browsers and coarse on others (device memory is rounded and capped at 8 GB), and every response that varies on them needs a `Vary` header, which splits the cache (chapter 81). Measuring on the device works in every browser and measures what actually matters, but it costs a lite page first and a second download for upgraded visitors, and a measurement taken during a busy moment can be wrong. A lite default protects the weakest devices; the cost is engineering time to build and test two experiences, and the risk that the lite version quietly becomes second-class. Save-Data is the user's explicit choice and should always win.
+Adapting at the server with client hints decides before any bytes are sent, but the hints are missing on some browsers and coarse on others (device memory is rounded and capped at 8 GB), and every response that varies on them needs a `Vary` header, which splits the cache (chapter 81). Measuring on the device works in every browser and measures what actually matters, but it costs a lite page first and a second download for upgraded visitors, and a measurement taken during a busy moment can be wrong. A lite default protects the weakest devices; the cost is engineering time to build and test two experiences, and the risk that the lite version stops getting attention and becomes second-class. Save-Data is the user's explicit choice and should always win.
 
 **Model limits:** each tier has one CPU speed and memory size, networks have fixed bandwidth and round trips, JavaScript cost is linear in size, a tab is killed exactly when the page needs more than half the device's memory, measurements are exact, and the upgrade never competes with the user's first interaction.
 
 ## How it's done in production
 
-- [web.dev: adaptive loading](https://web.dev/articles/adaptive-loading-cds-2019) and [React adaptive hooks](https://github.com/GoogleChromeLabs/react-adaptive-hooks) — serving different experiences by device and network
-- [MDN: `navigator.deviceMemory`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/deviceMemory), [`hardwareConcurrency`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/hardwareConcurrency) and [`effectiveType`](https://developer.mozilla.org/en-US/docs/Web/API/NetworkInformation/effectiveType) — the signals and which browsers expose them
-- [MDN: HTTP client hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Client_hints) and [`Save-Data`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Save-Data) — the same signals as request headers
-- [MDN: `prefers-reduced-data`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data) — the CSS media feature for data saving
-- [MDN: Compute Pressure API](https://developer.mozilla.org/en-US/docs/Web/API/Compute_Pressure_API) — reacting to CPU pressure while the page runs
-- [Alex Russell: the performance inequality gap](https://infrequently.org/2024/01/performance-inequality-gap-2024/) — what devices and networks real users have
+- [web.dev: adaptive loading](https://web.dev/articles/adaptive-loading-cds-2019) and [React adaptive hooks](https://github.com/GoogleChromeLabs/react-adaptive-hooks): serving different experiences by device and network
+- [MDN: `navigator.deviceMemory`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/deviceMemory), [`hardwareConcurrency`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/hardwareConcurrency) and [`effectiveType`](https://developer.mozilla.org/en-US/docs/Web/API/NetworkInformation/effectiveType): the signals and which browsers expose them
+- [MDN: HTTP client hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Client_hints) and [`Save-Data`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Save-Data): the same signals as request headers
+- [MDN: `prefers-reduced-data`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data): the CSS media feature for data saving
+- [MDN: Compute Pressure API](https://developer.mozilla.org/en-US/docs/Web/API/Compute_Pressure_API): reacting to CPU pressure while the page runs
+- [Alex Russell: the performance inequality gap](https://infrequently.org/2024/01/performance-inequality-gap-2024/): what devices and networks real users have
 
 ## Interview angle
 
@@ -88,8 +88,8 @@ Adapting at the server with client hints decides before any bytes are sent, but 
 
 ## Challenges
 
-1. **`chooseVariant`** — choose the full or lite page from request headers: Save-Data first, then device memory of 2 GB or less (either header name), then a 3G or slower connection, with header names case-insensitive and the `Vary` header a cache needs.
-2. **`createQualityGovernor`** — step a heavy feature's quality down after a run of janky frames and back up after a longer run of smooth ones, doubling the calm period needed after every drop so it does not oscillate.
+1. **`chooseVariant`**: choose the full or lite page from request headers: Save-Data first, then device memory of 2 GB or less (either header name), then a 3G or slower connection, with header names case-insensitive and the `Vary` header a cache needs.
+2. **`createQualityGovernor`**: step a heavy feature's quality down after a run of janky frames and back up after a longer run of smooth ones, doubling the calm period needed after every drop so it does not oscillate.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 83-adaptive-loading-and-device-tiers
@@ -99,7 +99,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — loading the rich parts only when they are wanted
-- Chapter 20 (web vitals) — measuring p75 by segment
-- Chapter 80 (prefetch, prerender and the back/forward cache) — turning speculation down on slow networks
-- [web.dev: Interaction to Next Paint](https://web.dev/articles/inp) — where heavy JavaScript on slow devices shows up
+- Chapter 17 (code splitting): loading the rich parts only when they are wanted
+- Chapter 20 (web vitals): measuring p75 by segment
+- Chapter 80 (prefetch, prerender and the back/forward cache): turning speculation down on slow networks
+- [web.dev: Interaction to Next Paint](https://web.dev/articles/inp): where heavy JavaScript on slow devices shows up

@@ -58,12 +58,12 @@ Cache-first gives instant, offline-capable loads for static assets but can serve
 
 ## How it's done in production
 
-- MDN [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) — scope, registration and the fetch event
-- MDN [Using Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers) — install, activate and cache management
-- web.dev [The service worker lifecycle](https://web.dev/articles/service-worker-lifecycle) — why a new version waits
-- web.dev [The Offline Cookbook](https://web.dev/articles/offline-cookbook) — the strategies this chapter models
-- Chrome for Developers [Workbox](https://developer.chrome.com/docs/workbox) — the production library for precaching and routing
-- MDN [`Cache`](https://developer.mozilla.org/en-US/docs/Web/API/Cache) — the storage API a worker reads and writes
+- MDN [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API): scope, registration and the fetch event
+- MDN [Using Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers): install, activate and cache management
+- web.dev [The service worker lifecycle](https://web.dev/articles/service-worker-lifecycle): why a new version waits
+- web.dev [The Offline Cookbook](https://web.dev/articles/offline-cookbook): the strategies this chapter models
+- Chrome for Developers [Workbox](https://developer.chrome.com/docs/workbox): the production library for precaching and routing
+- MDN [`Cache`](https://developer.mozilla.org/en-US/docs/Web/API/Cache): the storage API a worker reads and writes
 
 ## Interview angle
 
@@ -86,8 +86,8 @@ Cache-first gives instant, offline-capable loads for static assets but can serve
 
 ## Challenges
 
-1. **`createSwrCache`** — return the cached body immediately, and `revalidate(url, body)` updates it for the next navigation.
-2. **`createSmartSw`** — a worker that never serves `/api` cache-first, even when the URL was precached.
+1. **`createSwrCache`**: return the cached body immediately, and `revalidate(url, body)` updates it for the next navigation.
+2. **`createSmartSw`**: a worker that never serves `/api` cache-first, even when the URL was precached.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 32-service-worker-cache
@@ -97,7 +97,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers) — the layer underneath the service worker
-- Chapter 33 (offline sync and conflicts) — what to do with writes made offline
-- Chapter 17 (code splitting) — deciding what is worth precaching
-- Chapter 25 (client routing) — navigation requests versus asset requests
+- Chapter 06 (HTTP cache headers): the layer underneath the service worker
+- Chapter 33 (offline sync and conflicts): what to do with writes made offline
+- Chapter 17 (code splitting): deciding what is worth precaching
+- Chapter 25 (client routing): navigation requests versus asset requests

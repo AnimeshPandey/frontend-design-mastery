@@ -32,10 +32,10 @@ The first editor kept the whole graph in one piece of state and rendered every n
 
 ## The code
 
-- [`workflow`, `visibleNodes`, `FIT`](node-graph-editors-and-workflow-builders.ts) — a 2,000-node workflow and what is on screen
-- [`RENDERERS`, `frame`](node-graph-editors-and-workflow-builders.ts) — the cost of a first render and a drag frame
-- [`mistakes`, `CHECKS`, `caughtWhenConnecting`, `cycleCheck`](node-graph-editors-and-workflow-builders.ts) — connection mistakes and what catches them
-- [`grow`, `layered`, `placeNew`, `edgeCrossings`, `editing`](node-graph-editors-and-workflow-builders.ts) — three ways to lay out a growing workflow
+- [`workflow`, `visibleNodes`, `FIT`](node-graph-editors-and-workflow-builders.ts): a 2,000-node workflow and what is on screen
+- [`RENDERERS`, `frame`](node-graph-editors-and-workflow-builders.ts): the cost of a first render and a drag frame
+- [`mistakes`, `CHECKS`, `caughtWhenConnecting`, `cycleCheck`](node-graph-editors-and-workflow-builders.ts): connection mistakes and what catches them
+- [`grow`, `layered`, `placeNew`, `edgeCrossings`, `editing`](node-graph-editors-and-workflow-builders.ts): three ways to lay out a growing workflow
 
 ## Run it
 
@@ -85,12 +85,12 @@ Memoization only works if the data is shaped for it: each node needs its own sta
 
 ## How it's done in production
 
-- [React Flow: performance](https://reactflow.dev/learn/advanced-use/performance) — memoizing custom nodes, and not reading the nodes array inside them
-- [React Flow: the ReactFlow component](https://reactflow.dev/api-reference/react-flow) — `onlyRenderVisibleElements`, which renders only the nodes and edges in the viewport
-- [React Flow: layouting](https://reactflow.dev/learn/layouting/layouting) — dagre, d3-hierarchy, d3-force and elkjs compared
-- [Eclipse Layout Kernel: ELK Layered](https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html) — nodes in layers, reordered to minimise edge crossings
-- [Graphviz: a technique for drawing directed graphs](https://graphviz.org/documentation/TSE93.pdf) — the paper behind dot: ranking, ordering within ranks, then coordinates
-- [n8n: pin and mock data](https://docs.n8n.io/build/work-with-data/pin-and-mock-data) — building later steps against data from an earlier run
+- [React Flow: performance](https://reactflow.dev/learn/advanced-use/performance): memoizing custom nodes, and not reading the nodes array inside them
+- [React Flow: the ReactFlow component](https://reactflow.dev/api-reference/react-flow): `onlyRenderVisibleElements`, which renders only the nodes and edges in the viewport
+- [React Flow: layouting](https://reactflow.dev/learn/layouting/layouting): dagre, d3-hierarchy, d3-force and elkjs compared
+- [Eclipse Layout Kernel: ELK Layered](https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html): nodes in layers, reordered to minimise edge crossings
+- [Graphviz: a technique for drawing directed graphs](https://graphviz.org/documentation/TSE93.pdf): the paper behind dot: ranking, ordering within ranks, then coordinates
+- [n8n: pin and mock data](https://docs.n8n.io/build/work-with-data/pin-and-mock-data): building later steps against data from an earlier run
 
 ## Interview angle
 
@@ -114,8 +114,8 @@ Memoization only works if the data is shaped for it: each node needs its own sta
 
 ## Challenges
 
-1. **`validateGraph`** — check a workflow against its node types' ports. Report edges to an unknown node or port; type mismatches, where neither side is `any`; inputs with more than one edge unless declared `many`; required inputs with no edge; and every group of nodes that can reach each other, self-loops included. Edges with an unknown port are ignored for the other checks. Return unknown ports, mismatches, too-many, missing inputs, then cycles, each in input order.
-2. **`crossings`** — count crossings between neighbouring layers, then reduce them with the barycenter heuristic. Sweep down, ordering each layer by the average position of its neighbours in the layer above, then up, using the layer below. A node with no neighbours keeps its current position, and ties keep the current order. Keep the best ordering after each sweep; stop after a round with no improvement, or after 4 rounds. Never mutate the input.
+1. **`validateGraph`**: check a workflow against its node types' ports. Report edges to an unknown node or port; type mismatches, where neither side is `any`; inputs with more than one edge unless declared `many`; required inputs with no edge; and every group of nodes that can reach each other, self-loops included. Edges with an unknown port are ignored for the other checks. Return unknown ports, mismatches, too-many, missing inputs, then cycles, each in input order.
+2. **`crossings`**: count crossings between neighbouring layers, then reduce them with the barycenter heuristic. Sweep down, ordering each layer by the average position of its neighbours in the layer above, then up, using the layer below. A node with no neighbours keeps its current position, and ties keep the current order. Keep the best ordering after each sweep; stop after a round with no improvement, or after 4 rounds. Never mutate the input.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 103-node-graph-editors-and-workflow-builders
@@ -125,7 +125,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 16 (drag, drop and reorder) — pointer handling behind dragging nodes and edges
-- Chapter 59 (scene graph and canvas editor) — drawing large scenes on a canvas, and hit testing
-- Chapter 88 (AG-UI event protocol) — streaming an agent's edits to the editor
-- Chapter 98 (metadata-driven applications) — the same dependency graphs, for form rules
+- Chapter 16 (drag, drop and reorder): pointer handling behind dragging nodes and edges
+- Chapter 59 (scene graph and canvas editor): drawing large scenes on a canvas, and hit testing
+- Chapter 88 (AG-UI event protocol): streaming an agent's edits to the editor
+- Chapter 98 (metadata-driven applications): the same dependency graphs, for form rules

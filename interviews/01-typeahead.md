@@ -52,12 +52,12 @@ Data flow: keystroke, debounce, cache lookup, abort-aware fetch, generation chec
 
 ## Deep dives
 
-- [01 debounce and throttle](../01-debounce-throttle/) — the same 200 key events produce 200 raw calls, 1 call with a 300 ms debounce and 21 with a 100 ms throttle, so debounce is the right gate for a search box.
-- [08 abort, races and stale results](../08-abort-races-and-stale/) — after the race the view shows the latest query, 1 request was aborted and 0 remain in flight, which is why a slow early response cannot overwrite a newer one.
-- [13 typeahead](../13-typeahead/) — 6 keystrokes cost 1 request and 1 cache hit, so backspacing and retyping a prefix never hits the network.
-- [07 request waterfalls](../07-request-waterfalls/) — if suggest needed auth and config first, three 200 ms steps would cost 600 ms sequentially against 200 ms in parallel, so fetch the config in parallel with the first query.
-- [14 selection and focus](../14-selection-and-focus/) — a single tabIndex of 0 and aria-activedescendant of option-0 keep focus in the input while arrows move the active option.
-- [22 XSS and safe HTML](../22-xss-safe-html/) — the innerHTML path ran 1 sink execution against 0 for textContent, so highlights are returned as ranges and rendered as text nodes.
+- [01 debounce and throttle](../01-debounce-throttle/): the same 200 key events produce 200 raw calls, 1 call with a 300 ms debounce and 21 with a 100 ms throttle, so debounce is the right gate for a search box.
+- [08 abort, races and stale results](../08-abort-races-and-stale/): after the race the view shows the latest query, 1 request was aborted and 0 remain in flight, which is why a slow early response cannot overwrite a newer one.
+- [13 typeahead](../13-typeahead/): 6 keystrokes cost 1 request and 1 cache hit, so backspacing and retyping a prefix never hits the network.
+- [07 request waterfalls](../07-request-waterfalls/): if suggest needed auth and config first, three 200 ms steps would cost 600 ms sequentially against 200 ms in parallel, so fetch the config in parallel with the first query.
+- [14 selection and focus](../14-selection-and-focus/): a single tabIndex of 0 and aria-activedescendant of option-0 keep focus in the input while arrows move the active option.
+- [22 XSS and safe HTML](../22-xss-safe-html/): the innerHTML path ran 1 sink execution against 0 for textContent, so highlights are returned as ranges and rendered as text nodes.
 
 The design demo shows the failure and the fix side by side: with abort off, 4 stale paints reach the screen; with latest-wins, 0 do.
 

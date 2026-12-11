@@ -39,9 +39,9 @@ This is chapter 36's iframe isolation and chapter 71's plugin permissions applie
 
 ## The code
 
-- [`HANDLERS`, `GOALS`, `SHELLS`, `exposure`, `payloads`](desktop-shells-and-long-lived-clients.ts) — the IPC surface and what an injected script reaches
-- [`restartRates`, `UPDATES`, `updates`](desktop-shells-and-long-lived-clients.ts) — update policies and the API's support window
-- [`MEMORY`, `memory`](desktop-shells-and-long-lived-clients.ts) — memory in a renderer that runs for weeks
+- [`HANDLERS`, `GOALS`, `SHELLS`, `exposure`, `payloads`](desktop-shells-and-long-lived-clients.ts): the IPC surface and what an injected script reaches
+- [`restartRates`, `UPDATES`, `updates`](desktop-shells-and-long-lived-clients.ts): update policies and the API's support window
+- [`MEMORY`, `memory`](desktop-shells-and-long-lived-clients.ts): memory in a renderer that runs for weeks
 
 ## Run it
 
@@ -86,13 +86,13 @@ Narrow preload functions mean every new native feature needs a new channel, a ha
 
 ## How it's done in production
 
-- [Electron: security](https://www.electronjs.org/docs/latest/tutorial/security) — the checklist, including `openExternal` with untrusted content and validating the sender of every IPC message
-- [Electron: context isolation](https://www.electronjs.org/docs/latest/tutorial/context-isolation) — `contextBridge`, and why exposing `ipcRenderer.send` lets any website send arbitrary messages
-- [Electron: process model](https://www.electronjs.org/docs/latest/tutorial/process-model) — main, renderer and preload processes
-- [Electron: autoUpdater](https://www.electronjs.org/docs/latest/api/auto-updater) — Squirrel-based updates that install when the app restarts
-- [VS Code: migrating to process sandboxing](https://code.visualstudio.com/blogs/2022/11/28/vscode-sandbox) — moving Node.js out of every renderer
-- [Slack: rebuilding Slack on the desktop](https://slack.engineering/rebuilding-slack-on-the-desktop/) — from one Electron process per workspace to one for all
-- [Chrome: Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api) — pages frozen or discarded when resources are short
+- [Electron: security](https://www.electronjs.org/docs/latest/tutorial/security): the checklist, including `openExternal` with untrusted content and validating the sender of every IPC message
+- [Electron: context isolation](https://www.electronjs.org/docs/latest/tutorial/context-isolation): `contextBridge`, and why exposing `ipcRenderer.send` lets any website send arbitrary messages
+- [Electron: process model](https://www.electronjs.org/docs/latest/tutorial/process-model): main, renderer and preload processes
+- [Electron: autoUpdater](https://www.electronjs.org/docs/latest/api/auto-updater): Squirrel-based updates that install when the app restarts
+- [VS Code: migrating to process sandboxing](https://code.visualstudio.com/blogs/2022/11/28/vscode-sandbox): moving Node.js out of every renderer
+- [Slack: rebuilding Slack on the desktop](https://slack.engineering/rebuilding-slack-on-the-desktop/): from one Electron process per workspace to one for all
+- [Chrome: Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api): pages frozen or discarded when resources are short
 
 ## Interview angle
 
@@ -116,8 +116,8 @@ Narrow preload functions mean every new native feature needs a new channel, a ha
 
 ## Challenges
 
-1. **`ipcAudit`** — audit an app's settings, preload exposures and handlers. Report `node-integration`, `no-context-isolation` and `raw-ipc` (critical), `no-sandbox` (high), and `unknown-channel` (low) for an exposed function with no handler. The script can reach every handler if Node.js is in the page, isolation is off or raw IPC is exposed; otherwise only the exposed channels. For each reachable handler that is not `ui`, report `unvalidated-args` (high) and `unchecked-sender` (medium). The risk is the worst severity found, or `none`.
-2. **`supportWindow`** — given how many installs run each version, return the newest versions that together cover at least the target share, the oldest of them, and the share covered. Sort by semantic version: a pre-release such as `2.0.0-rc.1` comes before `2.0.0`, and numeric parts compare as numbers. Ignore versions with no installs.
+1. **`ipcAudit`**: audit an app's settings, preload exposures and handlers. Report `node-integration`, `no-context-isolation` and `raw-ipc` (critical), `no-sandbox` (high), and `unknown-channel` (low) for an exposed function with no handler. The script can reach every handler if Node.js is in the page, isolation is off or raw IPC is exposed; otherwise only the exposed channels. For each reachable handler that is not `ui`, report `unvalidated-args` (high) and `unchecked-sender` (medium). The risk is the worst severity found, or `none`.
+2. **`supportWindow`**: given how many installs run each version, return the newest versions that together cover at least the target share, the oldest of them, and the share covered. Sort by semantic version: a pre-release such as `2.0.0-rc.1` comes before `2.0.0`, and numeric parts compare as numbers. Ignore versions with no installs.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 104-desktop-shells-and-long-lived-clients
@@ -127,7 +127,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation) — the same boundary between trusted and untrusted code, in the browser
-- Chapter 49 (deployment skew and versioning) — keeping old clients working against a new API
-- Chapter 71 (plugin and extension architecture) — permissions for code you did not write
-- Chapter 19 (memory leaks) — finding the leaks that a reload only hides
+- Chapter 36 (iframe isolation): the same boundary between trusted and untrusted code, in the browser
+- Chapter 49 (deployment skew and versioning): keeping old clients working against a new API
+- Chapter 71 (plugin and extension architecture): permissions for code you did not write
+- Chapter 19 (memory leaks): finding the leaks that a reload only hides

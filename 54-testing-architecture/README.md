@@ -55,12 +55,12 @@ Retries make flaky failures invisible to the merge gate, so the flakiness must b
 
 ## How it's done in production
 
-- Google Testing Blog, [Flaky tests at Google and how we mitigate them](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html) — flake rates at scale, retries and quarantine
-- Martin Fowler, [Eradicating non-determinism in tests](https://martinfowler.com/articles/nonDeterminism.html) — causes of flakiness and why quarantine needs a time limit
-- Playwright, [Retries](https://playwright.dev/docs/test-retries) and [Sharding](https://playwright.dev/docs/test-sharding) — tests that pass on retry are reported as flaky
-- Vitest, [Improving performance](https://vitest.dev/guide/improving-performance) — sharding and isolation settings
-- Ham Vocke (martinfowler.com), [The practical test pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) — how many tests of each kind
-- Wikipedia, [Longest-processing-time-first scheduling](https://en.wikipedia.org/wiki/Longest-processing-time-first_scheduling) — the 4/3 bound behind the first challenge
+- Google Testing Blog, [Flaky tests at Google and how we mitigate them](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html): flake rates at scale, retries and quarantine
+- Martin Fowler, [Eradicating non-determinism in tests](https://martinfowler.com/articles/nonDeterminism.html): causes of flakiness and why quarantine needs a time limit
+- Playwright, [Retries](https://playwright.dev/docs/test-retries) and [Sharding](https://playwright.dev/docs/test-sharding): tests that pass on retry are reported as flaky
+- Vitest, [Improving performance](https://vitest.dev/guide/improving-performance): sharding and isolation settings
+- Ham Vocke (martinfowler.com), [The practical test pyramid](https://martinfowler.com/articles/practical-test-pyramid.html): how many tests of each kind
+- Wikipedia, [Longest-processing-time-first scheduling](https://en.wikipedia.org/wiki/Longest-processing-time-first_scheduling): the 4/3 bound behind the first challenge
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ Retries make flaky failures invisible to the merge gate, so the flakiness must b
 
 ## Challenges
 
-1. **`lpt`** — longest-processing-time sharding: sort tests by duration, longest first, give each to the least-loaded worker, and return each worker's test indices. Its slowest worker is within 4/3 of the best possible.
-2. **`createQuarantine`** — on an injected clock, quarantine a test after `threshold` flakes within `windowMs`, release it after `expiresMs`, report which quarantines have expired, and filter failures down to the ones that block.
+1. **`lpt`**: longest-processing-time sharding: sort tests by duration, longest first, give each to the least-loaded worker, and return each worker's test indices. Its slowest worker is within 4/3 of the best possible.
+2. **`createQuarantine`**: on an injected clock, quarantine a test after `threshold` flakes within `windowMs`, release it after `expiresMs`, report which quarantines have expired, and filter failures down to the ones that block.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 54-testing-architecture
@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo) — a design whose rules make natural property tests
-- Chapter 51 (experimentation and metrics) — the same "many chances to be fooled" arithmetic
-- Chapter 55 (performance regression and budgets) — telling real regressions from noise
-- GitHub Docs, [Running variations of jobs in a workflow](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow) — matrix jobs for shards
+- Chapter 15 (undo and redo): a design whose rules make natural property tests
+- Chapter 51 (experimentation and metrics): the same "many chances to be fooled" arithmetic
+- Chapter 55 (performance regression and budgets): telling real regressions from noise
+- GitHub Docs, [Running variations of jobs in a workflow](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow): matrix jobs for shards

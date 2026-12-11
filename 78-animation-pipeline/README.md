@@ -16,9 +16,9 @@ FLIP (First, Last, Invert, Play) is how a layout change becomes a compositor ani
 
 ## The code
 
-- [`COST`, `frameCost`, `animate`](animation-pipeline.ts) — per-frame cost by technique and dropped frames with long tasks
-- [`flip`, `applyTopLeft`](animation-pipeline.ts) — the FLIP inverse transform for a top-left origin
-- [`springEuler`, `springSubstepped`](animation-pipeline.ts) — spring integration with variable frame times
+- [`COST`, `frameCost`, `animate`](animation-pipeline.ts): per-frame cost by technique and dropped frames with long tasks
+- [`flip`, `applyTopLeft`](animation-pipeline.ts): the FLIP inverse transform for a top-left origin
+- [`springEuler`, `springSubstepped`](animation-pipeline.ts): spring integration with variable frame times
 
 ## Run it
 
@@ -61,12 +61,12 @@ Compositor animations are limited to `transform`, `opacity` and a few filters, a
 
 ## How it's done in production
 
-- [web.dev: rendering performance](https://web.dev/articles/rendering-performance) and [compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count) — the pixel pipeline and which properties skip layout and paint
-- [web.dev: high-performance CSS animations](https://web.dev/articles/animations-guide) — `transform` and `opacity`, and how to check in DevTools
-- [MDN: Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) and [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change) — compositor animations from script and layer hints
-- [Paul Lewis: FLIP your animations](https://aerotwist.com/blog/flip-your-animations/) — the original write-up of the technique
-- [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) — FLIP for whole page states, built into the browser
-- [Glenn Fiedler: fix your timestep](https://gafferongames.com/post/fix_your_timestep/) and [Ryan Juckett: damped springs](https://www.ryanjuckett.com/damped-springs/) — stable physics with variable frame times
+- [web.dev: rendering performance](https://web.dev/articles/rendering-performance) and [compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count): the pixel pipeline and which properties skip layout and paint
+- [web.dev: high-performance CSS animations](https://web.dev/articles/animations-guide): `transform` and `opacity`, and how to check in DevTools
+- [MDN: Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) and [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change): compositor animations from script and layer hints
+- [Paul Lewis: FLIP your animations](https://aerotwist.com/blog/flip-your-animations/): the original write-up of the technique
+- [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API): FLIP for whole page states, built into the browser
+- [Glenn Fiedler: fix your timestep](https://gafferongames.com/post/fix_your_timestep/) and [Ryan Juckett: damped springs](https://www.ryanjuckett.com/damped-springs/): stable physics with variable frame times
 
 ## Interview angle
 
@@ -89,8 +89,8 @@ Compositor animations are limited to `transform`, `opacity` and a few filters, a
 
 ## Challenges
 
-1. **`flipTransform`** — the FLIP inverse for any `transform-origin`: the translate and scale that map the last box onto the first, with scale 1 when the last box has zero size.
-2. **`springStep`** — advance a damped spring by any time step exactly, using the closed-form solution for under-, critically and over-damped springs, so one 500 ms step equals 500 steps of 1 ms.
+1. **`flipTransform`**: the FLIP inverse for any `transform-origin`: the translate and scale that map the last box onto the first, with scale 1 when the last box has zero size.
+2. **`springStep`**: advance a damped spring by any time step exactly, using the closed-form solution for under-, critically and over-damped springs, so one 500 ms step equals 500 steps of 1 ms.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 78-animation-pipeline
@@ -100,7 +100,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 04 (layout thrashing) — batching reads and writes, which FLIP depends on
-- Chapter 05 (long tasks and yield) — why main-thread animation stutters while the page works
-- Chapter 11 (virtualized list) — animating only what is on screen
-- [Chrome: hardware-accelerated animations](https://developer.chrome.com/blog/hardware-accelerated-animations) — which animations Chromium moves off the main thread
+- Chapter 04 (layout thrashing): batching reads and writes, which FLIP depends on
+- Chapter 05 (long tasks and yield): why main-thread animation stutters while the page works
+- Chapter 11 (virtualized list): animating only what is on screen
+- [Chrome: hardware-accelerated animations](https://developer.chrome.com/blog/hardware-accelerated-animations): which animations Chromium moves off the main thread

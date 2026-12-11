@@ -57,11 +57,11 @@ ICU message syntax is the widely supported standard, so translators and tools un
 
 ## How it's done in production
 
-- ICU [Formatting messages](https://unicode-org.github.io/icu/userguide/format_parse/messages/) — the plural and select syntax this chapter models
-- FormatJS [`intl-messageformat`](https://formatjs.github.io/docs/intl-messageformat/) — an ICU formatter for JavaScript
-- MDN [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) — the platform's plural category selector
-- CLDR [Plural rules](https://cldr.unicode.org/index/cldr-spec/plural-rules) — where the one, few and many categories are defined
-- [Project Fluent](https://projectfluent.org/) — the alternative message format with richer grammar
+- ICU [Formatting messages](https://unicode-org.github.io/icu/userguide/format_parse/messages/): the plural and select syntax this chapter models
+- FormatJS [`intl-messageformat`](https://formatjs.github.io/docs/intl-messageformat/): an ICU formatter for JavaScript
+- MDN [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules): the platform's plural category selector
+- CLDR [Plural rules](https://cldr.unicode.org/index/cldr-spec/plural-rules): where the one, few and many categories are defined
+- [Project Fluent](https://projectfluent.org/): the alternative message format with richer grammar
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ ICU message syntax is the widely supported standard, so translators and tools un
 
 ## Challenges
 
-1. **`formatIcu`** — format nested `select` and `plural` messages, such as a gender choice wrapping a count.
-2. **`pseudoLocalize`** — pad and bracket a string to expose hard-coded text and overflow.
+1. **`formatIcu`**: format nested `select` and `plural` messages, such as a gender choice wrapping a count.
+2. **`pseudoLocalize`**: pad and bracket a string to expose hard-coded text and overflow.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 34-icu-messages
@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 (XSS and safe HTML) — why interpolation is a sink
-- Chapter 35 (RTL and reflow layout) — mirrored layout and font swaps per locale
-- Chapter 17 (code splitting) — lazy-loading catalogs per locale
-- Chapter 18 (images and CLS) — text expansion that shifts layout
+- Chapter 22 (XSS and safe HTML): why interpolation is a sink
+- Chapter 35 (RTL and reflow layout): mirrored layout and font swaps per locale
+- Chapter 17 (code splitting): lazy-loading catalogs per locale
+- Chapter 18 (images and CLS): text expansion that shifts layout

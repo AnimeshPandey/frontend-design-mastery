@@ -4,7 +4,7 @@
 
 ## The problem
 
-An experiment compares two groups and asks whether the difference is bigger than chance. Two habits quietly break that answer. The first is peeking: checking the dashboard every day and stopping as soon as the result looks significant. In the demo, 10,000 A/A tests, where both arms get exactly the same experience, report a significant difference 4.9% of the time with one look at the end, which is what α = 0.05 promises, and 19.5% of the time when the test is checked 10 times and stopped at the first significant look. The second is a broken split: if 10,000 users meant to split 50/50 arrive as 52/48, something in assignment or logging is dropping users from one arm, and any result from that experiment is suspect. That split is z = 4.00, far past chance.
+An experiment compares two groups and asks whether the difference is bigger than chance. Two common habits make that answer wrong without anyone noticing. The first is peeking: checking the dashboard every day and stopping as soon as the result looks significant. In the demo, 10,000 A/A tests, where both arms get exactly the same experience, report a significant difference 4.9% of the time with one look at the end, which is what α = 0.05 promises, and 19.5% of the time when the test is checked 10 times and stopped at the first significant look. The second is a broken split: if 10,000 users meant to split 50/50 arrive as 52/48, something in assignment or logging is dropping users from one arm, and any result from that experiment is suspect. That split is z = 4.00, far past chance.
 
 ## How it works
 
@@ -57,10 +57,10 @@ A fixed-horizon test, analysed once at a sample size chosen in advance, keeps th
 
 ## How it's done in production
 
-- Evan Miller, [How not to run an A/B test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html) — how repeated significance testing inflates false positives
-- Dmitriev, Gupta, Kim and Vaz (Microsoft), [A dirty dozen: twelve common metric interpretation pitfalls](https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf) — sample ratio mismatch and other traps, from a large experimentation platform
-- Statsig, [Sequential testing](https://docs.statsig.com/experiments-plus/sequential-testing) — adjusting significance so results can be checked early
-- NIST/SEMATECH e-Handbook, [Chi-square goodness-of-fit test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm) — the test behind a multi-arm sample ratio check
+- Evan Miller, [How not to run an A/B test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html): how repeated significance testing inflates false positives
+- Dmitriev, Gupta, Kim and Vaz (Microsoft), [A dirty dozen: twelve common metric interpretation pitfalls](https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf): sample ratio mismatch and other traps, from a large experimentation platform
+- Statsig, [Sequential testing](https://docs.statsig.com/experiments-plus/sequential-testing): adjusting significance so results can be checked early
+- NIST/SEMATECH e-Handbook, [Chi-square goodness-of-fit test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm): the test behind a multi-arm sample ratio check
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ A fixed-horizon test, analysed once at a sample size chosen in advance, keeps th
 
 ## Challenges
 
-1. **`srmChiSquare`** — a chi-square sample ratio check for any number of arms: return the statistic, the degrees of freedom and whether it exceeds the critical value for p < 0.001.
-2. **`obrienFleming`** and **`firstCrossing`** — compute O'Brien-Fleming boundaries for K looks from the final critical value, and return the first look whose |z| crosses its boundary, so that peeking 10 times keeps A/A false positives near 5%.
+1. **`srmChiSquare`**: a chi-square sample ratio check for any number of arms: return the statistic, the degrees of freedom and whether it exceeds the critical value for p < 0.001.
+2. **`obrienFleming`** and **`firstCrossing`**: compute O'Brien-Fleming boundaries for K looks from the final critical value, and return the first look whose |z| crosses its boundary, so that peeking 10 times keeps A/A false positives near 5%.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 51-experimentation-and-metrics
@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 50 (feature flags and rollouts) — bucketing and exposure logging that experiments depend on
-- Chapter 52 (frontend observability) — collecting the events experiments are measured with
-- Chapter 55 (performance regression and budgets) — the same noise problem for performance numbers
-- Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments* (Cambridge University Press, 2020) — the standard reference on running experiments at scale
+- Chapter 50 (feature flags and rollouts): bucketing and exposure logging that experiments depend on
+- Chapter 52 (frontend observability): collecting the events experiments are measured with
+- Chapter 55 (performance regression and budgets): the same noise problem for performance numbers
+- Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments* (Cambridge University Press, 2020): the standard reference on running experiments at scale

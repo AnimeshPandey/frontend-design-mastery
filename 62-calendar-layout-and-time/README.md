@@ -53,17 +53,17 @@ RESULT: 200 events: greedy packing uses 33 columns, exactly the maximum overlap 
 
 Store a recurring event as a rule in local time with an IANA zone name (RFC 5545's `DTSTART;TZID=` plus `RRULE`), and expand it when reading; store single events as UTC instants plus the zone they were created in, so they can be shown correctly and edited in their own terms. Expanding rules on read costs work for every view and needs an upper bound for rules without an end; materializing occurrences on write is cheaper to query but must be redone when the rule or the zone rules change. Time zone rules do change: countries move their clocks with a few weeks' notice, so take them from the platform's IANA database (`Intl`, and `Temporal` where available) rather than hand-written rules like this chapter's. All-day events are dates, not instants: a holiday on 10 March is on 10 March in every zone (the second challenge). Greedy column packing is optimal for column count but can still leave gaps; production calendars also let an event expand into free columns to its right, which makes widths uneven but uses the space.
 
-**Model limits:** two hand-written zones with current rules only, no historical rule changes, no leap seconds, and years before 100 are not handled because `Date.UTC` maps 0–99 to 1900–1999. The layout gives every event in a cluster the same width and ignores minimum heights for short events. Only daily recurrence is in the chapter; the RRULE subset is the first challenge.
+**Model limits:** two hand-written zones with current rules only, no historical rule changes, no leap seconds, and years before 100 are not handled because `Date.UTC` maps 0-99 to 1900-1999. The layout gives every event in a cluster the same width and ignores minimum heights for short events. Only daily recurrence is in the chapter; the RRULE subset is the first challenge.
 
 ## How it's done in production
 
-- [RFC 5545: iCalendar](https://www.rfc-editor.org/rfc/rfc5545) — `DTSTART`, `RRULE`, `EXDATE`, `RECURRENCE-ID`, all-day `DATE` values and the rules for skipped and repeated local times
-- [IANA time zone database](https://www.iana.org/time-zones) — the zone rules every platform ships, and how often they change
-- [MDN: Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) — formatting an instant in any IANA zone
-- [Temporal documentation](https://tc39.es/proposal-temporal/docs/) and [MDN: Temporal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal) — `ZonedDateTime`, `PlainDate` and disambiguation of wall times
-- [RFC 9557](https://datatracker.ietf.org/doc/html/rfc9557) — timestamps that carry their zone name, such as `2026-03-02T10:00-05:00[America/New_York]`
-- Howard Hinnant, [chrono-compatible low-level date algorithms](https://howardhinnant.github.io/date_algorithms.html) — the civil date conversion used here
-- [Google Calendar API: events and calendars](https://developers.google.com/calendar/api/concepts/events-calendars) and [Microsoft Graph: patternedRecurrence](https://learn.microsoft.com/en-us/graph/api/resources/patternedrecurrence) — how two large calendar APIs store recurrence and zones
+- [RFC 5545: iCalendar](https://www.rfc-editor.org/rfc/rfc5545): `DTSTART`, `RRULE`, `EXDATE`, `RECURRENCE-ID`, all-day `DATE` values and the rules for skipped and repeated local times
+- [IANA time zone database](https://www.iana.org/time-zones): the zone rules every platform ships, and how often they change
+- [MDN: Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat): formatting an instant in any IANA zone
+- [Temporal documentation](https://tc39.es/proposal-temporal/docs/) and [MDN: Temporal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal): `ZonedDateTime`, `PlainDate` and disambiguation of wall times
+- [RFC 9557](https://datatracker.ietf.org/doc/html/rfc9557): timestamps that carry their zone name, such as `2026-03-02T10:00-05:00[America/New_York]`
+- Howard Hinnant, [chrono-compatible low-level date algorithms](https://howardhinnant.github.io/date_algorithms.html): the civil date conversion used here
+- [Google Calendar API: events and calendars](https://developers.google.com/calendar/api/concepts/events-calendars) and [Microsoft Graph: patternedRecurrence](https://learn.microsoft.com/en-us/graph/api/resources/patternedrecurrence): how two large calendar APIs store recurrence and zones
 
 ## Interview angle
 
@@ -87,8 +87,8 @@ Store a recurring event as a rule in local time with an IANA zone name (RFC 5545
 
 ## Challenges
 
-1. **`expandRule`** — expand an RRULE subset in local time: `DAILY` and `WEEKLY` with `interval`, `byDay` (0 is Sunday, weeks start on Monday), `count` or `until`, then remove `exdates` and move instances listed in `moved`. As in RFC 5545, `count` limits generated instances before exceptions remove any.
-2. **`daysOccupied`** — list the local dates an event appears on for a viewer's zone: all-day events stay on their dates everywhere, timed events land on the viewer's local dates with an exclusive end, so an event ending at midnight does not spill into the next day.
+1. **`expandRule`**: expand an RRULE subset in local time: `DAILY` and `WEEKLY` with `interval`, `byDay` (0 is Sunday, weeks start on Monday), `count` or `until`, then remove `exdates` and move instances listed in `moved`. As in RFC 5545, `count` limits generated instances before exceptions remove any.
+2. **`daysOccupied`**: list the local dates an event appears on for a viewer's zone: all-day events stay on their dates everywhere, timed events land on the viewer's local dates with an exclusive end, so an event ending at midnight does not spill into the next day.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 62-calendar-layout-and-time
@@ -98,7 +98,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 11 (virtualized list) — rendering long agenda views
-- Chapter 34 (ICU messages) — formatting dates and times for each locale
-- Chapter 61 (time-series downsampling) — another view where time is the main axis
-- [RFC 5545, section 3.3.10](https://www.rfc-editor.org/rfc/rfc5545) — the full recurrence rule grammar
+- Chapter 11 (virtualized list): rendering long agenda views
+- Chapter 34 (ICU messages): formatting dates and times for each locale
+- Chapter 61 (time-series downsampling): another view where time is the main axis
+- [RFC 5545, section 3.3.10](https://www.rfc-editor.org/rfc/rfc5545): the full recurrence rule grammar

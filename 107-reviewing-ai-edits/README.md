@@ -41,9 +41,9 @@ The editor has to keep the version the model read. Without it, "what changed sin
 
 ## The code
 
-- [`aiEdits`, `APPLY`, `apply`, `applying`](reviewing-ai-edits.ts) — applying an edit while the person keeps typing
-- [`FORMATS`, `format`](reviewing-ai-edits.ts) — what the model writes, how long it takes and how often it fails
-- [`changes`, `REVIEW`, `review`](reviewing-ai-edits.ts) — reviewing a change whole or hunk by hunk
+- [`aiEdits`, `APPLY`, `apply`, `applying`](reviewing-ai-edits.ts): applying an edit while the person keeps typing
+- [`FORMATS`, `format`](reviewing-ai-edits.ts): what the model writes, how long it takes and how often it fails
+- [`changes`, `REVIEW`, `review`](reviewing-ai-edits.ts): reviewing a change whole or hunk by hunk
 
 ## Run it
 
@@ -88,13 +88,13 @@ A three-way merge needs the editor to keep the version each request started from
 
 ## How it's done in production
 
-- [Cursor: editing files at 1,000 tokens a second](https://cursor.com/blog/instant-apply) — full-file rewrites with speculative edits, and why diffs and line numbers are hard for models
-- [Aider: edit formats](https://aider.chat/docs/more/edit-formats.html) — whole files, search and replace blocks, unified diffs, and an architect model that plans while an editor model writes
-- [Aider: unified diffs](https://aider.chat/docs/unified-diffs.html) — fewer lazy edits, and hunks applied without line numbers
-- [Anthropic: text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool) — replacing an exact string that must appear exactly once
-- [VS Code: review AI-generated code edits](https://code.visualstudio.com/docs/copilot/chat/review-code-edits) — keeping or undoing each change
-- [git merge-file](https://git-scm.com/docs/git-merge-file) and [a formal investigation of diff3](https://www.cis.upenn.edu/~bcpierce/papers/diff3-short.pdf) — three-way merge, and where it surprises
-- [Myers: an O(ND) difference algorithm](http://www.xmailserver.org/diff2.pdf) — the diff behind most tools
+- [Cursor: editing files at 1,000 tokens a second](https://cursor.com/blog/instant-apply): full-file rewrites with speculative edits, and why diffs and line numbers are hard for models
+- [Aider: edit formats](https://aider.chat/docs/more/edit-formats.html): whole files, search and replace blocks, unified diffs, and an architect model that plans while an editor model writes
+- [Aider: unified diffs](https://aider.chat/docs/unified-diffs.html): fewer lazy edits, and hunks applied without line numbers
+- [Anthropic: text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool): replacing an exact string that must appear exactly once
+- [VS Code: review AI-generated code edits](https://code.visualstudio.com/docs/copilot/chat/review-code-edits): keeping or undoing each change
+- [git merge-file](https://git-scm.com/docs/git-merge-file) and [a formal investigation of diff3](https://www.cis.upenn.edu/~bcpierce/papers/diff3-short.pdf): three-way merge, and where it surprises
+- [Myers: an O(ND) difference algorithm](http://www.xmailserver.org/diff2.pdf): the diff behind most tools
 
 ## Interview angle
 
@@ -118,8 +118,8 @@ A three-way merge needs the editor to keep the version each request started from
 
 ## Challenges
 
-1. **`diffHunks`** — compute a minimal line diff from the old lines to the new ones, as hunks of `{ at, remove, insert }` in the old lines' positions. Patching the old lines from the last hunk to the first must give the new lines, the total of removed and inserted lines must be the fewest possible, and consecutive changes form one hunk, so hunks are separated by at least one unchanged line.
-2. **`merge3`** — merge `mine` and `theirs`, both edited from `base`. Hunks from the two sides overlap when their base ranges intersect or start at the same line, and hunks that overlap, directly or through another hunk, form one region. A region changed by one side takes that side's lines; changed the same way by both, those lines once; otherwise it is a conflict, written as `<<<<<<< mine`, mine's lines, `=======`, theirs' lines, `>>>>>>> theirs`. Return the lines and the number of conflicts.
+1. **`diffHunks`**: compute a minimal line diff from the old lines to the new ones, as hunks of `{ at, remove, insert }` in the old lines' positions. Patching the old lines from the last hunk to the first must give the new lines, the total of removed and inserted lines must be the fewest possible, and consecutive changes form one hunk, so hunks are separated by at least one unchanged line.
+2. **`merge3`**: merge `mine` and `theirs`, both edited from `base`. Hunks from the two sides overlap when their base ranges intersect or start at the same line, and hunks that overlap, directly or through another hunk, form one region. A region changed by one side takes that side's lines; changed the same way by both, those lines once; otherwise it is a conflict, written as `<<<<<<< mine`, mine's lines, `=======`, theirs' lines, `>>>>>>> theirs`. Return the lines and the number of conflicts.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 107-reviewing-ai-edits
@@ -129,7 +129,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 57 (CRDT and OT basics) — merging edits without a central merge step
-- Chapter 58 (the rich text document model) — positions, transactions and steps in an editor
-- Chapter 15 (undo and redo) — making an accepted edit one step
-- [Neil Fraser: diff strategies](https://neil.fraser.name/writing/diff/) — speedups and clean-ups that make diffs readable
+- Chapter 57 (CRDT and OT basics): merging edits without a central merge step
+- Chapter 58 (the rich text document model): positions, transactions and steps in an editor
+- Chapter 15 (undo and redo): making an accepted edit one step
+- [Neil Fraser: diff strategies](https://neil.fraser.name/writing/diff/): speedups and clean-ups that make diffs readable

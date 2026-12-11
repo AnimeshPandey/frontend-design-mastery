@@ -6,7 +6,7 @@
 
 ## The problem
 
-A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHeight)` inside a loop over hundreds of nodes. Each geometry read after a write forces the browser to **recompute layout synchronously**. That is layout thrashing — main-thread time scales with N instead of 1.
+A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHeight)` inside a loop over hundreds of nodes. Each geometry read after a write forces the browser to **recompute layout synchronously**. That is layout thrashing: main-thread time grows with N instead of staying flat.
 
 ## How it works
 
@@ -14,16 +14,16 @@ A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHe
 
 `LayoutModel` tracks dirty state:
 
-- **write** — mutates style/DOM, marks dirty (no layout yet)
-- **read** — if dirty, increments `layouts` and clears dirty (forced sync layout)
-- **batched** — all writes, then all reads → one layout on the first read
-- **interleaved** — write→read each iteration → N layouts
+- **write**: mutates style/DOM, marks dirty (no layout yet)
+- **read**: if dirty, increments `layouts` and clears dirty (forced sync layout)
+- **batched**: all writes, then all reads → one layout on the first read
+- **interleaved**: write→read each iteration → N layouts
 
 On long pages, CSS containment (`contain: layout paint`) and `content-visibility: auto` stop a change from spreading past its container and skip rendering work for off-screen sections.
 
 ## The code
 
-- [`LayoutModel`](layout-thrashing.ts) — `read` / `write` / `forceLayout` / `stats`
+- [`LayoutModel`](layout-thrashing.ts): `read` / `write` / `forceLayout` / `stats`
 - [`interleavedReadWrite`](layout-thrashing.ts) / [`batchedReadWrite`](layout-thrashing.ts)
 
 ## Run it
@@ -69,9 +69,9 @@ RESULT: interleaved 500 layouts; batched 1 layout.
 - Paul Irish on [layout thrashing](https://gist.github.com/paulirish/5d52fb081b3570c81e3a)
 - Prefer `transform` / `opacity` for animations; `ResizeObserver` over polling
 - React does **not** automatically prevent thrashing in your effects
-- web.dev [Avoid large, complex layouts and layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing) — the canonical write-up
-- MDN [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) — measure without polling geometry
-- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/contain) — fence a subtree so layout stays local
+- web.dev [Avoid large, complex layouts and layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing): the canonical write-up
+- MDN [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver): measure without polling geometry
+- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/contain): fence a subtree so layout stays local
 
 ## Interview angle
 
@@ -93,8 +93,8 @@ RESULT: interleaved 500 layouts; batched 1 layout.
 
 ## Challenges
 
-1. **`BatchedLayoutScheduler`** — coalesce writes before a flush read.
-2. **`detectThrash`** — flag interleaved read/write sequences.
+1. **`BatchedLayoutScheduler`**: coalesce writes before a flush read.
+2. **`detectThrash`**: flag interleaved read/write sequences.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 04-layout-thrashing
@@ -106,4 +106,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 - Firefox / Chrome layout logging
 - Chapter 11 virtualization reduces DOM size (less layout work)
-- Chapter 05 long tasks — thrashing often shows up as long tasks
+- Chapter 05 long tasks: thrashing often shows up as long tasks

@@ -16,9 +16,9 @@ A shop page loads ten scripts: three it needs to work and seven optional ones fo
 
 ## The code
 
-- [`SCRIPTS`, `choose`, `campaign`](privacy-and-consent-architecture.ts) — the scripts, their cookies and visitors' choices
-- [`visit`](privacy-and-consent-architecture.ts) — what runs before and after the choice under three loading policies
-- [`FRAMES`, `frames`](privacy-and-consent-architecture.ts) — how cross-origin embeds learn the choice
+- [`SCRIPTS`, `choose`, `campaign`](privacy-and-consent-architecture.ts): the scripts, their cookies and visitors' choices
+- [`visit`](privacy-and-consent-architecture.ts): what runs before and after the choice under three loading policies
+- [`FRAMES`, `frames`](privacy-and-consent-architecture.ts): how cross-origin embeds learn the choice
 
 ## Run it
 
@@ -56,12 +56,12 @@ A default-deny loader means analytics see only consenting visitors, so dashboard
 
 ## How it's done in production
 
-- [EDPB guidelines 05/2020 on consent](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en) — what valid consent requires in the EU, including that refusing must be as easy as accepting
-- [Global Privacy Control](https://globalprivacycontrol.org/) and [MDN: `navigator.globalPrivacyControl`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl) — a browser signal that opts out of sale and sharing
-- [IAB Europe Transparency and Consent Framework](https://iabeurope.eu/transparency-consent-framework/) — how ad tech passes consent between vendors and frames
-- [Google tag platform: consent](https://developers.google.com/tag-platform/security/guides/consent) — consent states that tags read before setting cookies
-- [MDN: third-party cookies](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies), [Storage Access API](https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API) and [CHIPS](https://developer.chrome.com/docs/privacy-sandbox/chips/) — what embedded frames can store as browsers restrict cross-site cookies
-- [WebKit tracking prevention](https://webkit.org/tracking-prevention/) — cookie lifetime caps and storage partitioning in Safari
+- [EDPB guidelines 05/2020 on consent](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en): what valid consent requires in the EU, including that refusing must be as easy as accepting
+- [Global Privacy Control](https://globalprivacycontrol.org/) and [MDN: `navigator.globalPrivacyControl`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl): a browser signal that opts out of sale and sharing
+- [IAB Europe Transparency and Consent Framework](https://iabeurope.eu/transparency-consent-framework/): how ad tech passes consent between vendors and frames
+- [Google tag platform: consent](https://developers.google.com/tag-platform/security/guides/consent): consent states that tags read before setting cookies
+- [MDN: third-party cookies](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies), [Storage Access API](https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API) and [CHIPS](https://developer.chrome.com/docs/privacy-sandbox/chips/): what embedded frames can store as browsers restrict cross-site cookies
+- [WebKit tracking prevention](https://webkit.org/tracking-prevention/): cookie lifetime caps and storage partitioning in Safari
 
 ## Interview angle
 
@@ -85,8 +85,8 @@ A default-deny loader means analytics see only consenting visitors, so dashboard
 
 ## Challenges
 
-1. **`createConsentLoader`** — load necessary scripts at once and each optional script only when its category is granted, never twice; treat marketing as refused under Global Privacy Control; on withdrawal, return the cookies to delete and whether a reload is needed.
-2. **`auditStorage`** — compare the cookies on a page with the declared categories, the lifetime limits and the consent given, and report undeclared cookies, cookies set without consent and lifetimes over the limit.
+1. **`createConsentLoader`**: load necessary scripts at once and each optional script only when its category is granted, never twice; treat marketing as refused under Global Privacy Control; on withdrawal, return the cookies to delete and whether a reload is needed.
+2. **`auditStorage`**: compare the cookies on a page with the declared categories, the lifetime limits and the consent given, and report undeclared cookies, cookies set without consent and lifetimes over the limit.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 76-privacy-and-consent-architecture
@@ -96,7 +96,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 74 (supply chain and third-party scripts) — the same third parties, seen as code you run
-- Chapter 36 (iframe isolation) — the frame boundary that consent has to cross
-- Chapter 52 (front-end observability) — telemetry that keeps working without personal identifiers
-- [MDN: `Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) — `Max-Age`, `Expires` and the attributes an audit checks
+- Chapter 74 (supply chain and third-party scripts): the same third parties, seen as code you run
+- Chapter 36 (iframe isolation): the frame boundary that consent has to cross
+- Chapter 52 (front-end observability): telemetry that keeps working without personal identifiers
+- [MDN: `Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie): `Max-Age`, `Expires` and the attributes an audit checks

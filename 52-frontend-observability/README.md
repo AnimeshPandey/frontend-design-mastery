@@ -62,11 +62,11 @@ Fingerprinting trades over-splitting for over-merging: strip too little and one 
 
 ## How it's done in production
 
-- MDN [`Navigator.sendBeacon()`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon) and [`RequestInit` keepalive](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit) — requests that outlive the page
-- MDN [`pagehide` event](https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event) and Chrome for Developers, [Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api) — the last reliable moment to send data
-- Sentry, [Event grouping](https://docs.sentry.io/concepts/data-management/event-grouping/) — fingerprints from stack traces and messages
-- OpenTelemetry, [Sampling](https://opentelemetry.io/docs/concepts/sampling/) — head and tail sampling and what each can keep
-- web.dev, [Back/forward cache](https://web.dev/articles/bfcache) — why `unload` is unreliable and `pagehide` is preferred
+- MDN [`Navigator.sendBeacon()`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon) and [`RequestInit` keepalive](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit): requests that outlive the page
+- MDN [`pagehide` event](https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event) and Chrome for Developers, [Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api): the last reliable moment to send data
+- Sentry, [Event grouping](https://docs.sentry.io/concepts/data-management/event-grouping/): fingerprints from stack traces and messages
+- OpenTelemetry, [Sampling](https://opentelemetry.io/docs/concepts/sampling/): head and tail sampling and what each can keep
+- web.dev, [Back/forward cache](https://web.dev/articles/bfcache): why `unload` is unreliable and `pagehide` is preferred
 
 ## Interview angle
 
@@ -90,8 +90,8 @@ Fingerprinting trades over-splitting for over-merging: strip too little and one 
 
 ## Challenges
 
-1. **`tailSample`** — after each trace ends, keep every trace that contains an error with weight 1 and keep the rest at `rate` with weight `1 / rate`, so totals stay unbiased.
-2. **`createBatchSender`** — queue events and send a batch when it reaches `maxBatch` or after `flushMs`; on failure, retry the same batch with exponential backoff from `baseBackoffMs`, keeping order.
+1. **`tailSample`**: after each trace ends, keep every trace that contains an error with weight 1 and keep the rest at `rate` with weight `1 / rate`, so totals stay unbiased.
+2. **`createBatchSender`**: queue events and send a batch when it reaches `maxBatch` or after `flushMs`; on failure, retry the same batch with exponential backoff from `baseBackoffMs`, keeping order.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 52-frontend-observability
@@ -101,7 +101,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 20 (web vitals) — the field metrics this pipeline carries
-- Chapter 28 (realtime transport) — another channel that must survive connection loss
-- Chapter 33 (offline sync conflicts) — the same outbox idea for user writes
-- Chapter 56 (SLOs and error budgets) — turning these events into service levels
+- Chapter 20 (web vitals): the field metrics this pipeline carries
+- Chapter 28 (realtime transport): another channel that must survive connection loss
+- Chapter 33 (offline sync conflicts): the same outbox idea for user writes
+- Chapter 56 (SLOs and error budgets): turning these events into service levels

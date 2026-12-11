@@ -47,10 +47,10 @@ The lab runs a real `node:http` proxy that gzips a stream of 20 events, one ever
 
 ## The code
 
-- [`traffic`, `LIMIT`, `limit`](the-model-gateway.ts) — rate limiting tenants
-- [`requests`, `FALLBACK`, `fallback`](the-model-gateway.ts) — retries, fallbacks and a circuit breaker
-- [`streams`, `STREAM`, `stream`](the-model-gateway.ts) — streaming through proxies, and cancelling when people leave
-- [lab](the-model-gateway.lab.spec.ts) — a real compressing proxy in all three engines
+- [`traffic`, `LIMIT`, `limit`](the-model-gateway.ts): rate limiting tenants
+- [`requests`, `FALLBACK`, `fallback`](the-model-gateway.ts): retries, fallbacks and a circuit breaker
+- [`streams`, `STREAM`, `stream`](the-model-gateway.ts): streaming through proxies, and cancelling when people leave
+- [lab](the-model-gateway.lab.spec.ts): a real compressing proxy in all three engines
 
 ## Run it
 
@@ -98,13 +98,13 @@ A gateway is one more hop and one more service on the critical path of every AI 
 
 ## How it's done in production
 
-- [Anthropic: rate limits](https://platform.claude.com/docs/en/api/rate-limits) and [errors](https://platform.claude.com/docs/en/api/errors) — token buckets, rate-limit headers, and 429 versus 529
-- [OpenAI: rate limits](https://platform.openai.com/docs/guides/rate-limits) — request and token limits, and how tokens are estimated
-- [LiteLLM: reliability](https://docs.litellm.ai/docs/proxy/reliability) and [proxy](https://docs.litellm.ai/docs/simple_proxy) — fallbacks, retries and cooldowns in an open-source gateway
-- [OpenRouter: provider routing](https://openrouter.ai/docs/features/provider-routing) — ordering, fallbacks and sorting by price, throughput or latency
-- [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), its [fallbacks](https://developers.cloudflare.com/ai-gateway/configuration/fallbacks/) and [caching](https://developers.cloudflare.com/ai-gateway/features/caching/) — a managed gateway
-- [Envoy AI Gateway](https://aigateway.envoyproxy.io/docs/) — a gateway built on Envoy
-- [nginx: proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) — `proxy_buffering`, `X-Accel-Buffering` and `no-transform`
+- [Anthropic: rate limits](https://platform.claude.com/docs/en/api/rate-limits) and [errors](https://platform.claude.com/docs/en/api/errors): token buckets, rate-limit headers, and 429 versus 529
+- [OpenAI: rate limits](https://platform.openai.com/docs/guides/rate-limits): request and token limits, and how tokens are estimated
+- [LiteLLM: reliability](https://docs.litellm.ai/docs/proxy/reliability) and [proxy](https://docs.litellm.ai/docs/simple_proxy): fallbacks, retries and cooldowns in an open-source gateway
+- [OpenRouter: provider routing](https://openrouter.ai/docs/features/provider-routing): ordering, fallbacks and sorting by price, throughput or latency
+- [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), its [fallbacks](https://developers.cloudflare.com/ai-gateway/configuration/fallbacks/) and [caching](https://developers.cloudflare.com/ai-gateway/features/caching/): a managed gateway
+- [Envoy AI Gateway](https://aigateway.envoyproxy.io/docs/): a gateway built on Envoy
+- [nginx: proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111): `proxy_buffering`, `X-Accel-Buffering` and `no-transform`
 
 ## Interview angle
 
@@ -129,8 +129,8 @@ A gateway is one more hop and one more service on the critical path of every AI 
 
 ## Challenges
 
-1. **`tokenBucket`** — a bucket of `size` tokens refilled at `rate` tokens a second, starting full at the first time it sees. `take(now, cost)` refills to `now` (never backwards in time), then takes the tokens and returns `{ ok: true, remaining }` or returns `{ ok: false, retryAfter }`, the seconds until enough tokens are there. A cost larger than the bucket, or a rate or size that is not positive, throws a `RangeError`. `settle(now, estimated, actual)` refills to `now`, then gives back `estimated - actual` (capped at the size) or charges the overrun, which can leave the bucket below zero; it returns the new level.
-2. **`route`** — order the models that can serve a request. Keep models whose context window holds the input tokens plus `maxOutput`, that have every requested feature, and that are in `allowed` when given; if none are left, throw a `RangeError`. With `prefer: "price"`, sort by estimated cost (input tokens times input price plus `maxOutput` times output price), then latency; with `prefer: "latency"`, the other way round; then by the order given. Models whose provider's circuit is open (`openUntil` later than `now`) go after all the others, in the same order among themselves.
+1. **`tokenBucket`**: a bucket of `size` tokens refilled at `rate` tokens a second, starting full at the first time it sees. `take(now, cost)` refills to `now` (never backwards in time), then takes the tokens and returns `{ ok: true, remaining }` or returns `{ ok: false, retryAfter }`, the seconds until enough tokens are there. A cost larger than the bucket, or a rate or size that is not positive, throws a `RangeError`. `settle(now, estimated, actual)` refills to `now`, then gives back `estimated - actual` (capped at the size) or charges the overrun, which can leave the bucket below zero; it returns the new level.
+2. **`route`**: order the models that can serve a request. Keep models whose context window holds the input tokens plus `maxOutput`, that have every requested feature, and that are in `allowed` when given; if none are left, throw a `RangeError`. With `prefer: "price"`, sort by estimated cost (input tokens times input price plus `maxOutput` times output price), then latency; with `prefer: "latency"`, the other way round; then by the order given. Models whose provider's circuit is open (`openUntil` later than `now`) go after all the others, in the same order among themselves.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 111-the-model-gateway
@@ -140,7 +140,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 47 (API styles and the BFF) — the gateway as a backend for frontend
-- Chapter 53 (client resilience patterns) — retries, backoff and circuit breakers for any call
-- Chapter 87 (streaming LLM output) — what the browser does with the stream the gateway sends
-- Chapter 94 (agent observability and cost) — what to measure per request, tenant and feature
+- Chapter 47 (API styles and the BFF): the gateway as a backend for frontend
+- Chapter 53 (client resilience patterns): retries, backoff and circuit breakers for any call
+- Chapter 87 (streaming LLM output): what the browser does with the stream the gateway sends
+- Chapter 94 (agent observability and cost): what to measure per request, tenant and feature

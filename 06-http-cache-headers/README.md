@@ -2,11 +2,11 @@
 
 > Level: L3 · Part 2 · Builds on: none
 
-> Freshness (`max-age`) vs validation (`ETag`) — HIT, STALE, MISS, REVALIDATE.
+> Freshness (`max-age`) against validation (`ETag`): HIT, STALE, MISS and REVALIDATE.
 
 ## The problem
 
-APIs return `Cache-Control: no-store` on hashed static assets, or omit validators so every navigation refetches. Without a clear policy model, “why didn’t it cache?” becomes folklore. Interviewers expect you to separate **freshness** from **revalidation**.
+APIs return `Cache-Control: no-store` on hashed static assets, or omit validators so every navigation refetches. Without a clear policy model, "why didn't it cache?" becomes folklore. Interviewers expect you to separate **freshness** from **revalidation**.
 
 ## How it works
 
@@ -16,8 +16,8 @@ APIs return `Cache-Control: no-store` on hashed static assets, or omit validator
 
 | Outcome | Meaning |
 |---|---|
-| `HIT` | Fresh within `max-age` — no network |
-| `REVALIDATE` | Stale (or `no-cache`) but has ETag/Last-Modified — conditional GET |
+| `HIT` | Fresh within `max-age`; no network request |
+| `REVALIDATE` | Stale (or `no-cache`) but has ETag/Last-Modified, so a conditional GET |
 | `STALE` | Expired with no validator |
 | `MISS` | No entry, wrong URL, unsafe method, or `no-store` |
 
@@ -68,12 +68,12 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 ## How it's done in production
 
 - [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) HTTP Caching
-- Chrome DevTools Network: Size = “(disk cache)” / 304
-- CDNs and browsers both cache — HTML vs hashed assets differ
-- MDN [HTTP caching guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) — freshness, validation and heuristics
-- MDN [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) — every directive this chapter evaluates
-- web.dev [Prevent unnecessary network requests with the HTTP Cache](https://web.dev/articles/http-cache) — header recipes for assets and HTML
-- web.dev [Keeping things fresh with stale-while-revalidate](https://web.dev/articles/stale-while-revalidate) — the UX behind the first challenge
+- Chrome DevTools Network: Size = "(disk cache)" / 304
+- CDNs and browsers both cache, and HTML needs different rules from hashed assets
+- MDN [HTTP caching guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching): freshness, validation and heuristics
+- MDN [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control): every directive this chapter evaluates
+- web.dev [Prevent unnecessary network requests with the HTTP Cache](https://web.dev/articles/http-cache): header recipes for assets and HTML
+- web.dev [Keeping things fresh with stale-while-revalidate](https://web.dev/articles/stale-while-revalidate): the UX behind the first challenge
 
 ## Interview angle
 
@@ -84,7 +84,7 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 5. What does stale-while-revalidate mean for the user experience? *Hint:* The user gets the cached copy instantly while a background request refreshes it for the next view. *Follow-up:* What does the user see if the background refresh fails?
 6. How do CDNs and browser caches differ for HTML? *Hint:* A CDN is shared across users and honours s-maxage and purges, while a browser cache is private and follows max-age. *Follow-up:* How do you purge HTML at the edge after a release?
 7. How would a Service Worker change your header strategy? (high level) *Hint:* A service worker can answer from its own cache whatever the headers say, so headers then govern the worker's own fetches and updates. *Follow-up:* Why must the service worker script itself avoid long caching?
-8. How do you debug “why didn’t it cache?” in DevTools? *Hint:* Read the response headers for Cache-Control, Vary and validators and check the Network size column for disk cache or 304. *Follow-up:* What does the DevTools disable-cache checkbox change?
+8. How do you debug "why didn't it cache?" in DevTools? *Hint:* Read the response headers for Cache-Control, Vary and validators and check the Network size column for disk cache or 304. *Follow-up:* What does the DevTools disable-cache checkbox change?
 
 ## Red flags
 
@@ -95,8 +95,8 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 
 ## Challenges
 
-1. **`evaluateSWR`** — stale-while-revalidate serves stale + background refresh.
-2. **`cacheKey`** — Vary-aware request keying.
+1. **`evaluateSWR`**: stale-while-revalidate serves stale + background refresh.
+2. **`cacheKey`**: Vary-aware request keying.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 06-http-cache-headers

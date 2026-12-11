@@ -16,8 +16,8 @@ A design-system Button starts with a `primary` prop. A year later it has ten boo
 
 ## The code
 
-- [`booleanStates`, `unionStates`](component-api-design.ts) — what a props type accepts against what it means
-- [`classify`, `makeApi`, `applyChange`, `CHANGES`](component-api-design.ts) — semver bumps for changes to a component's props
+- [`booleanStates`, `unionStates`](component-api-design.ts): what a props type accepts against what it means
+- [`classify`, `makeApi`, `applyChange`, `CHANGES`](component-api-design.ts): semver bumps for changes to a component's props
 
 ## Run it
 
@@ -69,12 +69,12 @@ Union props make impossible states unrepresentable and give one place to add a v
 
 ## How it's done in production
 
-- [Semantic Versioning 2.0.0](https://semver.org/) — what major, minor and patch promise to consumers
-- [API Extractor](https://api-extractor.com/pages/overview/intro/) — an API report from a package's public TypeScript types, reviewed and diffed in CI
-- [Radix Primitives: composition](https://www.radix-ui.com/primitives/docs/guides/composition) — compound parts and `asChild`, a widely used compound-component API
-- Kent C. Dodds, [Compound components with React hooks](https://kentcdodds.com/blog/compound-components-with-react-hooks) — the pattern with context, step by step
-- [TypeScript: type compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html) — why function parameters compare the other way round, which is what makes callback changes tricky
-- [react-codemod](https://github.com/reactjs/react-codemod) — automated code rewrites, the usual companion to a removal in a major version
+- [Semantic Versioning 2.0.0](https://semver.org/): what major, minor and patch promise to consumers
+- [API Extractor](https://api-extractor.com/pages/overview/intro/): an API report from a package's public TypeScript types, reviewed and diffed in CI
+- [Radix Primitives: composition](https://www.radix-ui.com/primitives/docs/guides/composition): compound parts and `asChild`, a widely used compound-component API
+- Kent C. Dodds, [Compound components with React hooks](https://kentcdodds.com/blog/compound-components-with-react-hooks): the pattern with context, step by step
+- [TypeScript: type compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html): why function parameters compare the other way round, which is what makes callback changes tricky
+- [react-codemod](https://github.com/reactjs/react-codemod): automated code rewrites, the usual companion to a removal in a major version
 
 ## Interview angle
 
@@ -97,8 +97,8 @@ Union props make impossible states unrepresentable and give one place to add a v
 
 ## Challenges
 
-1. **`classifyWithCallbacks`** — extend the classifier to callback props, where the union lists the values a callback may receive: receiving a new value is major for consumers and no longer receiving one is minor.
-2. **`createDeprecations`** — a deprecation lifecycle: warn once per prop from the version that deprecated it, report an error with the replacement from the next major version on, and compare versions numerically, so that 2.10.0 comes after 2.5.0.
+1. **`classifyWithCallbacks`**: extend the classifier to callback props, where the union lists the values a callback may receive: receiving a new value is major for consumers and no longer receiving one is minor.
+2. **`createDeprecations`**: a deprecation lifecycle: warn once per prop from the version that deprecated it, report an error with the replacement from the next major version on, and compare versions numerically, so that 2.10.0 comes after 2.5.0.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 68-component-api-design
@@ -108,8 +108,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 14 (selection and focus) — the keyboard behaviour a component's API has to protect
-- Chapter 40 (design tokens and performance) — the tokens the variants map to
-- Chapter 66 (dependency graph health) — how many apps a breaking change reaches
-- Chapter 69 (web components and shadow DOM) — the same API questions for custom elements
-- [API Extractor](https://api-extractor.com/pages/overview/intro/) — turning the public surface into a reviewed file
+- Chapter 14 (selection and focus): the keyboard behaviour a component's API has to protect
+- Chapter 40 (design tokens and performance): the tokens the variants map to
+- Chapter 66 (dependency graph health): how many apps a breaking change reaches
+- Chapter 69 (web components and shadow DOM): the same API questions for custom elements
+- [API Extractor](https://api-extractor.com/pages/overview/intro/): turning the public surface into a reviewed file

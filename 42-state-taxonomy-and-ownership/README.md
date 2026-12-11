@@ -63,11 +63,11 @@ Deriving on every read costs computation: filtering 10,000 items on each render 
 
 ## How it's done in production
 
-- React [Choosing the state structure](https://react.dev/learn/choosing-the-state-structure) — avoid redundant and duplicated state, store ids rather than copied objects
-- React [Sharing state between components](https://react.dev/learn/sharing-state-between-components) — a single source of truth for each piece of state, lifted to the closest common parent
-- Redux style guide, [Keep state minimal and derive additional values](https://redux.js.org/style-guide/#keep-state-minimal-and-derive-additional-values) — store the minimum and compute the rest in selectors
-- Redux [Deriving data with selectors](https://redux.js.org/usage/deriving-data-selectors) and [Reselect](https://github.com/reduxjs/reselect) — memoized selectors and when they recompute
-- TanStack Query, [Does this replace client state?](https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state) — separating server cache from client state
+- React [Choosing the state structure](https://react.dev/learn/choosing-the-state-structure): avoid redundant and duplicated state, store ids rather than copied objects
+- React [Sharing state between components](https://react.dev/learn/sharing-state-between-components): a single source of truth for each piece of state, lifted to the closest common parent
+- Redux style guide, [Keep state minimal and derive additional values](https://redux.js.org/style-guide/#keep-state-minimal-and-derive-additional-values): store the minimum and compute the rest in selectors
+- Redux [Deriving data with selectors](https://redux.js.org/usage/deriving-data-selectors) and [Reselect](https://github.com/reduxjs/reselect): memoized selectors and when they recompute
+- TanStack Query, [Does this replace client state?](https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state): separating server cache from client state
 
 ## Interview angle
 
@@ -91,8 +91,8 @@ Deriving on every read costs computation: filtering 10,000 items on each render 
 
 ## Challenges
 
-1. **`createSelector`** — a memoized selector built from input selectors and a combine function that recomputes only when an input returns a new reference, and reports `recomputations()`.
-2. **`checkOwnership`** — given modules with `owns` and `writes` lists, report keys with more than one owner, writes by a module that does not own the key, and keys written but owned by nobody, sorted by key.
+1. **`createSelector`**: a memoized selector built from input selectors and a combine function that recomputes only when an input returns a new reference, and reports `recomputations()`.
+2. **`checkOwnership`**: given modules with `owns` and `writes` lists, report keys with more than one owner, writes by a module that does not own the key, and keys written but owned by nobody, sorted by key.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 42-state-taxonomy-and-ownership
@@ -102,7 +102,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 09 (normalized cache) — the owner for server data, one entity in one place
-- Chapter 25 (client routing) — the router as the owner of URL state
-- Chapter 43 (reactivity models) — how derived values get recomputed when their owner changes
-- Kent C. Dodds, [Application state management with React](https://kentcdodds.com/blog/application-state-management-with-react) — colocating state and keeping server cache separate
+- Chapter 09 (normalized cache): the owner for server data, one entity in one place
+- Chapter 25 (client routing): the router as the owner of URL state
+- Chapter 43 (reactivity models): how derived values get recomputed when their owner changes
+- Kent C. Dodds, [Application state management with React](https://kentcdodds.com/blog/application-state-management-with-react): colocating state and keeping server cache separate

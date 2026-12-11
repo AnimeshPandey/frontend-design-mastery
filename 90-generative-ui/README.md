@@ -16,15 +16,15 @@ A support agent answers with a card instead of a paragraph: the order, how late 
 
 **Where to fail.** The catalog renderer has two modes. Rejecting the whole message on any error is simple and safe, but 66 of 400 replies are replaced by an error. Falling back per node keeps all 400: each invalid node becomes a plain-text fallback (71 nodes in total), and the rest of the card renders. The fault table in the demo shows the difference one fault at a time: an unknown component blanks the reply in the props-copying renderer, replaces it with an error in reject mode, and costs one node in per-node mode.
 
-**The landscape.** The same split shows up in the published approaches. A2UI streams declarative JSON that a host renders with components from its own catalog, never executable code. MCP Apps go the other way: the server returns a full HTML page that the host renders in a sandboxed iframe and talks to over `postMessage` (chapter 93). OpenAI's Open-JSON-UI is another declarative schema. AG-UI is not a generative UI specification: it is the event stream these specifications ride on, for example as a tool call whose arguments are the tree (chapter 89). Validating props against a JSON Schema subset is challenge 1; assembling a tree that streams in as a flat list of components, with placeholders for children that have not arrived, is challenge 2.
+**Published approaches split the same way.** A2UI streams declarative JSON that a host renders with components from its own catalog, never executable code. MCP Apps go the other way: the server returns a full HTML page that the host renders in a sandboxed iframe and talks to over `postMessage` (chapter 93). OpenAI's Open-JSON-UI is another declarative schema. AG-UI is not a generative UI specification: it is the event stream these specifications ride on, for example as a tool call whose arguments are the tree (chapter 89). Validating props against a JSON Schema subset is challenge 1; assembling a tree that streams in as a flat list of components, with placeholders for children that have not arrived, is challenge 2.
 
 ## The code
 
-- [`CATALOG`, `LIMITS`](generative-ui.ts) — the components the agent may use, their props schemas, and size limits
-- [`FAULTS`, `agentReply`](generative-ui.ts) — 400 support cards with illustrative fault rates
-- [`renderInnerHtml`, `renderSpread`](generative-ui.ts) — raw HTML, and props copied onto elements
-- [`validate`, `renderCatalog`](generative-ui.ts) — catalog and schema checks, rejecting the message or falling back per node
-- [`esc`, `executable`, `missingAlt`, `elements`](generative-ui.ts) — escaping, and checks on the rendered HTML
+- [`CATALOG`, `LIMITS`](generative-ui.ts): the components the agent may use, their props schemas, and size limits
+- [`FAULTS`, `agentReply`](generative-ui.ts): 400 support cards with illustrative fault rates
+- [`renderInnerHtml`, `renderSpread`](generative-ui.ts): raw HTML, and props copied onto elements
+- [`validate`, `renderCatalog`](generative-ui.ts): catalog and schema checks, rejecting the message or falling back per node
+- [`esc`, `executable`, `missingAlt`, `elements`](generative-ui.ts): escaping, and checks on the rendered HTML
 
 ## Run it
 
@@ -67,11 +67,11 @@ A catalog limits what the agent can express: no component, no UI. That is the po
 
 ## How it's done in production
 
-- [AG-UI: generative UI specifications](https://docs.ag-ui.com/concepts/generative-ui-specs) — A2UI, Open-JSON-UI and MCP-UI, and why AG-UI is the transport rather than one of them
-- [A2UI](https://a2ui.org/) — declarative JSON rendered with the host's own registered components, never executable code
-- [MCP Apps overview](https://modelcontextprotocol.io/extensions/apps/overview) — server-provided HTML in a sandboxed iframe, talking to the host over `postMessage`
-- [JSON Schema 2020-12: validation](https://json-schema.org/draft/2020-12/json-schema-validation) — the keywords challenge 1 implements a subset of
-- [MDN: innerHTML security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) and [OWASP: cross-site scripting prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) — why model output is untrusted input
+- [AG-UI: generative UI specifications](https://docs.ag-ui.com/concepts/generative-ui-specs): A2UI, Open-JSON-UI and MCP-UI, and why AG-UI is the transport rather than one of them
+- [A2UI](https://a2ui.org/): declarative JSON rendered with the host's own registered components, never executable code
+- [MCP Apps overview](https://modelcontextprotocol.io/extensions/apps/overview): server-provided HTML in a sandboxed iframe, talking to the host over `postMessage`
+- [JSON Schema 2020-12: validation](https://json-schema.org/draft/2020-12/json-schema-validation): the keywords challenge 1 implements a subset of
+- [MDN: innerHTML security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) and [OWASP: cross-site scripting prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html): why model output is untrusted input
 
 ## Interview angle
 
@@ -94,8 +94,8 @@ A catalog limits what the agent can express: no component, no UI. That is the po
 
 ## Challenges
 
-1. **`validateSchema`** — validate a value against a JSON Schema subset (`type` including `integer` and type lists, `enum`, `const`, `required`, `properties`, `additionalProperties` as `false` or a schema, `items`, `minItems`, `maxItems`, `minLength` and `maxLength` in code points, `pattern`, `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`), reporting each failure with its JSON Pointer path and keyword.
-2. **`assemble`** — build the tree from a flat list of components that arrive in any order, a later message replacing an earlier one with the same id, with placeholders and a pending list for children not yet sent, and errors for cycles and for a component placed twice.
+1. **`validateSchema`**: validate a value against a JSON Schema subset (`type` including `integer` and type lists, `enum`, `const`, `required`, `properties`, `additionalProperties` as `false` or a schema, `items`, `minItems`, `maxItems`, `minLength` and `maxLength` in code points, `pattern`, `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`), reporting each failure with its JSON Pointer path and keyword.
+2. **`assemble`**: build the tree from a flat list of components that arrive in any order, a later message replacing an earlier one with the same id, with placeholders and a pending list for children not yet sent, and errors for cycles and for a component placed twice.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 90-generative-ui
@@ -105,7 +105,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 68 (component API design) — designing the components the catalog exposes
-- Chapter 22 (XSS-safe HTML) — escaping and sanitising
-- Chapter 89 (tool calls and human in the loop) — tool calls as the carrier for generated UI
-- Chapter 93 (the agent protocol landscape) — MCP Apps and the iframe contract
+- Chapter 68 (component API design): designing the components the catalog exposes
+- Chapter 22 (XSS-safe HTML): escaping and sanitising
+- Chapter 89 (tool calls and human in the loop): tool calls as the carrier for generated UI
+- Chapter 93 (the agent protocol landscape): MCP Apps and the iframe contract

@@ -4,7 +4,7 @@
 
 ## The problem
 
-Performance gets worse a few percent at a time, and each step is smaller than the noise in a single measurement. A CI check that runs a benchmark once and alarms when it is 3% slower than usual is right about a third of the time it fires: in the demo it catches 67.1% of real 5% regressions but also alarms on 25.0% of builds that changed nothing, so the team learns to ignore it. Averaging 5 runs does not fix this, because one slow outlier drags the mean. Taking the median of several runs and setting the threshold from the spread of past runs, measured with the median absolute deviation (MAD), drops false alarms to 3.7%; with 5 runs it then catches only 41.4% of regressions, and with 15 runs 82.4% at 4.1% false alarms. Detection is bought with runs, not with a lower threshold.
+Performance gets worse a few percent at a time, and each step is smaller than the noise in a single measurement. A CI check that runs a benchmark once and alarms when it is 3% slower than usual is right about a third of the time it fires: in the demo it catches 67.1% of real 5% regressions but also alarms on 25.0% of builds that changed nothing, so the team learns to ignore it. Averaging 5 runs does not fix this, because one slow outlier drags the mean. Taking the median of several runs and setting the threshold from the spread of past runs, measured with the median absolute deviation (MAD), drops false alarms to 3.7%; with 5 runs it then catches only 41.4% of regressions, and with 15 runs 82.4% at 4.1% false alarms. Catching more regressions takes more runs; a lower threshold only brings the false alarms back.
 
 ## How it works
 
@@ -53,12 +53,12 @@ Every detector trades missed regressions against false alarms, and the only free
 
 ## How it's done in production
 
-- web.dev, [Performance budgets 101](https://web.dev/articles/performance-budgets-101) — size, timing and score budgets
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) — repeated lab runs and assertions in CI
-- [size-limit](https://github.com/ai/size-limit) — per-entry bundle size budgets that fail a build
-- MongoDB Engineering, [Using change point detection to find performance regressions](https://www.mongodb.com/company/blog/engineering/using-change-point-detection-find-performance-regressions) — trends across builds instead of single comparisons
-- Wikipedia, [CUSUM](https://en.wikipedia.org/wiki/CUSUM) and [Median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) — the statistics used here
-- V8 blog, [The cost of JavaScript in 2019](https://v8.dev/blog/cost-of-javascript-2019) — why script size is the budget to watch first
+- web.dev, [Performance budgets 101](https://web.dev/articles/performance-budgets-101): size, timing and score budgets
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci): repeated lab runs and assertions in CI
+- [size-limit](https://github.com/ai/size-limit): per-entry bundle size budgets that fail a build
+- MongoDB Engineering, [Using change point detection to find performance regressions](https://www.mongodb.com/company/blog/engineering/using-change-point-detection-find-performance-regressions): trends across builds instead of single comparisons
+- Wikipedia, [CUSUM](https://en.wikipedia.org/wiki/CUSUM) and [Median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation): the statistics used here
+- V8 blog, [The cost of JavaScript in 2019](https://v8.dev/blog/cost-of-javascript-2019): why script size is the budget to watch first
 
 ## Interview angle
 
@@ -82,8 +82,8 @@ Every detector trades missed regressions against false alarms, and the only free
 
 ## Challenges
 
-1. **`cusum`** — a one-sided CUSUM over a series: accumulate how far each value exceeds `target + slack`, reset at zero, and return the index where the sum first passes `threshold`, or null. Applied to nightly medians it finds a 3% shift.
-2. **`checkBudgets`** — for each route, total the sizes of the chunks it loads, compare with its budget, and name the chunk that grew most since the previous build.
+1. **`cusum`**: a one-sided CUSUM over a series: accumulate how far each value exceeds `target + slack`, reset at zero, and return the index where the sum first passes `threshold`, or null. Applied to nightly medians it finds a 3% shift.
+2. **`checkBudgets`**: for each route, total the sizes of the chunks it loads, compare with its budget, and name the chunk that grew most since the previous build.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 55-performance-regression-and-budgets
@@ -93,7 +93,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — the per-route chunks a size budget checks
-- Chapter 20 (web vitals) — field metrics that confirm what lab checks predict
-- Chapter 51 (experimentation and metrics) — false positives from repeated looks
-- Chapter 54 (testing architecture) — the same noise problem for flaky tests
+- Chapter 17 (code splitting): the per-route chunks a size budget checks
+- Chapter 20 (web vitals): field metrics that confirm what lab checks predict
+- Chapter 51 (experimentation and metrics): false positives from repeated looks
+- Chapter 54 (testing architecture): the same noise problem for flaky tests

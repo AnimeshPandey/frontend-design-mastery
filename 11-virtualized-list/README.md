@@ -14,15 +14,15 @@ A feed, log viewer, or spreadsheet has 50,000 rows. Mounting one DOM node per ro
 
 Given `rowHeight`, `viewportHeight`, and `scrollTop`:
 
-1. `totalHeight = rowCount * rowHeight` — keeps the scrollbar honest via a spacer.
-2. `start` / `end` — indices of rows to mount (visible range ± overscan).
-3. `offsetY = start * rowHeight` — translate the window so rows sit in the right place.
+1. `totalHeight = rowCount * rowHeight`: keeps the scrollbar honest via a spacer.
+2. `start` / `end`: indices of rows to mount (visible range ± overscan).
+3. `offsetY = start * rowHeight`: translate the window so rows sit in the right place.
 
 Property: for any scroll position, every actually visible index lies inside `[start, end)`.
 
 ## The code
 
-- [`virtualize`](virtualized-list.ts) — pure function, easy to property-test
+- [`virtualize`](virtualized-list.ts): pure function, easy to property-test
 
 ## Run it
 
@@ -56,7 +56,7 @@ RESULT: naive 50000 nodes; virtualized 23 nodes at mid-list (overscan 3).
 | | Virtualize | Paginate |
 |---|---|---|
 | Scroll feel | Continuous | Chunked |
-| Find-in-page / a11y | Harder — only a window exists | Easier per page |
+| Find-in-page / a11y | Harder: only a window of rows is in the DOM | Easier per page |
 | Variable heights | Needs measurement cache | Simpler |
 
 Virtualization trades DOM weight for bookkeeping: scroll maths, measured heights, focus handling and find-in-page workarounds. Below a few thousand simple rows it is usually premature; above that, the demo's drop from 50,000 nodes to 23 is the argument.
@@ -68,32 +68,32 @@ Virtualization trades DOM weight for bookkeeping: scroll maths, measured heights
 - [TanStack Virtual](https://tanstack.com/virtual) / react-window ideas
 - ARIA grid/list patterns still need a keyboard model (chapter 14)
 - Prefer pagination when SEO or shareable row URLs matter more than infinite canvas
-- [react-window](https://github.com/bvaughn/react-window) — the small fixed/variable-size windowing library most apps start with
-- MDN [`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility) — browser-native skipping of offscreen rendering work
-- web.dev [Virtualize large lists with react-window](https://web.dev/articles/virtualize-long-lists-react-window) — measured before and after
+- [react-window](https://github.com/bvaughn/react-window): the small fixed/variable-size windowing library most apps start with
+- MDN [`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility): browser-native skipping of offscreen rendering work
+- web.dev [Virtualize large lists with react-window](https://web.dev/articles/virtualize-long-lists-react-window): measured before and after
 
 ## Interview angle
 
-1. Design a 100k-row feed — DOM strategy? *Hint:* Window the list with a spacer for total height and mount only the visible rows plus overscan, so DOM size stays constant. *Follow-up:* measure success.
+1. What DOM strategy would you use for a 100k-row feed? *Hint:* Window the list with a spacer for total height and mount only the visible rows plus overscan, so DOM size stays constant. *Follow-up:* measure success.
 2. How do you pick overscan? *Hint:* Choose enough rows to cover the fastest expected fling between frames; too little flashes blank, too much wastes nodes. *Follow-up:* How would you detect blanking in a real browser?
 3. How do you handle variable row heights, and what are the pitfalls? *Hint:* Estimate a height, measure rendered rows and cache them, then correct offsets; the pitfall is scroll jumps when estimates change. *Follow-up:* How do you stop the scrollbar jumping as measurements land?
 4. What keyboard and screen reader problems does virtualization cause? *Hint:* Offscreen rows do not exist for find-in-page or assistive tech, so you need focus management plus aria-rowcount and index hints. *Follow-up:* How do you keep find-in-page useful for a log viewer?
 5. How does scrollToIndex work when row heights are only estimated? *Hint:* Compute an offset from measured heights plus estimates for the rest, scroll there, then re-measure and correct after render. *Follow-up:* What do you show while the correction settles?
 6. What changes when you virtualize a horizontal matrix or grid? *Hint:* You window columns as well as rows, so the visible range becomes a rectangle and both axes need spacers and overscan. *Follow-up:* How do sticky headers and frozen columns complicate it?
-7. When is pagination a better choice than virtualization? *Hint:* When shareable row URLs, SEO, find-in-page or accessibility matter more than seamless scrolling, pages are simpler and more robust. *Follow-up:* Could you combine pages with virtualization inside each page?
+7. When is pagination a better choice than virtualization? *Hint:* When shareable row URLs, SEO, find-in-page or accessibility matter more than continuous scrolling, pages are simpler and break less often. *Follow-up:* Could you combine pages with virtualization inside each page?
 8. How do property tests catch off-by-one windows? *Hint:* Generate random scroll positions with a seeded RNG and assert every visible index falls inside start to end. *Follow-up:* Which invariant would catch an overscan bug at the end of the list?
 
 ## Red flags
 
-- Rendering 50k DOM nodes “for simplicity”
+- Rendering 50k DOM nodes "for simplicity"
 - Overscan 0 causing blank flashes on fast fling
 - Ignoring a11y for virtualized widgets
 - Using the array index as the row key while rows insert or reorder above the window
 
 ## Challenges
 
-1. **`virtualizeVariable`** — estimate + measured heights.
-2. **`virtualizeGrid`** — window rows and columns.
+1. **`virtualizeVariable`**: estimate + measured heights.
+2. **`virtualizeGrid`**: window rows and columns.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/11-virtualized-list).
 

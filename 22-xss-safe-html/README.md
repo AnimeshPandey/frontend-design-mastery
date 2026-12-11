@@ -2,7 +2,7 @@
 
 > Level: L3 · Part 5 · Builds on: none
 
-> textContent vs innerHTML — count sink executions for attacker strings.
+> textContent against innerHTML: count sink executions for attacker strings.
 
 ## The problem
 
@@ -22,7 +22,7 @@ The unsafe path models what the browser would do with markup: a script tag, an i
 
 ## The code
 
-- [`createDomModel`](xss-safe-html.ts) — `renderText` / `renderUnsafeHtml`
+- [`createDomModel`](xss-safe-html.ts): `renderText` / `renderUnsafeHtml`
 
 ## Run it
 
@@ -67,10 +67,10 @@ Escaping is the default for text, and sanitizing is only for content that must k
 - OWASP XSS Prevention
 - DOMPurify (production)
 - Trusted Types (chapter 24)
-- OWASP [Cross Site Scripting](https://owasp.org/www-community/attacks/xss/) — stored, reflected and DOM variants
-- OWASP [XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) — output encoding rules by context
-- [DOMPurify](https://github.com/cure53/DOMPurify) — the maintained sanitizer to use instead of a regex
-- MDN [`innerHTML` security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) — why `textContent` is the safe default
+- OWASP [Cross Site Scripting](https://owasp.org/www-community/attacks/xss/): stored, reflected and DOM variants
+- OWASP [XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html): output encoding rules by context
+- [DOMPurify](https://github.com/cure53/DOMPurify): the maintained sanitizer to use instead of a regex
+- MDN [`innerHTML` security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML): why `textContent` is the safe default
 
 ## Interview angle
 
@@ -92,8 +92,8 @@ Escaping is the default for text, and sanitizing is only for content that must k
 
 ## Challenges
 
-1. **`sanitizeUrl`** — block javascript: and data: schemes and return a safe URL.
-2. **`renderMarkdownSafe`** — render a markdown subset that never emits raw HTML.
+1. **`sanitizeUrl`**: block javascript: and data: schemes and return a safe URL.
+2. **`renderMarkdownSafe`**: render a markdown subset that never emits raw HTML.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/22-xss-safe-html).
 

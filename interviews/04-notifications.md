@@ -52,11 +52,11 @@ CoalescingBuffer -> EntityStore -> OptimisticRead
 
 ## Deep dives
 
-- [01 debounce and throttle](../01-debounce-throttle/) — 200 events collapse to 1 call with a 300 ms debounce against 21 for a 100 ms throttle, so a short debounce coalesces a burst into one UI update.
-- [10 optimistic UI](../10-optimistic-ui/) — an optimistic read paints at 0 ms against 200 ms for a pessimistic one, and a failed request restores the exact snapshot.
-- [08 abort, races and stale results](../08-abort-races-and-stale/) — 1 request is aborted and 0 remain in flight, so rapid read and unread toggles cancel the superseded server calls.
-- [21 accessible patterns](../21-accessible-patterns/) — a polite live region recorded 2 announcements for the scripted flow, so announce the settled count and not every raw event.
-- [28 realtime transport](../28-realtime-transport/) — 20 drops cost 20 opens without backoff and 4 with it, and an SSE replay delivered the 2 missed events, so reconnect with jitter and Last-Event-ID.
+- [01 debounce and throttle](../01-debounce-throttle/): 200 events collapse to 1 call with a 300 ms debounce against 21 for a 100 ms throttle, so a short debounce coalesces a burst into one UI update.
+- [10 optimistic UI](../10-optimistic-ui/): an optimistic read paints at 0 ms against 200 ms for a pessimistic one, and a failed request restores the exact snapshot.
+- [08 abort, races and stale results](../08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so rapid read and unread toggles cancel the superseded server calls.
+- [21 accessible patterns](../21-accessible-patterns/): a polite live region recorded 2 announcements for the scripted flow, so announce the settled count and not every raw event.
+- [28 realtime transport](../28-realtime-transport/): 20 drops cost 20 opens without backoff and 4 with it, and an SSE replay delivered the 2 missed events, so reconnect with jitter and Last-Event-ID.
 
 The design demo coalesces a burst of 50 events at 50 per second into 5 visible rows with 1 UI update, rolls back a failed read, and aborts 7 of 8 rapid toggles.
 

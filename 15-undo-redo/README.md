@@ -22,7 +22,7 @@ Storing a full document snapshot per keystroke burns memory and makes Undo painf
 ## The code
 
 - [`createHistoryStack`](undo-redo.ts)
-- [`insertTextCommand`](undo-redo.ts) — demo coalesce
+- [`insertTextCommand`](undo-redo.ts): demo coalesce
 
 ## Run it
 
@@ -71,16 +71,16 @@ Commands keep memory flat by storing operations instead of copies, but every edi
 - ProseMirror history plugin
 - Figma undo engineering talks
 - Transactional multi-step edits
-- ProseMirror [history module](https://prosemirror.net/docs/ref/#history) — coalescing by time window and grouping into one undo event
-- [prosemirror-history source](https://github.com/ProseMirror/prosemirror-history) — a compact reference implementation to read after the chapter
-- Figma Engineering [How Figma's multiplayer technology works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/) — why collaborative undo is not a local stack
+- ProseMirror [history module](https://prosemirror.net/docs/ref/#history): coalescing by time window and grouping into one undo event
+- [prosemirror-history source](https://github.com/ProseMirror/prosemirror-history): a compact reference implementation to read after the chapter
+- Figma Engineering [How Figma's multiplayer technology works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/): why collaborative undo is not a local stack
 
 ## Interview angle
 
 1. Design undo for a text editor. *Hint:* Model each edit as a command with apply and invert, coalesce adjacent typing into one step and bound the stack. *Follow-up:* Coalesce typing.
 2. How do commands and mementos compare on memory? *Hint:* Commands store small diffs and need correct inverses, while mementos store full snapshots, which is trivial but memory-heavy. *Follow-up:* At what document size do snapshots stop being viable?
 3. How do you undo a multi-step transaction as one step? *Hint:* Group several commands between beginTransaction and commitTransaction so a single undo reverts them all. *Follow-up:* What if a command inside the transaction throws?
-4. Collaborative editing — why naive stacks fail. *Hint:* A local stack would undo other people's edits, so collaborative undo needs per-user operations transformed against remote changes with OT or CRDTs. *Follow-up:* Whose edit should an undo revert?
+4. Why do naive undo stacks fail in collaborative editing? *Hint:* A local stack would undo other people's edits, so collaborative undo needs per-user operations transformed against remote changes with OT or CRDTs. *Follow-up:* Whose edit should an undo revert?
 5. How should undo behave across async optimistic operations? *Hint:* Undoing an optimistic operation must also cancel or compensate the pending server request, or the two states diverge. *Follow-up:* How does chapter 10's rollback interact with the undo stack?
 6. Should you persist the undo stack, and what are the privacy risks? *Hint:* Persisting lets users undo after a reload but can retain sensitive deleted text, so scope and expire it. *Follow-up:* What would you redact before saving?
 7. What makes selective, non-linear undo hard? *Hint:* Selective undo reverts a command in the middle and must rebase later commands on the new state, which can conflict. *Follow-up:* What happens to a later command that depended on the removed one?
@@ -95,8 +95,8 @@ Commands keep memory flat by storing operations instead of copies, but every edi
 
 ## Challenges
 
-1. **`createHistoryStack`** — add `beginTransaction()` and `commitTransaction()` so several `insertTextCommand`s undo as one step.
-2. **`createBranchingHistory`** — add `undoSelective(index)` that removes a middle command and rebuilds the linear history.
+1. **`createHistoryStack`**: add `beginTransaction()` and `commitTransaction()` so several `insertTextCommand`s undo as one step.
+2. **`createBranchingHistory`**: add `undoSelective(index)` that removes a middle command and rebuilds the linear history.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/15-undo-redo).
 

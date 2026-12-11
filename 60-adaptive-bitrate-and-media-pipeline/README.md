@@ -56,12 +56,12 @@ Throughput rules react to the network quickly and start well, but measurements a
 
 ## How it's done in production
 
-- [MDN: Media Source Extensions API](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API) and [W3C Media Source Extensions](https://www.w3.org/TR/media-source-2/) — how a web player appends segments to a media element
-- [web.dev: Media Source Extensions basics](https://web.dev/articles/media-mse-basics) — a walkthrough of appending and managing buffers
-- [RFC 8216: HTTP Live Streaming](https://www.rfc-editor.org/rfc/rfc8216) and [Apple's HLS authoring specification](https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices) — playlists, segments and bitrate ladders
-- Huang et al., [A buffer-based approach to rate adaptation](https://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf) — the BBA paper, measured on Netflix traffic
-- Yin et al., [A control-theoretic approach for dynamic adaptive video streaming over HTTP](https://www.cs.cmu.edu/~xia/resources/Documents/Yin_sigcomm15.pdf) — the MPC paper and its linear QoE metric
-- [dash.js wiki](https://github.com/Dash-Industry-Forum/dash.js/wiki) and [Shaka Player: network and buffering configuration](https://shaka-player-demo.appspot.com/docs/api/tutorial-network-and-buffering-config.html) — production ABR rules and buffer settings
+- [MDN: Media Source Extensions API](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API) and [W3C Media Source Extensions](https://www.w3.org/TR/media-source-2/): how a web player appends segments to a media element
+- [web.dev: Media Source Extensions basics](https://web.dev/articles/media-mse-basics): a walkthrough of appending and managing buffers
+- [RFC 8216: HTTP Live Streaming](https://www.rfc-editor.org/rfc/rfc8216) and [Apple's HLS authoring specification](https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices): playlists, segments and bitrate ladders
+- Huang et al., [A buffer-based approach to rate adaptation](https://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf): the BBA paper, measured on Netflix traffic
+- Yin et al., [A control-theoretic approach for dynamic adaptive video streaming over HTTP](https://www.cs.cmu.edu/~xia/resources/Documents/Yin_sigcomm15.pdf): the MPC paper and its linear QoE metric
+- [dash.js wiki](https://github.com/Dash-Industry-Forum/dash.js/wiki) and [Shaka Player: network and buffering configuration](https://shaka-player-demo.appspot.com/docs/api/tutorial-network-and-buffering-config.html): production ABR rules and buffer settings
 
 ## Interview angle
 
@@ -85,8 +85,8 @@ Throughput rules react to the network quickly and start well, but measurements a
 
 ## Challenges
 
-1. **`hybridRule`** — combine the throughput estimate (harmonic mean of recent segments) with the buffer-based rule and add hysteresis: climb at most one rung at a time and only with headroom, hold the current rung while the buffer is healthy. The test requires 0 stalls on a 60 s buffer across 100 traces, fewer switches than the buffer-based rule, and a better total QoE than both rules in this chapter.
-2. **`createSegmentCache`** — a prefetch cache keyed by segment index and bitrate, bounded by total size in kbits with least-recently-used eviction; `has` counts as a use, and a segment larger than the whole cache is not stored.
+1. **`hybridRule`**: combine the throughput estimate (harmonic mean of recent segments) with the buffer-based rule and add hysteresis: climb at most one rung at a time and only with headroom, hold the current rung while the buffer is healthy. The test requires 0 stalls on a 60 s buffer across 100 traces, fewer switches than the buffer-based rule, and a better total QoE than both rules in this chapter.
+2. **`createSegmentCache`**: a prefetch cache keyed by segment index and bitrate, bounded by total size in kbits with least-recently-used eviction; `has` counts as a use, and a segment larger than the whole cache is not stored.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 60-adaptive-bitrate-and-media-pipeline
@@ -96,8 +96,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — fetching only what is needed next, applied to code instead of media
-- Chapter 28 (realtime transport) — the network layer under live streams
-- Chapter 52 (frontend observability) — collecting stall and startup metrics from real sessions
-- Chapter 61 (time-series downsampling and charts) — another pipeline that trades fidelity for throughput
-- Huang et al., [A buffer-based approach to rate adaptation](https://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf) — the full argument and Netflix measurements
+- Chapter 17 (code splitting): fetching only what is needed next, applied to code instead of media
+- Chapter 28 (realtime transport): the network layer under live streams
+- Chapter 52 (frontend observability): collecting stall and startup metrics from real sessions
+- Chapter 61 (time-series downsampling and charts): another pipeline that trades fidelity for throughput
+- Huang et al., [A buffer-based approach to rate adaptation](https://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf): the full argument and Netflix measurements

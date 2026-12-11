@@ -6,7 +6,7 @@
 
 ## The problem
 
-A page “feels slow” even though the HTML arrived quickly. Often render-blocking CSS (or blocking scripts in `<head>`) postpones first paint. Without a model of the **critical rendering path**, teams ship giant CSS bundles and guess at LCP/FCP fixes.
+A page "feels slow" even though the HTML arrived quickly. Often render-blocking CSS (or blocking scripts in `<head>`) postpones first paint. Without a model of the **critical rendering path**, teams ship giant CSS bundles and guess at LCP/FCP fixes.
 
 ## How it works
 
@@ -15,14 +15,14 @@ A page “feels slow” even though the HTML arrived quickly. Often render-block
 Simplified, deterministic rules in this chapter:
 
 1. HTML parse advances over time; blocking JS pauses the parser.
-2. All CSS here is render-blocking — FCP waits for CSSOM readiness.
+2. All CSS here is render-blocking, so FCP waits until the CSSOM is ready.
 3. `async` scripts do not delay parse/FCP; `defer` runs after parse and does not own FCP.
 
 `simulateCrp(resources)` returns a paint timeline with `fcpMs` and parse milestones.
 
 ## The code
 
-- [`simulateCrp`](critical-rendering-path.ts) — resources in → timeline + FCP
+- [`simulateCrp`](critical-rendering-path.ts): resources in → timeline + FCP
 
 ## Run it
 
@@ -67,19 +67,19 @@ RESULT: blocking CSS → FCP 210 ms; without CSS → FCP 100 ms.
 
 - [web.dev: Critical rendering path](https://web.dev/articles/critical-rendering-path)
 - Chrome DevTools Performance / Coverage for unused CSS
-- HTTP/2+ multiplexing helps download, not “CSS stopped being render-blocking”
-- MDN [Critical rendering path](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path) — the browser's own description of the pipeline
-- web.dev [Preload critical assets](https://web.dev/articles/preload-critical-assets) — when preload helps and when it steals bandwidth
-- web.dev [Defer non-critical CSS](https://web.dev/articles/defer-non-critical-css) — the inline-critical-CSS pattern
+- HTTP/2+ multiplexing helps download, not "CSS stopped being render-blocking"
+- MDN [Critical rendering path](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path): the browser's own description of the pipeline
+- web.dev [Preload critical assets](https://web.dev/articles/preload-critical-assets): when preload helps and when it steals bandwidth
+- web.dev [Defer non-critical CSS](https://web.dev/articles/defer-non-critical-css): the inline-critical-CSS pattern
 
 ## Interview angle
 
 1. Walk from HTML bytes to first paint. *Hint:* Parse HTML into the DOM and CSS into the CSSOM, combine them into a render tree, then lay out and paint; CSS blocks the render tree, not DOM building. *Follow-up:* Where does CSS block?
-2. async vs defer vs blocking script — pick for analytics vs app bootstrap. *Hint:* Analytics is non-critical so async fits; app bootstrap that needs the DOM uses defer; blocking scripts pause the parser. *Follow-up:* What breaks if two async scripts depend on each other?
+2. Which script loading (async, defer or blocking) suits analytics, and which suits the app bootstrap? *Hint:* Analytics is non-critical so async fits; app bootstrap that needs the DOM uses defer; blocking scripts pause the parser. *Follow-up:* What breaks if two async scripts depend on each other?
 3. How do preload and prefetch differ? *Hint:* Preload fetches something this page needs at high priority; prefetch fetches for a likely future navigation at low priority. *Follow-up:* Which one risks stealing bandwidth from the LCP image?
 4. Why can one CSS file delay LCP even if the LCP image is ready? *Hint:* The browser will not paint until the CSSOM is ready, so a slow blocking stylesheet holds back every paint including the image. *Follow-up:* How would you shorten the CSS critical path?
 5. How do you measure CRP in DevTools? *Hint:* Use the Performance panel to see when CSS finishes, when parsing resumes and when the FCP and LCP markers fire. *Follow-up:* Which number in the demo corresponds to the FCP marker?
-6. What does “render-blocking” mean for fonts? *Hint:* Text may be invisible or swapped until the font arrives, depending on font-display, which moves first meaningful text paint. *Follow-up:* When is font-display: optional the right choice?
+6. What does "render-blocking" mean for fonts? *Hint:* Text may be invisible or swapped until the font arrives, depending on font-display, which moves first meaningful text paint. *Follow-up:* When is font-display: optional the right choice?
 7. When is inline critical CSS worth it? *Hint:* When a small above-the-fold slice removes a blocking round trip and the rest of the CSS can load asynchronously. *Follow-up:* What do you lose on repeat visits compared with a cached stylesheet?
 8. How does HTTP/2 or HTTP/3 change CRP tactics? *Hint:* Multiplexing makes many small requests cheaper, but CSS is still render-blocking, so bundling choices change while blocking rules do not. *Follow-up:* Does HTTP/2 make inlining critical CSS pointless?
 
@@ -92,8 +92,8 @@ RESULT: blocking CSS → FCP 210 ms; without CSS → FCP 100 ms.
 
 ## Challenges
 
-1. **`simulateCrpWithPreload`** — preload discovery starts CSS earlier.
-2. **`simulateFontBlocking`** — optional vs block font paint times.
+1. **`simulateCrpWithPreload`**: preload discovery starts CSS earlier.
+2. **`simulateFontBlocking`**: optional vs block font paint times.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 03-critical-rendering-path

@@ -1,6 +1,6 @@
 # Mock interviews
 
-Practice the SDM-shaped **45-minute** frontend system design loop. Every mock below links back to runnable chapter demos — quote numbers you personally ran.
+Practice the SDM-shaped **45-minute** frontend system design loop. Every mock links back to runnable chapter demos, so quote numbers you ran yourself.
 
 ## Levels
 
@@ -29,7 +29,7 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 
 ## Client-cost toolkit
 
-- **DOM:** visible rows × nodes/row; flag > ~1–2k interactive nodes without virtualization.
+- **DOM:** visible rows × nodes/row; flag > ~1-2k interactive nodes without virtualization.
 - **Network:** keystrokes × debounce; feed pages × scroll rate.
 - **Main thread:** anything > 50ms is a long task.
 - **Memory:** entities × bytes; warn on unbounded caches.
@@ -73,7 +73,7 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 
 - No `AbortController` / ignoring stale responses
 - Virtualization skipped for 100k rows
-- CLS shrug (“images will load”)
+- CLS shrug ("images will load")
 - JWT in `localStorage`
 - Missing focus restore after modal/lightbox
 - `await` in a loop creating waterfalls

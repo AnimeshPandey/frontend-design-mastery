@@ -16,9 +16,9 @@ A single-page app signs users in with OAuth's authorization code flow. It is a p
 
 ## The code
 
-- [`s256`, `randomString`, `createAuthServer`](oauth-oidc-pkce-for-spas.ts) — PKCE challenges and single-use codes
-- [`signIns`](oauth-oidc-pkce-for-spas.ts) — code interception and forged callbacks against four clients
-- [`xssAftermath`](oauth-oidc-pkce-for-spas.ts) — what a script can take, by where the tokens live
+- [`s256`, `randomString`, `createAuthServer`](oauth-oidc-pkce-for-spas.ts): PKCE challenges and single-use codes
+- [`signIns`](oauth-oidc-pkce-for-spas.ts): code interception and forged callbacks against four clients
+- [`xssAftermath`](oauth-oidc-pkce-for-spas.ts): what a script can take, by where the tokens live
 
 ## Run it
 
@@ -57,12 +57,12 @@ PKCE and `state` cost one hash and one comparison, so every client uses both. Th
 
 ## How it's done in production
 
-- [RFC 7636: PKCE](https://datatracker.ietf.org/doc/html/rfc7636) — the code verifier and S256 challenge, with a worked example
-- [RFC 9700: OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700) — PKCE for all clients, CSRF protection, refresh token rotation and no implicit flow
-- [OAuth 2.0 for Browser-Based Applications](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps) — the backend-for-frontend, token-mediating backend and browser-only patterns compared
-- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) — ID tokens, `nonce` and how the client validates them
-- [Auth0: refresh token rotation](https://auth0.com/docs/secure/tokens/refresh-tokens/refresh-token-rotation) — reuse detection that revokes the token family
-- [RFC 9449: DPoP](https://datatracker.ietf.org/doc/html/rfc9449) — binding tokens to a key the client holds, so a stolen token alone is not enough
+- [RFC 7636: PKCE](https://datatracker.ietf.org/doc/html/rfc7636): the code verifier and S256 challenge, with a worked example
+- [RFC 9700: OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700): PKCE for all clients, CSRF protection, refresh token rotation and no implicit flow
+- [OAuth 2.0 for Browser-Based Applications](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps): the backend-for-frontend, token-mediating backend and browser-only patterns compared
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html): ID tokens, `nonce` and how the client validates them
+- [Auth0: refresh token rotation](https://auth0.com/docs/secure/tokens/refresh-tokens/refresh-token-rotation): reuse detection that revokes the token family
+- [RFC 9449: DPoP](https://datatracker.ietf.org/doc/html/rfc9449): binding tokens to a key the client holds, so a stolen token alone is not enough
 
 ## Interview angle
 
@@ -86,8 +86,8 @@ PKCE and `state` cost one hash and one comparison, so every client uses both. Th
 
 ## Challenges
 
-1. **`verifyPkce`** — the authorization server's check: accept only S256, reject verifiers outside 43–128 unreserved characters, and compare the base64url SHA-256 of the verifier with the stored challenge.
-2. **`createRefreshStore`** — refresh token rotation: every refresh returns a new token, reusing an old one revokes the whole family, and a family ends at its absolute lifetime.
+1. **`verifyPkce`**: the authorization server's check: accept only S256, reject verifiers outside 43-128 unreserved characters, and compare the base64url SHA-256 of the verifier with the stored challenge.
+2. **`createRefreshStore`**: refresh token rotation: every refresh returns a new token, reusing an old one revokes the whole family, and a family ends at its absolute lifetime.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 73-oauth-oidc-pkce-for-spas
@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 23 (tokens and storage) — cookies, storage and what an injected script can read
-- Chapter 72 (CORS and preflight) — calling APIs from the SPA directly against through a same-origin backend
-- Chapter 22 (XSS-safe HTML) — preventing the injected script that every token choice above assumes
-- [OAuth.net: PKCE](https://oauth.net/2/pkce/) — a short overview with links to library support
-- [Okta: authorization code with PKCE](https://developer.okta.com/docs/guides/implement-grant-type/authcodepkce/main/) — the flow step by step for a browser app
+- Chapter 23 (tokens and storage): cookies, storage and what an injected script can read
+- Chapter 72 (CORS and preflight): calling APIs from the SPA directly against through a same-origin backend
+- Chapter 22 (XSS-safe HTML): preventing the injected script that every token choice above assumes
+- [OAuth.net: PKCE](https://oauth.net/2/pkce/): a short overview with links to library support
+- [Okta: authorization code with PKCE](https://developer.okta.com/docs/guides/implement-grant-type/authcodepkce/main/): the flow step by step for a browser app
