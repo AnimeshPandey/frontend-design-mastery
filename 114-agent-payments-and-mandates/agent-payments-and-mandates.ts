@@ -124,3 +124,75 @@ export function retries(ps: Payment[], r: Retry) {
   }
   return { duplicates: charges - ps.length };
 }
+
+export type MandateLine = { sku: string; size?: string; qty: number; unit: number };
+export type FinalCheckout = { mandate: string; merchant: string; category: string; currency: string; lines: MandateLine[]; shipping: number; tax: number };
+export type OpenMandate = {
+  id: string;
+  currency: string;
+  maxTotal: number;
+  categories: string[];
+  merchants?: string[];
+  items?: { sku: string; size?: string }[];
+  notAfter: number;
+  approveAbove: number;
+};
+export type CheckReason = "wrong mandate" | "expired" | "already used" | "currency" | "merchant" | "category" | "item" | "over budget";
+
+const minor = (n: number) => {
+  if (!Number.isInteger(n) || n < 0) throw new RangeError(`not a whole number of minor units: ${n}`);
+  return n;
+};
+
+export function checkCheckout(
+  open: OpenMandate,
+  co: FinalCheckout,
+  now: number,
+  used: Set<string>,
+): { ok: true; total: number; needsApproval: boolean } | { ok: false; reason: CheckReason } {
+  minor(open.maxTotal);
+  minor(open.approveAbove);
+  let total = minor(co.shipping) + minor(co.tax);
+  for (const l of co.lines) {
+    if (!Number.isInteger(l.qty) || l.qty < 1) throw new RangeError(`bad quantity: ${l.qty}`);
+    total += l.qty * minor(l.unit);
+  }
+  const fail = (reason: CheckReason) => ({ ok: false as const, reason });
+  if (co.mandate !== open.id) return fail("wrong mandate");
+  if (now > open.notAfter) return fail("expired");
+  if (used.has(open.id)) return fail("already used");
+  if (co.currency.toLowerCase() !== open.currency.toLowerCase()) return fail("currency");
+  if (open.merchants && !open.merchants.includes(co.merchant)) return fail("merchant");
+  if (!open.categories.includes(co.category)) return fail("category");
+  const items = open.items;
+  if (items && !co.lines.every((l) => items.some((i) => i.sku === l.sku && (i.size === undefined || i.size === l.size)))) return fail("item");
+  if (total > open.maxTotal) return fail("over budget");
+  return { ok: true, total, needsApproval: total > open.approveAbove };
+}
+
+export type PayRequest = { key: string; mandate: string; merchant: string; amount: number };
+export type Charge = { id: string; mandate: string; merchant: string; amount: number };
+
+export function createProcessor() {
+  const byKey = new Map<string, { req: PayRequest; charge: Charge }>();
+  const byMandate = new Map<string, Charge>();
+  const list: Charge[] = [];
+  return {
+    pay(req: PayRequest) {
+      const seen = byKey.get(req.key);
+      if (seen) {
+        if (seen.req.mandate !== req.mandate || seen.req.merchant !== req.merchant || seen.req.amount !== req.amount) {
+          throw new Error("idempotency key reused with a different request");
+        }
+        return { id: seen.charge.id, amount: seen.charge.amount, replayed: true };
+      }
+      if (byMandate.has(req.mandate)) throw new Error("mandate already used");
+      const charge = { id: `ch_${list.length + 1}`, mandate: req.mandate, merchant: req.merchant, amount: req.amount };
+      list.push(charge);
+      byKey.set(req.key, { req: { ...req }, charge });
+      byMandate.set(req.mandate, charge);
+      return { id: charge.id, amount: charge.amount, replayed: false };
+    },
+    charges: () => list.map((c) => ({ ...c })),
+  };
+}
