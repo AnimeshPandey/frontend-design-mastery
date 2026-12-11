@@ -77,3 +77,42 @@ export function xssAftermath(rng: Rng, storage: Storage, incidents: number) {
   }
   return { exfiltrated, meanHours: attackerMinutes / incidents / 60 };
 }
+
+export function verifyPkce(stored: { challenge: string; method: string }, verifier: string | undefined): boolean {
+  if (stored.method !== "S256" || verifier === undefined) return false;
+  if (!/^[A-Za-z0-9\-._~]{43,128}$/.test(verifier)) return false;
+  return s256(verifier) === stored.challenge;
+}
+
+export function createRefreshStore({ maxLifetime }: { maxLifetime: number }) {
+  type Family = { user: string; start: number; latest: string; revoked: boolean };
+  const families: Family[] = [];
+  const tokens = new Map<string, Family>();
+  let n = 0;
+  const mint = (f: Family) => {
+    const t = `rt-${++n}-${f.user}`;
+    tokens.set(t, f);
+    f.latest = t;
+    return t;
+  };
+  return {
+    issue(user: string, now: number) {
+      const f: Family = { user, start: now, latest: "", revoked: false };
+      families.push(f);
+      return mint(f);
+    },
+    refresh(token: string, now: number): string | null {
+      const f = tokens.get(token);
+      if (!f || f.revoked || now - f.start > maxLifetime) return null;
+      if (token !== f.latest) {
+        f.revoked = true;
+        return null;
+      }
+      return mint(f);
+    },
+    revoke(token: string) {
+      const f = tokens.get(token);
+      if (f) f.revoked = true;
+    },
+  };
+}
