@@ -126,3 +126,61 @@ export function write(rng: Rng, sessions: number, w: Write) {
   }
   return { poisoned, influenced: poisoned * RECALLED_AGAIN, lostUseful: (lostUseful / sessions) * 1_000, prompts: prompts / sessions };
 }
+
+export type Stored = {
+  id: string;
+  user: string;
+  project: string;
+  kind: "preference" | "fact";
+  text: string;
+  from: { type: "person" | "document"; id: string };
+};
+
+export function createMemoryStore() {
+  const items: Stored[] = [];
+  let next = 1;
+  return {
+    remember(m: Omit<Stored, "id"> & { confirmed?: boolean }) {
+      if (m.text.trim() === "") throw new RangeError("memory text is empty");
+      if (m.from.type === "document" && !m.confirmed) throw new Error("document memories need confirmation");
+      const same = items.find((x) => x.user === m.user && x.kind === m.kind && x.text === m.text && (m.kind === "preference" || x.project === m.project));
+      if (same) return same.id;
+      const id = `m${next++}`;
+      items.push({ id, user: m.user, project: m.project, kind: m.kind, text: m.text, from: m.from });
+      return id;
+    },
+    recall(user: string, project: string) {
+      return items.filter((x) => x.user === user && (x.kind === "preference" || x.project === project)).map((x) => ({ ...x }));
+    },
+    forgetFrom(sourceId: string) {
+      let n = 0;
+      for (let i = items.length - 1; i >= 0; i--) {
+        if (items[i]!.from.id !== sourceId) continue;
+        items.splice(i, 1);
+        n++;
+      }
+      return n;
+    },
+    forget(user: string, id: string) {
+      const i = items.findIndex((x) => x.id === id && x.user === user);
+      if (i < 0) return false;
+      items.splice(i, 1);
+      return true;
+    },
+  };
+}
+
+export function checkFact(
+  fact: { value: string; writtenAt: number; sourceKey?: string },
+  now: number,
+  read: (key: string) => string | undefined,
+  maxAge: number,
+): { status: "fresh" | "unverified"; value: string } | { status: "updated"; value: string; was: string } | { status: "gone" | "expired" } {
+  if (now < fact.writtenAt) throw new RangeError("fact written in the future");
+  if (fact.sourceKey !== undefined) {
+    const current = read(fact.sourceKey);
+    if (current === undefined) return { status: "gone" };
+    return current === fact.value ? { status: "fresh", value: current } : { status: "updated", value: current, was: fact.value };
+  }
+  return now - fact.writtenAt > maxAge ? { status: "expired" } : { status: "unverified", value: fact.value };
+}
