@@ -168,3 +168,46 @@ export const OWNER: Record<StateKind, string> = {
   "global client": "one app store",
   "local UI": "the component that renders it",
 };
+
+export function createSelector<S, R>(
+  inputs: Array<(s: S) => unknown>,
+  combine: (...args: never[]) => R,
+): ((s: S) => R) & { recomputations(): number } {
+  let last: unknown[] | null = null;
+  let value!: R;
+  let count = 0;
+  const select = (s: S) => {
+    const args = inputs.map((f) => f(s));
+    if (!last || args.some((a, i) => !Object.is(a, last![i]))) {
+      last = args;
+      value = (combine as (...a: unknown[]) => R)(...args);
+      count++;
+    }
+    return value;
+  };
+  return Object.assign(select, { recomputations: () => count });
+}
+
+export type ModuleDecl = { name: string; owns: string[]; writes: string[] };
+export type Violation = { key: string; kind: "multiple owners" | "non-owner write" | "unowned"; modules: string[] };
+
+export function checkOwnership(modules: ModuleDecl[]): Violation[] {
+  const owners = new Map<string, string[]>();
+  const writers = new Map<string, string[]>();
+  for (const m of modules) {
+    for (const k of m.owns) owners.set(k, [...(owners.get(k) ?? []), m.name]);
+    for (const k of m.writes) writers.set(k, [...(writers.get(k) ?? []), m.name]);
+  }
+  const out: Violation[] = [];
+  for (const key of [...new Set([...owners.keys(), ...writers.keys()])].sort()) {
+    const own = owners.get(key) ?? [];
+    const write = writers.get(key) ?? [];
+    if (own.length > 1) out.push({ key, kind: "multiple owners", modules: own });
+    else if (own.length === 0) out.push({ key, kind: "unowned", modules: write });
+    else {
+      const strangers = write.filter((w) => !own.includes(w));
+      if (strangers.length > 0) out.push({ key, kind: "non-owner write", modules: strangers });
+    }
+  }
+  return out;
+}
