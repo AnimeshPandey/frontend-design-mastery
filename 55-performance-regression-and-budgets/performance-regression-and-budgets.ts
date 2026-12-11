@@ -49,3 +49,27 @@ export function evaluate(rng: Rng, detector: Detector, trials: number, regressio
   }
   return alarms / trials;
 }
+
+export function cusum(series: number[], o: { target: number; slack: number; threshold: number }): number | null {
+  let s = 0;
+  for (let i = 0; i < series.length; i++) {
+    s = Math.max(0, s + series[i]! - o.target - o.slack);
+    if (s > o.threshold) return i;
+  }
+  return null;
+}
+
+export function checkBudgets(
+  routes: Record<string, string[]>,
+  before: Record<string, number>,
+  after: Record<string, number>,
+  budgets: Record<string, number>,
+) {
+  return Object.entries(routes).map(([route, chunks]) => {
+    const kb = chunks.reduce((sum, c) => sum + after[c]!, 0);
+    const grewMost = chunks.reduce((best, c) =>
+      after[c]! - (before[c] ?? 0) > after[best]! - (before[best] ?? 0) ? c : best,
+    );
+    return { route, kb, budget: budgets[route]!, over: kb > budgets[route]!, grewMost };
+  });
+}
