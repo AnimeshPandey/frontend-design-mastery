@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createListbox } from "./selection-and-focus.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("ListboxModel / RovingTabindex", () => {
   it("keeps exactly one tabIndex=0 among items", () => {
@@ -30,5 +31,25 @@ describe("ListboxModel / RovingTabindex", () => {
     list.setActive(2);
     list.move(1);
     expect(list.activeIndex).toBe(2);
+  });
+});
+
+describe("property: roving tabindex under random key presses", () => {
+  it("exactly one item is tabbable, it is the active descendant, and wrapping is arithmetic modulo the size", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const size = rng.int(1, 30);
+      const wrap = rng.next() < 0.5;
+      const lb = createListbox({ size, wrap });
+      let expected = 0;
+      for (let k = rng.int(0, 50); k > 0; k--) {
+        const delta = rng.int(-3, 3);
+        lb.move(delta);
+        expected = wrap ? (((expected + delta) % size) + size) % size : Math.min(size - 1, Math.max(0, expected + delta));
+        expect(lb.activeIndex).toBe(expected);
+        expect(Array.from({ length: size }, (_, i) => lb.tabIndexFor(i)).filter((t) => t === 0)).toHaveLength(1);
+        expect(lb.ariaActiveDescendant()).toBe(lb.itemId(expected));
+      }
+    }
   });
 });

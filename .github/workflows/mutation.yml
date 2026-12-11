@@ -1,0 +1,29 @@
+name: Mutation
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Mutate lib/ and six sampled chapters (sample rotates daily)
+        run: |
+          set -o pipefail
+          npm run -s mutate -- --seed "$(date -u +%j)" | tee mutation-report.txt
+      - if: always()
+        run: |
+          { echo '## Mutation report'; echo '```text'; cat mutation-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

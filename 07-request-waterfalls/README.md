@@ -1,5 +1,7 @@
 # 07 · Request Waterfalls
 
+> Level: L3 · Part 2 · Builds on: 06
+
 > Stop awaiting independent fetches in a loop — measure sequential vs parallel vs DAG time.
 
 ## The problem
@@ -51,6 +53,8 @@ RESULT: sequential 600 ms; parallel 200 ms; DAG 400 ms.
 ## Trade-offs
 
 Parallelism needs care: thundering herds, browser connection limits, and backends that prefer batched APIs. A BFF can collapse waterfalls server-side. Suspense and route loaders change *where* the waterfall appears — they do not delete physics.
+
+**Model limits:** fixed latencies on a fake network with unlimited parallel connections; it omits connection limits, bandwidth sharing, request priorities and latency variance.
 
 ## How it's done in production
 

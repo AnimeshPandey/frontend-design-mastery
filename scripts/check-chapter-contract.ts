@@ -24,8 +24,7 @@ const BOILERPLATE = [
   "Re-run the demo after changing one constant",
 ];
 const MOCK_BANNED = ["PrimarySurface", "assume a concrete answer", "Say assumptions out loud"];
-const V2_FROM = 42;
-const LEVEL_LINE = /^> Level: L[3-6] · Part (1[3-9]|[1-9]) · Builds on: (all|\d{2}(, \d{2})*)$/m;
+const LEVEL_LINE = /^> Level: L[3-6] · Part ([1-9]|1[0-9]|20) · Builds on: (all|none|\d{2}(, \d{2})*)$/m;
 const SOLUTIONS_URL = "https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/";
 const LEVELS = ["Senior", "Staff", "Principal"];
 
@@ -125,6 +124,14 @@ for (const dir of chapters) {
   );
   if (links.size < 3) fail("production links", dir, `${links.size} distinct https links (need ≥3)`);
   const challenges = numbered(sec.get("Challenges") ?? "");
+  if (!md.includes(`](../assets/${dir}.svg)`) || !existsSync(join(ROOT, "assets", `${dir}.svg`))) {
+    fail("diagram", dir, `How it works must embed ../assets/${dir}.svg`);
+  }
+  if (md.split(/\s+/).length < 750) fail("depth", dir, "README under 750 words");
+  const unit = readdirSync(join(ROOT, dir)).find((f) => f.endsWith(".test.ts") && f !== "challenges.test.ts");
+  if (!unit || !/\b(it|describe)\(\s*["'`][^"'`]*property/i.test(readFileSync(join(ROOT, dir, unit), "utf8"))) {
+    fail("property test", dir, "no it()/describe() titled with \"property\" in the chapter's unit tests");
+  }
   const known = challengeNames(dir);
   if (challenges.length !== 2) fail("challenges", dir, `${challenges.length} items (need exactly 2)`);
   challenges.forEach((c, i) => {
@@ -133,10 +140,8 @@ for (const dir of chapters) {
     else if (!known.has(id)) fail("challenges", dir, `item ${i + 1} names \`${id}\`, not imported by challenges.test.ts`);
   });
   if (!(sec.get("Challenges") ?? "").includes(`${SOLUTIONS_URL}${dir}`)) fail("solutions link", dir, `Challenges does not link ${SOLUTIONS_URL}${dir}`);
-  if (Number(dir.slice(0, 2)) >= V2_FROM) {
-    if (!LEVEL_LINE.test(md)) fail("v2 level line", dir, "missing `> Level: L5 · Part 14 · Builds on: 17, 49` line");
-    if (!/\*\*Model limits:\*\*\s*\S+/.test(sec.get("Trade-offs") ?? "")) fail("v2 model limits", dir, "Trade-offs has no **Model limits:** line");
-  }
+  if (!LEVEL_LINE.test(md)) fail("v2 level line", dir, "missing `> Level: L5 · Part 14 · Builds on: 17, 49` line");
+  if (!/\*\*Model limits:\*\*\s*\S+/.test(sec.get("Trade-offs") ?? "")) fail("v2 model limits", dir, "Trade-offs has no **Model limits:** line");
   for (const f of readdirSync(join(ROOT, dir))) {
     if (/\.(md|ts)$/.test(f) && readFileSync(join(ROOT, dir, f), "utf8").includes("TODO(scaffold)")) {
       fail("scaffold markers", dir, `${f} still has TODO(scaffold) markers`);

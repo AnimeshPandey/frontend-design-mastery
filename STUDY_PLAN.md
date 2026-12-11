@@ -1,6 +1,14 @@
-# Study plan (v1.0 — ~8 weeks)
+# Study plan (15 weeks, three tracks)
 
-Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki (`flashcards/frontend-design-mastery.tsv`).
+| Track | Level | Weeks | Chapters | Mocks | Finish when you can |
+|---|---|---|---|---|---|
+| **Foundations** | L3 Senior | 1–8 | 01–41 (Parts 1–12) | 01–11 | explain every demo number in [CHEATSHEET.md](CHEATSHEET.md) and pass `npm run quiz -- --level L3` |
+| **Architect** | L4–L5 | 9–12 | 42–71 (Parts 13–16) | 12–17, 20 | run a 45-minute mock at the Staff bar in [LEVELS.md](interviews/LEVELS.md) |
+| **Staff** | L5–L6 | 13–15 | 72–86 (Parts 17–19) plus the [architecture kit](architecture-kit/) | 18, 19, 21, 22 | write an ADR that passes the chapter 84 lint and defend it in a review |
+
+Each track assumes the one before it. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
+
+Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
 **Daily budget:** 1–2 hours; mock and design days run 2–3 hours. A mock may cite chapters you have not reached yet as preview items; day 35 revisits them.
 

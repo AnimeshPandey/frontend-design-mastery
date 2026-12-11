@@ -1,5 +1,7 @@
 # 06 · HTTP Cache Headers
 
+> Level: L3 · Part 2 · Builds on: none
+
 > Freshness (`max-age`) vs validation (`ETag`) — HIT, STALE, MISS, REVALIDATE.
 
 ## The problem
@@ -60,6 +62,8 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 | `max-age` long + hashed URL | JS/CSS fingerprints | HTML shell that must update |
 | `no-cache` + ETag | Always validate, reuse body on 304 | Extra RTT every time |
 | `no-store` | Sensitive personalized data | Immutable CDN assets |
+
+**Model limits:** max-age, no-cache, no-store and validators for one stored response; it omits s-maxage, Vary, stale-while-revalidate, heuristic freshness, the Age header and shared caches.
 
 ## How it's done in production
 

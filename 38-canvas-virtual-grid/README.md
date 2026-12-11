@@ -1,5 +1,7 @@
 # 38 · Canvas Virtual Grid
 
+> Level: L4 · Part 11 · Builds on: 11, 27
+
 > 100k cells windowed draw/hit-test.
 
 ## The problem
@@ -10,7 +12,7 @@ A spreadsheet or data grid with 100,000 cells cannot mount one DOM node per cell
 
 ![Diagram](../assets/38-canvas-virtual-grid.svg)
 
-`windowGrid(input)` takes the grid size, cell size, viewport and scroll offsets and returns the visible `rowStart`, `rowEnd`, `colStart` and `colEnd` ranges, the number of `drawCalls` for that window, and `domNodesIfMounted` for comparison. `hitTest(input, x, y)` converts a pixel position back into a `{ row, col, id }`. The demo's 100,000-cell grid needs 100,000 DOM nodes if mounted, but a canvas draws 324 cells for rows 99 to 126 and columns 4 to 16, and a click at (40, 30) resolves to cell `101:5`.
+`windowGrid(input)` takes the grid size, cell size, viewport and scroll offsets and returns the visible `rowStart`, `rowEnd`, `colStart` and `colEnd` ranges, the number of `drawCalls` for that window, and `domNodesIfMounted` for comparison. `hitTest(input, x, y)` converts a pixel position back into a `{ row, col, id }`. The demo's 100,000-cell grid needs 100,000 DOM nodes if mounted, but a canvas draws 324 cells for rows 99 to 126 and columns 4 to 16, and a click at (40, 30) resolves to cell `101:5`. The window ends at the cell holding the last visible pixel, so a viewport that starts partway into a cell still draws the partly visible row and column at its far edge.
 
 ## The code
 
@@ -45,6 +47,8 @@ RESULT: DOM 100000 vs canvas draws 324; hit 101:5.
 ## Trade-offs
 
 Canvas wins when many simple cells are visible at once, because one draw per cell avoids per-node style and layout work and gives full control over rendering. The DOM wins on accessibility, text selection, find-in-page, browser zoom and developer tooling. A virtualized DOM grid (chapter 11) is usually enough below tens of thousands of visible cells, and a canvas grid needs an accessible mirror and careful handling of device pixel ratio.
+
+**Model limits:** fixed cell sizes, with draw calls counted rather than timed; it omits text measurement, device pixel ratio, accessibility of canvas content and frozen rows or columns.
 
 ## How it's done in production
 

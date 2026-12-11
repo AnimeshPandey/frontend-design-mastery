@@ -1,5 +1,7 @@
 # 02 · Event Loop
 
+> Level: L3 · Part 1 · Builds on: none
+
 > Tasks, microtasks, and why `setTimeout(0)` loses to `Promise.then`.
 
 ## The problem
@@ -61,6 +63,8 @@ RESULT: classic order: sync → promise-then → timeout-0.
 | Timing | After current task, before next timer | Scheduled delay; minimum clamp in browsers |
 | Risk | Infinite chain starves rendering | Not “next frame” — use rAF for paint-aligned work |
 | Fit | Promise/`async` continuations | Yielding to allow input/paint between chunks |
+
+**Model limits:** a discrete queue of tasks, microtasks and one render step; it omits task sources and their priorities, timer clamping, `requestAnimationFrame` timing, idle callbacks and real rendering cost.
 
 ## How it's done in production
 

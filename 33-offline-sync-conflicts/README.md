@@ -1,5 +1,7 @@
 # 33 · Offline Sync & Conflicts
 
+> Level: L5 · Part 8 · Builds on: 10, 32
+
 > Outbox queue, idempotent replay, conflict count.
 
 ## The problem
@@ -45,6 +47,8 @@ RESULT: applied 9; conflicts 1; dup skipped on enqueue/replay.
 ## Trade-offs
 
 Last-write-wins is simple and loses data silently when two people edit the same field. Version checks catch the collision but need a conflict UI or a merge rule, and field-level merges or CRDTs avoid conflicts at a much higher implementation cost. An outbox needs persistent storage, so quotas and eviction matter, and replay must keep dependencies in order so a child is never created before its parent.
+
+**Model limits:** an outbox replayed against one server with version checks; it omits automatic merging, several devices replaying at once and ordering problems between them.
 
 ## How it's done in production
 

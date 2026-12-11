@@ -1,5 +1,7 @@
 # 28 · Realtime Transport
 
+> Level: L4 · Part 6 · Builds on: 08
+
 > SSE/WS reconnect backoff+jitter; Last-Event-ID.
 
 ## The problem
@@ -45,6 +47,8 @@ RESULT: naive opens 20; backoff opens 4; SSE replay 2.
 ## Trade-offs
 
 WebSocket is bidirectional and low-overhead for chat and collaboration, but needs its own reconnect, heartbeat and auth handling. Server-sent events are simpler, run over plain HTTP, reconnect automatically and carry Last-Event-ID, but push in one direction only. Long polling works through any proxy at the cost of more requests. Choose by direction, proxy constraints and how much reconnect logic you want to own.
+
+**Model limits:** connect, drop and replay with backoff on a fake clock; it omits proxies that buffer server-sent events, head-of-line blocking, server fan-out and ordering across several tabs.
 
 ## How it's done in production
 

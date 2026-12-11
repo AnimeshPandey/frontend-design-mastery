@@ -1,5 +1,7 @@
 # 20 · Web Vitals
 
+> Level: L3 · Part 4 · Builds on: 03, 05, 18
+
 > LCP, INP, and CLS models on synthetic traces — numbers, not slogans.
 
 ## The problem
@@ -64,6 +66,8 @@ RESULT: LCP=hero-img@900ms; INP 40→260 ms; CLS 0.17.
 | Use | Debug | Gate releases |
 
 Lab runs are repeatable and good for debugging a regression, but they use one device and network. Field data from real users decides whether a release is healthy, so gate budgets on field percentiles rather than a single Lighthouse score.
+
+**Model limits:** a synthetic trace scored with simplified rules; it omits LCP candidates that change after scroll or input, the INP percentile over many interactions, CLS session windows and field variance.
 
 ## How it's done in production
 

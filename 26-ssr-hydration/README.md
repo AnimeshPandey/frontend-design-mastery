@@ -1,5 +1,7 @@
 # 26 · SSR & Hydration
 
+> Level: L4 · Part 6 · Builds on: 03, 25
+
 > Server HTML vs client render; mismatch counters.
 
 ## The problem
@@ -46,6 +48,8 @@ RESULT: Date.now → 1 mismatch(es); stable → 0; random×10 → 10.
 ## Trade-offs
 
 SSR improves first paint and crawlability but adds server cost, a TTFB dependency on data, and hydration CPU on the client, which can hurt INP on mid-tier phones. Static generation or incremental regeneration removes per-request server work for pages that rarely change. Streaming sends the shell early so LCP does not wait for the slowest data, and selective hydration lets interactive islands wake up before heavy ones.
+
+**Model limits:** a checksum and a coarse text diff between two HTML strings; it omits attribute and whitespace differences, selective hydration and the cost of hydration itself.
 
 ## How it's done in production
 

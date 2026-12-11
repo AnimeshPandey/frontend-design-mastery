@@ -1,5 +1,7 @@
 # 19 · Memory Leaks
 
+> Level: L4 · Part 4 · Builds on: 02
+
 > SPA navigations without teardown retain listeners; cleanup keeps growth flat.
 
 ## The problem
@@ -55,6 +57,8 @@ RESULT: no cleanup listeners=100; with cleanup listeners=2.
 | Diagnosis | Assert flat counts | Heap snapshots |
 
 Explicit teardown costs discipline on every subscription but makes leaks testable: assert the count returns to baseline. Weak references help caches yet give no timing guarantee, so they complement cleanup rather than replace it.
+
+**Model limits:** counts listeners and retained nodes per route; it omits real garbage collection, closures that keep large objects alive and detached DOM held by caches.
 
 ## How it's done in production
 

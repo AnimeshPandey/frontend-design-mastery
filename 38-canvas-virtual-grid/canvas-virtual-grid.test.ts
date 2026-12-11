@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { hitTest, windowGrid } from "./canvas-virtual-grid.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("canvas virtual grid", () => {
   it("drawCalls << total cells", () => {
@@ -31,5 +32,33 @@ describe("canvas virtual grid", () => {
     };
     const hit = hitTest(input, 5, 5);
     expect(hit?.id).toBe("3:2");
+  });
+});
+
+describe("property: the window covers the viewport", () => {
+  it("every cell visible at any scroll position is drawn, and a hit inside the viewport lands in the window", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const input = { rows: rng.int(1, 5_000), cols: rng.int(1, 500), cellW: rng.int(20, 200), cellH: rng.int(16, 60), viewportW: rng.int(200, 1_600), viewportH: rng.int(200, 1_000), scrollX: 0, scrollY: 0, overscan: rng.int(0, 3) };
+      input.scrollX = rng.int(0, Math.max(0, input.cols * input.cellW - input.viewportW));
+      input.scrollY = rng.int(0, Math.max(0, input.rows * input.cellH - input.viewportH));
+      const w = windowGrid(input);
+      const firstRow = Math.floor(input.scrollY / input.cellH);
+      const lastRow = Math.min(input.rows - 1, Math.floor((input.scrollY + input.viewportH - 1) / input.cellH));
+      const firstCol = Math.floor(input.scrollX / input.cellW);
+      const lastCol = Math.min(input.cols - 1, Math.floor((input.scrollX + input.viewportW - 1) / input.cellW));
+      expect(w.rowStart).toBeLessThanOrEqual(firstRow);
+      expect(w.rowEnd).toBeGreaterThan(lastRow);
+      expect(w.colStart).toBeLessThanOrEqual(firstCol);
+      expect(w.colEnd).toBeGreaterThan(lastCol);
+      expect(w.drawCalls).toBeLessThanOrEqual(input.rows * input.cols);
+      const hit = hitTest(input, rng.int(0, input.viewportW - 1), rng.int(0, input.viewportH - 1));
+      if (hit) {
+        expect(hit.row).toBeGreaterThanOrEqual(w.rowStart);
+        expect(hit.row).toBeLessThan(w.rowEnd);
+        expect(hit.col).toBeGreaterThanOrEqual(w.colStart);
+        expect(hit.col).toBeLessThan(w.colEnd);
+      }
+    }
   });
 });

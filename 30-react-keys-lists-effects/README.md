@@ -1,5 +1,7 @@
 # 30 · React Keys, Lists & Effects
 
+> Level: L3 · Part 7 · Builds on: 29
+
 > Index keys swap state; effect cleanup. (No react package.)
 
 ## The problem
@@ -47,6 +49,8 @@ RESULT: index swaps 2; stable swaps 0; leak listeners 5; clean after unmount 0.
 ## Trade-offs
 
 Stable ids cost you an identifier per item, which is usually already there, and they make reorders cheap and state follow the row. Index keys are acceptable only for static lists that never reorder or filter. Effect cleanup is cheap to write but easy to forget, so lint rules and Strict Mode's double invoke exist to expose missing ones. A dependency array that omits a value gives stale closures, and one that includes an unstable object re-runs the effect on every render.
+
+**Model limits:** index versus id keys on one list and an effect with or without cleanup; it omits Strict Mode's double effects, dependency arrays and keyed fragments.
 
 ## How it's done in production
 

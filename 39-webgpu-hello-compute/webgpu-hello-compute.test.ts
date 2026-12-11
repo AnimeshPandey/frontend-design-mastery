@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
 import { createWebGpuModel, makeFloatRange } from "./webgpu-hello-compute.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("webgpu model", () => {
   it("GPU path is faster than CPU for large n", () => {
@@ -26,5 +27,23 @@ describe("webgpu model", () => {
     m.setAdapter("unavailable");
     const r = m.sumAuto(makeFloatRange(1000));
     expect(r.path).toBe("fallback-cpu");
+  });
+});
+
+describe("property: every path computes the same sum", () => {
+  it("auto, GPU and CPU agree on the sum, and auto falls back exactly when no adapter exists", () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const rng = mulberry32(seed);
+      const values = Float64Array.from({ length: rng.int(0, 5_000) }, () => rng.int(0, 9));
+      const m = createWebGpuModel({ clock: fakeClock() });
+      const available = rng.next() < 0.5;
+      m.setAdapter(available ? "available" : "unavailable");
+      const cpu = m.sumCpu(values);
+      const auto = m.sumAuto(values);
+      expect(auto.sum).toBe(cpu.sum);
+      expect(m.sumGpu(values).sum).toBe(cpu.sum);
+      expect(auto.path).toBe(available ? "gpu" : "fallback-cpu");
+      if (available) expect(auto.elapsedMs).toBe(5 + Math.max(1, Math.ceil(values.length / 2_000_000)));
+    }
   });
 });

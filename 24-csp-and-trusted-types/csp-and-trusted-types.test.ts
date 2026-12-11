@@ -5,6 +5,8 @@ import {
   evaluateScript,
   parseCsp,
 } from "./csp-and-trusted-types.js";
+import { mulberry32 } from "../lib/rng.js";
+import type { ScriptAttempt } from "./csp-and-trusted-types.js";
 
 describe("CSP evaluator", () => {
   it("blocks inline scripts without nonce or unsafe-inline", () => {
@@ -31,5 +33,36 @@ describe("Trusted Types sink", () => {
     const tt = createTrustedTypesPolicy("default");
     sink.assign(tt.createHTML("<b>x</b>"));
     expect(sink.assignments).toBe(1);
+  });
+});
+
+describe("property: adding a source never blocks what was allowed", () => {
+  const values = ["'self'", "'unsafe-inline'", "'unsafe-eval'", "'nonce-abc'", "https://cdn.example", "https://evil.example"];
+  const attempts: ScriptAttempt[] = [
+    { kind: "eval" },
+    { kind: "inline" },
+    { kind: "inline", nonce: "abc" },
+    { kind: "inline", nonce: "xyz" },
+    { kind: "external", source: "/app.js" },
+    { kind: "external", source: "https://cdn.example/lib.js" },
+    { kind: "external", source: "https://other.example/x.js" },
+  ];
+  it("for random script-src lists, decisions are monotone and eval needs 'unsafe-eval'", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const list = values.filter(() => rng.next() < 0.4);
+      const more = [...list, values[rng.int(0, values.length - 1)]!];
+      const before = parseCsp(`default-src 'none'; script-src ${list.join(" ")}`);
+      const after = parseCsp(`default-src 'none'; script-src ${more.join(" ")}`);
+      for (const a of attempts) {
+        if (evaluateScript(before, a).allowed) expect(evaluateScript(after, a).allowed).toBe(true);
+      }
+      expect(evaluateScript(before, { kind: "eval" }).allowed).toBe(list.includes("'unsafe-eval'"));
+      const sink = createTtHtmlSink(true);
+      const policy = createTrustedTypesPolicy("p");
+      expect(() => sink.assign(`<b>${seed}</b>`)).toThrow();
+      sink.assign(policy.createHTML(`<b>${seed}</b>`));
+      expect([sink.assignments, sink.rejected]).toEqual([1, 1]);
+    }
   });
 });

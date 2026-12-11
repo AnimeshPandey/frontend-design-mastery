@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.0.0
+
+Architect Edition complete: 86 chapters in 19 parts, 22 mocks, 344 quiz questions and 688 flashcards.
+
+- Every chapter now carries a `Level` line (L3 Senior to L6 Staff/Principal), the chapters it builds on, and a **Model limits** line in its trade-offs; chapters 01–41 gained them in this release.
+- Every chapter has a seeded property test. The 31 chapters that lacked one gained it, and the contract now fails a chapter without one, without its diagram, or under 750 words.
+- The new property tests found two bugs, now fixed. Chapter 13: a cache hit did not abort the search already in flight, so an older, slower response could paint over the cached result. Chapter 38: the visible-cell range was computed from the viewport size alone and could miss the last partly visible row or column; it now ends at the cell holding the last visible pixel.
+- Glossary rewritten: 99 terms of two to four sentences each, linked to their chapters. Cheat sheet rebuilt with five columns (idea, trade-off, demo number, the question it answers) for all 86 chapters.
+- Study plan organised as three tracks: Foundations (01–41), Architect (42–71) and Staff (72–86 plus the architecture kit). Company mapping covers mocks 12–22.
+- Quiz questions and flashcards are tagged by level and difficulty (`npm run quiz -- --level L5`); flashcards also ship as an Anki import file with stable note ids.
+- A static docs site built from the Markdown, with the quiz and flashcards in the browser, deploys to GitHub Pages from `main`.
+- Tag pushes now create the GitHub release from this changelog. A weekly job checks every external link and opens an issue when one breaks; a nightly, non-blocking job runs mutation testing on `lib/` and six rotating chapters against a per-file baseline.
+- Fidelity audit: every demo number quoted in the cheat sheet appears in that chapter's demo output; all 613 external links returned 200 on 11 December 2026.
+
 ## v1.9.0
 
 - Part 19, architecture leadership (Architect Edition): 84 decision frameworks and ADRs, 85 tech debt and ROI, 86 team topology and ownership. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.

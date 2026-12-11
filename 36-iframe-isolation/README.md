@@ -1,5 +1,7 @@
 # 36 · iframe Isolation
 
+> Level: L4 · Part 10 · Builds on: 22, 24
+
 > Sandbox + postMessage origin check.
 
 ## The problem
@@ -47,6 +49,8 @@ RESULT: scripts blocked=true; spoofAccepted no-check=5 check=0.
 ## Trade-offs
 
 Iframes give the strongest isolation available in the browser, including separate origins and optionally separate processes, but each one costs memory and load time, resizing needs a message bridge, and accessibility and focus cross a frame boundary awkwardly. JavaScript-level integration is lighter and shares state, but a bug or compromise in one team's code affects the whole page. Use frames for untrusted or independently deployed UI, and verify every message you receive.
+
+**Model limits:** sandbox tokens that allow or block scripts and an origin check on messages; it omits the other sandbox tokens, Permissions Policy, credentialless iframes and validation of message payloads.
 
 ## How it's done in production
 

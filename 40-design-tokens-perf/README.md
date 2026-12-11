@@ -1,5 +1,7 @@
 # 40 · Design Tokens Perf
 
+> Level: L4 · Part 12 · Builds on: 04
+
 > CSS var theme switch vs inline style layouts.
 
 ## The problem
@@ -47,6 +49,8 @@ RESULT: css-vars layouts 1; inline layouts 500 (500 components).
 ## Trade-offs
 
 CSS variables make runtime switching cheap and keep tokens in one place, but a large token graph still costs bytes, and deep fallback chains make the cascade harder to debug. Inline styles are explicit and scoped but multiply work with the component count and cannot be themed by a stylesheet. Server-rendered class themes avoid runtime writes entirely, trading flexibility for a fixed set of themes.
+
+**Model limits:** layouts and style writes for two ways to switch a theme; it omits per-element style recalculation cost, selector matching and how many elements actually use each token.
 
 ## How it's done in production
 

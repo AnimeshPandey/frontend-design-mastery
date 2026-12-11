@@ -1,5 +1,7 @@
 # 01 · Debounce & Throttle
 
+> Level: L3 · Part 1 · Builds on: none
+
 > Collapse or sample high-frequency events so a search box does not hit your API once per keystroke.
 
 ## The problem
@@ -57,6 +59,8 @@ RESULT: raw 200 calls; debounce 300 ms → 1; throttle 100 ms → 21.
 | Feel | Waits until you pause | Keeps updating during the burst |
 | Risk | Feels laggy if `waitMs` is large | Can still flood if `waitMs` is tiny |
 | Bad fit | One-shot buttons (pay, submit) | Typeahead where only the final query matters |
+
+**Model limits:** the clock is injected and calls arrive at scripted times, so there is no timer clamping, background-tab throttling or event-loop delay, and the wrapped function's own run time is ignored.
 
 ## How it's done in production
 

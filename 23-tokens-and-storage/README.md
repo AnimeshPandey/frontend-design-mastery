@@ -1,5 +1,7 @@
 # 23 · Tokens & Storage
 
+> Level: L3 · Part 5 · Builds on: 22
+
 > XSS reads localStorage tokens; httpOnly cookies are invisible to JS.
 
 ## The problem
@@ -56,6 +58,8 @@ RESULT: localStorage stolen=true; httpOnly stolen=false; document.cookie blocked
 | Mobile/WebView | Easy | Cookie rules vary |
 
 HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and tokens address. Neither option rescues an app that has XSS, because injected script can still act as the user, so storage choice is a damage limit and not a fix.
+
+**Model limits:** localStorage and a cookie jar with one httpOnly flag; it omits SameSite, path and domain scoping, CSRF, and what an XSS can still do while the tab is open.
 
 ## How it's done in production
 

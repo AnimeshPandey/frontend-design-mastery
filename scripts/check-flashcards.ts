@@ -17,4 +17,16 @@ if (rows.length !== expected) {
   );
   process.exit(1);
 }
-console.log(`OK: ${rows.length} flashcards (8 × ${chapters.length}).`);
+const untagged = rows.filter((r) => !/\tch\d{2} level::L[3-6] difficulty::(easy|medium|hard|expert)$/.test(r));
+if (untagged.length) {
+  console.error(`${untagged.length} flashcards lack a level and difficulty tag; run npm run flashcards`);
+  process.exit(1);
+}
+const anki = readFileSync(resolve(root, "flashcards/frontend-design-mastery.anki.txt"), "utf8").trim().split(/\r?\n/);
+const notes = anki.filter((l) => !l.startsWith("#"));
+const guids = new Set(notes.map((l) => l.split("\t")[3]));
+if (!anki[0]?.startsWith("#separator:tab") || notes.length !== expected || guids.size !== expected || notes.some((l) => l.split("\t").length !== 4)) {
+  console.error(`Anki export out of date or malformed (${notes.length} notes, ${guids.size} unique GUIDs); run npm run flashcards`);
+  process.exit(1);
+}
+console.log(`OK: ${rows.length} flashcards (8 × ${chapters.length}), tagged by level, and ${notes.length} Anki notes.`);

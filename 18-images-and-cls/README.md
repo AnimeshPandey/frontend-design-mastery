@@ -1,5 +1,7 @@
 # 18 · Images & CLS
 
+> Level: L3 · Part 4 · Builds on: 03
+
 > Reserve width/height so image load contributes CLS 0.
 
 ## The problem
@@ -58,6 +60,8 @@ RESULT: unsized CLS 1.0000; reserved CLS 0.0000.
 | LCP | Still optimize priority | Heroes hurt both CLS and UX |
 
 Reserving space costs a little markup and a decision about aspect ratio, but it is the cheapest CLS fix there is. LCP is a separate problem: the hero still needs high fetch priority, the right size and no lazy loading.
+
+**Model limits:** a simplified score of impact times distance, summed over the trace; it omits session windows, shifts excluded because they follow input, and font-swap shifts.
 
 ## How it's done in production
 

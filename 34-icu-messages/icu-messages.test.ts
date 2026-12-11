@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { escapeHtml, formatMessage } from "./icu-messages.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("icu-messages", () => {
   it("formats EN plurals", () => {
@@ -24,5 +25,26 @@ describe("icu-messages", () => {
 
   it("escapeHtml counts replacements", () => {
     expect(escapeHtml("a&b").escaped).toBe(1);
+  });
+});
+
+describe("property: interpolated values cannot inject markup", () => {
+  const chars = "ab <>&\"'1";
+  const unescape = (s: string) => s.replace(/&lt;|&gt;|&quot;|&#39;|&amp;/g, (e) => ({ "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&amp;": "&" })[e]!);
+  it("escapes every unsafe character, round-trips, and picks the Polish plural category by rule", () => {
+    for (let seed = 0; seed < 500; seed++) {
+      const rng = mulberry32(seed);
+      const raw = Array.from({ length: rng.int(0, 12) }, () => chars[rng.int(0, chars.length - 1)]).join("");
+      const e = escapeHtml(raw);
+      expect(e.text).not.toMatch(/[<>"']/);
+      expect(unescape(e.text)).toBe(raw);
+      expect(e.escaped).toBe((raw.match(/[<>&"']/g) ?? []).length);
+      const out = formatMessage({ hi: "<b>{name}</b>" }, "hi", { name: raw });
+      expect(out.text).toBe(`<b>${e.text}</b>`);
+      const n = rng.int(0, 1_000);
+      const pl = formatMessage({ files: { one: "one", few: "few", many: "many", other: "other" } }, "files", { count: n }, "pl").text;
+      const few = n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14);
+      expect(pl).toBe(n === 1 ? "one" : few ? "few" : "many");
+    }
   });
 });

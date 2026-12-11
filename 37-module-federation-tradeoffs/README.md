@@ -1,5 +1,7 @@
 # 37 · Module Federation Tradeoffs
 
+> Level: L5 · Part 10 · Builds on: 17
+
 > Shared dep byte cost vs isolation.
 
 ## The problem
@@ -47,6 +49,8 @@ RESULT: shared 290000B vs isolated 390000B; remote fail hostUp=true.
 ## Trade-offs
 
 Federation buys independent deploys and team autonomy, but pays with runtime coupling: shared singletons such as React must agree, version ranges must be managed, and a remote is code you load and run at runtime, so you must trust it. It also complicates SSR, testing and debugging. For one team or one release train, lazy-loaded routes in a single build (chapter 17) are simpler and safer.
+
+**Model limits:** bytes for shared or isolated dependencies and whether a remote loads; it omits semver ranges for shared versions, the network cost of loading remotes and runtime type mismatches between them.
 
 ## How it's done in production
 

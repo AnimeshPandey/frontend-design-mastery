@@ -1,5 +1,7 @@
 # 08 · Abort, Races & Stale
 
+> Level: L3 · Part 2 · Builds on: 02, 07
+
 > Latest-wins fetching: abort the old query; never paint a stale response.
 
 ## The problem
@@ -62,6 +64,8 @@ RESULT: view="ab"; aborted 1; inFlight after abort=0.
 | Abort old | Frees network; clear inFlight | Server may still work; need AbortError handling |
 | Ignore stale (no abort) | Simple | Wastes bandwidth; harder loading states |
 | Dedupe same key | Fewer identical GETs | Different from latest-wins on changing queries |
+
+**Model limits:** fixed latencies on a fake network; it omits partial responses, servers that keep working after the client aborts, and retries.
 
 ## How it's done in production
 

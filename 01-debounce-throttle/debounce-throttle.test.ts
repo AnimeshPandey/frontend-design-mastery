@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
 import { debounce, throttle } from "./debounce-throttle.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("debounce", () => {
   it("invokes only with the last args after the quiet period", () => {
@@ -59,5 +60,34 @@ describe("throttle", () => {
     const t = throttle(() => n++, 100, { leading: true, trailing: false }, clock);
     t();
     expect(n).toBe(1);
+  });
+});
+
+describe("property: random bursts", () => {
+  it("debounce fires once per burst with the burst's last argument; throttle never fires twice within waitMs", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const wait = rng.int(10, 100);
+      const gaps = Array.from({ length: rng.int(1, 40) }, () => rng.int(0, 2 * wait));
+      const dClock = fakeClock();
+      const debounced: number[] = [];
+      const d = debounce((n: number) => debounced.push(n), wait, dClock);
+      const tClock = fakeClock();
+      const throttled: number[] = [];
+      const t = throttle(() => throttled.push(tClock.now()), wait, {}, tClock);
+      const expected: number[] = [];
+      gaps.forEach((gap, i) => {
+        if (i > 0 && gap >= wait) expected.push(i - 1);
+        dClock.advance(gap);
+        tClock.advance(gap);
+        d(i);
+        t();
+      });
+      expected.push(gaps.length - 1);
+      dClock.advance(wait);
+      tClock.advance(wait);
+      expect(debounced).toEqual(expected);
+      for (let k = 1; k < throttled.length; k++) expect(throttled[k]! - throttled[k - 1]!).toBeGreaterThanOrEqual(wait);
+    }
   });
 });

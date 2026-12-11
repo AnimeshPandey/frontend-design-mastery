@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createServiceWorkerModel } from "./service-worker-cache.js";
+import { mulberry32 } from "../lib/rng.js";
+import type { CacheStrategy } from "./service-worker-cache.js";
 
 describe("ServiceWorkerModel", () => {
   it("cache-first hits precache", () => {
@@ -20,5 +22,28 @@ describe("ServiceWorkerModel", () => {
     sw.activate({ skipWaiting: true });
     expect(sw.activeVersion()).toBe("v2");
     expect(sw.waitingVersion()).toBeNull();
+  });
+});
+
+describe("property: every navigation is a hit or a miss", () => {
+  it("counts add up, network-first always goes to the network, and a repeat under cache-first hits", () => {
+    const strategies: CacheStrategy[] = ["cache-first", "network-first", "stale-while-revalidate"];
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const sw = createServiceWorkerModel();
+      sw.install("v1", Array.from({ length: rng.int(0, 4) }, (_, i) => `/p${i}`));
+      sw.activate();
+      const n = rng.int(1, 30);
+      for (let k = 0; k < n; k++) {
+        const url = `/p${rng.int(0, 7)}`;
+        const strategy = strategies[rng.int(0, 2)]!;
+        const res = sw.navigate(url, strategy);
+        if (strategy === "network-first") expect(res.from).toBe("network");
+        if (strategy !== "network-first") expect(sw.navigate(url, "cache-first").from).toBe("cache");
+      }
+      expect(sw.hitRatio()).toBeGreaterThanOrEqual(0);
+      expect(sw.hitRatio()).toBeLessThanOrEqual(1);
+      expect(sw.hitRatio()).toBeCloseTo(sw.hits() / (sw.hits() + sw.misses()), 12);
+    }
   });
 });

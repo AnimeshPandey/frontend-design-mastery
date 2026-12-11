@@ -1,5 +1,7 @@
 # 16 · Drag & Drop Reorder
 
+> Level: L3 · Part 3 · Builds on: 14
+
 > Pointer and keyboard reorder that always yields a permutation of ids.
 
 ## The problem
@@ -59,6 +61,8 @@ RESULT: drag 3→7: abcdefgh → abcefghd; cancel noop; keyboard still a permuta
 | A11y | Needs SR announcements | Easier baseline |
 
 Pointer-driven reorder feels direct but fights touch scrolling and needs announcements for screen reader users. Explicit move controls and keyboard shortcuts are more discoverable for assistive tech and should ship alongside dragging, not instead of it.
+
+**Model limits:** reordering ids in one flat list; it omits nested and cross-list drops, auto-scroll near edges, touch gestures and announcing the result to screen readers.
 
 ## How it's done in production
 

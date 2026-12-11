@@ -1,52 +1,159 @@
 # Glossary
 
-Each term points at a primary chapter. Definitions are short on purpose — run the demo for the number.
+Each term has a short definition and links to the chapters that teach it. Run the chapter's demo for the numbers.
 
-| Term | Meaning | Chapter |
-|------|---------|---------|
-| AbortController | Cancel in-flight fetch; ignore aborted results | [08](08-abort-races-and-stale/) |
-| aria-activedescendant | Active option id for combobox/listbox | [14](14-selection-and-focus/) |
-| at-least-once (UI) | Effects may replay; make UI idempotent | [28](28-realtime-transport/), [33](33-offline-sync-conflicts/) |
-| BFCache | Back/forward cache; pages may freeze/resume | [19](19-memory-leaks/), [25](25-client-routing/) |
-| cache validation | Conditional request with ETag/Last-Modified | [06](06-http-cache-headers/) |
-| CLS | Cumulative Layout Shift | [18](18-images-and-cls/), [20](20-web-vitals/) |
-| code splitting | Load JS on demand / route boundaries | [17](17-code-splitting/) |
-| combobox pattern | Input + popup list with keyboard a11y | [13](13-typeahead/), [14](14-selection-and-focus/) |
-| command pattern | Undoable apply/invert operations | [15](15-undo-redo/) |
-| critical rendering path | HTML/CSS/JS work before first paint | [03](03-critical-rendering-path/) |
-| CSP | Content Security Policy | [24](24-csp-and-trusted-types/) |
-| cursor pagination | Opaque cursor for next page | [12](12-infinite-scroll/) |
-| debounce | Fire after quiet period | [01](01-debounce-throttle/) |
-| defense in depth | Multiple client+server controls | [22](22-xss-safe-html/)–[24](24-csp-and-trusted-types/) |
-| entity store | Normalize by id; lists hold ids | [09](09-normalized-cache/) |
-| event loop | Call stack, microtasks, macrotasks | [02](02-event-loop/) |
-| focus trap | Tab cycles inside a modal | [21](21-accessible-patterns/) |
-| forced synchronous layout | Geometry read after dirty write | [04](04-layout-thrashing/) |
-| hydration | Attach events to SSR HTML | [26](26-ssr-hydration/) |
-| httpOnly | Cookie not readable from JS | [23](23-tokens-and-storage/) |
-| INP | Interaction to Next Paint | [20](20-web-vitals/) |
-| intersection observer | Viewport intersection callbacks | [12](12-infinite-scroll/) |
-| latest-wins | Newer request supersedes older | [08](08-abort-races-and-stale/) |
-| layout thrashing | Interleaved read/write forcing layouts | [04](04-layout-thrashing/) |
-| LCP | Largest Contentful Paint | [20](20-web-vitals/) |
-| live region | Announced text for AT users | [21](21-accessible-patterns/) |
-| long task | Main-thread work > ~50ms | [05](05-long-tasks-and-yield/) |
-| microtask | Promise jobs before next macrotask | [02](02-event-loop/) |
-| normalized cache | Single entity copy, many views | [09](09-normalized-cache/) |
-| optimistic UI | Paint before server confirms | [10](10-optimistic-ui/) |
-| overscan | Extra virtualized rows beyond viewport | [11](11-virtualized-list/) |
-| property test | Assert invariants over many inputs | (all chapters) |
-| render-blocking | Resource delaying first paint | [03](03-critical-rendering-path/) |
-| request waterfall | Sequential awaits inflate latency | [07](07-request-waterfalls/) |
-| roving tabindex | One tab stop; arrows move active | [14](14-selection-and-focus/) |
-| SameSite | Cookie cross-site policy | [23](23-tokens-and-storage/) |
-| SSE | Server-Sent Events | [28](28-realtime-transport/) |
-| stale-while-revalidate | Serve cache, refresh in background | [06](06-http-cache-headers/), [32](32-service-worker-cache/) |
-| structured clone | Structured clone for workers/state | [27](27-web-workers/) |
-| throttle | Cap call rate during a burst | [01](01-debounce-throttle/) |
-| transferable | Zero-copy worker transfer | [27](27-web-workers/) |
-| Trusted Types | Typed sinks against DOM XSS | [24](24-csp-and-trusted-types/) |
-| virtualization | Mount only visible window | [11](11-virtualized-list/) |
-| WebSocket | Bidirectional realtime socket | [28](28-realtime-transport/) |
-| Web Worker | Off-main-thread JS | [27](27-web-workers/) |
-| yield | Break long work so UI can paint | [05](05-long-tasks-and-yield/) |
+## A
+
+- **A/A test** — An experiment in which both arms get the same experience. Any significant difference it reports is a false positive, so running one checks the bucketing, the metric pipeline and the statistics before a real test depends on them. ([51](51-experimentation-and-metrics/))
+- **AbortController** — The browser object that cancels a `fetch` (or any API that accepts its `signal`). Aborting a read is safe and saves bandwidth; an aborted write may already have reached the server, so writes need idempotency keys instead. ([08](08-abort-races-and-stale/), [13](13-typeahead/))
+- **adaptive bitrate (ABR)** — Choosing the next video segment's quality from measured throughput, buffer level or both. Throughput rules react fast but oscillate; buffer rules are steadier but slow to start, so players add hysteresis before switching. ([60](60-adaptive-bitrate-and-media-pipeline/))
+- **affected-only build** — Building and testing only the packages a change can reach through the dependency graph. It turns a 60-package rebuild into a handful, and a cache keyed on inputs cuts it further. ([65](65-monorepo-and-build-caching/))
+- **aria-activedescendant** — An attribute on the focused element that names the id of the option the user is on. Focus stays in the input or listbox while screen readers announce the active option, which is how comboboxes keep typing and arrowing in one place. ([14](14-selection-and-focus/), [13](13-typeahead/))
+- **at-least-once delivery** — A delivery guarantee where a message may arrive more than once but is never lost. Reconnects and retries produce duplicates, so the UI must apply events idempotently, usually by remembering event ids. ([28](28-realtime-transport/), [33](33-offline-sync-conflicts/))
+
+## B
+
+- **back/forward cache (bfcache)** — A browser cache that keeps a whole page in memory when you navigate away, so Back restores it instantly with its state. An `unload` listener or `Cache-Control: no-store` can make a page ineligible, turning a 10 ms restore into a full reload. ([80](80-prefetch-prerender-and-bfcache/), [19](19-memory-leaks/))
+- **backend-for-frontend (BFF)** — A small server owned by the front-end team that shapes API data for one client and can hold its tokens. It cuts round trips and payload size and keeps secrets out of the browser, at the cost of another service to run. ([47](47-api-styles-and-bff/), [73](73-oauth-oidc-pkce-for-spas/))
+- **barrel file** — An `index.ts` that re-exports a package's modules. Importing one symbol through it can pull in every module unless the package declares `sideEffects: false` and the bundler can prove the rest unused. ([64](64-module-graph-and-tree-shaking/))
+- **burn rate** — How fast an error budget is being spent compared with the rate that would use exactly the budget over the SLO window. A burn rate of 14.4 over an hour spends 2% of a 30-day budget, which is a common paging threshold. ([56](56-slos-and-error-budgets/))
+
+## C
+
+- **cache key normalisation** — Reducing a request to only the parts that change the response before caching it, for example dropping tracking parameters and sorting the rest. It raises the CDN hit rate; including a header that does not matter, such as `Vary: Cookie`, does the opposite. ([81](81-cdn-and-edge-architecture/), [06](06-http-cache-headers/))
+- **cache validation** — Asking the server whether a stored response is still current with `If-None-Match` or `If-Modified-Since`. A `304 Not Modified` answer costs a round trip but no body. ([06](06-http-cache-headers/))
+- **cascade layers** — CSS `@layer` blocks that set precedence between groups of rules regardless of specificity or load order. Putting a component library in an earlier layer lets application overrides win without `!important`. ([70](70-css-architecture-at-scale/))
+- **circuit breaker** — A client-side switch that stops calling a failing dependency after repeated errors and tries again after a cool-down. It protects the dependency from retry storms and returns a fallback to the user quickly. ([53](53-client-resilience-patterns/))
+- **CLS (Cumulative Layout Shift)** — A Core Web Vital that scores how much visible content moves unexpectedly. Each shift scores the share of the viewport that moved times the distance it moved; reserving space for images, ads and late content keeps it low. ([20](20-web-vitals/), [18](18-images-and-cls/))
+- **co-change clustering** — Grouping modules by how often they change in the same pull request, read from version control. The clusters show where team boundaries would let most changes stay inside one team. ([86](86-team-topology-and-ownership/))
+- **code splitting** — Splitting the JavaScript bundle so a route downloads only the code it needs, with the rest loaded on demand. It shrinks the entry bundle; preloading likely next routes hides the extra request. ([17](17-code-splitting/), [64](64-module-graph-and-tree-shaking/))
+- **combobox pattern** — An input with a popup list of suggestions that the keyboard can navigate. The ARIA pattern links them with `aria-controls`, `aria-expanded` and `aria-activedescendant` so assistive technology announces the options. ([13](13-typeahead/), [14](14-selection-and-focus/))
+- **command pattern** — Representing each edit as an object that can apply itself and produce its inverse. An undo stack of commands makes undo and redo exact and lets small edits merge into one step. ([15](15-undo-redo/))
+- **compatibility window** — How long old and new versions of the front end and API must keep working together during and after a deploy. It should last at least as long as the longest user session, or old tabs break. ([49](49-deployment-skew-and-versioning/))
+- **compound components** — A component API built from cooperating parts, such as `Card.Header` and `Card.Body`, instead of one component with many optional props. It replaces a combinatorial set of props with composition. ([68](68-component-api-design/))
+- **Conway's law** — The observation that a system's structure mirrors the communication structure of the organisation that builds it. Teams split by layer produce layer-shaped code; teams split by product area produce modules by product area. ([86](86-team-topology-and-ownership/))
+- **cost of delay** — The value lost for each week an initiative is not done, used to rank work. Dividing it by size gives weighted shortest job first, which lets debt and features compete on one scale. ([85](85-tech-debt-and-roi/))
+- **CRDT (conflict-free replicated data type)** — A data structure whose replicas can apply the same edits in any order and still converge to the same state. Sequence CRDTs give each character a stable id so concurrent inserts never collide. ([57](57-crdt-and-ot-basics/))
+- **critical rendering path** — The work between receiving HTML and the first paint: parsing, building the CSSOM, running blocking scripts and laying out. Shortening it means fewer, smaller blocking resources and sooner discovery of the ones that matter. ([03](03-critical-rendering-path/))
+- **cross-origin isolation** — A page state, enabled by COOP `same-origin` plus a COEP of `require-corp` or `credentialless`, in which no other origin shares its process. It is required for `SharedArrayBuffer` and precise timers, and every embed must opt in. ([77](77-cross-origin-isolation/))
+- **CSP (Content Security Policy)** — A response header that tells the browser which scripts, styles and connections a page may use. A strict policy with nonces or hashes blocks injected inline scripts even when an XSS bug exists. ([24](24-csp-and-trusted-types/), [22](22-xss-safe-html/))
+- **cursor pagination** — Fetching the next page with an opaque cursor the server returned, instead of a page number. It stays correct when items are inserted while the user scrolls. ([12](12-infinite-scroll/))
+
+## D
+
+- **debounce** — Delaying a function until calls have stopped for a quiet period, then running it once with the last arguments. It suits search-as-you-type; it is wrong for actions that must fire immediately, such as a payment. ([01](01-debounce-throttle/), [13](13-typeahead/))
+- **defense in depth** — Layering independent controls so one failure does not become a breach: escaping output, CSP, Trusted Types, httpOnly cookies and server validation. Each layer assumes the others may fail. ([22](22-xss-safe-html/), [23](23-tokens-and-storage/), [24](24-csp-and-trusted-types/))
+- **dependency cycle** — Modules that import each other directly or through a chain. Cycles make build order, testing and code splitting harder, and they spread: one cycle tends to pull in more modules over time. ([66](66-dependency-graph-health/))
+- **deployment skew** — Users running an older front-end build against newer assets or APIs after a deploy. Deleting old chunks makes their next lazy import fail; keeping assets and polling for a new version avoids it. ([49](49-deployment-skew-and-versioning/))
+- **derived state** — A value computed from other state instead of stored separately, such as a filtered list or a total. Storing it creates a second copy that can drift; memoised selectors compute it cheaply instead. ([42](42-state-taxonomy-and-ownership/))
+
+## E
+
+- **entity store** — A cache that keeps each entity once, keyed by id, while lists hold only ids. Updating the entity updates every view that shows it. ([09](09-normalized-cache/))
+- **error budget** — The amount of unreliability an SLO allows over its window, such as 0.1% of requests in 30 days. While budget remains, teams ship; when it runs out, reliability work comes first. ([56](56-slos-and-error-budgets/))
+- **error fingerprinting** — Grouping error reports by a stable signature such as the normalised stack, instead of by message text. It turns thousands of reports with varying messages into the few real causes. ([52](52-frontend-observability/))
+- **event loop** — The browser's scheduler: run one task to completion, drain the microtask queue, maybe render, then take the next task. Knowing the order explains why promises run before timers and why long tasks freeze the page. ([02](02-event-loop/))
+- **expand and contract** — Changing an interface in two releases: first add the new form alongside the old (expand), then remove the old once nothing uses it (contract). It keeps old and new clients working during the change. ([49](49-deployment-skew-and-versioning/), [67](67-migration-strategies/))
+
+## F
+
+- **feature flag** — A runtime switch that turns code on for some users without a deploy. Flags separate deploy from release and allow staged rollouts, at the cost of flag debt if they are not removed. ([50](50-feature-flags-and-rollouts/))
+- **fetchpriority** — An HTML attribute (`fetchpriority`) and `fetch()` option (`priority`) that hint a resource's priority to the browser: `high`, `low` or `auto`. Raising the LCP image's priority can bring it forward by seconds on a busy connection. ([82](82-http-transport-and-prioritization/), [03](03-critical-rendering-path/))
+- **fitness function** — An automated check that a decision still holds, such as a bundle budget, a dependency rule or an SLO alert. It turns an architecture decision into something CI can enforce. ([84](84-decision-frameworks-and-adrs/), [66](66-dependency-graph-health/), [55](55-performance-regression-and-budgets/))
+- **FLIP** — First, Last, Invert, Play: measure an element before and after a layout change, apply a transform that puts it back where it was, then animate the transform to zero. The layout change becomes a compositor-only animation. ([78](78-animation-pipeline/))
+- **focus trap** — Keeping keyboard focus inside a modal dialog while it is open and restoring it to the opener when it closes. Without it, Tab moves behind the dialog and screen-reader users lose their place. ([21](21-accessible-patterns/))
+- **forced synchronous layout** — A layout the browser must run immediately because script reads geometry, such as `offsetHeight`, after changing the DOM. Doing it in a loop is layout thrashing. ([04](04-layout-thrashing/))
+
+## H
+
+- **httpOnly cookie** — A cookie the browser sends with requests but hides from `document.cookie`. Session cookies marked httpOnly cannot be read by injected scripts, though an XSS can still make requests while the page is open. ([23](23-tokens-and-storage/), [73](73-oauth-oidc-pkce-for-spas/))
+- **hydration** — Running the client-side framework over server-rendered HTML so it becomes interactive. It needs identical output on both sides and costs main-thread time that grows with the amount of hydrated UI. ([26](26-ssr-hydration/), [79](79-rsc-and-islands/))
+
+## I
+
+- **idempotency key** — A unique id sent with a write so the server can recognise and drop a duplicate. It makes retries and offline replays safe. ([08](08-abort-races-and-stale/), [33](33-offline-sync-conflicts/), [53](53-client-resilience-patterns/))
+- **INP (Interaction to Next Paint)** — A Core Web Vital measuring the delay from a user interaction to the next frame, reported near the worst interactions of a visit. Long tasks that overlap input are the usual cause of poor INP. ([20](20-web-vitals/), [05](05-long-tasks-and-yield/))
+- **intersection observer** — A browser API that reports when an element enters or leaves the viewport or a container. It drives infinite scroll and lazy loading without scroll listeners. ([12](12-infinite-scroll/), [11](11-virtualized-list/))
+- **islands architecture** — Serving mostly static HTML and hydrating only small interactive regions. It ships and runs far less JavaScript than hydrating the whole page. ([79](79-rsc-and-islands/))
+
+## L
+
+- **latest-wins** — A rule that only the response to the newest request may update the UI. A generation counter or an aborted controller stops slower, older responses from painting over newer ones. ([08](08-abort-races-and-stale/), [13](13-typeahead/))
+- **layout thrashing** — Alternating DOM writes and geometry reads so the browser lays out again on every read. Batching all reads before all writes reduces it to one layout. ([04](04-layout-thrashing/))
+- **LCP (Largest Contentful Paint)** — A Core Web Vital measuring when the largest image or text block in the viewport is painted. It depends on server time, resource discovery, priority and render-blocking work. ([20](20-web-vitals/), [03](03-critical-rendering-path/), [82](82-http-transport-and-prioritization/))
+- **live region** — An element with `aria-live` whose text changes are announced by screen readers. Polite regions wait for a pause; assertive ones interrupt. ([21](21-accessible-patterns/))
+- **long task** — Main-thread work longer than 50 ms. Input and rendering wait until it finishes, so long tasks are the main cause of sluggish interactions. ([05](05-long-tasks-and-yield/), [20](20-web-vitals/))
+
+## M
+
+- **microtask** — A job queued by a resolved promise or `queueMicrotask`. The queue drains completely after each task, before rendering, so an endless microtask chain blocks the page. ([02](02-event-loop/))
+- **multi-window alerting** — Alerting only when the burn rate is high over both a long and a short window. The long window shows the problem is significant; the short one makes the alert clear soon after it is fixed. ([56](56-slos-and-error-budgets/))
+
+## N
+
+- **normalized cache** — A client cache that stores each entity once and lets lists refer to ids. It avoids copies that disagree after an update. ([09](09-normalized-cache/), [46](46-query-cache-and-invalidation/))
+
+## O
+
+- **one-way door** — A decision that is expensive or impossible to reverse, such as a framework or a public API. It deserves more evidence and review than a two-way door, which can be undone cheaply. ([84](84-decision-frameworks-and-adrs/))
+- **operational transformation (OT)** — A collaboration technique that rewrites each incoming edit against edits it has not seen, usually through a central server that orders them. It keeps documents in sync without per-character ids. ([57](57-crdt-and-ot-basics/))
+- **optimistic UI** — Showing the result of an action before the server confirms it, then rolling back if it fails. It makes the app feel instant but needs a rollback path and conflict handling. ([10](10-optimistic-ui/))
+- **origin shield** — An extra CDN cache layer between the edge and the origin, so many edges share one fetch. It cuts origin requests when edge caches miss. ([81](81-cdn-and-edge-architecture/))
+- **overscan** — Rendering a few rows or cells beyond the visible area of a virtualised list. It hides blank space during fast scrolling at the cost of a little extra work. ([11](11-virtualized-list/), [38](38-canvas-virtual-grid/))
+
+## P
+
+- **passkey** — A WebAuthn credential stored by the user's device or password manager and bound to one site. The browser refuses to use it on a look-alike domain, so it resists phishing that defeats passwords and one-time codes. ([75](75-webauthn-and-passkeys/))
+- **performance budget** — A limit on a metric such as route JavaScript size or LCP, checked in CI. Lab measurements are noisy, so budgets compare medians of repeated runs. ([55](55-performance-regression-and-budgets/), [17](17-code-splitting/))
+- **PKCE (Proof Key for Code Exchange)** — An OAuth extension where the client sends a hash of a secret with the authorisation request and the secret itself when redeeming the code. An intercepted code is useless without the secret. ([73](73-oauth-oidc-pkce-for-spas/))
+- **platform team** — A team that provides shared capabilities, such as the design system, build tooling and HTTP client, as a service to product teams. It works best when others consume its work as versioned releases instead of editing it in place. ([86](86-team-topology-and-ownership/), [65](65-monorepo-and-build-caching/))
+- **preflight request** — An `OPTIONS` request the browser sends before a cross-origin request that is not "simple", asking whether the method and headers are allowed. `Access-Control-Max-Age` lets the browser cache the answer. ([72](72-cors-and-preflight/))
+- **prerender** — Loading and rendering a likely next page in the background, for example with speculation rules, so navigation is instant. It costs bandwidth and CPU for pages the user may never open. ([80](80-prefetch-prerender-and-bfcache/))
+- **property test** — A test that checks an invariant over many generated inputs instead of a few examples. Every chapter here has one, seeded so failures reproduce. (every chapter)
+
+## R
+
+- **render-blocking** — A resource the browser must finish before it paints, such as a stylesheet in the head or a synchronous script. Fewer and smaller blocking resources mean an earlier first paint. ([03](03-critical-rendering-path/))
+- **request collapsing** — Merging simultaneous requests for the same resource into one upstream request. CDNs do it at the edge, and query caches do it in the browser with in-flight deduplication. ([81](81-cdn-and-edge-architecture/), [46](46-query-cache-and-invalidation/))
+- **request waterfall** — A chain of requests where each starts only after the previous finishes. Starting independent requests together and expressing real dependencies as a graph cuts total time to the longest path. ([07](07-request-waterfalls/))
+- **retry budget** — A cap on retries as a share of normal traffic. It lets clients recover from occasional failures without multiplying load during an outage. ([53](53-client-resilience-patterns/))
+- **roving tabindex** — A keyboard pattern where only one item in a group has `tabindex=0` and arrow keys move it. The group is one Tab stop, and the arrow keys move within it. ([14](14-selection-and-focus/))
+
+## S
+
+- **SameSite** — A cookie attribute that controls whether the cookie is sent on cross-site requests: `Strict`, `Lax` or `None`. `Lax` blocks most cross-site request forgery while keeping top-level navigation working. ([23](23-tokens-and-storage/), [72](72-cors-and-preflight/))
+- **sample ratio mismatch** — When the share of users in each experiment arm differs from the intended split by more than chance allows. It signals a bucketing or logging bug, and the results should not be trusted. ([51](51-experimentation-and-metrics/))
+- **server components** — Components that render only on the server and send their output, not their code, to the browser. Interactive parts become client components, and the props crossing that boundary must be serialisable. ([79](79-rsc-and-islands/))
+- **service level objective (SLO)** — A target for how often a user journey succeeds, such as 99.9% of checkouts in 30 days. It defines the error budget and drives alerting. ([56](56-slos-and-error-budgets/))
+- **signal** — A reactive value that records which computations read it and notifies only those when it changes. Updating one leaf reruns one effect instead of re-rendering a whole tree. ([43](43-reactivity-models/))
+- **speculation rules** — A JSON script that tells the browser which links to prefetch or prerender and how eagerly. It moves speculative loading from custom scripts into the browser. ([80](80-prefetch-prerender-and-bfcache/))
+- **SSE (server-sent events)** — A one-way stream of text events from server to browser over HTTP, read with `EventSource`. It reconnects automatically and sends `Last-Event-ID` so the server can replay missed events. ([28](28-realtime-transport/))
+- **stale-while-revalidate** — Serving a cached response that has expired while fetching a fresh one in the background. Users get a fast answer; the next one is fresh. ([06](06-http-cache-headers/), [32](32-service-worker-cache/), [81](81-cdn-and-edge-architecture/))
+- **statechart** — A state machine extended with nested states, parallel regions, history and delayed transitions. It makes impossible UI states unrepresentable and documents the flow. ([44](44-state-machines-and-statecharts/))
+- **strangler fig migration** — Replacing a system piece by piece, routing each migrated part to the new system while the rest stays on the old one. Value ships early and a regression affects one route, not everything. ([67](67-migration-strategies/))
+- **stream-aligned team** — A team that owns a product area end to end, across components, state, pages and API clients. Most changes need only that team. ([86](86-team-topology-and-ownership/))
+- **structured clone** — The algorithm that copies data between workers, windows and storage. It handles most built-in types but not functions or DOM nodes, and its cost grows with the data. ([27](27-web-workers/))
+- **subresource integrity (SRI)** — An `integrity` attribute with a hash of the expected file on a script or stylesheet. The browser refuses a file that does not match, so a compromised CDN cannot run altered code. ([74](74-supply-chain-and-third-party-scripts/))
+- **surrogate key** — A tag a CDN stores with cached objects so a purge can remove exactly the objects that depend on one piece of content. It avoids purging the whole cache after an edit. ([81](81-cdn-and-edge-architecture/))
+
+## T
+
+- **tag invalidation** — Labelling cached queries with tags, such as `order:42`, and having each mutation name the tags it affects. Only matching queries refetch. ([46](46-query-cache-and-invalidation/))
+- **throttle** — Running a function at most once per interval during a burst of calls, optionally on the leading and trailing edges. It suits scroll and resize handlers that need regular updates. ([01](01-debounce-throttle/))
+- **transferable** — An object such as an `ArrayBuffer` whose ownership moves to a worker instead of being copied. The transfer is nearly free, but the sender can no longer use the object. ([27](27-web-workers/))
+- **tree shaking** — Removing exports a bundle never uses. It only works when the bundler can prove that skipping a module has no side effects. ([64](64-module-graph-and-tree-shaking/))
+- **Trusted Types** — A browser API that makes DOM sinks like `innerHTML` reject plain strings and accept only values created by a named policy. Every HTML injection point then goes through reviewed code. ([24](24-csp-and-trusted-types/), [22](22-xss-safe-html/))
+
+## V
+
+- **virtualization** — Rendering only the rows or cells in and near the viewport, with spacers keeping the scrollbar correct. A 100,000-row list mounts a few dozen rows. ([11](11-virtualized-list/), [38](38-canvas-virtual-grid/))
+
+## W
+
+- **Web Worker** — A background thread for JavaScript with no DOM access. Heavy computation moves off the main thread, at the cost of copying or transferring data through messages. ([27](27-web-workers/), [05](05-long-tasks-and-yield/))
+- **WebSocket** — A bidirectional, long-lived connection between browser and server. It needs its own reconnect, backoff and replay logic, which SSE provides built in for one-way streams. ([28](28-realtime-transport/))
+- **weighted decision matrix** — Scoring options against weighted criteria and summing. Its real value is showing how much a weight must change before the winner changes. ([84](84-decision-frameworks-and-adrs/))
+
+## Y
+
+- **yield** — Pausing long work so the browser can handle input and render, then continuing, for example with `scheduler.yield()` or a zero-delay task. Chunked work with yields keeps the longest uninterrupted task short. ([05](05-long-tasks-and-yield/))

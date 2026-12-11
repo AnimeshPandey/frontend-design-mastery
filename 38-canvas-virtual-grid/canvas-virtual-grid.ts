@@ -31,10 +31,8 @@ export function windowGrid(input: GridInput): DrawWindow {
   const { rows, cols, cellW, cellH, viewportW, viewportH, scrollX, scrollY } = input;
   const rowStart = Math.max(0, Math.floor(scrollY / cellH) - overscan);
   const colStart = Math.max(0, Math.floor(scrollX / cellW) - overscan);
-  const visibleRows = Math.ceil(viewportH / cellH);
-  const visibleCols = Math.ceil(viewportW / cellW);
-  const rowEnd = Math.min(rows, rowStart + visibleRows + overscan * 2);
-  const colEnd = Math.min(cols, colStart + visibleCols + overscan * 2);
+  const rowEnd = Math.min(rows, Math.floor((scrollY + viewportH - 1) / cellH) + 1 + overscan);
+  const colEnd = Math.min(cols, Math.floor((scrollX + viewportW - 1) / cellW) + 1 + overscan);
   const drawCalls = Math.max(0, rowEnd - rowStart) * Math.max(0, colEnd - colStart);
   return {
     rowStart,

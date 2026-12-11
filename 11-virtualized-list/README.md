@@ -1,5 +1,7 @@
 # 11 · Virtualized List
 
+> Level: L3 · Part 3 · Builds on: 04
+
 > Render tens of thousands of rows without mounting tens of thousands of DOM nodes.
 
 ## The problem
@@ -58,6 +60,8 @@ RESULT: naive 50000 nodes; virtualized 23 nodes at mid-list (overscan 3).
 | Variable heights | Needs measurement cache | Simpler |
 
 Virtualization trades DOM weight for bookkeeping: scroll maths, measured heights, focus handling and find-in-page workarounds. Below a few thousand simple rows it is usually premature; above that, the demo's drop from 50,000 nodes to 23 is the argument.
+
+**Model limits:** fixed row heights and one scroll position; it omits variable or measured heights, scroll anchoring, sticky headers and the cost of mounting each row.
 
 ## How it's done in production
 

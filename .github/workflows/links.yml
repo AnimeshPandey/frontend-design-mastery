@@ -1,0 +1,34 @@
+name: Links
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: check
+        run: npx tsx scripts/check-external-links.ts || echo "broken=true" >> "$GITHUB_OUTPUT"
+      - name: Summary
+        run: |
+          if [ "${{ steps.check.outputs.broken }}" = "true" ]; then echo "## Sources need attention ($(date -u +%F))" ; else echo "## Sources verified $(date -u +%F)"; fi >> "$GITHUB_STEP_SUMMARY"
+          cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the broken-links issue
+        if: steps.check.outputs.broken == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Broken external links"' --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file link-report.md; else gh issue create --title "Broken external links" --body-file link-report.md; fi

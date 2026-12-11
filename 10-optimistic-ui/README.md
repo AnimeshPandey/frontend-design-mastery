@@ -1,5 +1,7 @@
 # 10 · Optimistic UI
 
+> Level: L4 · Part 2 · Builds on: 08, 09
+
 > Paint the success state at t=0; confirm on RTT or rollback to the exact snapshot.
 
 ## The problem
@@ -63,6 +65,8 @@ RESULT: optimistic paint 0 ms / confirm 200 ms; pessimistic paint 200 ms.
 | Bad fit | Payments, irreversible deletes without undo | High-trust low-latency LAN apps |
 
 Optimistic updates trade correctness risk for perceived speed: you now own rollback, ordering and duplicate-submit protection. Watch the rollback rate; if it climbs, the optimism is lying to users and a pessimistic flow is the honest choice.
+
+**Model limits:** one queue of whole-state snapshots with instant confirm or rollback; it omits overlapping writes to the same entity that resolve out of order, retries and server-side merges.
 
 ## How it's done in production
 

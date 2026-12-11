@@ -1,5 +1,7 @@
 # 21 · Accessible Patterns
 
+> Level: L3 · Part 4 · Builds on: 14
+
 > FocusTrap cycles Tab inside a modal; LiveRegion records announcements.
 
 ## The problem
@@ -66,6 +68,8 @@ RESULT: cycle cancel→confirm→close-x→cancel→close-x; restored=open-modal
 | Nested | Stack traps carefully | Harder |
 
 A trap alone does not hide the page behind it from assistive tech, so pair it with inert or aria-modal. Nested dialogs need a stack of traps and openers, otherwise closing the inner one drops focus to the page.
+
+**Model limits:** a focus trap and a polite live region over ids; it omits inert backgrounds, assertive announcements, real screen-reader timing and nested dialogs.
 
 ## How it's done in production
 

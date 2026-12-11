@@ -44,9 +44,9 @@ npm test                    # unit and property tests across 86 chapters + desig
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs on Chromium, Firefox and WebKit (soft CI): `npm run labs`, see [labs/README.md](labs/README.md)
 
-## Chapters (v1.9 — 86)
+## Chapters (v2.0 — 86)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Part 19 (84–86) covers architecture leadership: decision frameworks and ADRs, tech debt and its return, and team topology and ownership, with a complete [architecture kit](architecture-kit/) of templates, checklists and six worked ADRs. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Part 19 (84–86) covers architecture leadership: decision frameworks and ADRs, tech debt and its return, and team topology and ownership, with a complete [architecture kit](architecture-kit/) of templates, checklists and six worked ADRs. Every chapter carries a `Level` line (L3–L6), the chapters it builds on, and a **Model limits** line saying what its model leaves out.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -123,7 +123,7 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 71 | [71 · Plugin & Extension Architecture](71-plugin-and-extension-architecture/) | shared host object: 20 of 20 plugins reach privileged APIs, facades 10 and 0 ungranted calls; per-plugin timing blames plugin 13. |
 | 72 | [72 · CORS & Preflight](72-cors-and-preflight/) | 1000 calls cost 1839 requests with no preflight cache, 1000 same-origin; reflecting Origin admits 6 of 6 attacker origins. |
 | 73 | [73 · OAuth, OIDC & PKCE for SPAs](73-oauth-oidc-pkce-for-spas/) | 97 of 97 intercepted codes redeemed without PKCE, 0 with it; XSS keeps tokens 720.0 h from localStorage, 0.0 h behind a BFF. |
-| 74 | [74 · Supply Chain & Third-Party Scripts](74-supply-chain-and-third-party-scripts/) | a malicious version lands in 178 of 200 apps without a lockfile, 0 with a release-age delay; SRI blocks 4 of 6 tampered scripts. |
+| 74 | [74 · Supply Chain & Third-Party Scripts](74-supply-chain-and-third-party-scripts/) | a malicious version lands in 178 of 200 apps without a lockfile, 0 with a release-age delay; a compromised CDN file runs in 6 of 6 scripts without SRI and 2 with it. |
 | 75 | [75 · WebAuthn & Passkeys](75-webauthn-and-passkeys/) | a look-alike page takes 727 accounts with passwords, 661 with one-time codes, 0 with passkeys; 0 of 200 replays accepted. |
 | 76 | [76 · Privacy & Consent Architecture](76-privacy-and-consent-architecture/) | 7 of 7 optional scripts run before the choice when loaded eagerly, 0 with a default-deny loader; placeholders stop frame tracking. |
 | 77 | [77 · Cross-Origin Isolation](77-cross-origin-isolation/) | COOP + COEP require-corp blocks 4 of 9 embeds and breaks 2 of 2 popup flows, 0 and 0 after fixes; filter 800 ms → 115 ms. |
@@ -148,7 +148,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (344 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (688). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (344 MCQs; `npm run quiz -- --level L5` for one difficulty level). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (688), or import [the Anki file](flashcards/frontend-design-mastery.anki.txt) with File → Import (Anki 2.1.54 or later; tags by chapter, level and difficulty). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -194,9 +194,12 @@ All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 - Challenges must **fail** on clean `main` (no spoilers)
 - TypeScript strict; Node 20+
 - Framework-free core chapters
+- Every chapter has a seeded property test, a diagram and at least 750 words (enforced by `check:contract`)
+- Scheduled, non-blocking: a weekly external link check (`npm run check:links`, opens an issue on breakage) and nightly mutation testing (`npm run mutate`, ratcheted against `mutation-baseline.json`)
 
 ```bash
 npm run ci
+npm run site   # builds the static docs site, quiz and flashcards into _site/
 ```
 
 ## Contributing

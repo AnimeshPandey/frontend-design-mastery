@@ -1,5 +1,7 @@
 # 24 · CSP & Trusted Types
 
+> Level: L4 · Part 5 · Builds on: 22
+
 > Strict CSP blocks inline scripts; Trusted Types reject string HTML sinks.
 
 ## The problem
@@ -63,6 +65,8 @@ RESULT: inline blocked=true; string sink rejected=true; TrustedHTML assigns=1.
 | TT | Hard fails bad sinks | Adopt gradually |
 
 Enforcing CSP can break pages that rely on inline code, so ship report-only first and read the reports. Trusted Types adds a second gate at the sink, but adopting it means every HTML assignment needs a policy.
+
+**Model limits:** script-src checks for inline, external and eval cases with nonces; it omits hashes, strict-dynamic, other directives, report-only mode and Trusted Types default policies.
 
 ## How it's done in production
 

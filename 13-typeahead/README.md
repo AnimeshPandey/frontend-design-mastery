@@ -1,5 +1,7 @@
 # 13 · Typeahead
 
+> Level: L3 · Part 3 · Builds on: 01, 08
+
 > Debounce + abort + cache so keystrokes do not become a request storm.
 
 ## The problem
@@ -12,7 +14,7 @@ Global search fires on every key. Without control you hammer the API, race respo
 
 - **Debounce** — wait for a quiet period before searching.
 - **Abort** — cancel the in-flight request when a newer query runs.
-- **Cache** — identical queries skip the network.
+- **Cache** — identical queries skip the network. A cache hit still aborts the in-flight search, so an older, slower response cannot paint over it.
 - **Latest-wins** — only the current generation may paint.
 
 ## The code
@@ -58,6 +60,8 @@ RESULT: keystrokes 6; requests 1; cacheHits 1; painted 2.
 | Stale risk | Needs abort | Still needs abort |
 
 Debounce buys fewer requests at the cost of a short pause before results appear, so shorten it for fast APIs and warm caches. A memory cache saves repeat prefixes but needs a bound, and abort alone does not stop a stale response from painting.
+
+**Model limits:** fixed latencies, an exact-match cache and a scripted key sequence; it omits ranking, reuse of cached prefix results, cache expiry and server rate limits.
 
 ## How it's done in production
 

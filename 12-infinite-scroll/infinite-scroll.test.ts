@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
 import { createInfiniteScroll } from "./infinite-scroll.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("InfiniteScrollModel", () => {
   it("appends pages monotonically without duplicate pageKeys", async () => {
@@ -44,5 +45,23 @@ describe("InfiniteScrollModel", () => {
     expect(fetches).toBe(1);
     expect(results.filter(Boolean)).toHaveLength(1);
     expect(model.pageKeys).toEqual(["only"]);
+  });
+});
+
+describe("property: random page chains", () => {
+  it("never stores a page twice, keeps every item of each new page, and stops at the last cursor", async () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const rng = mulberry32(seed);
+      const n = rng.int(1, 8);
+      const pages = Array.from({ length: n }, (_, i) => ({ pageKey: `p${rng.next() < 0.2 && i > 0 ? i - 1 : i}`, items: Array.from({ length: rng.int(0, 5) }, (_, j) => `${i}.${j}`), nextCursor: i + 1 < n ? `c${i + 1}` : null }));
+      const s = createInfiniteScroll(async (cursor) => pages[cursor === null ? 0 : Number(cursor.slice(1))]!);
+      const lock = await Promise.all([s.loadMore(), s.loadMore()]);
+      expect(lock[1]).toBe(false);
+      for (let k = 0; k < 3 * n && !s.done; k++) await s.loadMore();
+      expect(new Set(s.pageKeys).size).toBe(s.pageKeys.length);
+      const kept = pages.filter((p, i) => pages.findIndex((q) => q.pageKey === p.pageKey) === i);
+      expect(s.items).toEqual(kept.flatMap((p) => p.items).slice(0, s.items.length));
+      if (s.done) expect(await s.loadMore()).toBe(false);
+    }
   });
 });

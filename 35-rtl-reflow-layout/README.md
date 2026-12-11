@@ -1,5 +1,7 @@
 # 35 · RTL Reflow & Layout
 
+> Level: L3 · Part 9 · Builds on: 34
+
 > dir=rtl logical vs physical bug counts.
 
 ## The problem
@@ -49,6 +51,8 @@ RESULT: physical bugs 2; logical ok 3.
 ## Trade-offs
 
 Logical properties such as `margin-inline-start` and `inset-inline-start` make one stylesheet work in both directions, at the cost of unlearning left and right and supporting older browsers where needed. Maintaining separate RTL stylesheets doubles the surface that can drift. Switching direction at runtime reflows the page, so avoid doing it during interaction, and locale-specific fonts can change text height and cause layout shift unless their metrics are matched.
+
+**Model limits:** boxes positioned along one inline axis with a fixed cost per reflow; it omits bidirectional text within a line, vertical writing modes, mirrored icons and real layout cost.
 
 ## How it's done in production
 
