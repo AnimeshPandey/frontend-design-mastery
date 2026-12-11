@@ -61,3 +61,32 @@ export const brokenFlows = (coop: Coop, flows: Flow[]) => (coop === "same-origin
 export function filterTime(isolatedPage: boolean, threads = 8, singleThreadMs = 800, syncMs = 15) {
   return isolatedPage ? Math.round(singleThreadMs / threads + syncMs) : singleThreadMs;
 }
+
+export function evaluateHeaders(headers: Record<string, string>) {
+  const get = (name: string) => {
+    const key = Object.keys(headers).find((k) => k.toLowerCase() === name);
+    return key === undefined ? "" : headers[key]!.split(";")[0]!.trim();
+  };
+  const coopRaw = get("cross-origin-opener-policy");
+  const coepRaw = get("cross-origin-embedder-policy");
+  const coop: Coop = (["same-origin", "same-origin-allow-popups"] as const).find((v) => v === coopRaw) ?? "unsafe-none";
+  const coep: Coep = (["require-corp", "credentialless"] as const).find((v) => v === coepRaw) ?? "unsafe-none";
+  return { coop, coep, isolated: isolated(coop, coep) };
+}
+
+export function planIsolation(page: Resource[]) {
+  const fixFor = (r: Resource, status: Status) => {
+    if (r.kind === "iframe") return "add the credentialless attribute to the iframe";
+    if (r.mode === "cors") return "send CORS headers";
+    if (status === "loads without cookies") return "send Cross-Origin-Resource-Policy: cross-origin";
+    return `send Cross-Origin-Resource-Policy: ${r.site === "same-site" ? "same-site" : "cross-origin"}`;
+  };
+  const plans = (["require-corp", "credentialless"] as const).map((coep) => ({
+    coep,
+    blockers: page.flatMap((r) => {
+      const status = load(r, coep);
+      return status === "ok" ? [] : [{ name: r.name, fix: fixFor(r, status) }];
+    }),
+  }));
+  return plans[1]!.blockers.length < plans[0]!.blockers.length ? plans[1]! : plans[0]!;
+}
