@@ -5530,5 +5530,77 @@
       "vary",
       "host name"
     ]
+  },
+  {
+    "concept": "metadata-driven UI",
+    "chapter": "98",
+    "also": [
+      "90"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "metadata",
+      "widget type"
+    ]
+  },
+  {
+    "concept": "capability negotiation",
+    "chapter": "98",
+    "also": [
+      "49"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "negotiating capabilities",
+      "fallback"
+    ]
+  },
+  {
+    "concept": "changed-field saves protect hidden fields",
+    "chapter": "98",
+    "also": [
+      "49"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "patch",
+      "whole record"
+    ]
+  },
+  {
+    "concept": "rule dependency graph",
+    "chapter": "98",
+    "also": [
+      "45"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "dependency graph",
+      "topological order"
+    ]
+  },
+  {
+    "concept": "rule cycles caught at publish time",
+    "chapter": "98",
+    "also": [
+      "45"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "cycle",
+      "publishes"
+    ]
+  },
+  {
+    "concept": "layouts against visibility rules",
+    "chapter": "98",
+    "also": [
+      "45"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "layout",
+      "visibility rules"
+    ]
   }
 ]
