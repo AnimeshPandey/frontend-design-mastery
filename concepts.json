@@ -4883,5 +4883,75 @@
       "messages_snapshot",
       "last-event-id"
     ]
+  },
+  {
+    "concept": "acting only after TOOL_CALL_END",
+    "chapter": "89",
+    "also": [
+      "88"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "tool_call_end",
+      "truncated"
+    ]
+  },
+  {
+    "concept": "partial JSON preview",
+    "chapter": "89",
+    "also": [
+      "87"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "preview",
+      "partial"
+    ]
+  },
+  {
+    "concept": "frontend tool round trip",
+    "chapter": "89",
+    "also": [
+      "88"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "pendingtoolcallids",
+      "next run"
+    ]
+  },
+  {
+    "concept": "deriving pending calls from the stream",
+    "chapter": "89",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "pendingfromstream",
+      "unanswered"
+    ]
+  },
+  {
+    "concept": "approval as an interrupt",
+    "chapter": "89",
+    "also": [
+      "44"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "interrupt",
+      "resume"
+    ]
+  },
+  {
+    "concept": "approval fatigue and risk-based consent",
+    "chapter": "89",
+    "also": [
+      "21"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "irreversible",
+      "prompts"
+    ]
   }
 ]
