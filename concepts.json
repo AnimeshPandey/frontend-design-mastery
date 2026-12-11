@@ -2493,5 +2493,53 @@
       "loader",
       "batch"
     ]
+  },
+  {
+    "concept": "URL as state owner",
+    "chapter": "48",
+    "also": [
+      "25",
+      "42"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "search params",
+      "shared link"
+    ]
+  },
+  {
+    "concept": "pushState vs replaceState",
+    "chapter": "48",
+    "also": [
+      "13"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "pushstate",
+      "replacestate",
+      "history"
+    ]
+  },
+  {
+    "concept": "defensive URL parsing",
+    "chapter": "48",
+    "also": [
+      "22"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "user input",
+      "clamped"
+    ]
+  },
+  {
+    "concept": "history entry state",
+    "chapter": "48",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "history entry state",
+      "scroll position"
+    ]
   }
 ]
