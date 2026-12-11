@@ -3513,5 +3513,64 @@
       "dependency order",
       "shared pieces"
     ]
+  },
+  {
+    "concept": "boolean prop explosion",
+    "chapter": "68",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "boolean",
+      "nonsense"
+    ]
+  },
+  {
+    "concept": "variant unions",
+    "chapter": "68",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "union",
+      "variant"
+    ]
+  },
+  {
+    "concept": "compound components",
+    "chapter": "68",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "compound"
+    ]
+  },
+  {
+    "concept": "semver for component APIs",
+    "chapter": "68",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "semver",
+      "major"
+    ]
+  },
+  {
+    "concept": "callback contravariance",
+    "chapter": "68",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "contravariant",
+      "callback"
+    ]
+  },
+  {
+    "concept": "deprecation lifecycle",
+    "chapter": "68",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "deprecat",
+      "codemod"
+    ]
   }
 ]
