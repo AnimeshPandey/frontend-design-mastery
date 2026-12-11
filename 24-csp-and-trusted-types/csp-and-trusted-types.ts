@@ -1,3 +1,4 @@
+import { mulberry32 } from "../lib/rng.js";
 /**
  * CSP evaluator + Trusted Types sink wrapper model.
  */
@@ -116,6 +117,36 @@ export function createTtHtmlSink(enforced: boolean): TtSink {
         throw new TypeError("This document requires TrustedHTML");
       }
       assignments++;
+    },
+  };
+}
+
+export function createNoncePipeline(seed = 42) {
+  const rng = mulberry32(seed);
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  return {
+    nextRequest() {
+      const nonce = Array.from({ length: 22 }, () => alphabet[rng.int(0, 63)]).join("");
+      return { nonce, header: `script-src 'nonce-${nonce}' 'strict-dynamic'` };
+    },
+    allowsInline(policyNonce: string, scriptNonce: string | undefined): boolean {
+      return policyNonce.length > 0 && scriptNonce === policyNonce;
+    },
+  };
+}
+
+export function createCspMode(opts: { header: string; mode: "enforce" | "report-only" }) {
+  const policy = parseCsp(opts.header);
+  const reports: CspDecision[] = [];
+  return {
+    get reports(): readonly CspDecision[] {
+      return reports;
+    },
+    attempt(a: ScriptAttempt) {
+      const decision = evaluateScript(policy, a);
+      const reported = !decision.allowed;
+      if (reported) reports.push(decision);
+      return { allowed: opts.mode === "report-only" || decision.allowed, reported, reason: decision.reason };
     },
   };
 }

@@ -66,3 +66,39 @@ export function httpOnlyBlocksJsAccess(
   const jar = storage.documentCookie();
   return !jar.split("; ").some((p) => p.startsWith(`${cookieName}=`));
 }
+
+export function createRefreshRotator(initial: { refresh: string; access: string }) {
+  let current = { ...initial };
+  let seq = 1;
+  return {
+    get current() {
+      return { ...current };
+    },
+    rotate() {
+      seq++;
+      current = { refresh: `${initial.refresh}~${seq}`, access: `${initial.access}~${seq}` };
+      return { ...current };
+    },
+    useRefresh(token: string): boolean {
+      return token === current.refresh;
+    },
+  };
+}
+
+export function createCsrfGuard(opts: { sameSite: "Strict" | "Lax" | "None" }) {
+  let session: string | null = null;
+  let csrf: string | null = null;
+  return {
+    setSessionCookie(value: string) {
+      session = value;
+    },
+    setCsrfCookie(value: string) {
+      csrf = value;
+    },
+    validatePost(req: { csrfHeader?: string; site: "same" | "cross" }): boolean {
+      const cookiesSent = req.site === "same" || opts.sameSite === "None";
+      if (!cookiesSent || session === null || csrf === null) return false;
+      return req.csrfHeader === csrf;
+    },
+  };
+}

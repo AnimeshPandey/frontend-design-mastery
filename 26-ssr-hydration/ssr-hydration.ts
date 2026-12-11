@@ -93,3 +93,32 @@ export function renderWithNow(label: string, now: () => number): string {
 export function renderStable(label: string, value: string | number): string {
   return `<div>${label}:${value}</div>`;
 }
+
+export function createStreamingHydration() {
+  const chunks: string[] = [];
+  return {
+    pushChunk(html: string) {
+      chunks.push(html);
+    },
+    flushed: () => chunks.join(""),
+    chunkCount: () => chunks.length,
+  };
+}
+
+export function createSelectiveHydration() {
+  const queue: { id: string; priority: number; seq: number }[] = [];
+  let seq = 0;
+  return {
+    register(id: string, opts: { priority: number }) {
+      queue.push({ id, priority: opts.priority, seq: seq++ });
+    },
+    interact(id: string) {
+      const island = queue.find((q) => q.id === id);
+      if (island) island.priority = -Infinity;
+    },
+    next(): string | undefined {
+      queue.sort((a, b) => a.priority - b.priority || a.seq - b.seq);
+      return queue.shift()?.id;
+    },
+  };
+}

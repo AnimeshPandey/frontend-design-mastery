@@ -62,3 +62,33 @@ export function createDomModel(): DomModel {
     },
   };
 }
+
+const SAFE_PROTOCOLS = new Set(["http:", "https:", "mailto:", "tel:"]);
+const SAFE_DATA = /^data:image\/(png|jpeg|gif|webp);/i;
+
+export function sanitizeUrl(raw: string): string | null {
+  const url = raw.trim();
+  const probe = url.replace(/[\u0000-\u0020]/g, "");
+  if (SAFE_DATA.test(probe)) return url;
+  let parsed: URL;
+  try {
+    parsed = new URL(probe, "https://relative.invalid/");
+  } catch {
+    return null;
+  }
+  return SAFE_PROTOCOLS.has(parsed.protocol) ? url : null;
+}
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+export function renderMarkdownSafe(markdown: string): string {
+  return escapeHtml(markdown)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text: string, href: string) => {
+      const safe = sanitizeUrl(href.replace(/&amp;/g, "&"));
+      return safe ? `<a href="${escapeHtml(safe)}" rel="noopener noreferrer">${text}</a>` : text;
+    });
+}
