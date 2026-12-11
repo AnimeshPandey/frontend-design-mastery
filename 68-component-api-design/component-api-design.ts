@@ -84,3 +84,52 @@ export function applyChange(rng: Rng, api: Api, kind: ChangeKind): Api {
   }
   return out;
 }
+
+export type TypedProp = PropSpec & { kind: "value" | "callback" };
+
+export function classifyWithCallbacks(before: Record<string, TypedProp>, after: Record<string, TypedProp>) {
+  const plain = (api: Record<string, TypedProp>) => Object.fromEntries(Object.entries(api).filter(([, p]) => p.kind === "value"));
+  const { reasons } = classify(plain(before), plain(after));
+  const major = reasons.filter((r) => /^removed|became required|no longer accepts|added required/.test(r));
+  const minor = reasons.filter((r) => !major.includes(r));
+  for (const [name, b] of Object.entries(before)) {
+    const a = after[name];
+    if (b.kind !== "callback") continue;
+    if (!a) {
+      major.push(`removed ${name}`);
+      continue;
+    }
+    const gained = a.type.filter((t) => !b.type.includes(t));
+    const lost = b.type.filter((t) => !a.type.includes(t));
+    if (gained.length) major.push(`${name} may now receive ${gained.join(", ")}`);
+    if (lost.length) minor.push(`${name} no longer receives ${lost.join(", ")}`);
+  }
+  const bump: Bump = major.length ? "major" : minor.length ? "minor" : "patch";
+  return { bump, reasons: [...major, ...minor] };
+}
+
+export function createDeprecations(list: Array<{ prop: string; since: string; use: string }>, version: string) {
+  const parse = (v: string) => v.split(".").map(Number) as [number, number, number];
+  const atLeast = (a: string, b: string) => {
+    const [x, y] = [parse(a), parse(b)];
+    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i]! > y[i]!;
+    return true;
+  };
+  const warned = new Set<string>();
+  return {
+    check(used: string[]) {
+      const warnings: string[] = [];
+      const errors: string[] = [];
+      for (const d of list) {
+        if (!used.includes(d.prop) || !atLeast(version, d.since)) continue;
+        const removedIn = `${parse(d.since)[0] + 1}.0.0`;
+        if (atLeast(version, removedIn)) errors.push(`${d.prop} was removed in ${removedIn}; use ${d.use}`);
+        else if (!warned.has(d.prop)) {
+          warned.add(d.prop);
+          warnings.push(`${d.prop} is deprecated since ${d.since}; use ${d.use}`);
+        }
+      }
+      return { warnings, errors };
+    },
+  };
+}
