@@ -141,3 +141,60 @@ export function dailyInZone(start: Local, zone: Zone, count: number): number[] {
     return fromLocal({ y, m, d, hh: start.hh, mm: start.mm }, zone);
   });
 }
+
+export type Rule = { start: Local; zone: Zone; freq: "DAILY" | "WEEKLY"; interval?: number; byDay?: number[]; count?: number; until?: number };
+export type Exceptions = { exdates?: string[]; moved?: Record<string, Local> };
+
+const dateKey = (days: number) => {
+  const [y, m, d] = civilFromDays(days);
+  return fmt({ y, m, d, hh: 0, mm: 0 }).slice(0, 10);
+};
+
+/** COUNT limits generated instances before EXDATE removes any, as in RFC 5545. */
+export function expandRule(rule: Rule, ex: Exceptions = {}): number[] {
+  const interval = rule.interval ?? 1;
+  const day0 = daysFromCivil(rule.start.y, rule.start.m, rule.start.d);
+  const at = (days: number) => {
+    const [y, m, d] = civilFromDays(days);
+    return fromLocal({ y, m, d, hh: rule.start.hh, mm: rule.start.mm }, rule.zone);
+  };
+  const days: number[] = [];
+  const room = () => days.length < (rule.count ?? Infinity);
+  const inRange = (d: number) => rule.until === undefined || at(d) <= rule.until;
+  if (rule.freq === "DAILY") {
+    for (let d = day0; room() && inRange(d); d += interval) days.push(d);
+  } else {
+    const byDay = [...(rule.byDay ?? [weekday(day0)])].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+    const monday = day0 - ((weekday(day0) + 6) % 7);
+    outer: for (let w = monday; ; w += 7 * interval) {
+      for (const wd of byDay) {
+        const d = w + ((wd + 6) % 7);
+        if (d < day0) continue;
+        if (!room() || !inRange(d)) break outer;
+        days.push(d);
+      }
+    }
+  }
+  const skip = new Set(ex.exdates ?? []);
+  return days
+    .filter((d) => !skip.has(dateKey(d)))
+    .map((d) => (ex.moved?.[dateKey(d)] ? fromLocal(ex.moved[dateKey(d)]!, rule.zone) : at(d)))
+    .sort((a, b) => a - b);
+}
+
+export type CalendarEvent = { allDay: true; date: string; days: number } | { allDay: false; start: number; end: number };
+
+/** All-day events are floating dates; timed events land on the viewer's local dates, end exclusive. */
+export function daysOccupied(e: CalendarEvent, zone: Zone): string[] {
+  if (e.allDay) {
+    const [y, m, d] = e.date.split("-").map(Number) as [number, number, number];
+    const first = daysFromCivil(y, m, d);
+    return Array.from({ length: e.days }, (_, k) => dateKey(first + k));
+  }
+  const day = (t: number) => {
+    const l = toLocal(t, zone);
+    return daysFromCivil(l.y, l.m, l.d);
+  };
+  const [a, b] = [day(e.start), day(Math.max(e.start, e.end - 1))];
+  return Array.from({ length: b - a + 1 }, (_, k) => dateKey(a + k));
+}
