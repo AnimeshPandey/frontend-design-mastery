@@ -56,3 +56,36 @@ export function naiveAlerts(t: Traffic, budget: number) {
 
 export const budgetSpent = (t: Traffic, upTo: number, budget: number) =>
   t.bad[upTo + 1]! / (budget * t.total[MINUTES_28_DAYS]!);
+
+export function createBurnRateAlert(o: { budget: number; rules: Rule[] }) {
+  const bad: number[] = [];
+  const total: number[] = [];
+  const rate = (window: number) => {
+    const b = bad.slice(-window).reduce((s, x) => s + x, 0);
+    const n = total.slice(-window).reduce((s, x) => s + x, 0);
+    return n === 0 ? 0 : b / n / o.budget;
+  };
+  return {
+    minute(badCount: number, totalCount: number): string[] {
+      bad.push(badCount);
+      total.push(totalCount);
+      return o.rules.filter((r) => rate(r.long) > r.burn && rate(r.short) > r.burn).map((r) => r.name);
+    },
+  };
+}
+
+export function sliFromEvents(
+  events: { id: string; view: string; metric: string; value: number }[],
+  o: { metric: string; goodAtMost: number },
+) {
+  const seen = new Set<string>();
+  const worst = new Map<string, number>();
+  for (const e of events) {
+    if (e.metric !== o.metric || seen.has(e.id)) continue;
+    seen.add(e.id);
+    worst.set(e.view, Math.max(worst.get(e.view) ?? -Infinity, e.value));
+  }
+  const total = worst.size;
+  const good = [...worst.values()].filter((v) => v <= o.goodAtMost).length;
+  return { good, total, ratio: total === 0 ? 1 : good / total };
+}
