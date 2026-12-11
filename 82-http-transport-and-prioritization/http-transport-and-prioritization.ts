@@ -86,3 +86,44 @@ export function load(rng: Rng, resources: Resource[], t: Transport, net: Network
   const at = (name: string) => streams.find((s) => s.name === name)!.done;
   return { firstRender: Math.max(at("css"), at("font regular"), at("font bold")), lcp: Math.max(at("css"), at("hero image")), complete: Math.max(...streams.map((s) => s.done)), heldBack };
 }
+
+export function parsePriority(header: string) {
+  let urgency = 3;
+  let incremental = false;
+  for (const member of header.split(",")) {
+    const [kv = ""] = member.trim().split(";");
+    const [key, value] = kv.split("=");
+    if (key === "u" && value !== undefined && /^[0-7]$/.test(value)) urgency = Number(value);
+    if (key === "i" && (value === undefined || value === "?1" || value === "?0")) incremental = value !== "?0";
+  }
+  return { urgency, incremental };
+}
+
+export function allocate(streams: { id: string; urgency: number; incremental: boolean; remaining: number }[], budget: number) {
+  const out: Record<string, number> = Object.fromEntries(streams.map((s) => [s.id, 0]));
+  let left = budget;
+  for (const u of [...new Set(streams.map((s) => s.urgency))].sort((a, b) => a - b)) {
+    const group = streams.filter((s) => s.urgency === u);
+    for (const s of group.filter((g) => !g.incremental)) {
+      const take = Math.min(s.remaining, left);
+      out[s.id] = take;
+      left -= take;
+    }
+    let open = group.filter((g) => g.incremental).sort((a, b) => a.remaining - b.remaining);
+    while (open.length && left > 0) {
+      const fair = left / open.length;
+      const s = open[0]!;
+      const take = Math.min(s.remaining, fair);
+      if (take < fair) {
+        out[s.id] = take;
+        left -= take;
+        open = open.slice(1);
+      } else {
+        for (const o of open) out[o.id] = fair;
+        left = 0;
+        open = [];
+      }
+    }
+  }
+  return out;
+}
