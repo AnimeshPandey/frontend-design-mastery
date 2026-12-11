@@ -1,14 +1,31 @@
 # Architecture kit
 
-Templates and checklists for front-end architecture decisions, written to be copied into a team's own repository. Each one points at the chapters whose demos give the numbers to reason with.
+Templates, checklists and worked examples for front-end architecture decisions, written to be copied into a team's own repository. Each one points at the chapters whose demos give the numbers to reason with.
+
+## Templates and checklists
 
 | File | Use it when | Chapters to read first |
 |------|-------------|------------------------|
-| [ADR template](adr-template.md) | Recording one decision that is hard to reverse: a framework, a state layer, a rendering strategy | 26, 42, 46, 65 |
+| [ADR template](adr-template.md) | Recording one decision that is hard to reverse: a framework, a state layer, a rendering strategy | 26, 42, 46, 65, 84 |
 | [RFC template](rfc-template.md) | Proposing a change that several teams must agree on before work starts | 66, 67, 68 |
 | [Migration plan template](migration-plan-template.md) | Moving routes, packages or users from an old system to a new one without a freeze | 49, 50, 67 |
+| [Review checklist](review-checklist.md) | Reviewing an RFC or a large change: 25 questions on performance, accessibility, security, reliability and ownership | 20, 21, 56, 66, 74 |
+| [Capacity and cost worksheet](cost-worksheet.md) | Costing traffic, delivery, CI and observability, and working out payback | 52, 81, 83, 85 |
+| [Fitness-function catalogue](fitness-functions.md) | Choosing the CI checks and alerts that show a decision still holds | 55, 56, 64, 66 |
+| [Postmortem template](postmortem-template.md) | Writing up an incident without blame, with actions that each have a check | 49, 50, 52, 56 |
 
-More arrives in v1.9: a capacity and cost worksheet, an architecture review checklist, a postmortem template, a catalogue of fitness functions to enforce in CI, and six worked ADRs.
+## Worked ADRs
+
+Six filled-in ADRs for common front-end decisions. Each one quotes the chapter demos for its numbers. Read them for the shape of the argument, then replace the numbers with your own measurements.
+
+| ADR | Decision | Chapters it cites |
+|-----|----------|-------------------|
+| [0001 Rendering strategy](worked-adrs/0001-rendering-strategy.md) | Static pages with islands for product and category pages | 20, 26, 42, 55, 67, 79, 84 |
+| [0002 State and data layer](worked-adrs/0002-state-and-data-layer.md) | Server state in a query cache, client state where it is used | 9, 33, 42, 43, 46, 47, 52 |
+| [0003 Microfrontends or not](worked-adrs/0003-microfrontends-or-not.md) | A modular monolith with stream-aligned teams, not runtime microfrontends | 36, 37, 49, 50, 65, 66, 86 |
+| [0004 Build and monorepo](worked-adrs/0004-build-and-monorepo.md) | One monorepo with affected-only builds and a remote cache | 55, 64, 65, 66, 85 |
+| [0005 Auth and session](worked-adrs/0005-auth-and-session.md) | Backend-for-frontend sessions in httpOnly cookies, passkeys first | 23, 24, 56, 72, 73, 75, 76 |
+| [0006 Design-token strategy](worked-adrs/0006-design-token-strategy.md) | Tokens as CSS custom properties in cascade layers | 24, 40, 41, 68, 70 |
 
 ## How to use them
 
@@ -16,3 +33,4 @@ More arrives in v1.9: a capacity and cost worksheet, an architecture review chec
 - Put numbers in: bundle sizes, latency at a percentile, CI minutes, error rates. A decision with no numbers cannot be revisited when they change.
 - Store ADRs next to the code they govern (`docs/adr/0007-….md`), numbered and never edited after acceptance; a later ADR supersedes an earlier one.
 - Name the fitness function that would tell you the decision has stopped holding, and run it in CI where you can (chapters 55, 66).
+- Review one-way decisions with more people and more evidence than two-way ones (chapter 84).
