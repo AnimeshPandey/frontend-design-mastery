@@ -37,14 +37,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # 100+ unit tests across 41 chapters + designs
+npm test                    # unit and property tests across 48 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): `npm run labs`
 
-## Chapters (v1.0 — 41)
+## Chapters (v1.3 — 48)
+
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -89,6 +91,13 @@ Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): 
 | 39 | [39 · WebGPU Hello Compute](39-webgpu-hello-compute/) | CPU 200ms vs GPU 10ms; fallback=fallback-cpu. |
 | 40 | [40 · Design Tokens Perf](40-design-tokens-perf/) | css-vars layouts 1; inline layouts 500 (500 components). |
 | 41 | [41 · Theming Runtime Cost](41-theming-runtime-cost/) | FOUC frames without blocker 2; with blocker 0; contrast fails 1. |
+| 42 | [42 · State Taxonomy & Ownership](42-state-taxonomy-and-ownership/) | copied state 4 desyncs over 40 actions, stale after 39; one owner + selectors 0. |
+| 43 | [43 · Reactivity Models](43-reactivity-models/) | one leaf: top-down 1000 renders, dirty checking 2000 evals, signals 1 effect run. |
+| 44 | [44 · State Machines & Statecharts](44-state-machines-and-statecharts/) | boolean flags 4 impossible combinations over 10,000 events; machine 0. |
+| 45 | [45 · Forms & Validation](45-forms-and-validation/) | 200 renders per keystroke vs 1; stale async results 5280 of 10000 vs 0. |
+| 46 | [46 · Query Cache & Invalidation](46-query-cache-and-invalidation/) | no invalidation 8 of 12 screens stale; tags 0 stale, 58 refetches; everything 240. |
+| 47 | [47 · API Styles & BFF](47-api-styles-and-bff/) | REST 7 requests, 3 round trips; GraphQL and BFF 1; N+1 51 calls vs 2 batched. |
+| 48 | [48 · URL State & Deep Linking](48-url-state-and-deep-linking/) | shared links reproduced 0 vs 100 of 100; history entries 40 vs 1. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -101,7 +110,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 11 mocks: [interviews/](interviews/). Quiz: `npm run quiz` (164 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (328). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 12 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (192 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (384). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -113,6 +122,9 @@ All 11 mocks: [interviews/](interviews/). Quiz: `npm run quiz` (164 MCQs). Flash
 | Why is this page slow? | 03, 04, 05, 07, 17, 20 |
 | SSR / hydration bugs | 26, 29, 30 |
 | Realtime / offline | 28, 32, 33 |
+| Where should this state live? | 42, 43, 44, 48 |
+| Design a search or listing page | 48, 46, 13, 12, 18 |
+| REST, GraphQL or a BFF? | 47, 07, 46 |
 
 ## How to study
 

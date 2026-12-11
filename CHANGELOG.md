@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.3.0
+
+- Part 13, client state and data (Architect Edition): 42 state taxonomy and ownership, 43 reactivity models, 44 state machines and statecharts, 45 forms and validation, 46 query cache and invalidation, 47 API styles and BFF, 48 URL state and deep linking. Each has a deterministic demo, a seeded property test, two challenges, eight interview questions and four quiz questions.
+- Reference solutions for every challenge on the `solutions` branch, checked by their own workflow on Ubuntu and Windows; every chapter README links to its solutions.
+- `interviews/LEVELS.md`: what a Senior, Staff and Principal answer adds at each interview step. Every mock now ends with level expectations.
+- Mock 12: design a faceted product listing page.
+- `npm run new:chapter` scaffolds a chapter; `npm run progress` shows which challenges you have solved.
+- New CI checks: `check:determinism` (no wall-clock or random APIs, every demo prints the same output twice under different time zones and locales) and `check:concepts` (`concepts.json` maps 228 concepts to the chapters that teach them).
+- Contract v2: chapters from 42 need a `Level` line, a `Model limits` line and no scaffold markers; counts scale with the chapter folders.
+
 ## v1.2.0
 
 - Contract checker (`npm run check:contract`): every chapter README, the flashcards, the quiz and all 11 mocks are checked against the curriculum rules in CI.

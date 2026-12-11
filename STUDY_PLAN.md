@@ -72,11 +72,24 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 7 | [32](32-service-worker-cache/)–[35](35-rtl-reflow-layout/) offline + i18n/RTL |
 | 8 | [36](36-iframe-isolation/)–[41](41-theming-runtime-cost/) MFE, graphics, tokens; flashcard catch-up; night-before [CHEATSHEET](CHEATSHEET.md) |
 
+## Week 9 — Client state and data (Part 13)
+
+| Day | Unit |
+|-----|------|
+| 57 | [42 state-taxonomy-and-ownership](42-state-taxonomy-and-ownership/) |
+| 58 | [43 reactivity-models](43-reactivity-models/) |
+| 59 | [44 state-machines-and-statecharts](44-state-machines-and-statecharts/) |
+| 60 | [45 forms-and-validation](45-forms-and-validation/) |
+| 61 | [46 query-cache-and-invalidation](46-query-cache-and-invalidation/) |
+| 62 | [47 api-styles-and-bff](47-api-styles-and-bff/) + [48 url-state-and-deep-linking](48-url-state-and-deep-linking/) |
+| 63 | Mock [12](interviews/12-faceted-search.md), scored with [LEVELS.md](interviews/LEVELS.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
 - **Perf:** 03–05, 17–20, 27
 - **A11y + security:** 14, 21–24
 - **Architecture:** 25–28, 17, 07, 09
+- **Client state:** 42–48, then 09, 10, 33
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).
