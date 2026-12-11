@@ -2883,5 +2883,45 @@
       "long window",
       "short window"
     ]
+  },
+  {
+    "concept": "sequence CRDT",
+    "chapter": "57",
+    "also": [
+      "33"
+    ],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "crdt",
+      "converge"
+    ]
+  },
+  {
+    "concept": "operational transformation",
+    "chapter": "57",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "operational transformation",
+      "transform"
+    ]
+  },
+  {
+    "concept": "tombstones",
+    "chapter": "57",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "tombstone"
+    ]
+  },
+  {
+    "concept": "interleaving anomaly",
+    "chapter": "57",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "interleav"
+    ]
   }
 ]
