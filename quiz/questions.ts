@@ -215,4 +215,8 @@ export const QUESTIONS: Q[] = [
   ["52", "Which transport reliably sends the last events when a page is hidden?", ["A plain fetch in unload","sendBeacon or fetch with keepalive on pagehide","A setTimeout after unload","A synchronous XHR in a promise"], 1, "The browser keeps the request alive after the page goes."],
   ["52", "What does tail-based sampling make possible?", ["Faster page loads","Smaller bundles","Keeping every session that ended with an error while sampling the rest","Deleting old events"], 2, "The decision is made after the trace ends."],
   ["52", "In the chapter 52 demo, how many issues do 1,000 errors from 3 bugs form?", ["1,000 by fingerprint","3 by raw message","999 for both","999 by raw message and 3 by fingerprint"], 3, "Fingerprints strip ids and locations."],
+  ["53", "What does a retry budget limit?", ["Retries to a fixed share of normal traffic","The number of users","The size of responses","How long a request may take"], 0, "Tokens from requests pay for retries."],
+  ["53", "What does a circuit breaker do while open?", ["Retries faster","Fails calls immediately without contacting the dependency","Queues every call for later","Switches to HTTP/1.1"], 1, "It gives the dependency room to recover."],
+  ["53", "Why put error boundaries around each dashboard region instead of the page?", ["Boundaries are faster","React requires it","One failing widget then loses only that widget, not the page","It disables error logging"], 2, "Page-level boundaries blank the whole page."],
+  ["53", "In the chapter 53 demo, how many calls per request do 3 retries each send during the incident?", ["1.00×","0.09×","1.10×","3.43×"], 3, "A budget holds 1.10×, budget plus breaker 0.09×."],
 ];
