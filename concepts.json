@@ -3105,5 +3105,55 @@
       "hysteresis",
       "one rung"
     ]
+  },
+  {
+    "concept": "downsampling for charts",
+    "chapter": "61",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "downsampl",
+      "per pixel"
+    ]
+  },
+  {
+    "concept": "Largest-Triangle-Three-Buckets",
+    "chapter": "61",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "lttb",
+      "largest triangle"
+    ]
+  },
+  {
+    "concept": "min/max and M4 aggregation",
+    "chapter": "61",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "min/max",
+      "m4"
+    ]
+  },
+  {
+    "concept": "stride sampling",
+    "chapter": "61",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "stride",
+      "spike"
+    ]
+  },
+  {
+    "concept": "zoom pyramid",
+    "chapter": "61",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "pyramid",
+      "levels"
+    ]
   }
 ]
