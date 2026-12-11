@@ -5025,5 +5025,77 @@
       "placeholder",
       "flat list"
     ]
+  },
+  {
+    "concept": "positional paths under concurrent edits",
+    "chapter": "91",
+    "also": [
+      "57"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "index",
+      "wrong task"
+    ]
+  },
+  {
+    "concept": "test operations as preconditions",
+    "chapter": "91",
+    "also": [
+      "88"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "test",
+      "rejected"
+    ]
+  },
+  {
+    "concept": "keying shared state by id",
+    "chapter": "91",
+    "also": [
+      "09"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "byid",
+      "keyed"
+    ]
+  },
+  {
+    "concept": "atomic patch application",
+    "chapter": "91",
+    "also": [
+      "88"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "atomic",
+      "half"
+    ]
+  },
+  {
+    "concept": "snapshot cadence",
+    "chapter": "91",
+    "also": [
+      "28"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "snapshot",
+      "diverged"
+    ]
+  },
+  {
+    "concept": "input state as the agreed baseline",
+    "chapter": "91",
+    "also": [
+      "42"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "input",
+      "agreed"
+    ]
   }
 ]
