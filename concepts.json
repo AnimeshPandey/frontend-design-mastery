@@ -4153,5 +4153,71 @@
       "report-only",
       "rollout"
     ]
+  },
+  {
+    "concept": "compositor-only animation",
+    "chapter": "78",
+    "also": [
+      "03"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "compositor",
+      "transform"
+    ]
+  },
+  {
+    "concept": "main-thread animation cost",
+    "chapter": "78",
+    "also": [
+      "04"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "layout",
+      "paint"
+    ]
+  },
+  {
+    "concept": "long tasks and animation jank",
+    "chapter": "78",
+    "also": [
+      "05"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "long task",
+      "requestanimationframe"
+    ]
+  },
+  {
+    "concept": "flip technique",
+    "chapter": "78",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "flip",
+      "inverse"
+    ]
+  },
+  {
+    "concept": "layer promotion with will-change",
+    "chapter": "78",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "will-change",
+      "layer"
+    ]
+  },
+  {
+    "concept": "stable spring integration",
+    "chapter": "78",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "spring",
+      "substeps"
+    ]
   }
 ]
