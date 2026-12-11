@@ -18,6 +18,8 @@ Typeahead fires `/search?q=a` then `/search?q=ab`. The slow “a” response ret
 
 Demo uses `lib/fake-network` + `fakeClock` so aborts and latency are deterministic.
 
+Aborting is safe for reads. An aborted write may still have reached the server, so retry only idempotent requests, or send an idempotency key the server uses to drop duplicates.
+
 ## The code
 
 - [`LatestOnlyFetcher`](abort-races-and-stale.ts) / [`createRaceSafeSearch`](abort-races-and-stale.ts)

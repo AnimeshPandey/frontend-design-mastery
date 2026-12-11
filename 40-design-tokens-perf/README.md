@@ -12,6 +12,8 @@ A design system exposes colours, spacing and type as tokens, and runtime theming
 
 `createTokenPerfModel()` compares two ways to switch a theme across N components. `switchCssVars(count, next)` writes the changed tokens once on the root and reports one layout and a handful of style writes, while `switchInline(count, next)` writes every token on every component and reports one layout per component and a style write per token per component. In the demo with 500 components the CSS variable switch costs 1 layout and 3 style writes, and the inline approach costs 500 layouts and 1,500 style writes.
 
+Treat tokens as data: one JSON source compiles to CSS variables, platform files and documentation, so a value changes in one place.
+
 ## The code
 
 - [`createTokenPerfModel`](design-tokens-perf.ts)

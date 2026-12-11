@@ -14,6 +14,8 @@ One **task** (macrotask) runs to completion. Then the engine drains the **microt
 
 This chapter uses a discrete queue model so order is deterministic and CI-stable.
 
+Synchronous code runs to completion on the call stack; only when the stack is empty does the loop drain every microtask and then take the next task, which is why an endless microtask chain starves rendering.
+
 ## The code
 
 - [`runEventLoopModel`](event-loop.ts) — script ops → observed label order

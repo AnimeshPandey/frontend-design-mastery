@@ -1,0 +1,2210 @@
+[
+  {
+    "concept": "Debounce",
+    "chapter": "01",
+    "also": [
+      "13"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "debounce"
+    ]
+  },
+  {
+    "concept": "Throttle",
+    "chapter": "01",
+    "also": [
+      "16"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "throttle"
+    ]
+  },
+  {
+    "concept": "Leading vs trailing edge",
+    "chapter": "01",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "leading",
+      "trailing",
+      "edge"
+    ]
+  },
+  {
+    "concept": "maxWait / flush",
+    "chapter": "01",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "maxwait"
+    ]
+  },
+  {
+    "concept": "Call stack",
+    "chapter": "02",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "call stack"
+    ]
+  },
+  {
+    "concept": "Macrotask / task queue",
+    "chapter": "02",
+    "also": [
+      "05"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "macrotask"
+    ]
+  },
+  {
+    "concept": "Microtask queue",
+    "chapter": "02",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "microtask",
+      "queue"
+    ]
+  },
+  {
+    "concept": "`queueMicrotask` / Promise.then",
+    "chapter": "02",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "queuemicrotask"
+    ]
+  },
+  {
+    "concept": "Rendering opportunity between tasks",
+    "chapter": "02",
+    "also": [
+      "05"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "rendering",
+      "opportunity",
+      "tasks"
+    ]
+  },
+  {
+    "concept": "Starvation via endless microtasks",
+    "chapter": "02",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "starv",
+      "microtask"
+    ]
+  },
+  {
+    "concept": "Critical rendering path",
+    "chapter": "03",
+    "also": [
+      "17"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "critical",
+      "rendering",
+      "path"
+    ]
+  },
+  {
+    "concept": "Render-blocking CSS/JS",
+    "chapter": "03",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "render-blocking",
+      "css",
+      "js"
+    ]
+  },
+  {
+    "concept": "async vs defer scripts",
+    "chapter": "03",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "async",
+      "defer",
+      "scripts"
+    ]
+  },
+  {
+    "concept": "Preload / prefetch / preconnect",
+    "chapter": "03",
+    "also": [
+      "17"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "preload"
+    ]
+  },
+  {
+    "concept": "Font display / FOIT FOUT",
+    "chapter": "03",
+    "also": [
+      "18"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "font-display"
+    ]
+  },
+  {
+    "concept": "Layout / reflow",
+    "chapter": "04",
+    "also": [
+      "11"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "layout"
+    ]
+  },
+  {
+    "concept": "Recalc style",
+    "chapter": "04",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "recalc",
+      "style"
+    ]
+  },
+  {
+    "concept": "Paint / composite",
+    "chapter": "04",
+    "also": [
+      "20"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "paint"
+    ]
+  },
+  {
+    "concept": "Layout thrashing",
+    "chapter": "04",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "layout",
+      "thrashing"
+    ]
+  },
+  {
+    "concept": "Read/write batching",
+    "chapter": "04",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "read",
+      "write",
+      "batching"
+    ]
+  },
+  {
+    "concept": "`content-visibility` / CSS containment (mention)",
+    "chapter": "04",
+    "also": [
+      "11"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "content-visibility",
+      "containment"
+    ]
+  },
+  {
+    "concept": "Long task (>50ms)",
+    "chapter": "05",
+    "also": [
+      "20"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "long",
+      "task"
+    ]
+  },
+  {
+    "concept": "Task chunking / yield",
+    "chapter": "05",
+    "also": [
+      "27"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "task",
+      "chunking"
+    ]
+  },
+  {
+    "concept": "INP / input delay",
+    "chapter": "05",
+    "also": [
+      "20"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "inp"
+    ]
+  },
+  {
+    "concept": "`requestAnimationFrame`",
+    "chapter": "05",
+    "also": [
+      "04"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "requestanimationframe"
+    ]
+  },
+  {
+    "concept": "`scheduler.yield` (model)",
+    "chapter": "05",
+    "also": [],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "scheduler",
+      "yield"
+    ]
+  },
+  {
+    "concept": "Web Worker offload",
+    "chapter": "27",
+    "also": [
+      "05"
+    ],
+    "category": "Scheduling & main thread",
+    "terms": [
+      "worker",
+      "off the main"
+    ]
+  },
+  {
+    "concept": "Cache-Control freshness",
+    "chapter": "06",
+    "also": [
+      "10"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "cache-control",
+      "freshness"
+    ]
+  },
+  {
+    "concept": "ETag / If-None-Match",
+    "chapter": "06",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "etag"
+    ]
+  },
+  {
+    "concept": "304 Not Modified",
+    "chapter": "06",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "304"
+    ]
+  },
+  {
+    "concept": "stale-while-revalidate",
+    "chapter": "06",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "stale-while-revalidate"
+    ]
+  },
+  {
+    "concept": "Vary header",
+    "chapter": "06",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "vary",
+      "header"
+    ]
+  },
+  {
+    "concept": "Heuristic caching",
+    "chapter": "06",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "heuristic",
+      "caching"
+    ]
+  },
+  {
+    "concept": "Service worker cache",
+    "chapter": "32",
+    "also": [
+      "06"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "service",
+      "worker",
+      "cache"
+    ]
+  },
+  {
+    "concept": "Request waterfall",
+    "chapter": "07",
+    "also": [
+      "13",
+      "25"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "request",
+      "waterfall"
+    ]
+  },
+  {
+    "concept": "Parallel vs sequential fetch",
+    "chapter": "07",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "parallel",
+      "sequential",
+      "fetch"
+    ]
+  },
+  {
+    "concept": "Fetch DAG / critical path of data",
+    "chapter": "07",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "fetch",
+      "dag"
+    ]
+  },
+  {
+    "concept": "Concurrency pool",
+    "chapter": "07",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "concurrency",
+      "pool"
+    ]
+  },
+  {
+    "concept": "HTTP/2 multiplexing (prod note)",
+    "chapter": "07",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "http",
+      "2",
+      "multiplexing"
+    ]
+  },
+  {
+    "concept": "AbortController",
+    "chapter": "08",
+    "also": [
+      "13"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "abortcontroller"
+    ]
+  },
+  {
+    "concept": "Stale response / race",
+    "chapter": "08",
+    "also": [
+      "13"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "stale",
+      "response"
+    ]
+  },
+  {
+    "concept": "In-flight dedupe",
+    "chapter": "08",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "in-flight",
+      "dedupe"
+    ]
+  },
+  {
+    "concept": "Idempotent retry vs abort",
+    "chapter": "08",
+    "also": [
+      "28"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "idempotent",
+      "abort"
+    ]
+  },
+  {
+    "concept": "Optimistic concurrency on client",
+    "chapter": "10",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "optimistic concurrency"
+    ]
+  },
+  {
+    "concept": "Entity normalization",
+    "chapter": "09",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "entity",
+      "normalization"
+    ]
+  },
+  {
+    "concept": "Foreign keys / id lists",
+    "chapter": "09",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "id list"
+    ]
+  },
+  {
+    "concept": "Cache denormalization cost",
+    "chapter": "09",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "denormalized"
+    ]
+  },
+  {
+    "concept": "Tombstones / deletes",
+    "chapter": "09",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "tombstones"
+    ]
+  },
+  {
+    "concept": "Cache GC",
+    "chapter": "09",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "cache",
+      "gc"
+    ]
+  },
+  {
+    "concept": "Compound entity keys",
+    "chapter": "09",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "compound",
+      "entity",
+      "keys"
+    ]
+  },
+  {
+    "concept": "Optimistic UI",
+    "chapter": "10",
+    "also": [
+      "02"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "optimistic",
+      "ui"
+    ]
+  },
+  {
+    "concept": "Rollback / snapshot",
+    "chapter": "10",
+    "also": [
+      "15"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "rollback"
+    ]
+  },
+  {
+    "concept": "Conflict / out-of-order ack",
+    "chapter": "10",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "conflict"
+    ]
+  },
+  {
+    "concept": "Pessimistic UI",
+    "chapter": "10",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "pessimistic",
+      "ui"
+    ]
+  },
+  {
+    "concept": "Pending / error / success triad",
+    "chapter": "10",
+    "also": [
+      "13"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "pending"
+    ]
+  },
+  {
+    "concept": "Server truth vs client truth",
+    "chapter": "10",
+    "also": [
+      "28"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "server truth",
+      "client truth"
+    ]
+  },
+  {
+    "concept": "Route-level state vs global store",
+    "chapter": "25",
+    "also": [
+      "09"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "route-level",
+      "global store"
+    ]
+  },
+  {
+    "concept": "Scroll restoration state",
+    "chapter": "25",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "scroll",
+      "restoration",
+      "state"
+    ]
+  },
+  {
+    "concept": "Form dirty blocking",
+    "chapter": "25",
+    "also": [
+      "07"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "form",
+      "dirty",
+      "blocking"
+    ]
+  },
+  {
+    "concept": "Windowing / virtualization",
+    "chapter": "11",
+    "also": [
+      "02",
+      "05"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "windowing"
+    ]
+  },
+  {
+    "concept": "Overscan",
+    "chapter": "11",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "overscan"
+    ]
+  },
+  {
+    "concept": "Spacer / offset transform",
+    "chapter": "11",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "spacer"
+    ]
+  },
+  {
+    "concept": "Variable row height",
+    "chapter": "11",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "variable",
+      "row",
+      "height"
+    ]
+  },
+  {
+    "concept": "Find-in-page / a11y limits of virtualization",
+    "chapter": "11",
+    "also": [
+      "14",
+      "21"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "find-in-page"
+    ]
+  },
+  {
+    "concept": "Infinite scroll",
+    "chapter": "12",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "infinite",
+      "scroll"
+    ]
+  },
+  {
+    "concept": "Cursor / keyset pagination",
+    "chapter": "12",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "cursor"
+    ]
+  },
+  {
+    "concept": "Sentinel / IntersectionObserver",
+    "chapter": "12",
+    "also": [
+      "18"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "sentinel"
+    ]
+  },
+  {
+    "concept": "Bidirectional infinite list",
+    "chapter": "12",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "bidirectional",
+      "infinite",
+      "list"
+    ]
+  },
+  {
+    "concept": "Loading lock / singleflight loadMore",
+    "chapter": "12",
+    "also": [
+      "08"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "loading",
+      "lock"
+    ]
+  },
+  {
+    "concept": "Typeahead / autocomplete",
+    "chapter": "13",
+    "also": [
+      "01"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "typeahead"
+    ]
+  },
+  {
+    "concept": "Result ranking (simple)",
+    "chapter": "13",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "result",
+      "ranking"
+    ]
+  },
+  {
+    "concept": "Suggestion caching",
+    "chapter": "13",
+    "also": [
+      "06"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "caching"
+    ]
+  },
+  {
+    "concept": "Highlight / mark safe text",
+    "chapter": "13",
+    "also": [
+      "22"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "highlight"
+    ]
+  },
+  {
+    "concept": "Roving tabindex",
+    "chapter": "14",
+    "also": [
+      "21"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "roving",
+      "tabindex"
+    ]
+  },
+  {
+    "concept": "aria-activedescendant",
+    "chapter": "14",
+    "also": [
+      "13"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "aria-activedescendant"
+    ]
+  },
+  {
+    "concept": "Listbox / combobox pattern",
+    "chapter": "14",
+    "also": [
+      "13"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "listbox"
+    ]
+  },
+  {
+    "concept": "Typeahead jump-to-letter",
+    "chapter": "14",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "typeahead",
+      "jump-to-letter"
+    ]
+  },
+  {
+    "concept": "Focus management",
+    "chapter": "14",
+    "also": [
+      "21"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "focus",
+      "management"
+    ]
+  },
+  {
+    "concept": "Command pattern",
+    "chapter": "15",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "command"
+    ]
+  },
+  {
+    "concept": "Undo/redo stacks",
+    "chapter": "15",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "undo",
+      "redo",
+      "stacks"
+    ]
+  },
+  {
+    "concept": "Coalescing transactions",
+    "chapter": "15",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "coalesc",
+      "transaction"
+    ]
+  },
+  {
+    "concept": "Inverse operations",
+    "chapter": "15",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "inverse",
+      "operations"
+    ]
+  },
+  {
+    "concept": "Drag and drop reorder",
+    "chapter": "16",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "drag",
+      "drop",
+      "reorder"
+    ]
+  },
+  {
+    "concept": "Pointer capture",
+    "chapter": "16",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "pointer",
+      "capture"
+    ]
+  },
+  {
+    "concept": "Keyboard reorder parity",
+    "chapter": "16",
+    "also": [
+      "14"
+    ],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "keyboard",
+      "reorder",
+      "parity"
+    ]
+  },
+  {
+    "concept": "Auto-scroll while dragging",
+    "chapter": "16",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "auto-scroll",
+      "while",
+      "dragging"
+    ]
+  },
+  {
+    "concept": "Route-based code splitting",
+    "chapter": "17",
+    "also": [
+      "25"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "route",
+      "splitting"
+    ]
+  },
+  {
+    "concept": "Shared chunks",
+    "chapter": "17",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "shared",
+      "chunks"
+    ]
+  },
+  {
+    "concept": "Dynamic `import()`",
+    "chapter": "17",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "dynamic",
+      "import"
+    ]
+  },
+  {
+    "concept": "Import on visible",
+    "chapter": "17",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "import",
+      "visible"
+    ]
+  },
+  {
+    "concept": "Bundle budget",
+    "chapter": "17",
+    "also": [
+      "20"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "bundle",
+      "budget"
+    ]
+  },
+  {
+    "concept": "Cumulative Layout Shift",
+    "chapter": "18",
+    "also": [
+      "20"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "cumulative",
+      "layout",
+      "shift"
+    ]
+  },
+  {
+    "concept": "Intrinsic size / aspect-ratio",
+    "chapter": "18",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "intrinsic",
+      "size"
+    ]
+  },
+  {
+    "concept": "LCP image priority",
+    "chapter": "18",
+    "also": [
+      "20"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "lcp",
+      "image",
+      "priority"
+    ]
+  },
+  {
+    "concept": "srcset / densities",
+    "chapter": "18",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "srcset"
+    ]
+  },
+  {
+    "concept": "LQIP / blur-up",
+    "chapter": "18",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "lqip"
+    ]
+  },
+  {
+    "concept": "Lazy-load vs LCP conflict",
+    "chapter": "18",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "lazy",
+      "lcp"
+    ]
+  },
+  {
+    "concept": "Memory leak",
+    "chapter": "19",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "memory",
+      "leak"
+    ]
+  },
+  {
+    "concept": "Detached DOM",
+    "chapter": "19",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "detached",
+      "dom"
+    ]
+  },
+  {
+    "concept": "Listener cleanup",
+    "chapter": "19",
+    "also": [
+      "21"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "listener",
+      "cleanup"
+    ]
+  },
+  {
+    "concept": "Closure retaining graphs",
+    "chapter": "19",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "closure",
+      "retain"
+    ]
+  },
+  {
+    "concept": "WeakRef caches",
+    "chapter": "19",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "weakref",
+      "caches"
+    ]
+  },
+  {
+    "concept": "LCP",
+    "chapter": "20",
+    "also": [
+      "18"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "lcp"
+    ]
+  },
+  {
+    "concept": "INP",
+    "chapter": "20",
+    "also": [
+      "05"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "inp"
+    ]
+  },
+  {
+    "concept": "CLS",
+    "chapter": "20",
+    "also": [
+      "18"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "cls"
+    ]
+  },
+  {
+    "concept": "TTFB (client view)",
+    "chapter": "20",
+    "also": [
+      "26"
+    ],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "ttfb"
+    ]
+  },
+  {
+    "concept": "Lab vs field (CrUX)",
+    "chapter": "20",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "lab",
+      "field"
+    ]
+  },
+  {
+    "concept": "Element Timing",
+    "chapter": "20",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "element",
+      "timing"
+    ]
+  },
+  {
+    "concept": "RUM / performance observer",
+    "chapter": "20",
+    "also": [],
+    "category": "Performance, media, metrics",
+    "terms": [
+      "rum",
+      "performanceobserver"
+    ]
+  },
+  {
+    "concept": "Focus trap",
+    "chapter": "21",
+    "also": [],
+    "category": "Accessibility",
+    "terms": [
+      "focus",
+      "trap"
+    ]
+  },
+  {
+    "concept": "Focus restore",
+    "chapter": "21",
+    "also": [
+      "25"
+    ],
+    "category": "Accessibility",
+    "terms": [
+      "focus",
+      "restore"
+    ]
+  },
+  {
+    "concept": "Live regions polite/assertive",
+    "chapter": "21",
+    "also": [
+      "04"
+    ],
+    "category": "Accessibility",
+    "terms": [
+      "live",
+      "regions",
+      "polite",
+      "assertive"
+    ]
+  },
+  {
+    "concept": "Dialog / modal pattern",
+    "chapter": "21",
+    "also": [],
+    "category": "Accessibility",
+    "terms": [
+      "dialog"
+    ]
+  },
+  {
+    "concept": "Keyboard operability",
+    "chapter": "14",
+    "also": [
+      "16",
+      "21"
+    ],
+    "category": "Accessibility",
+    "terms": [
+      "keyboard"
+    ]
+  },
+  {
+    "concept": "Name role value",
+    "chapter": "14",
+    "also": [
+      "21"
+    ],
+    "category": "Accessibility",
+    "terms": [
+      "name, role and value"
+    ]
+  },
+  {
+    "concept": "Reduced motion (mention)",
+    "chapter": "21",
+    "also": [
+      "20"
+    ],
+    "category": "Accessibility",
+    "terms": [
+      "reduced",
+      "motion"
+    ]
+  },
+  {
+    "concept": "Screen reader announcement timing",
+    "chapter": "21",
+    "also": [],
+    "category": "Accessibility",
+    "terms": [
+      "screen reader",
+      "announcement timing"
+    ]
+  },
+  {
+    "concept": "XSS",
+    "chapter": "22",
+    "also": [
+      "13"
+    ],
+    "category": "Security",
+    "terms": [
+      "xss"
+    ]
+  },
+  {
+    "concept": "innerHTML vs textContent",
+    "chapter": "22",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "innerhtml",
+      "textcontent"
+    ]
+  },
+  {
+    "concept": "javascript: URLs",
+    "chapter": "22",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "javascript:",
+      "urls"
+    ]
+  },
+  {
+    "concept": "Safe markdown subset",
+    "chapter": "22",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "safe",
+      "markdown",
+      "subset"
+    ]
+  },
+  {
+    "concept": "DOM-based XSS",
+    "chapter": "22",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "dom xss"
+    ]
+  },
+  {
+    "concept": "Token storage",
+    "chapter": "23",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "token",
+      "storage"
+    ]
+  },
+  {
+    "concept": "httpOnly / Secure / SameSite",
+    "chapter": "23",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "httponly"
+    ]
+  },
+  {
+    "concept": "localStorage XSS exfil",
+    "chapter": "23",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "localstorage",
+      "xss",
+      "exfil"
+    ]
+  },
+  {
+    "concept": "CSRF",
+    "chapter": "23",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "csrf"
+    ]
+  },
+  {
+    "concept": "Refresh token rotation",
+    "chapter": "23",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "refresh",
+      "token",
+      "rotation"
+    ]
+  },
+  {
+    "concept": "CSP",
+    "chapter": "24",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "csp"
+    ]
+  },
+  {
+    "concept": "nonces / hashes",
+    "chapter": "24",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "nonces"
+    ]
+  },
+  {
+    "concept": "Trusted Types",
+    "chapter": "24",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "trusted",
+      "types"
+    ]
+  },
+  {
+    "concept": "report-only CSP",
+    "chapter": "24",
+    "also": [],
+    "category": "Security",
+    "terms": [
+      "report-only",
+      "csp"
+    ]
+  },
+  {
+    "concept": "Defense in depth",
+    "chapter": "24",
+    "also": [
+      "22"
+    ],
+    "category": "Security",
+    "terms": [
+      "defense in depth"
+    ]
+  },
+  {
+    "concept": "Client-side routing",
+    "chapter": "25",
+    "also": [
+      "17"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "router",
+      "pushstate"
+    ]
+  },
+  {
+    "concept": "Nested routes / layouts",
+    "chapter": "25",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "nested",
+      "routes"
+    ]
+  },
+  {
+    "concept": "SSR",
+    "chapter": "26",
+    "also": [
+      "03"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "ssr"
+    ]
+  },
+  {
+    "concept": "Hydration",
+    "chapter": "26",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "hydration"
+    ]
+  },
+  {
+    "concept": "Hydration mismatch",
+    "chapter": "26",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "hydration",
+      "mismatch"
+    ]
+  },
+  {
+    "concept": "Streaming SSR",
+    "chapter": "26",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "streaming",
+      "ssr"
+    ]
+  },
+  {
+    "concept": "Selective hydration",
+    "chapter": "26",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "selective",
+      "hydration"
+    ]
+  },
+  {
+    "concept": "SSG / ISR (conceptual)",
+    "chapter": "26",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "ssg"
+    ]
+  },
+  {
+    "concept": "Web Worker",
+    "chapter": "27",
+    "also": [
+      "05"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "web",
+      "worker"
+    ]
+  },
+  {
+    "concept": "Structured clone / transferables",
+    "chapter": "27",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "structured",
+      "clone"
+    ]
+  },
+  {
+    "concept": "Worker pool",
+    "chapter": "27",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "worker",
+      "pool"
+    ]
+  },
+  {
+    "concept": "SharedWorker (challenge)",
+    "chapter": "27",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "sharedworker"
+    ]
+  },
+  {
+    "concept": "WebSocket",
+    "chapter": "28",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "websocket"
+    ]
+  },
+  {
+    "concept": "SSE",
+    "chapter": "28",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "sse"
+    ]
+  },
+  {
+    "concept": "Long polling (compare)",
+    "chapter": "28",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "long",
+      "polling"
+    ]
+  },
+  {
+    "concept": "Reconnect backoff + jitter",
+    "chapter": "28",
+    "also": [
+      "01"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "reconnect",
+      "backoff",
+      "jitter"
+    ]
+  },
+  {
+    "concept": "Last-Event-ID replay",
+    "chapter": "28",
+    "also": [],
+    "category": "App architecture & realtime",
+    "terms": [
+      "last-event-id",
+      "replay"
+    ]
+  },
+  {
+    "concept": "Presence",
+    "chapter": "28",
+    "also": [
+      "11"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "presence"
+    ]
+  },
+  {
+    "concept": "Event ordering / gap fill",
+    "chapter": "28",
+    "also": [
+      "10"
+    ],
+    "category": "App architecture & realtime",
+    "terms": [
+      "gaps are filled",
+      "in order"
+    ]
+  },
+  {
+    "concept": "VDOM diff intuition",
+    "chapter": "29",
+    "also": [
+      "30"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "vdom diff"
+    ]
+  },
+  {
+    "concept": "render vs commit",
+    "chapter": "29",
+    "also": [
+      "30"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "render",
+      "commit"
+    ]
+  },
+  {
+    "concept": "pure render",
+    "chapter": "29",
+    "also": [
+      "30"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "pure",
+      "render"
+    ]
+  },
+  {
+    "concept": "bailout",
+    "chapter": "29",
+    "also": [
+      "30"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "bailout"
+    ]
+  },
+  {
+    "concept": "Keys and list identity",
+    "chapter": "30",
+    "also": [
+      "19"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "keys",
+      "list",
+      "identity"
+    ]
+  },
+  {
+    "concept": "effect deps and cleanup",
+    "chapter": "30",
+    "also": [
+      "19"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "effect",
+      "deps",
+      "cleanup"
+    ]
+  },
+  {
+    "concept": "strict-mode double invoke",
+    "chapter": "30",
+    "also": [
+      "19"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "strict mode",
+      "double invoke"
+    ]
+  },
+  {
+    "concept": "Lanes/priority",
+    "chapter": "31",
+    "also": [
+      "07",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "lanes",
+      "priority"
+    ]
+  },
+  {
+    "concept": "tearing",
+    "chapter": "31",
+    "also": [
+      "07",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "tearing"
+    ]
+  },
+  {
+    "concept": "transitions vs urgent updates",
+    "chapter": "31",
+    "also": [
+      "07",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "transitions",
+      "urgent",
+      "updates"
+    ]
+  },
+  {
+    "concept": "Suspense boundary",
+    "chapter": "31",
+    "also": [
+      "07",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "suspense",
+      "boundary"
+    ]
+  },
+  {
+    "concept": "Service worker lifecycle",
+    "chapter": "32",
+    "also": [
+      "06"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "service",
+      "worker",
+      "lifecycle"
+    ]
+  },
+  {
+    "concept": "precache vs runtime",
+    "chapter": "32",
+    "also": [
+      "06"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "precach",
+      "runtime caching"
+    ]
+  },
+  {
+    "concept": "cache strategies",
+    "chapter": "32",
+    "also": [
+      "06"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "cache",
+      "strategies"
+    ]
+  },
+  {
+    "concept": "update UX",
+    "chapter": "32",
+    "also": [
+      "06"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "update",
+      "ux"
+    ]
+  },
+  {
+    "concept": "Outbox queue",
+    "chapter": "33",
+    "also": [
+      "10",
+      "28"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "outbox",
+      "queue"
+    ]
+  },
+  {
+    "concept": "idempotent mutations",
+    "chapter": "33",
+    "also": [
+      "10",
+      "28"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "idempotent",
+      "mutations"
+    ]
+  },
+  {
+    "concept": "conflict UI",
+    "chapter": "33",
+    "also": [
+      "10",
+      "28"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "conflict",
+      "ui"
+    ]
+  },
+  {
+    "concept": "background sync",
+    "chapter": "33",
+    "also": [
+      "10",
+      "28"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "background",
+      "sync"
+    ]
+  },
+  {
+    "concept": "ICU messages",
+    "chapter": "34",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "icu",
+      "messages"
+    ]
+  },
+  {
+    "concept": "plurals",
+    "chapter": "34",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "plurals"
+    ]
+  },
+  {
+    "concept": "selects",
+    "chapter": "34",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "select"
+    ]
+  },
+  {
+    "concept": "interpolation safety",
+    "chapter": "34",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "interpolation",
+      "safety"
+    ]
+  },
+  {
+    "concept": "locale negotiation",
+    "chapter": "34",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "locale",
+      "negotiation"
+    ]
+  },
+  {
+    "concept": "`dir=rtl`",
+    "chapter": "35",
+    "also": [
+      "18"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "dir=rtl"
+    ]
+  },
+  {
+    "concept": "logical CSS properties",
+    "chapter": "35",
+    "also": [
+      "18"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "logical",
+      "css",
+      "properties"
+    ]
+  },
+  {
+    "concept": "bidi text",
+    "chapter": "35",
+    "also": [
+      "18"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "bidi",
+      "text"
+    ]
+  },
+  {
+    "concept": "locale-switch reflow",
+    "chapter": "35",
+    "also": [
+      "18"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "switching",
+      "reflow"
+    ]
+  },
+  {
+    "concept": "iframe sandbox",
+    "chapter": "36",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "iframe",
+      "sandbox"
+    ]
+  },
+  {
+    "concept": "postMessage provenance",
+    "chapter": "36",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "postmessage",
+      "provenance"
+    ]
+  },
+  {
+    "concept": "isolation cost",
+    "chapter": "36",
+    "also": [
+      "22"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "isolation",
+      "cost"
+    ]
+  },
+  {
+    "concept": "Shared deps",
+    "chapter": "37",
+    "also": [
+      "17",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "shared dep"
+    ]
+  },
+  {
+    "concept": "version mismatch",
+    "chapter": "37",
+    "also": [
+      "17",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "compatible versions"
+    ]
+  },
+  {
+    "concept": "failure isolation",
+    "chapter": "37",
+    "also": [
+      "17",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "failure",
+      "isolation"
+    ]
+  },
+  {
+    "concept": "deploy independence",
+    "chapter": "37",
+    "also": [
+      "17",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "deploy",
+      "independence"
+    ]
+  },
+  {
+    "concept": "Canvas vs DOM grid",
+    "chapter": "38",
+    "also": [
+      "11"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "canvas",
+      "dom",
+      "grid"
+    ]
+  },
+  {
+    "concept": "dirty rects",
+    "chapter": "38",
+    "also": [
+      "11"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "dirty rectangles"
+    ]
+  },
+  {
+    "concept": "hit testing",
+    "chapter": "38",
+    "also": [
+      "11"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "hit",
+      "testing"
+    ]
+  },
+  {
+    "concept": "a11y mirror DOM",
+    "chapter": "38",
+    "also": [
+      "11"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "a11y",
+      "mirror",
+      "dom"
+    ]
+  },
+  {
+    "concept": "GPU adapter model",
+    "chapter": "39",
+    "also": [
+      "27"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "gpu",
+      "adapter",
+      "model"
+    ]
+  },
+  {
+    "concept": "buffer upload cost",
+    "chapter": "39",
+    "also": [
+      "27"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "buffer",
+      "upload",
+      "cost"
+    ]
+  },
+  {
+    "concept": "fallback path",
+    "chapter": "39",
+    "also": [
+      "27"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "fallback",
+      "path"
+    ]
+  },
+  {
+    "concept": "Tokens as data",
+    "chapter": "40",
+    "also": [
+      "04"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "tokens as data"
+    ]
+  },
+  {
+    "concept": "CSS variables vs JS theme",
+    "chapter": "40",
+    "also": [
+      "04"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "css",
+      "variables",
+      "js",
+      "theme"
+    ]
+  },
+  {
+    "concept": "cascade cost",
+    "chapter": "40",
+    "also": [
+      "04"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "cascade",
+      "cost"
+    ]
+  },
+  {
+    "concept": "Theme flash",
+    "chapter": "41",
+    "also": [
+      "03",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "theme",
+      "flash"
+    ]
+  },
+  {
+    "concept": "`prefers-color-scheme`",
+    "chapter": "41",
+    "also": [
+      "03",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "prefers-color-scheme"
+    ]
+  },
+  {
+    "concept": "`html` class",
+    "chapter": "41",
+    "also": [
+      "03",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "html",
+      "class"
+    ]
+  },
+  {
+    "concept": "paint containment",
+    "chapter": "41",
+    "also": [
+      "03",
+      "26"
+    ],
+    "category": "Packs (chs 29–41)",
+    "terms": [
+      "paint",
+      "containment"
+    ]
+  }
+]

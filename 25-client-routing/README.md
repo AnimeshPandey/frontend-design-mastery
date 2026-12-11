@@ -12,6 +12,8 @@ A single-page app owns the back button. If it reuses one document for every view
 
 `createRouter(routes)` keeps a history stack of `{ pathname, scrollY, key }` entries and an index. `navigate` matches the path against compiled patterns such as `/users/:id`, saves the current scroll position into the entry you are leaving, then pushes or replaces. `back` and `forward` move the index and return the stored `scrollY` for the destination. `setDirty(true)` makes `navigate` return `blocked` instead of leaving, and an unmatched path returns `not-found`. The demo runs 100 navigations: params parse 50 of 50 times, 50 back steps restore scroll, and one dirty navigation is blocked.
 
+Route-level state (filters, scroll position, a selected tab) belongs to the route and its URL; a global store suits data that several routes share, such as the signed-in user.
+
 ## The code
 
 - [`createRouter`](client-routing.ts)

@@ -18,6 +18,8 @@ A like button that waits 200 ms RTT feels broken. Optimistic UI updates local st
 
 Demo contrasts optimistic paint at 0 ms vs pessimistic paint at RTT, plus a failed like rollback.
 
+Server truth wins over client truth: optimistic state is a guess until the response arrives. Optimistic concurrency adds a version or ETag to each write so the server rejects an edit made against stale data (HTTP 412) instead of overwriting a newer one.
+
 ## The code
 
 - [`OptimisticQueue`](optimistic-ui.ts) — apply / confirm / rollback

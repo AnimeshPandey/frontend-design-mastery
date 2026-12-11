@@ -17,6 +17,8 @@ Custom modals that leave focus on the page behind them trap keyboard users in th
 
 Focus is stored as an id rather than a node, so the model stays framework-free. `close` restores the exact opener id saved on `open`, and the live region keeps an ordered log of what a screen reader would hear.
 
+Announcement timing matters: screen readers can miss text inserted in the same tick a live region is created, so mount the region first and change its text afterwards; assertive messages interrupt speech, polite ones wait for a pause.
+
 ## The code
 
 - [`createFocusTrap`](accessible-patterns.ts)

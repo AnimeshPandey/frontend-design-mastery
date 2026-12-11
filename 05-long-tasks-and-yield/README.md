@@ -15,6 +15,8 @@ A main-thread task longer than ~50 ms is a **long task**. During it, clicks and 
 
 Demos use `fakeClock` so spans are exact milliseconds of simulated work, not wall noise.
 
+Visual updates belong in `requestAnimationFrame`, which runs just before the next paint; yielding between chunks is for splitting work that does not need to land in a specific frame.
+
 ## The code
 
 - [`processAll`](long-tasks-and-yield.ts) / [`processChunked`](long-tasks-and-yield.ts)

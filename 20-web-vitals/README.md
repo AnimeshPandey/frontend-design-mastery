@@ -16,6 +16,8 @@ Teams optimize FPS while users feel bad **INP**, or celebrate Lighthouse while C
 
 The synthetic trace is a list of paints, interactions, long tasks and shifts with timestamps. Each metric is computed from it with its textbook rule, so changing one event moves exactly the metric it should.
 
+TTFB (time to first byte) is the part of LCP spent waiting for the server. Real-user monitoring (RUM) collects these metrics from real sessions through `PerformanceObserver`; CrUX is the public aggregate of that field data.
+
 ## The code
 
 - [`largestContentfulPaint`](web-vitals.ts)

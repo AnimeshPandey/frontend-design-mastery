@@ -17,6 +17,8 @@ A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. 
 
 The active option is tracked by id rather than DOM focus, so the container keeps focus while screen readers announce the highlighted option. Home and End jump to the ends, and selection is separate state from the active item.
 
+Each option exposes a name, role and value (its text, `role="option"` and `aria-selected`) so assistive technology can announce what it is and whether it is selected.
+
 ## The code
 
 - [`createListbox`](selection-and-focus.ts) / `RovingTabindex`

@@ -16,6 +16,8 @@ XSS mitigations stack: escaping, sanitization, **CSP**, and **Trusted Types**. A
 
 A policy is parsed into directives, and each script attempt is checked against `script-src` as inline, external or `eval`. A nonce on the policy allows a matching inline script, and a Trusted Types sink throws when it receives a plain string.
 
+CSP is defense in depth: it limits the damage when an XSS bug slips through, so it complements output encoding and sanitizing rather than replacing them.
+
 ## The code
 
 - [`evaluateScript`](csp-and-trusted-types.ts)

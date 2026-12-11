@@ -17,6 +17,8 @@ A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHe
 - **batched** — all writes, then all reads → one layout on the first read
 - **interleaved** — write→read each iteration → N layouts
 
+On long pages, CSS containment (`contain: layout paint`) and `content-visibility: auto` stop a change from spreading past its container and skip rendering work for off-screen sections.
+
 ## The code
 
 - [`LayoutModel`](layout-thrashing.ts) — `read` / `write` / `forceLayout` / `stats`
