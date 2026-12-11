@@ -117,3 +117,26 @@ export function simulate(reqs: Req[], o: Options) {
     originAfter: o.purge ? window(o.purge.at, o.purge.at + 10) : 0,
   };
 }
+
+export function allowlistKey(raw: string, allow: string[]): string {
+  const url = new URL(raw);
+  const kept = [...url.searchParams].filter(([k]) => allow.includes(k)).sort(([a, x], [b, y]) => (a === b ? (x < y ? -1 : x > y ? 1 : 0) : a < b ? -1 : 1));
+  const query = new URLSearchParams(kept).toString();
+  return `${url.origin}${url.pathname}${query ? `?${query}` : ""}`;
+}
+
+export function createCollapsingCache(o: { ttlMs: number; fetchMs: number }) {
+  const ready = new Map<string, number>();
+  let fetches = 0;
+  return {
+    get(key: string, t: number) {
+      const at = ready.get(key);
+      if (at !== undefined && t < at) return { source: "waited" as const, readyAt: at };
+      if (at !== undefined && t - at < o.ttlMs) return { source: "hit" as const, readyAt: t };
+      fetches++;
+      ready.set(key, t + o.fetchMs);
+      return { source: "origin" as const, readyAt: t + o.fetchMs };
+    },
+    originFetches: () => fetches,
+  };
+}
