@@ -42,3 +42,47 @@ export function simulate(routes: Route[], perSprint: number, s: Strategy, sprint
     rollbackRoutes: s.bigBang ? routes.length : 1,
   };
 }
+
+export type Task = { id: number; cost: number; traffic: number; deps: number[] };
+
+export function orderedPlan(tasks: Task[], capacity: number): number[] {
+  const plan: number[] = [];
+  const unblocks = (t: Task) => tasks.reduce((s, o) => s + (plan[o.id] === undefined && o.deps.includes(t.id) ? o.traffic : 0), 0);
+  let sprint = 1;
+  let used = 0;
+  let left = tasks.length;
+  while (left) {
+    const ready = tasks.filter((t) => plan[t.id] === undefined && t.cost <= capacity - used && t.deps.every((d) => plan[d] !== undefined));
+    if (!ready.length) {
+      if (used === 0) throw new Error("a task does not fit in one sprint");
+      [sprint, used] = [sprint + 1, 0];
+      continue;
+    }
+    const score = (t: Task) => (t.traffic + unblocks(t)) / t.cost;
+    const best = ready.reduce((a, b) => (score(b) > score(a) ? b : a));
+    plan[best.id] = sprint;
+    used += best.cost;
+    left--;
+  }
+  return plan;
+}
+
+export function createRamp(opts: { stages: number[]; minRequests: number; maxErrorRate: number }) {
+  let stage = 0;
+  let requests = 0;
+  let errors = 0;
+  let state: "ramping" | "done" | "rolled back" = "ramping";
+  return {
+    share: () => (state === "rolled back" ? 0 : opts.stages[stage]!),
+    state: () => state,
+    record(ok: boolean) {
+      if (state !== "ramping") return;
+      requests++;
+      if (!ok) errors++;
+      if (requests < opts.minRequests) return;
+      if (errors / requests > opts.maxErrorRate) state = "rolled back";
+      else if (stage === opts.stages.length - 1) state = "done";
+      else [stage, requests, errors] = [stage + 1, 0, 0];
+    },
+  };
+}
