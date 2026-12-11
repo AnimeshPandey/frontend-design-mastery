@@ -124,3 +124,47 @@ export function crossFilters(rng: Rng, queries: Query[], clicks: number, how: Fi
   const total = waits.reduce((a, b) => a + b, 0);
   return { upfrontBytes, readyMs, firstMs: waits[0]!, avgClickMs: total / clicks, totalMs: total, rowsShipped: how === "query the server on every click" ? 0 : EXTRACT_ROWS };
 }
+
+type Planned = { dataset: string; groupBy: string[]; filters: Record<string, string>; measures: string[]; widgets: string[]; first: number; limit?: number };
+
+const additive = (m: string) => /^(sum|count):/.test(m);
+
+export function planQueries(widgets: Widget[]): Omit<Planned, "first">[] {
+  const planned: Planned[] = [];
+  const byDepth = widgets.map((x, i) => ({ x, i })).sort((a, b) => b.x.groupBy.length - a.x.groupBy.length || a.i - b.i);
+  for (const { x, i } of byDepth) {
+    const key = JSON.stringify([x.dataset, Object.entries(x.filters).sort()]);
+    const fits = (q: Planned) =>
+      !x.limit && !q.limit && JSON.stringify([q.dataset, Object.entries(q.filters).sort()]) === key &&
+      x.groupBy.every((g) => q.groupBy.includes(g)) &&
+      (q.groupBy.length === x.groupBy.length || x.measures.every(additive));
+    const q = planned.find(fits);
+    if (q) {
+      q.widgets.push(x.id);
+      q.first = Math.min(q.first, i);
+      for (const m of x.measures) if (!q.measures.includes(m)) q.measures.push(m);
+    } else planned.push({ dataset: x.dataset, groupBy: x.groupBy, filters: x.filters, measures: [...x.measures], widgets: [x.id], first: i, ...(x.limit ? { limit: x.limit } : {}) });
+  }
+  const at = new Map(widgets.map((x, i) => [x.id, i]));
+  return planned
+    .sort((a, b) => a.first - b.first)
+    .map(({ first: _, ...q }) => ({ ...q, measures: [...q.measures].sort(), widgets: [...q.widgets].sort((a, b) => at.get(a)! - at.get(b)!) }));
+}
+
+type Selection = { widget: string; dimension: string; values: readonly string[] };
+type CrossEvent = { type: "click"; widget: string; dimension: string; value: string; additive: boolean } | { type: "clear"; widget?: string };
+
+export function crossFilter(widgets: { id: string; dims: string[] }[], state: readonly Selection[], event: CrossEvent): { state: Selection[]; refresh: string[] } {
+  let next: Selection[];
+  if (event.type === "clear") next = event.widget ? state.filter((s) => s.widget !== event.widget) : [];
+  else {
+    const old = state.find((s) => s.widget === event.widget && s.dimension === event.dimension);
+    const values = event.additive
+      ? old?.values.includes(event.value) ? old.values.filter((v) => v !== event.value) : [...(old?.values ?? []), event.value].sort()
+      : old?.values.length === 1 && old.values[0] === event.value ? [] : [event.value];
+    const sel = { widget: event.widget, dimension: event.dimension, values };
+    next = old ? state.flatMap((s) => (s === old ? (values.length ? [sel] : []) : [s])) : values.length ? [...state.filter((s) => s.widget !== event.widget), sel] : [...state];
+  }
+  const seen = (w: { id: string; dims: string[] }, ss: readonly Selection[]) => JSON.stringify(ss.filter((s) => s.widget !== w.id && w.dims.includes(s.dimension)).map((s) => [s.dimension, s.values]));
+  return { state: next, refresh: widgets.filter((w) => seen(w, state) !== seen(w, next)).map((w) => w.id) };
+}
