@@ -187,3 +187,49 @@ export function runSelection(rng: Rng, steps: number) {
   const text = docText(doc);
   return { mapped: text.slice(from, to) === want, raw: text.slice(start, start + 6) === want, shift: from - start };
 }
+
+export function mapResult(maps: StepMap[], p: number, assoc: -1 | 1 = 1): { pos: number; deleted: boolean } {
+  let deleted = false;
+  for (const m of maps) {
+    const end = m.pos + m.deleted;
+    if (m.deleted > 0 && p >= m.pos && p <= end && !(p === m.pos && assoc < 0) && !(p === end && assoc > 0)) deleted = true;
+    p = mapPos(m, p, assoc);
+  }
+  return { pos: p, deleted };
+}
+
+export const invertMap = (m: StepMap): StepMap => ({ pos: m.pos, deleted: m.inserted, inserted: m.deleted });
+
+export type PasteNode = { tag: string; text?: string; children?: PasteNode[] };
+
+const BLOCKS: Record<string, Block["type"]> = { p: "paragraph", div: "paragraph", li: "paragraph", h1: "heading", h2: "heading", h3: "heading", h4: "heading", h5: "heading", h6: "heading" };
+const PASTE_MARKS: Record<string, Mark> = { b: "bold", strong: "bold", i: "italic", em: "italic", code: "code" };
+
+export function coercePaste(nodes: PasteNode[]): Doc {
+  const out: Doc = [];
+  let current: Block | null = null;
+  const flush = () => {
+    if (current?.runs.some((r) => r.text)) out.push(current);
+    current = null;
+  };
+  const walk = (list: PasteNode[], marks: Mark[]) => {
+    for (const n of list) {
+      if (n.tag === "script" || n.tag === "style") continue;
+      if (n.tag === "#text") {
+        current ??= { type: "paragraph", runs: [] };
+        current.runs.push({ text: n.text ?? "", marks });
+      } else if (BLOCKS[n.tag]) {
+        flush();
+        current = { type: BLOCKS[n.tag]!, runs: [] };
+        walk(n.children ?? [], marks);
+        flush();
+      } else {
+        const m = PASTE_MARKS[n.tag];
+        walk(n.children ?? [], m ? [...new Set([...marks, m])].sort() : marks);
+      }
+    }
+  };
+  walk(nodes, []);
+  flush();
+  return normalize(out);
+}
