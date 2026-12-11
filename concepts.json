@@ -3572,5 +3572,69 @@
       "deprecat",
       "codemod"
     ]
+  },
+  {
+    "concept": "shadow DOM style encapsulation",
+    "chapter": "69",
+    "also": [
+      "40"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "shadow root",
+      "shadow boundary"
+    ]
+  },
+  {
+    "concept": "inherited properties across the shadow boundary",
+    "chapter": "69",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "inherited",
+      "font-family"
+    ]
+  },
+  {
+    "concept": "adopted stylesheets",
+    "chapter": "69",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "adoptedstylesheets",
+      "constructed stylesheet"
+    ]
+  },
+  {
+    "concept": "styling hooks: custom properties and parts",
+    "chapter": "69",
+    "also": [
+      "40"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "custom properties",
+      "::part()"
+    ]
+  },
+  {
+    "concept": "slot assignment",
+    "chapter": "69",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "slot",
+      "fallback"
+    ]
+  },
+  {
+    "concept": "form-associated custom elements",
+    "chapter": "69",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "form-associated",
+      "elementinternals"
+    ]
   }
 ]
