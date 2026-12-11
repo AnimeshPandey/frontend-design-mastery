@@ -245,3 +245,133 @@ export function snapshotHistory(c: Client, runId: string): Ev[] {
     { type: "RUN_FINISHED", threadId: "thr-1", runId },
   ];
 }
+
+const STANDS_ASIDE = new Set(["RAW", "ACTIVITY_SNAPSHOT", "ACTIVITY_DELTA", "REASONING_ENCRYPTED_VALUE", "SUBAGENT_STARTED"]);
+
+// ponytail: one lane; subagent lanes need attribution (spec: Closing a chunk stream).
+export function expandChunks(events: Ev[]): Ev[] {
+  const out: Ev[] = [];
+  let open: { kind: "text" | "tool"; id: string; role?: string; name?: string; parent?: unknown } | null = null;
+  const close = () => {
+    if (open) out.push(open.kind === "text" ? { type: "TEXT_MESSAGE_END", messageId: open.id } : { type: "TOOL_CALL_END", toolCallId: open.id });
+    open = null;
+  };
+  for (const e of events) {
+    const kind = e.type === "TEXT_MESSAGE_CHUNK" ? "text" : e.type === "TOOL_CALL_CHUNK" ? "tool" : null;
+    if (!kind) {
+      if (!STANDS_ASIDE.has(e.type)) close();
+      out.push(e);
+      continue;
+    }
+    const id = (kind === "text" ? e.messageId : e.toolCallId) as string | undefined;
+    const current = open as { kind: string; id: string; role?: string; name?: string; parent?: unknown } | null;
+    if (!current || current.kind !== kind || (id !== undefined && id !== current.id)) {
+      close();
+      if (kind === "text") {
+        if (typeof id !== "string") throw new Error("first TEXT_MESSAGE_CHUNK needs a messageId");
+        open = { kind, id, role: (e.role as string) ?? "assistant" };
+        out.push({ type: "TEXT_MESSAGE_START", messageId: id, role: open.role });
+      } else {
+        if (typeof id !== "string" || typeof e.toolCallName !== "string") throw new Error("first TOOL_CALL_CHUNK needs a toolCallId and a toolCallName");
+        open = { kind, id, name: e.toolCallName, parent: e.parentMessageId };
+        out.push({ type: "TOOL_CALL_START", toolCallId: id, toolCallName: e.toolCallName, ...(e.parentMessageId !== undefined ? { parentMessageId: e.parentMessageId } : {}) });
+      }
+    } else if (
+      (kind === "text" && e.role !== undefined && e.role !== current.role) ||
+      (kind === "tool" && ((e.toolCallName !== undefined && e.toolCallName !== current.name) || (e.parentMessageId !== undefined && e.parentMessageId !== current.parent)))
+    ) {
+      throw new Error(`conflicting repeat on ${e.type} for ${current.id}`);
+    }
+    const o = open!;
+    if (e.delta !== undefined) out.push(kind === "text" ? { type: "TEXT_MESSAGE_CONTENT", messageId: o.id, delta: e.delta } : { type: "TOOL_CALL_ARGS", toolCallId: o.id, delta: e.delta });
+  }
+  return out;
+}
+
+type PatchOp = { op: string; path: string; from?: string; value?: unknown };
+
+function pointer(path: string): string[] {
+  if (path === "") return [];
+  if (!path.startsWith("/")) throw new Error(`bad pointer ${path}`);
+  return path.slice(1).split("/").map((p) => p.replace(/~1/g, "/").replace(/~0/g, "~"));
+}
+
+function index(arr: unknown[], key: string, adding: boolean): number {
+  if (adding && key === "-") return arr.length;
+  if (!/^(0|[1-9]\d*)$/.test(key)) throw new Error(`bad array index ${key}`);
+  const i = Number(key);
+  if (i > arr.length || (!adding && i === arr.length)) throw new Error(`index ${i} out of range`);
+  return i;
+}
+
+function get(doc: unknown, keys: string[]): unknown {
+  let at: any = doc;
+  for (const k of keys) {
+    if (Array.isArray(at)) at = at[index(at, k, false)];
+    else if (at !== null && typeof at === "object" && Object.prototype.hasOwnProperty.call(at, k)) at = at[k];
+    else throw new Error(`no value at /${keys.join("/")}`);
+  }
+  return at;
+}
+
+const equal = (a: unknown, b: unknown): boolean => {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null || Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a);
+  const kb = Object.keys(b);
+  return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && equal((a as any)[k], (b as any)[k]));
+};
+
+export function applyPatch(doc: unknown, ops: PatchOp[]): unknown {
+  let root = structuredClone(doc);
+  const add = (keys: string[], value: unknown) => {
+    if (!keys.length) return void (root = value);
+    const parent: any = get(root, keys.slice(0, -1));
+    const last = keys[keys.length - 1]!;
+    if (Array.isArray(parent)) parent.splice(index(parent, last, true), 0, value);
+    else if (parent !== null && typeof parent === "object") parent[last] = value;
+    else throw new Error("parent is not a container");
+  };
+  const remove = (keys: string[]) => {
+    if (!keys.length) throw new Error("cannot remove the root");
+    const parent: any = get(root, keys.slice(0, -1));
+    const last = keys[keys.length - 1]!;
+    const value = get(root, keys);
+    if (Array.isArray(parent)) parent.splice(index(parent, last, false), 1);
+    else delete parent[last];
+    return value;
+  };
+  for (const o of ops) {
+    const keys = pointer(o.path);
+    switch (o.op) {
+      case "add":
+        add(keys, structuredClone(o.value));
+        break;
+      case "remove":
+        remove(keys);
+        break;
+      case "replace":
+        if (keys.length) {
+          get(root, keys);
+          remove(keys);
+        }
+        add(keys, structuredClone(o.value));
+        break;
+      case "move": {
+        const from = pointer(o.from ?? "");
+        if (o.path !== o.from && (o.path + "/").startsWith((o.from ?? "") + "/")) throw new Error("cannot move a value into itself");
+        add(keys, remove(from));
+        break;
+      }
+      case "copy":
+        add(keys, structuredClone(get(root, pointer(o.from ?? ""))));
+        break;
+      case "test":
+        if (!equal(get(root, keys), o.value)) throw new Error(`test failed at ${o.path}`);
+        break;
+      default:
+        throw new Error(`unknown op ${o.op}`);
+    }
+  }
+  return root;
+}
