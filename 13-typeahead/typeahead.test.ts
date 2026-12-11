@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
 import { createTypeahead } from "./typeahead.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("createTypeahead", () => {
   it("latest-wins: only the final query paints after a burst", async () => {
@@ -121,5 +122,51 @@ describe("createTypeahead", () => {
     expect(network).toBe(1);
     expect(ta.cacheHits).toBe(1);
     ta.dispose();
+  });
+});
+
+describe("property: the screen always shows the last query typed", () => {
+  it("over random typing with cache hits and slow searches, the final paint matches the final input", async () => {
+    for (let seed = 0; seed < 60; seed++) {
+      const rng = mulberry32(seed);
+      const clock = fakeClock();
+      const painted: string[] = [];
+      const ta = createTypeahead({
+        debounceMs: 30,
+        clock,
+        search: async (query, signal) => {
+          await new Promise<void>((resolve, reject) => {
+            const t = clock.setTimeout(resolve, rng.int(5, 80));
+            signal.addEventListener("abort", () => {
+              clock.clearTimeout(t);
+              reject(new DOMException("Aborted", "AbortError"));
+            }, { once: true });
+          });
+          return [`results for ${query}`];
+        },
+        onResults: (q, r) => {
+          expect(r).toEqual([`results for ${q}`]);
+          painted.push(q);
+        },
+      });
+      let last = "";
+      for (let k = rng.int(2, 10); k > 0; k--) {
+        last = ["a", "ab", "abc", "b"][rng.int(0, 3)]!;
+        ta.input(last);
+        clock.advance(rng.int(0, 60));
+        await Promise.resolve();
+      }
+      await settle(clock, (async () => {
+        clock.advance(40);
+        while (ta.pending) {
+          clock.advance(1);
+          await Promise.resolve();
+        }
+        await Promise.resolve();
+      })(), 10_000);
+      expect(ta.lastQuery).toBe(last);
+      expect(painted.at(-1)).toBe(last);
+      ta.dispose();
+    }
   });
 });

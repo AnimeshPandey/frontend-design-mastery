@@ -8,6 +8,7 @@ import {
   networkFetch,
   setNow,
 } from "./request-waterfalls.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("request waterfalls", () => {
   it("sequential issues one request after another (3 history entries)", async () => {
@@ -60,5 +61,38 @@ describe("request waterfalls", () => {
     );
     expect(order[0]).toBe("/a");
     expect(order.slice(1).sort()).toEqual(["/b", "/c"]);
+  });
+});
+
+describe("property: elapsed time follows the dependency graph", () => {
+  it("sequential is the sum, parallel the maximum, a DAG its longest path", async () => {
+    for (let seed = 0; seed < 25; seed++) {
+      const rng = mulberry32(seed);
+      const n = rng.int(2, 6);
+      const ids = Array.from({ length: n }, (_, i) => `n${i}`);
+      const latency = Object.fromEntries(ids.map((id) => [`/${id}`, rng.int(5, 60)]));
+      const nodes = Object.fromEntries(ids.map((id, i) => [id, { url: `/${id}`, deps: ids.slice(0, i).filter(() => rng.next() < 0.4) }]));
+      const finish: Record<string, number> = {};
+      for (const id of ids) finish[id] = Math.max(0, ...nodes[id]!.deps.map((d) => finish[d]!)) + latency[`/${id}`]!;
+      const timed = async <T>(work: (f: (u: string) => Promise<unknown>) => Promise<T>) => {
+        const clock = fakeClock();
+        setNow(() => clock.now());
+        const f = (u: string) => new Promise<unknown>((r) => clock.setTimeout(() => r(u), latency[u]!));
+        return settle(clock, work(f), 10_000);
+      };
+      const urls = ids.map((id) => `/${id}`);
+      const sum = urls.reduce((a, u) => a + latency[u]!, 0);
+      const seq = await timed((f) => fetchSequential(urls, f));
+      const par = await timed((f) => fetchParallel(urls, f));
+      const dag = await timed((f) => fetchDag(nodes, f));
+      const longest = Math.max(...Object.values(finish));
+      expect(seq.elapsedMs).toBeGreaterThanOrEqual(sum);
+      expect(seq.elapsedMs).toBeLessThanOrEqual(sum + 3 * n);
+      expect(par.elapsedMs).toBeGreaterThanOrEqual(Math.max(...Object.values(latency)));
+      expect(par.elapsedMs).toBeLessThanOrEqual(Math.max(...Object.values(latency)) + 3);
+      expect(dag.elapsedMs).toBeGreaterThanOrEqual(longest);
+      expect(dag.elapsedMs).toBeLessThanOrEqual(longest + 3 * n);
+      expect(Object.keys(dag.results).sort()).toEqual([...ids].sort());
+    }
   });
 });

@@ -45,6 +45,9 @@ export function createTypeahead(opts: TypeaheadOptions): Typeahead {
     const cached = cache.get(query);
     if (cached) {
       cacheHits++;
+      controller?.abort();
+      generation++;
+      pending = false;
       lastQuery = query;
       lastResults = cached;
       opts.onResults?.(query, cached);

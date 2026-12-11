@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
 import { createWorkerPool } from "./web-workers.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("WorkerPool", () => {
   it("completes jobs exactly once and caps concurrency", async () => {
@@ -30,5 +31,25 @@ describe("WorkerPool", () => {
       500,
     );
     expect(main.totalMainBlockedMs()).toBeGreaterThan(wp.totalMainBlockedMs());
+  });
+});
+
+describe("property: a pool of N workers", () => {
+  it("finishes n jobs in ceil(n / N) message round trips and charges the main thread only the messages", () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const rng = mulberry32(seed);
+      const clock = fakeClock();
+      const size = rng.int(1, 6);
+      const post = rng.int(1, 5);
+      const pool = createWorkerPool({ size, clock, postMessageMs: post });
+      const jobs = Array.from({ length: rng.int(1, 30) }, (_, i) => ({ id: `j${i}`, mainBlockedMs: rng.int(10, 500), payloadBytes: rng.int(0, 1e6) }));
+      for (const j of jobs) void pool.enqueue(j);
+      expect(pool.pending()).toBe(jobs.length);
+      clock.runAll();
+      expect(clock.now()).toBe(Math.ceil(jobs.length / size) * post);
+      expect(pool.completedCount()).toBe(jobs.length);
+      expect(pool.totalMainBlockedMs()).toBe(jobs.length * post);
+      expect(pool.pending()).toBe(0);
+    }
   });
 });

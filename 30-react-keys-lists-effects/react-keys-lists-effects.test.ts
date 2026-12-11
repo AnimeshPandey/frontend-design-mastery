@@ -4,6 +4,7 @@ import {
   createLeakyEffectModel,
   reconcileList,
 } from "./react-keys-lists-effects.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("keys and effects model", () => {
   it("index keys swap state on reorder", () => {
@@ -44,5 +45,37 @@ describe("keys and effects model", () => {
     clean.run([2]);
     clean.unmount();
     expect(clean.listenerCount()).toBe(0);
+  });
+});
+
+describe("property: state follows stable keys", () => {
+  it("after any reorder, stable keys keep each row's state and index keys keep each slot's", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const prev = Array.from({ length: rng.int(1, 10) }, (_, i) => ({ id: `r${i}`, label: `row ${i}` }));
+      const state = prev.map(() => (rng.next() < 0.5 ? `draft ${rng.int(0, 99)}` : ""));
+      const next = [...prev];
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = rng.int(0, i);
+        [next[i], next[j]] = [next[j]!, next[i]!];
+      }
+      const stable = reconcileList(prev, next, state, "stable");
+      next.forEach((row) => expect(stable.stateByRowId[row.id]).toBe(state[prev.indexOf(row)]));
+      expect(stable.swaps).toBe(0);
+      const index = reconcileList(prev, next, state, "index");
+      next.forEach((_, i) => expect(index.slotState[i]).toBe(state[i] ?? ""));
+      const clean = createEffectModel();
+      const leaky = createLeakyEffectModel();
+      const runs = rng.int(1, 20);
+      for (let k = 0; k < runs; k++) {
+        const deps = [rng.int(0, 2)];
+        clean.run(deps);
+        leaky.run(deps);
+        expect(clean.listenerCount()).toBe(1);
+      }
+      expect(leaky.listenerCount()).toBe(runs);
+      clean.unmount();
+      expect(clean.listenerCount()).toBe(0);
+    }
   });
 });

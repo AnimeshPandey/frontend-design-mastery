@@ -14,7 +14,7 @@ Global search fires on every key. Without control you hammer the API, race respo
 
 - **Debounce** — wait for a quiet period before searching.
 - **Abort** — cancel the in-flight request when a newer query runs.
-- **Cache** — identical queries skip the network.
+- **Cache** — identical queries skip the network. A cache hit still aborts the in-flight search, so an older, slower response cannot paint over it.
 - **Latest-wins** — only the current generation may paint.
 
 ## The code

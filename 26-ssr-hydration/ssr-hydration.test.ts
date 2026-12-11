@@ -4,6 +4,7 @@ import {
   renderStable,
   renderWithNow,
 } from "./ssr-hydration.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("HydrationModel", () => {
   it("counts mismatches when client HTML differs", () => {
@@ -27,5 +28,26 @@ describe("HydrationModel", () => {
     const server = renderWithNow("t", () => 0);
     const r = m.hydrate(server, () => renderWithNow("t", () => ++t), {});
     expect(r.mismatches).toBeGreaterThan(0);
+  });
+});
+
+describe("property: identical inputs never mismatch", () => {
+  it("matching renders give 0 mismatches, differing values at least 1, and the total adds up", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const model = createHydrationModel();
+      let expected = 0;
+      for (let k = rng.int(1, 10); k > 0; k--) {
+        const label = `l${rng.int(0, 9)}`;
+        const server = rng.int(0, 99);
+        const client = rng.next() < 0.5 ? server : rng.int(0, 99);
+        const res = model.hydrate(renderStable(label, server), () => renderStable(label, client), {});
+        if (server === client) expect(res.mismatches).toBe(0);
+        else expect(res.mismatches).toBeGreaterThanOrEqual(1);
+        expected += res.mismatches;
+        expect(model.checksum(res.serverHtml) === model.checksum(res.clientHtml)).toBe(server === client);
+      }
+      expect(model.mismatchCount()).toBe(expected);
+    }
   });
 });

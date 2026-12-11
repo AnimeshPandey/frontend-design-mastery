@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createRouter } from "./client-routing.js";
+import { mulberry32 } from "../lib/rng.js";
 
 const routes = [
   { path: "/", name: "home" },
@@ -42,5 +43,37 @@ describe("RouterModel", () => {
     r.back();
     expect(r.index()).toBe(1);
     expect(r.index()).toBeLessThan(r.historyLength());
+  });
+});
+
+describe("property: history stays consistent", () => {
+  const propRoutes = [
+    { path: "/", name: "home" },
+    { path: "/users/:id", name: "user" },
+    { path: "/settings", name: "settings" },
+  ];
+  it("over random navigations the index stays in range, location matches the entry, and params round-trip", () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const rng = mulberry32(seed);
+      const r = createRouter(propRoutes, "/");
+      for (let k = rng.int(1, 30); k > 0; k--) {
+        const op = rng.int(0, 3);
+        if (op === 0) {
+          const id = String.fromCharCode(...Array.from({ length: rng.int(1, 6) }, () => rng.int(32, 126)));
+          const res = r.navigate(`/users/${encodeURIComponent(id)}`);
+          expect(res.ok && res.match.params.id).toBe(id);
+        } else if (op === 1) r.navigate("/settings", { replace: rng.next() < 0.3 });
+        else if (op === 2) r.back();
+        else r.forward();
+        expect(r.index()).toBeGreaterThanOrEqual(0);
+        expect(r.index()).toBeLessThan(r.historyLength());
+        expect(r.location()).toBe(r.entries()[r.index()]!.pathname);
+      }
+      const here = r.location();
+      if (r.back().ok) {
+        r.forward();
+        expect(r.location()).toBe(here);
+      }
+    }
   });
 });
