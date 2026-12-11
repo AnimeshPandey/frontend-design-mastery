@@ -11,3 +11,4 @@ test-results/
 *.tsbuildinfo
 .progress.json
 link-report.md
+_site/
