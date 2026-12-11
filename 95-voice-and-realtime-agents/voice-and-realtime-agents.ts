@@ -98,3 +98,76 @@ export function unheardMs(turn: Turn, stopAt: number, history: (typeof HISTORIES
   if (history === HISTORIES[1]) return Math.min(turn.ms, 4 * stopAt) - stopAt;
   return 0;
 }
+
+type VoiceEvent = { t: number; type: "agentAudioStart" | "agentAudioEnd" | "speechStart" | "speechEnd" | "played"; ms?: number };
+type VoiceAction = { t: number; type: "duck" | "unduck" | "stop"; audioEndMs?: number };
+
+export function bargeInActions(events: VoiceEvent[], opts = { duckAfter: 150, stopAfter: 500 }): VoiceAction[] {
+  const out: VoiceAction[] = [];
+  let speaking = false;
+  let talking = false;
+  let ducked = false;
+  let since = 0;
+  let plays: { t: number; ms: number }[] = [];
+  const fire = (now: number) => {
+    if (!speaking || !talking) return;
+    const duckAt = since + opts.duckAfter;
+    const stopAt = since + opts.stopAfter;
+    if (!ducked && duckAt < stopAt && duckAt < now) {
+      out.push({ t: duckAt, type: "duck" });
+      ducked = true;
+    }
+    if (stopAt < now) {
+      out.push({ t: stopAt, type: "stop", audioEndMs: plays.filter((p) => p.t <= stopAt).at(-1)?.ms ?? 0 });
+      speaking = false;
+      ducked = false;
+    }
+  };
+  const unduck = (t: number) => {
+    if (speaking && ducked) out.push({ t, type: "unduck" });
+    ducked = false;
+  };
+  for (const e of events) {
+    fire(e.t);
+    if (e.type === "agentAudioStart") {
+      speaking = true;
+      ducked = false;
+      plays = [];
+      if (talking) since = e.t;
+    } else if (e.type === "agentAudioEnd") {
+      unduck(e.t);
+      speaking = false;
+    } else if (e.type === "speechStart") {
+      talking = true;
+      since = e.t;
+    } else if (e.type === "speechEnd") {
+      unduck(e.t);
+      talking = false;
+    } else if (e.type === "played" && speaking) plays.push({ t: e.t, ms: e.ms ?? 0 });
+  }
+  return out;
+}
+
+export function playoutSchedule(packets: { seq: number; arrived: number }[], targetMs: number) {
+  const arrivals = new Map<number, number>();
+  let jitter = 0;
+  let prev: { seq: number; arrived: number } | undefined;
+  for (const p of packets) {
+    if (arrivals.has(p.seq)) continue;
+    arrivals.set(p.seq, p.arrived);
+    if (prev) jitter += (Math.abs(p.arrived - prev.arrived - (p.seq - prev.seq) * FRAME) - jitter) / 16;
+    prev = p;
+  }
+  const late: number[] = [];
+  const lost: number[] = [];
+  let played = 0;
+  if (!packets.length) return { played, late, lost, jitter };
+  const t0 = packets[0]!.arrived - packets[0]!.seq * FRAME;
+  for (let s = 0; s <= Math.max(...arrivals.keys()); s++) {
+    const a = arrivals.get(s);
+    if (a === undefined) lost.push(s);
+    else if (a <= t0 + targetMs + s * FRAME) played++;
+    else late.push(s);
+  }
+  return { played, late, lost, jitter };
+}
