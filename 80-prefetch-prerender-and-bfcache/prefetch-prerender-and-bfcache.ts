@@ -81,3 +81,36 @@ export function backNavigations(rng: Rng, page: PageTraits, count: number) {
   }
   return { restoredRate: restored / count, meanMs: latency / count };
 }
+
+export function createIntentPrefetcher(opts: { dwellMs: number; budget: number; saveData: boolean }) {
+  const hovering = new Map<string, number>();
+  const pressed: string[] = [];
+  const done: string[] = [];
+  const take = (href: string, out: string[]) => {
+    if (done.includes(href) || done.length >= opts.budget) return;
+    done.push(href);
+    out.push(href);
+  };
+  return {
+    pointerenter: (href: string, t: number) => void hovering.set(href, t),
+    pointerleave: (href: string) => void hovering.delete(href),
+    pointerdown: (href: string) => void pressed.push(href),
+    tick(t: number) {
+      const out: string[] = [];
+      for (const href of pressed.splice(0)) take(href, out);
+      if (!opts.saveData) for (const [href, since] of hovering) if (t - since >= opts.dwellMs) take(href, out);
+      return out;
+    },
+    prefetched: () => [...done],
+  };
+}
+
+export function bfcacheBlockers(page: { listeners: string[]; headers: Record<string, string>; open: string[] }) {
+  const reasons: string[] = [];
+  if (page.listeners.includes("unload")) reasons.push("unload listener");
+  const cc = Object.entries(page.headers).find(([k]) => k.toLowerCase() === "cache-control")?.[1] ?? "";
+  if (cc.split(",").some((d) => d.trim().toLowerCase() === "no-store")) reasons.push("Cache-Control: no-store");
+  const names: Record<string, string> = { websocket: "open WebSocket", webrtc: "open WebRTC connection", "indexeddb-transaction": "IndexedDB transaction in progress" };
+  for (const o of page.open) if (names[o]) reasons.push(names[o]!);
+  return reasons;
+}
