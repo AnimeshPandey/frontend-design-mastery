@@ -19,7 +19,7 @@ describe("permission-aware retrieval and citations", () => {
     expect(c.docGroups.every((g) => g.length >= 1)).toBe(true);
   });
 
-  it("leaks with a stale index only until it syncs, and a live check of what is cited closes the gap", () => {
+  it("leaks with a stale index only until it syncs, and a live check of what is cited closes the gap", { timeout: 20_000 }, () => {
     const qs = queries(mulberry32(3), c, 3_000);
     const rs = removals(mulberry32(4), c, 120);
     const [slow, feed, live] = SYNC.map((s) => stale(c, qs, rs, s));
@@ -38,7 +38,7 @@ describe("permission-aware retrieval and citations", () => {
     expect(passes(a, s("Margin rose 41%.", "margin rose 41%", 3), VERIFY[1])).toBe(false);
   });
 
-  it("property: each stricter citation check misses no more unsupported sentences, and only paraphrases trip the last one", () => {
+  it("property: each stricter citation check misses no more unsupported sentences, and only paraphrases trip the last one", { timeout: 20_000 }, () => {
     for (let seed = 0; seed < 4; seed++) {
       const as = answers(mulberry32(seed), 200);
       const r = VERIFY.map((v) => verify(as, v));

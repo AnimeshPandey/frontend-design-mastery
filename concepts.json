@@ -7045,5 +7045,77 @@
       "unknown",
       "no credentials"
     ]
+  },
+  {
+    "concept": "agents.md",
+    "chapter": "119",
+    "also": [
+      "86"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "agents.md",
+      "closest"
+    ]
+  },
+  {
+    "concept": "changed-file checks",
+    "chapter": "119",
+    "also": [
+      "65"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "changed-file checks",
+      "related tests"
+    ]
+  },
+  {
+    "concept": "import boundary rules",
+    "chapter": "119",
+    "also": [
+      "66"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "boundary",
+      "dependency-cruiser"
+    ]
+  },
+  {
+    "concept": "flaky test quarantine",
+    "chapter": "119",
+    "also": [
+      "54"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "quarantine",
+      "flaky"
+    ]
+  },
+  {
+    "concept": "re-run hides races",
+    "chapter": "119",
+    "also": [
+      "54"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "re-run",
+      "race"
+    ]
+  },
+  {
+    "concept": "finish migrations with codemods",
+    "chapter": "119",
+    "also": [
+      "66"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "codemods",
+      "migration"
+    ]
   }
 ]

@@ -943,3 +943,11 @@ Why not label by last editor?	A person fixing a typo hides an AI paragraph: 234 
 What must a site check before it shows a content-credentials badge?	The signature, the hash binding to this file, and the signer against a trust list.	Who owns the trust list?	ch118 level::L5 difficulty::hard
 What should an image with no credentials show?	Unknown; showing "not AI" called 898 AI images not AI.	How would you explain "unknown" to a buyer?	ch118 level::L5 difficulty::hard
 Where does disclosure belong in the interface?	Next to the content, in text as well as an icon, and in the exported file.	How would a screen reader user find it?	ch118 level::L5 difficulty::hard
+What makes a codebase easy for an agent to change?	Checks it can run quickly that say whether a change is right.	What is the slowest check you would let an agent wait for?	ch119 level::L6 difficulty::expert
+Why did running the full suite help nothing?	18 minutes against a 10 minute limit: no signal and 10 minutes lost.	How would you make the suite fit?	ch119 level::L6 difficulty::expert
+How do you pick the tests a change can affect?	Walk the import graph backwards from the changed files; run everything when shared config changes.	What escapes a static import graph?	ch119 level::L6 difficulty::expert
+Why are flaky tests worse with agents?	An agent treats red as real: 447 tasks per 1,000 chased a flaky failure.	What does quarantine cost?	ch119 level::L6 difficulty::expert
+Why not just re-run failing tests?	A real race that passes on retry is hidden: 13.8 against 9.5 per 1,000.	How would you catch races anyway?	ch119 level::L6 difficulty::expert
+Where do conventions belong?	In lint rules where they can be expressed, in AGENTS.md where they cannot, and nowhere else.	Why do half-finished migrations matter so much?	ch119 level::L6 difficulty::expert
+What goes in AGENTS.md?	Commands to build, test and lint, and the rules no tool checks; the closest file wins in a monorepo.	How do you stop it from going stale?	ch119 level::L6 difficulty::expert
+How would you measure whether the repo is getting better for agents?	CI failure rate and review rounds on agent PRs, time to first green check.	Would the same numbers help for people?	ch119 level::L6 difficulty::expert
