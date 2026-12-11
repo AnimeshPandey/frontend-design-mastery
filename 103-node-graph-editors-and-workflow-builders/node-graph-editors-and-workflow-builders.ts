@@ -183,3 +183,94 @@ export function editing(parents: number[][], how: Layout): { editsThatMoved: num
   const ys = final.map((p) => p.y);
   return { editsThatMoved, movedPerEdit: moved / (parents.length - 1), crossings: edgeCrossings(final, parents), height: Math.max(...ys) - Math.min(...ys) + NODE_H, tidyMove };
 }
+
+type PortSpec = { inputs: Record<string, { type: string; required?: boolean; many?: boolean }>; outputs: Record<string, string> };
+type PortEdge = { from: { node: string; port: string }; to: { node: string; port: string } };
+type Problem =
+  | { kind: "unknown-port"; edge: number }
+  | { kind: "type-mismatch"; edge: number; from: string; to: string }
+  | { kind: "too-many" | "missing-input"; node: string; port: string }
+  | { kind: "cycle"; nodes: string[] };
+
+export function validateGraph(nodes: { id: string; type: string }[], edges: PortEdge[], portTypes: Record<string, PortSpec>): Problem[] {
+  const spec = new Map(nodes.map((n) => [n.id, portTypes[n.type]]));
+  const unknown: Problem[] = [];
+  const mismatch: Problem[] = [];
+  const valid: PortEdge[] = [];
+  edges.forEach((e, i) => {
+    const out = spec.get(e.from.node)?.outputs[e.from.port];
+    const inp = spec.get(e.to.node)?.inputs[e.to.port];
+    if (!out || !inp) return unknown.push({ kind: "unknown-port", edge: i });
+    valid.push(e);
+    if (out !== "any" && inp.type !== "any" && out !== inp.type) mismatch.push({ kind: "type-mismatch", edge: i, from: out, to: inp.type });
+  });
+  const tooMany: Problem[] = [];
+  const missing: Problem[] = [];
+  for (const n of nodes)
+    for (const [port, p] of Object.entries(spec.get(n.id)?.inputs ?? {})) {
+      const k = valid.filter((e) => e.to.node === n.id && e.to.port === port).length;
+      if (k > 1 && !p.many) tooMany.push({ kind: "too-many", node: n.id, port });
+      if (k === 0 && p.required) missing.push({ kind: "missing-input", node: n.id, port });
+    }
+  const reach = (start: string) => {
+    const seen = new Set<string>();
+    const stack = [start];
+    while (stack.length) {
+      const n = stack.pop()!;
+      for (const e of valid) if (e.from.node === n && !seen.has(e.to.node)) {
+        seen.add(e.to.node);
+        stack.push(e.to.node);
+      }
+    }
+    return seen;
+  };
+  const reaches = new Map(nodes.map((n) => [n.id, reach(n.id)]));
+  const cycles: Problem[] = [];
+  const done = new Set<string>();
+  for (const n of nodes) {
+    if (done.has(n.id) || !reaches.get(n.id)!.has(n.id)) continue;
+    const group = nodes.filter((m) => m.id === n.id || (reaches.get(n.id)!.has(m.id) && reaches.get(m.id)!.has(n.id))).map((m) => m.id);
+    group.forEach((id) => done.add(id));
+    cycles.push({ kind: "cycle", nodes: group });
+  }
+  return [...unknown, ...mismatch, ...tooMany, ...missing, ...cycles];
+}
+
+export function crossings(layers: string[][], edges: [string, string][]): { before: number; after: number; layers: string[][] } {
+  const count = (ls: string[][]) => {
+    const at = new Map(ls.flatMap((l, li) => l.map((n, i) => [n, [li, i] as const])));
+    let n = 0;
+    for (let i = 0; i < edges.length; i++)
+      for (let j = i + 1; j < edges.length; j++) {
+        const [a, b] = edges[i]!.map((x) => at.get(x)!);
+        const [c, d] = edges[j]!.map((x) => at.get(x)!);
+        if (a![0] === c![0] && (a![1] - c![1]) * (b![1] - d![1]) < 0) n++;
+      }
+    return n;
+  };
+  const sweep = (ls: string[][], li: number, ref: number) => {
+    const pos = new Map(ls[ref]!.map((n, i) => [n, i]));
+    const bary = (n: string, cur: number) => {
+      const ns = edges.flatMap(([u, v]) => (u === n && pos.has(v) ? [pos.get(v)!] : v === n && pos.has(u) ? [pos.get(u)!] : []));
+      return ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : cur;
+    };
+    ls[li] = ls[li]!.map((n, i) => ({ n, i, b: bary(n, i) })).sort((x, y) => x.b - y.b || x.i - y.i).map((x) => x.n);
+  };
+  const before = count(layers);
+  let best = { after: before, layers: layers.map((l) => [...l]) };
+  const work = layers.map((l) => [...l]);
+  for (let round = 0; round < 4; round++) {
+    let improved = false;
+    for (const down of [true, false]) {
+      if (down) for (let i = 1; i < work.length; i++) sweep(work, i, i - 1);
+      else for (let i = work.length - 2; i >= 0; i--) sweep(work, i, i + 1);
+      const c = count(work);
+      if (c < best.after) {
+        best = { after: c, layers: work.map((l) => [...l]) };
+        improved = true;
+      }
+    }
+    if (!improved) break;
+  }
+  return { before, ...best };
+}
