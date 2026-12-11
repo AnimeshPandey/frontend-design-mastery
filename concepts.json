@@ -2306,5 +2306,53 @@
       "memoized selector",
       "recomputations"
     ]
+  },
+  {
+    "concept": "impossible states",
+    "chapter": "44",
+    "also": [
+      "42"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "impossible",
+      "boolean"
+    ]
+  },
+  {
+    "concept": "finite state machine",
+    "chapter": "44",
+    "also": [
+      "08",
+      "10"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "state machine",
+      "transition"
+    ]
+  },
+  {
+    "concept": "statechart hierarchy and history",
+    "chapter": "44",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "statechart",
+      "compound state",
+      "history"
+    ]
+  },
+  {
+    "concept": "delayed transitions",
+    "chapter": "44",
+    "also": [
+      "01"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "delayed transitions",
+      "timers"
+    ]
   }
 ]
