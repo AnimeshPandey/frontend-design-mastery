@@ -26,7 +26,7 @@ const rows = files
     const passed = f.assertionResults.filter((a) => a.status === "passed").length;
     return { chapter, passed, total };
   })
-  .sort((a, b) => a.chapter.localeCompare(b.chapter));
+  .sort((a, b) => parseInt(a.chapter) - parseInt(b.chapter));
 
 const width = Math.max(...rows.map((r) => r.chapter.length));
 for (const r of rows) {

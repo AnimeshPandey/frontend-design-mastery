@@ -12,7 +12,7 @@ const { positionals, values } = parseArgs({
   },
 });
 const [nn, slug] = positionals;
-if (!nn || !/^\d{2}$/.test(nn) || !slug || !/^[a-z0-9-]+$/.test(slug) || !values.part) {
+if (!nn || !/^\d{2,3}$/.test(nn) || !slug || !/^[a-z0-9-]+$/.test(slug) || !values.part) {
   console.error('Usage: npm run new:chapter -- NN slug --part 13 [--level L5] [--builds 09,25] [--boxes "a,b,c"]');
   process.exit(1);
 }

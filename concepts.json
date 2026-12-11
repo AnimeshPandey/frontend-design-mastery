@@ -5385,5 +5385,77 @@
       "audioworklet",
       "main thread"
     ]
+  },
+  {
+    "concept": "relationship-based access control",
+    "chapter": "96",
+    "also": [
+      "73"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "relationship tuples",
+      "usersets"
+    ]
+  },
+  {
+    "concept": "batched permission checks",
+    "chapter": "96",
+    "also": [
+      "07"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "batched check",
+      "list-objects"
+    ]
+  },
+  {
+    "concept": "permissions embedded in list responses",
+    "chapter": "96",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "permissions",
+      "list response"
+    ]
+  },
+  {
+    "concept": "the new enemy problem",
+    "chapter": "96",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "new enemy",
+      "replica"
+    ]
+  },
+  {
+    "concept": "consistency tokens (zookies)",
+    "chapter": "96",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "zookie",
+      "consistency token"
+    ]
+  },
+  {
+    "concept": "pushing revocations to open tabs",
+    "chapter": "96",
+    "also": [
+      "28"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "revocation",
+      "push"
+    ]
   }
 ]

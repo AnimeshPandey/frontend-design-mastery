@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const chapters = readdirSync(root).filter((n) => /^\d{2}-/.test(n));
+const chapters = readdirSync(root).filter((n) => /^\d{2,3}-/.test(n));
 const expected = chapters.length * 8;
 const tsv = readFileSync(resolve(root, "flashcards/frontend-design-mastery.tsv"), "utf8");
 const rows = tsv
@@ -17,7 +17,7 @@ if (rows.length !== expected) {
   );
   process.exit(1);
 }
-const untagged = rows.filter((r) => !/\tch\d{2} level::L[3-6] difficulty::(easy|medium|hard|expert)$/.test(r));
+const untagged = rows.filter((r) => !/\tch\d{2,3} level::L[3-6] difficulty::(easy|medium|hard|expert)$/.test(r));
 if (untagged.length) {
   console.error(`${untagged.length} flashcards lack a level and difficulty tag; run npm run flashcards`);
   process.exit(1);

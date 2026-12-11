@@ -24,7 +24,7 @@ const strip = (src: string) =>
 const folders = (base: string) =>
   existsSync(base)
     ? readdirSync(base, { withFileTypes: true })
-        .filter((d) => d.isDirectory() && /^\d{2}-[a-z0-9-]+$/.test(d.name))
+        .filter((d) => d.isDirectory() && /^\d{2,3}-[a-z0-9-]+$/.test(d.name))
         .map((d) => join(base, d.name))
     : [];
 const demoDirs = [...folders(ROOT), ...folders(join(ROOT, "designs"))].sort();
