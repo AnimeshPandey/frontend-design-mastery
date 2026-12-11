@@ -2256,5 +2256,55 @@
       "digest",
       "ttl"
     ]
+  },
+  {
+    "concept": "state taxonomy",
+    "chapter": "42",
+    "also": [
+      "09",
+      "25"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "server cache",
+      "form draft",
+      "local ui"
+    ]
+  },
+  {
+    "concept": "single source of truth",
+    "chapter": "42",
+    "also": [
+      "09"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "single source of truth",
+      "owner"
+    ]
+  },
+  {
+    "concept": "derived state",
+    "chapter": "42",
+    "also": [
+      "43"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "derived",
+      "selector"
+    ]
+  },
+  {
+    "concept": "memoized selector",
+    "chapter": "42",
+    "also": [
+      "43"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "memoized selector",
+      "recomputations"
+    ]
   }
 ]
