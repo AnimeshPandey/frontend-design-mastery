@@ -2401,5 +2401,52 @@
       "structural sharing",
       "reference"
     ]
+  },
+  {
+    "concept": "field subscriptions",
+    "chapter": "45",
+    "also": [
+      "43"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "field subscriptions",
+      "uncontrolled"
+    ]
+  },
+  {
+    "concept": "stale async validation",
+    "chapter": "45",
+    "also": [
+      "08",
+      "01"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "async validation",
+      "stale"
+    ]
+  },
+  {
+    "concept": "cross-field validation",
+    "chapter": "45",
+    "also": [],
+    "category": "Client state & data modeling",
+    "terms": [
+      "cross-field"
+    ]
+  },
+  {
+    "concept": "autosave version conflict",
+    "chapter": "45",
+    "also": [
+      "33"
+    ],
+    "category": "Client state & data modeling",
+    "terms": [
+      "autosave",
+      "conflict",
+      "version"
+    ]
   }
 ]
