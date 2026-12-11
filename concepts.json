@@ -3272,5 +3272,67 @@
       "raster",
       "vector tile"
     ]
+  },
+  {
+    "concept": "barrel files",
+    "chapter": "64",
+    "also": [
+      "17"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "barrel"
+    ]
+  },
+  {
+    "concept": "sideEffects field",
+    "chapter": "64",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "sideeffects"
+    ]
+  },
+  {
+    "concept": "tree shaking",
+    "chapter": "64",
+    "also": [
+      "17"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "tree shaking"
+    ]
+  },
+  {
+    "concept": "pure call annotations",
+    "chapter": "64",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "__pure__"
+    ]
+  },
+  {
+    "concept": "dual-package hazard",
+    "chapter": "64",
+    "also": [
+      "37"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "dual-package hazard",
+      "require(esm)"
+    ]
+  },
+  {
+    "concept": "ES module evaluation order",
+    "chapter": "64",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "evaluate",
+      "cycle"
+    ]
   }
 ]
