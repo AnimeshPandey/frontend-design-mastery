@@ -41,10 +41,11 @@ export class OptimisticQueue<S> {
   }
 
   /** Server ack — drop the snapshot; keep current state. */
-  confirm(id: string): void {
+  confirm(id: string, opts?: { server: S; merge: (local: S, server: S) => S }): void {
     const op = this.pending.get(id);
     if (!op) throw new Error(`unknown optimistic op: ${id}`);
     this.pending.delete(id);
+    if (opts) this.state = this.clone(opts.merge(this.clone(this.state), this.clone(opts.server)));
   }
 
   /** Failure — restore exact pre-apply snapshot. */
@@ -58,5 +59,41 @@ export class OptimisticQueue<S> {
 
   private clone(value: S): S {
     return structuredClone(value);
+  }
+}
+
+export class OrderedOptimisticQueue<S> {
+  private base: S;
+  private ops: { id: string; next: S; confirmed: boolean }[] = [];
+
+  constructor(initial: S) {
+    this.base = structuredClone(initial);
+  }
+
+  getState(): S {
+    return structuredClone(this.ops.at(-1)?.next ?? this.base);
+  }
+
+  apply(id: string, next: S): S {
+    if (this.ops.some((o) => o.id === id)) throw new Error(`optimistic op already pending: ${id}`);
+    this.ops.push({ id, next: structuredClone(next), confirmed: false });
+    return this.getState();
+  }
+
+  confirm(id: string): void {
+    this.find(id).confirmed = true;
+    while (this.ops[0]?.confirmed) this.base = this.ops.shift()!.next;
+  }
+
+  rollback(id: string): S {
+    const op = this.find(id);
+    this.ops = this.ops.filter((o) => o !== op);
+    return this.getState();
+  }
+
+  private find(id: string) {
+    const op = this.ops.find((o) => o.id === id);
+    if (!op) throw new Error(`unknown optimistic op: ${id}`);
+    return op;
   }
 }

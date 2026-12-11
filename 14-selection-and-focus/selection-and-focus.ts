@@ -66,3 +66,53 @@ export function createListbox(opts: ListboxOptions): ListboxModel {
 
 /** Alias matching the chapter catalog name. */
 export const RovingTabindex = createListbox;
+
+export function createListboxWithTypeahead(opts: { labels: string[]; wrap?: boolean }) {
+  const list = createListbox({ size: opts.labels.length, wrap: opts.wrap });
+  return {
+    get activeIndex() {
+      return list.activeIndex;
+    },
+    list,
+    typeChar(ch: string) {
+      const n = opts.labels.length;
+      const c = ch.toLowerCase();
+      for (let step = 1; step <= n; step++) {
+        const i = (list.activeIndex + step) % n;
+        if (opts.labels[i]!.toLowerCase().startsWith(c)) {
+          list.setActive(i);
+          return;
+        }
+      }
+    },
+  };
+}
+
+const NEXT = new Set(["ArrowRight", "ArrowDown"]);
+const PREV = new Set(["ArrowLeft", "ArrowUp"]);
+
+export function createComposite(opts: { children: { id: string; size: number }[] }) {
+  const children = new Map(opts.children.map((c) => [c.id, createListbox({ size: c.size })]));
+  const ids = opts.children.map((c) => c.id);
+  let activeChildId = ids[0] ?? "";
+  const child = (id: string) => {
+    const c = children.get(id);
+    if (!c) throw new Error(`unknown child composite: ${id}`);
+    return c;
+  };
+  return {
+    get activeChildId() {
+      return activeChildId;
+    },
+    child,
+    focusChild(id: string) {
+      child(id);
+      activeChildId = id;
+    },
+    handleKey(key: string) {
+      if (NEXT.has(key)) child(activeChildId).move(1);
+      else if (PREV.has(key)) child(activeChildId).move(-1);
+      else if (key === "Tab") activeChildId = ids[(ids.indexOf(activeChildId) + 1) % ids.length]!;
+    },
+  };
+}

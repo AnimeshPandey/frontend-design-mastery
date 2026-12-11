@@ -108,3 +108,39 @@ export function createTypeahead(opts: TypeaheadOptions): Typeahead {
     },
   };
 }
+
+class LruMap<K, V> extends Map<K, V> {
+  constructor(private readonly maxSize: number) {
+    super();
+  }
+
+  override get(key: K): V | undefined {
+    if (!super.has(key)) return undefined;
+    const value = super.get(key)!;
+    super.delete(key);
+    super.set(key, value);
+    return value;
+  }
+
+  override set(key: K, value: V): this {
+    super.delete(key);
+    super.set(key, value);
+    while (this.size > this.maxSize) this.delete(this.keys().next().value as K);
+    return this;
+  }
+}
+
+export function createTypeaheadLru(opts: Omit<TypeaheadOptions, "cache"> & { maxSize: number }): Typeahead {
+  return createTypeahead({ ...opts, cache: new LruMap<string, string[]>(opts.maxSize) });
+}
+
+export function highlightRanges(text: string, query: string): { start: number; end: number }[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const hay = text.toLowerCase();
+  const ranges: { start: number; end: number }[] = [];
+  for (let i = hay.indexOf(q); i !== -1; i = hay.indexOf(q, i + q.length)) {
+    ranges.push({ start: i, end: i + q.length });
+  }
+  return ranges;
+}
