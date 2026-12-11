@@ -91,3 +91,71 @@ export function rangeKept(ys: Float64Array, kept: number[]): number {
   const drawn = kept.map((i) => ys[i]!);
   return (Math.max(...drawn) - Math.min(...drawn)) / (hi - lo);
 }
+
+export function createStreamingMinMax(bucket: number) {
+  let index = 0;
+  let start = 0;
+  let lo = { i: -1, y: Infinity };
+  let hi = { i: -1, y: -Infinity };
+  let ready: number[] = [];
+  const emit = () => {
+    if (lo.i < 0) return;
+    ready.push(...(lo.i === hi.i ? [lo.i] : lo.i < hi.i ? [lo.i, hi.i] : [hi.i, lo.i]));
+    lo = { i: -1, y: Infinity };
+    hi = { i: -1, y: -Infinity };
+  };
+  return {
+    push(y: number) {
+      if (y < lo.y) lo = { i: index, y };
+      if (y > hi.y) hi = { i: index, y };
+      index++;
+      if (index - start === bucket) {
+        emit();
+        start = index;
+      }
+    },
+    flush: emit,
+    take(): number[] {
+      const out = ready;
+      ready = [];
+      return out;
+    },
+  };
+}
+
+export function createPyramid(ys: Float64Array) {
+  const mins: Float64Array[] = [ys];
+  const maxs: Float64Array[] = [ys];
+  while (mins.at(-1)!.length > 1) {
+    const [pmin, pmax] = [mins.at(-1)!, maxs.at(-1)!];
+    const len = Math.ceil(pmin.length / 2);
+    const [nmin, nmax] = [new Float64Array(len), new Float64Array(len)];
+    for (let i = 0; i < len; i++) {
+      const j = Math.min(2 * i + 1, pmin.length - 1);
+      nmin[i] = Math.min(pmin[2 * i]!, pmin[j]!);
+      nmax[i] = Math.max(pmax[2 * i]!, pmax[j]!);
+    }
+    mins.push(nmin);
+    maxs.push(nmax);
+  }
+  let visited = 0;
+  const range = (from: number, to: number) => {
+    visited = 0;
+    let [min, max] = [Infinity, -Infinity];
+    for (let i = from; i < to; ) {
+      let k = 0;
+      while (k + 1 < mins.length && i % 2 ** (k + 1) === 0 && i + 2 ** (k + 1) <= to) k++;
+      min = Math.min(min, mins[k]![i >> k]!);
+      max = Math.max(max, maxs[k]![i >> k]!);
+      visited++;
+      i += 2 ** k;
+    }
+    return { min, max };
+  };
+  return {
+    range,
+    visited: () => visited,
+    columns: (from: number, to: number, width: number) =>
+      Array.from({ length: width }, (_, c) => range(from + Math.floor((c * (to - from)) / width), from + Math.floor(((c + 1) * (to - from)) / width))),
+  };
+}
