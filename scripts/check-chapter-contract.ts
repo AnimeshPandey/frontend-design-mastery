@@ -24,6 +24,10 @@ const BOILERPLATE = [
   "Re-run the demo after changing one constant",
 ];
 const MOCK_BANNED = ["PrimarySurface", "assume a concrete answer", "Say assumptions out loud"];
+const V2_FROM = 42;
+const LEVEL_LINE = /^> Level: L[3-6] · Part (1[3-9]|[1-9]) · Builds on: (all|\d{2}(, \d{2})*)$/m;
+const SOLUTIONS_URL = "https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/";
+const LEVELS = ["Senior", "Staff", "Principal"];
 
 const violations = new Map<string, string[]>();
 const fail = (rule: string, where: string, detail: string) => {
@@ -128,6 +132,19 @@ for (const dir of chapters) {
     if (!id) fail("challenges", dir, `item ${i + 1} names no backticked function`);
     else if (!known.has(id)) fail("challenges", dir, `item ${i + 1} names \`${id}\`, not imported by challenges.test.ts`);
   });
+  if (Number(dir.slice(0, 2)) >= V2_FROM) {
+    if (!LEVEL_LINE.test(md)) fail("v2 level line", dir, "missing `> Level: L5 · Part 14 · Builds on: 17, 49` line");
+    if (!/\*\*Model limits:\*\*\s*\S+/.test(sec.get("Trade-offs") ?? "")) fail("v2 model limits", dir, "Trade-offs has no **Model limits:** line");
+    if (!(sec.get("Challenges") ?? "").includes(`${SOLUTIONS_URL}${dir}`)) fail("v2 solutions link", dir, `Challenges does not link ${SOLUTIONS_URL}${dir}`);
+  }
+  for (const f of readdirSync(join(ROOT, dir))) {
+    if (/\.(md|ts)$/.test(f) && readFileSync(join(ROOT, dir, f), "utf8").includes("TODO(scaffold)")) {
+      fail("scaffold markers", dir, `${f} still has TODO(scaffold) markers`);
+    }
+  }
+  for (const img of md.matchAll(/!\[[^\]]*\]\((\.\.\/assets\/[^)]+)\)/g)) {
+    if (!existsSync(join(ROOT, dir, img[1]!))) fail("diagram", dir, `${img[1]} does not exist`);
+  }
   for (const s of BOILERPLATE) {
     if (norm(md).includes(norm(s))) fail("boilerplate", dir, `contains "${s}"`);
   }
@@ -143,6 +160,7 @@ if (existsSync(tsvPath)) {
     if (words(hint) < 5) fail("flashcards", tag, `hint under 5 words: "${hint}"`);
     if (!follow.trim()) fail("flashcards", tag, `no follow_up for "${q}"`);
   }
+  if (rows.length !== chapters.length * 8) fail("flashcards", "all", `${rows.length} rows (need 8 × ${chapters.length} chapters)`);
   for (const [hint, n] of seen) if (n > 1) fail("flashcards", "all", `hint repeated ${n}×: "${hint}"`);
 } else fail("flashcards", "flashcards/frontend-design-mastery.tsv", "missing");
 
@@ -179,7 +197,10 @@ for (const [opt, n] of wrongUse) if (n > 3) fail("quiz", "options", `wrong optio
 
 const mockDir = join(ROOT, "interviews");
 const mocks = readdirSync(mockDir).filter((f) => /^\d{2}-.+\.md$/.test(f)).sort();
-if (mocks.length !== 11) fail("mocks", "interviews", `${mocks.length} mock files (need 11)`);
+mocks.forEach((f, i) => {
+  if (Number(f.slice(0, 2)) !== i + 1) fail("mocks", f, `numbering gap: expected ${String(i + 1).padStart(2, "0")}`);
+});
+const levelsRubric = existsSync(join(mockDir, "LEVELS.md"));
 for (const file of mocks) {
   const md = readFileSync(join(mockDir, file), "utf8");
   const sec = sections(md);
@@ -199,6 +220,13 @@ for (const file of mocks) {
     if (hit) good++;
   }
   if (good < 3) fail("mocks", file, `${good} deep dives quote a RESULT number from the cited chapter (need ≥3)`);
+  if (levelsRubric) {
+    const body = sec.get("Level expectations") ?? "";
+    for (const level of LEVELS) {
+      const n = bullets(body).filter((b) => b.startsWith(`**${level}`)).length;
+      if (n < 3) fail("mocks level expectations", file, `${n} **${level}** bullets (need ≥3)`);
+    }
+  }
   for (const s of MOCK_BANNED) if (md.includes(s)) fail("mocks", file, `contains generic text "${s}"`);
 }
 
