@@ -6757,5 +6757,77 @@
       "prompts",
       "familiar screen"
     ]
+  },
+  {
+    "concept": "web bot auth",
+    "chapter": "115",
+    "also": [
+      "108"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "web bot auth",
+      "signature-agent"
+    ]
+  },
+  {
+    "concept": "http message signatures",
+    "chapter": "115",
+    "also": [
+      "75"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "rfc 9421",
+      "covered components"
+    ]
+  },
+  {
+    "concept": "key directory",
+    "chapter": "115",
+    "also": [
+      "81"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "directory",
+      "keyid"
+    ]
+  },
+  {
+    "concept": "refetch on unknown keyid",
+    "chapter": "115",
+    "also": [
+      "46"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "unknown keyid",
+      "negative-cache"
+    ]
+  },
+  {
+    "concept": "rate limit per verified agent and end user",
+    "chapter": "115",
+    "also": [
+      "111"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "per verified agent",
+      "end user"
+    ]
+  },
+  {
+    "concept": "signature validity window",
+    "chapter": "115",
+    "also": [
+      "53"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "nonces",
+      "clock"
+    ]
   }
 ]
