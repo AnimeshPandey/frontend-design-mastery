@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng.js";
+import type { Clock } from "../lib/clock.js";
 
 export type Policy = {
   name: string;
@@ -78,4 +79,61 @@ export function renderPages(rng: Rng, pages: number, widgets: number, failRate: 
   }
   const slots = pages * widgets;
   return { blankPages, pageLevelLost: widgetsLostPage / slots, regionLost: widgetsLostRegion / slots };
+}
+
+export function createCircuitBreaker(o: { clock: Clock; failureThreshold: number; openMs: number }) {
+  let failures = 0;
+  let openedAt: number | null = null;
+  let probing = false;
+  const state = () =>
+    openedAt === null ? "closed" : o.clock.now() - openedAt >= o.openMs ? "half-open" : "open";
+  return {
+    state,
+    async call<T>(fn: () => Promise<T>): Promise<T> {
+      const s = state();
+      if (s === "open" || (s === "half-open" && probing)) throw new Error("circuit open");
+      const isProbe = s === "half-open";
+      if (isProbe) probing = true;
+      try {
+        const value = await fn();
+        failures = 0;
+        openedAt = null;
+        return value;
+      } catch (err) {
+        if (isProbe || ++failures >= o.failureThreshold) {
+          openedAt = o.clock.now();
+          failures = 0;
+        }
+        throw err;
+      } finally {
+        if (isProbe) probing = false;
+      }
+    },
+  };
+}
+
+export function hedge<T>(o: { clock: Clock; hedgeAfterMs: number; attempt: (signal: AbortSignal) => Promise<T> }) {
+  return new Promise<T>((resolve, reject) => {
+    const controllers: AbortController[] = [];
+    let settled = false;
+    let failures = 0;
+    const start = () => {
+      const c = new AbortController();
+      const index = controllers.push(c) - 1;
+      o.attempt(c.signal).then(
+        (value) => {
+          if (settled) return;
+          settled = true;
+          o.clock.clearTimeout(timer);
+          controllers.forEach((other, i) => i !== index && other.abort());
+          resolve(value);
+        },
+        (err) => {
+          if (!settled && ++failures === 2) reject(err);
+        },
+      );
+    };
+    const timer = o.clock.setTimeout(() => !settled && start(), o.hedgeAfterMs);
+    start();
+  });
 }
