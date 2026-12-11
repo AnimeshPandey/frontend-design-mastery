@@ -4089,5 +4089,69 @@
       "global privacy control",
       "browser signal"
     ]
+  },
+  {
+    "concept": "cross-origin isolation",
+    "chapter": "77",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "cross-origin isolated",
+      "sharedarraybuffer"
+    ]
+  },
+  {
+    "concept": "cross-origin opener policy",
+    "chapter": "77",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "coop",
+      "window.opener"
+    ]
+  },
+  {
+    "concept": "cross-origin embedder policy",
+    "chapter": "77",
+    "also": [
+      "36"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "coep",
+      "require-corp"
+    ]
+  },
+  {
+    "concept": "cross-origin resource policy",
+    "chapter": "77",
+    "also": [
+      "72"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "corp",
+      "no-cors"
+    ]
+  },
+  {
+    "concept": "credentialless embedding",
+    "chapter": "77",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "credentialless",
+      "without cookies"
+    ]
+  },
+  {
+    "concept": "report-only rollout of isolation headers",
+    "chapter": "77",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "report-only",
+      "rollout"
+    ]
   }
 ]
