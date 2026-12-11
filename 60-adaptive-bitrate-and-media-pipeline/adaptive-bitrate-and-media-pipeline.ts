@@ -99,3 +99,47 @@ export function qoe(bitrates: number[], stallS: number, startupS: number): numbe
   const jumps = mbps.slice(1).reduce((a, b, i) => a + Math.abs(b - mbps[i]!), 0);
   return (quality - jumps - mu * (stallS + startupS)) / mbps.length;
 }
+
+/** Buffer rule capped by a throughput estimate; climbs one rung at a time and only with headroom. */
+export const hybridRule: Rule = (c) => {
+  const recent = c.throughputs.slice(-3);
+  const est = recent.length ? recent.length / recent.reduce((a, t) => a + 1 / t, 0) : 0;
+  const byTput = highestBelow(0.9 * est);
+  const byBuf = bufferRule(8, 54)(c);
+  const target = c.buffer < 12 ? Math.min(byTput, byBuf) : Math.max(byTput, byBuf);
+  if (target > c.last) return est >= 1.2 * LADDER[c.last + 1]! || c.buffer > 40 ? c.last + 1 : c.last;
+  if (target < c.last && c.buffer > 20 && est >= LADDER[c.last]!) return c.last;
+  return target;
+};
+
+/** Size-bounded LRU of downloaded segments, keyed by index and bitrate; sizes in kbits. */
+export function createSegmentCache(capacityKbits: number) {
+  const entries = new Map<string, number>();
+  let used = 0;
+  const key = (index: number, bitrate: number) => `${index}@${bitrate}`;
+  return {
+    put(index: number, bitrate: number) {
+      const k = key(index, bitrate);
+      const size = bitrate * SEGMENT_S;
+      if (size > capacityKbits) return;
+      if (entries.has(k)) used -= entries.get(k)!;
+      entries.delete(k);
+      while (used + size > capacityKbits) {
+        const [oldest, s] = entries.entries().next().value!;
+        entries.delete(oldest);
+        used -= s;
+      }
+      entries.set(k, size);
+      used += size;
+    },
+    has(index: number, bitrate: number): boolean {
+      const k = key(index, bitrate);
+      const size = entries.get(k);
+      if (size === undefined) return false;
+      entries.delete(k);
+      entries.set(k, size);
+      return true;
+    },
+    used: () => used,
+  };
+}
