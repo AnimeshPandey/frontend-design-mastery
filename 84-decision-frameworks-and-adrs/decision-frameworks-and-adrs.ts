@@ -71,3 +71,48 @@ export function randomMatrix(rng: Rng, options: number, criteria: number): { m: 
     w: raw.map((x) => x / sum),
   };
 }
+
+export function rankStability(m: Matrix, w: number[], o: { samples: number; spread: number }, rng: Rng) {
+  const wins: Record<string, number> = Object.fromEntries(m.options.map((x) => [x, 0]));
+  for (let i = 0; i < o.samples; i++) {
+    const raw = w.map((x) => Math.max(0, x + (2 * rng.next() - 1) * o.spread));
+    const sum = raw.reduce((a, b) => a + b, 0) || 1;
+    wins[winner(m, raw.map((x) => x / sum))]!++;
+  }
+  for (const k of Object.keys(wins)) wins[k] = wins[k]! / o.samples;
+  return wins;
+}
+
+const SECTIONS = ["Context", "Options considered", "Decision", "Consequences", "Fitness function", "Revisit when"];
+
+export function lintAdr(md: string): string[] {
+  const problems: string[] = [];
+  const status = /^- \*\*Status:\*\* (.+)$/m.exec(md)?.[1]?.trim() ?? "";
+  if (!/^(proposed|accepted|superseded by ADR \d{4})$/.test(status)) problems.push("status");
+  const date = /^- \*\*Date:\*\* (\d{4})-(\d{2})-(\d{2})$/m.exec(md);
+  const [y, mo, d] = date ? [Number(date[1]), Number(date[2]), Number(date[3])] : [0, 0, 0];
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1] ?? 0;
+  if (!date || d < 1 || d > days) problems.push("date");
+  const body = (name: string) => {
+    const parts = md.split(/^## /m);
+    const part = parts.find((p) => p.startsWith(`${name}\n`));
+    return part === undefined ? null : part.slice(name.length + 1);
+  };
+  for (const s of SECTIONS) if (body(s) === null) problems.push(`section: ${s}`);
+  const options = body("Options considered");
+  if (options !== null) {
+    const rows = options
+      .split("\n")
+      .filter((l) => l.startsWith("|") && !/^\|\s*-/.test(l))
+      .slice(1)
+      .map((l) => l.split("|")[1]!.trim());
+    if (rows.length < 2) problems.push("options: fewer than two");
+    if (!rows.some((r) => /^keep\b/i.test(r))) problems.push("options: no keep-current option");
+  }
+  const context = body("Context");
+  if (context !== null && !/\d/.test(context)) problems.push("context: no numbers");
+  const revisit = body("Revisit when");
+  if (revisit !== null && !revisit.trim()) problems.push("revisit: empty");
+  return problems;
+}
