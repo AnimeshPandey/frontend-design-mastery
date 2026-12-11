@@ -154,3 +154,78 @@ export function layoutCost(adds: NewField[], how: Layouts): { layouts: number; e
   const layouts = how === "a layout per record type and profile" ? RECORD_TYPES * PROFILES : how === "one layout, visibility rules" ? 1 : RECORD_TYPES;
   return { layouts, edits, rulesPerRender: rulesOn.reduce((a, b) => a + b, 0) / RECORD_TYPES };
 }
+
+type MetaRule = { id: string; target: string; reads: string[] };
+
+export function compileRules(rules: MetaRule[]): { ok: true; order: string[]; dependents: Record<string, string[]> } | { ok: false; cycle: string[] } {
+  const producer = new Map(rules.map((r) => [r.target, r]));
+  const readers = new Map<string, MetaRule[]>();
+  for (const r of rules) for (const f of r.reads) readers.set(f, [...(readers.get(f) ?? []), r]);
+  const state = new Map<string, "open" | "done">();
+  const path: string[] = [];
+  const visit = (f: string): string[] | undefined => {
+    if (state.get(f) === "done") return undefined;
+    if (state.get(f) === "open") return [...path.slice(path.indexOf(f)), f];
+    state.set(f, "open");
+    path.push(f);
+    for (const r of readers.get(f) ?? []) {
+      const cycle = visit(r.target);
+      if (cycle) return cycle;
+    }
+    path.pop();
+    state.set(f, "done");
+    return undefined;
+  };
+  for (const f of new Set(rules.flatMap((r) => [...r.reads, r.target]))) {
+    const cycle = visit(f);
+    if (cycle) return { ok: false, cycle };
+  }
+  const placed = new Set<MetaRule>();
+  const order: string[] = [];
+  // ponytail: O(n²) scan, use Kahn's queue with a heap past a few thousand rules
+  while (order.length < rules.length) {
+    const next = rules.find((r) => !placed.has(r) && r.reads.every((f) => !producer.has(f) || placed.has(producer.get(f)!)))!;
+    placed.add(next);
+    order.push(next.id);
+  }
+  const rank = new Map(order.map((id, i) => [id, i]));
+  const dependents: Record<string, string[]> = {};
+  for (const f of readers.keys()) {
+    const hit = new Set<string>();
+    const walk = (x: string) => {
+      for (const r of readers.get(x) ?? []) if (!hit.has(r.id)) {
+        hit.add(r.id);
+        walk(r.target);
+      }
+    };
+    walk(f);
+    dependents[f] = [...hit].sort((a, b) => rank.get(a)! - rank.get(b)!);
+  }
+  return { ok: true, order, dependents };
+}
+
+type LayoutField = { name: string; widget: string; fallbacks?: string[] };
+type LayoutDef = { id: string; recordType?: string; profile?: string; fields: LayoutField[] };
+
+export function resolveLayout(layouts: LayoutDef[], recordType: string, profile: string, caps: string[]): { id: string; fields: { name: string; widget: string; readOnly: boolean }[]; hidden: string[] } | null {
+  let best: LayoutDef | undefined;
+  let score = -1;
+  for (const l of layouts) {
+    if ((l.recordType ?? recordType) !== recordType || (l.profile ?? profile) !== profile) continue;
+    const s = (l.recordType ? 2 : 0) + (l.profile ? 1 : 0);
+    if (s > score) {
+      best = l;
+      score = s;
+    }
+  }
+  if (!best) return null;
+  const hidden: string[] = [];
+  const fields = best.fields.flatMap((f) => {
+    if (caps.includes(f.widget)) return [{ name: f.name, widget: f.widget, readOnly: false }];
+    const fallback = f.fallbacks?.find((w) => caps.includes(w));
+    if (fallback) return [{ name: f.name, widget: fallback, readOnly: true }];
+    hidden.push(f.name);
+    return [];
+  });
+  return { id: best.id, fields, hidden };
+}
