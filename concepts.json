@@ -6324,5 +6324,77 @@
       "rfc 9421",
       "@authority"
     ]
+  },
+  {
+    "concept": "token exchange",
+    "chapter": "109",
+    "also": [
+      "73"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "token exchange",
+      "subject_token"
+    ]
+  },
+  {
+    "concept": "actor claim",
+    "chapter": "109",
+    "also": [
+      "73"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "act",
+      "may_act"
+    ]
+  },
+  {
+    "concept": "audience-bound token",
+    "chapter": "109",
+    "also": [
+      "73"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "audience",
+      "resource"
+    ]
+  },
+  {
+    "concept": "sender-constrained token",
+    "chapter": "109",
+    "also": [
+      "73"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "dpop",
+      "leaked"
+    ]
+  },
+  {
+    "concept": "per-action approval",
+    "chapter": "109",
+    "also": [
+      "89"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "ciba",
+      "binding_message"
+    ]
+  },
+  {
+    "concept": "token passthrough",
+    "chapter": "109",
+    "also": [
+      "93"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "passthrough",
+      "forbids"
+    ]
   }
 ]
