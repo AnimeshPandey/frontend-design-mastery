@@ -192,3 +192,61 @@ export function cadence(ep: Episode, every: number) {
   }
   return { bytes, worstWait: every === 1 ? 0 : every > 0 ? every - 1 : deltas - 1 };
 }
+
+type Pos = { array: string; index: number | "-"; rest: string } | null;
+// ponytail: rebases /tasks only; other arrays need the document to recognise them.
+const pos = (path: string): Pos => {
+  const m = /^(\/tasks)\/(\d+|-)(\/.*)?$/.exec(path);
+  return m ? { array: m[1]!, index: m[2] === "-" ? "-" : Number(m[2]), rest: m[3] ?? "" } : null;
+};
+const at = (p: NonNullable<Pos>, index: number | "-") => `${p.array}/${index}${p.rest}`;
+
+// Moves op `a` past op `b`, both in the same coordinates; `after` puts a's insert after b's at a tie.
+function transform(a: Op, b: Op, after: boolean): Op | null {
+  const pa = pos(a.path);
+  const pb = pos(b.path);
+  if (!pa || !pb || pb.rest !== "" || pb.index === "-" || pa.index === "-") return a;
+  const i = pa.index;
+  const j = pb.index;
+  if (b.op === "add") return i > j || (i === j && (a.op !== "add" || pa.rest !== "" || after)) ? { ...a, path: at(pa, i + 1) } : a;
+  if (b.op === "remove") {
+    if (i > j) return { ...a, path: at(pa, i - 1) };
+    if (i === j) return a.op === "add" && pa.rest === "" ? a : null;
+  }
+  return a;
+}
+
+export function rebase(local: Op[], remote: Op[]): Op[] {
+  let rs = [...remote];
+  const out: Op[] = [];
+  for (const l of local) {
+    let cur: Op | null = l;
+    for (const r of rs) if (cur) cur = transform(cur, r, true);
+    rs = rs.map((r) => transform(r, l, false)).filter((r): r is Op => r !== null);
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+
+const esc = (k: string) => k.replace(/~/g, "~0").replace(/\//g, "~1");
+const kind = (v: unknown) => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
+
+export function diff(a: unknown, b: unknown, path = ""): Op[] {
+  if (JSON.stringify(a) === JSON.stringify(b) && kind(a) !== "object") return [];
+  if (kind(a) !== kind(b) || (kind(a) !== "object" && kind(a) !== "array")) return JSON.stringify(a) === JSON.stringify(b) ? [] : [{ op: "replace", path, value: b }];
+  const out: Op[] = [];
+  if (Array.isArray(a) && Array.isArray(b)) {
+    for (let i = 0; i < Math.min(a.length, b.length); i++) out.push(...diff(a[i], b[i], `${path}/${i}`));
+    for (let i = a.length - 1; i >= b.length; i--) out.push({ op: "remove", path: `${path}/${i}` });
+    for (let i = a.length; i < b.length; i++) out.push({ op: "add", path: `${path}/-`, value: b[i] });
+    return out;
+  }
+  const x = a as Record<string, unknown>;
+  const y = b as Record<string, unknown>;
+  for (const k of Object.keys(x)) {
+    if (k in y) out.push(...diff(x[k], y[k], `${path}/${esc(k)}`));
+    else out.push({ op: "remove", path: `${path}/${esc(k)}` });
+  }
+  for (const k of Object.keys(y)) if (!(k in x)) out.push({ op: "add", path: `${path}/${esc(k)}`, value: y[k] });
+  return out;
+}
