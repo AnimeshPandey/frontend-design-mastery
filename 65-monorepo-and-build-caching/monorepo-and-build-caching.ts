@@ -87,3 +87,41 @@ export function fnv1a(s: string): string {
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
   return h.toString(16).padStart(8, "0");
 }
+
+export function taskKeys(pkgs: Pkg[], sources: string[], apis?: string[]): string[] {
+  const keys: string[] = [];
+  for (const p of pkgs) {
+    const inputs = p.deps.map((d) => (apis ? fnv1a(apis[d]!) : keys[d]!));
+    keys[p.id] = fnv1a([sources[p.id]!, ...inputs].join("|"));
+  }
+  return keys;
+}
+
+export function schedule(pkgs: Pkg[], set: Set<number>, workers: number): number {
+  const rev = dependents(pkgs);
+  const level = new Map<number, number>();
+  for (const p of [...pkgs].reverse()) {
+    if (!set.has(p.id)) continue;
+    level.set(p.id, p.seconds + Math.max(0, ...rev[p.id]!.filter((d) => set.has(d)).map((d) => level.get(d)!)));
+  }
+  const waiting = new Map([...set].map((id) => [id, pkgs[id]!.deps.filter((d) => set.has(d)).length]));
+  const ready = [...set].filter((id) => waiting.get(id) === 0);
+  const running: Array<{ id: number; end: number }> = [];
+  let now = 0;
+  while (ready.length || running.length) {
+    ready.sort((a, b) => level.get(b)! - level.get(a)! || a - b);
+    while (running.length < workers && ready.length) {
+      const id = ready.shift()!;
+      running.push({ id, end: now + pkgs[id]!.seconds });
+    }
+    running.sort((a, b) => a.end - b.end);
+    const done = running.shift()!;
+    now = done.end;
+    for (const d of rev[done.id]!) {
+      if (!set.has(d)) continue;
+      waiting.set(d, waiting.get(d)! - 1);
+      if (waiting.get(d) === 0) ready.push(d);
+    }
+  }
+  return now;
+}
