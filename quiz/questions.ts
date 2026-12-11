@@ -275,4 +275,8 @@ export const QUESTIONS: Q[] = [
   ["67", "Why does busiest-first ordering need canaries more than listed order?", ["It ships more routes per sprint", "It starts with the routes where a regression hurts most", "Busy routes cannot use feature flags", "It disables rollbacks"], 1, "It moved 76.9% of traffic by sprint 3."],
   ["67", "What does rolling back one regressed route cost in a strangler migration?", ["Reverting the whole release", "Rebuilding the old app", "One flag flip for that route", "Pausing the migration for a sprint"], 2, "Big bang reverts all 200 routes."],
   ["67", "In the chapter 67 demo, when does a big-bang rewrite put its first route live?", ["Sprint 1", "Sprint 3", "Sprint 6", "Sprint 12"], 3, "The strangler goes live at sprint 1."],
+  ["68", "Ten boolean props, with four variants and two sizes that must be exclusive, accept how many states in total?", ["1,024", "240", "784", "10"], 0, "Only 240 of them mean anything."],
+  ["68", "Which change to a component's props is breaking even though no prop was removed?", ["Adding an optional prop", "Narrowing a union such as size from sm | md | xs to sm | md", "Widening a union", "Making a required prop optional"], 1, "59.3% of breaking changes in the demo removed nothing."],
+  ["68", "Why is passing a new value to a consumer's onChange callback breaking?", ["Callbacks cannot change type", "It slows rendering", "Handlers written for the old values may not handle the new one", "React forbids it"], 2, "Callback parameters are contravariant."],
+  ["68", "How many layouts must a Card handle internally with 10 optional parts as props, against compound parts?", ["10 against 10", "100 against 10", "512 against 20", "1,024 against 10"], 3, "Compound parts render themselves."],
 ];
