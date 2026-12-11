@@ -144,3 +144,43 @@ export function createQueryClient(fetcher: (key: string) => Promise<unknown>) {
     },
   };
 }
+
+export function replaceEqualDeep<T>(prev: unknown, next: T): T {
+  if (Object.is(prev, next)) return prev as T;
+  const bothArrays = Array.isArray(prev) && Array.isArray(next);
+  const bothObjects =
+    !Array.isArray(prev) && !Array.isArray(next) && typeof prev === "object" && typeof next === "object" && prev && next;
+  if (!bothArrays && !bothObjects) return next;
+  const p = prev as Record<string, unknown>;
+  const n = next as Record<string, unknown>;
+  const keys = Object.keys(n);
+  const out: Record<string, unknown> = bothArrays ? [] as never : {};
+  let same = keys.length === Object.keys(p).length;
+  for (const k of keys) {
+    out[k] = replaceEqualDeep(p[k], n[k]);
+    if (out[k] !== p[k]) same = false;
+  }
+  return (same ? prev : out) as T;
+}
+
+export function createInfiniteQuery<T>(fetchPage: (cursor: number) => { items: T[]; next: number | null }) {
+  let pages: { items: T[]; next: number | null }[] = [];
+  const load = (cursor: number) => pages.push(fetchPage(cursor));
+  return {
+    items: () => pages.flatMap((p) => p.items),
+    fetchNext() {
+      const last = pages.at(-1);
+      if (!last) load(0);
+      else if (last.next !== null) load(last.next);
+    },
+    invalidate() {
+      const count = pages.length;
+      pages = [];
+      for (let i = 0; i < count; i++) {
+        const cursor = i === 0 ? 0 : pages.at(-1)!.next;
+        if (cursor === null) break;
+        load(cursor);
+      }
+    },
+  };
+}
