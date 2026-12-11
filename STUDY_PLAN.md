@@ -1,4 +1,4 @@
-# Study plan (17 weeks, five tracks)
+# Study plan (18 weeks, six tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
@@ -7,8 +7,9 @@
 | **Staff** | L5–L6 | 13–15 | 72–86 (Parts 17–19) plus the [architecture kit](architecture-kit/) | 18, 19, 21, 22 | write an ADR that passes the chapter 84 lint and defend it in a review |
 | **Agentic** | L4–L6 | 16 | 87–95 (Part 20) plus [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) | 23, 24 | run mock 23 at the Staff bar and explain, with demo numbers, why ADR 0007 chose AG-UI |
 | **Enterprise** | L5–L6 | 17 | 96–104 (Part 21) plus [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) | 25, 26, 27 | run mock 25 at the Staff bar and defend ADR 0008's sync engine with demo numbers |
+| **AI product** | L5–L6 | 18 | 105–113 (Part 22) plus [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) | 28, 29, 30 | run mock 30 at the Staff bar and defend ADR 0010's token exchange with demo numbers |
 
-Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, and the Enterprise track needs Foundations and Architect. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, and the AI product track needs Foundations and Agentic. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
@@ -191,6 +192,21 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 119 | [104 desktop-shells-and-long-lived-clients](104-desktop-shells-and-long-lived-clients/) |
 | 120 | [Mock 25](interviews/25-instant-issue-tracker.md), [mock 26](interviews/26-dashboard-builder.md) or [mock 27](interviews/27-workflow-agent-builder.md), then read [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) |
 
+## Week 18 — AI product engineering (Part 22)
+
+| Day | Unit |
+|-----|------|
+| 121 | [105 context-engineering-and-prompt-caching](105-context-engineering-and-prompt-caching/) |
+| 122 | [106 permission-aware-retrieval-and-citations](106-permission-aware-retrieval-and-citations/) |
+| 123 | [107 reviewing-ai-edits](107-reviewing-ai-edits/) |
+| 124 | [108 apps-that-agents-can-use](108-apps-that-agents-can-use/), then its [lab](labs/README.md) |
+| 125 | [109 delegated-authority-for-agents](109-delegated-authority-for-agents/) |
+| 126 | [110 background-agents-and-durable-runs](110-background-agents-and-durable-runs/) |
+| 127 | [111 the-model-gateway](111-the-model-gateway/), then its [lab](labs/README.md) |
+| 128 | [112 models-in-the-browser](112-models-in-the-browser/) |
+| 129 | [113 releasing-prompt-and-model-changes](113-releasing-prompt-and-model-changes/) |
+| 130 | [Mock 28](interviews/28-enterprise-ai-search.md), [mock 29](interviews/29-ai-document-and-code-editor.md) or [mock 30](interviews/30-agent-that-buys-and-books.md), then read [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -206,5 +222,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Architecture leadership:** 84–86, then the [architecture kit](architecture-kit/), 65, 66, 67
 - **Agentic AI and AG-UI:** 87–95, then 02, 05, 22, 28, 36, 44, and mocks 23–24
 - **Enterprise applications:** 96–104, then 33, 42, 46, 49, 71, and mocks 25–27
+- **AI product engineering:** 105–113, then 87, 89, 92, 96, 50, 51, and mocks 28–30
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

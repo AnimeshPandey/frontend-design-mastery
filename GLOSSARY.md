@@ -21,6 +21,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **barge-in** — Letting the user interrupt a voice agent by speaking. The client has to tell real speech from echo, coughs and backchannels, then stop playback, cancel the response and truncate the agent's history to the audio that was actually played. ([95](95-voice-and-realtime-agents/))
 - **barrel file** — An `index.ts` that re-exports a package's modules. Importing one symbol through it can pull in every module unless the package declares `sideEffects: false` and the bundler can prove the rest unused. ([64](64-module-graph-and-tree-shaking/))
 - **barycenter heuristic** — A way to reduce edge crossings in a layered graph drawing: sweep through the layers, ordering each node by the average position of its neighbours in the layer before. It is fast and good enough for editors; finding the fewest crossings exactly is NP-hard. ([103](103-node-graph-editors-and-workflow-builders/))
+- **built-in AI APIs** — Browser APIs that run a model on the device, such as Chrome's Summarizer, Translator, Language Detector and Prompt APIs. Availability depends on the browser, the hardware and a large one-time model download, so a product needs a cloud path for everyone else. ([112](112-models-in-the-browser/))
 - **burn rate** — How fast an error budget is being spent compared with the rate that would use exactly the budget over the SLO window. A burn rate of 14.4 over an hour spends 2% of a 30-day budget, which is a common paging threshold. ([56](56-slos-and-error-budgets/))
 
 ## C
@@ -33,6 +34,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **CLS (Cumulative Layout Shift)** — A Core Web Vital that scores how much visible content moves unexpectedly. Each shift scores the share of the viewport that moved times the distance it moved; reserving space for images, ads and late content keeps it low. ([20](20-web-vitals/), [18](18-images-and-cls/))
 - **co-change clustering** — Grouping modules by how often they change in the same pull request, read from version control. The clusters show where team boundaries would let most changes stay inside one team. ([86](86-team-topology-and-ownership/))
 - **code splitting** — Splitting the JavaScript bundle so a route downloads only the code it needs, with the rest loaded on demand. It shrinks the entry bundle; preloading likely next routes hides the extra request. ([17](17-code-splitting/), [64](64-module-graph-and-tree-shaking/))
+- **Cohen's kappa** — Agreement between two raters corrected for the agreement chance alone would give: κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>). A judge that always says "pass" when 85% of answers pass agrees 85% of the time and has a kappa of 0; in the chapter model a generic LLM judge agreed 84.8% with a kappa of 0.37. ([113](113-releasing-prompt-and-model-changes/))
 - **combobox pattern** — An input with a popup list of suggestions that the keyboard can navigate. The ARIA pattern links them with `aria-controls`, `aria-expanded` and `aria-activedescendant` so assistive technology announces the options. ([13](13-typeahead/), [14](14-selection-and-focus/))
 - **command pattern** — Representing each edit as an object that can apply itself and produce its inverse. An undo stack of commands makes undo and redo exact and lets small edits merge into one step. ([15](15-undo-redo/))
 - **compatibility window** — How long old and new versions of the front end and API must keep working together during and after a deploy. It should last at least as long as the longest user session, or old tabs break. ([49](49-deployment-skew-and-versioning/))
@@ -55,6 +57,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **dependency cycle** — Modules that import each other directly or through a chain. Cycles make build order, testing and code splitting harder, and they spread: one cycle tends to pull in more modules over time. ([66](66-dependency-graph-health/))
 - **deployment skew** — Users running an older front-end build against newer assets or APIs after a deploy. Deleting old chunks makes their next lazy import fail; keeping assets and polling for a new version avoids it. ([49](49-deployment-skew-and-versioning/))
 - **derived state** — A value computed from other state instead of stored separately, such as a filtered list or a total. Storing it creates a second copy that can drift; memoised selectors compute it cheaply instead. ([42](42-state-taxonomy-and-ownership/))
+- **durable execution** — Running a long task so each step's result is recorded in a journal and reused on replay after a crash or deploy, instead of redone. Code between steps must be deterministic, and changes to it are versioned while runs are in flight. ([110](110-background-agents-and-durable-runs/), [49](49-deployment-skew-and-versioning/))
 
 ## E
 
@@ -80,6 +83,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## H
 
+- **HTTP message signatures** — RFC 9421: signing chosen parts of an HTTP request, such as `@method`, `@authority` and `@path`, with a key the receiver can look up. Web Bot Auth uses them so a site can tell a declared agent from a scraper that copies its User-Agent. ([108](108-apps-that-agents-can-use/))
 - **httpOnly cookie** — A cookie the browser sends with requests but hides from `document.cookie`. Session cookies marked httpOnly cannot be read by injected scripts, though an XSS can still make requests while the page is open. ([23](23-tokens-and-storage/), [73](73-oauth-oidc-pkce-for-spas/))
 - **hydration** — Running the client-side framework over server-rendered HTML so it becomes interactive. It needs identical output on both sides and costs main-thread time that grows with the amount of hydrated UI. ([26](26-ssr-hydration/), [79](79-rsc-and-islands/))
 
@@ -102,6 +106,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **layout thrashing** — Alternating DOM writes and geometry reads so the browser lays out again on every read. Batching all reads before all writes reduces it to one layout. ([04](04-layout-thrashing/))
 - **LCP (Largest Contentful Paint)** — A Core Web Vital measuring when the largest image or text block in the viewport is painted. It depends on server time, resource discovery, priority and render-blocking work. ([20](20-web-vitals/), [03](03-critical-rendering-path/), [82](82-http-transport-and-prioritization/))
 - **live region** — An element with `aria-live` whose text changes are announced by screen readers. Polite regions wait for a pause; assertive ones interrupt. ([21](21-accessible-patterns/))
+- **LLM-as-a-judge** — Using a model to grade another model's output against written criteria. It is cheap and fast but has to be checked against people's labels, reporting failures caught and passes kept separately, and re-checked when the criteria, the judge model or the product change. ([113](113-releasing-prompt-and-model-changes/), [92](92-agent-ui-security-and-evals/))
 - **long task** — Main-thread work longer than 50 ms. Input and rendering wait until it finishes, so long tasks are the main cause of sluggish interactions. ([05](05-long-tasks-and-yield/), [20](20-web-vitals/))
 
 ## M
@@ -109,6 +114,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **MCP Apps** — An MCP extension that lets a tool return an HTML view, which the host renders in a sandboxed iframe on a separate origin and talks to with JSON-RPC over `postMessage`. Views in one conversation can share an origin, so the host checks each message's source window and contract, not just its origin. ([93](93-agent-protocol-landscape/))
 - **MCP (Model Context Protocol)** — A protocol connecting an agent to tools, resources and prompts over JSON-RPC. Each request names its protocol version, a server answers an unsupported version with the versions it supports, and optional features are negotiated as extensions. ([93](93-agent-protocol-landscape/))
 - **microtask** — A job queued by a resolved promise or `queueMicrotask`. The queue drains completely after each task, before rendering, so an endless microtask chain blocks the page. ([02](02-event-loop/))
+- **model gateway** — A service every model call goes through: per-tenant limits, fallbacks across providers, caching, logging and cost accounting, with provider keys kept off clients. It sits on every request path, so it must stream without buffering. ([111](111-the-model-gateway/))
 - **multi-window alerting** — Alerting only when the burn rate is high over both a long and a short window. The long window shows the problem is significant; the short one makes the alert clear soon after it is fixed. ([56](56-slos-and-error-budgets/))
 
 ## N
@@ -125,12 +131,14 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## P
 
+- **paired evaluation** — Comparing two versions of a prompt or model on the same examples. Only the examples whose result flipped carry information, so the interval around the difference is much narrower than comparing two separate pass rates. ([113](113-releasing-prompt-and-model-changes/), [51](51-experimentation-and-metrics/))
 - **passkey** — A WebAuthn credential stored by the user's device or password manager and bound to one site. The browser refuses to use it on a look-alike domain, so it resists phishing that defeats passwords and one-time codes. ([75](75-webauthn-and-passkeys/))
 - **performance budget** — A limit on a metric such as route JavaScript size or LCP, checked in CI. Lab measurements are noisy, so budgets compare medians of repeated runs. ([55](55-performance-regression-and-budgets/), [17](17-code-splitting/))
 - **PKCE (Proof Key for Code Exchange)** — An OAuth extension where the client sends a hash of a secret with the authorisation request and the secret itself when redeeming the code. An intercepted code is useless without the secret. ([73](73-oauth-oidc-pkce-for-spas/))
 - **platform team** — A team that provides shared capabilities, such as the design system, build tooling and HTTP client, as a service to product teams. It works best when others consume its work as versioned releases instead of editing it in place. ([86](86-team-topology-and-ownership/), [65](65-monorepo-and-build-caching/))
 - **preflight request** — An `OPTIONS` request the browser sends before a cross-origin request that is not "simple", asking whether the method and headers are allowed. `Access-Control-Max-Age` lets the browser cache the answer. ([72](72-cors-and-preflight/))
 - **prerender** — Loading and rendering a likely next page in the background, for example with speculation rules, so navigation is instant. It costs bandwidth and CPU for pages the user may never open. ([80](80-prefetch-prerender-and-bfcache/))
+- **prompt caching** — Reusing a provider's work for a prompt prefix that is identical across requests, billed at a fraction of the input price. Anything that changes early in the prompt, such as a timestamp or reordered tools, invalidates everything after it. ([105](105-context-engineering-and-prompt-caching/))
 - **property test** — A test that checks an invariant over many generated inputs instead of a few examples. Every chapter here has one, seeded so failures reproduce. (every chapter)
 
 ## R
@@ -164,7 +172,10 @@ Each term has a short definition and links to the chapters that teach it. Run th
 ## T
 
 - **tag invalidation** — Labelling cached queries with tags, such as `order:42`, and having each mutation name the tags it affects. Only matching queries refetch. ([46](46-query-cache-and-invalidation/))
+- **three-way merge** — Merging two edited versions using the version both started from, so changes on each side are kept and only overlapping changes conflict. AI editors use the version the model read as the base when people keep typing while it writes. ([107](107-reviewing-ai-edits/), [57](57-crdt-and-ot-basics/))
 - **throttle** — Running a function at most once per interval during a burst of calls, optionally on the leading and trailing edges. It suits scroll and resize handlers that need regular updates. ([01](01-debounce-throttle/))
+- **token bucket** — A limiter that refills at a fixed rate up to a size and lets a request through while enough tokens remain. Buckets per tenant, sized in model tokens rather than requests, stop one tenant from using everyone's provider quota. ([111](111-the-model-gateway/))
+- **token exchange** — RFC 8693: trading one token for another with a different audience, narrower scope or shorter life, recording the acting party in an `act` claim. Agents use it to act for a person without holding the person's own token. ([109](109-delegated-authority-for-agents/))
 - **token usage accounting** — AG-UI's rule for reporting model usage: input and output tokens are totals, and cached, cache-write and reasoning tokens are parts of them, never additions. Translating each provider's report into it lets cost be summed across providers and priced by part. ([94](94-agent-observability-and-cost/))
 - **tool call (agent)** — A model's request to run a named function with JSON arguments, streamed in pieces. The client must not act until the arguments are complete, and asks a person before irreversible calls. ([89](89-tool-calls-and-human-in-the-loop/))
 - **transferable** — An object such as an `ArrayBuffer` whose ownership moves to a worker instead of being copied. The transfer is nearly free, but the sender can no longer use the object. ([27](27-web-workers/))

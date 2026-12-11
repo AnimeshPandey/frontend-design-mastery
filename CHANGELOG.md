@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.3.0
+
+AI product engineering: 113 chapters in 22 parts, 30 mocks, 452 quiz questions and 904 flashcards.
+
+- Part 22, AI product engineering: 105 context engineering and prompt caching, 106 permission-aware retrieval and citations, 107 reviewing AI edits, 108 apps that agents can use, 109 delegated authority for agents, 110 background agents and durable runs, 111 the model gateway, 112 models in the browser, 113 releasing prompt and model changes. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions, and links production sources that were checked to load.
+- Mocks 28 (an enterprise AI search assistant), 29 (an AI editor for documents and code) and 30 (an agent that buys and books for people), with Senior, Staff and Principal expectations.
+- Labs: chapter 108 checks accessible names in the accessibility tree and reports which built-in AI and agent APIs each engine exposes; chapter 111 checks that a compressing proxy holds server-sent events back until it flushes. Both run on Chromium, Firefox and WebKit.
+- Worked ADR 0010 (agents act with exchanged, down-scoped tokens and approvals for consequential actions, never the person's own token). It passes the chapter 84 ADR linter.
+- `concepts.json` gains an "AI product engineering" category; 597 concepts in all. Eleven glossary entries: built-in AI APIs, Cohen's kappa, durable execution, HTTP message signatures, LLM-as-a-judge, model gateway, paired evaluation, prompt caching, three-way merge, token bucket and token exchange.
+- Study plan week 18, an AI product track and an AI product engineering short track.
+
 ## v2.2.0
 
 Enterprise application architecture: 104 chapters in 21 parts, 27 mocks, 416 quiz questions and 832 flashcards.
