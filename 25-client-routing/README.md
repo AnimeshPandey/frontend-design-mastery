@@ -1,5 +1,7 @@
 # 25 · Client Routing
 
+> Level: L3 · Part 6 · Builds on: 17
+
 > History, match, params, scroll restore, blockers.
 
 ## The problem
@@ -49,6 +51,8 @@ RESULT: params 50/50; scroll restores 50; blocked 1.
 ## Trade-offs
 
 Client routing gives instant transitions and shared layout state, but you now own scroll restoration, focus on route change and a loading state for lazy route chunks. A full page load per route is simpler and cache-friendly, and a hybrid keeps content pages server-rendered while using client routing only inside the app shell. Route loaders start data fetching at navigation time to avoid the waterfalls from chapter 07, at the cost of a pending state on every navigation.
+
+**Model limits:** a history stack with pattern matching and stored scroll positions; it omits the browser's own scroll restoration, the Navigation API, lazy route loading and focus after navigation.
 
 ## How it's done in production
 

@@ -24,8 +24,7 @@ const BOILERPLATE = [
   "Re-run the demo after changing one constant",
 ];
 const MOCK_BANNED = ["PrimarySurface", "assume a concrete answer", "Say assumptions out loud"];
-const V2_FROM = 42;
-const LEVEL_LINE = /^> Level: L[3-6] · Part (1[3-9]|[1-9]) · Builds on: (all|\d{2}(, \d{2})*)$/m;
+const LEVEL_LINE = /^> Level: L[3-6] · Part ([1-9]|1[0-9]|20) · Builds on: (all|none|\d{2}(, \d{2})*)$/m;
 const SOLUTIONS_URL = "https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/";
 const LEVELS = ["Senior", "Staff", "Principal"];
 
@@ -133,10 +132,8 @@ for (const dir of chapters) {
     else if (!known.has(id)) fail("challenges", dir, `item ${i + 1} names \`${id}\`, not imported by challenges.test.ts`);
   });
   if (!(sec.get("Challenges") ?? "").includes(`${SOLUTIONS_URL}${dir}`)) fail("solutions link", dir, `Challenges does not link ${SOLUTIONS_URL}${dir}`);
-  if (Number(dir.slice(0, 2)) >= V2_FROM) {
-    if (!LEVEL_LINE.test(md)) fail("v2 level line", dir, "missing `> Level: L5 · Part 14 · Builds on: 17, 49` line");
-    if (!/\*\*Model limits:\*\*\s*\S+/.test(sec.get("Trade-offs") ?? "")) fail("v2 model limits", dir, "Trade-offs has no **Model limits:** line");
-  }
+  if (!LEVEL_LINE.test(md)) fail("v2 level line", dir, "missing `> Level: L5 · Part 14 · Builds on: 17, 49` line");
+  if (!/\*\*Model limits:\*\*\s*\S+/.test(sec.get("Trade-offs") ?? "")) fail("v2 model limits", dir, "Trade-offs has no **Model limits:** line");
   for (const f of readdirSync(join(ROOT, dir))) {
     if (/\.(md|ts)$/.test(f) && readFileSync(join(ROOT, dir, f), "utf8").includes("TODO(scaffold)")) {
       fail("scaffold markers", dir, `${f} still has TODO(scaffold) markers`);

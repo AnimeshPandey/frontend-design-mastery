@@ -1,5 +1,7 @@
 # 41 · Theming Runtime Cost
 
+> Level: L4 · Part 12 · Builds on: 26, 40
+
 > FOUC frames without pre-hydration theme vs blocker.
 
 ## The problem
@@ -44,6 +46,8 @@ RESULT: FOUC frames without blocker 2; with blocker 0; contrast fails 1.
 ## Trade-offs
 
 An inline blocking script guarantees no flash but adds a few hundred bytes of render-blocking JavaScript that must run before the page paints. Following the system preference alone needs no storage but ignores users who choose differently, while storing a choice needs a precedence rule and a cookie if the server renders the page. Theme changes repaint the page, so paint containment can limit the cost, and every theme needs its own contrast check.
+
+**Model limits:** wrong-theme frames and contrast failures for one boot sequence; it omits theme classes rendered on the server from a cookie, transitions between themes and contrast of non-text elements.
 
 ## How it's done in production
 

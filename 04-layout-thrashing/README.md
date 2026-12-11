@@ -1,5 +1,7 @@
 # 04 · Layout Thrashing
 
+> Level: L3 · Part 1 · Builds on: 03
+
 > Interleaved DOM writes and geometry reads force layout N times; batching forces it once.
 
 ## The problem
@@ -59,6 +61,8 @@ RESULT: interleaved 500 layouts; batched 1 layout.
 | Correctness | Easy to write accidentally | Requires discipline / helpers | Avoids layout for animations |
 | Cost | O(N) forced layouts | O(1) forced layout | Compositor-friendly |
 | Limits | Scroll handlers thrash hard | Still need accurate geometry | Cannot replace all layout reads |
+
+**Model limits:** one dirty flag for the whole page and a count of forced layouts; it ignores how expensive each layout is, partial layout inside containment boundaries, and style recalculation that needs no layout.
 
 ## How it's done in production
 

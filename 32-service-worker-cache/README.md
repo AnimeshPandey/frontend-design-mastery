@@ -1,5 +1,7 @@
 # 32 · Service Worker Cache
 
+> Level: L4 · Part 8 · Builds on: 06
+
 > Cache-first hit ratio; skipWaiting lifecycle.
 
 ## The problem
@@ -51,6 +53,8 @@ RESULT: cache-first hit ratio 0.71 (5h/2m); skipWaiting clients 4.
 ## Trade-offs
 
 Cache-first gives instant, offline-capable loads for static assets but can serve stale content until the next version activates. Network-first keeps data fresh and falls back to cache offline, at the cost of waiting for the network first. Stale-while-revalidate answers instantly and refreshes behind the scenes. `skipWaiting` activates updates faster but can mix old pages with new worker logic, so many apps prompt the user to reload instead.
+
+**Model limits:** a lifecycle and one cache with three strategies; it omits the HTTP cache beneath the service worker, navigation preload, storage quotas and eviction, and periodic update checks.
 
 ## How it's done in production
 

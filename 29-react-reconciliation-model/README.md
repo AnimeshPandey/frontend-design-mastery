@@ -1,5 +1,7 @@
 # 29 · React Reconciliation Model
 
+> Level: L3 · Part 7 · Builds on: 02
+
 > VDOM diff counters — same props → 0 child work. (No react package.)
 
 ## The problem
@@ -46,6 +48,8 @@ RESULT: same props → 0 child work; prop change → 3 child work.
 ## Trade-offs
 
 Bailouts through memo and stable props skip work but cost a comparison on every render, and they break when you pass a new object or function each time. Over-memoizing adds complexity with no measured gain, while under-memoizing lets one slow subtree re-render on every keystroke. Keys let reconciliation match items across renders, so moved items keep their state instead of being recreated. Measure re-renders with the profiler before optimising.
+
+**Model limits:** a toy reconciler with shallow prop comparison; it omits fibers, hooks, context propagation, effects and React's own heuristics, such as a type change remounting a subtree.
 
 ## How it's done in production
 

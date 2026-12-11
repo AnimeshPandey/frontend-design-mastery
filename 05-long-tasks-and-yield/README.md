@@ -1,5 +1,7 @@
 # 05 · Long Tasks & Yield
 
+> Level: L3 · Part 1 · Builds on: 02
+
 > One 10k-item sync loop blocks input; chunking with a budget creates yield opportunities.
 
 ## The problem
@@ -57,6 +59,8 @@ RESULT: processAll max span 10000 ms (0 yields); chunked max span 8 ms (1249 yie
 | Latency to finish | Lowest overhead | Slightly higher | Transfer/serialization cost |
 | Input during work | Blocked | Can run between chunks | Main thread free |
 | Fit | Tiny sync work | Medium CPU on UI thread | Heavy CPU / large parse |
+
+**Model limits:** simulated work on a fake clock in fixed units; it omits the browser's own tasks between chunks, when input actually arrives, scheduler priorities and the overhead of each yield.
 
 ## How it's done in production
 

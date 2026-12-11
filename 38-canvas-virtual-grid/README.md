@@ -1,5 +1,7 @@
 # 38 · Canvas Virtual Grid
 
+> Level: L4 · Part 11 · Builds on: 11, 27
+
 > 100k cells windowed draw/hit-test.
 
 ## The problem
@@ -45,6 +47,8 @@ RESULT: DOM 100000 vs canvas draws 324; hit 101:5.
 ## Trade-offs
 
 Canvas wins when many simple cells are visible at once, because one draw per cell avoids per-node style and layout work and gives full control over rendering. The DOM wins on accessibility, text selection, find-in-page, browser zoom and developer tooling. A virtualized DOM grid (chapter 11) is usually enough below tens of thousands of visible cells, and a canvas grid needs an accessible mirror and careful handling of device pixel ratio.
+
+**Model limits:** fixed cell sizes, with draw calls counted rather than timed; it omits text measurement, device pixel ratio, accessibility of canvas content and frozen rows or columns.
 
 ## How it's done in production
 

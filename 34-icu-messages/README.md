@@ -1,5 +1,7 @@
 # 34 · ICU Messages
 
+> Level: L3 · Part 9 · Builds on: none
+
 > ICU-like plural/select; safe interpolation.
 
 ## The problem
@@ -50,6 +52,8 @@ RESULT: PL few(3)="3 elementy"; escaped=2 in safe hello.
 ## Trade-offs
 
 ICU message syntax is the widely supported standard, so translators and tools understand it, but nested plural and select forms get hard to read and need review by speakers. Fluent handles grammar with more expressive messages and a smaller ecosystem. Shipping every locale in the bundle is simple but heavy, so load catalogs lazily per locale, and use pseudo-localization to find hard-coded strings and layout overflow before translations arrive.
+
+**Model limits:** plural categories for a few locales and `#` substitution; it omits nested select and plural messages, ordinal rules, number and date formatting, and loading catalogs per locale.
 
 ## How it's done in production
 

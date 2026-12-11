@@ -1,5 +1,7 @@
 # 27 · Web Workers
 
+> Level: L4 · Part 6 · Builds on: 05
+
 > Worker pool — main-thread blocked ms vs worker.
 
 ## The problem
@@ -45,6 +47,8 @@ RESULT: main blocked 220ms; worker main blocked 2ms.
 ## Trade-offs
 
 Workers remove long tasks from the main thread, but messages cost serialization time and memory, workers cannot touch the DOM, and each one has startup cost. Small jobs lose to postMessage overhead, and large payloads should be transferred rather than cloned. Yielding in chunks (chapter 05) keeps everything on one thread and is simpler when the work needs the DOM or is only slightly too long.
+
+**Model limits:** fixed costs per job and per message; it omits structured clone cost that grows with payload shape, worker start-up time and contention for CPU cores.
 
 ## How it's done in production
 

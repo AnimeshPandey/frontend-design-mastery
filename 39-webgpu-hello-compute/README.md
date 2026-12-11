@@ -1,5 +1,7 @@
 # 39 · WebGPU Hello Compute
 
+> Level: L4 · Part 11 · Builds on: 27
+
 > CPU vs fake GPU dispatch; adapter fallback.
 
 ## The problem
@@ -46,6 +48,8 @@ RESULT: CPU 200ms vs GPU 10ms; fallback=fallback-cpu.
 ## Trade-offs
 
 GPU compute pays off for large, parallel, uniform work where the upload cost is small next to the kernel. For small arrays, branching logic or frequent round trips to JavaScript, the copy and synchronization overhead erases the gain. WebGPU also has limited availability, memory limits and its own security surface, so any use needs a CPU fallback and a measured benefit before it justifies the complexity.
+
+**Model limits:** elapsed times are model constants, not measurements; it omits buffer mapping and readback cost, shader compilation and the precision of 32-bit GPU floats.
 
 ## How it's done in production
 

@@ -8,7 +8,7 @@
 4. `challenges.test.ts` must **fail** on clean `main`.
 5. No React, Vue or Svelte anywhere. Chapters 29–31 model React behaviour in plain TypeScript.
 6. ~100–180 lines per implementation file when possible.
-7. Every chapter README meets the contract in `npm run check:contract`: the ten sections in order, eight interview questions each with a `*Hint:*` and a `*Follow-up:*`, at least four red flags, at least three primary-source links, and two challenges that name the functions their tests import.
+7. Every chapter README meets the contract in `npm run check:contract`: the ten sections in order, eight interview questions each with a `*Hint:*` and a `*Follow-up:*`, at least four red flags, at least three primary-source links, two challenges that name the functions their tests import, a `> Level: L4 · Part 6 · Builds on: 03, 25` line under the title, and a `**Model limits:**` line in Trade-offs saying what the model leaves out.
 8. Chapters import only `lib/*` (and, for chapter 13, chapters 01 and 08); designs import chapters; nothing imports a design. Enforced by `npm run check:imports`.
 
 ## Chapter shape

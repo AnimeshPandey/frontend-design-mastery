@@ -1,5 +1,7 @@
 # 03 · Critical Rendering Path
 
+> Level: L3 · Part 1 · Builds on: 02
+
 > Bytes → DOM/CSSOM → render tree → first paint; measure what actually blocks FCP.
 
 ## The problem
@@ -58,6 +60,8 @@ RESULT: blocking CSS → FCP 210 ms; without CSS → FCP 100 ms.
 | First paint | Delayed until CSSOM | Faster FCP if small | Does not block FCP |
 | Risk | Huge shared bundles | Duplication / cache miss | FOUC if CSS missing |
 | Fit | Shared design system | Above-the-fold only | Analytics, non-critical |
+
+**Model limits:** a fixed timeline in which all CSS blocks rendering and a blocking script pauses the parser; it omits the preload scanner, network contention, fetch priorities, web fonts and the cost of building the render tree.
 
 ## How it's done in production
 

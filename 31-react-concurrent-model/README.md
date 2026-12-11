@@ -1,5 +1,7 @@
 # 31 · React Concurrent Model
 
+> Level: L4 · Part 7 · Builds on: 05, 29
+
 > Transition vs urgent ordering; Suspense fallback timing. (No react package.)
 
 ## The problem
@@ -48,6 +50,8 @@ RESULT: commit order: urgent-click → transition-list; fallback visible 100ms.
 ## Trade-offs
 
 Transitions keep input responsive by deferring non-urgent renders, but they add latency to the deferred result and do nothing when the real cost is a slow event handler or a network wait. Suspense lets you declare loading boundaries instead of threading flags, yet nested boundaries that fetch in sequence recreate the waterfall from chapter 07. External stores read during an interruptible render can tear, so they need a subscription API that reads a consistent snapshot.
+
+**Model limits:** two priorities and a resource that resolves after a fixed delay; it omits interrupting and restarting render work, lanes, entangled transitions and streaming server rendering.
 
 ## How it's done in production
 

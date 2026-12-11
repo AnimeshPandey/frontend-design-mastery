@@ -1,5 +1,7 @@
 # 12 · Infinite Scroll
 
+> Level: L3 · Part 3 · Builds on: 08, 11
+
 > Cursor pages, a loading lock, and no duplicate page keys under rapid sentinel fires.
 
 ## The problem
@@ -57,6 +59,8 @@ RESULT: fetches 3; pages [p0,p1,p2]; items 6; done=true.
 | Failure UX | Retry without dup pages | Retry a page number |
 
 Infinite scroll trades navigability for flow: there are no stable page numbers, deep links are harder and the footer is unreachable. Pair it with a visible end state, and consider a Load more button for lists that must be crawlable.
+
+**Model limits:** a scripted cursor API that never fails; it omits error and retry states, items inserted while paging, memory growth without windowing and scroll restoration on Back.
 
 ## How it's done in production
 

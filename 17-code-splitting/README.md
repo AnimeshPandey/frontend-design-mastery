@@ -1,5 +1,7 @@
 # 17 · Code Splitting
 
+> Level: L3 · Part 4 · Builds on: 03
+
 > Lazy route bytes stay out of the entry download; preload shrinks wait.
 
 ## The problem
@@ -58,6 +60,8 @@ RESULT: initial 60 B (no lazy); cold wait 8 ms; preload wait 0 ms.
 | Shared deps | Need careful attribution | Duplicated risk if misconfigured |
 
 Splitting trades a smaller first load for a possible wait on navigation, which preload recovers at the cost of speculative bytes. Too many tiny chunks add request and parse overhead, so split along routes and heavy widgets, not every component.
+
+**Model limits:** a fixed module graph, constant bandwidth and no parse or execute cost; it omits multiplexing, caching between visits and shared chunks.
 
 ## How it's done in production
 

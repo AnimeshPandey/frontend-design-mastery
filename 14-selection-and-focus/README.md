@@ -1,5 +1,7 @@
 # 14 · Selection & Focus
 
+> Level: L3 · Part 3 · Builds on: 13
+
 > Roving tabindex: one tab stop, arrow keys move the active option.
 
 ## The problem
@@ -67,6 +69,8 @@ RESULT: activeIndex=0; tabIndex=0 count=1; aria-activedescendant=option-0.
 | Virtualization | Must sync window ↔ active | Same problem, worse |
 
 Roving tabindex asks you to keep two things in sync, the active index and the tabIndex attributes, and it needs extra care once rows are virtualized. aria-activedescendant keeps real focus on the container, which suits long lists but behaves less consistently across screen readers.
+
+**Model limits:** focus and selection as ids in one listbox; it omits real screen-reader output, typeahead by letter, multi-select ranges and differences between assistive technologies.
 
 ## How it's done in production
 

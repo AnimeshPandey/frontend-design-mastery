@@ -1,5 +1,7 @@
 # 15 · Undo / Redo
 
+> Level: L4 · Part 3 · Builds on: 10
+
 > Command history with coalesce so a typed word is one undo step.
 
 ## The problem
@@ -61,6 +63,8 @@ RESULT: coalesced "hello" → undoDepth 1; 100 edits undo/redo match (len 100).
 | Collab | Needs OT/CRDT story | Same |
 
 Commands keep memory flat by storing operations instead of copies, but every edit type must implement a correct invert, which is where most undo bugs live. Snapshots are trivial and fine for small documents, and become costly once the document is large or edits are frequent.
+
+**Model limits:** commands on an in-memory document with a fixed coalescing window; it omits other users' concurrent edits, selection restore and persisting the history.
 
 ## How it's done in production
 

@@ -1,5 +1,7 @@
 # 22 · XSS & Safe HTML
 
+> Level: L3 · Part 5 · Builds on: none
+
 > textContent vs innerHTML — count sink executions for attacker strings.
 
 ## The problem
@@ -57,6 +59,8 @@ RESULT: innerHTML execs=1; textContent execs=0.
 | Mistakes | Rare | Easy to allow a dangerous tag |
 
 Escaping is the default for text, and sanitizing is only for content that must keep markup and must come from a maintained library with an allowlist. Even then, pair it with CSP so one missed tag is not a full compromise.
+
+**Model limits:** counts three kinds of payload as executions; it omits mutation XSS, sanitiser bypasses, DOM clobbering and escaping for URL, CSS and attribute contexts.
 
 ## How it's done in production
 

@@ -1,5 +1,7 @@
 # 09 · Normalized Cache
 
+> Level: L4 · Part 2 · Builds on: 06
+
 > Lists hold ids; entities live once — one `updateEntity` updates every list view.
 
 ## The problem
@@ -60,6 +62,8 @@ RESULT: 1 updateEntity → feed/leaderboard/dms all show "Ada Lovelace".
 | Complexity | Schema + GC | Simple until fan-out hurts |
 
 Normalization pays off once the same entity appears in more than one place. For a single list that is never edited, the join cost and key bookkeeping buy you nothing, and cascading deletes and orphan cleanup become the hidden bill.
+
+**Model limits:** one in-memory store of entities and id lists; it omits garbage collection of unreferenced entities, nested pagination, partially loaded entities and persistence.
 
 ## How it's done in production
 
