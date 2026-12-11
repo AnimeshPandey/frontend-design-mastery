@@ -29,6 +29,7 @@ Nine filled-in ADRs for common front-end decisions. Each one quotes the chapter 
 | [0007 Agent UI protocol](worked-adrs/0007-agent-ui-protocol.md) | AG-UI as the event protocol between agents and the app, not a bespoke stream per team | 87, 88, 89, 91, 92, 93, 94 |
 | [0008 Sync engine for the issue tracker](worked-adrs/0008-sync-engine-for-the-issue-tracker.md) | A local database with named operations, rebasing and one leader tab, instead of a query cache | 46, 57, 96, 97, 98, 99, 100, 104 |
 | [0009 Relationship-based permissions](worked-adrs/0009-relationship-based-permissions.md) | A permission service with batch checks, consistency tokens and pushed revocations, instead of role checks in the client | 96, 97 |
+| [0010 Delegated authority for agents](worked-adrs/0010-delegated-authority-for-agents.md) | Exchanged, down-scoped tokens bound to the agent and approvals for consequential actions, never the user's own token | 108, 109, 110 |
 
 ## How to use them
 
