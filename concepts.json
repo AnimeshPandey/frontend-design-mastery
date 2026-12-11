@@ -3454,5 +3454,64 @@
       "strongly connected",
       "tarjan"
     ]
+  },
+  {
+    "concept": "strangler fig migration",
+    "chapter": "67",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "strangler",
+      "routing layer"
+    ]
+  },
+  {
+    "concept": "big-bang rewrite",
+    "chapter": "67",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "big bang",
+      "rewrite"
+    ]
+  },
+  {
+    "concept": "migration order by traffic",
+    "chapter": "67",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "busiest-first"
+    ]
+  },
+  {
+    "concept": "per-route canary",
+    "chapter": "67",
+    "also": [
+      "50"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "canary"
+    ]
+  },
+  {
+    "concept": "branch by abstraction",
+    "chapter": "67",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "branch by abstraction"
+    ]
+  },
+  {
+    "concept": "dependency-ordered migration plan",
+    "chapter": "67",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "dependency order",
+      "shared pieces"
+    ]
   }
 ]
