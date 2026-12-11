@@ -1,3 +1,4 @@
+import type { Clock } from "../lib/clock.js";
 import type { Rng } from "../lib/rng.js";
 
 export type Flags = { loading: boolean; error: boolean; success: boolean };
@@ -121,4 +122,71 @@ export function explore(events: FetchEvent[]): { flags: ExploreReport; machine: 
   flags.impossibleCombos = [...flagCombos].sort();
   machine.impossibleCombos = [...machineCombos].sort();
   return { flags, machine };
+}
+
+type ChartNode = {
+  on?: Record<string, string>;
+  initial?: string;
+  history?: boolean;
+  states?: Record<string, ChartNode>;
+};
+
+export function createHierarchicalMachine(config: { initial: string; states: Record<string, ChartNode> }) {
+  const root: ChartNode = { states: config.states };
+  const memory = new Map<string, string>();
+  const nodeAt = (path: string[]) => path.reduce<ChartNode>((n, k) => n.states![k]!, root);
+  const enter = (target: string): string => {
+    const path = target.split(".");
+    const node = nodeAt(path);
+    if (!node.states) return target;
+    const child = (node.history && memory.get(target)) || node.initial!;
+    return enter(`${target}.${child}`);
+  };
+  let value = enter(config.initial);
+  return {
+    value: () => value,
+    send(event: string): string {
+      const path = value.split(".");
+      for (let depth = path.length; depth > 0; depth--) {
+        const target = nodeAt(path.slice(0, depth)).on?.[event];
+        if (target === undefined) continue;
+        for (let i = 1; i < path.length; i++) {
+          const prefix = path.slice(0, i);
+          if (nodeAt(prefix).history) memory.set(prefix.join("."), path[i]!);
+        }
+        value = enter(target);
+        break;
+      }
+      return value;
+    },
+  };
+}
+
+type TimedNode = { on?: Record<string, string>; after?: Record<number, string> };
+
+export function createTimedMachine(config: { initial: string; states: Record<string, TimedNode> }, clock: Clock) {
+  let value = config.initial;
+  const timers = new Set<number>();
+  const go = (target: string) => {
+    for (const id of timers) clock.clearTimeout(id);
+    timers.clear();
+    value = target;
+    for (const [ms, next] of Object.entries(config.states[target]!.after ?? {})) {
+      const id = clock.setTimeout(() => {
+        timers.delete(id);
+        go(next);
+      }, Number(ms));
+      timers.add(id);
+    }
+  };
+  go(config.initial);
+  return {
+    value: () => value,
+    pendingTimers: () => timers.size,
+    send(event: string): string {
+      const target = config.states[value]!.on?.[event];
+      if (target !== undefined) go(target);
+      return value;
+    },
+  };
 }
