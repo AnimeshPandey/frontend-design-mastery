@@ -5,8 +5,8 @@
 export type Entity = { id: string } & Record<string, unknown>;
 
 export class EntityStore<T extends Entity = Entity> {
-  private entities = new Map<string, T>();
-  private lists = new Map<string, string[]>();
+  protected entities = new Map<string, T>();
+  protected lists = new Map<string, string[]>();
 
   upsert(entity: T): void {
     const prev = this.entities.get(entity.id);
@@ -60,5 +60,28 @@ export class EntityStore<T extends Entity = Entity> {
       if (!this.entities.has(id)) missing.push(id);
     }
     return { ok: missing.length === 0, missing };
+  }
+}
+
+export class CompoundEntityStore {
+  private entities = new Map<string, Entity>();
+  private key = (type: string, id: string) => `${type}:${id}`;
+
+  upsert(type: string, entity: Entity): void {
+    const k = this.key(type, entity.id);
+    this.entities.set(k, { ...this.entities.get(k), ...entity });
+  }
+
+  get(type: string, id: string): Entity | undefined {
+    return this.entities.get(this.key(type, id));
+  }
+}
+
+export class EntityStoreWithGc<T extends Entity = Entity> extends EntityStore<T> {
+  gc(): string[] {
+    const live = new Set([...this.lists.values()].flat());
+    const removed = [...this.entities.keys()].filter((id) => !live.has(id));
+    for (const id of removed) this.entities.delete(id);
+    return removed;
   }
 }

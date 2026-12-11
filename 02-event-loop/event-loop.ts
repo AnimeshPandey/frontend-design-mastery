@@ -91,3 +91,26 @@ export function classicOrder(): string[] {
     { kind: "promise", label: "promise-then" },
   ]).order;
 }
+
+export function compareMicrotaskApis(): string[] {
+  return runEventLoopModel([
+    { kind: "microtask", label: "queueMicrotask" },
+    { kind: "promise", label: "promise-then" },
+  ]).order;
+}
+
+export function runWithStarvationGuard(opts: { maxMicrotasks: number }): {
+  starved: boolean;
+  processed: number;
+} {
+  const queue: (() => void)[] = [];
+  const reschedule = () => queue.push(reschedule);
+  queue.push(reschedule);
+  let processed = 0;
+  while (queue.length > 0) {
+    if (processed >= opts.maxMicrotasks) return { starved: true, processed };
+    queue.shift()!();
+    processed++;
+  }
+  return { starved: false, processed };
+}

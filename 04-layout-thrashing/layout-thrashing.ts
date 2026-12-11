@@ -60,3 +60,38 @@ export function batchedReadWrite(n: number, model = new LayoutModel()): LayoutSt
   for (let i = 0; i < n; i++) model.read();
   return model.stats();
 }
+
+export class BatchedLayoutScheduler {
+  private writes: (() => void)[] = [];
+  private reads: (() => void)[] = [];
+  constructor(private readonly model: LayoutModel) {}
+
+  scheduleWrite(fn: () => void): void {
+    this.writes.push(fn);
+  }
+
+  scheduleRead(fn: () => void): void {
+    this.reads.push(fn);
+  }
+
+  async flush(): Promise<LayoutStats> {
+    const writes = this.writes.splice(0);
+    const reads = this.reads.splice(0);
+    for (const w of writes) w();
+    for (const r of reads) r();
+    return this.model.stats();
+  }
+}
+
+export function detectThrash(ops: readonly ("read" | "write")[]): { thrashing: boolean; forcedLayouts: number } {
+  let dirty = false;
+  let forcedLayouts = 0;
+  for (const op of ops) {
+    if (op === "write") dirty = true;
+    else if (dirty) {
+      forcedLayouts++;
+      dirty = false;
+    }
+  }
+  return { thrashing: forcedLayouts > 1, forcedLayouts };
+}

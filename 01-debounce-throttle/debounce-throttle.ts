@@ -11,14 +11,22 @@ export type Debounced<T extends unknown[]> = {
   flush(): void;
 };
 
+export type DebounceOptions = {
+  maxWait?: number;
+  immediate?: boolean;
+};
+
 export function debounce<T extends unknown[]>(
   fn: (...args: T) => void,
   waitMs: number,
   clock: Clock = realClock(),
+  options: DebounceOptions = {},
 ): Debounced<T> {
   if (waitMs < 0) throw new Error(`waitMs must be >= 0, got ${waitMs}`);
+  const { maxWait, immediate = false } = options;
   let timer: number | undefined;
   let lastArgs: T | undefined;
+  let burstStart: number | undefined;
 
   const cancel = () => {
     if (timer !== undefined) {
@@ -28,6 +36,7 @@ export function debounce<T extends unknown[]>(
   };
 
   const flush = () => {
+    burstStart = undefined;
     if (lastArgs === undefined) return;
     const args = lastArgs;
     lastArgs = undefined;
@@ -36,15 +45,35 @@ export function debounce<T extends unknown[]>(
   };
 
   const wrapped = ((...args: T) => {
+    if (immediate) {
+      const quiet = timer === undefined;
+      cancel();
+      timer = clock.setTimeout(() => {
+        timer = undefined;
+      }, waitMs);
+      if (quiet) fn(...args);
+      return;
+    }
     lastArgs = args;
+    burstStart ??= clock.now();
+    const elapsed = clock.now() - burstStart;
+    if (maxWait !== undefined && elapsed >= maxWait) {
+      flush();
+      return;
+    }
     cancel();
+    const delay = maxWait === undefined ? waitMs : Math.min(waitMs, maxWait - elapsed);
     timer = clock.setTimeout(() => {
       timer = undefined;
       flush();
-    }, waitMs);
+    }, delay);
   }) as Debounced<T>;
 
-  wrapped.cancel = cancel;
+  wrapped.cancel = () => {
+    cancel();
+    lastArgs = undefined;
+    burstStart = undefined;
+  };
   wrapped.flush = flush;
   return wrapped;
 }

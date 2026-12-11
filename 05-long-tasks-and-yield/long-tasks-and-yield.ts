@@ -96,3 +96,34 @@ export function clockYield(clock: Clock): YieldFn {
       clock.setTimeout(() => resolve(), 0);
     });
 }
+
+/** Models scheduler.yield(): the continuation resumes ahead of other queued tasks. */
+export function processWithSchedulerYield<T, R>(
+  items: readonly T[],
+  fn: (item: T, index: number) => R,
+  budgetMs: number,
+  clock: Clock,
+): Promise<ProcessChunkedResult<R>> {
+  return processChunked(items, fn, budgetMs, clock, clockYield(clock));
+}
+
+export class PriorityChunkQueue {
+  private chunks: { name: string; priority: number; seq: number; run: () => void }[] = [];
+  private seq = 0;
+
+  enqueue(name: string, priority: number, run: () => void): void {
+    this.chunks.push({ name, priority, seq: this.seq++, run });
+  }
+
+  runNext(): string | undefined {
+    if (this.chunks.length === 0) return undefined;
+    this.chunks.sort((a, b) => b.priority - a.priority || a.seq - b.seq);
+    const next = this.chunks.shift()!;
+    next.run();
+    return next.name;
+  }
+
+  get size(): number {
+    return this.chunks.length;
+  }
+}

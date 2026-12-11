@@ -96,3 +96,24 @@ export function simulateCrp(resources: Resource[]): CrpTimeline {
   events.sort((a, b) => a.timeMs - b.timeMs || a.name.localeCompare(b.name));
   return { events, fcpMs, domContentLoadedMs, parseEndMs };
 }
+
+export type Preload = { url: string; as: "style" | "script" | "font" | "image"; startMs: number };
+
+export function simulateCrpWithPreload(resources: Resource[], preloads: Preload[]): CrpTimeline {
+  return simulateCrp(
+    resources.map((r) => {
+      const hint = preloads.find((p) => p.url === r.url);
+      return hint ? { ...r, startMs: Math.min(r.startMs, hint.startMs) } : r;
+    }),
+  );
+}
+
+export function simulateFontBlocking(opts: { blockMs: number; swapMs: number; fontReadyMs: number }): {
+  invisibleTextMs: number;
+  blockPaintMs: number;
+  swapPaintMs: number;
+} {
+  const blockPaintMs = Math.min(opts.fontReadyMs, opts.blockMs);
+  const swapPaintMs = Math.min(opts.fontReadyMs, opts.swapMs);
+  return { invisibleTextMs: blockPaintMs, blockPaintMs, swapPaintMs };
+}

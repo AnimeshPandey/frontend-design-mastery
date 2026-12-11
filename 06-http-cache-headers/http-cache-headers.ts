@@ -101,3 +101,28 @@ export function evaluate(
 ): EvaluateResult {
   return new CachePolicy().evaluate(request, stored, now);
 }
+
+export type SwrResult = EvaluateResult & { revalidateInBackground: boolean; body?: unknown };
+
+export function evaluateSWR(request: CacheRequest, stored: StoredResponse | null, now: number): SwrResult {
+  const base = evaluate(request, stored, now);
+  if (!stored || base.outcome === "HIT" || base.outcome === "MISS" || base.maxAgeMs === null) {
+    return { ...base, revalidateInBackground: false, body: base.outcome === "HIT" ? stored?.body : undefined };
+  }
+  const swr = /stale-while-revalidate=(\d+)/i.exec(header(stored.headers, "cache-control") ?? "");
+  const windowMs = swr ? Number(swr[1]) * 1000 : 0;
+  if (base.ageMs <= base.maxAgeMs + windowMs) {
+    return { ...base, outcome: "STALE", revalidateInBackground: true, body: stored.body };
+  }
+  return { ...base, revalidateInBackground: false };
+}
+
+export function cacheKey(request: CacheRequest, response: { vary?: string }): string {
+  const names = (response.vary ?? "")
+    .split(",")
+    .map((n) => n.trim().toLowerCase())
+    .filter(Boolean)
+    .sort();
+  const parts = names.map((n) => `${n}=${header(request.headers, n) ?? ""}`);
+  return [request.url, ...parts].join("|");
+}

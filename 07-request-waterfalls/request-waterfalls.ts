@@ -70,3 +70,24 @@ export function setNow(fn: () => number): void {
 function performanceNow(): number {
   return nowFn();
 }
+
+export async function fetchPool(urls: string[], fetchImpl: FetchFn, limit: number): Promise<{ results: unknown[] }> {
+  if (limit < 1) throw new Error(`limit must be >= 1, got ${limit}`);
+  const results: unknown[] = new Array(urls.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < urls.length) {
+      const i = next++;
+      results[i] = await fetchImpl(urls[i]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, urls.length) }, worker));
+  return { results };
+}
+
+export async function fetchSettled(
+  urls: string[],
+  fetchImpl: FetchFn,
+): Promise<{ results: PromiseSettledResult<unknown>[] }> {
+  return { results: await Promise.allSettled(urls.map((u) => fetchImpl(u))) };
+}
