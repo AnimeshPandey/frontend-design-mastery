@@ -119,6 +119,17 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 82 | Mock [20](interviews/20-microfrontend-platform.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 | 83 | Mock [21](interviews/21-frontend-platform-org.md), then draft an ADR with the [architecture kit](architecture-kit/) |
 
+## Week 13 — Security, identity and privacy (Part 17)
+
+| Day | Unit |
+|-----|------|
+| 84 | [72 cors-and-preflight](72-cors-and-preflight/) |
+| 85 | [73 oauth-oidc-pkce-for-spas](73-oauth-oidc-pkce-for-spas/) |
+| 86 | [75 webauthn-and-passkeys](75-webauthn-and-passkeys/) |
+| 87 | [74 supply-chain-and-third-party-scripts](74-supply-chain-and-third-party-scripts/) + [76 privacy-and-consent-architecture](76-privacy-and-consent-architecture/) |
+| 88 | [77 cross-origin-isolation](77-cross-origin-isolation/) |
+| 89 | Mock [22](interviews/22-auth-and-session.md), scored with [LEVELS.md](interviews/LEVELS.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -129,5 +140,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Delivery and reliability:** 49–56, then 20, 26, 28
 - **Collaboration and media:** 57–63, then 15, 28, 33, 38
 - **Platform architecture:** 64–71, then 17, 37, 40, 54
+- **Security, identity and privacy:** 72–77, then 22, 23, 24, 36
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).
