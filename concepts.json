@@ -2541,5 +2541,49 @@
       "history entry state",
       "scroll position"
     ]
+  },
+  {
+    "concept": "deployment skew",
+    "chapter": "49",
+    "also": [
+      "17",
+      "32"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "old tabs",
+      "deploy"
+    ]
+  },
+  {
+    "concept": "compatibility window",
+    "chapter": "49",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "compatibility window",
+      "n-1"
+    ]
+  },
+  {
+    "concept": "expand and contract",
+    "chapter": "49",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "expand and contract"
+    ]
+  },
+  {
+    "concept": "version poll",
+    "chapter": "49",
+    "also": [
+      "32"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "version poll",
+      "reload"
+    ]
   }
 ]
