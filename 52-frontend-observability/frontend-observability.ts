@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng.js";
+import type { Clock } from "../lib/clock.js";
 
 export type ErrorEvent = { message: string; stack: string[] };
 
@@ -74,4 +75,54 @@ export function pageEvents(rng: Rng, count: number): PageEvent[] {
     const r = rng.next();
     return { type: r < 0.7 ? "page_view" : r < 0.97 ? "click" : r < 0.998 ? "add_to_cart" : "checkout_error" };
   });
+}
+
+export function tailSample<T extends { events: { error?: boolean }[] }>(traces: T[], rate: number, rng: Rng) {
+  const kept: { trace: T; weight: number }[] = [];
+  for (const trace of traces) {
+    if (trace.events.some((e) => e.error)) kept.push({ trace, weight: 1 });
+    else if (rng.next() < rate) kept.push({ trace, weight: 1 / rate });
+  }
+  return kept;
+}
+
+export function createBatchSender<T>(o: {
+  clock: Clock;
+  maxBatch: number;
+  flushMs: number;
+  baseBackoffMs: number;
+  send: (batch: T[]) => boolean;
+}) {
+  let queue: T[] = [];
+  let batch: T[] | null = null;
+  let attempt = 0;
+  let timer: number | null = null;
+  const schedule = (ms: number) => {
+    if (timer !== null) o.clock.clearTimeout(timer);
+    timer = o.clock.setTimeout(() => {
+      timer = null;
+      trySend();
+    }, ms);
+  };
+  const trySend = (): void => {
+    if (!batch) {
+      if (queue.length === 0) return;
+      batch = queue.slice(0, o.maxBatch);
+      queue = queue.slice(o.maxBatch);
+      attempt = 0;
+    }
+    if (!o.send(batch)) return schedule(o.baseBackoffMs * 2 ** attempt++);
+    batch = null;
+    if (queue.length >= o.maxBatch) trySend();
+    else if (queue.length > 0) schedule(o.flushMs);
+  };
+  return {
+    add(item: T) {
+      queue.push(item);
+      if (batch) return;
+      if (queue.length >= o.maxBatch) trySend();
+      else if (timer === null) schedule(o.flushMs);
+    },
+    pending: () => queue.length + (batch?.length ?? 0),
+  };
 }
