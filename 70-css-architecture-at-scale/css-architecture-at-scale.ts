@@ -74,3 +74,96 @@ export function createStyler(mode: StyleMode) {
     },
   };
 }
+
+const LEGACY_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
+
+function splitTop(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i++) {
+    const ch = list[i];
+    if (ch === "(" || ch === "[") depth++;
+    else if (ch === ")" || ch === "]") depth--;
+    else if (ch === "," && depth === 0) {
+      out.push(list.slice(start, i));
+      start = i + 1;
+    }
+  }
+  return [...out, list.slice(start)].map((s) => s.trim()).filter(Boolean);
+}
+
+export function specificity(selector: string): Spec {
+  const s: Spec = [0, 0, 0];
+  const add = (x: Spec) => x.forEach((v, i) => (s[i] = s[i]! + v));
+  const max = (args: string) => splitTop(args).map(specificity).reduce((a, b) => (compareSpec(a, b) >= 0 ? a : b), [0, 0, 0] as Spec);
+  const ident = (i: number) => {
+    let j = i;
+    while (j < selector.length && /[\w-]/.test(selector[j]!)) j++;
+    return j;
+  };
+  const balanced = (i: number, open: string, close: string) => {
+    let depth = 0;
+    for (let j = i; j < selector.length; j++) {
+      if (selector[j] === open) depth++;
+      else if (selector[j] === close && --depth === 0) return j;
+    }
+    throw new Error(`unbalanced ${open} in ${selector}`);
+  };
+  let i = 0;
+  while (i < selector.length) {
+    const ch = selector[i]!;
+    if (/[\s>+~*]/.test(ch)) i++;
+    else if (ch === "#") (s[0]++, (i = ident(i + 1)));
+    else if (ch === ".") (s[1]++, (i = ident(i + 1)));
+    else if (ch === "[") (s[1]++, (i = balanced(i, "[", "]") + 1));
+    else if (ch === ":") {
+      const element = selector[i + 1] === ":";
+      const start = i + (element ? 2 : 1);
+      const end = ident(start);
+      const name = selector.slice(start, end).toLowerCase();
+      i = end;
+      let args: string | null = null;
+      if (selector[i] === "(") {
+        const close = balanced(i, "(", ")");
+        args = selector.slice(i + 1, close);
+        i = close + 1;
+      }
+      if (element || LEGACY_ELEMENTS.has(name)) s[2]++;
+      else if (name === "where") continue;
+      else if (args !== null && (name === "is" || name === "not" || name === "has")) add(max(args));
+      else s[1]++;
+    } else if (/[\w-]/.test(ch)) (s[2]++, (i = ident(i)));
+    else i++;
+  }
+  return s;
+}
+
+export type UsageGraph = {
+  routes: Record<string, string[]>;
+  components: Record<string, { imports: string[]; uses: string[] }>;
+  classes: Record<string, { bytes: number; definedIn: string }>;
+};
+
+export function unusedCss(g: UsageGraph): { deadClasses: string[]; unusedBytes: Record<string, number> } {
+  const reach = (roots: string[]) => {
+    const seen = new Set<string>();
+    const stack = [...roots];
+    while (stack.length) {
+      const c = stack.pop()!;
+      if (seen.has(c)) continue;
+      seen.add(c);
+      stack.push(...g.components[c]!.imports);
+    }
+    return seen;
+  };
+  const everUsed = new Set<string>();
+  const unusedBytes: Record<string, number> = {};
+  for (const [route, roots] of Object.entries(g.routes)) {
+    const comps = reach(roots);
+    const used = new Set([...comps].flatMap((c) => g.components[c]!.uses));
+    used.forEach((c) => everUsed.add(c));
+    unusedBytes[route] = Object.entries(g.classes).reduce((sum, [name, c]) => sum + (comps.has(c.definedIn) && !used.has(name) ? c.bytes : 0), 0);
+  }
+  return { deadClasses: Object.keys(g.classes).filter((c) => !everUsed.has(c)).sort(), unusedBytes };
+}
