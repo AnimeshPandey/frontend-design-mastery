@@ -176,3 +176,44 @@ export function verify(as: Answer[], how: Verify) {
     }
   return { missedPer1000: (missed / total) * 1_000, falseAlarmsPer1000: (falseAlarms / total) * 1_000, sentences: total };
 }
+
+export function permittedTopK(fetchPage: (n: number) => string[], checkBatch: (ids: string[]) => boolean[], k: number, { maxPages = 5 } = {}) {
+  const ids: string[] = [];
+  const seen = new Set<string>();
+  let pages = 0;
+  let checks = 0;
+  while (ids.length < k && pages < maxPages) {
+    const page = fetchPage(pages++);
+    if (page.length === 0) return { ids, pages, checks, complete: true };
+    const fresh = page.filter((id) => !seen.has(id) && Boolean(seen.add(id)));
+    if (fresh.length === 0) continue;
+    checks++;
+    checkBatch(fresh).forEach((ok, i) => {
+      if (ok && ids.length < k) ids.push(fresh[i]!);
+    });
+  }
+  return { ids, pages, checks, complete: ids.length >= k };
+}
+
+export type CitedSentence = { text: string; citations: { source: string; quote: string }[] };
+
+const NUMBER = /\b\d+(?:\.\d+)?%?/g;
+const norm = (s: string) => normalise(s.replace(/[–—]/g, "-")).replace(/(\d),(?=\d{3}\b)/g, "$1");
+
+export function verifyCitations(sentences: CitedSentence[], sources: Record<string, string>) {
+  return sentences.map(({ text, citations }, sentence) => {
+    if (citations.length === 0) return { sentence, supported: false, problems: ["no citation"] };
+    const problems: string[] = [];
+    const found: string[] = [];
+    for (const { source, quote } of citations) {
+      const doc = Object.hasOwn(sources, source) ? sources[source] : undefined;
+      if (doc === undefined) problems.push(`missing source "${source}"`);
+      else if (!norm(doc).includes(norm(quote))) problems.push(`quote not in "${source}"`);
+      else found.push(norm(quote));
+    }
+    const covered = new Set(found.flatMap((q) => q.match(NUMBER) ?? []));
+    const missing = [...new Set(norm(text).match(NUMBER) ?? [])].filter((n) => !covered.has(n));
+    for (const n of missing) problems.push(`number ${n} is in no quote`);
+    return { sentence, supported: found.length > 0 && missing.length === 0, problems };
+  });
+}
