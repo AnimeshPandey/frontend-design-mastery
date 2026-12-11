@@ -4811,5 +4811,77 @@
       "main thread",
       "low-end phone"
     ]
+  },
+  {
+    "concept": "AG-UI event families",
+    "chapter": "88",
+    "also": [
+      "87"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "event type",
+      "run_started"
+    ]
+  },
+  {
+    "concept": "run lifecycle and outcomes",
+    "chapter": "88",
+    "also": [
+      "44"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "run_finished",
+      "truncated",
+      "interrupt"
+    ]
+  },
+  {
+    "concept": "open, content, close streaming",
+    "chapter": "88",
+    "also": [
+      "87"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "open",
+      "close",
+      "interleave"
+    ]
+  },
+  {
+    "concept": "chunk expansion",
+    "chapter": "88",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "text_message_chunk",
+      "expand"
+    ]
+  },
+  {
+    "concept": "unknown versus malformed events",
+    "chapter": "88",
+    "also": [
+      "49"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "unknown",
+      "malformed"
+    ]
+  },
+  {
+    "concept": "restating history with snapshots",
+    "chapter": "88",
+    "also": [
+      "28"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "messages_snapshot",
+      "last-event-id"
+    ]
   }
 ]
