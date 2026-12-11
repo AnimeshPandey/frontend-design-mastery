@@ -10,6 +10,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **adaptive bitrate (ABR)** — Choosing the next video segment's quality from measured throughput, buffer level or both. Throughput rules react fast but oscillate; buffer rules are steadier but slow to start, so players add hysteresis before switching. ([60](60-adaptive-bitrate-and-media-pipeline/))
 - **affected-only build** — Building and testing only the packages a change can reach through the dependency graph. It turns a 60-package rebuild into a handful, and a cache keyed on inputs cuts it further. ([65](65-monorepo-and-build-caching/))
 - **AG-UI** — An open event protocol between an agent and a user-facing app: runs, steps, text messages, tool calls, state, activity, reasoning and subagents as a stream of typed events, usually over SSE. A client that loses the stream starts a new run and receives a messages and state snapshot instead of replaying old events. ([88](88-ag-ui-event-protocol/), [89](89-tool-calls-and-human-in-the-loop/), [91](91-shared-agent-state/), [94](94-agent-observability-and-cost/))
+- **Apache Arrow** — A columnar format for tables: each column is one contiguous buffer, so a chart or query engine can read results without building an object per row. In the chapter model a million rows decoded in 22 ms as Arrow against 350 ms as JSON, in a tenth of the memory. ([102](102-dashboard-query-orchestration/))
 - **aria-activedescendant** — An attribute on the focused element that names the id of the option the user is on. Focus stays in the input or listbox while screen readers announce the active option, which is how comboboxes keep typing and arrowing in one place. ([14](14-selection-and-focus/), [13](13-typeahead/))
 - **at-least-once delivery** — A delivery guarantee where a message may arrive more than once but is never lost. Reconnects and retries produce duplicates, so the UI must apply events idempotently, usually by remembering event ids. ([28](28-realtime-transport/), [33](33-offline-sync-conflicts/))
 
@@ -19,12 +20,14 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **backend-for-frontend (BFF)** — A small server owned by the front-end team that shapes API data for one client and can hold its tokens. It cuts round trips and payload size and keeps secrets out of the browser, at the cost of another service to run. ([47](47-api-styles-and-bff/), [73](73-oauth-oidc-pkce-for-spas/))
 - **barge-in** — Letting the user interrupt a voice agent by speaking. The client has to tell real speech from echo, coughs and backchannels, then stop playback, cancel the response and truncate the agent's history to the audio that was actually played. ([95](95-voice-and-realtime-agents/))
 - **barrel file** — An `index.ts` that re-exports a package's modules. Importing one symbol through it can pull in every module unless the package declares `sideEffects: false` and the bundler can prove the rest unused. ([64](64-module-graph-and-tree-shaking/))
+- **barycenter heuristic** — A way to reduce edge crossings in a layered graph drawing: sweep through the layers, ordering each node by the average position of its neighbours in the layer before. It is fast and good enough for editors; finding the fewest crossings exactly is NP-hard. ([103](103-node-graph-editors-and-workflow-builders/))
 - **burn rate** — How fast an error budget is being spent compared with the rate that would use exactly the budget over the SLO window. A burn rate of 14.4 over an hour spends 2% of a 30-day budget, which is a common paging threshold. ([56](56-slos-and-error-budgets/))
 
 ## C
 
 - **cache key normalisation** — Reducing a request to only the parts that change the response before caching it, for example dropping tracking parameters and sorting the rest. It raises the CDN hit rate; including a header that does not matter, such as `Vary: Cookie`, does the opposite. ([81](81-cdn-and-edge-architecture/), [06](06-http-cache-headers/))
 - **cache validation** — Asking the server whether a stored response is still current with `If-None-Match` or `If-Modified-Since`. A `304 Not Modified` answer costs a round trip but no body. ([06](06-http-cache-headers/))
+- **capability negotiation** — A client telling the server which features or field types it understands, so the server can send a fallback for the rest. It lets metadata change faster than clients update, without breaking screens or wiping data in old clients. ([98](98-metadata-driven-applications/), [93](93-agent-protocol-landscape/))
 - **cascade layers** — CSS `@layer` blocks that set precedence between groups of rules regardless of specificity or load order. Putting a component library in an earlier layer lets application overrides win without `!important`. ([70](70-css-architecture-at-scale/))
 - **circuit breaker** — A client-side switch that stops calling a failing dependency after repeated errors and tries again after a cool-down. It protects the dependency from retry storms and returns a fallback to the user quickly. ([53](53-client-resilience-patterns/))
 - **CLS (Cumulative Layout Shift)** — A Core Web Vital that scores how much visible content moves unexpectedly. Each shift scores the share of the viewport that moved times the distance it moved; reserving space for images, ads and late content keeps it low. ([20](20-web-vitals/), [18](18-images-and-cls/))
@@ -34,10 +37,13 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **command pattern** — Representing each edit as an object that can apply itself and produce its inverse. An undo stack of commands makes undo and redo exact and lets small edits merge into one step. ([15](15-undo-redo/))
 - **compatibility window** — How long old and new versions of the front end and API must keep working together during and after a deploy. It should last at least as long as the longest user session, or old tabs break. ([49](49-deployment-skew-and-versioning/))
 - **compound components** — A component API built from cooperating parts, such as `Card.Header` and `Card.Body`, instead of one component with many optional props. It replaces a combinatorial set of props with composition. ([68](68-component-api-design/))
+- **consistency token** — An opaque value returned by a write that later reads carry, so a replica answers only once it has caught up with that write. Permission services use it so that someone who just lost access never sees content added after the revocation. ([96](96-authorization-in-the-ui/))
+- **context isolation** — An Electron setting that runs the preload script and the page in separate JavaScript worlds, so page scripts reach Node.js and Electron only through functions exposed with `contextBridge`. It helps only if those functions are narrow and their handlers validate arguments. ([104](104-desktop-shells-and-long-lived-clients/))
 - **Conway's law** — The observation that a system's structure mirrors the communication structure of the organisation that builds it. Teams split by layer produce layer-shaped code; teams split by product area produce modules by product area. ([86](86-team-topology-and-ownership/))
 - **cost of delay** — The value lost for each week an initiative is not done, used to rank work. Dividing it by size gives weighted shortest job first, which lets debt and features compete on one scale. ([85](85-tech-debt-and-roi/))
 - **CRDT (conflict-free replicated data type)** — A data structure whose replicas can apply the same edits in any order and still converge to the same state. Sequence CRDTs give each character a stable id so concurrent inserts never collide. ([57](57-crdt-and-ot-basics/))
 - **critical rendering path** — The work between receiving HTML and the first paint: parsing, building the CSSOM, running blocking scripts and laying out. Shortening it means fewer, smaller blocking resources and sooner discovery of the ones that matter. ([03](03-critical-rendering-path/))
+- **cross-filtering** — Clicking a value in one chart to filter every other widget on a dashboard. The clicked widget keeps all its values and highlights the selection, and each click refreshes the others, so fast dashboards answer it from a local extract or a server cache. ([102](102-dashboard-query-orchestration/))
 - **cross-origin isolation** — A page state, enabled by COOP `same-origin` plus a COEP of `require-corp` or `credentialless`, in which no other origin shares its process. It is required for `SharedArrayBuffer` and precise timers, and every embed must opt in. ([77](77-cross-origin-isolation/))
 - **CSP (Content Security Policy)** — A response header that tells the browser which scripts, styles and connections a page may use. A strict policy with nonces or hashes blocks injected inline scripts even when an XSS bug exists. ([24](24-csp-and-trusted-types/), [22](22-xss-safe-html/))
 - **cursor pagination** — Fetching the next page with an opaque cursor the server returned, instead of a page number. It stays correct when items are inserted while the user scrolls. ([12](12-infinite-scroll/))
@@ -52,6 +58,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## E
 
+- **entitlements** — The features and limits a tenant's plan, trials and overrides give it. Fetched from the server and refreshed when the plan changes, they replace plan matrices bundled into the client, which drift from billing. ([97](97-multi-tenant-saas-frontends/))
 - **entity store** — A cache that keeps each entity once, keyed by id, while lists hold only ids. Updating the entity updates every view that shows it. ([09](09-normalized-cache/))
 - **error budget** — The amount of unreliability an SLO allows over its window, such as 0.1% of requests in 30 days. While budget remains, teams ship; when it runs out, reliability work comes first. ([56](56-slos-and-error-budgets/))
 - **error fingerprinting** — Grouping error reports by a stable signature such as the normalised stack, instead of by message text. It turns thousands of reports with varying messages into the few real causes. ([52](52-frontend-observability/))
@@ -79,6 +86,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 ## I
 
 - **idempotency key** — A unique id sent with a write so the server can recognise and drop a duplicate. It makes retries and offline replays safe. ([08](08-abort-races-and-stale/), [33](33-offline-sync-conflicts/), [53](53-client-resilience-patterns/))
+- **incremental recalculation** — Recomputing only the formulas downstream of a change, in an order where each comes after its inputs. Evaluating the same cells in the order they were found computes some from stale inputs, and volatile functions defeat it by recalculating after every edit. ([101](101-formula-engines-and-incremental-recalculation/))
 - **indirect prompt injection** — Instructions hidden in content an agent reads, such as a web page or a document, that try to make it act for the attacker. The frontend defends at its sinks: which images load, which links open, and which tool arguments may come from untrusted text. ([92](92-agent-ui-security-and-evals/))
 - **INP (Interaction to Next Paint)** — A Core Web Vital measuring the delay from a user interaction to the next frame, reported near the worst interactions of a visit. Long tasks that overlap input are the usual cause of poor INP. ([20](20-web-vitals/), [05](05-long-tasks-and-yield/))
 - **intersection observer** — A browser API that reports when an element enters or leaves the viewport or a container. It drives infinite scroll and lazy loading without scroll listeners. ([12](12-infinite-scroll/), [11](11-virtualized-list/))
@@ -127,6 +135,8 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## R
 
+- **rebasing (pending edits)** — Reapplying a client's unconfirmed operations on top of the newest server state whenever the server sends changes. People see their own edits at once and never see them vanish, while the server stays authoritative. ([99](99-sync-engines-and-client-databases/))
+- **relationship-based access control (ReBAC)** — Permissions computed from relationships between users, groups and objects, such as being an editor of a folder that contains a document. It expresses sharing and nesting that role tables cannot, and Google's Zanzibar showed how to answer such checks at scale. ([96](96-authorization-in-the-ui/))
 - **render-blocking** — A resource the browser must finish before it paints, such as a stylesheet in the head or a synchronous script. Fewer and smaller blocking resources mean an earlier first paint. ([03](03-critical-rendering-path/))
 - **request collapsing** — Merging simultaneous requests for the same resource into one upstream request. CDNs do it at the edge, and query caches do it in the browser with in-flight deduplication. ([81](81-cdn-and-edge-architecture/), [46](46-query-cache-and-invalidation/))
 - **request waterfall** — A chain of requests where each starts only after the previous finishes. Starting independent requests together and expressing real dependencies as a graph cuts total time to the longest path. ([07](07-request-waterfalls/))
@@ -149,6 +159,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **structured clone** — The algorithm that copies data between workers, windows and storage. It handles most built-in types but not functions or DOM nodes, and its cost grows with the data. ([27](27-web-workers/))
 - **subresource integrity (SRI)** — An `integrity` attribute with a hash of the expected file on a script or stylesheet. The browser refuses a file that does not match, so a compromised CDN cannot run altered code. ([74](74-supply-chain-and-third-party-scripts/))
 - **surrogate key** — A tag a CDN stores with cached objects so a purge can remove exactly the objects that depend on one piece of content. It avoids purging the whole cache after an edit. ([81](81-cdn-and-edge-architecture/))
+- **sync engine** — A client layer that keeps a local database in step with the server through a change log, sends edits as operations and renders every view from local data. Views open instantly and work offline, and the client becomes part of a distributed system. ([99](99-sync-engines-and-client-databases/))
 
 ## T
 
@@ -166,6 +177,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## W
 
+- **Web Locks** — A browser API that grants a named lock to one context at a time across an origin's tabs and workers, queueing other requests. The tab holding it can act as the leader for the others, and `steal` takes it from a frozen holder. ([100](100-cross-tab-coordination/))
 - **Web Worker** — A background thread for JavaScript with no DOM access. Heavy computation moves off the main thread, at the cost of copying or transferring data through messages. ([27](27-web-workers/), [05](05-long-tasks-and-yield/))
 - **WebSocket** — A bidirectional, long-lived connection between browser and server. It needs its own reconnect, backoff and replay logic, which SSE provides built in for one-way streams. ([28](28-realtime-transport/))
 - **weighted decision matrix** — Scoring options against weighted criteria and summing. Its real value is showing how much a weight must change before the winner changes. ([84](84-decision-frameworks-and-adrs/))

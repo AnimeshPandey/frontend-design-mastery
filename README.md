@@ -39,16 +39,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # unit and property tests across 95 chapters + designs
+npm test                    # unit and property tests across 104 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs on Chromium, Firefox and WebKit (soft CI): `npm run labs`, see [labs/README.md](labs/README.md)
 
-## Chapters (v2.1 — 95)
+## Chapters (v2.2 — 104)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Part 19 (84–86) covers architecture leadership: decision frameworks and ADRs, tech debt and its return, and team topology and ownership, with a complete [architecture kit](architecture-kit/) of templates, checklists and seven worked ADRs. Part 20 (87–95) covers agentic AI interfaces: streaming model output, the AG-UI event protocol, tool calls and approvals, generative UI, state shared with an agent, prompt injection and evals, the wider protocol landscape (MCP, MCP Apps, A2A, A2UI), observability and cost, and voice; each chapter teaches the general pattern, then maps it onto AG-UI 1.0's event names and rules. Every chapter carries a `Level` line (L3–L6), the chapters it builds on, and a **Model limits** line saying what its model leaves out.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Part 19 (84–86) covers architecture leadership: decision frameworks and ADRs, tech debt and its return, and team topology and ownership, with a complete [architecture kit](architecture-kit/) of templates, checklists and nine worked ADRs. Part 20 (87–95) covers agentic AI interfaces: streaming model output, the AG-UI event protocol, tool calls and approvals, generative UI, state shared with an agent, prompt injection and evals, the wider protocol landscape (MCP, MCP Apps, A2A, A2UI), observability and cost, and voice; each chapter teaches the general pattern, then maps it onto AG-UI 1.0's event names and rules. Part 21 (96–104) covers enterprise application architecture: permissions decided by relationships, front ends shared by many tenants, screens defined by metadata, sync engines with a local database, coordination across tabs, formula engines, dashboard query planning, node graph editors and desktop shells for clients that run for weeks. Every chapter carries a `Level` line (L3–L6), the chapters it builds on, and a **Model limits** line saying what its model leaves out.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -147,6 +147,15 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 93 | [93 · Agent Protocol Landscape](93-agent-protocol-landscape/) | assuming the newest version fails silently for 576 of 1,000 pairs; checking only the origin lets 261 bad iframe messages through, source and contract checks 0. |
 | 94 | [94 · Agent Observability and Cost](94-agent-observability-and-cost/) | adding provider token counts as reported overstates cost by 15.7%; reserving each call's worst case leaves 0 users over budget against 83. |
 | 95 | [95 · Voice and Realtime Agents](95-voice-and-realtime-agents/) | playing on arrival glitches 64.8 times a minute, an adaptive buffer 4.7 at 132 ms; ducking then stopping handles all 316 interruptions with 0 false stops. |
+| 96 | [96 · Authorization in the UI](96-authorization-in-the-ui/) | bundled roles guess 80.2 of 200 buttons wrong per screen; one batched check takes 86 ms against 2789 ms, and a consistency token leaks 0 of 400 revocations against 37 on any replica. |
+| 97 | [97 · Multi-Tenant SaaS Front Ends](97-multi-tenant-saas-frontends/) | cache keys without the tenant show another tenant's rows in 9231 of 28062 renders; the tenant in the URL and every key shows none, and a theme inlined at the edge removes 1467 ms of the default brand. |
+| 98 | [98 · Metadata-Driven Applications](98-metadata-driven-applications/) | failing on an unknown field type breaks 389 of 2000 screens and skipping it wipes 1367 values; negotiating capabilities breaks none, and a dependency graph evaluates 4.7 rules a keystroke instead of 1207. |
+| 99 | [99 · Sync Engines and Client Databases](99-sync-engines-and-client-databases/) | downloading the whole workspace first shows the first screen after 8.1 s, the first view first 0.17 s; rebasing pending edits makes none vanish, against 311 renders when rows are replaced. |
+| 100 | [100 · Many Tabs, One User](100-cross-tab-coordination/) | 8 uncoordinated tabs open 8 streams and sign the person out 1291 times in 30 days; a leader tab uses 1 and refreshing under a lock never signs out; stealing a frozen leader's lock recovers in 6.3 s instead of 27.9 min. |
+| 101 | [101 · Formula Engines and Incremental Recalculation](101-formula-engines-and-incremental-recalculation/) | recalculating all 80000 formulas costs 400 ms per edit; dirty cells in topological order evaluate 1690 on average, and in the order found leave 1179.6 cells wrong; a calculation worker keeps input free. |
+| 102 | [102 · Dashboard Query Orchestration](102-dashboard-query-orchestration/) | merging queries cuts 24 requests to 17 and visible widgets first brings them to 1.52 s from 2.91 s; a million rows decode in 22 ms as Arrow against 350 ms as JSON. |
+| 103 | [103 · Node Graph Editors and Workflow Builders](103-node-graph-editors-and-workflow-builders/) | re-rendering every node costs 118.2 ms a drag frame, memoized nodes 4.63 ms and visible-only 0.21 ms; checks when connecting catch 1493 of 1567 mistakes; auto-layout after each change moves other nodes in 62.0 of 80 edits. |
+| 104 | [104 · Desktop Shells and Long-Lived Clients](104-desktop-shells-and-long-lived-clients/) | exposing ipcRenderer lets an injected script reach 200 of 200 goals, validated narrow handlers 0; installing on restart leaves clients 12 releases behind, and blocking versions over 2 behind cuts the support window to 3. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -159,7 +168,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 24 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (380 MCQs; `npm run quiz -- --level L5` for one difficulty level). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (760), or import [the Anki file](flashcards/frontend-design-mastery.anki.txt) with File → Import (Anki 2.1.54 or later; tags by chapter, level and difficulty). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 27 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (416 MCQs; `npm run quiz -- --level L5` for one difficulty level). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (832), or import [the Anki file](flashcards/frontend-design-mastery.anki.txt) with File → Import (Anki 2.1.54 or later; tags by chapter, level and difficulty). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -190,6 +199,10 @@ All 24 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Design an AI copilot or chat assistant | 87, 88, 89, 90, 91, 92 |
 | Run, debug or cost a fleet of agents | 93, 94, 88, 52 |
 | Design a voice assistant | 95, 28, 60, 27 |
+| Design an enterprise SaaS app with permissions, tenants and custom fields | 96, 97, 98, 50 |
+| Make a large web app feel instant and work offline | 99, 100, 33, 46 |
+| Design a spreadsheet, dashboard or workflow builder | 101, 102, 103, 38, 61 |
+| Ship a web app as a desktop app | 104, 36, 49, 71 |
 
 ## How to study
 
