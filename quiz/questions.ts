@@ -223,4 +223,8 @@ export const QUESTIONS: Q[] = [
   ["54", "Why does retrying a failing test once still catch deterministic bugs?", ["Retries run on a different machine","A real bug fails every attempt, so the retry fails too","Retries use more assertions","Retries skip flaky tests"], 1, "Only noise passes on the second attempt."],
   ["54", "What is the cost of quarantining a flaky test?", ["Slower builds","More flaky tests","A real bug in that test no longer blocks merges","Tests run twice"], 2, "Quarantine needs an owner and an expiry."],
   ["54", "In the chapter 54 demo, how far over a perfect split is the slowest worker with round-robin sharding?", ["0%","12.1%","4/3","51.4%"], 3, "The least-loaded rule gets 12.1%."],
+  ["55", "Why is a single benchmark run a poor regression check?", ["Run-to-run noise is larger than the regressions you want to catch","Benchmarks cannot be repeated","CI cannot run benchmarks","Single runs are always slower"], 0, "It alarms on unchanged builds."],
+  ["55", "Why prefer the median and MAD over mean and standard deviation for benchmarks?", ["They are faster to compute","One outlier barely moves them","They require fewer runs","They always detect regressions"], 1, "Outliers from GC or busy machines drag the mean."],
+  ["55", "Which method finds a small regression that persists across many nightly runs?", ["A single-run threshold","Removing outliers","Change-point detection such as CUSUM","A larger bundle budget"], 2, "It accumulates small persistent shifts."],
+  ["55", "In the chapter 55 demo, what does the median-of-15 MAD detector achieve on a 5% regression?", ["25.0% caught","100% caught, 0 false alarms","41.4% caught, 25.0% false alarms","82.4% caught at 4.1% false alarms"], 3, "More runs buy back detection."],
 ];
