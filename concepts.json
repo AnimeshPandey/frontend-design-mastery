@@ -6036,5 +6036,77 @@
       "reloading while idle",
       "discard"
     ]
+  },
+  {
+    "concept": "prompt caching",
+    "chapter": "105",
+    "also": [
+      "06"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "prompt caching",
+      "prefix"
+    ]
+  },
+  {
+    "concept": "cache breakpoint",
+    "chapter": "105",
+    "also": [
+      "94"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "cache breakpoint",
+      "lookback"
+    ]
+  },
+  {
+    "concept": "stable prefix",
+    "chapter": "105",
+    "also": [
+      "06"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "stable prefix",
+      "time to first token"
+    ]
+  },
+  {
+    "concept": "token budget",
+    "chapter": "105",
+    "also": [
+      "91"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "token budget",
+      "summaries"
+    ]
+  },
+  {
+    "concept": "context rot",
+    "chapter": "105",
+    "also": [
+      "92"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "context rot",
+      "lost in the middle"
+    ]
+  },
+  {
+    "concept": "tool result clearing",
+    "chapter": "105",
+    "also": [
+      "94"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "tool result clearing",
+      "compaction"
+    ]
   }
 ]
