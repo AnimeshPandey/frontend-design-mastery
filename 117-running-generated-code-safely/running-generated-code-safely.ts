@@ -101,3 +101,67 @@ export function access(as: App[], x: Access) {
   }
   return { exposed, unwanted, blocked, prompts: prompts / as.length };
 }
+
+const TOKENS = new Set([
+  "allow-downloads",
+  "allow-forms",
+  "allow-modals",
+  "allow-orientation-lock",
+  "allow-pointer-lock",
+  "allow-popups",
+  "allow-popups-to-escape-sandbox",
+  "allow-presentation",
+  "allow-same-origin",
+  "allow-scripts",
+  "allow-storage-access-by-user-activation",
+  "allow-top-navigation",
+  "allow-top-navigation-by-user-activation",
+  "allow-top-navigation-to-custom-protocols",
+]);
+
+// ponytail: last two host labels; real code uses the Public Suffix List.
+const domain = (url: string) => new URL(url).hostname.split(".").slice(-2).join(".");
+
+export function checkFrame(f: { appOrigin: string; frameSrc: string; sandbox?: string; csp: string }) {
+  const problems: string[] = [];
+  const tokens = f.sandbox === undefined ? [] : f.sandbox.trim().split(/\s+/).filter(Boolean).map((t) => t.toLowerCase());
+  if (f.sandbox === undefined) problems.push("no sandbox");
+  if (tokens.includes("allow-scripts") && tokens.includes("allow-same-origin")) problems.push("scripts and same origin together");
+  if (domain(f.frameSrc) === domain(f.appOrigin)) problems.push("shares the app's domain");
+  if (tokens.some((t) => t.startsWith("allow-top-navigation"))) problems.push("can navigate the app's page");
+  if (tokens.includes("allow-popups-to-escape-sandbox")) problems.push("popups escape the sandbox");
+  for (const t of tokens) if (!TOKENS.has(t)) problems.push(`unknown sandbox token: ${t}`);
+  const directives = new Map<string, string[]>();
+  for (const part of f.csp.split(";")) {
+    const [name, ...values] = part.trim().split(/\s+/);
+    if (name && !directives.has(name.toLowerCase())) directives.set(name.toLowerCase(), values);
+  }
+  const connect = directives.get("connect-src") ?? directives.get("default-src");
+  if (!connect || connect.length !== 1 || connect[0] !== "'none'") problems.push("network not blocked");
+  return problems;
+}
+
+type Method = { write?: boolean; run: (args: never) => unknown };
+
+export function createBridge(opts: { frame: object; maxPerMinute: number; confirm: (method: string, args: unknown) => boolean; methods: Record<string, Method> }) {
+  const calls: number[] = [];
+  return {
+    receive(event: { source: unknown; origin: string; data: unknown }, now: number) {
+      if (event.source !== opts.frame || event.origin !== "null") return null;
+      const d = event.data as { id?: unknown; method?: unknown; args?: unknown } | null;
+      if (typeof d !== "object" || d === null || typeof d.id !== "string" || typeof d.method !== "string") return { id: null, ok: false, error: "bad request" };
+      const id = d.id;
+      if (!Object.hasOwn(opts.methods, d.method)) return { id, ok: false, error: "unknown method" };
+      while (calls.length > 0 && calls[0]! <= now - 60) calls.shift();
+      if (calls.length >= opts.maxPerMinute) return { id, ok: false, error: "rate limited" };
+      calls.push(now);
+      const m = opts.methods[d.method]!;
+      if (m.write && !opts.confirm(d.method, d.args)) return { id, ok: false, error: "declined" };
+      try {
+        return { id, ok: true, result: m.run(d.args as never) };
+      } catch (e) {
+        return { id, ok: false, error: e instanceof Error ? e.message : String(e) };
+      }
+    },
+  };
+}
