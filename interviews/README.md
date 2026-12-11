@@ -62,6 +62,9 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 22 | [Design sign-in and session handling across SPA and SSR](22-auth-and-session.md) | 23, 26, 72, 73, 75 |
 | 23 | [Design an AI copilot panel inside a product](23-ai-copilot-panel.md) | 87, 88, 89, 90, 91, 92 |
 | 24 | [Design a console for operating many AI agents](24-multi-agent-console.md) | 88, 91, 92, 93, 94 |
+| 25 | [Design an issue tracker that feels instant](25-instant-issue-tracker.md) | 96, 97, 98, 99, 100 |
+| 26 | [Design a self-serve analytics dashboard builder](26-dashboard-builder.md) | 61, 96, 97, 101, 102 |
+| 27 | [Design a visual workflow and agent builder](27-workflow-agent-builder.md) | 88, 89, 92, 98, 103 |
 
 ## Red-flag bank
 

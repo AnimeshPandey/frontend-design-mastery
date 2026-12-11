@@ -1,4 +1,4 @@
-# Study plan (16 weeks, four tracks)
+# Study plan (17 weeks, five tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
@@ -6,8 +6,9 @@
 | **Architect** | L4–L5 | 9–12 | 42–71 (Parts 13–16) | 12–17, 20 | run a 45-minute mock at the Staff bar in [LEVELS.md](interviews/LEVELS.md) |
 | **Staff** | L5–L6 | 13–15 | 72–86 (Parts 17–19) plus the [architecture kit](architecture-kit/) | 18, 19, 21, 22 | write an ADR that passes the chapter 84 lint and defend it in a review |
 | **Agentic** | L4–L6 | 16 | 87–95 (Part 20) plus [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) | 23, 24 | run mock 23 at the Staff bar and explain, with demo numbers, why ADR 0007 chose AG-UI |
+| **Enterprise** | L5–L6 | 17 | 96–104 (Part 21) plus [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) | 25, 26, 27 | run mock 25 at the Staff bar and defend ADR 0008's sync engine with demo numbers |
 
-Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, and the Enterprise track needs Foundations and Architect. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
@@ -175,6 +176,21 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 109 | [95 voice-and-realtime-agents](95-voice-and-realtime-agents/) |
 | 110 | [Mock 23](interviews/23-ai-copilot-panel.md) and [mock 24](interviews/24-multi-agent-console.md), then read [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) |
 
+## Week 17 — Enterprise application architecture (Part 21)
+
+| Day | Unit |
+|-----|------|
+| 111 | [96 authorization-in-the-ui](96-authorization-in-the-ui/) |
+| 112 | [97 multi-tenant-saas-frontends](97-multi-tenant-saas-frontends/) |
+| 113 | [98 metadata-driven-applications](98-metadata-driven-applications/) |
+| 114 | [99 sync-engines-and-client-databases](99-sync-engines-and-client-databases/), then its [lab](labs/README.md) |
+| 115 | [100 cross-tab-coordination](100-cross-tab-coordination/), then its [lab](labs/README.md) |
+| 116 | [101 formula-engines-and-incremental-recalculation](101-formula-engines-and-incremental-recalculation/) |
+| 117 | [102 dashboard-query-orchestration](102-dashboard-query-orchestration/) |
+| 118 | [103 node-graph-editors-and-workflow-builders](103-node-graph-editors-and-workflow-builders/) |
+| 119 | [104 desktop-shells-and-long-lived-clients](104-desktop-shells-and-long-lived-clients/) |
+| 120 | [Mock 25](interviews/25-instant-issue-tracker.md), [mock 26](interviews/26-dashboard-builder.md) or [mock 27](interviews/27-workflow-agent-builder.md), then read [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -189,5 +205,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Advanced rendering and delivery:** 78–83, then 03, 06, 17, 20, 26
 - **Architecture leadership:** 84–86, then the [architecture kit](architecture-kit/), 65, 66, 67
 - **Agentic AI and AG-UI:** 87–95, then 02, 05, 22, 28, 36, 44, and mocks 23–24
+- **Enterprise applications:** 96–104, then 33, 42, 46, 49, 71, and mocks 25–27
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.2.0
+
+Enterprise application architecture: 104 chapters in 21 parts, 27 mocks, 416 quiz questions and 832 flashcards.
+
+- Part 21, enterprise application architecture: 96 authorization in the UI, 97 multi-tenant SaaS front ends, 98 metadata-driven applications, 99 sync engines and client databases, 100 coordination across tabs, 101 formula engines and incremental recalculation, 102 dashboard query orchestration, 103 node graph editors and workflow builders, 104 desktop shells and long-lived clients. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions, and links production sources that were checked to load.
+- Mocks 25 (an issue tracker that feels instant), 26 (a self-serve analytics dashboard builder) and 27 (a visual workflow and agent builder), with Senior, Staff and Principal expectations.
+- Labs: chapter 99 checks IndexedDB transaction order and atomicity; chapter 100 checks Web Locks queueing, `steal` and release when a tab closes, and BroadcastChannel delivery. Both run on Chromium, Firefox and WebKit.
+- Worked ADRs 0008 (a sync engine and local database instead of a query cache) and 0009 (a relationship-based permission service with consistency tokens instead of role checks in the client). Both pass the chapter 84 ADR linter.
+- The chapter tools accept three-digit chapter numbers and parts up to 29.
+- `concepts.json` gains an "Enterprise application architecture" category; 543 concepts in all. Twelve glossary entries: relationship-based access control, consistency tokens, entitlements, capability negotiation, sync engines, rebasing, Web Locks, incremental recalculation, Apache Arrow, cross-filtering, the barycenter heuristic and context isolation.
+- Study plan week 17, an Enterprise track and an enterprise applications short track.
+
 ## v2.1.0
 
 Agentic AI interfaces: 95 chapters in 20 parts, 24 mocks, 380 quiz questions and 760 flashcards.
