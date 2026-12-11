@@ -68,6 +68,20 @@ Announce new messages through a polite live region without interrupting typing, 
 
 Show a connection banner rather than silent failure, mark messages as failed with a retry action, and keep the outbox in persistent storage. Track send latency, delivery success, reconnect rate, gap-fill volume and message render time in large rooms.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Sends messages optimistically with a client id, reconciles server acks and keeps order with server sequence numbers.
+- **Senior:** Virtualizes long histories, keeps the scroll anchored when older messages load and announces new ones politely.
+- **Senior:** Reconnects with backoff and resumes from the last sequence without duplicates.
+- **Staff:** Defines the message and presence protocol so web and native clients share it.
+- **Staff:** Plans the offline outbox and conflict rules for edits and deletes.
+- **Staff:** Measures send-to-deliver latency and reconnect storms, and plans capacity for them.
+- **Principal:** Weighs WebSocket, server-sent events and a hosted realtime service by cost and lock-in.
+- **Principal:** Decides on end-to-end encryption and what it removes, such as server search.
+- **Principal:** Sets retention and moderation policy together with legal, since it shapes the data model.
+
 ## Red flags
 
 - Using timestamps as the only ordering key

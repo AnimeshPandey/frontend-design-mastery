@@ -67,6 +67,20 @@ Expose progress with a labelled progress element and announce completion and err
 
 Persist the upload id so a reload resumes from the stored chunks, retry failed chunks with backoff but never after a cancel, and adapt chunk concurrency to the connection. Track bytes per second, chunk retry rate, resume success rate and INP during uploads.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Uploads in chunks with resume, limits concurrency and reports progress per file.
+- **Senior:** Hashes in a worker so the page stays responsive, and validates type and size before upload.
+- **Senior:** Handles cancel, retry and network loss without orphaned uploads.
+- **Staff:** Uses signed direct-to-storage uploads so application servers never carry file bytes.
+- **Staff:** Defines the upload session API (create, append, complete) that every product uses.
+- **Staff:** Tracks completion rate and time per megabyte by network type, with alerts.
+- **Principal:** Decides storage, retention and scanning policy across products, with cost per terabyte.
+- **Principal:** Weighs a managed upload service against building one, including support for very large files.
+- **Principal:** Sets limits per plan and records why, because limits shape product pricing.
+
 ## Red flags
 
 - Reading the whole file into memory

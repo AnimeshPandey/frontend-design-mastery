@@ -67,6 +67,20 @@ Give every image meaningful alt text, make the variant pickers a labelled radio 
 
 Watch hydration cost on mid-tier phones, because SSR trades TTFB and CPU for faster first paint. Reserve space for late content such as reviews and recommendations to keep CLS at 0, and defer third-party scripts. Track LCP, CLS, INP and TTFB per template, plus conversion by device.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Server-renders the critical content, gives the hero image high priority and reserves space for late content.
+- **Senior:** Keeps randomness and time out of server HTML to avoid hydration mismatches.
+- **Senior:** Fetches personalised price and stock after hydration and in parallel, not in a waterfall.
+- **Staff:** Splits the page into islands owned by different teams, each with a JavaScript budget.
+- **Staff:** Designs caching layers (CDN HTML, edge data, client cache) with clear invalidation owners.
+- **Staff:** Tracks Core Web Vitals per template and blocks releases that regress them.
+- **Principal:** Weighs SSR, static generation and edge rendering by cost per million views and freshness.
+- **Principal:** Decides who owns third-party scripts on the page and the budget each may use.
+- **Principal:** Connects page speed to conversion with data, so performance work is funded on evidence.
+
 ## Red flags
 
 - A client-only product page for a page that must rank

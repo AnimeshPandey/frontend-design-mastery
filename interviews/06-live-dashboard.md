@@ -67,6 +67,20 @@ Give every chart a text alternative and a data table view, announce threshold al
 
 Bound every array, because an unbounded series is a memory leak on a wall display that never reloads; [19 memory leaks](../19-memory-leaks/) is the pattern. Pause rendering when the tab is hidden, show a stale badge when the stream lags, and track render time per tick, dropped points and reconnects.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Throttles chart updates to the frame rate, buffers incoming points and caps memory per series.
+- **Senior:** Pauses work in hidden tabs and reconnects with a cursor after a drop.
+- **Senior:** Keeps widgets independent so one failing query shows an error card instead of a blank page.
+- **Staff:** Defines a widget contract (query, refresh interval, render) so teams add widgets without touching the shell.
+- **Staff:** Budgets server load from refresh intervals across all open dashboards, and enforces a minimum interval.
+- **Staff:** Plans observability for the dashboard itself: stale-data indicators and alerts on update lag.
+- **Principal:** Decides push versus polling per data source by freshness needed and cost at peak.
+- **Principal:** Weighs one dashboard platform against each team's own by duplication and flexibility.
+- **Principal:** Decides what accuracy is promised to users and records it, since live numbers drive decisions.
+
 ## Red flags
 
 - Re-rendering the entire dashboard on every tick

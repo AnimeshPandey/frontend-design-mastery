@@ -69,6 +69,20 @@ Use the ARIA 1.2 combobox pattern: the input keeps DOM focus, options carry ids,
 
 Measure INP on the input, request count per query, cache hit rate and the share of stale paints dropped. Rate-limit the endpoint per user to blunt scraping, show a distinct empty state and error state, treat IME composition end as the trigger, and ship a new ranker behind a feature flag with the old one as fallback.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Debounces input, aborts the previous request and ignores stale responses, and keeps an ARIA combobox with active-descendant focus.
+- **Senior:** Sizes the cost: keystrokes per second times debounce gives requests per minute, and a prefix cache makes Backspace free.
+- **Senior:** Handles empty, slow and error states without the list jumping or the input losing focus.
+- **Staff:** Turns the widget into a shared component with a stable props contract, so search, mentions and address lookup reuse it.
+- **Staff:** Defines the suggestion API's latency budget and cache headers with the backend team, and the metric that shows it is met.
+- **Staff:** Plans rollout behind a flag with click-through rate and zero-result rate as the guard metrics.
+- **Principal:** Decides whether suggestions belong in each product or in one search platform, and what that costs each team.
+- **Principal:** Weighs client ranking against server ranking by cost, privacy and how fast each can change.
+- **Principal:** Records which latency and relevance numbers would trigger a redesign, so the decision can be revisited with data.
+
 ## Red flags
 
 - Fetching on every keypress with no debounce

@@ -68,6 +68,20 @@ Use a polite live region for the unread count and announce rollbacks. Make the b
 
 Compute the badge from the store, not from a separate counter, so optimistic reads and server events cannot disagree. Fall back to polling with backoff if the stream is blocked, and never poll every second forever. Track delivery latency, coalescing ratio, rollback rate and stream reconnects.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Keeps one realtime connection, merges pushed events into a normalized list and marks read optimistically.
+- **Senior:** Announces only the unread count change politely, not every event, and makes the panel keyboard-operable.
+- **Senior:** Handles reconnect with a cursor so no event is lost or shown twice.
+- **Staff:** Defines one event schema and delivery contract that every product team publishes to.
+- **Staff:** Plans fan-out limits and batching so a burst from one team cannot flood every user.
+- **Staff:** Owns delivery metrics: time from event to badge, missed and duplicate deliveries.
+- **Principal:** Decides between in-app, push and email channels as one preference system rather than three.
+- **Principal:** Weighs a shared notification service against per-team implementations by cost and coupling.
+- **Principal:** Sets the policy for notification volume per user, because attention is the scarce resource.
+
 ## Red flags
 
 - Announcing every raw event to screen readers

@@ -66,6 +66,20 @@ The lightbox is a modal dialog: trap Tab, set `aria-modal`, make the background 
 
 Prefetch the next and previous photo, apply EXIF orientation on the server or with `image-orientation`, and watch memory during rapid swiping: [19 memory leaks](../19-memory-leaks/) shows 100 retained listeners without cleanup against 2 with it, which is the check for the lightbox's key handlers. Track LCP on album pages, CLS on open, and INP for arrow navigation.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Serves responsive images with srcset and reserved boxes, lazy-loads below the fold and never lazy-loads the first image.
+- **Senior:** Builds the lightbox as a modal dialog with a focus trap, Escape to close and focus returned to the thumbnail.
+- **Senior:** Virtualizes a grid of thousands of thumbnails and preloads the next and previous full-size images.
+- **Staff:** Puts image transforms behind a CDN contract (sizes, formats, quality) that every team uses instead of ad hoc URLs.
+- **Staff:** Tracks LCP and bytes per view by device, and budgets image weight per page template.
+- **Staff:** Ships the lightbox as a shared accessible component with tests other teams can rely on.
+- **Principal:** Weighs an image CDN service against in-house resizing by cost per million views and engineering time.
+- **Principal:** Decides on formats such as AVIF by browser support, encode cost and storage, with a date to revisit.
+- **Principal:** Sets policy for user uploads: moderation, metadata stripping and retention, owned by one team.
+
 ## Red flags
 
 - Mounting 10,000 img elements

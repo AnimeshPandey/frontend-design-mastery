@@ -68,6 +68,20 @@ Move focus to the new step's heading and announce the step change, tie each erro
 
 Persist the draft but never card fields, keep the pay button disabled while a request is pending, and offer a clear recovery path when confirm times out: look up the order by idempotency key before asking the user to retry. Track step drop-off, validation error rate, payment failure rate and time to confirm.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Validates on blur and submit, keeps step state in the URL and form draft, and never double-submits payment.
+- **Senior:** Uses an idempotency key for the order request and handles slow or failed payment without losing the cart.
+- **Senior:** Makes every step accessible: labels, error summaries, focus on the first error.
+- **Staff:** Keeps payment fields in the provider's isolated frame so the app stays out of card-data scope.
+- **Staff:** Defines step contracts so tax, shipping and payment teams can change a step independently.
+- **Staff:** Instruments drop-off per step and error rate per payment method, with alerts on spikes.
+- **Principal:** Weighs a hosted checkout against an embedded one by conversion, compliance scope and control.
+- **Principal:** Decides which steps are worth A/B testing given the revenue at risk.
+- **Principal:** Sets the policy for third-party scripts on checkout pages, because each one is a security risk.
+
 ## Red flags
 
 - A debounced Pay button
