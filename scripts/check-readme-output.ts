@@ -21,7 +21,7 @@ function normalise(text: string): string[] {
 
 function chapterDirs(): string[] {
   return readdirSync(ROOT, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && /^\d{2}-[a-z0-9-]+$/.test(d.name))
+    .filter((d) => d.isDirectory() && /^\d{2,3}-[a-z0-9-]+$/.test(d.name))
     .map((d) => d.name)
     .sort();
 }
@@ -30,7 +30,7 @@ function designDirs(): string[] {
   const designsRoot = join(ROOT, "designs");
   if (!existsSync(designsRoot)) return [];
   return readdirSync(designsRoot, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && /^\d{2}-[a-z0-9-]+$/.test(d.name))
+    .filter((d) => d.isDirectory() && /^\d{2,3}-[a-z0-9-]+$/.test(d.name))
     .map((d) => join("designs", d.name))
     .sort();
 }

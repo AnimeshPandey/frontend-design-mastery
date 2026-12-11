@@ -74,12 +74,12 @@ for (const md of files) {
 }
 
 const levels = Object.fromEntries(
-  readdirSync(ROOT).filter((d) => /^\d{2}-/.test(d)).map((d) => [d.slice(0, 2), /^> Level: (L[3-6])/m.exec(readFileSync(join(ROOT, d, "README.md"), "utf8"))?.[1] ?? "L3"]),
+  readdirSync(ROOT).filter((d) => /^\d{2,3}-/.test(d)).map((d) => [d.split("-")[0]!, /^> Level: (L[3-6])/m.exec(readFileSync(join(ROOT, d, "README.md"), "utf8"))?.[1] ?? "L3"]),
 );
 const quiz = QUESTIONS.map(([ch, prompt, options, answer, why]) => ({ ch, level: levels[ch], prompt, options, answer, why }));
 const cards = readFileSync(join(ROOT, "flashcards/frontend-design-mastery.tsv"), "utf8").trim().split(/\r?\n/).slice(1).map((l) => {
   const [q, a, f, tags] = l.split("\t");
-  return { ch: tags!.slice(2, 4), level: /level::(L\d)/.exec(tags!)?.[1], q, a, f };
+  return { ch: /^ch(\d+)/.exec(tags!)![1], level: /level::(L\d)/.exec(tags!)?.[1], q, a, f };
 });
 
 const PICKER = `<label>Level <select id="level"><option value="">All</option><option>L3</option><option>L4</option><option>L5</option><option>L6</option></select></label> <label>Chapter <input id="ch" size="3" inputmode="numeric" placeholder="any"></label> <button id="go">Shuffle</button><p id="count" aria-live="polite"></p>`;

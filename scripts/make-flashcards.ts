@@ -3,8 +3,8 @@ import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const chapters = readdirSync(root)
-  .filter((n) => /^\d{2}-/.test(n))
-  .sort();
+  .filter((n) => /^\d{2,3}-/.test(n))
+  .sort((a, b) => parseInt(a) - parseInt(b));
 
 const DIFFICULTY: Record<string, string> = { L3: "easy", L4: "medium", L5: "hard", L6: "expert" };
 const clean = (s: string) => s.replace(/\t/g, " ").trim();
@@ -26,14 +26,14 @@ for (const name of chapters) {
   const section = readme.match(/## Interview angle\n([\s\S]*?)(?:\n## |\s*$)/)?.[1] ?? "";
   const level = /^> Level: (L[3-6])/m.exec(readme)?.[1];
   if (!level) problems.push(`${name}: no "> Level:" line`);
-  const tag = `ch${name.slice(0, 2)} level::${level} difficulty::${DIFFICULTY[level ?? ""]}`;
+  const tag = `ch${name.split("-")[0]} level::${level} difficulty::${DIFFICULTY[level ?? ""]}`;
   let found = 0;
   for (const line of section.split("\n")) {
     const m = line.trim().match(/^\d+\.\s+(.*?)\s*\*Hint:\*\s*(.*?)\s*\*Follow-up:\*\s*(.*)$/);
     if (!m) continue;
     found++;
     rows.push([clean(m[1]!), clean(m[2]!), clean(m[3]!), tag].join("\t"));
-    anki.push([html(m[1]!), `${html(m[2]!)}<br><br><i>Follow-up:</i> ${html(m[3]!)}`, `fdm ${tag}`, `fdm-${name.slice(0, 2)}-${found}`].join("\t"));
+    anki.push([html(m[1]!), `${html(m[2]!)}<br><br><i>Follow-up:</i> ${html(m[3]!)}`, `fdm ${tag}`, `fdm-${name.split("-")[0]}-${found}`].join("\t"));
   }
   if (found !== 8) problems.push(`${name}: ${found} parsable items (need 8 with *Hint:* and *Follow-up:*)`);
 }

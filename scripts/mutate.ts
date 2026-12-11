@@ -28,7 +28,7 @@ const SWAPS: [RegExp, string][] = [
 ];
 
 const rng = mulberry32(seed);
-const chapters = readdirSync(ROOT).filter((d) => /^\d{2}-/.test(d)).sort();
+const chapters = readdirSync(ROOT).filter((d) => /^\d{2,3}-/.test(d)).sort((a, b) => parseInt(a) - parseInt(b));
 const picked = new Set<string>();
 while (picked.size < Math.min(sample, chapters.length)) picked.add(chapters[rng.int(0, chapters.length - 1)]!);
 const models = [...picked].sort().flatMap((d) => readdirSync(join(ROOT, d)).filter((f) => f.endsWith(".ts") && !/\.(test|spec)\.ts$/.test(f) && f !== "demo.ts").map((f) => `${d}/${f}`));

@@ -24,7 +24,7 @@ const BOILERPLATE = [
   "Re-run the demo after changing one constant",
 ];
 const MOCK_BANNED = ["PrimarySurface", "assume a concrete answer", "Say assumptions out loud"];
-const LEVEL_LINE = /^> Level: L[3-6] · Part ([1-9]|1[0-9]|20) · Builds on: (all|none|\d{2}(, \d{2})*)$/m;
+const LEVEL_LINE = /^> Level: L[3-6] · Part ([1-9]|[12][0-9]) · Builds on: (all|none|\d{2,3}(, \d{2,3})*)$/m;
 const SOLUTIONS_URL = "https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/";
 const LEVELS = ["Senior", "Staff", "Principal"];
 
@@ -93,7 +93,7 @@ function resultNumbers(dir: string): Set<string> {
 }
 
 const chapters = readdirSync(ROOT, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && /^\d{2}-[a-z0-9-]+$/.test(d.name))
+  .filter((d) => d.isDirectory() && /^\d{2,3}-[a-z0-9-]+$/.test(d.name))
   .map((d) => d.name)
   .sort();
 
@@ -179,7 +179,7 @@ const wrongUse = new Map<string, number>();
 for (const [ch, prompt, options, answer] of QUESTIONS) {
   perChapter.set(ch, (perChapter.get(ch) ?? 0) + 1);
   slots[answer] = (slots[answer] ?? 0) + 1;
-  const stem = prompt.replace(/\b\d{2}\b/g, "NN");
+  const stem = prompt.replace(/\b\d{2,3}\b/g, "NN");
   const set = stems.get(stem) ?? new Set<string>();
   set.add(ch);
   stems.set(stem, set);
@@ -188,7 +188,7 @@ for (const [ch, prompt, options, answer] of QUESTIONS) {
   });
 }
 for (const dir of chapters) {
-  const ch = dir.slice(0, 2);
+  const ch = dir.split("-")[0]!;
   const n = perChapter.get(ch) ?? 0;
   if (n !== 4) fail("quiz", ch, `${n} questions (need 4)`);
 }
@@ -218,7 +218,7 @@ for (const file of mocks) {
   if (endpoints < 2) fail("mocks", file, `${endpoints} endpoints in code format (need ≥2)`);
   let good = 0;
   for (const item of (sec.get("Deep dives") ?? "").split(/\n(?=[-*] )/)) {
-    const ref = item.match(/\.\.\/(\d{2}-[a-z0-9-]+)\//)?.[1];
+    const ref = item.match(/\.\.\/(\d{2,3}-[a-z0-9-]+)\//)?.[1];
     if (!ref || !existsSync(join(ROOT, ref, "README.md"))) continue;
     const nums = resultNumbers(ref);
     const hit = [...nums].some((n) => new RegExp(`(^|[^\\d])${n.replace(/\./g, "\\.")}($|[^\\d])`).test(item));

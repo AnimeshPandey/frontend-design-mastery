@@ -15,15 +15,15 @@ function walk(dir: string): string[] {
 
 const problems: string[] = [];
 const owners = [
-  ...readdirSync(ROOT).filter((n) => /^\d{2}-[a-z0-9-]+$/.test(n)),
+  ...readdirSync(ROOT).filter((n) => /^\d{2,3}-[a-z0-9-]+$/.test(n)),
   ...readdirSync(join(ROOT, "designs"))
-    .filter((n) => /^\d{2}-[a-z0-9-]+$/.test(n))
+    .filter((n) => /^\d{2,3}-[a-z0-9-]+$/.test(n))
     .map((n) => `designs/${n}`),
 ];
 
 for (const owner of owners) {
   const isDesign = owner.startsWith("designs/");
-  const num = (isDesign ? owner.slice(8) : owner).slice(0, 2);
+  const num = (isDesign ? owner.slice(8) : owner).split("-")[0]!;
   for (const file of walk(join(ROOT, owner))) {
     const src = readFileSync(file, "utf8");
     for (const m of src.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)) {
@@ -39,12 +39,12 @@ for (const owner of owners) {
       if (isDesign) {
         if (top === "designs") {
           if (`designs/${target[1]}` !== owner) problems.push(`${where}: design imports another design`);
-        } else if (!/^\d{2}-/.test(top) && top !== "lib") problems.push(`${where}: outside chapters and lib`);
+        } else if (!/^\d{2,3}-/.test(top) && top !== "lib") problems.push(`${where}: outside chapters and lib`);
         continue;
       }
       if (top === "designs") problems.push(`${where}: chapter imports a design`);
-      else if (/^\d{2}-/.test(top) && top !== owner) {
-        if (!(CHAPTER_EDGES[num] ?? []).includes(top.slice(0, 2))) problems.push(`${where}: chapter-to-chapter import not allowed`);
+      else if (/^\d{2,3}-/.test(top) && top !== owner) {
+        if (!(CHAPTER_EDGES[num] ?? []).includes(top.split("-")[0]!)) problems.push(`${where}: chapter-to-chapter import not allowed`);
       }
     }
   }

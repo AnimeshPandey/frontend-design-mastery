@@ -5,7 +5,7 @@ type Concept = { concept: string; chapter: string; also: string[]; category: str
 
 const ROOT = resolve(import.meta.dirname, "..");
 const concepts = JSON.parse(readFileSync(join(ROOT, "concepts.json"), "utf8")) as Concept[];
-const dirs = readdirSync(ROOT).filter((d) => /^\d{2}-[a-z0-9-]+$/.test(d));
+const dirs = readdirSync(ROOT).filter((d) => /^\d{2,3}-[a-z0-9-]+$/.test(d));
 const norm = (s: string) => s.toLowerCase().replace(/[`*]/g, "").replace(/[’‘]/g, "'");
 
 const problems: string[] = [];
@@ -26,7 +26,7 @@ for (const c of concepts) {
   if (missing.length) problems.push(`${dir}: "${c.concept}" missing ${missing.map((t) => `"${t}"`).join(", ")}`);
 }
 for (const d of dirs) {
-  if (Number(d.slice(0, 2)) >= 42 && !concepts.some((c) => d.startsWith(`${c.chapter}-`))) {
+  if (Number(d.split("-")[0]) >= 42 && !concepts.some((c) => d.startsWith(`${c.chapter}-`))) {
     problems.push(`${d}: no concepts.json rows`);
   }
 }
