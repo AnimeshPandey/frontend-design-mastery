@@ -5892,5 +5892,77 @@
       "additive",
       "roll-up"
     ]
+  },
+  {
+    "concept": "memoized nodes",
+    "chapter": "103",
+    "also": [
+      "16"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "memoized",
+      "drag frame"
+    ]
+  },
+  {
+    "concept": "viewport culling",
+    "chapter": "103",
+    "also": [
+      "59"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "onlyrendervisibleelements",
+      "visible elements"
+    ]
+  },
+  {
+    "concept": "level of detail",
+    "chapter": "103",
+    "also": [
+      "59"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "simple shapes",
+      "zoomed out"
+    ]
+  },
+  {
+    "concept": "typed ports",
+    "chapter": "103",
+    "also": [
+      "88"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "port types",
+      "sample data"
+    ]
+  },
+  {
+    "concept": "cycle checks on connect",
+    "chapter": "103",
+    "also": [
+      "16"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "cycle check",
+      "column"
+    ]
+  },
+  {
+    "concept": "layout stability",
+    "chapter": "103",
+    "also": [
+      "59"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "auto-layout",
+      "tidy up"
+    ]
   }
 ]
