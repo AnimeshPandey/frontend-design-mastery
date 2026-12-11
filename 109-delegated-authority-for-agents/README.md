@@ -140,4 +140,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - Chapter 73 (OAuth, OIDC and PKCE for SPAs) — the tokens this chapter narrows
 - Chapter 89 (tool calls and the human in the loop) — approvals from the agent's side
 - Chapter 108 (apps that agents can use) — knowing which agent is calling
-- [ADR 0010](../architecture-kit/worked-adrs/) — the decision record for exchanged, down-scoped agent tokens
+- [ADR 0010](../architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) — the decision record for exchanged, down-scoped agent tokens
