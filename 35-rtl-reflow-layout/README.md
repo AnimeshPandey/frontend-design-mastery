@@ -86,6 +86,8 @@ Logical properties such as `margin-inline-start` and `inset-inline-start` make o
 npx vitest run --config vitest.challenges.config.ts 35-rtl-reflow-layout
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/35-rtl-reflow-layout).
+
 ## Go further
 
 - Chapter 34 (ICU messages) — the locale data that drives direction

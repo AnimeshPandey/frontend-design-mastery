@@ -93,6 +93,8 @@ Pointer-driven reorder feels direct but fights touch scrolling and needs announc
 1. **`createMultiReorder`** — move a selection block.
 2. **`createAutoScrollReorder`** — edge auto-scroll model.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/16-drag-drop-reorder).
+
 ## Go further
 
 - Pointer Events MDN

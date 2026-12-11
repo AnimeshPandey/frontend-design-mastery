@@ -81,6 +81,8 @@ SSR improves first paint and crawlability but adds server cost, a TTFB dependenc
 npx vitest run --config vitest.challenges.config.ts 26-ssr-hydration
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/26-ssr-hydration).
+
 ## Go further
 
 - Chapter 03 (critical rendering path) — what the browser does with the HTML it receives

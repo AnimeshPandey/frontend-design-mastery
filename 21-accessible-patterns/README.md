@@ -99,6 +99,8 @@ A trap alone does not hide the page behind it from assistive tech, so pair it wi
 1. **`createNestedFocusTrap`** — a stack of traps, so closing the inner dialog returns focus to the outer one.
 2. **`createQueuedLiveRegion`** — an assertive message clears the queued polite ones.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/21-accessible-patterns).
+
 ## Go further
 
 - Chapter 14 roving tabindex

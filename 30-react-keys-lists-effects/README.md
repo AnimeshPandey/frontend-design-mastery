@@ -82,6 +82,8 @@ Stable ids cost you an identifier per item, which is usually already there, and 
 npx vitest run --config vitest.challenges.config.ts 30-react-keys-lists-effects
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/30-react-keys-lists-effects).
+
 ## Go further
 
 - Chapter 29 (reconciliation model) — how keys feed the diff

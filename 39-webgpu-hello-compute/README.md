@@ -83,6 +83,8 @@ GPU compute pays off for large, parallel, uniform work where the upload cost is 
 npx vitest run --config vitest.challenges.config.ts 39-webgpu-hello-compute
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/39-webgpu-hello-compute).
+
 ## Go further
 
 - Chapter 27 (web workers) — the CPU alternative for heavy compute

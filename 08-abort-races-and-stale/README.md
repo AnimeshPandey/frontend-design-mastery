@@ -99,6 +99,8 @@ RESULT: view="ab"; aborted 1; inFlight after abort=0.
 npx vitest run --config vitest.challenges.config.ts 08-abort-races-and-stale
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/08-abort-races-and-stale).
+
 ## Go further
 
 - Chapter 13 typeahead composes debounce + abort + cache

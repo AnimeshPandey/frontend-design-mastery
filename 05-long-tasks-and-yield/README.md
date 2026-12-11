@@ -94,6 +94,8 @@ RESULT: processAll max span 10000 ms (0 yields); chunked max span 8 ms (1249 yie
 npx vitest run --config vitest.challenges.config.ts 05-long-tasks-and-yield
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/05-long-tasks-and-yield).
+
 ## Go further
 
 - Chapter 02 event loop — yields are macrotask boundaries

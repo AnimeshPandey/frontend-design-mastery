@@ -84,6 +84,8 @@ Transitions keep input responsive by deferring non-urgent renders, but they add 
 npx vitest run --config vitest.challenges.config.ts 31-react-concurrent-model
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/31-react-concurrent-model).
+
 ## Go further
 
 - Chapter 29 (reconciliation model) — what a render and a commit are

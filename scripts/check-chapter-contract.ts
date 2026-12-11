@@ -132,10 +132,10 @@ for (const dir of chapters) {
     if (!id) fail("challenges", dir, `item ${i + 1} names no backticked function`);
     else if (!known.has(id)) fail("challenges", dir, `item ${i + 1} names \`${id}\`, not imported by challenges.test.ts`);
   });
+  if (!(sec.get("Challenges") ?? "").includes(`${SOLUTIONS_URL}${dir}`)) fail("solutions link", dir, `Challenges does not link ${SOLUTIONS_URL}${dir}`);
   if (Number(dir.slice(0, 2)) >= V2_FROM) {
     if (!LEVEL_LINE.test(md)) fail("v2 level line", dir, "missing `> Level: L5 · Part 14 · Builds on: 17, 49` line");
     if (!/\*\*Model limits:\*\*\s*\S+/.test(sec.get("Trade-offs") ?? "")) fail("v2 model limits", dir, "Trade-offs has no **Model limits:** line");
-    if (!(sec.get("Challenges") ?? "").includes(`${SOLUTIONS_URL}${dir}`)) fail("v2 solutions link", dir, `Challenges does not link ${SOLUTIONS_URL}${dir}`);
   }
   for (const f of readdirSync(join(ROOT, dir))) {
     if (/\.(md|ts)$/.test(f) && readFileSync(join(ROOT, dir, f), "utf8").includes("TODO(scaffold)")) {

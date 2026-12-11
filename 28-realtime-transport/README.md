@@ -82,6 +82,8 @@ WebSocket is bidirectional and low-overhead for chat and collaboration, but need
 npx vitest run --config vitest.challenges.config.ts 28-realtime-transport
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/28-realtime-transport).
+
 ## Go further
 
 - Chapter 01 (debounce and throttle) — the same coalescing idea on the input side

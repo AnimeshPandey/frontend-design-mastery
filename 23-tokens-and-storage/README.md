@@ -90,6 +90,8 @@ HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and token
 1. **`createRefreshRotator`** — rotate refresh tokens and invalidate the previous one.
 2. **`createCsrfGuard`** — compare double-submit tokens against cross-site requests.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/23-tokens-and-storage).
+
 ## Go further
 
 - Chapter 22 XSS

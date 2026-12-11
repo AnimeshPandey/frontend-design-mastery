@@ -86,6 +86,8 @@ Client routing gives instant transitions and shared layout state, but you now ow
 npx vitest run --config vitest.challenges.config.ts 25-client-routing
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/25-client-routing).
+
 ## Go further
 
 - Chapter 17 (code splitting) — per-route chunks and preload on hover

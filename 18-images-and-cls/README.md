@@ -92,6 +92,8 @@ Reserving space costs a little markup and a decision about aspect ratio, but it 
 1. **`pickSrcSet`** — choose the smallest candidate that satisfies the slot width at a given device pixel ratio.
 2. **`createLqipSlot`** — a blur-up placeholder that swaps to the full image without shifting layout.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/18-images-and-cls).
+
 ## Go further
 
 - Chapter 20 web vitals

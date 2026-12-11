@@ -91,6 +91,8 @@ Virtualization trades DOM weight for bookkeeping: scroll maths, measured heights
 1. **`virtualizeVariable`** — estimate + measured heights.
 2. **`virtualizeGrid`** — window rows and columns.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/11-virtualized-list).
+
 ## Go further
 
 - Sticky headers inside virtual lists

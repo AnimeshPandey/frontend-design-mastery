@@ -81,6 +81,8 @@ Workers remove long tasks from the main thread, but messages cost serialization 
 npx vitest run --config vitest.challenges.config.ts 27-web-workers
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/27-web-workers).
+
 ## Go further
 
 - Chapter 05 (long tasks and yield) — chunking and yielding as the alternative

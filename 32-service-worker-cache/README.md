@@ -89,6 +89,8 @@ Cache-first gives instant, offline-capable loads for static assets but can serve
 npx vitest run --config vitest.challenges.config.ts 32-service-worker-cache
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/32-service-worker-cache).
+
 ## Go further
 
 - Chapter 06 (HTTP cache headers) — the layer underneath the service worker

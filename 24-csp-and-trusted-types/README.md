@@ -97,6 +97,8 @@ Enforcing CSP can break pages that rely on inline code, so ship report-only firs
 1. **`createNoncePipeline`** — a fresh nonce per request, attached to allowed inline scripts.
 2. **`createCspMode`** — report-only versus enforce, with violation metrics.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/24-csp-and-trusted-types).
+
 ## Go further
 
 - Chapter 22 XSS sinks

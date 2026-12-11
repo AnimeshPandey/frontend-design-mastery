@@ -90,6 +90,8 @@ Debounce buys fewer requests at the cost of a short pause before results appear,
 1. **`createTypeaheadLru`** — bound the cache with LRU eviction.
 2. **`highlightRanges`** — safe ranges, not HTML strings.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/13-typeahead).
+
 ## Go further
 
 - Chapter 08 abort races

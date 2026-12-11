@@ -100,6 +100,8 @@ Optimistic updates trade correctness risk for perceived speed: you now own rollb
 npx vitest run --config vitest.challenges.config.ts 10-optimistic-ui
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/10-optimistic-ui).
+
 ## Go further
 
 - Chapter 08 races — generation-safe confirms

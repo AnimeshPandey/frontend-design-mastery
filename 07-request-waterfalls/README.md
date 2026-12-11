@@ -85,6 +85,8 @@ Parallelism needs care: thundering herds, browser connection limits, and backend
 1. **`fetchPool`** — `fetchPool(urls, fetch, limit)` runs the requests with at most `limit` in flight.
 2. **`fetchSettled`** — partial failure isolation, returning `fulfilled` or `rejected` for each URL.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/07-request-waterfalls).
+
 ## Go further
 
 - Chrome DevTools Network waterfall reading

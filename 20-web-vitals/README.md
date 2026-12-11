@@ -98,6 +98,8 @@ Lab runs are repeatable and good for debugging a regression, but they use one de
 1. **`attributeLcp`** — report the LCP element's name from element timing.
 2. **`interactionToNextPaintFiltered`** — compute INP with simplified interaction exclusion rules.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/20-web-vitals).
+
 ## Go further
 
 - Chapter 05 long tasks

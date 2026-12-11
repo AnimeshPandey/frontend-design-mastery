@@ -92,6 +92,8 @@ Splitting trades a smaller first load for a possible wait on navigation, which p
 1. **`createBundleGraphWithShared`** — attribute a shared module's bytes once, so the second route downloads only its own chunk.
 2. **`createVisibleImport`** — start the download when a sentinel becomes visible, through `onVisible(nowMs)`.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/17-code-splitting).
+
 ## Go further
 
 - Chapter 07 waterfalls of JS

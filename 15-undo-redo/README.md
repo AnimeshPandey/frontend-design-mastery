@@ -94,6 +94,8 @@ Commands keep memory flat by storing operations instead of copies, but every edi
 1. **`createHistoryStack`** — add `beginTransaction()` and `commitTransaction()` so several `insertTextCommand`s undo as one step.
 2. **`createBranchingHistory`** — add `undoSelective(index)` that removes a middle command and rebuilds the linear history.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/15-undo-redo).
+
 ## Go further
 
 - OT/CRDT primers

@@ -81,6 +81,8 @@ Canvas wins when many simple cells are visible at once, because one draw per cel
 npx vitest run --config vitest.challenges.config.ts 38-canvas-virtual-grid
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/38-canvas-virtual-grid).
+
 ## Go further
 
 - Chapter 11 (virtualized list) — the DOM windowing alternative

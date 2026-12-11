@@ -87,6 +87,8 @@ ICU message syntax is the widely supported standard, so translators and tools un
 npx vitest run --config vitest.challenges.config.ts 34-icu-messages
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/34-icu-messages).
+
 ## Go further
 
 - Chapter 22 (XSS and safe HTML) — why interpolation is a sink

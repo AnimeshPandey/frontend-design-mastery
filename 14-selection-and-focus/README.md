@@ -100,6 +100,8 @@ Roving tabindex asks you to keep two things in sync, the active index and the ta
 1. **`createListboxWithTypeahead`** — jump-to-letter.
 2. **`createComposite`** — nested composites.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/14-selection-and-focus).
+
 ## Go further
 
 - APG composite widgets

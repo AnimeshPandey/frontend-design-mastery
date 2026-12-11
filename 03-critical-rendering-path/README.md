@@ -95,6 +95,8 @@ RESULT: blocking CSS → FCP 210 ms; without CSS → FCP 100 ms.
 npx vitest run --config vitest.challenges.config.ts 03-critical-rendering-path
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/03-critical-rendering-path).
+
 ## Go further
 
 - Resource hints (`preconnect`, `preload`)

@@ -98,6 +98,8 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 npx vitest run --config vitest.challenges.config.ts 06-http-cache-headers
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/06-http-cache-headers).
+
 ## Go further
 
 - Service Worker caching strategies (roadmap offline pack)

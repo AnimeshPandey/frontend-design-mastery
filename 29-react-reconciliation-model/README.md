@@ -82,6 +82,8 @@ Bailouts through memo and stable props skip work but cost a comparison on every 
 npx vitest run --config vitest.challenges.config.ts 29-react-reconciliation-model
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/29-react-reconciliation-model).
+
 ## Go further
 
 - Chapter 30 (keys, lists and effects) — identity and the effect lifecycle

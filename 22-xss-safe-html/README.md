@@ -91,6 +91,8 @@ Escaping is the default for text, and sanitizing is only for content that must k
 1. **`sanitizeUrl`** — block javascript: and data: schemes and return a safe URL.
 2. **`renderMarkdownSafe`** — render a markdown subset that never emits raw HTML.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/22-xss-safe-html).
+
 ## Go further
 
 - Chapter 24 CSP + Trusted Types

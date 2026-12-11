@@ -89,6 +89,8 @@ Explicit teardown costs discipline on every subscription but makes leaks testabl
 1. **`detectDetachedRetention`** — flag nodes still retained by closures after unmount.
 2. **`WeakRefCache`** — a cache whose entries the garbage collector may reclaim.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/19-memory-leaks).
+
 ## Go further
 
 - Chapter 28 realtime teardown

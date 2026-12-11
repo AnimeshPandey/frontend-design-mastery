@@ -93,6 +93,8 @@ RESULT: raw 200 calls; debounce 300 ms → 1; throttle 100 ms → 21.
 npx vitest run --config vitest.challenges.config.ts 01-debounce-throttle
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/01-debounce-throttle).
+
 ## Go further
 
 - Underscore/Lodash source for edge-case matrices

@@ -83,6 +83,8 @@ CSS variables make runtime switching cheap and keep tokens in one place, but a l
 npx vitest run --config vitest.challenges.config.ts 40-design-tokens-perf
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/40-design-tokens-perf).
+
 ## Go further
 
 - Chapter 04 (layout thrashing) — why per-node writes force layout

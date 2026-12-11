@@ -83,6 +83,8 @@ Last-write-wins is simple and loses data silently when two people edit the same 
 npx vitest run --config vitest.challenges.config.ts 33-offline-sync-conflicts
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/33-offline-sync-conflicts).
+
 ## Go further
 
 - Chapter 10 (optimistic UI) — the online counterpart of the outbox

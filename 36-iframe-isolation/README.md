@@ -83,6 +83,8 @@ Iframes give the strongest isolation available in the browser, including separat
 npx vitest run --config vitest.challenges.config.ts 36-iframe-isolation
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/36-iframe-isolation).
+
 ## Go further
 
 - Chapter 22 (XSS and safe HTML) — the sinks isolation is protecting

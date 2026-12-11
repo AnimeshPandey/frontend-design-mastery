@@ -96,6 +96,8 @@ RESULT: interleaved 500 layouts; batched 1 layout.
 npx vitest run --config vitest.challenges.config.ts 04-layout-thrashing
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/04-layout-thrashing).
+
 ## Go further
 
 - Firefox / Chrome layout logging

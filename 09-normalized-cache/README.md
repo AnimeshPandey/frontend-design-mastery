@@ -97,6 +97,8 @@ Normalization pays off once the same entity appears in more than one place. For 
 npx vitest run --config vitest.challenges.config.ts 09-normalized-cache
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/09-normalized-cache).
+
 ## Go further
 
 - Chapter 10 optimistic updates against normalized entities

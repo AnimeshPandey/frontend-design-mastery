@@ -84,6 +84,8 @@ Federation buys independent deploys and team autonomy, but pays with runtime cou
 npx vitest run --config vitest.challenges.config.ts 37-module-federation-tradeoffs
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/37-module-federation-tradeoffs).
+
 ## Go further
 
 - Chapter 17 (code splitting) — the simpler alternative with one build

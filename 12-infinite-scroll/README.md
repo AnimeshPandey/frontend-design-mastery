@@ -90,6 +90,8 @@ Infinite scroll trades navigability for flow: there are no stable page numbers, 
 1. **`createBidirectionalScroll`** — up + down cursors without dup keys.
 2. **`createWindowedScroll`** — evict pages outside `maxPages`.
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/12-infinite-scroll).
+
 ## Go further
 
 - Chapter 11 virtualization + chapter 18 image CLS for feed cards

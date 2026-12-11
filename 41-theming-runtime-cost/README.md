@@ -81,6 +81,8 @@ An inline blocking script guarantees no flash but adds a few hundred bytes of re
 npx vitest run --config vitest.challenges.config.ts 41-theming-runtime-cost
 ```
 
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/41-theming-runtime-cost).
+
 ## Go further
 
 - Chapter 26 (SSR and hydration) — server HTML that already carries the theme
