@@ -120,7 +120,7 @@ All 11 mocks: [interviews/](interviews/). Quiz: `npm run quiz` (164 MCQs). Flash
 2. Run `npm run demo -- NN`.
 3. Change one constant; predict again.
 4. Read the chapter README; run unit tests.
-5. Build both challenges (`challenges.test.ts` fails until you implement them).
+5. Build both challenges (`challenges.test.ts` fails until you implement them). `npm run progress` shows which you have solved; stuck, compare with the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions).
 6. Answer the interview questions out loud.
 
 [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md) · [llms.txt](llms.txt) · [AGENTS.md](AGENTS.md)
