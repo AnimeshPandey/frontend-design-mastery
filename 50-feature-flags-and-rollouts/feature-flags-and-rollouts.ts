@@ -71,3 +71,48 @@ export function rollout(users: string[], flag: string, ramp: Ramp, buildErrorRat
   }
   return { exposed: exposed.size, haltedAt: null, observedErrorRate: null };
 }
+
+export function resolveFlags(flags: Record<string, { on: boolean; requires?: string[] }>) {
+  const values: Record<string, boolean> = {};
+  const cycles: string[][] = [];
+  const state = new Map<string, "visiting" | "done">();
+  const stack: string[] = [];
+  const visit = (key: string): boolean => {
+    if (state.get(key) === "done") return values[key]!;
+    if (state.get(key) === "visiting") {
+      const cycle = stack.slice(stack.indexOf(key)).sort();
+      if (!cycles.some((c) => c.join() === cycle.join())) cycles.push(cycle);
+      for (const k of cycle) values[k] = false;
+      return false;
+    }
+    state.set(key, "visiting");
+    stack.push(key);
+    const f = flags[key];
+    let on = !!f?.on;
+    for (const r of f?.requires ?? []) if (!visit(r)) on = false;
+    stack.pop();
+    state.set(key, "done");
+    values[key] = cycles.some((c) => c.includes(key)) ? false : on;
+    return values[key]!;
+  };
+  for (const key of Object.keys(flags)) visit(key);
+  return { values, cycles };
+}
+
+export function createExposureLogger(send: (events: { user: string; flag: string; variant: string }[]) => void) {
+  const seen = new Set<string>();
+  let pending: { user: string; flag: string; variant: string }[] = [];
+  return {
+    expose(user: string, flag: string, variant: string) {
+      const key = `${user}\u0000${flag}\u0000${variant}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      pending.push({ user, flag, variant });
+    },
+    flush() {
+      if (pending.length === 0) return;
+      send(pending);
+      pending = [];
+    },
+  };
+}
