@@ -2448,5 +2448,50 @@
       "conflict",
       "version"
     ]
+  },
+  {
+    "concept": "REST fan-out",
+    "chapter": "47",
+    "also": [
+      "07"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "rest",
+      "round trips"
+    ]
+  },
+  {
+    "concept": "GraphQL field selection",
+    "chapter": "47",
+    "also": [
+      "46"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "graphql",
+      "__typename"
+    ]
+  },
+  {
+    "concept": "backend-for-frontend",
+    "chapter": "47",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "bff",
+      "view model"
+    ]
+  },
+  {
+    "concept": "N+1 and batched loaders",
+    "chapter": "47",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "n+1",
+      "loader",
+      "batch"
+    ]
   }
 ]
