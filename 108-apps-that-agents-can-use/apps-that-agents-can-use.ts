@@ -102,3 +102,74 @@ export function expose(rng: Rng, ts: Task[], e: Expose) {
   }
   return { schemaTokens: e.tools * SCHEMA_TOKENS, wrongPer1000: (wrong / calls) * 1_000, refusedPer1000: (refused / ts.length) * 1_000, unaskedPer1000: (unasked / ts.length) * 1_000 };
 }
+
+export type ActionParam = { name: string; type: "string" | "number" | "boolean"; enum?: string[]; required?: boolean; description?: string };
+export type AppAction = { id: string; title: string; description: string; params: ActionParam[]; permission: string; views: string[]; effect: "read" | "write" | "irreversible" };
+
+export function toolsFromActions(actions: AppAction[], { permissions, view }: { permissions: string[]; view?: string }) {
+  const allowed = new Set(permissions);
+  const tools = actions
+    .filter((a) => allowed.has(a.permission) && (view === undefined || a.views.includes(view) || a.views.includes("*")))
+    .map((a) => {
+      const properties = Object.fromEntries(
+        a.params.map((p) => [p.name, { type: p.type, ...(p.enum ? { enum: p.enum } : {}), ...(p.description ? { description: p.description } : {}) }]),
+      );
+      const required = a.params.filter((p) => p.required).map((p) => p.name);
+      return {
+        name: a.id.replace(/[^A-Za-z0-9_.-]+/g, "_").slice(0, 128),
+        title: a.title,
+        description: a.description,
+        inputSchema: { type: "object", properties, ...(required.length ? { required } : {}), additionalProperties: false },
+        annotations: { readOnlyHint: a.effect === "read", consequentialHint: a.effect === "irreversible" },
+      };
+    })
+    .sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0));
+  tools.forEach((t, i) => {
+    if (i > 0 && tools[i - 1]!.name === t.name) throw new Error(`duplicate tool name ${t.name}`);
+  });
+  return tools;
+}
+
+export type SignedRequest = { method: string; authority: string; path: string; headers: Record<string, string> };
+
+export function verifyAgent(req: SignedRequest, directory: Record<string, Record<string, string>>, now: number, verify: (base: string, signature: string, key: string) => boolean) {
+  const fail = (reason: string) => ({ ok: false as const, reason });
+  const input = req.headers["signature-input"];
+  const signature = req.headers["signature"];
+  const agentHeader = req.headers["signature-agent"];
+  if (!input || !signature || !agentHeader) return fail("unsigned");
+  const m = /^([A-Za-z][\w-]*)=(\(([^)]*)\)(.*))$/.exec(input.trim());
+  if (!m) return fail("unsigned");
+  const [, label, paramsText, list, rest] = m as unknown as [string, string, string, string, string];
+  const components = [...list.matchAll(/"([^"]+)"/g)].map((c) => c[1]!);
+  const params = Object.fromEntries([...rest.matchAll(/;([a-z]+)=("([^"]*)"|-?\d+)/g)].map((p) => [p[1]!, p[3] ?? Number(p[2])]));
+  if (params.tag !== "web-bot-auth") return fail("wrong tag");
+  const created = Number(params.created);
+  const expires = Number(params.expires);
+  if (!(now >= created)) return fail("not yet valid");
+  if (!(now < expires)) return fail("expired");
+  if (expires - created > 86_400) return fail("lifetime over 24 hours");
+  if (!components.includes("@authority") && !components.includes("@target-uri")) return fail("authority not covered");
+  if (!components.includes("signature-agent")) return fail("signature-agent not covered");
+  const agent = agentHeader.trim().startsWith('"') ? agentHeader.trim().slice(1, -1) : new RegExp(`(?:^|,)\\s*${label}="([^"]+)"`).exec(agentHeader)?.[1];
+  const keys = agent === undefined ? undefined : directory[agent];
+  if (!agent || !keys) return fail("unknown agent");
+  const key = keys[String(params.keyid)];
+  if (key === undefined) return fail("unknown key");
+  const value = (c: string) =>
+    c === "@authority" ? req.authority.toLowerCase()
+    : c === "@method" ? req.method.toUpperCase()
+    : c === "@path" ? req.path
+    : c === "@target-uri" ? `https://${req.authority.toLowerCase()}${req.path}`
+    : req.headers[c]?.trim();
+  const lines: string[] = [];
+  for (const c of components) {
+    const v = value(c);
+    if (v === undefined) return fail(`missing component ${c}`);
+    lines.push(`"${c}": ${v}`);
+  }
+  lines.push(`"@signature-params": ${paramsText}`);
+  const sig = new RegExp(`(?:^|,)\\s*${label}=:([^:]*):`).exec(signature)?.[1];
+  if (sig === undefined || !verify(lines.join("\n"), sig, key)) return fail("bad signature");
+  return { ok: true as const, agent };
+}
