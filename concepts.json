@@ -4415,5 +4415,71 @@
       "collapse",
       "concurrent"
     ]
+  },
+  {
+    "concept": "http/2 multiplexing",
+    "chapter": "82",
+    "also": [
+      "03"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "multiplex",
+      "one connection"
+    ]
+  },
+  {
+    "concept": "rfc 9218 urgency and incremental",
+    "chapter": "82",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "urgency",
+      "incremental"
+    ]
+  },
+  {
+    "concept": "fetchpriority hints",
+    "chapter": "82",
+    "also": [
+      "03"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "fetchpriority",
+      "hero"
+    ]
+  },
+  {
+    "concept": "tcp head-of-line blocking",
+    "chapter": "82",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "head-of-line",
+      "lost"
+    ]
+  },
+  {
+    "concept": "http/3 and quic",
+    "chapter": "82",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "quic",
+      "round trip"
+    ]
+  },
+  {
+    "concept": "early hints instead of server push",
+    "chapter": "82",
+    "also": [
+      "06"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "early hints",
+      "push"
+    ]
   }
 ]

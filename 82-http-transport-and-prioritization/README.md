@@ -1,0 +1,104 @@
+# 82 · HTTP Transport and Prioritization
+
+> Level: L5 · Part 18 · Builds on: 03, 06
+
+## The problem
+
+A team moves its product page from HTTP/1.1 to HTTP/2 and the largest contentful paint gets worse: 1832 ms before, 3569 ms after. Nothing else changed. On HTTP/1.1 the browser could only have six requests in flight, so the hero image, early in the document, was one of them. On HTTP/2 all 31 requests go out at once over one connection, and a server that ignores priorities splits the bandwidth equally between the hero and 20 product images below the fold. Later the team turns on HTTP/3 and hears that it "fixes head-of-line blocking", without knowing what that means for their page.
+
+## How it works
+
+![Diagram](../assets/82-http-transport-and-prioritization.svg)
+
+`page` lists the 31 resources: HTML, CSS, a 180 KB hero image, 6 async scripts, 20 product images and 2 fonts that are discovered only once the CSS arrives. Each has an RFC 9218 urgency (0 is most urgent) and an incremental flag: images can be shown as they arrive, so they share bandwidth; scripts and fonts are useless until complete, so they go one at a time. `load` simulates the page over 5 Mbps with an 80 ms round trip, millisecond by millisecond. HTTP/1.1 opens 6 connections, each carrying one request at a time; HTTP/2 multiplexes every request over one connection after a 2-round-trip TCP and TLS setup; HTTP/3 does the same over QUIC with a 1-round-trip setup. `share` gives each millisecond's bandwidth to the most urgent streams, or equally to all of them when the server ignores priorities.
+
+Ignoring priorities puts text on screen at 3452 ms and the hero at 3569 ms, the same moment the page completes. The browser's default priorities fix the text (672 ms) but not the hero, which is an image at the same urgency as the 20 below the fold: 3568 ms. `fetchpriority="high"` on the hero and `low` on the rest moves it to 880 ms; HTTP/3 saves one round trip on setup, for 800 ms. The total transfer is the same 2030 KB in every case, so the page completes between 3488 and 3571 ms whatever the setup: prioritisation changes the order, not the amount.
+
+With 2% packet loss, a lost TCP packet holds back every byte behind it on the connection, whichever stream it belongs to, until the retransmission arrives a round trip later. QUIC recovers per stream. With strict priorities there is usually one stream in flight, so the cost is similar (943 ms against 863 ms for the hero), but on HTTP/2 a median of 19 of 31 resources wait for another stream's lost packet, against 0 on HTTP/3.
+
+## The code
+
+- [`page`](http-transport-and-prioritization.ts) — the page's resources with urgency, incremental flag and discovery order
+- [`share`](http-transport-and-prioritization.ts) — one millisecond of bandwidth, by priority or equally
+- [`load`](http-transport-and-prioritization.ts) — connections, setup, multiplexing, packet loss and head-of-line blocking
+
+## Run it
+
+```bash
+npx tsx 82-http-transport-and-prioritization/demo.ts
+npx vitest run 82-http-transport-and-prioritization
+```
+
+<!-- demo-output:start -->
+```text
+MODEL: a product page of 31 resources (2030 KB) over a 5 Mbps link with an 80 ms round trip; the hero image is the largest contentful paint
+[1/2] Clean network: protocol, prioritisation and fetchpriority
+setup                                                       text rendered (CSS and fonts)  largest contentful paint  page complete
+----------------------------------------------------------  -----------------------------  ------------------------  -------------
+HTTP/1.1, 6 connections                                     3515 ms                        1832 ms                   3571 ms
+HTTP/2, server ignores priorities                           3452 ms                        3569 ms                   3569 ms
+HTTP/2, browser default priorities                          672 ms                         3568 ms                   3568 ms
+HTTP/2, fetchpriority high on the hero, low below the fold  672 ms                         880 ms                    3568 ms
+HTTP/3, same priorities                                     592 ms                         800 ms                    3488 ms
+[2/2] 2% packet loss: median of 25 loads, HTTP/2 over TCP against HTTP/3 over QUIC
+protocol  largest contentful paint, clean  with 2% loss  page complete, clean  with 2% loss  resources held back by another stream's loss
+--------  -------------------------------  ------------  --------------------  ------------  --------------------------------------------
+HTTP/2    880 ms                           943 ms        3568 ms               3656 ms       19 of 31
+HTTP/3    800 ms                           863 ms        3488 ms               3576 ms       0 of 31
+
+RESULT: largest contentful paint 1832 ms on HTTP/1.1, 3569 ms on HTTP/2 without priorities, 3568 ms with default priorities, 880 ms with fetchpriority, 800 ms on HTTP/3; page complete stays between 3488 and 3571 ms.
+        with 2% loss the median largest contentful paint is 943 ms on HTTP/2 and 863 ms on HTTP/3; the page completes at 3656 and 3576 ms, and 19 against 0 of 31 resources wait for another stream's lost packet.
+```
+<!-- demo-output:end -->
+
+## Trade-offs
+
+Multiplexing removes HTTP/1.1's six-request limit and its per-request round trips, but it moves scheduling to the server: a server or CDN that ignores priorities can make the most important resource the last to finish. Priority hints help only if the browser knows what matters before layout, which is why `fetchpriority` and `<link rel="preload">` exist; marking too much as high priority returns you to equal sharing. HTTP/3 saves a round trip on new connections and isolates loss to one stream, which matters most on mobile networks, but it runs over UDP, which some networks block, so browsers fall back to HTTP/2 and both must be served. HTTP/2 server push, the old answer to discovery delay, was removed from Chrome; 103 Early Hints and preload cover the same need without pushing bytes the browser may already have.
+
+**Model limits:** bandwidth is fixed with no congestion control or slow start, every loss costs exactly one round trip, the HTTP/1.1 queue is in discovery order, discovery happens when the parent resource finishes, and the hero is always the largest contentful paint. Real browsers also delay low-priority requests during the initial load and boost images once layout shows they are in the viewport.
+
+## How it's done in production
+
+- [RFC 9218: extensible prioritization](https://www.rfc-editor.org/rfc/rfc9218) — urgency, incremental and the `Priority` header
+- [web.dev: Fetch Priority](https://web.dev/articles/fetch-priority) — `fetchpriority` on images, scripts and fetches
+- [RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113), [RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114) and [RFC 9000: QUIC](https://www.rfc-editor.org/rfc/rfc9000) — the protocols themselves
+- [Cloudflare: the road to QUIC](https://blog.cloudflare.com/the-road-to-quic/) — head-of-line blocking and why QUIC runs over UDP
+- [MDN: connection management in HTTP/1.x](https://developer.mozilla.org/en-US/docs/Web/HTTP/Connection_management_in_HTTP_1.x) and [web.dev: HTTP/2](https://web.dev/articles/performance-http2) — what multiplexing replaced
+- [Chrome: removing HTTP/2 push](https://developer.chrome.com/blog/removing-push), [MDN: 103 Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103) and [MDN: `preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect) — starting work before the HTML says what it needs
+
+## Interview angle
+
+1. How can moving from HTTP/1.1 to HTTP/2 make the largest contentful paint worse? *Hint:* All requests share one connection; without prioritisation the hero shares bandwidth with every image: 1832 ms became 3569 ms. *Follow-up:* How would you check whether your CDN honours priorities?
+2. Why did the browser's default priorities fix text rendering but not the hero? *Hint:* The browser knows CSS and fonts block rendering, but before layout the hero is just another image: text at 672 ms, hero at 3568 ms. *Follow-up:* When does the browser raise an image's priority on its own?
+3. What does `fetchpriority` change, and what does it not? *Hint:* It reorders: the hero went from 3568 to 880 ms, but the page still completed at 3568 ms because the bytes are the same. *Follow-up:* What happens if every image is marked high?
+4. What is head-of-line blocking, and where does it still exist in HTTP/2? *Hint:* HTTP/2 removed it between requests but TCP delivers bytes in order, so one lost packet holds back every stream: 19 of 31 resources waited. *Follow-up:* Why did it cost the hero little here?
+5. What does HTTP/3 improve for a page like this? *Hint:* One round trip less to set up (800 against 880 ms) and loss recovery per stream, so 0 resources wait for another's lost packet. *Follow-up:* Why must you still serve HTTP/2?
+6. Why are scripts and fonts sequential while images are incremental? *Hint:* A partial script or font is useless, while a partial image can be shown progressively, so sharing helps images and hurts the others. *Follow-up:* What about a large JSON response?
+7. Why was HTTP/2 push removed, and what replaced it? *Hint:* Servers pushed bytes the browser already had cached and competed with more important responses; 103 Early Hints and preload let the browser decide. *Follow-up:* When does 103 Early Hints help the most?
+8. How would you find which resource delays the largest contentful paint in the field? *Hint:* Use resource timing and the LCP entry's element and URL, then compare its request start, first byte and finish. *Follow-up:* What would you change if the delay is discovery rather than transfer?
+
+## Red flags
+
+- Assuming HTTP/2 or HTTP/3 makes request order irrelevant
+- A CDN or server that ignores client priorities
+- `fetchpriority="high"` on many resources at once
+- Late-discovered critical resources (fonts behind CSS, hero images set from JavaScript)
+- Domain sharding left over from HTTP/1.1, which splits one connection's prioritisation across several
+
+## Challenges
+
+1. **`parsePriority`** — parse the RFC 9218 `Priority` header: urgency 0 to 7 with default 3, incremental with default false, last value wins, parameters and unknown keys ignored, invalid values ignored.
+2. **`allocate`** — share one round of bandwidth: lower urgency first, sequential streams in order, incremental streams split what is left equally, with any share a stream cannot use passed on to the others.
+
+```bash
+npx vitest run --config vitest.challenges.config.ts 82-http-transport-and-prioritization
+```
+
+Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/82-http-transport-and-prioritization).
+
+## Go further
+
+- Chapter 03 (critical rendering path) — which resources block the first render
+- Chapter 06 (HTTP cache headers) — the requests that never reach the network
+- Chapter 07 (request waterfalls) — discovery chains that priorities cannot fix
+- Chapter 81 (CDN and edge architecture) — the edge that schedules these responses
