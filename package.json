@@ -51,6 +51,7 @@
     "check:determinism": "tsx scripts/check-determinism.ts",
     "check:concepts": "tsx scripts/check-concepts.ts",
     "check:links": "tsx scripts/check-external-links.ts",
+    "mutate": "tsx scripts/mutate.ts",
     "progress": "tsx scripts/progress.ts"
   },
   "devDependencies": {

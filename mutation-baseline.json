@@ -1,0 +1,10 @@
+{
+  "01-debounce-throttle/debounce-throttle.ts": 75,
+  "13-typeahead/typeahead.ts": 62.5,
+  "20-web-vitals/web-vitals.ts": 37.5,
+  "23-tokens-and-storage/tokens-and-storage.ts": 100,
+  "lib/clock.ts": 50,
+  "lib/demo-format.ts": 0,
+  "lib/fake-network.ts": 57.1,
+  "lib/rng.ts": 100
+}
