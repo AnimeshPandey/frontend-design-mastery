@@ -25,5 +25,6 @@ npm run labs -- --project=webkit
 | 93 | Two views on one sandbox origin both pass an origin check; only a source-window check tells them apart; the contract check rejects a `javascript:` link; a `sandbox="allow-scripts"` iframe posts with origin `null` | all three |
 | 99 | IndexedDB: a read started during a 20,000-row write waits and sees all of it; between batches of 500 a read gets in and sees 500; an aborted batch writes nothing | all three |
 | 100 | Web Locks: one holder across tabs with the next request queued; `steal` rejects the old holder with `AbortError`; closing the holder's tab releases the lock. BroadcastChannel reaches other tabs and other channel objects, never the sending object | all three |
+| 108 | An icon button without a label has no accessible name in the tree an agent reads, while a labelled one does; a report of which engines expose `document.modelContext`, `navigator.modelContext` and the built-in AI APIs (no assertions on the report) | all three; the report differs by design |
 
-Fixtures live in `labs/fixtures/`. Specs are `*.lab.spec.ts` next to the chapter. Labs 72, 77, 83, 87, 93, 99 and 100 start their own `node:http` servers on random ports, so headers go through each engine's real network stack.
+Fixtures live in `labs/fixtures/`. Specs are `*.lab.spec.ts` next to the chapter. Labs 72, 77, 83, 87, 93, 99, 100 and 108 start their own `node:http` servers on random ports, so headers go through each engine's real network stack.
