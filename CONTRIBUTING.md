@@ -25,7 +25,7 @@ NN-kebab-name/
 
 Diagrams: opaque SVG under `assets/NN-slug.svg` using the curriculum palette (see `scripts/make-banner.ts`). Link from “How it works”.
 
-Browser labs (`npm run labs`) are optional and must not become the only proof of a claim.
+Browser labs (`npm run labs`) are optional and must not become the only proof of a claim. They run on Chromium, Firefox and WebKit; where engines differ by design, assert per engine with the `browserName` fixture.
 
 ## PR checklist
 

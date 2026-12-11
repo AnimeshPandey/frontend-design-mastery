@@ -42,7 +42,7 @@ npm test                    # unit and property tests across 77 chapters + desig
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
-Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): `npm run labs`
+Sample demo captures: [assets/demos/](assets/demos/) · Browser labs on Chromium, Firefox and WebKit (soft CI): `npm run labs`, see [labs/README.md](labs/README.md)
 
 ## Chapters (v1.7 — 77)
 
