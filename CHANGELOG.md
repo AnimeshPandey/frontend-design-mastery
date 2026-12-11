@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.6.0
+
+- Part 16, platform architecture (Architect Edition): 64 module graph and tree shaking, 65 monorepo and build caching, 66 dependency graph health, 67 migration strategies, 68 component API design, 69 web components and shadow DOM, 70 CSS architecture at scale, 71 plugin and extension architecture. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
+- Mocks 20 and 21: a microfrontend platform for 20 teams, and the front-end architecture for a 200-engineer organization, each with level expectations.
+- `architecture-kit/` starts with ADR, RFC and migration-plan templates.
+- `concepts.json` gains a "Platform architecture" category; 345 concepts in all.
+- Study plan week 12 and a platform architecture short track.
+
 ## v1.5.0
 
 - Part 15, collaboration, editors and media (Architect Edition): 57 CRDT and OT basics, 58 rich-text document model, 59 scene graph and canvas editor, 60 adaptive bitrate and media pipeline, 61 time-series downsampling and charts, 62 calendar layout and time, 63 map tiles and spatial rendering. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
