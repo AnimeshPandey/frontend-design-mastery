@@ -2354,5 +2354,52 @@
       "delayed transitions",
       "timers"
     ]
+  },
+  {
+    "concept": "tag invalidation",
+    "chapter": "46",
+    "also": [
+      "09",
+      "10"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "tag invalidation",
+      "tags"
+    ]
+  },
+  {
+    "concept": "refetch storm",
+    "chapter": "46",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "refetch storm",
+      "invalidating everything"
+    ]
+  },
+  {
+    "concept": "in-flight request dedup",
+    "chapter": "46",
+    "also": [
+      "08"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "in-flight",
+      "dedup"
+    ]
+  },
+  {
+    "concept": "structural sharing",
+    "chapter": "46",
+    "also": [
+      "43"
+    ],
+    "category": "Network & caching",
+    "terms": [
+      "structural sharing",
+      "reference"
+    ]
   }
 ]
