@@ -6396,5 +6396,78 @@
       "passthrough",
       "forbids"
     ]
+  },
+  {
+    "concept": "durable execution",
+    "chapter": "110",
+    "also": [
+      "53"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "durable execution",
+      "journal"
+    ]
+  },
+  {
+    "concept": "idempotency key",
+    "chapter": "110",
+    "also": [
+      "53"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "idempotency key",
+      "run-7:send"
+    ]
+  },
+  {
+    "concept": "deterministic replay",
+    "chapter": "110",
+    "also": [
+      "33"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "replay",
+      "non-determinism"
+    ]
+  },
+  {
+    "concept": "parked run",
+    "chapter": "110",
+    "also": [
+      "89"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "park",
+      "signal"
+    ]
+  },
+  {
+    "concept": "workflow versioning",
+    "chapter": "110",
+    "also": [
+      "49"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "patched()",
+      "pinning"
+    ]
+  },
+  {
+    "concept": "resumable stream",
+    "chapter": "110",
+    "also": [
+      "87",
+      "88"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "last-event-id",
+      "resumable"
+    ]
   }
 ]
