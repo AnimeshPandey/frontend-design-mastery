@@ -26,5 +26,6 @@ npm run labs -- --project=webkit
 | 99 | IndexedDB: a read started during a 20,000-row write waits and sees all of it; between batches of 500 a read gets in and sees 500; an aborted batch writes nothing | all three |
 | 100 | Web Locks: one holder across tabs with the next request queued; `steal` rejects the old holder with `AbortError`; closing the holder's tab releases the lock. BroadcastChannel reaches other tabs and other channel objects, never the sending object | all three |
 | 108 | An icon button without a label has no accessible name in the tree an agent reads, while a labelled one does; a report of which engines expose `document.modelContext`, `navigator.modelContext` and the built-in AI APIs (no assertions on the report) | all three; the report differs by design |
+| 111 | A gzip proxy built on `node:http` holds back a stream of 20 events until it ends; flushing after each event, or passing a `Cache-Control: no-transform` response through untouched, delivers the first event after about 100 ms | all three |
 
-Fixtures live in `labs/fixtures/`. Specs are `*.lab.spec.ts` next to the chapter. Labs 72, 77, 83, 87, 93, 99, 100 and 108 start their own `node:http` servers on random ports, so headers go through each engine's real network stack.
+Fixtures live in `labs/fixtures/`. Specs are `*.lab.spec.ts` next to the chapter. Labs 72, 77, 83, 87, 93, 99, 100, 108 and 111 start their own `node:http` servers on random ports, so headers go through each engine's real network stack.

@@ -6469,5 +6469,77 @@
       "last-event-id",
       "resumable"
     ]
+  },
+  {
+    "concept": "model gateway",
+    "chapter": "111",
+    "also": [
+      "47"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "gateway",
+      "keys"
+    ]
+  },
+  {
+    "concept": "token bucket",
+    "chapter": "111",
+    "also": [
+      "53"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "token bucket",
+      "refilled"
+    ]
+  },
+  {
+    "concept": "provider fallback",
+    "chapter": "111",
+    "also": [
+      "53"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "fall back",
+      "second provider"
+    ]
+  },
+  {
+    "concept": "circuit breaker",
+    "chapter": "111",
+    "also": [
+      "53"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "circuit breaker",
+      "wasted calls"
+    ]
+  },
+  {
+    "concept": "stream buffering",
+    "chapter": "111",
+    "also": [
+      "87"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "x-accel-buffering",
+      "no-transform"
+    ]
+  },
+  {
+    "concept": "cancel on disconnect",
+    "chapter": "111",
+    "also": [
+      "94"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "cancelling",
+      "for nobody"
+    ]
   }
 ]
