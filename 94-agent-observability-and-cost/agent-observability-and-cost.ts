@@ -195,3 +195,106 @@ export function spend(runs: Run[], budget: number, guard: (typeof GUARDS)[number
   }
   return r;
 }
+
+type Node = { kind: "run" | "step" | "subagent" | "message" | "tool"; id: string; name?: string; start: number; end: number; status: "ok" | "error" | "open" | "inferred"; children: Node[] };
+type Loose = { type: string; [k: string]: any };
+
+export function traceTree(events: Loose[]): Node | undefined {
+  let run: Node | undefined;
+  const open: Node[] = [];
+  const steps = new Map<string, Node[]>();
+  const subs = new Map<string, Node>();
+  const byKey = new Map<string, Node>();
+  const make = (kind: Node["kind"], id: string, t: number, parent: Node, name?: string, status: Node["status"] = "open") => {
+    const n: Node = { kind, id, ...(name === undefined ? {} : { name }), start: t, end: t, status, children: [] };
+    parent.children.push(n);
+    if (status === "open") open.push(n);
+    byKey.set(`${kind}:${id}`, n);
+    return n;
+  };
+  const host = (owner: string, t: number): Node => {
+    const top = steps.get(owner)?.at(-1);
+    if (top) return top;
+    if (!owner) return run!;
+    if (!subs.has(owner)) subs.set(owner, make("subagent", owner, t, host("", t), undefined, "inferred"));
+    return subs.get(owner)!;
+  };
+  const close = (n: Node | undefined, t: number, status: Node["status"]) => {
+    if (!n || n.status !== "open") return;
+    n.end = t;
+    n.status = status;
+    open.splice(open.indexOf(n), 1);
+  };
+  for (const e of events) {
+    const t = e.timestamp as number;
+    const owner = (e.subagentRunId as string | undefined) ?? "";
+    if (e.type === "RUN_STARTED") open.push((run = { kind: "run", id: e.runId, start: t, end: t, status: "open", children: [] }));
+    else if (e.type === "STEP_STARTED") steps.set(owner, [...(steps.get(owner) ?? []), make("step", e.stepName, t, host(owner, t))]);
+    else if (e.type === "STEP_FINISHED") {
+      const stack = steps.get(owner) ?? [];
+      const i = stack.map((s) => s.id).lastIndexOf(e.stepName);
+      if (i >= 0) close(stack.splice(i, 1)[0], t, "ok");
+    } else if (e.type === "SUBAGENT_STARTED") subs.set(e.subagentRunId, make("subagent", e.subagentRunId, t, host("", t), e.name));
+    else if (e.type === "SUBAGENT_FINISHED") close(subs.get(e.subagentRunId), t, "ok");
+    else if (e.type === "SUBAGENT_ERROR") close(subs.get(e.subagentRunId), t, "error");
+    else if (e.type === "TEXT_MESSAGE_START") make("message", e.messageId, t, host(owner, t));
+    else if (e.type === "TEXT_MESSAGE_END") close(byKey.get(`message:${e.messageId}`), t, "ok");
+    else if (e.type === "TOOL_CALL_START") make("tool", e.toolCallId, t, host(owner, t), e.toolCallName);
+    else if (e.type === "TOOL_CALL_RESULT") close(byKey.get(`tool:${e.toolCallId}`), t, "ok");
+    else if (e.type === "RUN_FINISHED" || e.type === "RUN_ERROR") for (const n of [...open]) close(n, t, e.type === "RUN_ERROR" ? "error" : "ok");
+  }
+  const last = (events.at(-1)?.timestamp as number | undefined) ?? 0;
+  for (const n of open) n.end = last;
+  const settle = (n: Node): number => {
+    const ends = n.children.map(settle);
+    if (n.status === "inferred") n.end = Math.max(n.end, ...ends);
+    return n.end;
+  };
+  if (run) settle(run);
+  return run;
+}
+
+type Price = { input: number; cachedInput: number; cacheWrite: number; output: number };
+
+export function threadCost(events: Loose[], prices: Record<string, Price>) {
+  let current: string | undefined;
+  let cost = 0;
+  let totalTokens = 0;
+  const finished = new Set<string>();
+  const failedRuns: string[] = [];
+  const problems: string[] = [];
+  const count = (runId: string, usage: Usage[] = []) => {
+    for (const u of usage) {
+      const p = prices[u.model ?? ""];
+      const { inputTokens: i, outputTokens: o } = u;
+      const bad = [
+        !p && "no price",
+        i === undefined && "inputTokens not reported",
+        o === undefined && "outputTokens not reported",
+        u.totalTokens !== undefined && i !== undefined && o !== undefined && u.totalTokens !== i + o && "totalTokens is not inputTokens plus outputTokens",
+        (u.cachedInputTokens ?? 0) + (u.cacheWriteInputTokens ?? 0) > (i ?? Infinity) && "cache counts exceed inputTokens",
+        (u.reasoningTokens ?? 0) > (o ?? Infinity) && "reasoningTokens exceed outputTokens",
+      ].filter((x): x is string => typeof x === "string");
+      if (bad.length || !p || i === undefined || o === undefined) {
+        problems.push(...bad.map((b) => `${runId} ${u.model}: ${b}`));
+        continue;
+      }
+      const read = u.cachedInputTokens ?? 0;
+      const write = u.cacheWriteInputTokens ?? 0;
+      cost += ((i - read - write) * p.input + read * p.cachedInput + write * p.cacheWrite + o * p.output) / 1e6;
+      totalTokens += i + o;
+    }
+  };
+  for (const e of events) {
+    if (e.type === "RUN_STARTED") current = e.runId;
+    else if (!current) continue;
+    else if (e.type === "RUN_FINISHED") {
+      finished.add(current);
+      count(current, e.usage);
+    } else if (e.type === "RUN_ERROR") {
+      if (!failedRuns.includes(current)) failedRuns.push(current);
+      if (!finished.has(current)) count(current, e.usage);
+    }
+  }
+  return { cost, totalTokens, failedRuns, problems };
+}
