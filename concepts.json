@@ -5748,5 +5748,77 @@
       "six connections",
       "http/2"
     ]
+  },
+  {
+    "concept": "incremental recalculation",
+    "chapter": "101",
+    "also": [
+      "43"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "dirty",
+      "calculation chain"
+    ]
+  },
+  {
+    "concept": "glitches from evaluation order",
+    "chapter": "101",
+    "also": [
+      "43"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "glitch",
+      "topological order"
+    ]
+  },
+  {
+    "concept": "volatile functions",
+    "chapter": "101",
+    "also": [
+      "43"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "volatile",
+      "indirect"
+    ]
+  },
+  {
+    "concept": "calculation worker",
+    "chapter": "101",
+    "also": [
+      "27"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "calculation worker",
+      "wasmgc"
+    ]
+  },
+  {
+    "concept": "range nodes in the dependency graph",
+    "chapter": "101",
+    "also": [
+      "38"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "range node",
+      "index"
+    ]
+  },
+  {
+    "concept": "circular references",
+    "chapter": "101",
+    "also": [
+      "43"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "circular reference",
+      "cycle"
+    ]
   }
 ]
