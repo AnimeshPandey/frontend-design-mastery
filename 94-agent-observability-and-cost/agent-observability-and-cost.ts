@@ -1,0 +1,197 @@
+import type { Rng } from "../lib/rng.js";
+
+export const PROVIDERS = ["alpha", "beta", "gamma"] as const;
+export type Provider = (typeof PROVIDERS)[number];
+export type Usage = { provider?: string; model?: string; inputTokens?: number; outputTokens?: number; totalTokens?: number; reasoningTokens?: number; cachedInputTokens?: number; cacheWriteInputTokens?: number };
+export type Call = { provider: Provider; fresh: number; read: number; write: number; text: number; reasoning: number };
+export type Raw = Record<string, number>;
+
+// Dollars per million tokens; illustrative.
+export const PRICE = { input: 3, cachedInput: 0.3, cacheWrite: 3.75, output: 15 };
+export const MAX_OUTPUT = 8_192;
+
+export function call(rng: Rng, provider: Provider = PROVIDERS[rng.int(0, 2)]!): Call {
+  const prompt = rng.int(4_000, 60_000);
+  const read = rng.next() < 0.7 ? Math.floor(prompt * (0.5 + 0.45 * rng.next())) : 0;
+  const write = provider !== "gamma" && !read && rng.next() < 0.6 ? Math.floor(prompt * 0.8) : 0;
+  return { provider, fresh: prompt - read - write, read, write, text: rng.int(80, 1_500), reasoning: rng.next() < 0.5 ? rng.int(200, 6_000) : 0 };
+}
+
+export const trueTokens = (c: Call) => c.fresh + c.read + c.write + c.text + c.reasoning;
+export const trueCost = (c: Call) => (c.fresh * PRICE.input + c.read * PRICE.cachedInput + c.write * PRICE.cacheWrite + (c.text + c.reasoning) * PRICE.output) / 1e6;
+
+export function raw(c: Call): Raw {
+  const input = c.fresh + c.read + c.write;
+  const output = c.text + c.reasoning;
+  if (c.provider === "alpha") return { input_tokens: input, output_tokens: output, cached_tokens: c.read, cache_write_tokens: c.write, reasoning_tokens: c.reasoning };
+  if (c.provider === "beta") return { input_tokens: c.fresh, cache_read_input_tokens: c.read, cache_creation_input_tokens: c.write, output_tokens: output };
+  return { prompt_tokens: input, cached_tokens: c.read, completion_tokens: c.text, thoughts_tokens: c.reasoning };
+}
+
+export function toUsage(r: Raw, provider: Provider): Usage {
+  if (provider === "alpha") return { provider, inputTokens: r.input_tokens!, outputTokens: r.output_tokens!, totalTokens: r.input_tokens! + r.output_tokens!, reasoningTokens: r.reasoning_tokens!, cachedInputTokens: r.cached_tokens!, cacheWriteInputTokens: r.cache_write_tokens! };
+  if (provider === "beta") {
+    const input = r.input_tokens! + r.cache_read_input_tokens! + r.cache_creation_input_tokens!;
+    return { provider, inputTokens: input, outputTokens: r.output_tokens!, totalTokens: input + r.output_tokens!, cachedInputTokens: r.cache_read_input_tokens!, cacheWriteInputTokens: r.cache_creation_input_tokens! };
+  }
+  const output = r.completion_tokens! + r.thoughts_tokens!;
+  return { provider, inputTokens: r.prompt_tokens!, outputTokens: output, totalTokens: r.prompt_tokens! + output, reasoningTokens: r.thoughts_tokens!, cachedInputTokens: r.cached_tokens! };
+}
+
+export function cost(u: Usage): number {
+  const read = u.cachedInputTokens ?? 0;
+  const write = u.cacheWriteInputTokens ?? 0;
+  return ((u.inputTokens! - read - write) * PRICE.input + read * PRICE.cachedInput + write * PRICE.cacheWrite + u.outputTokens! * PRICE.output) / 1e6;
+}
+
+export const CONSUMERS = ["add input and output as reported", "add every count to the totals", "translate to AG-UI accounting, price each part"] as const;
+
+export function counted(r: Raw, provider: Provider, consumer: (typeof CONSUMERS)[number]): { tokens: number; dollars: number } {
+  if (consumer === CONSUMERS[2]) {
+    const u = toUsage(r, provider);
+    return { tokens: u.totalTokens!, dollars: cost(u) };
+  }
+  const input = r.input_tokens ?? r.prompt_tokens ?? 0;
+  const output = r.output_tokens ?? r.completion_tokens ?? 0;
+  if (consumer === CONSUMERS[0]) return { tokens: input + output, dollars: (input * PRICE.input + output * PRICE.output) / 1e6 };
+  const read = r.cached_tokens ?? r.cache_read_input_tokens ?? 0;
+  const write = r.cache_write_tokens ?? r.cache_creation_input_tokens ?? 0;
+  const thought = r.reasoning_tokens ?? r.thoughts_tokens ?? 0;
+  return { tokens: input + read + write + output + thought, dollars: (input * PRICE.input + read * PRICE.cachedInput + write * PRICE.cacheWrite + (output + thought) * PRICE.output) / 1e6 };
+}
+
+export type Ev = { type: string; timestamp: number; [k: string]: unknown };
+const TOOLS = [["searchOrders", 120, 400], ["getCustomer", 40, 150], ["refundQuote", 200, 600]] as const;
+
+export function trace(rng: Rng): Ev[] {
+  const ev: Ev[] = [{ type: "RUN_STARTED", timestamp: 0 }];
+  let t = rng.int(5, 60);
+  let id = 0;
+  for (let s = 0, steps = rng.int(2, 4); s < steps; s++) {
+    const stepName = `step ${s + 1}`;
+    ev.push({ type: "STEP_STARTED", timestamp: t, stepName });
+    t += rng.int(20, 80);
+    ev.push({ type: "TEXT_MESSAGE_START", timestamp: t, messageId: `m${s}` });
+    t += rng.int(300, 2_500);
+    ev.push({ type: "TEXT_MESSAGE_END", timestamp: t, messageId: `m${s}` });
+    let end = t;
+    for (let k = 0, n = s === steps - 1 ? 0 : rng.int(1, 3); k < n; k++) {
+      const [name, lo, hi] = TOOLS[rng.int(0, 2)]!;
+      const toolCallId = `c${id++}`;
+      const start = t + rng.int(1, 30);
+      const done = start + (name === "searchOrders" && rng.next() < 0.12 ? rng.int(3_000, 6_000) : rng.int(lo, hi));
+      ev.push({ type: "TOOL_CALL_START", timestamp: start, toolCallId, toolCallName: name }, { type: "TOOL_CALL_END", timestamp: start, toolCallId }, { type: "TOOL_CALL_RESULT", timestamp: done, toolCallId });
+      end = Math.max(end, done);
+    }
+    t = end + rng.int(10, 60);
+    ev.push({ type: "STEP_FINISHED", timestamp: t, stepName });
+  }
+  ev.push({ type: "RUN_FINISHED", timestamp: t + rng.int(5, 30) });
+  return ev.sort((a, b) => a.timestamp - b.timestamp);
+}
+
+export type Span = { id: string; label: string; start: number; end: number; parent?: string };
+
+// ponytail: one run, steps in sequence, everything closes; challenge 1 handles subagents, errors and open spans.
+export function spans(events: Ev[]): Span[] {
+  const out: Span[] = [];
+  const open = new Map<string, Span>();
+  let step: string | undefined;
+  const begin = (s: Span) => {
+    out.push(s);
+    open.set(s.id, s);
+  };
+  for (const e of events) {
+    const t = e.timestamp;
+    if (e.type === "RUN_STARTED") begin({ id: "run", label: "run overhead", start: t, end: t });
+    else if (e.type === "STEP_STARTED") begin({ id: (step = `step:${e.stepName}`), label: "orchestration", start: t, end: t, parent: "run" });
+    else if (e.type === "TEXT_MESSAGE_START") begin({ id: `msg:${e.messageId}`, label: "model", start: t, end: t, parent: step ?? "run" });
+    else if (e.type === "TOOL_CALL_START") begin({ id: `tool:${e.toolCallId}`, label: `tool ${e.toolCallName}`, start: t, end: t, parent: step ?? "run" });
+    else {
+      const id = { RUN_FINISHED: "run", STEP_FINISHED: `step:${e.stepName}`, TEXT_MESSAGE_END: `msg:${e.messageId}`, TOOL_CALL_RESULT: `tool:${e.toolCallId}` }[e.type];
+      const s = id ? open.get(id) : undefined;
+      if (s) {
+        s.end = t;
+        open.delete(s.id);
+      }
+      if (e.type === "STEP_FINISHED") step = undefined;
+    }
+  }
+  return out;
+}
+
+const covered = (xs: Span[]) => {
+  let n = 0;
+  let reach = -Infinity;
+  for (const x of [...xs].sort((a, b) => a.start - b.start)) {
+    n += Math.max(0, x.end - Math.max(x.start, reach));
+    reach = Math.max(reach, x.end);
+  }
+  return n;
+};
+
+export const METHODS = ["add up every span's duration", "subtract time covered by children", "split each moment among the work running"] as const;
+
+export function attribute(ss: Span[], method: (typeof METHODS)[number]): Map<string, number> {
+  const out = new Map<string, number>();
+  const add = (k: string, v: number) => out.set(k, (out.get(k) ?? 0) + v);
+  if (method === METHODS[0]) for (const s of ss) add(s.label, s.end - s.start);
+  else if (method === METHODS[1]) for (const s of ss) add(s.label, s.end - s.start - covered(ss.filter((c) => c.parent === s.id)));
+  else {
+    const cuts = [...new Set(ss.flatMap((s) => [s.start, s.end]))].sort((a, b) => a - b);
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      const [a, b] = [cuts[i]!, cuts[i + 1]!];
+      const active = ss.filter((s) => s.start <= a && s.end >= b);
+      const leaves = active.filter((s) => !active.some((c) => c.parent === s.id));
+      for (const s of leaves) add(s.label, (b - a) / leaves.length);
+    }
+  }
+  return out;
+}
+
+export type Step = { cost: number; worst: number; tool: string };
+export type Run = { loop: boolean; steps: Step[] };
+
+export function day(rng: Rng, users: number): Run[][] {
+  return Array.from({ length: users }, () =>
+    Array.from({ length: rng.int(3, 12) }, () => {
+      const loop = rng.next() < 0.04;
+      const stuck = `searchOrders {"q":"${rng.int(1000, 9999)}"}`;
+      return {
+        loop,
+        steps: Array.from({ length: loop ? 30 : rng.int(2, 6) }, (_, i) => {
+          const c = call(rng, "alpha");
+          return { cost: trueCost(c), worst: ((c.fresh + c.read + c.write) * PRICE.input + MAX_OUTPUT * PRICE.output) / 1e6, tool: loop && i > 0 ? stuck : `step ${i} ${rng.int(0, 99)}` };
+        }),
+      };
+    }),
+  );
+}
+
+export const GUARDS = ["no guard", "check the budget before each run", "reserve each call's worst case first", "reserve, and stop a run repeating a tool call"] as const;
+export type Spend = { spent: number; legitStopped: number; loopsStopped: number };
+
+export function spend(runs: Run[], budget: number, guard: (typeof GUARDS)[number]): Spend {
+  const g = GUARDS.indexOf(guard);
+  const r: Spend = { spent: 0, legitStopped: 0, loopsStopped: 0 };
+  for (const run of runs) {
+    const seen = new Map<string, number>();
+    let done = 0;
+    if (g === 1 && r.spent >= budget) {
+      if (!run.loop) r.legitStopped++;
+      continue;
+    }
+    for (const s of run.steps) {
+      if (g >= 2 && r.spent + s.worst > budget) break;
+      r.spent += s.cost;
+      done++;
+      seen.set(s.tool, (seen.get(s.tool) ?? 0) + 1);
+      if (g === 3 && seen.get(s.tool)! >= 3) {
+        r.loopsStopped++;
+        break;
+      }
+    }
+    if (!run.loop && done < run.steps.length) r.legitStopped++;
+  }
+  return r;
+}

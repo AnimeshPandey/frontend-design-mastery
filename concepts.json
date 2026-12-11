@@ -5241,5 +5241,77 @@
       "allowlist",
       "json-rpc"
     ]
+  },
+  {
+    "concept": "token usage accounting",
+    "chapter": "94",
+    "also": [
+      "88"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "inputtokens",
+      "cachedinputtokens"
+    ]
+  },
+  {
+    "concept": "pricing by token part",
+    "chapter": "94",
+    "also": [
+      "56"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "cache read",
+      "price"
+    ]
+  },
+  {
+    "concept": "span tree from an event log",
+    "chapter": "94",
+    "also": [
+      "52"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "span",
+      "tree"
+    ]
+  },
+  {
+    "concept": "attributing concurrent time",
+    "chapter": "94",
+    "also": [
+      "52"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "parallel",
+      "wall time"
+    ]
+  },
+  {
+    "concept": "worst-case budget reservation",
+    "chapter": "94",
+    "also": [
+      "56"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "worst case",
+      "budget"
+    ]
+  },
+  {
+    "concept": "agent loop detection",
+    "chapter": "94",
+    "also": [
+      "89"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "loop",
+      "repeat"
+    ]
   }
 ]
