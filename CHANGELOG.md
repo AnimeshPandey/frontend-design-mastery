@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.0
+
+- Part 14, delivery and reliability (Architect Edition): 49 deployment skew and versioning, 50 feature flags and rollouts, 51 experimentation and metrics, 52 frontend observability, 53 client resilience patterns, 54 testing architecture, 55 performance regression and budgets, 56 SLOs and error budgets. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
+- Mock 13: design an analytics and telemetry SDK. Mock 14: design a feature-flag and experiment client. Both include level expectations.
+- `concepts.json` gains a "Delivery, release & reliability" category; 260 concepts in all.
+- Study plan week 10 and a delivery and reliability short track.
+
 ## v1.3.0
 
 - Part 13, client state and data (Architect Edition): 42 state taxonomy and ownership, 43 reactivity models, 44 state machines and statecharts, 45 forms and validation, 46 query cache and invalidation, 47 API styles and BFF, 48 URL state and deep linking. Each has a deterministic demo, a seeded property test, two challenges, eight interview questions and four quiz questions.

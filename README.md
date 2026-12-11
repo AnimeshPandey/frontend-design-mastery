@@ -37,16 +37,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # unit and property tests across 48 chapters + designs
+npm test                    # unit and property tests across 56 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): `npm run labs`
 
-## Chapters (v1.3 — 48)
+## Chapters (v1.4 — 56)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -98,6 +98,14 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 46 | [46 · Query Cache & Invalidation](46-query-cache-and-invalidation/) | no invalidation 8 of 12 screens stale; tags 0 stale, 58 refetches; everything 240. |
 | 47 | [47 · API Styles & BFF](47-api-styles-and-bff/) | REST 7 requests, 3 round trips; GraphQL and BFF 1; N+1 51 calls vs 2 batched. |
 | 48 | [48 · URL State & Deep Linking](48-url-state-and-deep-linking/) | shared links reproduced 0 vs 100 of 100; history entries 40 vs 1. |
+| 49 | [49 · Deployment Skew & Versioning](49-deployment-skew-and-versioning/) | deleting old assets fails 44.2% of post-deploy navigations; keep 1 h + poll 0. |
+| 50 | [50 · Feature Flags & Rollouts](50-feature-flags-and-rollouts/) | stable hash 0 variant flips vs 616,122 random; gated ramp exposes 992 users vs 100,000. |
+| 51 | [51 · Experimentation & Metrics](51-experimentation-and-metrics/) | A/A false positives 4.9% with one look, 19.5% peeking 10 times; 52/48 split z = 4.00. |
+| 52 | [52 · Frontend Observability](52-frontend-observability/) | 999 error groups by message vs 3 by fingerprint; plain fetch on pagehide loses 88.0%, beacon 0. |
+| 53 | [53 · Client Resilience Patterns](53-client-resilience-patterns/) | 3 retries send 3.43× calls in an incident, budget + breaker 0.09×; page boundary blanks 21.9% of loads. |
+| 54 | [54 · Testing Architecture](54-testing-architecture/) | flaky suite red on 63.9% of clean runs, retry once 2.0%; round-robin shards 51.4% over balance. |
+| 55 | [55 · Performance Regression & Budgets](55-performance-regression-and-budgets/) | single run 25.0% false alarms; median of 15 + MAD catches 82.4% at 4.1%. |
+| 56 | [56 · SLOs & Error Budgets](56-slos-and-error-budgets/) | 5-minute threshold raises 87 alerts in a healthy month, burn-rate alerts 0; fast burn pages in 41 min. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -110,7 +118,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 12 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (192 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (384). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 14 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (224 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (448). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -125,6 +133,9 @@ All 12 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Where should this state live? | 42, 43, 44, 48 |
 | Design a search or listing page | 48, 46, 13, 12, 18 |
 | REST, GraphQL or a BFF? | 47, 07, 46 |
+| How do you ship without breaking users? | 49, 50, 53, 56 |
+| Design an analytics SDK or flag client | 52, 50, 51, 33 |
+| Why is CI flaky and slow? | 54, 55 |
 
 ## How to study
 

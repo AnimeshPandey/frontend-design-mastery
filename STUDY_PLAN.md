@@ -84,6 +84,18 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 62 | [47 api-styles-and-bff](47-api-styles-and-bff/) + [48 url-state-and-deep-linking](48-url-state-and-deep-linking/) |
 | 63 | Mock [12](interviews/12-faceted-search.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 
+## Week 10 — Delivery and reliability (Part 14)
+
+| Day | Unit |
+|-----|------|
+| 64 | [49 deployment-skew-and-versioning](49-deployment-skew-and-versioning/) |
+| 65 | [50 feature-flags-and-rollouts](50-feature-flags-and-rollouts/) + [51 experimentation-and-metrics](51-experimentation-and-metrics/) |
+| 66 | [52 frontend-observability](52-frontend-observability/) |
+| 67 | [53 client-resilience-patterns](53-client-resilience-patterns/) |
+| 68 | [54 testing-architecture](54-testing-architecture/) + [55 performance-regression-and-budgets](55-performance-regression-and-budgets/) |
+| 69 | [56 slos-and-error-budgets](56-slos-and-error-budgets/) |
+| 70 | Mocks [13](interviews/13-analytics-sdk.md) and [14](interviews/14-feature-flag-client.md), scored with [LEVELS.md](interviews/LEVELS.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -91,5 +103,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **A11y + security:** 14, 21–24
 - **Architecture:** 25–28, 17, 07, 09
 - **Client state:** 42–48, then 09, 10, 33
+- **Delivery and reliability:** 49–56, then 20, 26, 28
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).
