@@ -108,6 +108,17 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 76 | Mocks [15](interviews/15-collaborative-editor.md) and [16](interviews/16-whiteboard-design-tool.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 | 77 | Mocks [17](interviews/17-video-player.md), [18](interviews/18-email-client.md) and [19](interviews/19-calendar-app.md) |
 
+## Week 12 — Platform architecture (Part 16)
+
+| Day | Unit |
+|-----|------|
+| 78 | [64 module-graph-and-tree-shaking](64-module-graph-and-tree-shaking/) + [65 monorepo-and-build-caching](65-monorepo-and-build-caching/) |
+| 79 | [66 dependency-graph-health](66-dependency-graph-health/) + [67 migration-strategies](67-migration-strategies/) |
+| 80 | [68 component-api-design](68-component-api-design/) + [69 web-components-and-shadow-dom](69-web-components-and-shadow-dom/) |
+| 81 | [70 css-architecture-at-scale](70-css-architecture-at-scale/) + [71 plugin-and-extension-architecture](71-plugin-and-extension-architecture/) |
+| 82 | Mock [20](interviews/20-microfrontend-platform.md), scored with [LEVELS.md](interviews/LEVELS.md) |
+| 83 | Mock [21](interviews/21-frontend-platform-org.md), then draft an ADR with the [architecture kit](architecture-kit/) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -117,5 +128,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Client state:** 42–48, then 09, 10, 33
 - **Delivery and reliability:** 49–56, then 20, 26, 28
 - **Collaboration and media:** 57–63, then 15, 28, 33, 38
+- **Platform architecture:** 64–71, then 17, 37, 40, 54
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

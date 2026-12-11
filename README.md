@@ -37,16 +37,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # unit and property tests across 63 chapters + designs
+npm test                    # unit and property tests across 71 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): `npm run labs`
 
-## Chapters (v1.5 — 63)
+## Chapters (v1.6 — 71)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -113,6 +113,14 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 61 | [61 · Time-Series Downsampling & Charts](61-timeseries-downsampling-and-charts/) | 1,000,000 points to 2,000: LTTB keeps 20 of 20 spikes, stride 1. |
 | 62 | [62 · Calendar Layout & Time](62-calendar-layout-and-time/) | 200 events in 33 columns, not 200; daily 09:00 stored in UTC drifts on 238 of 365 days, zoned 0. |
 | 63 | [63 · Map Tiles & Spatial Rendering](63-map-tiles-and-spatial-rendering/) | 1-tile prefetch ring cuts blank tile-frames from 3785 to 567 for 232 more requests. |
+| 64 | [64 · Module Graph & Tree Shaking](64-module-graph-and-tree-shaking/) | barrel import bundles 480.3 KB, sideEffects: false or a direct import 12.0 KB; dual ESM/CJS package runs 2 copies. |
+| 65 | [65 · Monorepo & Build Caching](65-monorepo-and-build-caching/) | one change: affected-only builds 8 of 60, API-keyed cache 1; 300 commits average 2.8 builds; critical path 202 s. |
+| 66 | [66 · Dependency Graph Health](66-dependency-graph-health/) | a year unchecked: 11 layer violations, 57 of 104 modules in cycles; layer rule + cycle check 0 and 0. |
+| 67 | [67 · Migration Strategies](67-migration-strategies/) | big bang goes live at sprint 12 with all 11 regressions at once; strangler at sprint 1, 5% canary worst exposure 0.1%. |
+| 68 | [68 · Component API Design](68-component-api-design/) | 10 booleans accept 1024 states, 240 meaningful; 326 of 550 breaking prop changes remove nothing. |
+| 69 | [69 · Web Components & Shadow DOM](69-web-components-and-shadow-dom/) | 14 of 26 page rules leak into light DOM, 0 into a shadow root; 500 instances: 500 sheets vs 1 adopted. |
+| 70 | [70 · CSS Architecture at Scale](70-css-architecture-at-scale/) | 155 of 200 overrides need !important without layers, 0 with @layer; runtime CSS-in-JS holds 1842 rules after 10 renders. |
+| 71 | [71 · Plugin & Extension Architecture](71-plugin-and-extension-architecture/) | shared host object: 20 of 20 plugins reach privileged APIs, facades 10 and 0 ungranted calls; per-plugin timing blames plugin 13. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -125,7 +133,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 19 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (252 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (504). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 21 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (284 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (568). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -145,6 +153,8 @@ All 19 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Why is CI flaky and slow? | 54, 55 |
 | Design a collaborative editor or whiteboard | 57, 58, 59, 15, 28 |
 | Design a video, chart, calendar or map view | 60, 61, 62, 63 |
+| Design a microfrontend platform or plan a front-end org | 64, 65, 66, 67, 37 |
+| Design a component library, CSS system or plugin API | 68, 69, 70, 71, 40 |
 
 ## How to study
 
