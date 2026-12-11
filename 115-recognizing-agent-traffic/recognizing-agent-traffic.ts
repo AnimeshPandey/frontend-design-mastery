@@ -144,3 +144,70 @@ export function validity(sk: number[], rp: number[], w: Window, perHour: number)
   const replayed = rp.filter((d) => !w.nonce && accepted(0, d)).length;
   return { rejected, replayed, captured: rp.length, nonces: w.nonce ? Math.round((perHour * (w.seconds + LEEWAY)) / HOUR) : 0 };
 }
+
+export type SignatureReason =
+  | "malformed"
+  | "wrong tag"
+  | "no signature agent"
+  | "authority not covered"
+  | "signature agent not covered"
+  | "missing created or expires"
+  | "window too long"
+  | "created in the future"
+  | "expired"
+  | "unknown key"
+  | "replayed";
+
+const INPUT = /^\s*([a-z*][a-z0-9_.*-]*)=\(([^)]*)\)((?:;[a-z*][a-z0-9_.*-]*=(?:-?\d+|"[^"]*"))*)\s*$/;
+
+export function checkSignatureInput(
+  req: { signatureInput: string; signatureAgent?: string },
+  directory: Map<string, string[]>,
+  now: number,
+  seen: Set<string>,
+): { ok: true; agent: string; keyid: string; label: string } | { ok: false; reason: SignatureReason } {
+  const fail = (reason: SignatureReason) => ({ ok: false as const, reason });
+  const m = INPUT.exec(req.signatureInput);
+  if (!m) return fail("malformed");
+  const components = (m[2]!.match(/"[^"]*"/g) ?? []).map((c) => c.slice(1, -1));
+  const params = new Map<string, string | number>();
+  for (const [, k, v] of m[3]!.matchAll(/;([a-z*][a-z0-9_.*-]*)=(-?\d+|"[^"]*")/g)) params.set(k!, v!.startsWith('"') ? v!.slice(1, -1) : Number(v));
+  if (params.get("tag") !== "web-bot-auth") return fail("wrong tag");
+  if (req.signatureAgent === undefined) return fail("no signature agent");
+  const agent = req.signatureAgent.trim().replace(/^"(.*)"$/, "$1");
+  if (!components.includes("@authority") && !components.includes("@target-uri")) return fail("authority not covered");
+  if (!components.includes("signature-agent")) return fail("signature agent not covered");
+  const created = params.get("created");
+  const expires = params.get("expires");
+  if (typeof created !== "number" || typeof expires !== "number") return fail("missing created or expires");
+  if (expires - created > 86_400) return fail("window too long");
+  if (created > now + 60) return fail("created in the future");
+  if (now > expires) return fail("expired");
+  const keyid = String(params.get("keyid") ?? "");
+  if (!(directory.get(agent) ?? []).includes(keyid)) return fail("unknown key");
+  const nonce = params.get("nonce");
+  if (nonce !== undefined) {
+    const k = `${agent} ${nonce}`;
+    if (seen.has(k)) return fail("replayed");
+    seen.add(k);
+  }
+  return { ok: true, agent, keyid, label: m[1]! };
+}
+
+export function createDirectoryCache(fetchKeys: (agent: string, now: number) => string[], opts: { ttl: number; negativeTtl: number }) {
+  const entries = new Map<string, { keys: string[]; at: number }>();
+  const load = (agent: string, now: number) => {
+    const e = { keys: fetchKeys(agent, now), at: now };
+    entries.set(agent, e);
+    return e;
+  };
+  return {
+    has(agent: string, keyid: string, now: number) {
+      let e = entries.get(agent);
+      if (!e || now - e.at >= opts.ttl) e = load(agent, now);
+      if (e.keys.includes(keyid)) return true;
+      if (now - e.at >= opts.negativeTtl) e = load(agent, now);
+      return e.keys.includes(keyid);
+    },
+  };
+}
