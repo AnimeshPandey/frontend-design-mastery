@@ -2,6 +2,10 @@
 
 Practice the SDM-shaped **45-minute** frontend system design loop. Every mock below links back to runnable chapter demos — quote numbers you personally ran.
 
+## Levels
+
+Every mock ends with **Level expectations**: what a Senior, Staff and Principal answer adds to the same prompt. The rubric, with green and red signals per interview step, is in [LEVELS.md](LEVELS.md).
+
 ## Time box (every mock)
 
 | Step | Minutes | Must show |
@@ -45,6 +49,7 @@ Practice the SDM-shaped **45-minute** frontend system design loop. Every mock be
 | 09 | [Design resumable file uploader](09-file-uploader.md) | 05, 08, 10, 20, 22, 27 |
 | 10 | [Design e-commerce product page](10-product-page.md) | 06, 07, 17, 18, 20, 26 |
 | 11 | [Design collaborative comments](11-collaborative-comments.md) | 08, 09, 10, 15, 23, 28 |
+| 12 | [Design faceted product listing](12-faceted-search.md) | 12, 13, 18, 42, 46, 48 |
 
 ## Red-flag bank
 

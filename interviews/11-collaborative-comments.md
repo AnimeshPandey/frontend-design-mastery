@@ -70,6 +70,20 @@ Announce new comments politely and announce resolves, keep keyboard focus in the
 
 Be honest about the sync story: comments are append-mostly and ordered by server id, edits use version checks, and anything resembling concurrent text editing of the document itself needs OT or a CRDT, which is out of scope here. Show pending and failed states, keep drafts locally and track comment latency, reconnect rate, conflict rate and rollback rate.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Applies comments optimistically, threads them by parent id and keeps them anchored as the document changes.
+- **Senior:** Sanitises user content, escapes mentions and keeps the thread keyboard-navigable.
+- **Senior:** Syncs over one realtime channel with a cursor and resolves concurrent edits to the same comment.
+- **Staff:** Designs anchoring as a shared service that documents, code review and design tools can all use.
+- **Staff:** Defines the permission model for comments and mentions with the access-control owners.
+- **Staff:** Plans migration of existing comments when the document model changes.
+- **Principal:** Decides whether comments need operational transforms or CRDTs, or whether last-writer-wins is enough.
+- **Principal:** Weighs building collaboration in-house against a vendor by cost and data ownership.
+- **Principal:** Sets notification and moderation policy for mentions across products.
+
 ## Red flags
 
 - Claiming OT or CRDT behaviour with no sync story

@@ -69,6 +69,20 @@ Use the ARIA grid pattern: `role=grid`, rows and cells with `aria-rowindex` and 
 
 Clipboard paste maps rows and columns onto the active range, formulas and cross-sheet references are out of scope, and the grid pattern keeps screen reader users oriented. Track INP on edits, scroll jank, memory per sheet and the share of sorts that ran off the main thread.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Virtualizes rows and columns, keeps cell selection by id and avoids layout thrashing while scrolling.
+- **Senior:** Breaks sort and filter of 100,000 rows into chunks or a worker so no task blocks input over 50 ms.
+- **Senior:** Implements the grid keyboard pattern with roving focus and supports undo for edits.
+- **Staff:** Designs a column and cell renderer API that other teams extend without forking the grid.
+- **Staff:** Defines which work runs on the server (sort, filter, aggregate) and the API contract for it.
+- **Staff:** Sets performance budgets per interaction (scroll, edit, sort) and tests them in CI.
+- **Principal:** Decides build versus buy for the grid by feature gap, licence cost and long-term ownership.
+- **Principal:** Weighs a DOM grid against canvas rendering by accessibility cost and maximum dataset size.
+- **Principal:** Sets the rule for when a team may build a bespoke table instead of using the shared grid.
+
 ## Red flags
 
 - Mounting all 500,000 cells as DOM nodes

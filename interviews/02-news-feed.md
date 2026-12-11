@@ -70,6 +70,20 @@ Virtualization removes offscreen posts from find-in-page and from screen reader 
 
 Serve an app shell for fast first paint, load the first page with the HTML to avoid a request waterfall, pause video outside the viewport, and watch memory over long sessions: [19 memory leaks](../19-memory-leaks/) shows 100 retained listeners without cleanup against 2 with it. Track LCP, CLS, INP while scrolling and the like rollback rate.
 
+## Level expectations
+
+Scored against [LEVELS.md](LEVELS.md).
+
+- **Senior:** Uses cursor pagination with an intersection sentinel, normalizes posts by id and virtualizes once the list passes a few hundred items.
+- **Senior:** Reserves media space so new items and late images cause no layout shift, and keeps scroll position on Back.
+- **Senior:** Applies likes optimistically with rollback and deduplicates posts that arrive twice across pages.
+- **Staff:** Separates the feed shell from post types so other teams can ship a new card type without touching the list.
+- **Staff:** Defines the feed API's cursor and ranking contract and how a ranking change is rolled out without breaking cached pages.
+- **Staff:** Instruments scroll depth, dropped frames and time to first post per device class, with alerts on regressions.
+- **Principal:** Decides where ranking runs and what personalization is worth against cache hit rate and cost.
+- **Principal:** Frames the feed as a platform with a budget per card type, so one team's heavy card cannot slow everyone's feed.
+- **Principal:** Plans for the next client (native, email digest) and what of the feed model must be shared with it.
+
 ## Red flags
 
 - Mounting every loaded post in the DOM
