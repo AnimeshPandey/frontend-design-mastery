@@ -108,3 +108,41 @@ export function replays(rng: Rng, policy: ChallengePolicy, signIns: number, repl
   }
   return { stale, staleAccepted, replayAccepted };
 }
+
+export function createChallengeStore({ ttl, maxPerSession }: { ttl: number; maxPerSession: number }) {
+  const sessions = new Map<string, { c: string; at: number }[]>();
+  let n = 0;
+  return {
+    issue(session: string, now: number) {
+      // ponytail: counter ids keep the demo deterministic; use 16+ random bytes in production
+      const c = sha(`${session}:${++n}`);
+      sessions.set(session, [...(sessions.get(session) ?? []), { c, at: now }].slice(-maxPerSession));
+      return c;
+    },
+    consume(session: string, challenge: string, now: number): boolean {
+      const list = sessions.get(session) ?? [];
+      const i = list.findIndex((e) => e.c === challenge);
+      if (i < 0) return false;
+      const [e] = list.splice(i, 1);
+      return now - e!.at <= ttl;
+    },
+  };
+}
+
+export function createCredentialRegistry() {
+  const creds = new Map<string, { user: string; secret: string; count: number }>();
+  return {
+    register(user: string, credentialId: string, secret: string) {
+      creds.set(credentialId, { user, secret, count: 0 });
+    },
+    verify(user: string, a: Assertion) {
+      const c = creds.get(a.credentialId);
+      if (!c) return "unknown credential";
+      if (c.user !== user) return "wrong user";
+      if (signAssertion(c.secret, a.rpIdHash, a.clientData, a.signCount) !== a.signature) return "bad signature";
+      if ((a.signCount !== 0 || c.count !== 0) && a.signCount <= c.count) return "counter did not increase";
+      c.count = a.signCount;
+      return "ok";
+    },
+  };
+}
