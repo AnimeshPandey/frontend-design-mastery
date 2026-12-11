@@ -4025,5 +4025,69 @@
       "recovery",
       "synced passkeys"
     ]
+  },
+  {
+    "concept": "consent-gated script loader",
+    "chapter": "76",
+    "also": [
+      "74"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "default of deny",
+      "loader"
+    ]
+  },
+  {
+    "concept": "consent categories",
+    "chapter": "76",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "categories",
+      "necessary"
+    ]
+  },
+  {
+    "concept": "consent in cross-origin frames",
+    "chapter": "76",
+    "also": [
+      "36"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "postmessage",
+      "frames"
+    ]
+  },
+  {
+    "concept": "click-to-load placeholders",
+    "chapter": "76",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "placeholder",
+      "click"
+    ]
+  },
+  {
+    "concept": "consent withdrawal",
+    "chapter": "76",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "withdraw",
+      "reload"
+    ]
+  },
+  {
+    "concept": "global privacy control",
+    "chapter": "76",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "global privacy control",
+      "browser signal"
+    ]
   }
 ]
