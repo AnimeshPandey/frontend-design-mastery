@@ -169,3 +169,48 @@ export function stream(ss: Stream[], m: StreamMode) {
   ttft.sort((a, b) => a - b);
   return { median: ttft[Math.floor(ttft.length / 2)]!, p95: ttft[Math.floor(ttft.length * 0.95)]!, leftBlankPer1000: (leftBlank / ss.length) * 1_000, afterPerRequest: after / ss.length };
 }
+
+export function tokenBucket({ rate, size }: { rate: number; size: number }) {
+  if (!(rate > 0) || !(size > 0)) throw new RangeError("rate and size must be positive");
+  let level = size;
+  let last = -Infinity;
+  const refill = (now: number) => {
+    if (last === -Infinity) last = now;
+    if (now > last) {
+      level = Math.min(size, level + (now - last) * rate);
+      last = now;
+    }
+  };
+  return {
+    take(now: number, cost: number): { ok: true; remaining: number } | { ok: false; retryAfter: number } {
+      if (cost > size) throw new RangeError(`cost ${cost} is larger than the bucket`);
+      refill(now);
+      if (level >= cost) {
+        level -= cost;
+        return { ok: true, remaining: level };
+      }
+      return { ok: false, retryAfter: Math.round(((cost - level) / rate) * 1e9) / 1e9 };
+    },
+    settle(now: number, estimated: number, actual: number): number {
+      refill(now);
+      level = Math.min(size, level + estimated - actual);
+      return level;
+    },
+  };
+}
+
+export type RoutedModel = { id: string; provider: string; context: number; inputPrice: number; outputPrice: number; latency: number; features: string[] };
+export type RouteRequest = { inputTokens: number; maxOutput: number; prefer: "price" | "latency"; features?: string[]; allowed?: string[] };
+
+export function route(models: RoutedModel[], req: RouteRequest, health: Record<string, { openUntil: number }>, now: number): string[] {
+  const cost = (m: RoutedModel) => req.inputTokens * m.inputPrice + req.maxOutput * m.outputPrice;
+  const fits = models
+    .map((m, i) => ({ m, i }))
+    .filter(({ m }) => m.context >= req.inputTokens + req.maxOutput && (req.features ?? []).every((f) => m.features.includes(f)) && (!req.allowed || req.allowed.includes(m.id)));
+  if (!fits.length) throw new RangeError("no model fits this request");
+  const key = ({ m }: { m: RoutedModel }) => (req.prefer === "price" ? [cost(m), m.latency] : [m.latency, cost(m)]);
+  const open = ({ m }: { m: RoutedModel }) => ((health[m.provider]?.openUntil ?? -Infinity) > now ? 1 : 0);
+  return fits
+    .sort((a, b) => open(a) - open(b) || key(a)[0]! - key(b)[0]! || key(a)[1]! - key(b)[1]! || a.i - b.i)
+    .map(({ m }) => m.id);
+}
