@@ -5676,5 +5676,77 @@
       "indexeddb",
       "transaction"
     ]
+  },
+  {
+    "concept": "leader election with Web Locks",
+    "chapter": "100",
+    "also": [
+      "28"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "navigator.locks.request",
+      "leader"
+    ]
+  },
+  {
+    "concept": "BroadcastChannel relays",
+    "chapter": "100",
+    "also": [
+      "28"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "broadcastchannel",
+      "relays"
+    ]
+  },
+  {
+    "concept": "SharedWorker connection owner",
+    "chapter": "100",
+    "also": [
+      "28"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "sharedworker",
+      "worker"
+    ]
+  },
+  {
+    "concept": "refresh token rotation races",
+    "chapter": "100",
+    "also": [
+      "73"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "refresh-token rotation",
+      "sign-outs"
+    ]
+  },
+  {
+    "concept": "stealing a lock from a frozen leader",
+    "chapter": "100",
+    "also": [
+      "80"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "steal: true",
+      "heartbeat"
+    ]
+  },
+  {
+    "concept": "the six-connection limit per origin",
+    "chapter": "100",
+    "also": [
+      "28"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "six connections",
+      "http/2"
+    ]
   }
 ]
