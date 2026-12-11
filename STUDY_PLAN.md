@@ -96,6 +96,18 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 69 | [56 slos-and-error-budgets](56-slos-and-error-budgets/) |
 | 70 | Mocks [13](interviews/13-analytics-sdk.md) and [14](interviews/14-feature-flag-client.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 
+## Week 11 — Collaboration, editors and media (Part 15)
+
+| Day | Unit |
+|-----|------|
+| 71 | [57 crdt-and-ot-basics](57-crdt-and-ot-basics/) + [58 rich-text-document-model](58-rich-text-document-model/) |
+| 72 | [59 scene-graph-and-canvas-editor](59-scene-graph-and-canvas-editor/) |
+| 73 | [60 adaptive-bitrate-and-media-pipeline](60-adaptive-bitrate-and-media-pipeline/) |
+| 74 | [61 timeseries-downsampling-and-charts](61-timeseries-downsampling-and-charts/) + [63 map-tiles-and-spatial-rendering](63-map-tiles-and-spatial-rendering/) |
+| 75 | [62 calendar-layout-and-time](62-calendar-layout-and-time/) |
+| 76 | Mocks [15](interviews/15-collaborative-editor.md) and [16](interviews/16-whiteboard-design-tool.md), scored with [LEVELS.md](interviews/LEVELS.md) |
+| 77 | Mocks [17](interviews/17-video-player.md), [18](interviews/18-email-client.md) and [19](interviews/19-calendar-app.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -104,5 +116,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Architecture:** 25–28, 17, 07, 09
 - **Client state:** 42–48, then 09, 10, 33
 - **Delivery and reliability:** 49–56, then 20, 26, 28
+- **Collaboration and media:** 57–63, then 15, 28, 33, 38
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

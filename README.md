@@ -37,16 +37,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # unit and property tests across 56 chapters + designs
+npm test                    # unit and property tests across 63 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): `npm run labs`
 
-## Chapters (v1.4 — 56)
+## Chapters (v1.5 — 63)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -106,6 +106,13 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 54 | [54 · Testing Architecture](54-testing-architecture/) | flaky suite red on 63.9% of clean runs, retry once 2.0%; round-robin shards 51.4% over balance. |
 | 55 | [55 · Performance Regression & Budgets](55-performance-regression-and-budgets/) | single run 25.0% false alarms; median of 15 + MAD catches 82.4% at 4.1%. |
 | 56 | [56 · SLOs & Error Budgets](56-slos-and-error-budgets/) | 5-minute threshold raises 87 alerts in a healthy month, burn-rate alerts 0; fast burn pages in 41 min. |
+| 57 | [57 · CRDT & OT Basics](57-crdt-and-ot-basics/) | index edits agree in 0 of 1000 delivery orders; sequence CRDT agrees and keeps every edit in 1000. |
+| 58 | [58 · Rich Text Document Model](58-rich-text-document-model/) | unnormalized model breaks invariants in 1000 of 1000 states; mapped selection 1000 of 1000, raw offsets 15. |
+| 59 | [59 · Scene Graph & Canvas Editor](59-scene-graph-and-canvas-editor/) | 100,000 shapes: linear hit test checks 73354, grid 9.14; a move repaints 10.22 shapes. |
+| 60 | [60 · Adaptive Bitrate & Media Pipeline](60-adaptive-bitrate-and-media-pipeline/) | 60 s buffer: throughput rule 18 stalls, buffer-based 0; 12 s buffer: 93 vs 188. |
+| 61 | [61 · Time-Series Downsampling & Charts](61-timeseries-downsampling-and-charts/) | 1,000,000 points to 2,000: LTTB keeps 20 of 20 spikes, stride 1. |
+| 62 | [62 · Calendar Layout & Time](62-calendar-layout-and-time/) | 200 events in 33 columns, not 200; daily 09:00 stored in UTC drifts on 238 of 365 days, zoned 0. |
+| 63 | [63 · Map Tiles & Spatial Rendering](63-map-tiles-and-spatial-rendering/) | 1-tile prefetch ring cuts blank tile-frames from 3785 to 567 for 232 more requests. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -118,7 +125,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 14 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (224 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (448). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 19 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (252 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (504). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -136,6 +143,8 @@ All 14 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | How do you ship without breaking users? | 49, 50, 53, 56 |
 | Design an analytics SDK or flag client | 52, 50, 51, 33 |
 | Why is CI flaky and slow? | 54, 55 |
+| Design a collaborative editor or whiteboard | 57, 58, 59, 15, 28 |
+| Design a video, chart, calendar or map view | 60, 61, 62, 63 |
 
 ## How to study
 
