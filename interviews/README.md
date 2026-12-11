@@ -65,6 +65,9 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 25 | [Design an issue tracker that feels instant](25-instant-issue-tracker.md) | 96, 97, 98, 99, 100 |
 | 26 | [Design a self-serve analytics dashboard builder](26-dashboard-builder.md) | 61, 96, 97, 101, 102 |
 | 27 | [Design a visual workflow and agent builder](27-workflow-agent-builder.md) | 88, 89, 92, 98, 103 |
+| 28 | [Design an enterprise AI search assistant](28-enterprise-ai-search.md) | 96, 105, 106, 111 |
+| 29 | [Design an AI editor for documents and code](29-ai-document-and-code-editor.md) | 105, 107, 113 |
+| 30 | [Design an agent that buys and books for people](30-agent-that-buys-and-books.md) | 108, 109, 110 |
 
 ## Red-flag bank
 
