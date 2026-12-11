@@ -6901,5 +6901,77 @@
       "deleting a conversation",
       "erasure"
     ]
+  },
+  {
+    "concept": "opaque origin sandbox",
+    "chapter": "117",
+    "also": [
+      "36"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "opaque origin",
+      "allow-scripts"
+    ]
+  },
+  {
+    "concept": "separate domain for generated code",
+    "chapter": "117",
+    "also": [
+      "77"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "separate domain",
+      "cookies"
+    ]
+  },
+  {
+    "concept": "self-navigation exfiltration",
+    "chapter": "117",
+    "also": [
+      "24"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "navigating the frame itself",
+      "csp"
+    ]
+  },
+  {
+    "concept": "worker watchdog",
+    "chapter": "117",
+    "also": [
+      "53"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "worker",
+      "terminate"
+    ]
+  },
+  {
+    "concept": "host bridge",
+    "chapter": "117",
+    "also": [
+      "36"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "postmessage",
+      "allowlist"
+    ]
+  },
+  {
+    "concept": "no credentials in the frame",
+    "chapter": "117",
+    "also": [
+      "90"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "token",
+      "rows the user picked"
+    ]
   }
 ]
