@@ -46,3 +46,51 @@ export function styleCost(strategy: StyleStrategy, instances: number, cssBytes: 
   const sheets = strategy === "one adopted stylesheet" ? Math.min(1, instances) : instances;
   return { sheets, bytes: sheets * cssBytes };
 }
+
+export function assignSlots(children: Array<{ kind: "element" | "text"; slot?: string }>, slots: Array<{ name?: string }>) {
+  const key = (name?: string) => name ?? "";
+  const first = new Map<string, number>();
+  slots.forEach((s, i) => first.has(key(s.name)) || first.set(key(s.name), i));
+  const assigned: number[][] = slots.map(() => []);
+  const unassigned: number[] = [];
+  children.forEach((c, i) => {
+    const target = first.get(c.kind === "text" ? "" : key(c.slot));
+    if (target === undefined) unassigned.push(i);
+    else assigned[target]!.push(i);
+  });
+  return { assigned, showsFallback: assigned.map((a) => a.length === 0), unassigned };
+}
+
+export function createControl(opts: { name: string; required: boolean; defaultValue: string }) {
+  let value = opts.defaultValue;
+  let custom = "";
+  let disabled = false;
+  const validity = () => {
+    const valueMissing = opts.required && value === "";
+    const customError = custom !== "";
+    return { valueMissing, customError, valid: !valueMissing && !customError };
+  };
+  return {
+    name: opts.name,
+    value: () => value,
+    setValue: (v: string) => void (value = v),
+    setCustomValidity: (msg: string) => void (custom = msg),
+    setDisabled: (d: boolean) => void (disabled = d),
+    disabled: () => disabled,
+    validity,
+    reset: () => void (value = opts.defaultValue),
+  };
+}
+
+export function createForm() {
+  const controls: Array<ReturnType<typeof createControl>> = [];
+  return {
+    add: (c: ReturnType<typeof createControl>) => void controls.push(c),
+    submit(): Array<[string, string]> | null {
+      const live = controls.filter((c) => !c.disabled());
+      if (live.some((c) => !c.validity().valid)) return null;
+      return live.filter((c) => c.name).map((c) => [c.name, c.value()]);
+    },
+    reset: () => controls.forEach((c) => c.reset()),
+  };
+}
