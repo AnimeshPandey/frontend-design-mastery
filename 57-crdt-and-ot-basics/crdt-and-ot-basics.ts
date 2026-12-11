@@ -4,7 +4,7 @@ export type Op =
   | { type: "ins"; c: number; r: number; ch: string; parent: string | null }
   | { type: "del"; c: number; r: number; target: string };
 
-type Node = { id: string; c: number; r: number; ch: string; deleted: boolean; children: string[] };
+type Node = { id: string; c: number; r: number; ch: string; deleted: boolean; children: string[]; parent: string | null; deletedBy?: [number, number] };
 
 export const idOf = (c: number, r: number) => `${c}@${r}`;
 
@@ -38,12 +38,15 @@ export function createRga(replica: number, initial = "") {
       clock = Math.max(clock, op.c);
       seen[op.r] = Math.max(seen[op.r] ?? 0, op.c);
       if (op.type === "del") {
-        nodes.get(op.target)!.deleted = true;
+        const n = nodes.get(op.target);
+        if (!n) return;
+        n.deleted = true;
+        n.deletedBy ??= [op.c, op.r];
         return;
       }
       const id = idOf(op.c, op.r);
       if (nodes.has(id)) return;
-      nodes.set(id, { id, c: op.c, r: op.r, ch: op.ch, deleted: false, children: [] });
+      nodes.set(id, { id, c: op.c, r: op.r, ch: op.ch, deleted: false, children: [], parent: op.parent });
       const siblings = op.parent === null ? root : nodes.get(op.parent)!.children;
       siblings.push(id);
       siblings.sort(newer);
@@ -62,6 +65,23 @@ export function createRga(replica: number, initial = "") {
     text: () => visible().map((n) => n.ch).join(""),
     tombstones: () => [...nodes.values()].filter((n) => n.deleted).length,
     seen: () => ({ ...seen }),
+    gc(vectors: Record<number, number>[]) {
+      let removed = 0;
+      for (let changed = true; changed; ) {
+        changed = false;
+        for (const n of nodes.values()) {
+          if (!n.deletedBy || n.children.length > 0) continue;
+          const [c, r] = n.deletedBy;
+          if (!vectors.every((v) => (v[r] ?? 0) >= c)) continue;
+          const siblings = n.parent === null ? root : nodes.get(n.parent)!.children;
+          siblings.splice(siblings.indexOf(n.id), 1);
+          nodes.delete(n.id);
+          removed++;
+          changed = true;
+        }
+      }
+      return removed;
+    },
   };
   [...initial].forEach((ch, i) => doc.apply({ type: "ins", c: i + 1, r: -1, ch, parent: i === 0 ? null : idOf(i, -1) }));
   return doc;
@@ -155,3 +175,8 @@ export function runSeed(rng: Rng) {
   });
   return { crdt: outcome(crdtTexts), index: outcome(indexTexts), lww: outcome([lwwText, lwwText, lwwText]) };
 }
+
+export const createRgaWithGc = createRga;
+
+/** True unless both words survive as contiguous runs. */
+export const interleaves = (merged: string, a: string, b: string) => !(merged.includes(a) && merged.includes(b));
