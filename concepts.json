@@ -6829,5 +6829,77 @@
       "nonces",
       "clock"
     ]
+  },
+  {
+    "concept": "memory scope per project",
+    "chapter": "116",
+    "also": [
+      "106"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "separate memory per project",
+      "preferences"
+    ]
+  },
+  {
+    "concept": "preference profile",
+    "chapter": "116",
+    "also": [
+      "76"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "user profile",
+      "preferences only"
+    ]
+  },
+  {
+    "concept": "source of record re-read",
+    "chapter": "116",
+    "also": [
+      "46"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "source of record",
+      "re-read"
+    ]
+  },
+  {
+    "concept": "planted memory",
+    "chapter": "116",
+    "also": [
+      "92"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "planted memories",
+      "injection"
+    ]
+  },
+  {
+    "concept": "memory provenance",
+    "chapter": "116",
+    "also": [
+      "106"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "came from",
+      "source"
+    ]
+  },
+  {
+    "concept": "deletion by source",
+    "chapter": "116",
+    "also": [
+      "76"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "deleting a conversation",
+      "erasure"
+    ]
   }
 ]
