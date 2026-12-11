@@ -5602,5 +5602,79 @@
       "layout",
       "visibility rules"
     ]
+  },
+  {
+    "concept": "sync engines",
+    "chapter": "99",
+    "also": [
+      "33",
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "sync engine",
+      "local"
+    ]
+  },
+  {
+    "concept": "partial bootstrap",
+    "chapter": "99",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "bootstrap",
+      "background"
+    ]
+  },
+  {
+    "concept": "query-driven sync",
+    "chapter": "99",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "query-driven sync",
+      "shapes"
+    ]
+  },
+  {
+    "concept": "rebasing pending mutations",
+    "chapter": "99",
+    "also": [
+      "33",
+      "57"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "rebasing",
+      "pending"
+    ]
+  },
+  {
+    "concept": "operations instead of values",
+    "chapter": "99",
+    "also": [
+      "57"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "operations",
+      "last write"
+    ]
+  },
+  {
+    "concept": "batched IndexedDB transactions",
+    "chapter": "99",
+    "also": [
+      "33"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "indexeddb",
+      "transaction"
+    ]
   }
 ]
