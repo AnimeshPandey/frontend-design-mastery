@@ -1,6 +1,7 @@
 /**
  * Sequential vs parallel vs DAG fetch timing with an injectable network.
  */
+import { realClock } from "../lib/clock.js";
 import type { FakeNetwork } from "../lib/fake-network.js";
 
 export type FetchFn = (url: string) => Promise<unknown>;
@@ -62,7 +63,7 @@ export function networkFetch(net: FakeNetwork): FetchFn {
 }
 
 /** Fake-clock aware "now" injected by demos via global override — default Date. */
-let nowFn = () => Date.now();
+let nowFn = realClock().now;
 export function setNow(fn: () => number): void {
   nowFn = fn;
 }

@@ -1,3 +1,4 @@
+import { realClock } from "../lib/clock.js";
 /**
  * Command history with optional coalesce so a burst of typing becomes one undo step.
  */
@@ -35,7 +36,7 @@ export function createHistoryStack<S>(
 ): HistoryStack<S> {
   const limit = opts.limit ?? 100;
   const coalesceWindowMs = opts.coalesceWindowMs ?? 0;
-  const now = opts.now ?? (() => Date.now());
+  const now = opts.now ?? realClock().now;
 
   let state = initial;
   const undoStack: Entry<S>[] = [];
