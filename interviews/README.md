@@ -50,6 +50,8 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 10 | [Design e-commerce product page](10-product-page.md) | 06, 07, 17, 18, 20, 26 |
 | 11 | [Design collaborative comments](11-collaborative-comments.md) | 08, 09, 10, 15, 23, 28 |
 | 12 | [Design faceted product listing](12-faceted-search.md) | 12, 13, 18, 42, 46, 48 |
+| 13 | [Design an analytics and telemetry SDK](13-analytics-sdk.md) | 01, 20, 28, 33, 52 |
+| 14 | [Design a feature-flag and experiment client](14-feature-flag-client.md) | 26, 49, 50, 51 |
 
 ## Red-flag bank
 
