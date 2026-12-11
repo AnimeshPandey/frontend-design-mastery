@@ -70,3 +70,51 @@ export function simulateEvents(rng: Rng, plugins: Plugin[], events: number, perP
   const top = byPlugin.indexOf(Math.max(...byPlugin));
   return { longTasks, blocking, longest, top: perPluginTasks ? top : -1, topShare: perPluginTasks && blocking ? byPlugin[top]! / blocking : 0 };
 }
+
+export function createAuthority() {
+  type Entry = { caps: Set<string>; parent?: object; revoked: boolean };
+  const tokens = new WeakMap<object, Entry>();
+  const live = (t: object): Entry | undefined => {
+    const e = tokens.get(t);
+    if (!e) return undefined;
+    for (let n: Entry | undefined = e; n; n = n.parent ? tokens.get(n.parent) : undefined) if (n.revoked) return undefined;
+    return e;
+  };
+  const issue = (caps: Iterable<string>, parent?: object) => {
+    const t = Object.freeze({});
+    tokens.set(t, { caps: new Set(caps), parent, revoked: false });
+    return t;
+  };
+  return {
+    mint: (caps: string[]) => issue(caps),
+    check: (t: object, cap: string) => live(t)?.caps.has(cap) ?? false,
+    attenuate(t: object, caps: string[]) {
+      const e = live(t);
+      if (!e) throw new Error("revoked or unknown token");
+      return issue(caps.filter((c) => e.caps.has(c)), t);
+    },
+    revoke(t: object) {
+      const e = tokens.get(t);
+      if (e) e.revoked = true;
+    },
+  };
+}
+
+export function createExtensionHost(contracts: Record<string, string[]>) {
+  const parse = (v: string) => v.split(".").map(Number);
+  const cmp = (a: number[], b: number[]) => a[0]! - b[0]! || a[1]! - b[1]! || a[2]! - b[2]!;
+  return {
+    load(manifest: { name: string; contract: string; uses: string[] }) {
+      const min = parse(manifest.contract.replace(/^\^/, ""));
+      const match = Object.keys(contracts)
+        .map(parse)
+        .filter((v) => v[0] === min[0] && cmp(v, min) >= 0)
+        .sort(cmp)
+        .at(-1);
+      if (!match) return { ok: false, contract: null, missing: [] as string[] };
+      const contract = match.join(".");
+      const missing = manifest.uses.filter((m) => !contracts[contract]!.includes(m));
+      return { ok: missing.length === 0, contract, missing };
+    },
+  };
+}
