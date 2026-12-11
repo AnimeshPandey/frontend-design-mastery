@@ -57,6 +57,8 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 17 | [Design a video streaming UI](17-video-player.md) | 17, 18, 21, 60 |
 | 18 | [Design an email client](18-email-client.md) | 11, 12, 14, 33, 45, 46 |
 | 19 | [Design a calendar application](19-calendar-app.md) | 11, 33, 46, 62 |
+| 20 | [Design a microfrontend platform for 20 teams](20-microfrontend-platform.md) | 36, 37, 49, 64, 65, 66, 67, 68 |
+| 21 | [Plan the front-end architecture for a 200-engineer organization](21-frontend-platform-org.md) | 52, 54, 55, 56, 65, 66, 67, 68 |
 
 ## Red-flag bank
 
