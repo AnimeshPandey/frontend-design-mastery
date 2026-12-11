@@ -41,3 +41,23 @@ export function sampleRatioZ(nA: number, nB: number, shareA = 0.5): number {
 
 export const SRM_Z = 3.290527;
 export const srmFlagged = (nA: number, nB: number, shareA = 0.5) => Math.abs(sampleRatioZ(nA, nB, shareA)) > SRM_Z;
+
+const CHI2_P001 = [10.828, 13.816, 16.266, 18.467, 20.515, 22.458, 24.322, 26.124, 27.877];
+
+export function srmChiSquare(observed: number[], shares: number[]) {
+  const n = observed.reduce((a, b) => a + b, 0);
+  const chi2 = observed.reduce((sum, o, i) => {
+    const expected = n * shares[i]!;
+    return sum + (o - expected) ** 2 / expected;
+  }, 0);
+  const df = observed.length - 1;
+  return { chi2, df, flagged: chi2 > CHI2_P001[df - 1]! };
+}
+
+export const obrienFleming = (looks: number, finalZ: number) =>
+  Array.from({ length: looks }, (_, i) => finalZ * Math.sqrt(looks / (i + 1)));
+
+export function firstCrossing(z: number[], boundaries: number[]): number | null {
+  const i = z.findIndex((v, k) => Math.abs(v) >= boundaries[k]!);
+  return i === -1 ? null : i;
+}
