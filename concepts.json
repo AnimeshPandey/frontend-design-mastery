@@ -2631,5 +2631,47 @@
     "terms": [
       "exposure"
     ]
+  },
+  {
+    "concept": "A/A test",
+    "chapter": "51",
+    "also": [
+      "50"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "a/a test"
+    ]
+  },
+  {
+    "concept": "peeking inflates false positives",
+    "chapter": "51",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "peeking",
+      "false positive"
+    ]
+  },
+  {
+    "concept": "sample ratio mismatch",
+    "chapter": "51",
+    "also": [
+      "50"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "sample ratio mismatch"
+    ]
+  },
+  {
+    "concept": "sequential testing boundaries",
+    "chapter": "51",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "sequential",
+      "boundaries"
+    ]
   }
 ]

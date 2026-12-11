@@ -207,4 +207,8 @@ export const QUESTIONS: Q[] = [
   ["50", "Why include the flag key in the bucketing hash?", ["It makes hashing faster","So each flag's groups are independent instead of the same users every time","It is required by HTTP","It hides the user id"], 1, "Otherwise experiments share treatment groups."],
   ["50", "What does raising a hash-based rollout from 10% to 50% do to the users already in it?", ["Reshuffles them","Removes half","Keeps them all and adds new buckets","Resets their variant"], 2, "Admission is bucket below threshold, so it only grows."],
   ["50", "In the chapter 50 demo, how many users does the gated ramp expose to the bad build?", ["100,000","50,000","0","992, halting at the 1% stage"], 3, "All at once exposes all 100,000."],
+  ["51", "Why does checking an A/B test daily and stopping at significance inflate false positives?", ["Each look is another chance for noise to cross the threshold","Daily checks change the users","Dashboards round numbers","Significance tests need weekly data"], 0, "Ten peeks at α = 0.05 is not a 5% test."],
+  ["51", "What does a sample ratio mismatch indicate?", ["The treatment worked","Assignment or logging is losing or misplacing users in one arm","The test needs more metrics","The conversion rate is low"], 1, "Results from a broken split are suspect."],
+  ["51", "What do both arms of an A/A test receive?", ["Different prices","Different layouts","The same experience","No logging"], 2, "Any significant difference is a false positive or a bug."],
+  ["51", "In the chapter 51 demo, what false-positive rates do one look and 10 peeks give?", ["0% and 5%","5% and 5%","19.5% and 4.9%","4.9% with one look and 19.5% with 10 peeks"], 3, "Peeking roughly quadruples the false-positive rate."],
 ];
