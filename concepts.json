@@ -3963,5 +3963,67 @@
       "blocking time",
       "facade"
     ]
+  },
+  {
+    "concept": "relying party id scoping",
+    "chapter": "75",
+    "also": [
+      "72"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "rp id",
+      "relying party"
+    ]
+  },
+  {
+    "concept": "phishing-resistant authentication",
+    "chapter": "75",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "phishing",
+      "look-alike"
+    ]
+  },
+  {
+    "concept": "real-time relay of one-time codes",
+    "chapter": "75",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "one-time code",
+      "relay"
+    ]
+  },
+  {
+    "concept": "single-use challenges with a lifetime",
+    "chapter": "75",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "single-use",
+      "challenge"
+    ]
+  },
+  {
+    "concept": "signature counter and clone detection",
+    "chapter": "75",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "counter",
+      "clone"
+    ]
+  },
+  {
+    "concept": "passkey account recovery",
+    "chapter": "75",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "recovery",
+      "synced passkeys"
+    ]
   }
 ]
