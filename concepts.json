@@ -2977,5 +2977,69 @@
       "paste",
       "coerce"
     ]
+  },
+  {
+    "concept": "scene graph",
+    "chapter": "59",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "scene graph",
+      "world transform"
+    ]
+  },
+  {
+    "concept": "affine transform matrices",
+    "chapter": "59",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "affine",
+      "settransform",
+      "dommatrix"
+    ]
+  },
+  {
+    "concept": "spatial index",
+    "chapter": "59",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "spatial index",
+      "quadtree",
+      "r-tree"
+    ]
+  },
+  {
+    "concept": "hit testing",
+    "chapter": "59",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "hit test",
+      "inverse"
+    ]
+  },
+  {
+    "concept": "dirty-rectangle redraw",
+    "chapter": "59",
+    "also": [
+      "38"
+    ],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "dirty rectangle",
+      "repaint"
+    ]
+  },
+  {
+    "concept": "snapping guides",
+    "chapter": "59",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "snap",
+      "guide"
+    ]
   }
 ]
