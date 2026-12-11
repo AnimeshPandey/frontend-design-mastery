@@ -87,3 +87,64 @@ export function instability(g: Graph): number[] {
 export function clone(g: Graph): Graph {
   return { modules: g.modules, imports: g.imports.map((o) => [...o]) };
 }
+
+export function stronglyConnected(g: Graph): number[][] {
+  const n = g.modules.length;
+  const index = new Array<number>(n).fill(-1);
+  const low = new Array<number>(n).fill(0);
+  const onStack = new Array<boolean>(n).fill(false);
+  const stack: number[] = [];
+  const out: number[][] = [];
+  let next = 0;
+  for (let root = 0; root < n; root++) {
+    if (index[root] !== -1) continue;
+    const work: Array<[number, number]> = [[root, 0]];
+    while (work.length) {
+      const top = work[work.length - 1]!;
+      const [v, i] = top;
+      if (i === 0) {
+        index[v] = low[v] = next++;
+        stack.push(v);
+        onStack[v] = true;
+      }
+      const edges = g.imports[v]!;
+      if (i < edges.length) {
+        top[1]++;
+        const w = edges[i]!;
+        if (index[w] === -1) work.push([w, 0]);
+        else if (onStack[w]) low[v] = Math.min(low[v]!, index[w]!);
+        continue;
+      }
+      work.pop();
+      if (work.length) {
+        const parent = work[work.length - 1]![0];
+        low[parent] = Math.min(low[parent]!, low[v]!);
+      }
+      if (low[v] === index[v]) {
+        const comp: number[] = [];
+        let w: number;
+        do {
+          w = stack.pop()!;
+          onStack[w] = false;
+          comp.push(w);
+        } while (w !== v);
+        if (comp.length > 1 || g.imports[v]!.includes(v)) out.push(comp.sort((a, b) => a - b));
+      }
+    }
+  }
+  return out.sort((a, b) => a[0]! - b[0]!);
+}
+
+export function ratchet(baseline: string[] | null, g: Graph) {
+  const now = g.imports.flatMap((out, i) =>
+    out.filter((t) => !allowed(g.modules[i]!, g.modules[t]!)).map((t) => `${g.modules[i]!.name} -> ${g.modules[t]!.name}`),
+  ).sort();
+  if (!baseline) return { newViolations: [], fixed: [], baseline: now };
+  const current = new Set(now);
+  const known = new Set(baseline);
+  return {
+    newViolations: now.filter((v) => !known.has(v)),
+    fixed: baseline.filter((v) => !current.has(v)),
+    baseline: baseline.filter((v) => current.has(v)),
+  };
+}
