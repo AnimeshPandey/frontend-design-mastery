@@ -87,3 +87,32 @@ export function mainThread(rng: Rng, loads: number, lazy: boolean) {
   }
   return { busy: busy / loads, blocking: blocking / loads };
 }
+
+export function verifyIntegrity(body: string, integrity: string): boolean {
+  const order = ["sha256", "sha384", "sha512"] as const;
+  const items = integrity
+    .split(/\s+/)
+    .map((token) => token.split("?")[0]!.match(/^(sha256|sha384|sha512)-(.+)$/))
+    .filter((m): m is RegExpMatchArray => m !== null);
+  if (items.length === 0) return true;
+  const strongest = order.filter((a) => items.some((m) => m[1] === a)).at(-1)!;
+  return items.some((m) => m[1] === strongest && sri(body, strongest) === `${strongest}-${m[2]}`);
+}
+
+type Registries = { private: Record<string, string[]>; public: Record<string, string[]> };
+
+export function createResolver(opts: { privateScopes: string[]; privateNames: string[]; registries: Registries }) {
+  const parse = (v: string) => v.split(".").map(Number);
+  const cmp = (a: number[], b: number[]) => a[0]! - b[0]! || a[1]! - b[1]! || a[2]! - b[2]!;
+  return (name: string, range: string) => {
+    const internal = opts.privateNames.includes(name) || opts.privateScopes.some((s) => name.startsWith(`${s}/`));
+    const registry = internal ? "private" : "public";
+    const min = parse(range.replace(/^\^/, ""));
+    const best = (opts.registries[registry][name] ?? [])
+      .map(parse)
+      .filter((v) => v[0] === min[0] && cmp(v, min) >= 0)
+      .sort(cmp)
+      .at(-1);
+    return best ? { registry, version: best.join(".") } : null;
+  };
+}
