@@ -3334,5 +3334,65 @@
       "evaluate",
       "cycle"
     ]
+  },
+  {
+    "concept": "affected-only builds",
+    "chapter": "65",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "affected",
+      "git diff"
+    ]
+  },
+  {
+    "concept": "content-hash build cache",
+    "chapter": "65",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "content-hash",
+      "cache"
+    ]
+  },
+  {
+    "concept": "remote build cache",
+    "chapter": "65",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "remote cache",
+      "poison"
+    ]
+  },
+  {
+    "concept": "critical path of a build graph",
+    "chapter": "65",
+    "also": [
+      "07"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "critical path"
+    ]
+  },
+  {
+    "concept": "declared task inputs",
+    "chapter": "65",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "declared",
+      "global inputs"
+    ]
+  },
+  {
+    "concept": "declaration-file keys",
+    "chapter": "65",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "declaration"
+    ]
   }
 ]
