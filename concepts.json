@@ -5097,5 +5097,77 @@
       "input",
       "agreed"
     ]
+  },
+  {
+    "concept": "indirect prompt injection",
+    "chapter": "92",
+    "also": [
+      "89"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "injection",
+      "hidden instruction"
+    ]
+  },
+  {
+    "concept": "the renderer as an exfiltration sink",
+    "chapter": "92",
+    "also": [
+      "24"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "image",
+      "no click"
+    ]
+  },
+  {
+    "concept": "source-tagged context",
+    "chapter": "92",
+    "also": [
+      "22"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "source",
+      "provenance"
+    ]
+  },
+  {
+    "concept": "guarding sinks, not content",
+    "chapter": "92",
+    "also": [
+      "74"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "recipient",
+      "sink"
+    ]
+  },
+  {
+    "concept": "the lethal trifecta",
+    "chapter": "92",
+    "also": [
+      "76"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "lethal trifecta",
+      "private data"
+    ]
+  },
+  {
+    "concept": "evals with confidence intervals",
+    "chapter": "92",
+    "also": [
+      "51"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "interval",
+      "samples"
+    ]
   }
 ]
