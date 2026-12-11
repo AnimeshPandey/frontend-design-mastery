@@ -120,3 +120,33 @@ export function theming(how: Theming, tenantCount: number, v: Visit): { builds: 
   if (how === "theme fetched after the app starts") return { builds: 1, cdnObjects: CHUNKS + tenantCount, wrongBrandMs: v.boot + v.rtt, switchKb: THEME_KB };
   return { builds: 1, cdnObjects: CHUNKS + tenantCount, wrongBrandMs: 0, switchKb: THEME_KB };
 }
+
+export function unscopedKeys(log: { tenant: string; key: unknown[] }[], global: string[]): string[] {
+  const has = (v: unknown, tenant: string): boolean =>
+    typeof v === "string" ? v === tenant : Array.isArray(v) ? v.some((x) => has(x, tenant)) : v !== null && typeof v === "object" ? Object.values(v).some((x) => has(x, tenant)) : false;
+  const out = new Set<string>();
+  for (const { tenant, key } of log) if (!global.includes(String(key[0])) && !has(key, tenant)) out.add(JSON.stringify(key));
+  return [...out];
+}
+
+type PlanDef = { features: string[]; limits?: Record<string, number>; extends?: string };
+type Account = { plan: string; overrides?: Override[]; trial?: { plan: string; until: number }; usage?: Record<string, number> };
+type Reason = "override" | "plan" | "trial" | "limit" | "not in plan";
+
+export function entitled(plans: Record<string, PlanDef>, t: Account, feature: string, now: number): { allowed: boolean; reason: Reason } {
+  const o = (t.overrides ?? []).filter((x) => x.feature === feature && (x.until === undefined || now < x.until)).at(-1);
+  if (o) return { allowed: o.allow, reason: "override" };
+  const grant = (name: string, seen: Set<string>): { has: boolean; limit: number } => {
+    const p = plans[name];
+    if (!p || seen.has(name)) return { has: false, limit: Infinity };
+    seen.add(name);
+    const parent = p.extends ? grant(p.extends, seen) : { has: false, limit: Infinity };
+    return { has: p.features.includes(feature) || parent.has, limit: p.limits?.[feature] ?? parent.limit };
+  };
+  const used = t.usage?.[feature] ?? 0;
+  const base = grant(t.plan, new Set());
+  if (base.has && used < base.limit) return { allowed: true, reason: "plan" };
+  const trial = t.trial && now < t.trial.until ? grant(t.trial.plan, new Set()) : undefined;
+  if (trial?.has && used < trial.limit) return { allowed: true, reason: "trial" };
+  return { allowed: false, reason: base.has || trial?.has ? "limit" : "not in plan" };
+}
