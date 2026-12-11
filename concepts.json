@@ -6108,5 +6108,77 @@
       "tool result clearing",
       "compaction"
     ]
+  },
+  {
+    "concept": "permission-aware retrieval",
+    "chapter": "106",
+    "also": [
+      "96"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "permission-aware retrieval",
+      "top 10"
+    ]
+  },
+  {
+    "concept": "post-filtering",
+    "chapter": "106",
+    "also": [
+      "96"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "post-filtering",
+      "search, then check"
+    ]
+  },
+  {
+    "concept": "pre-filtering",
+    "chapter": "106",
+    "also": [
+      "13"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "pre-filtering",
+      "metadata filters"
+    ]
+  },
+  {
+    "concept": "change feed",
+    "chapter": "106",
+    "also": [
+      "96"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "change feed",
+      "new-enemy"
+    ]
+  },
+  {
+    "concept": "citation verification",
+    "chapter": "106",
+    "also": [
+      "92"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "citation verification",
+      "normalised"
+    ]
+  },
+  {
+    "concept": "oversharing",
+    "chapter": "106",
+    "also": [
+      "92"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "oversharing",
+      "restricted content discovery"
+    ]
   }
 ]
