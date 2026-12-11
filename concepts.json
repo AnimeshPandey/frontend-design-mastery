@@ -2798,5 +2798,48 @@
       "shard",
       "least-loaded"
     ]
+  },
+  {
+    "concept": "noise in benchmark runs",
+    "chapter": "55",
+    "also": [
+      "54"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "noise",
+      "outlier"
+    ]
+  },
+  {
+    "concept": "median absolute deviation",
+    "chapter": "55",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "mad",
+      "median"
+    ]
+  },
+  {
+    "concept": "change-point detection",
+    "chapter": "55",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "cusum",
+      "change-point"
+    ]
+  },
+  {
+    "concept": "performance budget",
+    "chapter": "55",
+    "also": [
+      "17"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "budget"
+    ]
   }
 ]
