@@ -84,3 +84,42 @@ export function evaluate(vs: Visitor[], s: Strategy) {
   }
   return { p75Ms: p75(loads), p75LowMs: p75(lowLoads), kills, richShare: rich / vs.length, meanKB: kb / vs.length };
 }
+
+export function chooseVariant(headers: Record<string, string>) {
+  const h = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v.trim().toLowerCase()]));
+  const vary = "Save-Data, Device-Memory, ECT";
+  const memory = Number(h["sec-ch-device-memory"] ?? h["device-memory"]);
+  if (h["save-data"] === "on") return { variant: "lite" as const, reason: "save-data", vary };
+  if (Number.isFinite(memory) && memory <= 2) return { variant: "lite" as const, reason: "device-memory", vary };
+  if (["slow-2g", "2g", "3g"].includes(h["ect"] ?? "")) return { variant: "lite" as const, reason: "network", vary };
+  return { variant: "full" as const, reason: "default", vary };
+}
+
+export function createQualityGovernor(o: { levels: string[]; start: string; dropAfter: number; raiseAfter: number; jankMs: number }) {
+  let level = o.levels.indexOf(o.start);
+  let need = o.raiseAfter;
+  let jank = 0;
+  let smooth = 0;
+  return {
+    frame(ms: number) {
+      if (ms > o.jankMs) {
+        smooth = 0;
+        if (++jank >= o.dropAfter) {
+          jank = 0;
+          if (level > 0) {
+            level--;
+            need *= 2;
+          }
+        }
+      } else {
+        jank = 0;
+        if (++smooth >= need) {
+          smooth = 0;
+          if (level < o.levels.length - 1) level++;
+        }
+      }
+      return o.levels[level]!;
+    },
+    level: () => o.levels[level]!,
+  };
+}
