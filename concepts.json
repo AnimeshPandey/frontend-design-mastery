@@ -2585,5 +2585,51 @@
       "version poll",
       "reload"
     ]
+  },
+  {
+    "concept": "stable hash bucketing",
+    "chapter": "50",
+    "also": [
+      "26"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "bucket",
+      "hash",
+      "sticky"
+    ]
+  },
+  {
+    "concept": "staged rollout with error gate",
+    "chapter": "50",
+    "also": [
+      "49"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "ramp",
+      "gate"
+    ]
+  },
+  {
+    "concept": "deploy vs release",
+    "chapter": "50",
+    "also": [
+      "49"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "deploy",
+      "release"
+    ]
+  },
+  {
+    "concept": "exposure logging",
+    "chapter": "50",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "exposure"
+    ]
   }
 ]
