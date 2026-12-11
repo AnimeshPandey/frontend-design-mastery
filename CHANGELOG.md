@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.9.0
+
+- Part 19, architecture leadership (Architect Edition): 84 decision frameworks and ADRs, 85 tech debt and ROI, 86 team topology and ownership. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
+- The architecture kit is complete: a 25-question review checklist, a capacity and cost worksheet, a fitness-function catalogue, a postmortem template, and six worked ADRs (rendering strategy, state and data layer, microfrontends or not, build and monorepo, auth and session, design-token strategy) that quote the chapter demos for their numbers. Every worked ADR passes the chapter 84 ADR linter.
+- `concepts.json` gains a "Decision-making & leadership" category; 435 concepts in all.
+- Study plan week 15 and an architecture leadership short track.
+
 ## v1.8.0
 
 - Part 18, advanced rendering and delivery (Architect Edition): 78 animation pipeline, 79 server components and islands, 80 prefetch, prerender and the back/forward cache, 81 CDN and edge architecture, 82 HTTP transport and prioritization, 83 adaptive loading and device tiers. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
