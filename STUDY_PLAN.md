@@ -1,12 +1,13 @@
-# Study plan (15 weeks, three tracks)
+# Study plan (16 weeks, four tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
 | **Foundations** | L3 Senior | 1–8 | 01–41 (Parts 1–12) | 01–11 | explain every demo number in [CHEATSHEET.md](CHEATSHEET.md) and pass `npm run quiz -- --level L3` |
 | **Architect** | L4–L5 | 9–12 | 42–71 (Parts 13–16) | 12–17, 20 | run a 45-minute mock at the Staff bar in [LEVELS.md](interviews/LEVELS.md) |
 | **Staff** | L5–L6 | 13–15 | 72–86 (Parts 17–19) plus the [architecture kit](architecture-kit/) | 18, 19, 21, 22 | write an ADR that passes the chapter 84 lint and defend it in a review |
+| **Agentic** | L4–L6 | 16 | 87–95 (Part 20) plus [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) | 23, 24 | run mock 23 at the Staff bar and explain, with demo numbers, why ADR 0007 chose AG-UI |
 
-Each track assumes the one before it. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others. Already senior? Skim weeks 1–8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
@@ -159,6 +160,21 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 99 | Read two [worked ADRs](architecture-kit/README.md#worked-adrs) and the [review checklist](architecture-kit/review-checklist.md) |
 | 100 | Write an ADR for a decision in your own codebase with the [template](architecture-kit/adr-template.md), and pick its [fitness function](architecture-kit/fitness-functions.md) |
 
+## Week 16 — Agentic AI interfaces (Part 20)
+
+| Day | Unit |
+|-----|------|
+| 101 | [87 streaming-llm-output](87-streaming-llm-output/) |
+| 102 | [88 ag-ui-event-protocol](88-ag-ui-event-protocol/) |
+| 103 | [89 tool-calls-and-human-in-the-loop](89-tool-calls-and-human-in-the-loop/) |
+| 104 | [90 generative-ui](90-generative-ui/) |
+| 105 | [91 shared-agent-state](91-shared-agent-state/) |
+| 106 | [92 agent-ui-security-and-evals](92-agent-ui-security-and-evals/) |
+| 107 | [93 agent-protocol-landscape](93-agent-protocol-landscape/), then the chapter 87 and 93 [labs](labs/README.md) |
+| 108 | [94 agent-observability-and-cost](94-agent-observability-and-cost/) |
+| 109 | [95 voice-and-realtime-agents](95-voice-and-realtime-agents/) |
+| 110 | [Mock 23](interviews/23-ai-copilot-panel.md) and [mock 24](interviews/24-multi-agent-console.md), then read [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -172,5 +188,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Security, identity and privacy:** 72–77, then 22, 23, 24, 36
 - **Advanced rendering and delivery:** 78–83, then 03, 06, 17, 20, 26
 - **Architecture leadership:** 84–86, then the [architecture kit](architecture-kit/), 65, 66, 67
+- **Agentic AI and AG-UI:** 87–95, then 02, 05, 22, 28, 36, 44, and mocks 23–24
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

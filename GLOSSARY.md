@@ -4,10 +4,12 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## A
 
+- **A2A (Agent2Agent)** — A protocol for one agent to call another. Each agent publishes an Agent Card at `/.well-known/agent-card.json` describing its skills and endpoint, and tasks and messages travel as JSON-RPC over HTTP, streamed with SSE. It sits beside MCP, which connects agents to tools, and AG-UI, which connects them to users. ([93](93-agent-protocol-landscape/))
 - **A/A test** — An experiment in which both arms get the same experience. Any significant difference it reports is a false positive, so running one checks the bucketing, the metric pipeline and the statistics before a real test depends on them. ([51](51-experimentation-and-metrics/))
 - **AbortController** — The browser object that cancels a `fetch` (or any API that accepts its `signal`). Aborting a read is safe and saves bandwidth; an aborted write may already have reached the server, so writes need idempotency keys instead. ([08](08-abort-races-and-stale/), [13](13-typeahead/))
 - **adaptive bitrate (ABR)** — Choosing the next video segment's quality from measured throughput, buffer level or both. Throughput rules react fast but oscillate; buffer rules are steadier but slow to start, so players add hysteresis before switching. ([60](60-adaptive-bitrate-and-media-pipeline/))
 - **affected-only build** — Building and testing only the packages a change can reach through the dependency graph. It turns a 60-package rebuild into a handful, and a cache keyed on inputs cuts it further. ([65](65-monorepo-and-build-caching/))
+- **AG-UI** — An open event protocol between an agent and a user-facing app: runs, steps, text messages, tool calls, state, activity, reasoning and subagents as a stream of typed events, usually over SSE. A client that loses the stream starts a new run and receives a messages and state snapshot instead of replaying old events. ([88](88-ag-ui-event-protocol/), [89](89-tool-calls-and-human-in-the-loop/), [91](91-shared-agent-state/), [94](94-agent-observability-and-cost/))
 - **aria-activedescendant** — An attribute on the focused element that names the id of the option the user is on. Focus stays in the input or listbox while screen readers announce the active option, which is how comboboxes keep typing and arrowing in one place. ([14](14-selection-and-focus/), [13](13-typeahead/))
 - **at-least-once delivery** — A delivery guarantee where a message may arrive more than once but is never lost. Reconnects and retries produce duplicates, so the UI must apply events idempotently, usually by remembering event ids. ([28](28-realtime-transport/), [33](33-offline-sync-conflicts/))
 
@@ -15,6 +17,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 - **back/forward cache (bfcache)** — A browser cache that keeps a whole page in memory when you navigate away, so Back restores it instantly with its state. An `unload` listener or `Cache-Control: no-store` can make a page ineligible, turning a 10 ms restore into a full reload. ([80](80-prefetch-prerender-and-bfcache/), [19](19-memory-leaks/))
 - **backend-for-frontend (BFF)** — A small server owned by the front-end team that shapes API data for one client and can hold its tokens. It cuts round trips and payload size and keeps secrets out of the browser, at the cost of another service to run. ([47](47-api-styles-and-bff/), [73](73-oauth-oidc-pkce-for-spas/))
+- **barge-in** — Letting the user interrupt a voice agent by speaking. The client has to tell real speech from echo, coughs and backchannels, then stop playback, cancel the response and truncate the agent's history to the audio that was actually played. ([95](95-voice-and-realtime-agents/))
 - **barrel file** — An `index.ts` that re-exports a package's modules. Importing one symbol through it can pull in every module unless the package declares `sideEffects: false` and the bundler can prove the rest unused. ([64](64-module-graph-and-tree-shaking/))
 - **burn rate** — How fast an error budget is being spent compared with the rate that would use exactly the budget over the SLO window. A burn rate of 14.4 over an hour spends 2% of a 30-day budget, which is a common paging threshold. ([56](56-slos-and-error-budgets/))
 
@@ -64,6 +67,10 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **focus trap** — Keeping keyboard focus inside a modal dialog while it is open and restoring it to the opener when it closes. Without it, Tab moves behind the dialog and screen-reader users lose their place. ([21](21-accessible-patterns/))
 - **forced synchronous layout** — A layout the browser must run immediately because script reads geometry, such as `offsetHeight`, after changing the DOM. Doing it in a loop is layout thrashing. ([04](04-layout-thrashing/))
 
+## G
+
+- **generative UI** — Interface an agent chooses at run time. Rendering it from a catalog of known components with schema-checked props keeps attacker code out; rendering HTML the agent wrote does not. ([90](90-generative-ui/))
+
 ## H
 
 - **httpOnly cookie** — A cookie the browser sends with requests but hides from `document.cookie`. Session cookies marked httpOnly cannot be read by injected scripts, though an XSS can still make requests while the page is open. ([23](23-tokens-and-storage/), [73](73-oauth-oidc-pkce-for-spas/))
@@ -72,9 +79,14 @@ Each term has a short definition and links to the chapters that teach it. Run th
 ## I
 
 - **idempotency key** — A unique id sent with a write so the server can recognise and drop a duplicate. It makes retries and offline replays safe. ([08](08-abort-races-and-stale/), [33](33-offline-sync-conflicts/), [53](53-client-resilience-patterns/))
+- **indirect prompt injection** — Instructions hidden in content an agent reads, such as a web page or a document, that try to make it act for the attacker. The frontend defends at its sinks: which images load, which links open, and which tool arguments may come from untrusted text. ([92](92-agent-ui-security-and-evals/))
 - **INP (Interaction to Next Paint)** — A Core Web Vital measuring the delay from a user interaction to the next frame, reported near the worst interactions of a visit. Long tasks that overlap input are the usual cause of poor INP. ([20](20-web-vitals/), [05](05-long-tasks-and-yield/))
 - **intersection observer** — A browser API that reports when an element enters or leaves the viewport or a container. It drives infinite scroll and lazy loading without scroll listeners. ([12](12-infinite-scroll/), [11](11-virtualized-list/))
 - **islands architecture** — Serving mostly static HTML and hydrating only small interactive regions. It ships and runs far less JavaScript than hydrating the whole page. ([79](79-rsc-and-islands/))
+
+## J
+
+- **jitter buffer** — A playout queue that holds incoming audio or video packets briefly so uneven arrival does not become audible gaps. Its size trades smoothness for conversational delay, so adaptive buffers size it from recent delays. ([95](95-voice-and-realtime-agents/))
 
 ## L
 
@@ -86,6 +98,8 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## M
 
+- **MCP Apps** — An MCP extension that lets a tool return an HTML view, which the host renders in a sandboxed iframe on a separate origin and talks to with JSON-RPC over `postMessage`. Views in one conversation can share an origin, so the host checks each message's source window and contract, not just its origin. ([93](93-agent-protocol-landscape/))
+- **MCP (Model Context Protocol)** — A protocol connecting an agent to tools, resources and prompts over JSON-RPC. Each request names its protocol version, a server answers an unsupported version with the versions it supports, and optional features are negotiated as extensions. ([93](93-agent-protocol-landscape/))
 - **microtask** — A job queued by a resolved promise or `queueMicrotask`. The queue drains completely after each task, before rendering, so an endless microtask chain blocks the page. ([02](02-event-loop/))
 - **multi-window alerting** — Alerting only when the burn rate is high over both a long and a short window. The long window shows the problem is significant; the short one makes the alert clear soon after it is fixed. ([56](56-slos-and-error-budgets/))
 
@@ -140,6 +154,8 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 - **tag invalidation** — Labelling cached queries with tags, such as `order:42`, and having each mutation name the tags it affects. Only matching queries refetch. ([46](46-query-cache-and-invalidation/))
 - **throttle** — Running a function at most once per interval during a burst of calls, optionally on the leading and trailing edges. It suits scroll and resize handlers that need regular updates. ([01](01-debounce-throttle/))
+- **token usage accounting** — AG-UI's rule for reporting model usage: input and output tokens are totals, and cached, cache-write and reasoning tokens are parts of them, never additions. Translating each provider's report into it lets cost be summed across providers and priced by part. ([94](94-agent-observability-and-cost/))
+- **tool call (agent)** — A model's request to run a named function with JSON arguments, streamed in pieces. The client must not act until the arguments are complete, and asks a person before irreversible calls. ([89](89-tool-calls-and-human-in-the-loop/))
 - **transferable** — An object such as an `ArrayBuffer` whose ownership moves to a worker instead of being copied. The transfer is nearly free, but the sender can no longer use the object. ([27](27-web-workers/))
 - **tree shaking** — Removing exports a bundle never uses. It only works when the bundler can prove that skipping a module has no side effects. ([64](64-module-graph-and-tree-shaking/))
 - **Trusted Types** — A browser API that makes DOM sinks like `innerHTML` reject plain strings and accept only values created by a named policy. Every HTML injection point then goes through reviewed code. ([24](24-csp-and-trusted-types/), [22](22-xss-safe-html/))

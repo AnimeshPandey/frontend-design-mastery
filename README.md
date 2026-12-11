@@ -14,6 +14,8 @@
 
 Interview-shaped **frontend system design** curriculum in TypeScript: deterministic demos with real numbers, property tests, hands-on challenges, and mock interviews. Learn debounce vs throttle, request waterfalls, list virtualization, caching, abort/races, a11y, security, SSR, realtime, React models, and more — by watching the metrics move.
 
+Read it as a site, with the quiz and flashcards in the browser: [anmshpndy.com/frontend-design-mastery](https://anmshpndy.com/frontend-design-mastery/).
+
 > Pedagogical twin of [system-design-mastery](https://github.com/mannietech15/system-design-mastery) for the **client side**. Original FE content; not a fork.
 
 ## Why this exists
@@ -37,16 +39,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # unit and property tests across 86 chapters + designs
+npm test                    # unit and property tests across 95 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs on Chromium, Firefox and WebKit (soft CI): `npm run labs`, see [labs/README.md](labs/README.md)
 
-## Chapters (v2.0 — 86)
+## Chapters (v2.1 — 95)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Part 19 (84–86) covers architecture leadership: decision frameworks and ADRs, tech debt and its return, and team topology and ownership, with a complete [architecture kit](architecture-kit/) of templates, checklists and six worked ADRs. Every chapter carries a `Level` line (L3–L6), the chapters it builds on, and a **Model limits** line saying what its model leaves out.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Part 19 (84–86) covers architecture leadership: decision frameworks and ADRs, tech debt and its return, and team topology and ownership, with a complete [architecture kit](architecture-kit/) of templates, checklists and seven worked ADRs. Part 20 (87–95) covers agentic AI interfaces: streaming model output, the AG-UI event protocol, tool calls and approvals, generative UI, state shared with an agent, prompt injection and evals, the wider protocol landscape (MCP, MCP Apps, A2A, A2UI), observability and cost, and voice; each chapter teaches the general pattern, then maps it onto AG-UI 1.0's event names and rules. Every chapter carries a `Level` line (L3–L6), the chapters it builds on, and a **Model limits** line saying what its model leaves out.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -136,6 +138,15 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 84 | [84 · Decision Frameworks & ADRs](84-decision-frameworks-and-adrs/) | islands win the weighted matrix with 3.80, but +0.036 on one weight hands it to SSR; reviewing by door type costs 102 reviewer hours against 192 for heavy review of everything. |
 | 85 | [85 · Tech Debt & ROI](85-tech-debt-and-roi/) | ranking by value per point fills the quarter with 129 where 149 was possible; a build cache pays back $40,000 in week 5, week 9 at a 20% wait share, never at a one-minute saving. |
 | 86 | [86 · Team Topology & Ownership](86-team-topology-and-ownership/) | layer teams put 78% of pull requests across two or more teams; co-change clusters cut it to 25%, and versioned platform releases to 9%. |
+| 87 | [87 · Streaming LLM Output](87-streaming-llm-output/) | splitting reads on blank lines loses 180 of 817 events; a render per token keeps a low-end main thread busy for 7,593 ms of a 9.4 s stream, one render per frame and parsing the open block 1,435 ms. |
+| 88 | [88 · The AG-UI Event Protocol](88-ag-ui-event-protocol/) | a hand-rolled reducer misplaces 41 characters and hangs after RUN_ERROR; the AG-UI reducer handles all 105 events, and snapshots replay with 0 duplicated characters against 469. |
+| 89 | [89 · Tool Calls and Human in the Loop](89-tool-calls-and-human-in-the-loop/) | acting before TOOL_CALL_END runs 331 of 376 calls with truncated arguments; asking only for irreversible calls shows 91 prompts instead of 376. |
+| 90 | [90 · Generative UI](90-generative-ui/) | innerHTML runs attacker code in 16 of 400 replies; a component catalog with a props schema runs none, and per-node fallback shows all 400. |
+| 91 | [91 · Shared Agent State](91-shared-agent-state/) | positional patches put 441 writes on the wrong task while the user edits; keyed state cuts rejections to 86, and a non-atomic applier moves $540 of budget. |
+| 92 | [92 · Agent UI Security and Evals](92-agent-ui-security-and-evals/) | rendering model markdown as-is leaks 20 times with no click; checking only the recipient stops every leaking email and blocks 0 legitimate ones. |
+| 93 | [93 · Agent Protocol Landscape](93-agent-protocol-landscape/) | assuming the newest version fails silently for 576 of 1,000 pairs; checking only the origin lets 261 bad iframe messages through, source and contract checks 0. |
+| 94 | [94 · Agent Observability and Cost](94-agent-observability-and-cost/) | adding provider token counts as reported overstates cost by 15.7%; reserving each call's worst case leaves 0 users over budget against 83. |
+| 95 | [95 · Voice and Realtime Agents](95-voice-and-realtime-agents/) | playing on arrival glitches 64.8 times a minute, an adaptive buffer 4.7 at 132 ms; ducking then stopping handles all 316 interruptions with 0 false stops. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -148,7 +159,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (344 MCQs; `npm run quiz -- --level L5` for one difficulty level). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (688), or import [the Anki file](flashcards/frontend-design-mastery.anki.txt) with File → Import (Anki 2.1.54 or later; tags by chapter, level and difficulty). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 24 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (380 MCQs; `npm run quiz -- --level L5` for one difficulty level). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (760), or import [the Anki file](flashcards/frontend-design-mastery.anki.txt) with File → Import (Anki 2.1.54 or later; tags by chapter, level and difficulty). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -176,6 +187,9 @@ All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Speed up navigation and delivery | 80, 81, 82, 79, 06, 17 |
 | Make and defend an architecture decision | 84, 85, 79, 65, 67 |
 | Organise teams and ownership around the code | 86, 66, 65, 84 |
+| Design an AI copilot or chat assistant | 87, 88, 89, 90, 91, 92 |
+| Run, debug or cost a fleet of agents | 93, 94, 88, 52 |
+| Design a voice assistant | 95, 28, 60, 27 |
 
 ## How to study
 
