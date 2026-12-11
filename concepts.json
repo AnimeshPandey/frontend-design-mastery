@@ -4547,5 +4547,69 @@
       "p75",
       "segment"
     ]
+  },
+  {
+    "concept": "weighted decision matrix",
+    "chapter": "84",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "decision matrix",
+      "weights"
+    ]
+  },
+  {
+    "concept": "decision sensitivity analysis",
+    "chapter": "84",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "sensitivity",
+      "flip"
+    ]
+  },
+  {
+    "concept": "one-way and two-way doors",
+    "chapter": "84",
+    "also": [
+      "50"
+    ],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "one-way door",
+      "two-way door"
+    ]
+  },
+  {
+    "concept": "architecture decision records",
+    "chapter": "84",
+    "also": [
+      "67"
+    ],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "adr",
+      "supersede"
+    ]
+  },
+  {
+    "concept": "review depth by reversibility",
+    "chapter": "84",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "review",
+      "reversib"
+    ]
+  },
+  {
+    "concept": "advice process",
+    "chapter": "84",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "advice process",
+      "review board"
+    ]
   }
 ]
