@@ -71,3 +71,49 @@ export function frames(choice: Choice, policy: FramePolicy) {
 export function campaign(rng: Rng, visits: number) {
   return Array.from({ length: visits }, () => choose(rng));
 }
+
+export function createConsentLoader(opts: { scripts: Script[]; load: (name: string) => void; gpc: boolean }) {
+  const granted = new Set<Category>(["necessary"]);
+  const loaded = new Set<string>();
+  const run = () => {
+    const now: string[] = [];
+    for (const s of opts.scripts) {
+      if (loaded.has(s.name) || !granted.has(s.category)) continue;
+      loaded.add(s.name);
+      opts.load(s.name);
+      if (s.category !== "necessary") now.push(s.name);
+    }
+    return now;
+  };
+  run();
+  return {
+    setConsent(categories: Category[]) {
+      for (const c of categories) if (!(opts.gpc && c === "marketing")) granted.add(c);
+      return run();
+    },
+    withdraw(category: Category) {
+      granted.delete(category);
+      const scripts = opts.scripts.filter((s) => s.category === category);
+      return { deleteCookies: scripts.flatMap((s) => s.cookies), reloadRequired: scripts.some((s) => loaded.has(s.name)) };
+    },
+  };
+}
+
+export function auditStorage(input: {
+  cookies: { name: string; maxAgeDays: number }[];
+  declared: Record<string, Category>;
+  limits: Record<Category, number>;
+  consent: Category[];
+}) {
+  const findings: { name: string; problem: string }[] = [];
+  for (const c of input.cookies) {
+    const category = input.declared[c.name];
+    if (!category) {
+      findings.push({ name: c.name, problem: "undeclared" });
+      continue;
+    }
+    if (c.maxAgeDays > input.limits[category]) findings.push({ name: c.name, problem: "lifetime over limit" });
+    if (category !== "necessary" && !input.consent.includes(category)) findings.push({ name: c.name, problem: "set without consent" });
+  }
+  return findings.sort((a, b) => a.name.localeCompare(b.name) || a.problem.localeCompare(b.problem));
+}
