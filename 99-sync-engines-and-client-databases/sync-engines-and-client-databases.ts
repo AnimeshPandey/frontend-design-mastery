@@ -148,3 +148,60 @@ export function writeRows(rows: number, batch: number): { transactions: number; 
   const transactions = Math.ceil(rows / batch);
   return { transactions, ms: transactions * TX_MS + rows * ROW_MS, readWaitMs: TX_MS + Math.min(batch, rows) * ROW_MS, redo: Math.min(batch, rows) };
 }
+
+type SyncRow = Record<string, string | number | string[]>;
+type Mutation = { id: number; key: string } & (
+  | { op: "create"; value: SyncRow }
+  | { op: "set"; field: string; value: string | number }
+  | { op: "add"; field: string; value: string }
+  | { op: "inc"; field: string; by: number }
+  | { op: "delete" }
+);
+
+export function rebase(
+  confirmed: Record<string, SyncRow>,
+  pending: Mutation[],
+  delta: { rows: Record<string, SyncRow | null>; lastMutationID: number },
+): { confirmed: Record<string, SyncRow>; pending: Mutation[]; view: Record<string, SyncRow> } {
+  const next = { ...confirmed };
+  for (const [k, row] of Object.entries(delta.rows)) {
+    if (row) next[k] = row;
+    else delete next[k];
+  }
+  const rest = pending.filter((m) => m.id > delta.lastMutationID);
+  const view = { ...next };
+  for (const m of rest) {
+    const row = view[m.key];
+    if (m.op === "create") view[m.key] = { ...m.value };
+    else if (!row) continue;
+    else if (m.op === "delete") delete view[m.key];
+    else if (m.op === "set") view[m.key] = { ...row, [m.field]: m.value };
+    else if (m.op === "add") {
+      const list = Array.isArray(row[m.field]) ? (row[m.field] as string[]) : [];
+      view[m.key] = { ...row, [m.field]: list.includes(m.value) ? list : [...list, m.value] };
+    } else view[m.key] = { ...row, [m.field]: Number(row[m.field] ?? 0) + m.by };
+  }
+  return { confirmed: next, pending: rest, view };
+}
+
+type Query = { table: string; where: Record<string, string>; limit?: number };
+
+const covers = (c: Query, q: Query) => {
+  if (c.table !== q.table || !Object.entries(c.where).every(([k, v]) => q.where[k] === v)) return false;
+  if (c.limit === undefined) return true;
+  return q.limit !== undefined && q.limit <= c.limit && Object.keys(q.where).length === Object.keys(c.where).length;
+};
+
+export function syncPlan(queries: (Query & { id: string })[], cached: Query[]): { fetch: string[]; local: string[] } {
+  const have = [...cached];
+  const fetch: string[] = [];
+  const local: string[] = [];
+  for (const q of queries) {
+    if (have.some((c) => covers(c, q))) local.push(q.id);
+    else {
+      fetch.push(q.id);
+      have.push(q);
+    }
+  }
+  return { fetch, local };
+}
