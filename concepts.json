@@ -3636,5 +3636,70 @@
       "form-associated",
       "elementinternals"
     ]
+  },
+  {
+    "concept": "cascade layers",
+    "chapter": "70",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "@layer",
+      "cascade layers"
+    ]
+  },
+  {
+    "concept": "specificity wars",
+    "chapter": "70",
+    "also": [
+      "04"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "specificity",
+      "!important"
+    ]
+  },
+  {
+    "concept": "load-order-dependent overrides",
+    "chapter": "70",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "load order",
+      "source order"
+    ]
+  },
+  {
+    "concept": "runtime CSS-in-JS cost",
+    "chapter": "70",
+    "also": [
+      "41"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "css-in-js",
+      "insert"
+    ]
+  },
+  {
+    "concept": "dynamic values through custom properties",
+    "chapter": "70",
+    "also": [
+      "40"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "custom property"
+    ]
+  },
+  {
+    "concept": "unused CSS detection",
+    "chapter": "70",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "unused",
+      "coverage"
+    ]
   }
 ]
