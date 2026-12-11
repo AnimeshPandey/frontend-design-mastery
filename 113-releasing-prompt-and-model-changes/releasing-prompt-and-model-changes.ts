@@ -133,3 +133,44 @@ export function rollout(rng: Rng, rs: Release[], r: Rollout) {
   hours.sort((a, b) => a - b);
   return { skipped, reached, hit, medianHours: hours[Math.floor(hours.length / 2)] ?? 0 };
 }
+
+const paired = (old: boolean[], now: boolean[], z: number) => {
+  let worse = 0;
+  let better = 0;
+  for (let i = 0; i < old.length; i++) {
+    if (old[i] && !now[i]) worse++;
+    if (!old[i] && now[i]) better++;
+  }
+  const n = old.length;
+  const diff = (better - worse) / n;
+  const se = Math.sqrt(Math.max(0, worse + better - (better - worse) ** 2 / n)) / n;
+  return { n, diff, low: diff - z * se, high: diff + z * se };
+};
+
+export function gate(old: boolean[], now: boolean[], { z = 1.96, margin = 0, slices, minSlice = 30 }: { z?: number; margin?: number; slices?: string[]; minSlice?: number } = {}) {
+  if (!old.length || old.length !== now.length || (slices && slices.length !== old.length)) throw new RangeError("old, new and slices must be non-empty and the same length");
+  const all = paired(old, now, z);
+  if (all.high < 0) return { ...all, decision: "reject" as const };
+  if (slices) {
+    for (const s of [...new Set(slices)].sort()) {
+      const idx = slices.flatMap((x, i) => (x === s ? [i] : []));
+      if (idx.length < minSlice) continue;
+      if (paired(idx.map((i) => old[i]!), idx.map((i) => now[i]!), z).high < 0) return { ...all, decision: "reject" as const, failingSlice: s };
+    }
+  }
+  return { ...all, decision: all.low > -margin ? ("ship" as const) : ("hold" as const) };
+}
+
+export function judgeAgreement(human: (string | null)[], judge: (string | null)[]) {
+  if (human.length !== judge.length) throw new RangeError("human and judge labels must be the same length");
+  const pairs = human.flatMap((h, i) => (h === null || judge[i] === null || judge[i] === undefined ? [] : [[h, judge[i]!] as const]));
+  const n = pairs.length;
+  if (!n) throw new RangeError("no pair has both labels");
+  const labels = [...new Set(pairs.flat())].sort();
+  const confusion = Object.fromEntries(labels.map((h) => [h, Object.fromEntries(labels.map((j) => [j, 0]))])) as Record<string, Record<string, number>>;
+  for (const [h, j] of pairs) confusion[h]![j]!++;
+  const agreement = labels.reduce((s, k) => s + confusion[k]![k]!, 0) / n;
+  const pe = labels.reduce((s, k) => s + (labels.reduce((a, j) => a + confusion[k]![j]!, 0) / n) * (labels.reduce((a, h) => a + confusion[h]![k]!, 0) / n), 0);
+  const kappa = pe === 1 ? 1 : (agreement - pe) / (1 - pe);
+  return { n, skipped: human.length - n, agreement, kappa, confusion };
+}
