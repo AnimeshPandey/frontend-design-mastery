@@ -5457,5 +5457,78 @@
       "revocation",
       "push"
     ]
+  },
+  {
+    "concept": "tenant-scoped cache keys",
+    "chapter": "97",
+    "also": [
+      "46"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "cache keys",
+      "tenant"
+    ]
+  },
+  {
+    "concept": "the tenant in the URL",
+    "chapter": "97",
+    "also": [
+      "48"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "url path",
+      "two tabs"
+    ]
+  },
+  {
+    "concept": "server-side entitlements",
+    "chapter": "97",
+    "also": [
+      "50"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "entitlements",
+      "trial"
+    ]
+  },
+  {
+    "concept": "grandfathered plans and overrides",
+    "chapter": "97",
+    "also": [
+      "50"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "grandfathered",
+      "overrides"
+    ]
+  },
+  {
+    "concept": "white-label theming at the edge",
+    "chapter": "97",
+    "also": [
+      "41",
+      "81"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "custom properties",
+      "first paint"
+    ]
+  },
+  {
+    "concept": "per-tenant edge cache keys",
+    "chapter": "97",
+    "also": [
+      "81"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "vary",
+      "host name"
+    ]
   }
 ]
