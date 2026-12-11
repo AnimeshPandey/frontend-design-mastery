@@ -3767,5 +3767,71 @@
       "token",
       "revoke"
     ]
+  },
+  {
+    "concept": "cors preflight",
+    "chapter": "72",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "preflight",
+      "options"
+    ]
+  },
+  {
+    "concept": "preflight cache and access-control-max-age",
+    "chapter": "72",
+    "also": [
+      "06"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "max-age",
+      "preflight cache"
+    ]
+  },
+  {
+    "concept": "cors-safelisted simple requests",
+    "chapter": "72",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "safelisted",
+      "simple"
+    ]
+  },
+  {
+    "concept": "exact origin allowlist",
+    "chapter": "72",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "allowlist",
+      "origin"
+    ]
+  },
+  {
+    "concept": "origin reflection with credentials",
+    "chapter": "72",
+    "also": [
+      "23"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "reflect",
+      "credentials"
+    ]
+  },
+  {
+    "concept": "vary: origin in shared caches",
+    "chapter": "72",
+    "also": [
+      "06"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "vary",
+      "shared cache"
+    ]
   }
 ]
