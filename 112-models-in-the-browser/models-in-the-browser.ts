@@ -147,3 +147,37 @@ export function routeTasks(rng: Rng, ts: TaskKind[], r: Route) {
   seconds.sort((a, b) => a - b);
   return { pass: pass / ts.length, cloudPer1000: (cloud / ts.length) * 1_000, median: seconds[Math.floor(seconds.length / 2)]! };
 }
+
+export type DeviceCaps = { builtin?: "unavailable" | "downloadable" | "downloading" | "available"; webgpu: boolean; cached: boolean; freeGb: number; metered: boolean; online: boolean };
+export type PathNeed = { onDeviceOnly: boolean; canWait: boolean; builtinFits: boolean; modelGb: number };
+
+export function choosePath(c: DeviceCaps, n: PathNeed): { path: "built-in" | "webgpu" | "cloud" | "none"; download: boolean } {
+  if (n.builtinFits && c.builtin === "available") return { path: "built-in", download: false };
+  if (n.builtinFits && c.online && n.canWait && (c.builtin === "downloadable" || c.builtin === "downloading")) return { path: "built-in", download: c.builtin === "downloadable" };
+  if (c.webgpu && c.cached) return { path: "webgpu", download: false };
+  if (c.webgpu && c.online && n.canWait && !c.metered && c.freeGb >= n.modelGb * 1.2) return { path: "webgpu", download: true };
+  if (!n.onDeviceOnly && c.online) return { path: "cloud", download: false };
+  return { path: "none", download: false };
+}
+
+export function downloadPlan(total: number, chunk: number, have: [number, number][], freeBytes: number) {
+  if (!(chunk > 0)) throw new RangeError("chunk size must be positive");
+  const merged: [number, number][] = [];
+  for (const [a, b] of have.map(([a, b]) => [Math.max(0, a), Math.min(total, b)] as [number, number]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0])) {
+    const last = merged[merged.length - 1];
+    if (last && a <= last[1]) last[1] = Math.max(last[1], b);
+    else merged.push([a, b]);
+  }
+  const present = (a: number, b: number) => merged.some(([x, y]) => x <= a && b <= y);
+  const ranges: [number, number][] = [];
+  for (let a = 0; a < total; a += chunk) {
+    const b = Math.min(total, a + chunk);
+    if (present(a, b)) continue;
+    const last = ranges[ranges.length - 1];
+    if (last && last[1] === a) last[1] = b;
+    else ranges.push([a, b]);
+  }
+  const bytes = ranges.reduce((n, [a, b]) => n + b - a, 0);
+  if (bytes > freeBytes) throw new RangeError(`need ${bytes} bytes, ${freeBytes} free`);
+  return { ranges, headers: ranges.map(([a, b]) => `bytes=${a}-${b - 1}`), bytes };
+}
