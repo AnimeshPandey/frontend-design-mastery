@@ -32,7 +32,7 @@ const demoDirs = [...folders(ROOT), ...folders(join(ROOT, "designs"))].sort();
 const problems: string[] = [];
 for (const dir of [...demoDirs, join(ROOT, "lib")]) {
   for (const f of readdirSync(dir)) {
-    if (!f.endsWith(".ts") || f.endsWith(".test.ts")) continue;
+    if (!f.endsWith(".ts") || /\.(test|spec)\.ts$/.test(f)) continue;
     const rel = relative(ROOT, join(dir, f)).split("\\").join("/");
     if (ALLOWED.has(rel)) continue;
     const lines = strip(readFileSync(join(dir, f), "utf8")).split("\n");
