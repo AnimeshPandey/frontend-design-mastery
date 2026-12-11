@@ -2841,5 +2841,47 @@
     "terms": [
       "budget"
     ]
+  },
+  {
+    "concept": "service level objective",
+    "chapter": "56",
+    "also": [
+      "20"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "slo",
+      "sli"
+    ]
+  },
+  {
+    "concept": "error budget",
+    "chapter": "56",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "error budget"
+    ]
+  },
+  {
+    "concept": "burn rate",
+    "chapter": "56",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "burn rate"
+    ]
+  },
+  {
+    "concept": "multi-window alerting",
+    "chapter": "56",
+    "also": [
+      "52"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "long window",
+      "short window"
+    ]
   }
 ]

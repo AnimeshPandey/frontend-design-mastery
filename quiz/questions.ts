@@ -227,4 +227,8 @@ export const QUESTIONS: Q[] = [
   ["55", "Why prefer the median and MAD over mean and standard deviation for benchmarks?", ["They are faster to compute","One outlier barely moves them","They require fewer runs","They always detect regressions"], 1, "Outliers from GC or busy machines drag the mean."],
   ["55", "Which method finds a small regression that persists across many nightly runs?", ["A single-run threshold","Removing outliers","Change-point detection such as CUSUM","A larger bundle budget"], 2, "It accumulates small persistent shifts."],
   ["55", "In the chapter 55 demo, what does the median-of-15 MAD detector achieve on a 5% regression?", ["25.0% caught","100% caught, 0 false alarms","41.4% caught, 25.0% false alarms","82.4% caught at 4.1% false alarms"], 3, "More runs buy back detection."],
+  ["56", "What is an error budget for a 99% SLO?", ["The 1% of events that may be bad over the SLO window","The money spent on incidents","The number of engineers on call","The maximum bundle size"], 0, "It is spent by bad events."],
+  ["56", "What does a burn rate of 1 mean?", ["The service is down","The budget is being spent at exactly the rate that uses it up over the SLO window","No events are bad","One alert per day"], 1, "14.4 spends 2% of a 28-day budget in an hour."],
+  ["56", "Why do burn-rate alerts check a short window as well as a long one?", ["To page faster on noise","To reduce storage","So the alert stops soon after the problem is fixed","Because browsers report every 5 minutes"], 2, "The long window alone keeps firing for an hour."],
+  ["56", "In the chapter 56 demo, how many alerts does the 5-minute threshold raise in a healthy month?", ["0","41","29","87"], 3, "The burn-rate alerts raise 0."],
 ];
