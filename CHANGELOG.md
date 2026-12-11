@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.8.0
+
+- Part 18, advanced rendering and delivery (Architect Edition): 78 animation pipeline, 79 server components and islands, 80 prefetch, prerender and the back/forward cache, 81 CDN and edge architecture, 82 HTTP transport and prioritization, 83 adaptive loading and device tiers. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
+- Cross-engine labs (T8): every lab runs on Chromium, Firefox and WebKit, locally and in a per-engine CI matrix. Five new labs check browser-dependent claims from chapters 69 (shadow DOM scoping and event retargeting), 72 (CORS and preflights), 77 (COOP and COEP isolation), 82 (`fetchpriority`) and 83 (which engines expose device memory and network information), using real `node:http` servers for header-driven checks.
+- `concepts.json` gains a "Rendering & delivery performance" category; 417 concepts in all.
+- Study plan week 14 and an advanced rendering and delivery short track.
+
 ## v1.7.0
 
 - Part 17, security, identity and privacy (Architect Edition): 72 CORS and preflight, 73 OAuth, OIDC and PKCE for SPAs, 74 supply chain and third-party scripts, 75 WebAuthn and passkeys, 76 privacy and consent architecture, 77 cross-origin isolation. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
