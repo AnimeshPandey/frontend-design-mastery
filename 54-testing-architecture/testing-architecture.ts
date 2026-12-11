@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng.js";
+import type { Clock } from "../lib/clock.js";
 
 export type Suite = { flakeRates: number[] };
 
@@ -63,4 +64,37 @@ export function greedy(durations: number[], workers: number): number[] {
     load[i]! += d;
   }
   return load;
+}
+
+export function lpt(durations: number[], workers: number): number[][] {
+  const shards: number[][] = Array.from({ length: workers }, () => []);
+  const load = Array.from({ length: workers }, () => 0);
+  const order = durations.map((_, i) => i).sort((a, b) => durations[b]! - durations[a]! || a - b);
+  for (const t of order) {
+    const w = load.indexOf(Math.min(...load));
+    shards[w]!.push(t);
+    load[w]! += durations[t]!;
+  }
+  return shards.map((s) => s.sort((a, b) => a - b));
+}
+
+export function createQuarantine(o: { clock: Clock; threshold: number; windowMs: number; expiresMs: number }) {
+  const flakes = new Map<string, number[]>();
+  const until = new Map<string, number>();
+  const isQuarantined = (name: string) => (until.get(name) ?? -1) > o.clock.now();
+  return {
+    recordFlake(name: string) {
+      const now = o.clock.now();
+      const recent = (flakes.get(name) ?? []).filter((t) => t > now - o.windowMs);
+      recent.push(now);
+      flakes.set(name, recent);
+      if (recent.length >= o.threshold) {
+        until.set(name, now + o.expiresMs);
+        flakes.set(name, []);
+      }
+    },
+    isQuarantined,
+    blocking: (names: string[]) => names.filter((n) => !isQuarantined(n)),
+    expired: () => [...until].filter(([, t]) => t <= o.clock.now()).map(([n]) => n).sort(),
+  };
 }
