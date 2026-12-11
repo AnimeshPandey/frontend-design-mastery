@@ -5169,5 +5169,77 @@
       "interval",
       "samples"
     ]
+  },
+  {
+    "concept": "agent protocol edges",
+    "chapter": "93",
+    "also": [
+      "88"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "mcp",
+      "a2a"
+    ]
+  },
+  {
+    "concept": "protocol version negotiation",
+    "chapter": "93",
+    "also": [
+      "71"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "unsupportedprotocolversionerror",
+      "negotiat"
+    ]
+  },
+  {
+    "concept": "extension fallback",
+    "chapter": "93",
+    "also": [
+      "71"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "extension",
+      "fall back"
+    ]
+  },
+  {
+    "concept": "MCP Apps sandbox",
+    "chapter": "93",
+    "also": [
+      "36"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "sandbox",
+      "iframe"
+    ]
+  },
+  {
+    "concept": "postMessage source checks",
+    "chapter": "93",
+    "also": [
+      "36"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "event.source",
+      "event.origin"
+    ]
+  },
+  {
+    "concept": "message contract validation",
+    "chapter": "93",
+    "also": [
+      "24"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "allowlist",
+      "json-rpc"
+    ]
   }
 ]
