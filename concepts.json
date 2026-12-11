@@ -4611,5 +4611,69 @@
       "advice process",
       "review board"
     ]
+  },
+  {
+    "concept": "cost of delay",
+    "chapter": "85",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "cost of delay",
+      "value"
+    ]
+  },
+  {
+    "concept": "weighted shortest job first",
+    "chapter": "85",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "value per point",
+      "wsjf"
+    ]
+  },
+  {
+    "concept": "capacity packing vs greedy ranking",
+    "chapter": "85",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "greedy",
+      "combination"
+    ]
+  },
+  {
+    "concept": "payback period",
+    "chapter": "85",
+    "also": [
+      "65"
+    ],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "payback",
+      "ramp"
+    ]
+  },
+  {
+    "concept": "roi sensitivity analysis",
+    "chapter": "85",
+    "also": [
+      "55"
+    ],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "sensitivity",
+      "assumption"
+    ]
+  },
+  {
+    "concept": "debt priced as risk",
+    "chapter": "85",
+    "also": [],
+    "category": "Decision-making & leadership",
+    "terms": [
+      "risk",
+      "debt"
+    ]
   }
 ]
