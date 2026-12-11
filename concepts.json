@@ -6685,5 +6685,77 @@
       "canary",
       "slice"
     ]
+  },
+  {
+    "concept": "open mandate",
+    "chapter": "114",
+    "also": [
+      "109"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "open mandate",
+      "constraints"
+    ]
+  },
+  {
+    "concept": "closed mandate",
+    "chapter": "114",
+    "also": [
+      "89"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "closed",
+      "finalized checkout"
+    ]
+  },
+  {
+    "concept": "checkout session api",
+    "chapter": "114",
+    "also": [
+      "47"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "checkout api",
+      "fees"
+    ]
+  },
+  {
+    "concept": "scoped one-time payment token",
+    "chapter": "114",
+    "also": [
+      "109"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "one-time token",
+      "one merchant"
+    ]
+  },
+  {
+    "concept": "idempotency keyed to the approval",
+    "chapter": "114",
+    "also": [
+      "53"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "idempotency",
+      "single-use mandate"
+    ]
+  },
+  {
+    "concept": "prompting on exceptions",
+    "chapter": "114",
+    "also": [
+      "89"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "prompts",
+      "familiar screen"
+    ]
   }
 ]
