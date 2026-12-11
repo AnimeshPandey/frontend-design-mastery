@@ -128,3 +128,55 @@ export function convention(rng: Rng, cs: Convention[], n: number, p: ConventionP
   const per1000 = (x: number) => (x / n) * 1_000;
   return { review: per1000(review), lintFixes: per1000(lintFixes) };
 }
+
+export function affectedTests(changed: string[], imports: Record<string, string[]>, tests: string[], opts: { global?: string[] } = {}) {
+  if (changed.some((f) => opts.global?.includes(f))) return [...tests].sort();
+  const importedBy = new Map<string, string[]>();
+  for (const [file, deps] of Object.entries(imports)) {
+    for (const d of deps) importedBy.set(d, [...(importedBy.get(d) ?? []), file]);
+  }
+  const seen = new Set(changed);
+  const queue = [...changed];
+  while (queue.length > 0) {
+    for (const f of importedBy.get(queue.shift()!) ?? []) {
+      if (seen.has(f)) continue;
+      seen.add(f);
+      queue.push(f);
+    }
+  }
+  return tests.filter((t) => seen.has(t)).sort();
+}
+
+const resolve = (from: string, spec: string) => {
+  let parts: string[];
+  if (spec.startsWith("@/")) parts = ["src", ...spec.slice(2).split("/")];
+  else if (spec.startsWith("./") || spec.startsWith("../")) parts = [...from.split("/").slice(0, -1), ...spec.split("/")];
+  else return null;
+  const out: string[] = [];
+  for (const p of parts) {
+    if (p === "" || p === ".") continue;
+    if (p === "..") {
+      if (out.length === 0) return null;
+      out.pop();
+    } else out.push(p);
+  }
+  return out.join("/");
+};
+
+export function checkBoundaries(imports: Record<string, string[]>, layers: { name: string; path: string; mayImport: string[] }[]) {
+  const layerOf = (file: string) =>
+    layers.filter((l) => file === l.path || file.startsWith(`${l.path}/`)).sort((a, b) => b.path.length - a.path.length)[0];
+  const out: { file: string; imports: string; from: string; to: string }[] = [];
+  for (const [file, specs] of Object.entries(imports)) {
+    const from = layerOf(file);
+    if (!from) continue;
+    for (const spec of specs) {
+      const target = resolve(file, spec);
+      if (target === null) continue;
+      const to = layerOf(target);
+      if (!to || to.name === from.name || from.mayImport.includes(to.name)) continue;
+      out.push({ file, imports: target, from: from.name, to: to.name });
+    }
+  }
+  return out;
+}
