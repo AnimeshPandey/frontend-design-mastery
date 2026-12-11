@@ -3155,5 +3155,59 @@
       "pyramid",
       "levels"
     ]
+  },
+  {
+    "concept": "day-view event layout",
+    "chapter": "62",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "cluster",
+      "column",
+      "maximum overlap"
+    ]
+  },
+  {
+    "concept": "wall time versus instants",
+    "chapter": "62",
+    "also": [
+      "34"
+    ],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "wall time",
+      "instant"
+    ]
+  },
+  {
+    "concept": "time zones and DST",
+    "chapter": "62",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "iana",
+      "dst",
+      "zone"
+    ]
+  },
+  {
+    "concept": "recurrence rules",
+    "chapter": "62",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "rrule",
+      "exdate",
+      "recurrence"
+    ]
+  },
+  {
+    "concept": "all-day events",
+    "chapter": "62",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "all-day"
+    ]
   }
 ]
