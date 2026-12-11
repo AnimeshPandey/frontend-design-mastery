@@ -200,3 +200,87 @@ export function chain(depth: number, docs: number): { tuples: Tuple[]; docs: str
   for (const id of ids) tuples.push({ object: id, relation: "parent", subject: `folder:c${depth - 1}` }, { object: id, relation: "owner", subject: "user:bo" });
   return { tuples, docs: ids };
 }
+
+const RELATION: Record<string, string> = { view: "viewer", edit: "editor", share: "owner", delete: "owner" };
+
+export function checkBatch(tuples: string[], checks: string[]): { allowed: boolean[]; reads: number } {
+  const index = new Map<string, string[]>();
+  for (const line of tuples) {
+    const at = line.indexOf("@");
+    const key = line.slice(0, at);
+    index.set(key, [...(index.get(key) ?? []), line.slice(at + 1)]);
+  }
+  const looked = new Map<string, string[]>();
+  let reads = 0;
+  const lookup = (key: string) => {
+    let found = looked.get(key);
+    if (!found) {
+      reads++;
+      found = index.get(key) ?? [];
+      looked.set(key, found);
+    }
+    return found;
+  };
+  const memo = new Map<string, boolean>();
+  const allowed = checks.map((c) => {
+    const at = c.lastIndexOf("@");
+    const user = c.slice(at + 1);
+    const [object, action] = c.slice(0, at).split("#");
+    const stack = new Set<string>();
+    const go = (obj: string, rel: string): { ok: boolean; cut: boolean } => {
+      const key = `${obj}#${rel}@${user}`;
+      const known = memo.get(key);
+      if (known !== undefined) return { ok: known, cut: false };
+      if (stack.has(key)) return { ok: false, cut: true };
+      stack.add(key);
+      let ok = false;
+      let cut = false;
+      const attempt = (o: string, r: string) => {
+        if (ok) return;
+        const res = go(o, r);
+        ok = res.ok;
+        cut ||= res.cut;
+      };
+      for (const s of lookup(`${obj}#${rel}`)) {
+        if (s === user) ok = true;
+        const [o, r] = s.split("#");
+        if (r) attempt(o!, r);
+        if (ok) break;
+      }
+      if (IMPLIED[rel]) attempt(obj, IMPLIED[rel]);
+      if (rel !== "member" && !ok) for (const p of lookup(`${obj}#parent`)) attempt(p, rel);
+      stack.delete(key);
+      if (ok || !cut) memo.set(key, ok);
+      return { ok, cut: !ok && cut };
+    };
+    return go(object!, RELATION[action!]!).ok;
+  });
+  return { allowed, reads };
+}
+
+type CacheEvent = { t: number; type: "grant" | "revoke" | "show"; user: string; object: string; action: string };
+
+export function staleDecisions(events: CacheEvent[], opts: { ttlMs: number; pushRevokes: boolean }): { shownDenied: number[]; hiddenAllowed: number[] } {
+  const truth = new Set<string>();
+  const cache = new Map<string, { at: number; allowed: boolean }>();
+  const shownDenied: number[] = [];
+  const hiddenAllowed: number[] = [];
+  for (const e of events) {
+    const key = `${e.user}|${e.object}|${e.action}`;
+    if (e.type === "grant") truth.add(key);
+    else if (e.type === "revoke") {
+      truth.delete(key);
+      if (opts.pushRevokes) for (const k of [...cache.keys()]) if (k.startsWith(`${e.user}|${e.object}|`)) cache.delete(k);
+    } else {
+      const actual = truth.has(key);
+      let entry = cache.get(key);
+      if (!entry || e.t - entry.at >= opts.ttlMs) {
+        entry = { at: e.t, allowed: actual };
+        cache.set(key, entry);
+      }
+      if (entry.allowed && !actual) shownDenied.push(e.t);
+      if (!entry.allowed && actual) hiddenAllowed.push(e.t);
+    }
+  }
+  return { shownDenied, hiddenAllowed };
+}
