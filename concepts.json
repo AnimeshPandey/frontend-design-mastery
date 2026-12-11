@@ -5964,5 +5964,77 @@
       "auto-layout",
       "tidy up"
     ]
+  },
+  {
+    "concept": "context isolation",
+    "chapter": "104",
+    "also": [
+      "36"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "context isolation",
+      "contextbridge"
+    ]
+  },
+  {
+    "concept": "narrow preload apis",
+    "chapter": "104",
+    "also": [
+      "71"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "preload",
+      "one function per channel"
+    ]
+  },
+  {
+    "concept": "validating ipc messages",
+    "chapter": "104",
+    "also": [
+      "36"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "sender",
+      "validate"
+    ]
+  },
+  {
+    "concept": "client support window",
+    "chapter": "104",
+    "also": [
+      "49"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "support window",
+      "releases behind"
+    ]
+  },
+  {
+    "concept": "minimum supported version",
+    "chapter": "104",
+    "also": [
+      "49"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "minimum version",
+      "forced update"
+    ]
+  },
+  {
+    "concept": "long-lived renderer memory",
+    "chapter": "104",
+    "also": [
+      "19"
+    ],
+    "category": "Enterprise application architecture",
+    "terms": [
+      "reloading while idle",
+      "discard"
+    ]
   }
 ]
