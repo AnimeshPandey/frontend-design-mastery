@@ -102,3 +102,69 @@ export function storage(s: Sheet, changed: number[], how: Store): { entries: num
   for (const r of all) perCol.set(r.col, (perCol.get(r.col) ?? 0) + 1);
   return { entries: cellEdges + all.length, checks: changed.reduce((n, c) => n + (perCol.get(c % COLS) ?? 0), 0) };
 }
+
+type CellRef = { kind: "cell"; col: number; row: number; absCol: boolean; absRow: boolean };
+type RangeRef = { kind: "range"; from: CellRef; to: CellRef };
+
+const colOf = (letters: string) => [...letters.toUpperCase()].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+
+const cellOf = (absCol: string, letters: string, absRow: string, digits: string): CellRef | null => {
+  const row = Number(digits) - 1;
+  return row < 0 ? null : { kind: "cell", col: colOf(letters), row, absCol: absCol === "$", absRow: absRow === "$" };
+};
+
+export function parseRefs(formula: string): (CellRef | RangeRef)[] {
+  const text = formula.replace(/"(?:[^"]|"")*"/g, (m) => " ".repeat(m.length));
+  const re = /(?<![A-Za-z0-9_.$])(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?![A-Za-z0-9_(])(?::(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?![A-Za-z0-9_(]))?/g;
+  const out: (CellRef | RangeRef)[] = [];
+  for (const m of text.matchAll(re)) {
+    const from = cellOf(m[1]!, m[2]!, m[3]!, m[4]!);
+    if (!from) continue;
+    const to = m[6] ? cellOf(m[5]!, m[6], m[7]!, m[8]!) : null;
+    out.push(to ? { kind: "range", from, to } : from);
+  }
+  return out;
+}
+
+const position = (name: string) => {
+  const m = /^([A-Z]+)(\d+)$/.exec(name)!;
+  return [Number(m[2]), colOf(m[1]!)] as const;
+};
+
+export function recalcOrder(graph: Record<string, string[]>, changed: string[]): { ok: true; order: string[] } | { ok: false; cycle: string[] } {
+  const down = new Map<string, string[]>();
+  for (const [c, ps] of Object.entries(graph)) for (const p of ps) down.set(p, [...(down.get(p) ?? []), c]);
+  const affected = new Set(changed.filter((c) => c in graph));
+  const stack = [...changed];
+  while (stack.length) {
+    for (const d of down.get(stack.pop()!) ?? []) if (!affected.has(d)) {
+      affected.add(d);
+      stack.push(d);
+    }
+  }
+  const byPos = (a: string, b: string) => position(a)[0] - position(b)[0] || position(a)[1] - position(b)[1];
+  const waiting = new Map([...affected].map((c) => [c, graph[c]!.filter((p) => affected.has(p)).length]));
+  const ready = [...affected].filter((c) => waiting.get(c) === 0);
+  const order: string[] = [];
+  while (ready.length) {
+    ready.sort(byPos);
+    const c = ready.shift()!;
+    order.push(c);
+    for (const d of down.get(c) ?? []) {
+      if (!affected.has(d)) continue;
+      waiting.set(d, waiting.get(d)! - 1);
+      if (waiting.get(d) === 0) ready.push(d);
+    }
+  }
+  if (order.length === affected.size) return { ok: true, order };
+  const left = new Set([...affected].filter((c) => !order.includes(c)));
+  const at = new Map<string, number>();
+  const walk: string[] = [];
+  let c = [...left].sort(byPos)[0]!;
+  while (!at.has(c)) {
+    at.set(c, walk.length);
+    walk.push(c);
+    c = graph[c]!.find((p) => left.has(p))!;
+  }
+  return { ok: false, cycle: [...walk.slice(at.get(c)!), c].reverse() };
+}
