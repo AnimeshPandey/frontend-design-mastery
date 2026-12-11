@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
 import { createHistoryStack, insertTextCommand } from "./undo-redo.js";
+import { mulberry32 } from "../lib/rng.js";
 
 describe("HistoryStack", () => {
   it("undo/redo are inverses for a sequence of commands", () => {
@@ -48,5 +49,27 @@ describe("HistoryStack", () => {
       clock.advance(1);
     }
     expect(h.undoDepth).toBe(3);
+  });
+});
+
+describe("property: undo and redo are inverses", () => {
+  it("undoing everything restores the start, redoing everything restores the end, and a new command clears redo", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const rng = mulberry32(seed);
+      const h = createHistoryStack({ text: "" }, { limit: 1_000 });
+      const chunks = Array.from({ length: rng.int(1, 20) }, () => "abc".slice(0, rng.int(1, 3)));
+      for (const c of chunks) h.execute(insertTextCommand(c));
+      const end = h.state.text;
+      expect(end).toBe(chunks.join(""));
+      const undos = rng.int(0, chunks.length);
+      for (let k = 0; k < undos; k++) h.undo();
+      expect(h.state.text).toBe(chunks.slice(0, chunks.length - undos).join(""));
+      for (let k = 0; k < undos; k++) h.redo();
+      expect(h.state.text).toBe(end);
+      for (let k = 0; k < chunks.length; k++) h.undo();
+      expect(h.state.text).toBe("");
+      h.execute(insertTextCommand("z"));
+      expect(h.canRedo).toBe(false);
+    }
   });
 });

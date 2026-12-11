@@ -37,3 +37,42 @@ describe("realtime transport", () => {
     expect(sse.applied()).toHaveLength(1);
   });
 });
+
+describe("property: drops never duplicate or lose events when the client replays on reconnect", () => {
+  it("keeps at most one socket, applies each id once, and ends with every distinct id applied", () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const rng = mulberry32(seed);
+      const clock = fakeClock(0);
+      const c = createSseClient({ clock, rng: mulberry32(seed + 1), reconnect: { baseMs: 10, maxMs: 200 } });
+      c.connect();
+      const ids = new Set<string>();
+      let was = true;
+      const tick = (ms: number) => {
+        clock.advance(ms);
+        if (c.isConnected() && !was) c.replayFrom(c.lastEventId());
+        was = c.isConnected();
+      };
+      for (let k = rng.int(1, 40); k > 0; k--) {
+        const op = rng.int(0, 3);
+        if (op === 0) {
+          c.drop();
+          was = false;
+        } else if (op === 1) tick(rng.int(0, 300));
+        else {
+          const id = `e${rng.int(0, 15)}`;
+          if (!ids.has(id)) {
+            ids.add(id);
+            c.push({ id, data: id });
+          }
+        }
+        expect(c.activeSockets()).toBeLessThanOrEqual(1);
+      }
+      tick(1_000);
+      if (!was) tick(1_000);
+      c.replayFrom(c.lastEventId());
+      const applied = c.applied().map((e) => e.id);
+      expect(new Set(applied).size).toBe(applied.length);
+      expect(new Set(applied)).toEqual(ids);
+    }
+  });
+});

@@ -124,6 +124,10 @@ for (const dir of chapters) {
   );
   if (links.size < 3) fail("production links", dir, `${links.size} distinct https links (need ≥3)`);
   const challenges = numbered(sec.get("Challenges") ?? "");
+  const unit = readdirSync(join(ROOT, dir)).find((f) => f.endsWith(".test.ts") && f !== "challenges.test.ts");
+  if (!unit || !/\b(it|describe)\(\s*["'`][^"'`]*property/i.test(readFileSync(join(ROOT, dir, unit), "utf8"))) {
+    fail("property test", dir, "no it()/describe() titled with \"property\" in the chapter's unit tests");
+  }
   const known = challengeNames(dir);
   if (challenges.length !== 2) fail("challenges", dir, `${challenges.length} items (need exactly 2)`);
   challenges.forEach((c, i) => {
