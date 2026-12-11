@@ -1,6 +1,6 @@
 {
   "name": "frontend-design-mastery",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Runnable frontend system design curriculum: TypeScript demos, challenges, and interview mocks for web performance, data fetching, virtualization, accessibility, and browser fundamentals.",
   "type": "module",

@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.1.0
+
+Agentic AI interfaces: 95 chapters in 20 parts, 24 mocks, 380 quiz questions and 760 flashcards.
+
+- Part 20, agentic AI interfaces: 87 streaming LLM output, 88 the AG-UI event protocol, 89 tool calls and human in the loop, 90 generative UI, 91 shared agent state, 92 agent UI security and evals, 93 the agent protocol landscape (MCP, MCP Apps, A2A, A2UI and AG-UI), 94 agent observability and cost, 95 voice and realtime agents. Each chapter teaches the general pattern, then maps it onto AG-UI 1.0's event names and rules, checked against docs.ag-ui.com, with no SDK dependency. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
+- Mocks 23 (an AI copilot panel inside a product) and 24 (a console for operating many agents), with Senior, Staff and Principal expectations.
+- Labs: chapter 87 checks EventSource parsing and reconnection, streamed `fetch` and abort; chapter 93 checks iframe `postMessage` origins, source windows and the message contract. Both run on Chromium, Firefox and WebKit. The determinism check now skips `*.spec.ts` files, because labs talk to real servers.
+- Worked ADR 0007: AG-UI as the event protocol between agents and the app, against a bespoke stream per team. It passes the chapter 84 ADR linter.
+- `concepts.json` gains an "Agentic AI & AG-UI" category; 489 concepts in all. Ten glossary entries: AG-UI, MCP, MCP Apps, A2A, generative UI, indirect prompt injection, tool calls, token usage accounting, jitter buffers and barge-in.
+- Study plan week 16, an Agentic track and an agentic AI short track. The README and `llms.txt` link the docs site.
+
 ## v2.0.0
 
 Architect Edition complete: 86 chapters in 19 parts, 22 mocks, 344 quiz questions and 688 flashcards.

@@ -60,6 +60,8 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 20 | [Design a microfrontend platform for 20 teams](20-microfrontend-platform.md) | 36, 37, 49, 64, 65, 66, 67, 68 |
 | 21 | [Plan the front-end architecture for a 200-engineer organization](21-frontend-platform-org.md) | 52, 54, 55, 56, 65, 66, 67, 68 |
 | 22 | [Design sign-in and session handling across SPA and SSR](22-auth-and-session.md) | 23, 26, 72, 73, 75 |
+| 23 | [Design an AI copilot panel inside a product](23-ai-copilot-panel.md) | 87, 88, 89, 90, 91, 92 |
+| 24 | [Design a console for operating many AI agents](24-multi-agent-console.md) | 88, 91, 92, 93, 94 |
 
 ## Red-flag bank
 

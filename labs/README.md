@@ -21,5 +21,7 @@ npm run labs -- --project=webkit
 | 77 | COOP + COEP `require-corp` make the page cross-origin isolated and block cross-origin images without CORP | all three |
 | 82 | `fetchpriority` is reflected on images, scripts and preload links, and invalid values fall back to `auto` | all three |
 | 83 | `navigator.deviceMemory` and `navigator.connection` exist only in Chromium, even in a secure context | differs by design |
+| 87 | EventSource parses comments, multi-line data and named events and reconnects with `Last-Event-ID`; a streamed fetch delivers events before the response ends with lines split across chunks; aborting rejects the reader and closes the connection | all three |
+| 93 | Two views on one sandbox origin both pass an origin check; only a source-window check tells them apart; the contract check rejects a `javascript:` link; a `sandbox="allow-scripts"` iframe posts with origin `null` | all three |
 
-Fixtures live in `labs/fixtures/`. Specs are `*.lab.spec.ts` next to the chapter. Labs 72, 77 and 83 start their own `node:http` servers on random ports, so headers go through each engine's real network stack.
+Fixtures live in `labs/fixtures/`. Specs are `*.lab.spec.ts` next to the chapter. Labs 72, 77, 83, 87 and 93 start their own `node:http` servers on random ports, so headers go through each engine's real network stack.
