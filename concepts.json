@@ -6973,5 +6973,77 @@
       "token",
       "rows the user picked"
     ]
+  },
+  {
+    "concept": "eu ai act article 50",
+    "chapter": "118",
+    "also": [
+      "90"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "article 50",
+      "2 august 2026"
+    ]
+  },
+  {
+    "concept": "c2pa manifest",
+    "chapter": "118",
+    "also": [
+      "18"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "c2pa",
+      "hard binding"
+    ]
+  },
+  {
+    "concept": "soft binding watermark",
+    "chapter": "118",
+    "also": [
+      "81"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "watermark",
+      "soft binding"
+    ]
+  },
+  {
+    "concept": "preserve credentials through transforms",
+    "chapter": "118",
+    "also": [
+      "81"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "preserve content credentials",
+      "re-encoded"
+    ]
+  },
+  {
+    "concept": "per-character authorship",
+    "chapter": "118",
+    "also": [
+      "58"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "share of ai characters",
+      "authorship"
+    ]
+  },
+  {
+    "concept": "missing credentials are unknown",
+    "chapter": "118",
+    "also": [
+      "90"
+    ],
+    "category": "Agents in the enterprise",
+    "terms": [
+      "unknown",
+      "no credentials"
+    ]
   }
 ]

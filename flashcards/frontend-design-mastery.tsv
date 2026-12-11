@@ -935,3 +935,11 @@ How should a generated app get the user's data?	The host posts in what the perso
 What must the host check on every message from the frame?	`event.source` is its frame, the origin is `"null"`, the method is on the allowlist, writes are confirmed, calls are rate limited.	Why check `event.source` and not only the origin?	ch117 level::L6 difficulty::expert
 Where does this sit next to a component catalog (chapter 90)?	A catalog covers known shapes with no code; generated code covers the long tail and needs the sandbox.	How would you decide which a request gets?	ch117 level::L6 difficulty::expert
 What does none of this protect against?	Code that is honest and wrong.	How would you review a generated chart's numbers?	ch117 level::L6 difficulty::expert
+What does Article 50 of the EU AI Act ask of a product that generates images?	Machine-readable marking of the output, applying from 2 August 2026; deployers disclose deep fakes.	What is the exception for text?	ch118 level::L5 difficulty::hard
+Why did embedding a C2PA manifest reach 0% of images?	The CDN re-encoded every image and dropped it.	What should the CDN do instead?	ch118 level::L5 difficulty::hard
+What does a watermark add to a manifest?	It survives screenshots and stripping (96% overall), and points back to the manifest.	Why verify the manifest instead of trusting the watermark?	ch118 level::L5 difficulty::hard
+How would you label a document written by a person and an assistant together?	Track authorship per character through every edit and label by share: no human paragraph mislabeled.	What can it not see?	ch118 level::L5 difficulty::hard
+Why not label by last editor?	A person fixing a typo hides an AI paragraph: 234 per 1,000 missed.	Where else does "last writer" mislead?	ch118 level::L5 difficulty::hard
+What must a site check before it shows a content-credentials badge?	The signature, the hash binding to this file, and the signer against a trust list.	Who owns the trust list?	ch118 level::L5 difficulty::hard
+What should an image with no credentials show?	Unknown; showing "not AI" called 898 AI images not AI.	How would you explain "unknown" to a buyer?	ch118 level::L5 difficulty::hard
+Where does disclosure belong in the interface?	Next to the content, in text as well as an icon, and in the exported file.	How would a screen reader user find it?	ch118 level::L5 difficulty::hard
