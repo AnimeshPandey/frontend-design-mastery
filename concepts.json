@@ -4285,5 +4285,69 @@
       "streaming",
       "suspense"
     ]
+  },
+  {
+    "concept": "intent-based prefetch",
+    "chapter": "80",
+    "also": [
+      "17"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "hover",
+      "prefetch"
+    ]
+  },
+  {
+    "concept": "speculation rules prerender",
+    "chapter": "80",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "prerender",
+      "speculation rules"
+    ]
+  },
+  {
+    "concept": "prefetch waste budget",
+    "chapter": "80",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "wasted",
+      "save-data"
+    ]
+  },
+  {
+    "concept": "back/forward cache",
+    "chapter": "80",
+    "also": [
+      "25"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "back/forward cache",
+      "restored"
+    ]
+  },
+  {
+    "concept": "unload listeners and pagehide",
+    "chapter": "80",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "unload",
+      "pagehide"
+    ]
+  },
+  {
+    "concept": "no-store and cache eligibility",
+    "chapter": "80",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "no-store",
+      "eligible"
+    ]
   }
 ]
