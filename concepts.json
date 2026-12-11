@@ -4481,5 +4481,71 @@
       "early hints",
       "push"
     ]
+  },
+  {
+    "concept": "device tiers",
+    "chapter": "83",
+    "also": [
+      "20"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "device tier",
+      "memory"
+    ]
+  },
+  {
+    "concept": "client hints for adaptation",
+    "chapter": "83",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "client hints",
+      "vary"
+    ]
+  },
+  {
+    "concept": "save-data preference",
+    "chapter": "83",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "save-data",
+      "explicit choice"
+    ]
+  },
+  {
+    "concept": "lite-first progressive upgrade",
+    "chapter": "83",
+    "also": [
+      "17"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "lite page",
+      "upgrade"
+    ]
+  },
+  {
+    "concept": "out-of-memory tab kills",
+    "chapter": "83",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "kill",
+      "memory"
+    ]
+  },
+  {
+    "concept": "segmented p75 reporting",
+    "chapter": "83",
+    "also": [
+      "20"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "p75",
+      "segment"
+    ]
   }
 ]
