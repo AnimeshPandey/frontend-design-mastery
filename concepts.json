@@ -6252,5 +6252,77 @@
       "minimal line diff",
       "myers"
     ]
+  },
+  {
+    "concept": "accessible name",
+    "chapter": "108",
+    "also": [
+      "21"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "accessible name",
+      "unnamed"
+    ]
+  },
+  {
+    "concept": "declared tools",
+    "chapter": "108",
+    "also": [
+      "89"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "declare",
+      "tools"
+    ]
+  },
+  {
+    "concept": "WebMCP",
+    "chapter": "108",
+    "also": [
+      "93"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "webmcp",
+      "registertool"
+    ]
+  },
+  {
+    "concept": "tool annotations",
+    "chapter": "108",
+    "also": [
+      "89"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "consequentialhint",
+      "readonlyhint"
+    ]
+  },
+  {
+    "concept": "Web Bot Auth",
+    "chapter": "108",
+    "also": [
+      "72"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "web bot auth",
+      "signature-agent"
+    ]
+  },
+  {
+    "concept": "HTTP Message Signatures",
+    "chapter": "108",
+    "also": [
+      "73"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "rfc 9421",
+      "@authority"
+    ]
   }
 ]
