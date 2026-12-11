@@ -1,3 +1,4 @@
+import type { Clock } from "../lib/clock.js";
 import type { Rng } from "../lib/rng.js";
 
 export type Mode = "form-level" | "field-subscriptions";
@@ -54,4 +55,74 @@ export function interleavings(seed: Rng, runs: number, guard: Guard, debounceMs 
     requests += r.requests;
   }
   return { runs, stale, requestsPerRun: requests / runs };
+}
+
+export type CrossFieldRule = {
+  fields: string[];
+  target: string;
+  message: string;
+  test(values: Record<string, string>): boolean;
+};
+
+export function validateCrossField(values: Record<string, string>, rules: CrossFieldRule[]): Record<string, string> {
+  const errors: Record<string, string> = {};
+  for (const r of rules) if (!r.test(values) && !(r.target in errors)) errors[r.target] = r.message;
+  return errors;
+}
+
+export function fieldsToRevalidate(rules: CrossFieldRule[], changed: string): string[] {
+  return [...new Set(rules.filter((r) => r.fields.includes(changed)).map((r) => r.target))].sort();
+}
+
+type SaveResult<V> = { ok: true; version: number } | { ok: false; server: { values: V; version: number } };
+
+export function createAutosave<V>(opts: {
+  initial: { values: V; version: number };
+  save(values: V, base: number): SaveResult<V>;
+  clock: Clock;
+  delay: number;
+}) {
+  let values = opts.initial.values;
+  let version = opts.initial.version;
+  let status: "saved" | "dirty" | "conflict" = "saved";
+  let conflict: { values: V; version: number } | null = null;
+  let timer: number | null = null;
+  let saves = 0;
+  const flush = () => {
+    timer = null;
+    saves++;
+    const r = opts.save(values, version);
+    if (r.ok) {
+      version = r.version;
+      status = "saved";
+      conflict = null;
+    } else {
+      status = "conflict";
+      conflict = r.server;
+    }
+  };
+  return {
+    status: () => status,
+    saves: () => saves,
+    conflict: () => conflict,
+    edit(next: V) {
+      values = next;
+      if (status === "conflict") return;
+      status = "dirty";
+      if (timer !== null) opts.clock.clearTimeout(timer);
+      timer = opts.clock.setTimeout(flush, opts.delay);
+    },
+    resolve(choice: "mine" | "theirs") {
+      if (!conflict) return;
+      if (choice === "theirs") {
+        values = conflict.values;
+        version = conflict.version;
+        status = "saved";
+        conflict = null;
+        return;
+      }
+      version = conflict.version;
+      flush();
+    },
+  };
 }
