@@ -2758,5 +2758,45 @@
     "terms": [
       "hedged"
     ]
+  },
+  {
+    "concept": "flaky test arithmetic",
+    "chapter": "54",
+    "also": [
+      "51"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "flaky",
+      "flake"
+    ]
+  },
+  {
+    "concept": "targeted retry",
+    "chapter": "54",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "retry"
+    ]
+  },
+  {
+    "concept": "test quarantine",
+    "chapter": "54",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "quarantine"
+    ]
+  },
+  {
+    "concept": "sharding by duration",
+    "chapter": "54",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "shard",
+      "least-loaded"
+    ]
   }
 ]

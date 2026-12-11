@@ -219,4 +219,8 @@ export const QUESTIONS: Q[] = [
   ["53", "What does a circuit breaker do while open?", ["Retries faster","Fails calls immediately without contacting the dependency","Queues every call for later","Switches to HTTP/1.1"], 1, "It gives the dependency room to recover."],
   ["53", "Why put error boundaries around each dashboard region instead of the page?", ["Boundaries are faster","React requires it","One failing widget then loses only that widget, not the page","It disables error logging"], 2, "Page-level boundaries blank the whole page."],
   ["53", "In the chapter 53 demo, how many calls per request do 3 retries each send during the incident?", ["1.00×","0.09×","1.10×","3.43×"], 3, "A budget holds 1.10×, budget plus breaker 0.09×."],
+  ["54", "Why does a suite of 500 tests at 0.2% average flakiness go red so often?", ["The chance that at least one test flakes compounds across tests","Each flake is counted twice","CI machines are slower","Tests run in random order"], 0, "1 minus the product of pass rates."],
+  ["54", "Why does retrying a failing test once still catch deterministic bugs?", ["Retries run on a different machine","A real bug fails every attempt, so the retry fails too","Retries use more assertions","Retries skip flaky tests"], 1, "Only noise passes on the second attempt."],
+  ["54", "What is the cost of quarantining a flaky test?", ["Slower builds","More flaky tests","A real bug in that test no longer blocks merges","Tests run twice"], 2, "Quarantine needs an owner and an expiry."],
+  ["54", "In the chapter 54 demo, how far over a perfect split is the slowest worker with round-robin sharding?", ["0%","12.1%","4/3","51.4%"], 3, "The least-loaded rule gets 12.1%."],
 ];
