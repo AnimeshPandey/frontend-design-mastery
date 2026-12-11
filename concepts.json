@@ -4953,5 +4953,77 @@
       "irreversible",
       "prompts"
     ]
+  },
+  {
+    "concept": "component catalog for agent UI",
+    "chapter": "90",
+    "also": [
+      "68"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "catalog",
+      "component"
+    ]
+  },
+  {
+    "concept": "props schema validation",
+    "chapter": "90",
+    "also": [
+      "45"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "schema",
+      "props"
+    ]
+  },
+  {
+    "concept": "model output as untrusted input",
+    "chapter": "90",
+    "also": [
+      "22"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "innerhtml",
+      "attacker code"
+    ]
+  },
+  {
+    "concept": "per-node fallback",
+    "chapter": "90",
+    "also": [
+      "53"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "fallback",
+      "per node"
+    ]
+  },
+  {
+    "concept": "declarative versus sandboxed generative UI",
+    "chapter": "90",
+    "also": [
+      "36"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "a2ui",
+      "mcp apps"
+    ]
+  },
+  {
+    "concept": "streaming a component tree",
+    "chapter": "90",
+    "also": [
+      "87"
+    ],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "placeholder",
+      "flat list"
+    ]
   }
 ]
