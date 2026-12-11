@@ -6541,5 +6541,77 @@
       "cancelling",
       "for nobody"
     ]
+  },
+  {
+    "concept": "built-in AI APIs",
+    "chapter": "112",
+    "also": [
+      "83"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "availability()",
+      "user activation"
+    ]
+  },
+  {
+    "concept": "on-device model",
+    "chapter": "112",
+    "also": [
+      "39"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "webgpu",
+      "on the device"
+    ]
+  },
+  {
+    "concept": "hybrid inference",
+    "chapter": "112",
+    "also": [
+      "111"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "cloud as the floor",
+      "elsewhere"
+    ]
+  },
+  {
+    "concept": "lazy model download",
+    "chapter": "112",
+    "also": [
+      "32"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "first use",
+      "metered"
+    ]
+  },
+  {
+    "concept": "resumable download",
+    "chapter": "112",
+    "also": [
+      "53"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "range requests",
+      "resuming"
+    ]
+  },
+  {
+    "concept": "local check and escalation",
+    "chapter": "112",
+    "also": [
+      "92"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "local check",
+      "escalat"
+    ]
   }
 ]
