@@ -319,4 +319,8 @@ export const QUESTIONS: Q[] = [
   ["78", "What still stalls a transform animation driven from requestAnimationFrame?", ["Layout of the animated cards", "Long tasks on the main thread", "Paint of the animated cards", "The compositor thread"], 1, "10 frames were lost to two 80 ms long tasks."],
   ["78", "What is FLIP's only main-thread cost in the demo?", ["A layout per frame", "A paint per frame", "One measurement of first and last boxes", "A style recalculation per frame"], 2, "After that the animation is a compositor transform."],
   ["78", "What happened to a stiff spring stepped by explicit Euler with 250 ms frames?", ["It settled exactly at 1", "It stopped moving", "It overshot slightly to 1.05", "It diverged to 6.51e+3"], 3, "Substeps of 1/240 s keep it at 1.000."],
+  ["79", "Why did full hydration keep the main thread busy for 445 ms?", ["It downloaded and re-rendered every component to make 160 nodes interactive", "The HTML was 327 KB", "The server took 900 ms to respond", "Images blocked the main thread"], 0, "Islands took 109 ms for the same 160 nodes."],
+  ["79", "Why did server components ship more than islands on this page?", ["They hydrate every node", "They ship the framework runtime and a serialized server tree", "They cannot split code", "They inline all images"], 1, "They pay off when navigation and updates happen on the client."],
+  ["79", "Which prop can cross from a server component into a client component?", ["An onAdd event handler", "An Intl.NumberFormat instance", "A Date", "A Money class instance"], 2, "Functions and class instances cannot be serialized."],
+  ["79", "With streaming, when did product details arrive instead of 900 ms?", ["40 ms", "600 ms", "900 ms", "120 ms"], 3, "The shell arrived at 40 ms."],
 ];

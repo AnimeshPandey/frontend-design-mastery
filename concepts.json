@@ -4219,5 +4219,71 @@
       "spring",
       "substeps"
     ]
+  },
+  {
+    "concept": "hydration cost",
+    "chapter": "79",
+    "also": [
+      "26"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "hydrat",
+      "main thread"
+    ]
+  },
+  {
+    "concept": "islands architecture",
+    "chapter": "79",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "islands",
+      "interactive"
+    ]
+  },
+  {
+    "concept": "react server components",
+    "chapter": "79",
+    "also": [
+      "31"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "server components",
+      "serialized"
+    ]
+  },
+  {
+    "concept": "client boundary placement",
+    "chapter": "79",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "client boundar",
+      "children"
+    ]
+  },
+  {
+    "concept": "serializable props across boundaries",
+    "chapter": "79",
+    "also": [],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "serializ",
+      "class instance"
+    ]
+  },
+  {
+    "concept": "streaming ssr with suspense",
+    "chapter": "79",
+    "also": [
+      "26"
+    ],
+    "category": "Rendering & delivery performance",
+    "terms": [
+      "streaming",
+      "suspense"
+    ]
   }
 ]
