@@ -22,8 +22,17 @@ type Node = {
 };
 
 /** Push-dirty, pull-value: writes mark dependents stale; effects pull, each computed recomputes once. */
-export function createSignalGraph(): Graph {
+export type ExtendedGraph = Graph & {
+  batch(fn: () => void): void;
+  scope(fn: () => void): () => void;
+  subscribers(s: Signal<unknown>): number;
+};
+
+export function createSignalGraph(): ExtendedGraph {
   let seq = 0;
+  let depth = 0;
+  let owner: (() => void)[] | null = null;
+  const nodes = new WeakMap<object, Node>();
   let current: Node | null = null;
   const pending = new Set<Node>();
   const stats: GraphStats = { recomputes: 0, effectRuns: 0 };
@@ -85,7 +94,7 @@ export function createSignalGraph(): Graph {
   return {
     signal<T>(value: T): Signal<T> {
       const n = node("signal", value);
-      return {
+      const sig: Signal<T> = {
         get: () => {
           track(n);
           return n.value as T;
@@ -95,9 +104,11 @@ export function createSignalGraph(): Graph {
           if (Object.is(v, n.value)) return;
           n.value = v;
           markStale(n);
-          flush();
+          if (depth === 0) flush();
         },
       };
+      nodes.set(sig, n);
+      return sig;
     },
     computed<T>(fn: () => T): Computed<T> {
       const n = node("computed", undefined, fn);
@@ -116,12 +127,34 @@ export function createSignalGraph(): Graph {
       const n = node("effect", undefined, fn);
       stats.effectRuns++;
       run(n);
-      return () => {
+      const dispose = () => {
         n.disposed = true;
         pending.delete(n);
         unlink(n);
       };
+      owner?.push(dispose);
+      return dispose;
     },
+    batch(fn) {
+      depth++;
+      try {
+        fn();
+      } finally {
+        if (--depth === 0) flush();
+      }
+    },
+    scope(fn) {
+      const prev = owner;
+      const owned: (() => void)[] = [];
+      owner = owned;
+      try {
+        fn();
+      } finally {
+        owner = prev;
+      }
+      return () => owned.forEach((d) => d());
+    },
+    subscribers: (s) => nodes.get(s)?.observers.size ?? 0,
     stats: () => ({ ...stats }),
     resetStats() {
       stats.recomputes = 0;
@@ -262,3 +295,6 @@ export function digest(
   }
   throw new Error(`digest did not settle within ${ttl} passes`);
 }
+
+export const createBatchingGraph = createSignalGraph;
+export const createScopedGraph = createSignalGraph;
