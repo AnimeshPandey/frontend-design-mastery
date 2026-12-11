@@ -3701,5 +3701,71 @@
       "unused",
       "coverage"
     ]
+  },
+  {
+    "concept": "capability facade",
+    "chapter": "71",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "capability",
+      "facade"
+    ]
+  },
+  {
+    "concept": "plugin realm isolation",
+    "chapter": "71",
+    "also": [
+      "36"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "realm",
+      "sandboxed iframe"
+    ]
+  },
+  {
+    "concept": "per-plugin long-task attribution",
+    "chapter": "71",
+    "also": [
+      "05"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "long task",
+      "attribut"
+    ]
+  },
+  {
+    "concept": "plugin manifest",
+    "chapter": "71",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "manifest",
+      "activation"
+    ]
+  },
+  {
+    "concept": "versioned extension contract",
+    "chapter": "71",
+    "also": [
+      "68"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "contract",
+      "caret range"
+    ]
+  },
+  {
+    "concept": "revocable capability tokens",
+    "chapter": "71",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "token",
+      "revoke"
+    ]
   }
 ]
