@@ -2717,5 +2717,46 @@
     "terms": [
       "tail-based sampling"
     ]
+  },
+  {
+    "concept": "retry budget",
+    "chapter": "53",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "retry budget",
+      "token bucket"
+    ]
+  },
+  {
+    "concept": "circuit breaker",
+    "chapter": "53",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "circuit breaker",
+      "half-open"
+    ]
+  },
+  {
+    "concept": "error boundary placement",
+    "chapter": "53",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "error boundary",
+      "fallback"
+    ]
+  },
+  {
+    "concept": "hedged requests",
+    "chapter": "53",
+    "also": [
+      "08"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "hedged"
+    ]
   }
 ]
