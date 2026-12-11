@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.0
+
+- Part 17, security, identity and privacy (Architect Edition): 72 CORS and preflight, 73 OAuth, OIDC and PKCE for SPAs, 74 supply chain and third-party scripts, 75 WebAuthn and passkeys, 76 privacy and consent architecture, 77 cross-origin isolation. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
+- Mock 22: sign-in and session handling across SPA and SSR, with level expectations.
+- `concepts.json` gains a "Security, identity & privacy" category; 381 concepts in all.
+- Study plan week 13 and a security, identity and privacy short track.
+
 ## v1.6.0
 
 - Part 16, platform architecture (Architect Edition): 64 module graph and tree shaking, 65 monorepo and build caching, 66 dependency graph health, 67 migration strategies, 68 component API design, 69 web components and shadow DOM, 70 CSS architecture at scale, 71 plugin and extension architecture. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
