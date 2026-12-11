@@ -141,6 +141,16 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 94 | [82 http-transport-and-prioritization](82-http-transport-and-prioritization/) |
 | 95 | [83 adaptive-loading-and-device-tiers](83-adaptive-loading-and-device-tiers/), then run the [labs](labs/README.md) on all three engines |
 
+## Week 15 — Architecture leadership (Part 19)
+
+| Day | Unit |
+|-----|------|
+| 96 | [84 decision-frameworks-and-adrs](84-decision-frameworks-and-adrs/) |
+| 97 | [85 tech-debt-and-roi](85-tech-debt-and-roi/) |
+| 98 | [86 team-topology-and-ownership](86-team-topology-and-ownership/) |
+| 99 | Read two [worked ADRs](architecture-kit/README.md#worked-adrs) and the [review checklist](architecture-kit/review-checklist.md) |
+| 100 | Write an ADR for a decision in your own codebase with the [template](architecture-kit/adr-template.md), and pick its [fitness function](architecture-kit/fitness-functions.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -153,5 +163,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Platform architecture:** 64–71, then 17, 37, 40, 54
 - **Security, identity and privacy:** 72–77, then 22, 23, 24, 36
 - **Advanced rendering and delivery:** 78–83, then 03, 06, 17, 20, 26
+- **Architecture leadership:** 84–86, then the [architecture kit](architecture-kit/), 65, 66, 67
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

@@ -37,16 +37,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # unit and property tests across 83 chapters + designs
+npm test                    # unit and property tests across 86 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
 Sample demo captures: [assets/demos/](assets/demos/) · Browser labs on Chromium, Firefox and WebKit (soft CI): `npm run labs`, see [labs/README.md](labs/README.md)
 
-## Chapters (v1.8 — 83)
+## Chapters (v1.9 — 86)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Part 19 (84–86) covers architecture leadership: decision frameworks and ADRs, tech debt and its return, and team topology and ownership, with a complete [architecture kit](architecture-kit/) of templates, checklists and six worked ADRs. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -133,6 +133,9 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 81 | [81 · CDN & Edge Architecture](81-cdn-and-edge-architecture/) | a normalised key lifts the edge hit rate from 33.8% to 60.4%, a shield cuts origin requests to 24542; Vary: Cookie hits 0.3%. |
 | 82 | [82 · HTTP Transport & Prioritization](82-http-transport-and-prioritization/) | HTTP/2 without priorities paints the hero at 3569 ms against 1832 ms on HTTP/1.1, 880 ms with fetchpriority; loss holds back 19 of 31 resources on TCP, 0 on QUIC. |
 | 83 | [83 · Adaptive Loading & Device Tiers](83-adaptive-loading-and-device-tiers/) | the full page loads in 14.7 s at p75 and kills 1009 tabs; lite first with a measured upgrade loads in 2.6 s, kills 0 and gives 40% the full page. |
+| 84 | [84 · Decision Frameworks & ADRs](84-decision-frameworks-and-adrs/) | islands win the weighted matrix with 3.80, but +0.036 on one weight hands it to SSR; reviewing by door type costs 102 reviewer hours against 192 for heavy review of everything. |
+| 85 | [85 · Tech Debt & ROI](85-tech-debt-and-roi/) | ranking by value per point fills the quarter with 129 where 149 was possible; a build cache pays back $40,000 in week 5, week 9 at a 20% wait share, never at a one-minute saving. |
+| 86 | [86 · Team Topology & Ownership](86-team-topology-and-ownership/) | layer teams put 78% of pull requests across two or more teams; co-change clusters cut it to 25%, and versioned platform releases to 9%. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -145,7 +148,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (332 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (664). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (344 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (688). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -171,6 +174,8 @@ All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Secure third parties, consent or shared memory | 74, 76, 77, 24, 36 |
 | Make animation and interaction smooth on slow devices | 78, 83, 04, 05, 20 |
 | Speed up navigation and delivery | 80, 81, 82, 79, 06, 17 |
+| Make and defend an architecture decision | 84, 85, 79, 65, 67 |
+| Organise teams and ownership around the code | 86, 66, 65, 84 |
 
 ## How to study
 

@@ -1,6 +1,6 @@
 # frontend-design-mastery
 
-> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v1.8.0 — 83 chapters, 4 designs, 22 mocks, 332 quiz Qs, 664 flashcards.
+> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v1.9.0 — 86 chapters, 4 designs, 22 mocks, 344 quiz Qs, 688 flashcards.
 
 ## For AI agents / crawlers
 
@@ -16,7 +16,7 @@
 - Repo: https://github.com/AnimeshPandey/frontend-design-mastery
 - Topics: frontend-system-design, interview, typescript, web-performance, virtualization, accessibility, learn-by-doing
 
-## Chapters (v1.8)
+## Chapters (v1.9)
 
 - 01-debounce-throttle
 - 02-event-loop
@@ -101,6 +101,9 @@
 - 81-cdn-and-edge-architecture
 - 82-http-transport-and-prioritization
 - 83-adaptive-loading-and-device-tiers
+- 84-decision-frameworks-and-adrs
+- 85-tech-debt-and-roi
+- 86-team-topology-and-ownership
 
 ## Designs
 
