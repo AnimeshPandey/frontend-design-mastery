@@ -85,3 +85,36 @@ export function springSubstepped(dt: number, seconds: number, k = 170, c = 26, m
   }
   return { final: x, peak };
 }
+
+export function flipTransform(first: Box, last: Box, origin: [number, number]) {
+  const scaleX = last.width ? first.width / last.width : 1;
+  const scaleY = last.height ? first.height / last.height : 1;
+  const ox = last.left + origin[0] * last.width;
+  const oy = last.top + origin[1] * last.height;
+  return { translateX: first.left - ox - (last.left - ox) * scaleX, translateY: first.top - oy - (last.top - oy) * scaleY, scaleX, scaleY };
+}
+
+export function springStep(s: { x: number; v: number }, dt: number, p: { stiffness: number; damping: number; target: number }) {
+  if (dt === 0) return { ...s };
+  const k = p.stiffness;
+  const a = p.damping / 2;
+  const y0 = s.x - p.target;
+  const v0 = s.v;
+  const disc = a * a - k;
+  if (Math.abs(disc) < 1e-9) {
+    const e = Math.exp(-a * dt);
+    const b = v0 + a * y0;
+    return { x: p.target + (y0 + b * dt) * e, v: (v0 - a * b * dt) * e };
+  }
+  if (disc < 0) {
+    const w = Math.sqrt(-disc);
+    const e = Math.exp(-a * dt);
+    const [cos, sin] = [Math.cos(w * dt), Math.sin(w * dt)];
+    return { x: p.target + e * (y0 * cos + ((v0 + a * y0) / w) * sin), v: e * (v0 * cos - ((a * v0 + k * y0) / w) * sin) };
+  }
+  const b = Math.sqrt(disc);
+  const [r1, r2] = [-a + b, -a - b];
+  const c1 = (v0 - r2 * y0) / (r1 - r2);
+  const c2 = y0 - c1;
+  return { x: p.target + c1 * Math.exp(r1 * dt) + c2 * Math.exp(r2 * dt), v: r1 * c1 * Math.exp(r1 * dt) + r2 * c2 * Math.exp(r2 * dt) };
+}
