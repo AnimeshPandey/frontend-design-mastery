@@ -125,3 +125,48 @@ export function chain(cs: Hop[][], p: ChainPolicy) {
   }
   return { grew, disallowed, replayable, ms: p.exchange ? (hops / cs.length) * EXCHANGE_MS : 0 };
 }
+
+export type Actor = { sub: string; act?: Actor };
+export type AccessToken = { sub: string; scope: string[]; aud: string[]; exp: number; act?: Actor; may_act?: string[] };
+export type ExchangeRequest = { actor: string; resource: string; scope?: string[]; lifetime?: number; mayAct?: string[] };
+export type ExchangePolicy = { resources: Record<string, string[]>; maxLifetime: number; maxDepth: number };
+
+const depth = (a?: Actor): number => (a ? 1 + depth(a.act) : 0);
+const sameActor = (a?: Actor, b?: Actor): boolean => (!a || !b ? a === b : a.sub === b.sub && sameActor(a.act, b.act));
+
+export function exchange(subject: AccessToken, req: ExchangeRequest, policy: ExchangePolicy, now: number): { token: AccessToken; issued_token_type: string; error?: undefined } | { error: string; token?: undefined } {
+  if (now >= subject.exp || !subject.aud.includes(req.actor)) return { error: "invalid_grant" };
+  if (!(subject.may_act ?? []).includes(req.actor)) return { error: "unauthorized_client" };
+  const accepted = Object.hasOwn(policy.resources, req.resource) ? policy.resources[req.resource]! : undefined;
+  if (!accepted) return { error: "invalid_target" };
+  if (depth(subject.act) + 1 > policy.maxDepth) return { error: "invalid_request" };
+  const scope = [...new Set(req.scope ?? subject.scope.filter((s) => accepted.includes(s)))];
+  if (!scope.length || scope.some((s) => !subject.scope.includes(s) || !accepted.includes(s))) return { error: "invalid_scope" };
+  const token: AccessToken = {
+    sub: subject.sub,
+    scope,
+    aud: [req.resource],
+    exp: Math.min(subject.exp, now + Math.min(req.lifetime ?? policy.maxLifetime, policy.maxLifetime)),
+    act: subject.act ? { sub: req.actor, act: subject.act } : { sub: req.actor },
+    ...(req.mayAct ? { may_act: req.mayAct } : {}),
+  };
+  return { token, issued_token_type: "urn:ietf:params:oauth:token-type:access_token" };
+}
+
+export function chainValid(tokens: AccessToken[], now: number): { ok: true; actors: string[] } | { ok: false; hop: number; reason: string } {
+  if (!tokens.length) throw new RangeError("empty chain");
+  if (tokens[0]!.act) return { ok: false, hop: 0, reason: "act chain broken" };
+  for (let i = 1; i < tokens.length; i++) {
+    const [prev, cur] = [tokens[i - 1]!, tokens[i]!];
+    const fail = (reason: string) => ({ ok: false as const, hop: i, reason });
+    if (cur.sub !== prev.sub) return fail("subject changed");
+    if (!cur.act || !sameActor(cur.act.act, prev.act)) return fail("act chain broken");
+    if (!prev.aud.includes(cur.act.sub)) return fail("not the audience");
+    if (!(prev.may_act ?? []).includes(cur.act.sub)) return fail("actor not allowed");
+    if (cur.scope.some((s) => !prev.scope.includes(s))) return fail("scope widened");
+    if (cur.exp > prev.exp) return fail("lifetime extended");
+  }
+  const last = tokens.length - 1;
+  if (now >= tokens[last]!.exp) return { ok: false, hop: last, reason: "expired" };
+  return { ok: true, actors: tokens.slice(1).map((t) => t.act!.sub) };
+}
