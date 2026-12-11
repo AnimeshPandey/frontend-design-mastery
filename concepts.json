@@ -2673,5 +2673,49 @@
       "sequential",
       "boundaries"
     ]
+  },
+  {
+    "concept": "error fingerprinting",
+    "chapter": "52",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "fingerprint",
+      "normalized"
+    ]
+  },
+  {
+    "concept": "sendBeacon and keepalive on pagehide",
+    "chapter": "52",
+    "also": [
+      "20"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "sendbeacon",
+      "keepalive",
+      "pagehide"
+    ]
+  },
+  {
+    "concept": "weighted sampling",
+    "chapter": "52",
+    "also": [
+      "51"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "sampling",
+      "weight"
+    ]
+  },
+  {
+    "concept": "tail-based sampling",
+    "chapter": "52",
+    "also": [],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "tail-based sampling"
+    ]
   }
 ]
