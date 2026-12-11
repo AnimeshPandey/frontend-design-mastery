@@ -16,9 +16,9 @@ An app uses a third-party component library and restyles its buttons, inputs and
 
 ## The code
 
-- [`cascadeWinner`, `compareSpec`](css-architecture-at-scale.ts) — the cascade order for author styles, layers included
-- [`makeOverrides`, `overrideOutcome`](css-architecture-at-scale.ts) — natural overrides against a library, with and without layers
-- [`createStyler`](css-architecture-at-scale.ts) — rule insertion by runtime CSS-in-JS against extracted CSS with custom properties
+- [`cascadeWinner`, `compareSpec`](css-architecture-at-scale.ts): the cascade order for author styles, layers included
+- [`makeOverrides`, `overrideOutcome`](css-architecture-at-scale.ts): natural overrides against a library, with and without layers
+- [`createStyler`](css-architecture-at-scale.ts): rule insertion by runtime CSS-in-JS against extracted CSS with custom properties
 
 ## Run it
 
@@ -52,16 +52,16 @@ RESULT: 155 of 200 natural overrides lose to the library without layers and 15 m
 
 Cascade layers fix the override problem at its root, but only for code you can place in a layer: a library that ships unlayered CSS has to be imported into a layer (`@import url(lib.css) layer(library)`), and a library's own `!important` rules become harder, not easier, to override, because important declarations in earlier layers win. The layer order must be declared once, before any other CSS, or the first file to mention a layer decides it. Utility-first CSS avoids most overrides by not writing component selectors at all, at the price of long class lists in markup. Runtime CSS-in-JS is convenient for props-driven styles but pays at render time and cannot be streamed well with server rendering; compile-time systems (vanilla-extract, StyleX) and CSS modules keep the authoring model and produce static files, with dynamic values through custom properties. Dead CSS removal is only as good as its knowledge of which classes are used: class names built from strings at runtime defeat it.
 
-**Model limits:** a single author origin, specificity drawn uniformly from 1–4 classes for library rules and 1–2 for app rules, two load orders, and no inline styles, scoping or `:where()`. Rule-insertion counts ignore the style-recalculation cost each insertion triggers, which is what users actually feel.
+**Model limits:** a single author origin, specificity drawn uniformly from 1-4 classes for library rules and 1-2 for app rules, two load orders, and no inline styles, scoping or `:where()`. Rule-insertion counts ignore the style-recalculation cost each insertion triggers, which is what users actually feel.
 
 ## How it's done in production
 
-- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [CSS Cascading and Inheritance Level 5: cascade layers](https://www.w3.org/TR/css-cascade-5/#layering) — layer order, unlayered styles and the reversal for `!important`
-- [Selectors Level 4: calculating specificity](https://www.w3.org/TR/selectors-4/#specificity-rules) and [MDN: `:where()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:where) — the rules the first challenge implements, and the zero-specificity escape hatch
-- [React 18 working group: library upgrade guide for `<style>`](https://github.com/reactwg/react-18/discussions/110) — why runtime style injection during render is slow and what `useInsertionEffect` changes
-- [vanilla-extract](https://vanilla-extract.style/) and [StyleX](https://github.com/facebook/stylex) — styles written in TypeScript, compiled to static CSS
-- [Chrome DevTools: coverage](https://developer.chrome.com/docs/devtools/coverage) — measuring how much shipped CSS a page actually uses
-- [CSS-Tricks: a complete guide to cascade layers](https://css-tricks.com/css-cascade-layers/) — worked examples of adopting layers with third-party CSS
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [CSS Cascading and Inheritance Level 5: cascade layers](https://www.w3.org/TR/css-cascade-5/#layering): layer order, unlayered styles and the reversal for `!important`
+- [Selectors Level 4: calculating specificity](https://www.w3.org/TR/selectors-4/#specificity-rules) and [MDN: `:where()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:where): the rules the first challenge implements, and the zero-specificity escape hatch
+- [React 18 working group: library upgrade guide for `<style>`](https://github.com/reactwg/react-18/discussions/110): why runtime style injection during render is slow and what `useInsertionEffect` changes
+- [vanilla-extract](https://vanilla-extract.style/) and [StyleX](https://github.com/facebook/stylex): styles written in TypeScript, compiled to static CSS
+- [Chrome DevTools: coverage](https://developer.chrome.com/docs/devtools/coverage): measuring how much shipped CSS a page actually uses
+- [CSS-Tricks: a complete guide to cascade layers](https://css-tricks.com/css-cascade-layers/): worked examples of adopting layers with third-party CSS
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ Cascade layers fix the override problem at its root, but only for code you can p
 
 ## Challenges
 
-1. **`specificity`** — a specificity calculator for real selectors: ids, classes, attributes, pseudo-classes, types and pseudo-elements, with `:is()`, `:not()` and `:has()` taking their most specific argument and `:where()` counting zero.
-2. **`unusedCss`** — over a graph of routes, components and the classes they define and use, return the classes no route ever uses and, for each route, the bytes of CSS it ships but never applies.
+1. **`specificity`**: a specificity calculator for real selectors: ids, classes, attributes, pseudo-classes, types and pseudo-elements, with `:is()`, `:not()` and `:has()` taking their most specific argument and `:where()` counting zero.
+2. **`unusedCss`**: over a graph of routes, components and the classes they define and use, return the classes no route ever uses and, for each route, the bytes of CSS it ships but never applies.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 70-css-architecture-at-scale
@@ -95,8 +95,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 04 (layout thrashing) — what a style recalculation costs once it is triggered
-- Chapter 40 (design tokens and performance) — custom properties as the bridge between data and CSS
-- Chapter 41 (theming runtime cost) — the same runtime-versus-static trade-off for themes
-- Chapter 69 (web components and shadow DOM) — encapsulation as the other answer to leaking styles
-- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) — syntax and examples
+- Chapter 04 (layout thrashing): what a style recalculation costs once it is triggered
+- Chapter 40 (design tokens and performance): custom properties as the bridge between data and CSS
+- Chapter 41 (theming runtime cost): the same runtime-versus-static trade-off for themes
+- Chapter 69 (web components and shadow DOM): encapsulation as the other answer to leaking styles
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer): syntax and examples

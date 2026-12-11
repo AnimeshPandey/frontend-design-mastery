@@ -28,11 +28,11 @@ Mosaic, a visualization framework from the University of Washington, is built on
 
 ## The code
 
-- [`DASHBOARD`, `ABOVE_FOLD`](dashboard-query-orchestration.ts) — 24 widgets in the order they were created, and the 8 people see first
-- [`mergeExact`](dashboard-query-orchestration.ts) — one query for widgets with the same dataset, grouping and filters
-- [`PLANS`, `load`](dashboard-query-orchestration.ts) — sending queries to 4 warehouse slots, in page order or visible first
-- [`decode`](dashboard-query-orchestration.ts) — JSON rows against Arrow record batches
-- [`FILTERING`, `crossFilters`](dashboard-query-orchestration.ts) — cross-filtering on the server, on a local extract, or both
+- [`DASHBOARD`, `ABOVE_FOLD`](dashboard-query-orchestration.ts): 24 widgets in the order they were created, and the 8 people see first
+- [`mergeExact`](dashboard-query-orchestration.ts): one query for widgets with the same dataset, grouping and filters
+- [`PLANS`, `load`](dashboard-query-orchestration.ts): sending queries to 4 warehouse slots, in page order or visible first
+- [`decode`](dashboard-query-orchestration.ts): JSON rows against Arrow record batches
+- [`FILTERING`, `crossFilters`](dashboard-query-orchestration.ts): cross-filtering on the server, on a local extract, or both
 
 ## Run it
 
@@ -79,12 +79,12 @@ A query planner moves the decision of what to fetch from each widget to one plac
 
 ## How it's done in production
 
-- [Mosaic: what is Mosaic?](https://idl.uw.edu/mosaic/what-is-mosaic/) — clients publish queries to a coordinator that optimizes them, caches results and resolves cross-filters
-- [Mosaic: why Mosaic?](https://idl.uw.edu/mosaic/why-mosaic/) — pre-aggregated materialized views for interaction, and the limits of DuckDB-Wasm
-- [Cube: matching queries with pre-aggregations](https://cube.dev/docs/product/caching/matching-pre-aggregations) — a rollup can serve a query only if its leaf measures are additive
-- [Grafana: data sources](https://grafana.com/docs/grafana/latest/datasources/) — the Dashboard data source, which reuses another panel's result set
-- [DuckDB-Wasm: analytical SQL in the browser](https://duckdb.org/2021/10/29/duckdb-wasm.html) — an in-process database compiled to WebAssembly that speaks Arrow
-- [Apache Arrow: columnar format](https://arrow.apache.org/docs/format/Columnar.html) — contiguous buffers per column and zero-copy access
+- [Mosaic: what is Mosaic?](https://idl.uw.edu/mosaic/what-is-mosaic/): clients publish queries to a coordinator that optimizes them, caches results and resolves cross-filters
+- [Mosaic: why Mosaic?](https://idl.uw.edu/mosaic/why-mosaic/): pre-aggregated materialized views for interaction, and the limits of DuckDB-Wasm
+- [Cube: matching queries with pre-aggregations](https://cube.dev/docs/product/caching/matching-pre-aggregations): a rollup can serve a query only if its leaf measures are additive
+- [Grafana: data sources](https://grafana.com/docs/grafana/latest/datasources/): the Dashboard data source, which reuses another panel's result set
+- [DuckDB-Wasm: analytical SQL in the browser](https://duckdb.org/2021/10/29/duckdb-wasm.html): an in-process database compiled to WebAssembly that speaks Arrow
+- [Apache Arrow: columnar format](https://arrow.apache.org/docs/format/Columnar.html): contiguous buffers per column and zero-copy access
 
 ## Interview angle
 
@@ -108,8 +108,8 @@ A query planner moves the decision of what to fetch from each widget to one plac
 
 ## Challenges
 
-1. **`planQueries`** — plan queries with roll-ups. Widgets with the same dataset and filters, and no limit, may share a query whose grouping contains theirs, if the grouping is exactly theirs or every measure of the widget is additive (`sum:` or `count:`). Place widgets from the finest grouping to the coarsest (input order within a level); each joins the first query that fits or starts a new one. Return the queries ordered by their earliest widget, with measures sorted and widgets in input order.
-2. **`crossFilter`** — apply a click or a clear to the cross-filter state and return the new state and the widgets to refresh. A plain click selects one value, or clears a widget's selection if it was exactly that value; an additive click toggles the value. A selection filters every other widget that has its dimension; refresh the widgets whose filters changed, in input order. Never mutate the old state.
+1. **`planQueries`**: plan queries with roll-ups. Widgets with the same dataset and filters, and no limit, may share a query whose grouping contains theirs, if the grouping is exactly theirs or every measure of the widget is additive (`sum:` or `count:`). Place widgets from the finest grouping to the coarsest (input order within a level); each joins the first query that fits or starts a new one. Return the queries ordered by their earliest widget, with measures sorted and widgets in input order.
+2. **`crossFilter`**: apply a click or a clear to the cross-filter state and return the new state and the widgets to refresh. A plain click selects one value, or clears a widget's selection if it was exactly that value; an additive click toggles the value. A selection filters every other widget that has its dimension; refresh the widgets whose filters changed, in input order. Never mutate the old state.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 102-dashboard-query-orchestration
@@ -119,7 +119,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 07 (request waterfalls) — why queue order decides what people wait for
-- Chapter 46 (query cache and invalidation) — caching results between loads and filters
-- Chapter 61 (time-series downsampling and charts) — returning fewer points per chart
-- Chapter 82 (HTTP transport and prioritization) — priorities for requests in flight
+- Chapter 07 (request waterfalls): why queue order decides what people wait for
+- Chapter 46 (query cache and invalidation): caching results between loads and filters
+- Chapter 61 (time-series downsampling and charts): returning fewer points per chart
+- Chapter 82 (HTTP transport and prioritization): priorities for requests in flight

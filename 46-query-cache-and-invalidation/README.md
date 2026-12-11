@@ -59,12 +59,12 @@ Tag invalidation is precise only if the tags are: every query must provide tags 
 
 ## How it's done in production
 
-- TanStack Query, [Query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation) and [Important defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults) — invalidating by key prefix, stale time and refetch triggers
-- Redux Toolkit, [RTK Query automated re-fetching](https://redux-toolkit.js.org/rtk-query/usage/automated-refetching) — `providesTags` and `invalidatesTags`, including per-item and LIST tags
-- TanStack Query, [Render optimizations](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations) — structural sharing and reference stability
-- TanStack Query, [Infinite queries](https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries) — how loaded pages are refetched in sequence
-- SWR, [Understanding SWR](https://swr.vercel.app/docs/advanced/understanding) — stale-while-revalidate states and deduplication
-- Apollo Client, [Caching overview](https://www.apollographql.com/docs/react/caching/overview) — a normalized cache that updates entities in place
+- TanStack Query, [Query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation) and [Important defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults): invalidating by key prefix, stale time and refetch triggers
+- Redux Toolkit, [RTK Query automated re-fetching](https://redux-toolkit.js.org/rtk-query/usage/automated-refetching): `providesTags` and `invalidatesTags`, including per-item and LIST tags
+- TanStack Query, [Render optimizations](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations): structural sharing and reference stability
+- TanStack Query, [Infinite queries](https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries): how loaded pages are refetched in sequence
+- SWR, [Understanding SWR](https://swr.vercel.app/docs/advanced/understanding): stale-while-revalidate states and deduplication
+- Apollo Client, [Caching overview](https://www.apollographql.com/docs/react/caching/overview): a normalized cache that updates entities in place
 
 ## Interview angle
 
@@ -88,8 +88,8 @@ Tag invalidation is precise only if the tags are: every query must provide tags 
 
 ## Challenges
 
-1. **`replaceEqualDeep`** — return the new value but reuse references from the previous value for every subtree that is deeply equal, and return the previous value itself when nothing changed.
-2. **`createInfiniteQuery`** — a paginated query with `fetchNext()`, `items()` and `invalidate()`; invalidation refetches as many pages as were loaded, starting from the first and following the fresh `next` cursors.
+1. **`replaceEqualDeep`**: return the new value but reuse references from the previous value for every subtree that is deeply equal, and return the previous value itself when nothing changed.
+2. **`createInfiniteQuery`**: a paginated query with `fetchNext()`, `items()` and `invalidate()`; invalidation refetches as many pages as were loaded, starting from the first and following the fresh `next` cursors.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 46-query-cache-and-invalidation
@@ -99,8 +99,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers) — the browser cache underneath the query cache
-- Chapter 08 (abort, races and stale responses) — cancelling a deduplicated request safely
-- Chapter 09 (normalized cache) — entities by id as an alternative to results by key
-- Chapter 10 (optimistic UI) — showing a mutation before the refetch confirms it
-- Dominik Dorfmeister, [Automatic query invalidation after mutations](https://tkdodo.eu/blog/automatic-query-invalidation-after-mutations) — wiring invalidation into the mutation layer
+- Chapter 06 (HTTP cache headers): the browser cache underneath the query cache
+- Chapter 08 (abort, races and stale responses): cancelling a deduplicated request safely
+- Chapter 09 (normalized cache): entities by id as an alternative to results by key
+- Chapter 10 (optimistic UI): showing a mutation before the refetch confirms it
+- Dominik Dorfmeister, [Automatic query invalidation after mutations](https://tkdodo.eu/blog/automatic-query-invalidation-after-mutations): wiring invalidation into the mutation layer

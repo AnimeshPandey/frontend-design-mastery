@@ -56,11 +56,11 @@ Logical properties such as `margin-inline-start` and `inset-inline-start` make o
 
 ## How it's done in production
 
-- MDN [CSS logical properties and values](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) — start, end, inline and block instead of left and right
-- MDN [`dir` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir) — where direction is declared
-- W3C [Inline bidi markup](https://www.w3.org/International/articles/inline-bidi-markup/) — isolating embedded runs of the other direction
-- MDN [`unicode-bidi`](https://developer.mozilla.org/en-US/docs/Web/CSS/unicode-bidi) — how mixed-direction text is reordered
-- MDN [`font-display`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display) — controlling the swap that shifts text
+- MDN [CSS logical properties and values](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values): start, end, inline and block instead of left and right
+- MDN [`dir` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir): where direction is declared
+- W3C [Inline bidi markup](https://www.w3.org/International/articles/inline-bidi-markup/): isolating embedded runs of the other direction
+- MDN [`unicode-bidi`](https://developer.mozilla.org/en-US/docs/Web/CSS/unicode-bidi): how mixed-direction text is reordered
+- MDN [`font-display`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display): controlling the swap that shifts text
 
 ## Interview angle
 
@@ -83,8 +83,8 @@ Logical properties such as `margin-inline-start` and `inset-inline-start` make o
 
 ## Challenges
 
-1. **`bidiReorder`** — split mixed-direction text into runs and mark the right-to-left ones.
-2. **`localeFontCls`** — estimate the layout shift when a locale's font changes the line height.
+1. **`bidiReorder`**: split mixed-direction text into runs and mark the right-to-left ones.
+2. **`localeFontCls`**: estimate the layout shift when a locale's font changes the line height.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 35-rtl-reflow-layout
@@ -94,7 +94,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 34 (ICU messages) — the locale data that drives direction
-- Chapter 18 (images and CLS) — shift from late-loading fonts and media
-- Chapter 40 (design tokens and performance) — logical spacing tokens
-- Chapter 41 (theming runtime cost) — another preference that must apply before first paint
+- Chapter 34 (ICU messages): the locale data that drives direction
+- Chapter 18 (images and CLS): shift from late-loading fonts and media
+- Chapter 40 (design tokens and performance): logical spacing tokens
+- Chapter 41 (theming runtime cost): another preference that must apply before first paint

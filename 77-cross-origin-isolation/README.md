@@ -16,10 +16,10 @@ A page is cross-origin isolated when it sends `Cross-Origin-Opener-Policy: same-
 
 ## The code
 
-- [`isolated`, `load`, `Resource`](cross-origin-isolation.ts) — the isolation rule and how COEP treats each kind of resource
-- [`PAGE`, `FIXES`, `fixed`](cross-origin-isolation.ts) — a real-looking page and the change that unblocks each resource
-- [`FLOWS`, `brokenFlows`](cross-origin-isolation.ts) — popup flows that COOP breaks
-- [`filterTime`](cross-origin-isolation.ts) — what shared memory buys the wasm filter
+- [`isolated`, `load`, `Resource`](cross-origin-isolation.ts): the isolation rule and how COEP treats each kind of resource
+- [`PAGE`, `FIXES`, `fixed`](cross-origin-isolation.ts): a real-looking page and the change that unblocks each resource
+- [`FLOWS`, `brokenFlows`](cross-origin-isolation.ts): popup flows that COOP breaks
+- [`filterTime`](cross-origin-isolation.ts): what shared memory buys the wasm filter
 
 ## Run it
 
@@ -66,15 +66,15 @@ Isolation is worth its cost only for features that need it: `SharedArrayBuffer` 
 
 ## How it's done in production
 
-- [web.dev: making your website cross-origin isolated](https://web.dev/articles/coop-coep) and [why you need it](https://web.dev/articles/why-coop-coep) — the step-by-step rollout and the Spectre background
-- [MDN: `Cross-Origin-Embedder-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy), [`Cross-Origin-Opener-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy) and [`Cross-Origin-Resource-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy) — values, report-only variants and browser support
-- [MDN: `crossOriginIsolated`](https://developer.mozilla.org/en-US/docs/Web/API/Window/crossOriginIsolated) and [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer) — how to check isolation at run time and what it unlocks
-- [Chrome: COEP credentialless](https://developer.chrome.com/blog/coep-credentialless-origin-trial) and [iframe credentialless](https://developer.chrome.com/blog/iframe-credentialless) — embedding third parties that cannot send the headers
-- [HTML standard: cross-origin opener policies](https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies) — exactly when COOP severs `window.opener`
+- [web.dev: making your website cross-origin isolated](https://web.dev/articles/coop-coep) and [why you need it](https://web.dev/articles/why-coop-coep): the step-by-step rollout and the Spectre background
+- [MDN: `Cross-Origin-Embedder-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy), [`Cross-Origin-Opener-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy) and [`Cross-Origin-Resource-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy): values, report-only variants and browser support
+- [MDN: `crossOriginIsolated`](https://developer.mozilla.org/en-US/docs/Web/API/Window/crossOriginIsolated) and [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer): how to check isolation at run time and what it enables
+- [Chrome: COEP credentialless](https://developer.chrome.com/blog/coep-credentialless-origin-trial) and [iframe credentialless](https://developer.chrome.com/blog/iframe-credentialless): embedding third parties that cannot send the headers
+- [HTML standard: cross-origin opener policies](https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies): exactly when COOP severs `window.opener`
 
 ## Interview angle
 
-1. Why can't every page use `SharedArrayBuffer`? *Hint:* Shared memory makes a precise timer, and with Spectre a precise timer can read memory from other sites in the same process, so browsers require cross-origin isolation first. *Follow-up:* What else does isolation unlock?
+1. Why can't every page use `SharedArrayBuffer`? *Hint:* Shared memory makes a precise timer, and with Spectre a precise timer can read memory from other sites in the same process, so browsers require cross-origin isolation first. *Follow-up:* What else does isolation enable?
 2. Which headers make a page cross-origin isolated? *Hint:* COOP same-origin plus COEP require-corp or credentialless; COEP alone or COOP same-origin-allow-popups leaves crossOriginIsolated false. *Follow-up:* How do you check it in code?
 3. What breaks when you turn on COEP require-corp? *Hint:* Cross-origin no-cors resources without a CORP header and iframes without their own COEP: 4 of 9 embeds here. *Follow-up:* How would you find them before shipping?
 4. How do you embed a third party that cannot add headers? *Hint:* Use COEP credentialless or the credentialless iframe attribute, which load it without cookies: credentialless blocked only 1 of 9. *Follow-up:* What stops working without cookies?
@@ -93,8 +93,8 @@ Isolation is worth its cost only for features that need it: `SharedArrayBuffer` 
 
 ## Challenges
 
-1. **`evaluateHeaders`** — read COOP and COEP from a header map the way a browser does: case-insensitive names, parameters after a semicolon, unknown values treated as `unsafe-none`, report-only headers ignored, and whether the page is isolated.
-2. **`planIsolation`** — compare `require-corp` and `credentialless` for a list of resources, pick the mode with fewer problems (preferring `require-corp` on a tie), and list each remaining problem with the change that fixes it.
+1. **`evaluateHeaders`**: read COOP and COEP from a header map the way a browser does: case-insensitive names, parameters after a semicolon, unknown values treated as `unsafe-none`, report-only headers ignored, and whether the page is isolated.
+2. **`planIsolation`**: compare `require-corp` and `credentialless` for a list of resources, pick the mode with fewer problems (preferring `require-corp` on a tie), and list each remaining problem with the change that fixes it.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 77-cross-origin-isolation
@@ -104,7 +104,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation) — the frame boundary that COEP and credentialless iframes extend
-- Chapter 27 (web workers) — the workers that shared memory lets you coordinate
-- Chapter 72 (CORS and preflight) — the CORS headers that CORS-mode subresources still need
-- [MDN: `performance.now()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now) — how timer precision depends on isolation
+- Chapter 36 (iframe isolation): the frame boundary that COEP and credentialless iframes extend
+- Chapter 27 (web workers): the workers that shared memory lets you coordinate
+- Chapter 72 (CORS and preflight): the CORS headers that CORS-mode subresources still need
+- [MDN: `performance.now()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now): how timer precision depends on isolation

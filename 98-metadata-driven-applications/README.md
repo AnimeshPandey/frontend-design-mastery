@@ -6,7 +6,7 @@
 
 A CRM lets each customer's admins shape the product without a release. They add custom fields to a Deal, choose which fields each team sees, and write rules such as "show Discount reason when Discount is over 20%" or "Total is Quantity times Price". The client no longer knows its screens at build time: it renders whatever metadata the server sends. Two things break.
 
-First, metadata moves faster than clients. An admin adds a field with a widget type that shipped this week, while a mobile app is two months behind and a web tab has been open since Monday. Over 180 days and 2,000 record screens, a client that fails on unknown metadata broke 389 screens. A client that quietly skips the field and then saves the whole record wiped 1367 values it never showed. Second, rules run on every keystroke. On a 1,000-field form, re-evaluating all 1207 rules took 24.1 ms per keystroke, more than a 16 ms frame.
+First, metadata moves faster than clients. An admin adds a field with a widget type that shipped this week, while a mobile app is two months behind and a web tab has been open since Monday. Over 180 days and 2,000 record screens, a client that fails on unknown metadata broke 389 screens. A client that silently skips the field and then saves the whole record wiped 1367 values it never showed. Second, rules run on every keystroke. On a 1,000-field form, re-evaluating all 1207 rules took 24.1 ms per keystroke, more than a 16 ms frame.
 
 ## How it works
 
@@ -35,13 +35,13 @@ The graph is built once, when an admin publishes. That is also the moment to ref
 - **A layout per record type with visibility rules** is 8 layouts and 344 edits, at 27.0 rule evaluations per render.
 - **One layout for everything** is 117 edits and 57.0 rules per render.
 
-The dependency graph is what makes the rule-heavy options affordable.
+Both rule-heavy options rely on the dependency graph, which evaluates only the rules a change can affect.
 
 ## The code
 
-- [`WIDGETS`, `release`, `fields`, `clients`, `POLICIES`, `open`](metadata-driven-applications.ts) — field types arriving ahead of clients, under four policies
-- [`form`, `keystrokes`, `UPDATES`, `typing`, `RULE_MS`](metadata-driven-applications.ts) — rules re-evaluated three ways on each keystroke
-- [`additions`, `LAYOUTS`, `layoutCost`](metadata-driven-applications.ts) — layouts to maintain against rules per render
+- [`WIDGETS`, `release`, `fields`, `clients`, `POLICIES`, `open`](metadata-driven-applications.ts): field types arriving ahead of clients, under four policies
+- [`form`, `keystrokes`, `UPDATES`, `typing`, `RULE_MS`](metadata-driven-applications.ts): rules re-evaluated three ways on each keystroke
+- [`additions`, `LAYOUTS`, `layoutCost`](metadata-driven-applications.ts): layouts to maintain against rules per render
 
 ## Run it
 
@@ -93,11 +93,11 @@ Metadata-driven screens let customers change the product without a release, but 
 
 ## How it's done in production
 
-- [Notion: the data model behind Notion's flexibility](https://www.notion.com/blog/data-model-behind-notion) — blocks with a type, properties and content, rendered by type
-- [JSON Schema](https://json-schema.org/understanding-json-schema) — describing record shapes as data
-- [JSON Forms: rules](https://jsonforms.io/docs/uischema/rules/) — showing, hiding, enabling and disabling controls from conditions in a UI schema
-- [react-jsonschema-form](https://rjsf-team.github.io/react-jsonschema-form/docs/) — forms rendered from a schema and a UI schema, with custom widgets
-- [Microsoft Dataverse: business rules](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-create-business-rule) — admin-authored rules for visibility, requirement and default values
+- [Notion: the data model behind Notion's flexibility](https://www.notion.com/blog/data-model-behind-notion): blocks with a type, properties and content, rendered by type
+- [JSON Schema](https://json-schema.org/understanding-json-schema): describing record shapes as data
+- [JSON Forms: rules](https://jsonforms.io/docs/uischema/rules/): showing, hiding, enabling and disabling controls from conditions in a UI schema
+- [react-jsonschema-form](https://rjsf-team.github.io/react-jsonschema-form/docs/): forms rendered from a schema and a UI schema, with custom widgets
+- [Microsoft Dataverse: business rules](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-create-business-rule): admin-authored rules for visibility, requirement and default values
 
 ## Interview angle
 
@@ -121,8 +121,8 @@ Metadata-driven screens let customers change the product without a release, but 
 
 ## Challenges
 
-1. **`compileRules`** — given rules as `{ id, target, reads }`, return the evaluation order (each rule after the rules whose targets it reads, the earliest ready rule first) and, for every field a rule reads, the rules a change to it reaches, directly or through computed values, in evaluation order. If the rules form a cycle, return the cycle as a closed list of fields instead.
-2. **`resolveLayout`** — given layouts that may name a record type, a profile, both or neither, pick the most specific match (the first on a tie). Render each field with its widget if the client supports it, otherwise read-only with the first fallback it supports, and list the fields it cannot show.
+1. **`compileRules`**: given rules as `{ id, target, reads }`, return the evaluation order (each rule after the rules whose targets it reads, the earliest ready rule first) and, for every field a rule reads, the rules a change to it reaches, directly or through computed values, in evaluation order. If the rules form a cycle, return the cycle as a closed list of fields instead.
+2. **`resolveLayout`**: given layouts that may name a record type, a profile, both or neither, pick the most specific match (the first on a tie). Render each field with its widget if the client supports it, otherwise read-only with the first fallback it supports, and list the fields it cannot show.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 98-metadata-driven-applications
@@ -132,7 +132,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 45 (forms and validation) — the form state the rules feed
-- Chapter 49 (deployment skew and versioning) — old clients against new servers
-- Chapter 90 (generative UI) — a model producing the metadata instead of an admin
-- Chapter 96 (authorization in the UI) — which fields a user may see at all, before layouts decide where
+- Chapter 45 (forms and validation): the form state the rules feed
+- Chapter 49 (deployment skew and versioning): old clients against new servers
+- Chapter 90 (generative UI): a model producing the metadata instead of an admin
+- Chapter 96 (authorization in the UI): which fields a user may see at all, before layouts decide where

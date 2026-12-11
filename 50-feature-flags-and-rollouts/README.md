@@ -59,12 +59,12 @@ Evaluating flags locally from a downloaded rule set is fast and works offline, b
 
 ## How it's done in production
 
-- Martin Fowler (Pete Hodgson), [Feature toggles](https://martinfowler.com/articles/feature-toggles.html) — release, experiment, ops and permission toggles, and their lifetimes
-- [OpenFeature specification](https://openfeature.dev/specification/) — a vendor-neutral flag evaluation API, context and hooks
-- Unleash, [Stickiness](https://docs.getunleash.io/reference/stickiness) — hashing a user or session id so variants stay stable
-- LaunchDarkly, [Prerequisite flags](https://docs.launchdarkly.com/home/flags/prereqs) — flags that depend on other flags
-- GrowthBook, [JavaScript SDK](https://docs.growthbook.io/lib/js) — local evaluation with hashing in the browser
-- Google SRE workbook, [Canarying releases](https://sre.google/workbook/canarying-releases/) — staged exposure and automatic rollback criteria
+- Martin Fowler (Pete Hodgson), [Feature toggles](https://martinfowler.com/articles/feature-toggles.html): release, experiment, ops and permission toggles, and their lifetimes
+- [OpenFeature specification](https://openfeature.dev/specification/): a vendor-neutral flag evaluation API, context and hooks
+- Unleash, [Stickiness](https://docs.getunleash.io/reference/stickiness): hashing a user or session id so variants stay stable
+- LaunchDarkly, [Prerequisite flags](https://docs.launchdarkly.com/home/flags/prereqs): flags that depend on other flags
+- GrowthBook, [JavaScript SDK](https://docs.growthbook.io/lib/js): local evaluation with hashing in the browser
+- Google SRE workbook, [Canarying releases](https://sre.google/workbook/canarying-releases/): staged exposure and automatic rollback criteria
 
 ## Interview angle
 
@@ -88,8 +88,8 @@ Evaluating flags locally from a downloaded rule set is fast and works offline, b
 
 ## Challenges
 
-1. **`resolveFlags`** — evaluate flags that require other flags: a flag is on only if it is on and all of its prerequisites resolve on; flags in a cycle resolve off and each cycle is reported once.
-2. **`createExposureLogger`** — record an exposure once per user, flag and variant for the session, and send pending exposures in one batch on `flush()`.
+1. **`resolveFlags`**: evaluate flags that require other flags: a flag is on only if it is on and all of its prerequisites resolve on; flags in a cycle resolve off and each cycle is reported once.
+2. **`createExposureLogger`**: record an exposure once per user, flag and variant for the session, and send pending exposures in one batch on `flush()`.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 50-feature-flags-and-rollouts
@@ -99,7 +99,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 26 (SSR and hydration) — server and client computing the same variant
-- Chapter 49 (deployment skew and versioning) — deploys that flags let you decouple from release
-- Chapter 51 (experimentation and metrics) — reading the results of the experiment you bucketed
-- Statsig, [Feature flags overview](https://docs.statsig.com/feature-flags/overview) — gates, rollouts and their metrics in one product
+- Chapter 26 (SSR and hydration): server and client computing the same variant
+- Chapter 49 (deployment skew and versioning): deploys that flags let you decouple from release
+- Chapter 51 (experimentation and metrics): reading the results of the experiment you bucketed
+- Statsig, [Feature flags overview](https://docs.statsig.com/feature-flags/overview): gates, rollouts and their metrics in one product

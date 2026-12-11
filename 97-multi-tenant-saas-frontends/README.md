@@ -20,10 +20,10 @@ Plans drift too. The bundle shipped a plan matrix (free, team, business, enterpr
 
 ## The code
 
-- [`STRATEGIES`, `sessions`, `run`](multi-tenant-saas-frontends.ts) — tenant switches across tabs, cache keys and where the current tenant lives
-- [`PLANS`, `LEGACY`, `tenants`, `truth`](multi-tenant-saas-frontends.ts) — what billing says: plans, a grandfathered plan, overrides, trials and upgrades
-- [`ENTITLEMENTS`, `decide`](multi-tenant-saas-frontends.ts) — three ways the UI learns entitlements
-- [`THEMES`, `visits`, `theming`](multi-tenant-saas-frontends.ts) — white-label branding for 500 tenants
+- [`STRATEGIES`, `sessions`, `run`](multi-tenant-saas-frontends.ts): tenant switches across tabs, cache keys and where the current tenant lives
+- [`PLANS`, `LEGACY`, `tenants`, `truth`](multi-tenant-saas-frontends.ts): what billing says: plans, a grandfathered plan, overrides, trials and upgrades
+- [`ENTITLEMENTS`, `decide`](multi-tenant-saas-frontends.ts): three ways the UI learns entitlements
+- [`THEMES`, `visits`, `theming`](multi-tenant-saas-frontends.ts): white-label branding for 500 tenants
 
 ## Run it
 
@@ -69,13 +69,13 @@ The tenant in the URL makes links shareable and tabs independent, but every rout
 
 ## How it's done in production
 
-- [AWS: SaaS tenant isolation strategies](https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html) — silo, pool and bridge models, and where isolation is enforced
-- [Azure: architectural approaches for multitenant solutions](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview) — tenancy models, noisy neighbours and per-tenant customisation
-- [OWASP multi-tenant security cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html) — tenant context, cross-tenant access, and cache and session isolation
-- [TanStack Query: query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys) — keys must include every variable the query depends on
-- [Stripe: entitlements](https://docs.stripe.com/billing/entitlements) — features attached to products, and the active entitlements of each customer
-- [Vercel: multi-tenant applications with Next.js](https://vercel.com/guides/nextjs-multi-tenant-application) — routing by host name and rendering per tenant at the edge
-- [MDN: Vary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) — telling caches which request headers change a response
+- [AWS: SaaS tenant isolation strategies](https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html): silo, pool and bridge models, and where isolation is enforced
+- [Azure: architectural approaches for multitenant solutions](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview): tenancy models, noisy neighbours and per-tenant customisation
+- [OWASP multi-tenant security cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html): tenant context, cross-tenant access, and cache and session isolation
+- [TanStack Query: query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys): keys must include every variable the query depends on
+- [Stripe: entitlements](https://docs.stripe.com/billing/entitlements): features attached to products, and the active entitlements of each customer
+- [Vercel: multi-tenant applications with Next.js](https://vercel.com/guides/nextjs-multi-tenant-application): routing by host name and rendering per tenant at the edge
+- [MDN: Vary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary): telling caches which request headers change a response
 
 ## Interview angle
 
@@ -99,8 +99,8 @@ The tenant in the URL makes links shareable and tabs independent, but every rout
 
 ## Challenges
 
-1. **`unscopedKeys`** — given a log of `{ tenant, key }` query-key uses and the names of global keys (`me`, `plans`), return every key that was used by a tenant whose id appears nowhere in it, as JSON, once each, in first-seen order. Search nested arrays and objects, and match whole string ids only.
-2. **`entitled`** — given plans that can extend another plan and raise its limits, and a tenant with overrides, a trial and usage, decide one feature and return the reason the UI should show: `override`, `plan`, `trial`, `limit` or `not in plan`.
+1. **`unscopedKeys`**: given a log of `{ tenant, key }` query-key uses and the names of global keys (`me`, `plans`), return every key that was used by a tenant whose id appears nowhere in it, as JSON, once each, in first-seen order. Search nested arrays and objects, and match whole string ids only.
+2. **`entitled`**: given plans that can extend another plan and raise its limits, and a tenant with overrides, a trial and usage, decide one feature and return the reason the UI should show: `override`, `plan`, `trial`, `limit` or `not in plan`.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 97-multi-tenant-saas-frontends
@@ -110,8 +110,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 46 (query cache and invalidation) — keys, garbage collection and invalidation
-- Chapter 50 (feature flags and rollouts) — the same server-decides shape for flags
-- Chapter 81 (CDN and edge architecture) — cache keys and rendering per tenant at the edge
-- Chapter 41 (theming runtime cost) — what swapping design tokens costs at runtime
-- Chapter 96 (authorization in the UI) — permissions inside one tenant
+- Chapter 46 (query cache and invalidation): keys, garbage collection and invalidation
+- Chapter 50 (feature flags and rollouts): the same server-decides shape for flags
+- Chapter 81 (CDN and edge architecture): cache keys and rendering per tenant at the edge
+- Chapter 41 (theming runtime cost): what swapping design tokens costs at runtime
+- Chapter 96 (authorization in the UI): permissions inside one tenant

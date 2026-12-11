@@ -6,7 +6,7 @@
 
 ## The problem
 
-A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. Assistive tech and keyboard users need **one** tab entry, then arrows to move the active descendant — the WAI-ARIA **roving tabindex** pattern.
+A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. Assistive tech and keyboard users need **one** tab entry, then arrows to move the active descendant: the WAI-ARIA **roving tabindex** pattern.
 
 ## How it works
 
@@ -77,9 +77,9 @@ Roving tabindex asks you to keep two things in sync, the active index and the ta
 - WAI-ARIA APG [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
 - `aria-activedescendant` vs moving DOM focus
 - Chapter 11: keep active row mounted or scroll it into the window
-- WAI-ARIA APG [Developing a keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) — roving tabindex vs `aria-activedescendant`
-- MDN [`aria-activedescendant`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-activedescendant) — what assistive tech announces
-- MDN [`tabindex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) — why `0` and `-1` are the only values you need
+- WAI-ARIA APG [Developing a keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/): roving tabindex vs `aria-activedescendant`
+- MDN [`aria-activedescendant`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-activedescendant): what assistive tech announces
+- MDN [`tabindex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex): why `0` and `-1` are the only values you need
 
 ## Interview angle
 
@@ -101,8 +101,8 @@ Roving tabindex asks you to keep two things in sync, the active index and the ta
 
 ## Challenges
 
-1. **`createListboxWithTypeahead`** — jump-to-letter.
-2. **`createComposite`** — nested composites.
+1. **`createListboxWithTypeahead`**: jump-to-letter.
+2. **`createComposite`**: nested composites.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/14-selection-and-focus).
 

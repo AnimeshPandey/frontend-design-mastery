@@ -25,11 +25,11 @@ A planning assistant and its user share one document: a list of tasks with budge
 
 ## The code
 
-- [`applyPatch`](shared-agent-state.ts) — `add`, `remove`, `replace` and `test`, atomic or op by op
-- [`episode`](shared-agent-state.ts) — a run of agent intents and user edits on a shared plan
-- [`positionalPatch`, `keyedPatch`, `keyed`, `tasksOf`](shared-agent-state.ts) — the same intent as an index path or an id path, with or without `test` guards
-- [`STRATEGIES`, `play`](shared-agent-state.ts) — four clients, counting wrong writes, silent overwrites, rejections and lost edits
-- [`halfApplied`, `total`, `cadence`](shared-agent-state.ts) — atomicity, and the cost of snapshots against deltas
+- [`applyPatch`](shared-agent-state.ts): `add`, `remove`, `replace` and `test`, atomic or op by op
+- [`episode`](shared-agent-state.ts): a run of agent intents and user edits on a shared plan
+- [`positionalPatch`, `keyedPatch`, `keyed`, `tasksOf`](shared-agent-state.ts): the same intent as an index path or an id path, with or without `test` guards
+- [`STRATEGIES`, `play`](shared-agent-state.ts): four clients, counting wrong writes, silent overwrites, rejections and lost edits
+- [`halfApplied`, `total`, `cadence`](shared-agent-state.ts): atomicity, and the cost of snapshots against deltas
 
 ## Run it
 
@@ -74,10 +74,10 @@ Keying state by id is the cheapest fix, but it changes the state's shape, and ev
 
 ## How it's done in production
 
-- [AG-UI 1.0: state events](https://docs.ag-ui.com/spec/1.0/events/state) and [AG-UI: state management](https://docs.ag-ui.com/concepts/state) — `STATE_SNAPSHOT`, `STATE_DELTA`, and state the agent and the application share
-- [AG-UI 1.0: snapshots and deltas](https://docs.ag-ui.com/spec/1.0/basic/patterns/snapshots) — atomic patches, failed `test` operations, warn and keep, and adopting the next snapshot
-- [AG-UI 1.0: run input](https://docs.ag-ui.com/spec/1.0/basic/run-input) — a run starts from the consumer's last agreed `state`, and deltas are computed against it
-- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902) — the operations, `test`, and why application is all or nothing
+- [AG-UI 1.0: state events](https://docs.ag-ui.com/spec/1.0/events/state) and [AG-UI: state management](https://docs.ag-ui.com/concepts/state): `STATE_SNAPSHOT`, `STATE_DELTA`, and state the agent and the application share
+- [AG-UI 1.0: snapshots and deltas](https://docs.ag-ui.com/spec/1.0/basic/patterns/snapshots): atomic patches, failed `test` operations, warn and keep, and adopting the next snapshot
+- [AG-UI 1.0: run input](https://docs.ag-ui.com/spec/1.0/basic/run-input): a run starts from the consumer's last agreed `state`, and deltas are computed against it
+- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902): the operations, `test`, and why application is all or nothing
 
 ## Interview angle
 
@@ -100,8 +100,8 @@ Keying state by id is the cheapest fix, but it changes the state's shape, and ev
 
 ## Challenges
 
-1. **`rebase`** — move the user's unsent positional edits on `/tasks` past the agent's patch: shift indexes for the agent's inserts and removes, drop edits to tasks the agent removed, place the user's insert after the agent's at the same index, and account for the user's own earlier edits.
-2. **`diff`** — compute a patch from one state to another: one operation per changed leaf, removed keys and added keys, arrays compared by index with extra elements removed from the end or added with `-`, and keys escaped as JSON Pointers.
+1. **`rebase`**: move the user's unsent positional edits on `/tasks` past the agent's patch: shift indexes for the agent's inserts and removes, drop edits to tasks the agent removed, place the user's insert after the agent's at the same index, and account for the user's own earlier edits.
+2. **`diff`**: compute a patch from one state to another: one operation per changed leaf, removed keys and added keys, arrays compared by index with extra elements removed from the end or added with `-`, and keys escaped as JSON Pointers.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 91-shared-agent-state
@@ -111,7 +111,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 88 (the AG-UI event protocol) — `STATE_SNAPSHOT`, `STATE_DELTA` and the run lifecycle
-- Chapter 42 (state taxonomy and ownership) — who owns which state
-- Chapter 57 (CRDT and OT basics) — merging concurrent edits in general
-- Chapter 33 (offline sync and conflicts) — the same problem with the network in the middle
+- Chapter 88 (the AG-UI event protocol): `STATE_SNAPSHOT`, `STATE_DELTA` and the run lifecycle
+- Chapter 42 (state taxonomy and ownership): who owns which state
+- Chapter 57 (CRDT and OT basics): merging concurrent edits in general
+- Chapter 33 (offline sync and conflicts): the same problem with the network in the middle

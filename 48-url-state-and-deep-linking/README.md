@@ -56,11 +56,11 @@ The URL is the only state that survives a reload, a new tab, a bookmark and a sh
 
 ## How it's done in production
 
-- MDN [`History.pushState()`](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState) and [`History.replaceState()`](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState) — adding and replacing session history entries, with per-entry state
-- MDN [`URLSearchParams`](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) and the WHATWG [URL standard](https://url.spec.whatwg.org/#interface-urlsearchparams) — parsing and serialising query strings
-- TanStack Router, [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params) — validated, typed search params as first-class route state
-- React Router, [`useSearchParams`](https://reactrouter.com/api/hooks/useSearchParams) — reading and writing search params, with a `replace` option
-- MDN [`History.scrollRestoration`](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration) and [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) — restoring transient state on Back and Forward
+- MDN [`History.pushState()`](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState) and [`History.replaceState()`](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState): adding and replacing session history entries, with per-entry state
+- MDN [`URLSearchParams`](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) and the WHATWG [URL standard](https://url.spec.whatwg.org/#interface-urlsearchparams): parsing and serialising query strings
+- TanStack Router, [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params): validated, typed search params as first-class route state
+- React Router, [`useSearchParams`](https://reactrouter.com/api/hooks/useSearchParams): reading and writing search params, with a `replace` option
+- MDN [`History.scrollRestoration`](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration) and [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API): restoring transient state on Back and Forward
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ The URL is the only state that survives a reload, a new tab, a bookmark and a sh
 
 ## Challenges
 
-1. **`canonicalize`** — given a query string and a defaults record, drop empty values and values equal to their default, remove duplicate key-value pairs, and sort by key then value, so equal filters always serialise the same way.
-2. **`createRestoringRouter`** — a router with `navigate`, `back`, `forward` and `setTransient`, where each history entry keeps its own transient state outside the URL and Back and Forward return `{ url, transient }`.
+1. **`canonicalize`**: given a query string and a defaults record, drop empty values and values equal to their default, remove duplicate key-value pairs, and sort by key then value, so equal filters always serialise the same way.
+2. **`createRestoringRouter`**: a router with `navigate`, `back`, `forward` and `setTransient`, where each history entry keeps its own transient state outside the URL and Back and Forward return `{ url, transient }`.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 48-url-state-and-deep-linking
@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 13 (typeahead) — the input whose keystrokes this chapter keeps out of history
-- Chapter 25 (client routing) — the router that owns URL state
-- Chapter 42 (state taxonomy and ownership) — URL state as its own kind of state
-- Chrome for Developers, [Navigation API](https://developer.chrome.com/docs/web-platform/navigation-api) — a newer API for intercepting navigations and keeping per-entry state
+- Chapter 13 (typeahead): the input whose keystrokes this chapter keeps out of history
+- Chapter 25 (client routing): the router that owns URL state
+- Chapter 42 (state taxonomy and ownership): URL state as its own kind of state
+- Chrome for Developers, [Navigation API](https://developer.chrome.com/docs/web-platform/navigation-api): a newer API for intercepting navigations and keeping per-entry state

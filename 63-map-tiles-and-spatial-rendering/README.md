@@ -60,14 +60,14 @@ Prefetching trades bandwidth and tile-server load for fewer blank tiles: one rin
 
 ## How it's done in production
 
-- [OpenStreetMap wiki: slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames) — the z/x/y scheme and the longitude/latitude conversion
-- [EPSG:3857](https://epsg.io/3857) — the Web Mercator projection definition
-- [Google Maps: map and tile coordinates](https://developers.google.com/maps/documentation/javascript/coordinates) — world, pixel and tile coordinates explained
-- [OGC Two Dimensional Tile Matrix Set](https://www.ogc.org/standard/tms/) — the standard for tile grids beyond Web Mercator
-- [Mapbox vector tile specification](https://github.com/mapbox/vector-tile-spec) and [vector tile standards](https://docs.mapbox.com/data/tilesets/guides/vector-tiles-standards/) — how vector tiles encode geometry
-- [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) and [Leaflet reference](https://leafletjs.com/reference.html) — open-source renderers for vector and raster tiles
-- [PMTiles](https://protomaps.com/docs/pmtiles) — a single-file tile archive served with HTTP range requests
-- [OSM tile usage policy](https://operations.osmfoundation.org/policies/tiles/) — the limits on bulk downloading and prefetching from a public server
+- [OpenStreetMap wiki: slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames): the z/x/y scheme and the longitude/latitude conversion
+- [EPSG:3857](https://epsg.io/3857): the Web Mercator projection definition
+- [Google Maps: map and tile coordinates](https://developers.google.com/maps/documentation/javascript/coordinates): world, pixel and tile coordinates explained
+- [OGC Two Dimensional Tile Matrix Set](https://www.ogc.org/standard/tms/): the standard for tile grids beyond Web Mercator
+- [Mapbox vector tile specification](https://github.com/mapbox/vector-tile-spec) and [vector tile standards](https://docs.mapbox.com/data/tilesets/guides/vector-tiles-standards/): how vector tiles encode geometry
+- [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) and [Leaflet reference](https://leafletjs.com/reference.html): open-source renderers for vector and raster tiles
+- [PMTiles](https://protomaps.com/docs/pmtiles): a single-file tile archive served with HTTP range requests
+- [OSM tile usage policy](https://operations.osmfoundation.org/policies/tiles/): the limits on bulk downloading and prefetching from a public server
 
 ## Interview angle
 
@@ -91,8 +91,8 @@ Prefetching trades bandwidth and tile-server load for fewer blank tiles: one rin
 
 ## Challenges
 
-1. **`lonLatToWorld`, `worldToLonLat`, `lonLatToTile`** — the Web Mercator conversion between longitude/latitude and world pixels at a zoom, clamping latitude to ±85.0511°, and the tile containing a point.
-2. **`placeLabels`** — keep the highest-priority labels (ties by id) whose boxes do not overlap a label already kept, with boxes that only touch counting as no overlap, and return the kept ids in ascending order; the test checks 1,500 labels for overlaps and for labels dropped without cause.
+1. **`lonLatToWorld`, `worldToLonLat`, `lonLatToTile`**: the Web Mercator conversion between longitude/latitude and world pixels at a zoom, clamping latitude to ±85.0511°, and the tile containing a point.
+2. **`placeLabels`**: keep the highest-priority labels (ties by id) whose boxes do not overlap a label already kept, with boxes that only touch counting as no overlap, and return the kept ids in ascending order; the test checks 1,500 labels for overlaps and for labels dropped without cause.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 63-map-tiles-and-spatial-rendering
@@ -102,7 +102,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 38 (canvas virtual grid) — drawing only the visible cells of a huge grid
-- Chapter 59 (scene graph and canvas editor) — spatial indexes and dirty-rectangle redraws
-- Chapter 61 (time-series downsampling) — precomputed levels, like a tile pyramid for one dimension
-- [OpenStreetMap wiki: slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames) — worked conversions in many languages
+- Chapter 38 (canvas virtual grid): drawing only the visible cells of a huge grid
+- Chapter 59 (scene graph and canvas editor): spatial indexes and dirty-rectangle redraws
+- Chapter 61 (time-series downsampling): precomputed levels, like a tile pyramid for one dimension
+- [OpenStreetMap wiki: slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames): worked conversions in many languages

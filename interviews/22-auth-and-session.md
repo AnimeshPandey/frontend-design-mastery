@@ -31,7 +31,7 @@
 - **API calls:** a busy editor session makes about 1,000 calls in 30 minutes; with a bearer token cross-origin, preflights nearly double the request count.
 - **Token lifetimes:** access tokens 10 minutes, refresh tokens rotated on every use with a 30-day absolute lifetime, so about 6 refreshes an hour per active session.
 - **Session reads:** every server-rendered page reads the session once, about 3,000 reads a second at peak, so the session lookup must be a cache hit.
-- **Sign-out fan-out:** a user has 2–3 tabs open on average; all must react within a second.
+- **Sign-out fan-out:** a user has 2-3 tabs open on average; all must react within a second.
 
 ## API and client model
 
@@ -58,11 +58,11 @@ SPA (account, editor)
 
 ## Deep dives
 
-- [73 OAuth, OIDC and PKCE for SPAs](../73-oauth-oidc-pkce-for-spas/) — without PKCE 97 of 97 intercepted codes were redeemed and with it 0, a forged callback was accepted 98 of 98 times with neither check, and after an XSS incident tokens in localStorage gave the attacker 720.0 h against 0.0 h behind a backend-for-frontend, so the BFF runs the code flow with PKCE, state and nonce and the browser only ever holds an `HttpOnly` session cookie.
-- [72 CORS and preflight](../72-cors-and-preflight/) — 1000 calls cost 1839 requests cross-origin with no preflight cache and 1000 through a same-origin proxy, and reflecting Origin let 6 of 6 attacker origins read with credentials, so APIs are proxied under `/api` on the app's origin and the remaining cross-origin APIs use an exact allowlist.
-- [75 WebAuthn and passkeys](../75-webauthn-and-passkeys/) — of 1180 users who reached a look-alike page, 727 lost their account with a password, 661 with a one-time code and 0 with a passkey, and single-use 5-minute challenges accepted 0 of 200 replays, so passkeys become the default sign-in and step-up method, with challenges stored per session.
-- [26 SSR and hydration](../26-ssr-hydration/) — a non-deterministic render input gave 1 hydration mismatch and stable inputs gave 0, so the server reads the session once, embeds the profile it rendered with, and the client hydrates from that instead of fetching the session again before first paint.
-- [23 tokens and storage](../23-tokens-and-storage/) — script can read tokens in `localStorage` but not `HttpOnly` cookies, so CSRF protection moves to the cookie: `SameSite=Lax`, an origin check on state-changing requests, and no state changes on `GET`.
+- [73 OAuth, OIDC and PKCE for SPAs](../73-oauth-oidc-pkce-for-spas/): without PKCE 97 of 97 intercepted codes were redeemed and with it 0, a forged callback was accepted 98 of 98 times with neither check, and after an XSS incident tokens in localStorage gave the attacker 720.0 h against 0.0 h behind a backend-for-frontend, so the BFF runs the code flow with PKCE, state and nonce and the browser only ever holds an `HttpOnly` session cookie.
+- [72 CORS and preflight](../72-cors-and-preflight/): 1000 calls cost 1839 requests cross-origin with no preflight cache and 1000 through a same-origin proxy, and reflecting Origin let 6 of 6 attacker origins read with credentials, so APIs are proxied under `/api` on the app's origin and the remaining cross-origin APIs use an exact allowlist.
+- [75 WebAuthn and passkeys](../75-webauthn-and-passkeys/): of 1180 users who reached a look-alike page, 727 lost their account with a password, 661 with a one-time code and 0 with a passkey, and single-use 5-minute challenges accepted 0 of 200 replays, so passkeys become the default sign-in and step-up method, with challenges stored per session.
+- [26 SSR and hydration](../26-ssr-hydration/): a non-deterministic render input gave 1 hydration mismatch and stable inputs gave 0, so the server reads the session once, embeds the profile it rendered with, and the client hydrates from that instead of fetching the session again before first paint.
+- [23 tokens and storage](../23-tokens-and-storage/): script can read tokens in `localStorage` but not `HttpOnly` cookies, so CSRF protection moves to the cookie: `SameSite=Lax`, an origin check on state-changing requests, and no state changes on `GET`.
 
 ## Accessibility and security
 

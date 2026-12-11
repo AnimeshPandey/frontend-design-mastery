@@ -16,8 +16,8 @@ The strangler puts its first route live at sprint 1 with 17 routes in flight ins
 
 ## The code
 
-- [`makeRoutes`, `Strategy`, `sprintOf`](migration-strategies.ts) — routes, traffic and when each goes live
-- [`simulate`, `Outcome`](migration-strategies.ts) — value delivered, routes in flight, exposure to regressions and rollback size
+- [`makeRoutes`, `Strategy`, `sprintOf`](migration-strategies.ts): routes, traffic and when each goes live
+- [`simulate`, `Outcome`](migration-strategies.ts): value delivered, routes in flight, exposure to regressions and rollback size
 
 ## Run it
 
@@ -58,12 +58,12 @@ A strangler migration delivers value from the first sprint and keeps each failur
 
 ## How it's done in production
 
-- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html) and [Branch by abstraction](https://martinfowler.com/bliki/BranchByAbstraction.html) — the two incremental patterns, from the person who named them
-- Ian Cartwright, Rob Horn and James Lewis, [Patterns of legacy displacement](https://martinfowler.com/articles/patterns-legacy-displacement/) — transitional architecture, event interception and how to choose slices
-- [Microsoft Azure Architecture Center: strangler fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) — the routing facade and when the pattern does not fit
-- [Next.js: multi-zones](https://nextjs.org/docs/app/guides/multi-zones) — serving one domain from several apps by path, a common front-end strangler setup
-- [Google SRE workbook: canarying releases](https://sre.google/workbook/canarying-releases/) — canary size, duration and the metrics that decide promotion or rollback
-- Joel Spolsky, [Things you should never do, part I](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/) — the classic case against the full rewrite
+- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html) and [Branch by abstraction](https://martinfowler.com/bliki/BranchByAbstraction.html): the two incremental patterns, from the person who named them
+- Ian Cartwright, Rob Horn and James Lewis, [Patterns of legacy displacement](https://martinfowler.com/articles/patterns-legacy-displacement/): transitional architecture, event interception and how to choose slices
+- [Microsoft Azure Architecture Center: strangler fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig): the routing facade and when the pattern does not fit
+- [Next.js: multi-zones](https://nextjs.org/docs/app/guides/multi-zones): serving one domain from several apps by path, a common front-end strangler setup
+- [Google SRE workbook: canarying releases](https://sre.google/workbook/canarying-releases/): canary size, duration and the metrics that decide promotion or rollback
+- Joel Spolsky, [Things you should never do, part I](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/): the classic case against the full rewrite
 
 ## Interview angle
 
@@ -86,8 +86,8 @@ A strangler migration delivers value from the first sprint and keeps each failur
 
 ## Challenges
 
-1. **`orderedPlan`** — plan shared pieces and routes into sprints: a task goes no earlier than the tasks it depends on, each sprint stays within its capacity, and tasks are picked by traffic delivered or unblocked per unit of effort.
-2. **`createRamp`** — a per-route traffic ramp through 1%, 5%, 25% and 100%: after enough requests at a stage it advances if the error rate is within the limit and rolls the route back to 0% otherwise.
+1. **`orderedPlan`**: plan shared pieces and routes into sprints: a task goes no earlier than the tasks it depends on, each sprint stays within its capacity, and tasks are picked by traffic delivered or unblocked per unit of effort.
+2. **`createRamp`**: a per-route traffic ramp through 1%, 5%, 25% and 100%: after enough requests at a stage it advances if the error rate is within the limit and rolls the route back to 0% otherwise.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 67-migration-strategies
@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 50 (feature flags and rollouts) — the flags and ramps each migrated route rides on
-- Chapter 65 (monorepo and build caching) — building and testing two apps side by side without doubling CI time
-- Chapter 66 (dependency graph health) — the boundaries that make slicing by route possible
-- Chapter 49 (deployment skew and versioning) — what happens when old and new code meet in one session
-- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html) — the original description and later notes
+- Chapter 50 (feature flags and rollouts): the flags and ramps each migrated route rides on
+- Chapter 65 (monorepo and build caching): building and testing two apps side by side without doubling CI time
+- Chapter 66 (dependency graph health): the boundaries that make slicing by route possible
+- Chapter 49 (deployment skew and versioning): what happens when old and new code meet in one session
+- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html): the original description and later notes

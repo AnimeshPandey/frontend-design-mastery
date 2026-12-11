@@ -2,7 +2,7 @@
 
 > Level: L4 · Part 6 · Builds on: 05
 
-> Worker pool — main-thread blocked ms vs worker.
+> A worker pool: main-thread blocked milliseconds with and without a worker.
 
 ## The problem
 
@@ -52,11 +52,11 @@ Workers remove long tasks from the main thread, but messages cost serialization 
 
 ## How it's done in production
 
-- MDN [Using Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) — dedicated workers, messaging and termination
-- MDN [Structured clone algorithm](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) — what is copied, what throws, what can be transferred
-- MDN [`SharedWorker`](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker) — one worker serving several tabs, the first challenge
-- MDN [`OffscreenCanvas`](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas) — drawing from a worker
-- web.dev [Use web workers to run JavaScript off the browser's main thread](https://web.dev/articles/off-main-thread) — when it pays off
+- MDN [Using Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers): dedicated workers, messaging and termination
+- MDN [Structured clone algorithm](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm): what is copied, what throws, what can be transferred
+- MDN [`SharedWorker`](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker): one worker serving several tabs, the first challenge
+- MDN [`OffscreenCanvas`](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas): drawing from a worker
+- web.dev [Use web workers to run JavaScript off the browser's main thread](https://web.dev/articles/off-main-thread): when it pays off
 
 ## Interview angle
 
@@ -78,8 +78,8 @@ Workers remove long tasks from the main thread, but messages cost serialization 
 
 ## Challenges
 
-1. **`createSharedWorkerHub`** — `connect(id)` returns a port and every client shares one worker, so `workerCount()` stays at 1.
-2. **`createCancellablePool`** — `cancel(id)` stops an in-flight job so its result reports `completed: false`.
+1. **`createSharedWorkerHub`**: `connect(id)` returns a port and every client shares one worker, so `workerCount()` stays at 1.
+2. **`createCancellablePool`**: `cancel(id)` stops an in-flight job so its result reports `completed: false`.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 27-web-workers
@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 05 (long tasks and yield) — chunking and yielding as the alternative
-- Chapter 20 (web vitals) — how long tasks show up in INP
-- Chapter 38 (canvas virtual grid) — OffscreenCanvas is the natural next step for drawing
+- Chapter 05 (long tasks and yield): chunking and yielding as the alternative
+- Chapter 20 (web vitals): how long tasks show up in INP
+- Chapter 38 (canvas virtual grid): OffscreenCanvas is the natural next step for drawing
 - RPC wrappers that hide postMessage still pay the same clone and transfer costs

@@ -28,8 +28,8 @@
 ## Client-cost estimate
 
 - **Shared dependencies:** React, the router and the design system are about 180 KB compressed; if each of 3 areas on a page bundles its own copy, the page ships 540 KB of duplicate framework code.
-- **Remotes per page:** a typical page composes the shell plus 1–3 areas; each remote costs one manifest lookup and one or two script requests on first visit.
-- **Builds:** a single build of everything takes about 25 minutes; split into 30 areas with affected-only builds, a typical change rebuilds 1–3 areas in a few minutes.
+- **Remotes per page:** a typical page composes the shell plus 1-3 areas; each remote costs one manifest lookup and one or two script requests on first visit.
+- **Builds:** a single build of everything takes about 25 minutes; split into 30 areas with affected-only builds, a typical change rebuilds 1-3 areas in a few minutes.
 - **Deploys:** 20 teams deploying 3 times a day is about 60 deploys a day, so version skew between the shell and areas is permanent, not occasional.
 - **Session length:** the longest sessions (admin tools) run about 8 hours, which sets how long old assets must stay available.
 
@@ -56,13 +56,13 @@ Shell (owned by the platform team)
 
 ## Deep dives
 
-- [37 module federation trade-offs](../37-module-federation-tradeoffs/) — sharing dependencies took the demo from 390000 to 290000 bytes, and a failing remote left the host up, so the platform shares React, the router and the design system as singletons and wraps every remote in its own error boundary.
-- [64 module graph and tree shaking](../64-module-graph-and-tree-shaking/) — one barrel import bundled 480.3 KB against 12.0 KB, and a dual ESM/CommonJS package loaded two ways ran 2 copies of its state, so the design system publishes per-component entry points with an accurate sideEffects list and one stateful build.
-- [49 deployment skew and versioning](../49-deployment-skew-and-versioning/) — deleting old assets broke 44.2% of post-deploy navigations, and keeping them for the 8-hour longest session with a version poll broke 0, so every area keeps old assets for a full session and the manifest change reaches open tabs on the next navigation.
-- [66 dependency graph health](../66-dependency-graph-health/) — without a boundary check 57 of 104 modules fell into cycles in a year, with a layer rule plus cycle check 0, so cross-area imports are banned in CI and areas communicate only through the contract and the event bus.
-- [65 monorepo and build caching](../65-monorepo-and-build-caching/) — affected-only builds built 8 of 60 packages for one change and an API-keyed cache averaged 2.8, which removes the main reason teams ask for separate repositories; the split is by deploy, not necessarily by repository.
-- [67 migration strategies](../67-migration-strategies/) — the strangler put its first route live at sprint 1 with 17 routes in flight, and big bang shipped all 11 regressions at once, so the Angular area moves route by route behind the shell's router with per-route flags.
-- [68 component API design](../68-component-api-design/) — 326 of 550 breaking prop changes removed nothing, so the design system and the mount contract get API reports diffed in CI and versioned strictly.
+- [37 module federation trade-offs](../37-module-federation-tradeoffs/): sharing dependencies took the demo from 390000 to 290000 bytes, and a failing remote left the host up, so the platform shares React, the router and the design system as singletons and wraps every remote in its own error boundary.
+- [64 module graph and tree shaking](../64-module-graph-and-tree-shaking/): one barrel import bundled 480.3 KB against 12.0 KB, and a dual ESM/CommonJS package loaded two ways ran 2 copies of its state, so the design system publishes per-component entry points with an accurate sideEffects list and one stateful build.
+- [49 deployment skew and versioning](../49-deployment-skew-and-versioning/): deleting old assets broke 44.2% of post-deploy navigations, and keeping them for the 8-hour longest session with a version poll broke 0, so every area keeps old assets for a full session and the manifest change reaches open tabs on the next navigation.
+- [66 dependency graph health](../66-dependency-graph-health/): without a boundary check 57 of 104 modules fell into cycles in a year, with a layer rule plus cycle check 0, so cross-area imports are banned in CI and areas communicate only through the contract and the event bus.
+- [65 monorepo and build caching](../65-monorepo-and-build-caching/): affected-only builds built 8 of 60 packages for one change and an API-keyed cache averaged 2.8, which removes the main reason teams ask for separate repositories; the split is by deploy, not necessarily by repository.
+- [67 migration strategies](../67-migration-strategies/): the strangler put its first route live at sprint 1 with 17 routes in flight, and big bang shipped all 11 regressions at once, so the Angular area moves route by route behind the shell's router with per-route flags.
+- [68 component API design](../68-component-api-design/): 326 of 550 breaking prop changes removed nothing, so the design system and the mount contract get API reports diffed in CI and versioned strictly.
 
 ## Accessibility and security
 

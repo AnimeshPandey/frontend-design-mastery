@@ -32,7 +32,7 @@ Pairing matters: both versions answer the same examples, so only the examples wh
 - **Criteria plus labelled passes and failures** raise it to 0.74.
 - **One pass/fail criterion per call** raises it to 0.82, and the judge misses 11.3 of every 100 failures.
 
-Landis and Koch's often-quoted bands call 0.61-0.80 substantial and above 0.81 almost perfect, though they are not a standard. Report how many failures the judge catches and how many passes it keeps, separately. Zheng and colleagues found strong models agree with people's preferences over 80% of the time, about as often as people agree with each other, and named position, verbosity and self-enhancement biases. Shankar and colleagues found that people refine their criteria while grading ("criteria drift"), so labelling, writing the judge and re-checking it is a loop, not a step.
+Landis and Koch's often-quoted bands call 0.61-0.80 substantial and above 0.81 almost perfect, though they are not a standard. Report how many failures the judge catches and how many passes it keeps, separately. Zheng and colleagues found strong models agree with people's preferences over 80% of the time, about as often as people agree with each other, and named position, verbosity and self-enhancement biases. Shankar and colleagues found that people refine their criteria while grading ("criteria drift"), so teams label, write the judge and re-check it again whenever the criteria move.
 
 **Release like code: pinned, staged and watched by slice.** `rollout` replays a year of 50 prompt releases and 4 model updates; evaluation catches 60% of the harmful ones:
 
@@ -45,9 +45,9 @@ Each prompt version has an id, ships behind a flag, and is logged with every ans
 
 ## The code
 
-- [`changes`, `GATE`, `evaluate`](releasing-prompt-and-model-changes.ts) — how many examples, and which rule decides
-- [`outputs`, `JUDGE`, `judge`](releasing-prompt-and-model-changes.ts) — an LLM judge measured against people
-- [`releases`, `ROLLOUT`, `rollout`](releasing-prompt-and-model-changes.ts) — pinning, canaries and per-slice rollback
+- [`changes`, `GATE`, `evaluate`](releasing-prompt-and-model-changes.ts): how many examples, and which rule decides
+- [`outputs`, `JUDGE`, `judge`](releasing-prompt-and-model-changes.ts): an LLM judge measured against people
+- [`releases`, `ROLLOUT`, `rollout`](releasing-prompt-and-model-changes.ts): pinning, canaries and per-slice rollback
 
 ## Run it
 
@@ -94,12 +94,12 @@ Bigger evaluation sets cost judge calls on every change (800 per change here) an
 
 ## How it's done in production
 
-- [Zheng et al.: judging LLM-as-a-judge](https://arxiv.org/abs/2306.05685) — agreement with people, and position, verbosity and self-enhancement biases
-- [Shankar et al.: who validates the validators?](https://arxiv.org/abs/2404.12272) — criteria drift, and aligning judges with people
-- [Hamel Husain: creating an LLM judge that drives business results](https://hamel.dev/blog/posts/llm-judge/) and [Eugene Yan: evaluating LLM evaluators](https://eugeneyan.com/writing/llm-evaluators/) — binary criteria, expert labels and measuring the judge
-- [Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa) — the statistic and its interpretation
-- [Anthropic: develop test cases](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [OpenAI: evals](https://platform.openai.com/docs/guides/evals) — building evaluation sets
-- [promptfoo: CI/CD](https://www.promptfoo.dev/docs/integrations/ci-cd/), [LangSmith: evaluation](https://docs.smith.langchain.com/evaluation) and [Braintrust](https://www.braintrust.dev/docs/start) — running evaluations on every change
+- [Zheng et al.: judging LLM-as-a-judge](https://arxiv.org/abs/2306.05685): agreement with people, and position, verbosity and self-enhancement biases
+- [Shankar et al.: who validates the validators?](https://arxiv.org/abs/2404.12272): criteria drift, and aligning judges with people
+- [Hamel Husain: creating an LLM judge that drives business results](https://hamel.dev/blog/posts/llm-judge/) and [Eugene Yan: evaluating LLM evaluators](https://eugeneyan.com/writing/llm-evaluators/): binary criteria, expert labels and measuring the judge
+- [Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa): the statistic and its interpretation
+- [Anthropic: develop test cases](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [OpenAI: evals](https://platform.openai.com/docs/guides/evals): building evaluation sets
+- [promptfoo: CI/CD](https://www.promptfoo.dev/docs/integrations/ci-cd/), [LangSmith: evaluation](https://docs.smith.langchain.com/evaluation) and [Braintrust](https://www.braintrust.dev/docs/start): running evaluations on every change
 
 ## Interview angle
 
@@ -124,8 +124,8 @@ Bigger evaluation sets cost judge calls on every change (800 per change here) an
 
 ## Challenges
 
-1. **`gate`** — decide on a change from paired results: `old[i]` and `now[i]` say whether example `i` passed before and after. With `worse` examples that passed only before and `better` that passed only after, the difference is `(better − worse) / n`, its standard error `sqrt(worse + better − (better − worse)² / n) / n`, and the interval the difference plus or minus `z` (default 1.96) standard errors. Reject if the interval is below zero; otherwise, given `slices`, reject on the first slice by name with at least `minSlice` (default 30) examples whose own interval is below zero, naming it as `failingSlice`; otherwise ship if the low end is above `-margin` (default 0), else hold. Return `{ n, diff, low, high, decision }`. Throw a `RangeError` for empty or mismatched inputs.
-2. **`judgeAgreement`** — compare a judge's labels with people's for any set of categories. Skip pairs where either label is `null`, and count them. Return `n`, `skipped`, the share of pairs that agree, Cohen's kappa (with chance agreement from each side's share of each category, and a kappa of 1 when chance agreement is 1) and `confusion[human][judge]` counts over every label seen, including zeros. Throw a `RangeError` for mismatched lengths or when no pair has both labels.
+1. **`gate`**: decide on a change from paired results: `old[i]` and `now[i]` say whether example `i` passed before and after. With `worse` examples that passed only before and `better` that passed only after, the difference is `(better − worse) / n`, its standard error `sqrt(worse + better − (better − worse)² / n) / n`, and the interval the difference plus or minus `z` (default 1.96) standard errors. Reject if the interval is below zero; otherwise, given `slices`, reject on the first slice by name with at least `minSlice` (default 30) examples whose own interval is below zero, naming it as `failingSlice`; otherwise ship if the low end is above `-margin` (default 0), else hold. Return `{ n, diff, low, high, decision }`. Throw a `RangeError` for empty or mismatched inputs.
+2. **`judgeAgreement`**: compare a judge's labels with people's for any set of categories. Skip pairs where either label is `null`, and count them. Return `n`, `skipped`, the share of pairs that agree, Cohen's kappa (with chance agreement from each side's share of each category, and a kappa of 1 when chance agreement is 1) and `confusion[human][judge]` counts over every label seen, including zeros. Throw a `RangeError` for mismatched lengths or when no pair has both labels.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 113-releasing-prompt-and-model-changes
@@ -135,7 +135,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 92 (agent UI security and evals) — what to evaluate in an agent UI
-- Chapter 50 (feature flags and rollouts) — staging any change
-- Chapter 51 (experimentation and metrics) — telling a real change from noise online
-- Chapter 49 (deployment skew and versioning) — versions that run side by side
+- Chapter 92 (agent UI security and evals): what to evaluate in an agent UI
+- Chapter 50 (feature flags and rollouts): staging any change
+- Chapter 51 (experimentation and metrics): telling a real change from noise online
+- Chapter 49 (deployment skew and versioning): versions that run side by side

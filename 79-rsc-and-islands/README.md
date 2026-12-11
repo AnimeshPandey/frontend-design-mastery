@@ -16,10 +16,10 @@ The props passed from server code into a client component must survive serializa
 
 ## The code
 
-- [`PAGE`, `cost`, `RUNTIME_KB`](rsc-and-islands.ts) — bytes, hydrated nodes and main-thread time by strategy
-- [`findUnserializable`](rsc-and-islands.ts) — which props cannot cross a client boundary
-- [`streaming`](rsc-and-islands.ts) — when each part of the page arrives, blocking against streamed
-- [`randomPage`](rsc-and-islands.ts) — random component trees for the property test
+- [`PAGE`, `cost`, `RUNTIME_KB`](rsc-and-islands.ts): bytes, hydrated nodes and main-thread time by strategy
+- [`findUnserializable`](rsc-and-islands.ts): which props cannot cross a client boundary
+- [`streaming`](rsc-and-islands.ts): when each part of the page arrives, blocking against streamed
+- [`randomPage`](rsc-and-islands.ts): random component trees for the property test
 
 ## Run it
 
@@ -69,12 +69,12 @@ Full hydration is the simplest model and makes every later interaction a client-
 
 ## How it's done in production
 
-- [React: Server Components](https://react.dev/reference/rsc/server-components) and [`'use client'`](https://react.dev/reference/rsc/use-client) — the boundary and the [serializable types](https://react.dev/reference/rsc/use-client#serializable-types) props must be
-- [Next.js: server and client components](https://nextjs.org/docs/app/getting-started/server-and-client-components) — placing boundaries and passing server content as children
-- [Astro: islands architecture](https://docs.astro.build/en/concepts/islands/) and [Jason Miller: islands architecture](https://jasonformat.com/islands-architecture/) — static HTML with independently hydrated widgets
-- [React: `renderToPipeableStream`](https://react.dev/reference/react-dom/server/renderToPipeableStream) and [`Suspense`](https://react.dev/reference/react/Suspense) — streaming HTML in boundary order
-- [Qwik: resumability](https://qwik.dev/docs/concepts/resumable/) — skipping hydration by serializing listeners and state
-- [web.dev: rendering on the web](https://web.dev/articles/rendering-on-the-web) — the full range from static rendering to client rendering
+- [React: Server Components](https://react.dev/reference/rsc/server-components) and [`'use client'`](https://react.dev/reference/rsc/use-client): the boundary and the [serializable types](https://react.dev/reference/rsc/use-client#serializable-types) props must be
+- [Next.js: server and client components](https://nextjs.org/docs/app/getting-started/server-and-client-components): placing boundaries and passing server content as children
+- [Astro: islands architecture](https://docs.astro.build/en/concepts/islands/) and [Jason Miller: islands architecture](https://jasonformat.com/islands-architecture/): static HTML with independently hydrated widgets
+- [React: `renderToPipeableStream`](https://react.dev/reference/react-dom/server/renderToPipeableStream) and [`Suspense`](https://react.dev/reference/react/Suspense): streaming HTML in boundary order
+- [Qwik: resumability](https://qwik.dev/docs/concepts/resumable/): skipping hydration by serializing listeners and state
+- [web.dev: rendering on the web](https://web.dev/articles/rendering-on-the-web): the full range from static rendering to client rendering
 
 ## Interview angle
 
@@ -97,8 +97,8 @@ Full hydration is the simplest model and makes every later interaction a client-
 
 ## Challenges
 
-1. **`placeBoundaries`** — put a client boundary on each topmost interactive component, keep content passed in as a slot on the server, give slotted interactive components their own boundary, and total the client code.
-2. **`streamOrder`** — given nested Suspense boundaries with data-ready times, return when each one flushes: never before its own data, never before its parent, parents before children at the same time.
+1. **`placeBoundaries`**: put a client boundary on each topmost interactive component, keep content passed in as a slot on the server, give slotted interactive components their own boundary, and total the client code.
+2. **`streamOrder`**: given nested Suspense boundaries with data-ready times, return when each one flushes: never before its own data, never before its parent, parents before children at the same time.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 79-rsc-and-islands
@@ -108,7 +108,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — splitting what does ship to the client
-- Chapter 26 (SSR and hydration) — what hydration has to match
-- Chapter 31 (React concurrent model) — Suspense and transitions on the client
-- Chapter 18 (images and CLS) — reserving space for content that arrives later
+- Chapter 17 (code splitting): splitting what does ship to the client
+- Chapter 26 (SSR and hydration): what hydration has to match
+- Chapter 31 (React concurrent model): Suspense and transitions on the client
+- Chapter 18 (images and CLS): reserving space for content that arrives later

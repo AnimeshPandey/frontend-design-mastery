@@ -16,8 +16,8 @@ A product page imports one `Button` from the team's design-system package and th
 
 ## The code
 
-- [`bundle`, `makeLibrary`, `app`](module-graph-and-tree-shaking.ts) — reachability and inclusion over a module graph with `sideEffects` flags
-- [`resolveEntry`, `instances`](module-graph-and-tree-shaking.ts) — conditional exports and the dual-package hazard
+- [`bundle`, `makeLibrary`, `app`](module-graph-and-tree-shaking.ts): reachability and inclusion over a module graph with `sideEffects` flags
+- [`resolveEntry`, `instances`](module-graph-and-tree-shaking.ts): conditional exports and the dual-package hazard
 
 ## Run it
 
@@ -56,18 +56,18 @@ RESULT: a barrel import of one component bundles 480.3 KB; sideEffects: false gi
 
 ## Trade-offs
 
-Direct imports (`ui/button`) are the most robust: no bundler setting is needed and nothing extra is parsed, but they couple callers to the package's file layout, so the package must treat those paths as public API. A barrel with `sideEffects: false` keeps one import path and a small bundle, but the claim is a promise the package author must keep: any file that registers a custom element, patches a global or imports CSS has to be listed, or production silently loses it while development still works. Bundler-side rewrites such as Next.js `optimizePackageImports` turn barrel imports into direct ones for listed packages without changing the library. For the dual-package hazard, an ESM wrapper over the CommonJS build keeps one copy of state at the cost of CommonJS-shaped exports; going ESM-only is simplest now that `require(esm)` is stable in current Node, but older consumers break.
+Direct imports (`ui/button`) are the most reliable: no bundler setting is needed and nothing extra is parsed, but they couple callers to the package's file layout, so the package must treat those paths as public API. A barrel with `sideEffects: false` keeps one import path and a small bundle, but the claim is a promise the package author must keep: any file that registers a custom element, patches a global or imports CSS has to be listed, or production silently loses it while development still works. Bundler-side rewrites such as Next.js `optimizePackageImports` turn barrel imports into direct ones for listed packages without changing the library. For the dual-package hazard, an ESM wrapper over the CommonJS build keeps one copy of state at the cost of CommonJS-shaped exports; going ESM-only is simplest now that `require(esm)` is stable in current Node, but older consumers break.
 
 **Model limits:** whole modules are kept or dropped, with no statement-level shaking inside a kept file (the second challenge adds it); sizes are fixed bytes before minification and compression; one entry point and no dynamic `import()`. Real bundlers also analyse property access and `/*#__PURE__*/` call annotations, so their results vary between bundlers and versions.
 
 ## How it's done in production
 
-- [webpack: tree shaking](https://webpack.js.org/guides/tree-shaking/) — the `sideEffects` field, `/*#__PURE__*/` annotations and why CSS imports must be listed
-- [Rollup: `treeshake` options](https://rollupjs.org/configuration-options/#treeshake) — `moduleSideEffects`, `annotations` and how aggressive the defaults are
-- [esbuild: ignore annotations](https://esbuild.github.io/api/#ignore-annotations) — how esbuild uses `sideEffects` and pure comments, and what breaks when a package gets them wrong
-- [Vercel: how we optimized package imports in Next.js](https://vercel.com/blog/how-we-optimized-package-imports-in-next-js) — measured build and cold-start cost of barrel files in large icon and component packages
-- [Next.js: `optimizePackageImports`](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports) — rewriting barrel imports into direct ones at build time
-- [Node.js: publishing a package, the dual-package hazard](https://nodejs.org/en/learn/modules/publishing-a-package#the-dual-package-hazard) and [loading ECMAScript modules using `require()`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require) — why two builds become two instances, and the ESM-only way out
+- [webpack: tree shaking](https://webpack.js.org/guides/tree-shaking/): the `sideEffects` field, `/*#__PURE__*/` annotations and why CSS imports must be listed
+- [Rollup: `treeshake` options](https://rollupjs.org/configuration-options/#treeshake): `moduleSideEffects`, `annotations` and how aggressive the defaults are
+- [esbuild: ignore annotations](https://esbuild.github.io/api/#ignore-annotations): how esbuild uses `sideEffects` and pure comments, and what breaks when a package gets them wrong
+- [Vercel: how we optimized package imports in Next.js](https://vercel.com/blog/how-we-optimized-package-imports-in-next-js): measured build and cold-start cost of barrel files in large icon and component packages
+- [Next.js: `optimizePackageImports`](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports): rewriting barrel imports into direct ones at build time
+- [Node.js: publishing a package, the dual-package hazard](https://nodejs.org/en/learn/modules/publishing-a-package#the-dual-package-hazard) and [loading ECMAScript modules using `require()`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require): why two builds become two instances, and the ESM-only way out
 
 ## Interview angle
 
@@ -90,8 +90,8 @@ Direct imports (`ui/button`) are the most robust: no bundler setting is needed a
 
 ## Challenges
 
-1. **`evaluationOrder`** — the order in which ES modules evaluate (dependencies first, depth-first, in import order) and the list of imports that close a cycle, where the importer can see a binding that is not initialized yet.
-2. **`shake`** — statement-level tree shaking inside one module: keep every statement with side effects and every declaration that a used export or a kept statement needs, treating annotated calls as pure.
+1. **`evaluationOrder`**: the order in which ES modules evaluate (dependencies first, depth-first, in import order) and the list of imports that close a cycle, where the importer can see a binding that is not initialized yet.
+2. **`shake`**: statement-level tree shaking inside one module: keep every statement with side effects and every declaration that a used export or a kept statement needs, treating annotated calls as pure.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 64-module-graph-and-tree-shaking
@@ -101,8 +101,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — deciding which modules load later, after deciding which load at all
-- Chapter 37 (module federation trade-offs) — sharing modules across separately built apps, where duplicate instances return
-- Chapter 65 (monorepo and build caching) — the same graph, used to decide what to rebuild
-- Chapter 66 (dependency graph health) — cycles and layer rules across a whole codebase
-- [webpack: tree shaking](https://webpack.js.org/guides/tree-shaking/) — the canonical explanation of how sideEffects and usedExports combine
+- Chapter 17 (code splitting): deciding which modules load later, after deciding which load at all
+- Chapter 37 (module federation trade-offs): sharing modules across separately built apps, where duplicate instances return
+- Chapter 65 (monorepo and build caching): the same graph, used to decide what to rebuild
+- Chapter 66 (dependency graph health): cycles and layer rules across a whole codebase
+- [webpack: tree shaking](https://webpack.js.org/guides/tree-shaking/): the canonical explanation of how sideEffects and usedExports combine

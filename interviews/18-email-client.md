@@ -56,12 +56,12 @@ MailShell
 
 ## Deep dives
 
-- [11 virtualized list](../11-virtualized-list/) — 50000 rows mount 23 nodes when virtualized, so the message list renders only the visible window with a small overscan, and row height is fixed so scrolling stays predictable.
-- [12 infinite scroll](../12-infinite-scroll/) — rapid sentinel fires still make one in-flight load and 3 fetches for 3 pages, so older mail loads by cursor with one request at a time and no duplicate pages when new mail shifts offsets.
-- [46 query cache and invalidation](../46-query-cache-and-invalidation/) — without invalidation 8 of 12 screens show stale data, tag invalidation makes 0 stale with 58 refetches, and 8 simultaneous mounts dedupe to 1 request, so archiving a message updates the folder list, unread counts and thread view through tags rather than refetching everything.
-- [33 offline sync conflicts](../33-offline-sync-conflicts/) — the outbox applies 9 offline mutations with 1 conflict surfaced by version and skips duplicates, so archive, mark-read and send are queued with idempotency keys and replayed once on reconnect, and a message deleted elsewhere is reported rather than resurrected.
-- [45 forms and validation](../45-forms-and-validation/) — a 200-field form re-renders 200 times per keystroke with form-level state and 1 with field subscriptions, and last-wins async validation shows a stale result in 5280 of 10000 runs, so the composer subscribes per field and guards recipient lookups against out-of-order responses.
-- [14 selection and focus](../14-selection-and-focus/) — the list keeps exactly 1 tabbable item with aria-activedescendant, so keyboard triage moves an active row without moving browser focus through 50 rows.
+- [11 virtualized list](../11-virtualized-list/): 50000 rows mount 23 nodes when virtualized, so the message list renders only the visible window with a small overscan, and row height is fixed so scrolling stays predictable.
+- [12 infinite scroll](../12-infinite-scroll/): rapid sentinel fires still make one in-flight load and 3 fetches for 3 pages, so older mail loads by cursor with one request at a time and no duplicate pages when new mail shifts offsets.
+- [46 query cache and invalidation](../46-query-cache-and-invalidation/): without invalidation 8 of 12 screens show stale data, tag invalidation makes 0 stale with 58 refetches, and 8 simultaneous mounts dedupe to 1 request, so archiving a message updates the folder list, unread counts and thread view through tags rather than refetching everything.
+- [33 offline sync conflicts](../33-offline-sync-conflicts/): the outbox applies 9 offline mutations with 1 conflict surfaced by version and skips duplicates, so archive, mark-read and send are queued with idempotency keys and replayed once on reconnect, and a message deleted elsewhere is reported rather than resurrected.
+- [45 forms and validation](../45-forms-and-validation/): a 200-field form re-renders 200 times per keystroke with form-level state and 1 with field subscriptions, and last-wins async validation shows a stale result in 5280 of 10000 runs, so the composer subscribes per field and guards recipient lookups against out-of-order responses.
+- [14 selection and focus](../14-selection-and-focus/): the list keeps exactly 1 tabbable item with aria-activedescendant, so keyboard triage moves an active row without moving browser focus through 50 rows.
 
 ## Accessibility and security
 

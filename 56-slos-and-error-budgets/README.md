@@ -4,7 +4,7 @@
 
 ## The problem
 
-"Pages should feel fast" is not something a team can alert on or trade against features. A service level objective (SLO) makes it precise: 99% of page views over 28 days have an Interaction to Next Paint (INP) of 200 ms or less. The 1% that may be slow is the error budget. The hard part is alerting on it. Paging whenever the last 5 minutes have more than 1% slow views raises 87 alerts in a completely healthy month in the demo, because small windows are noisy, and on-call engineers learn to ignore it. Alerting on how fast the budget is being spent, over a long and a short window together, raises 0 alerts on the same healthy month, pages 41 minutes into a release that makes 20% of views slow, after 2.2% of the month's budget is gone, and files a ticket 29.3 hours into a slow drift to 2%, which no paging alert would catch.
+"Pages should feel fast" is not something a team can alert on or trade against features. A service level objective (SLO) makes it precise: 99% of page views over 28 days have an Interaction to Next Paint (INP) of 200 ms or less. The 1% that may be slow is the error budget, and alerting on it is where teams go wrong. Paging whenever the last 5 minutes have more than 1% slow views raises 87 alerts in a completely healthy month in the demo, because small windows are noisy, and on-call engineers learn to ignore it. Alerting on how fast the budget is being spent, over a long and a short window together, raises 0 alerts on the same healthy month, pages 41 minutes into a release that makes 20% of views slow, after 2.2% of the month's budget is gone, and files a ticket 29.3 hours into a slow drift to 2%, which no paging alert would catch.
 
 ## How it works
 
@@ -57,11 +57,11 @@ A tighter SLO catches more problems but leaves less budget for releases and expe
 
 ## How it's done in production
 
-- Google SRE book, [Service level objectives](https://sre.google/sre-book/service-level-objectives/) — SLIs, SLOs and error budgets
-- Google SRE workbook, [Implementing SLOs](https://sre.google/workbook/implementing-slos/) and [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) — budget policies and the multi-window burn-rate rules used here
-- web.dev, [Interaction to Next Paint](https://web.dev/articles/inp) and [Defining the Core Web Vitals thresholds](https://web.dev/articles/defining-core-web-vitals-thresholds) — the 200 ms threshold and why it is assessed at the 75th percentile
-- [web-vitals](https://github.com/GoogleChrome/web-vitals) — collecting INP from real users
-- Chrome for Developers, [CrUX methodology](https://developer.chrome.com/docs/crux/methodology) — how field data is aggregated per origin and page
+- Google SRE book, [Service level objectives](https://sre.google/sre-book/service-level-objectives/): SLIs, SLOs and error budgets
+- Google SRE workbook, [Implementing SLOs](https://sre.google/workbook/implementing-slos/) and [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/): budget policies and the multi-window burn-rate rules used here
+- web.dev, [Interaction to Next Paint](https://web.dev/articles/inp) and [Defining the Core Web Vitals thresholds](https://web.dev/articles/defining-core-web-vitals-thresholds): the 200 ms threshold and why it is assessed at the 75th percentile
+- [web-vitals](https://github.com/GoogleChrome/web-vitals): collecting INP from real users
+- Chrome for Developers, [CrUX methodology](https://developer.chrome.com/docs/crux/methodology): how field data is aggregated per origin and page
 
 ## Interview angle
 
@@ -85,8 +85,8 @@ A tighter SLO catches more problems but leaves less budget for releases and expe
 
 ## Challenges
 
-1. **`createBurnRateAlert`** — a streaming version of the rules: feed it each minute's bad and total counts and get back the names of the rules firing now, using the same long and short window test.
-2. **`sliFromEvents`** — compute the SLI from raw RUM events: ignore other metrics and repeated event ids, keep the worst INP per page view, and return good, total and their ratio.
+1. **`createBurnRateAlert`**: a streaming version of the rules: feed it each minute's bad and total counts and get back the names of the rules firing now, using the same long and short window test.
+2. **`sliFromEvents`**: compute the SLI from raw RUM events: ignore other metrics and repeated event ids, keep the worst INP per page view, and return good, total and their ratio.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 56-slos-and-error-budgets
@@ -96,7 +96,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 20 (web vitals) — INP and the other field metrics an SLI is built from
-- Chapter 52 (frontend observability) — getting the events to the SLI reliably
-- Chapter 50 (feature flags and rollouts) — using the budget to gate a ramp
-- Chapter 55 (performance regression and budgets) — catching regressions before they spend the budget
+- Chapter 20 (web vitals): INP and the other field metrics an SLI is built from
+- Chapter 52 (frontend observability): getting the events to the SLI reliably
+- Chapter 50 (feature flags and rollouts): using the budget to gate a ramp
+- Chapter 55 (performance regression and budgets): catching regressions before they spend the budget

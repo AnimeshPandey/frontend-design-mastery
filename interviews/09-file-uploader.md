@@ -52,12 +52,12 @@ UploaderRoute
 
 ## Deep dives
 
-- [05 long tasks and yield](../05-long-tasks-and-yield/) — a single 10,000 ms task becomes chunks with a longest span of 8 ms over 1,249 yields, so any main-thread work between chunks must yield to keep the page responsive.
-- [27 web workers](../27-web-workers/) — the same job blocks the main thread for 220 ms locally and 2 ms through a pool, so checksums run in a worker pool and results come back by message.
-- [08 abort, races and stale results](../08-abort-races-and-stale/) — 1 request is aborted and 0 remain in flight, so cancelling a file aborts its in-flight chunks and a retry never resurrects them.
-- [10 optimistic UI](../10-optimistic-ui/) — an optimistic row paints at 0 ms against 200 ms pessimistically, so the file appears in the list immediately with a queued state.
-- [22 XSS and safe HTML](../22-xss-safe-html/) — the innerHTML path ran 1 sink execution and textContent 0, so filenames are rendered as text and never as markup.
-- [20 web vitals](../20-web-vitals/) — INP rises from 40 ms to 260 ms when a long task overlaps a click, so measure responsiveness while an upload is running, not only before it starts.
+- [05 long tasks and yield](../05-long-tasks-and-yield/): a single 10,000 ms task becomes chunks with a longest span of 8 ms over 1,249 yields, so any main-thread work between chunks must yield to keep the page responsive.
+- [27 web workers](../27-web-workers/): the same job blocks the main thread for 220 ms locally and 2 ms through a pool, so checksums run in a worker pool and results come back by message.
+- [08 abort, races and stale results](../08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so cancelling a file aborts its in-flight chunks and a retry never resurrects them.
+- [10 optimistic UI](../10-optimistic-ui/): an optimistic row paints at 0 ms against 200 ms pessimistically, so the file appears in the list immediately with a queued state.
+- [22 XSS and safe HTML](../22-xss-safe-html/): the innerHTML path ran 1 sink execution and textContent 0, so filenames are rendered as text and never as markup.
+- [20 web vitals](../20-web-vitals/): INP rises from 40 ms to 260 ms when a long task overlaps a click, so measure responsiveness while an upload is running, not only before it starts.
 
 ## Accessibility and security
 

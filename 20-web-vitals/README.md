@@ -2,7 +2,7 @@
 
 > Level: L3 · Part 4 · Builds on: 03, 05, 18
 
-> LCP, INP, and CLS models on synthetic traces — numbers, not slogans.
+> LCP, INP and CLS models on synthetic traces, with numbers you can rerun.
 
 ## The problem
 
@@ -12,9 +12,9 @@ Teams optimize FPS while users feel bad **INP**, or celebrate Lighthouse while C
 
 ![Diagram](../assets/20-web-vitals.svg)
 
-- **LCP** — paint event with largest size.
-- **INP** — worst interaction; long tasks overlapping clicks inflate it.
-- **CLS** — sum of shift scores on the trace.
+- **LCP**: paint event with largest size.
+- **INP**: worst interaction; long tasks overlapping clicks inflate it.
+- **CLS**: sum of shift scores on the trace.
 
 The synthetic trace is a list of paints, interactions, long tasks and shifts with timestamps. Each metric is computed from it with its textbook rule, so changing one event moves exactly the metric it should.
 
@@ -74,10 +74,10 @@ Lab runs are repeatable and good for debugging a regression, but they use one de
 - web-vitals library
 - CrUX methodology
 - Good thresholds: LCP / INP / CLS on web.dev
-- web.dev [Web Vitals](https://web.dev/articles/vitals) — the three metrics and their good, needs-improvement and poor thresholds
-- [`web-vitals`](https://github.com/GoogleChrome/web-vitals) library — how field data is collected, including attribution builds
-- Chrome [CrUX methodology](https://developer.chrome.com/docs/crux/methodology) — what the 75th-percentile field numbers actually mean
-- web.dev [Interaction to Next Paint](https://web.dev/articles/inp) — input delay, processing time and presentation delay
+- web.dev [Web Vitals](https://web.dev/articles/vitals): the three metrics and their good, needs-improvement and poor thresholds
+- [`web-vitals`](https://github.com/GoogleChrome/web-vitals) library: how field data is collected, including attribution builds
+- Chrome [CrUX methodology](https://developer.chrome.com/docs/crux/methodology): what the 75th-percentile field numbers actually mean
+- web.dev [Interaction to Next Paint](https://web.dev/articles/inp): input delay, processing time and presentation delay
 
 ## Interview angle
 
@@ -99,8 +99,8 @@ Lab runs are repeatable and good for debugging a regression, but they use one de
 
 ## Challenges
 
-1. **`attributeLcp`** — report the LCP element's name from element timing.
-2. **`interactionToNextPaintFiltered`** — compute INP with simplified interaction exclusion rules.
+1. **`attributeLcp`**: report the LCP element's name from element timing.
+2. **`interactionToNextPaintFiltered`**: compute INP with simplified interaction exclusion rules.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/20-web-vitals).
 

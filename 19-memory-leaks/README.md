@@ -6,7 +6,7 @@
 
 ## The problem
 
-Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown, 50 visits retain ≥ 50 listeners and detached page nodes. Chrome’s Memory panel shows a rising sawtooth that never returns to baseline.
+Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown, 50 visits retain ≥ 50 listeners and detached page nodes. Chrome's Memory panel shows a rising sawtooth that never returns to baseline.
 
 ## How it works
 
@@ -65,10 +65,10 @@ Explicit teardown costs discipline on every subscription but makes leaks testabl
 - Chrome Memory panel docs
 - React useEffect cleanup patterns (production notes)
 - WeakMap/WeakRef for caches
-- Chrome DevTools [Fix memory problems](https://developer.chrome.com/docs/devtools/memory-problems) — the sawtooth, detached nodes and allocation timelines
-- Chrome DevTools [Heap snapshots](https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots) — diffing retained size by constructor
-- MDN [Memory management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management) — reachability, the only thing the collector cares about
-- MDN [`WeakRef`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakRef) — and its explicit warning about collection timing
+- Chrome DevTools [Fix memory problems](https://developer.chrome.com/docs/devtools/memory-problems): the sawtooth, detached nodes and allocation timelines
+- Chrome DevTools [Heap snapshots](https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots): diffing retained size by constructor
+- MDN [Memory management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management): reachability, the only thing the collector cares about
+- MDN [`WeakRef`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakRef): and its explicit warning about collection timing
 
 ## Interview angle
 
@@ -90,8 +90,8 @@ Explicit teardown costs discipline on every subscription but makes leaks testabl
 
 ## Challenges
 
-1. **`detectDetachedRetention`** — flag nodes still retained by closures after unmount.
-2. **`WeakRefCache`** — a cache whose entries the garbage collector may reclaim.
+1. **`detectDetachedRetention`**: flag nodes still retained by closures after unmount.
+2. **`WeakRefCache`**: a cache whose entries the garbage collector may reclaim.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/19-memory-leaks).
 

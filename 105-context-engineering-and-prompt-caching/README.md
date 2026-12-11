@@ -47,10 +47,10 @@ Anthropic's context-editing API exists for this: clearing starts past a token th
 
 ## The code
 
-- [`prefixCache`, `cost`, `ttftMs`](context-engineering-and-prompt-caching.ts) — a prefix cache with breakpoints, a 20-block lookback and a lifetime renewed on hits
-- [`conversations`, `LAYOUTS`, `layout`](context-engineering-and-prompt-caching.ts) — prompt layouts and what each reads from the cache
-- [`histories`, `PACKING`, `pack`, `packing`, `quality`](context-engineering-and-prompt-caching.ts) — filling a token budget
-- [`agentRuns`, `CLEARING`, `agentRun`, `agent`](context-engineering-and-prompt-caching.ts) — clearing tool results against the cache
+- [`prefixCache`, `cost`, `ttftMs`](context-engineering-and-prompt-caching.ts): a prefix cache with breakpoints, a 20-block lookback and a lifetime renewed on hits
+- [`conversations`, `LAYOUTS`, `layout`](context-engineering-and-prompt-caching.ts): prompt layouts and what each reads from the cache
+- [`histories`, `PACKING`, `pack`, `packing`, `quality`](context-engineering-and-prompt-caching.ts): filling a token budget
+- [`agentRuns`, `CLEARING`, `agentRun`, `agent`](context-engineering-and-prompt-caching.ts): clearing tool results against the cache
 
 ## Run it
 
@@ -107,13 +107,13 @@ Provider facts change often. The ones this model relies on, as published in Dece
 
 ## How it's done in production
 
-- [Anthropic: prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — breakpoints, the 20-block lookback, lifetimes, prices and what invalidates each level
-- [OpenAI: prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) — automatic caching, `prompt_cache_key` and cached-token usage
-- [Anthropic: effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — compaction, note-taking, sub-agents and just-in-time retrieval
-- [Anthropic: context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) — clearing tool results past a threshold, and why it invalidates the cache
-- [vLLM: automatic prefix caching](https://docs.vllm.ai/en/latest/design/prefix_caching.html) — KV blocks identified by a hash of the parent block and the block's tokens
-- [Chroma: context rot](https://www.trychroma.com/research/context-rot) — 18 models degrading with input length, even on simple tasks
-- [Lost in the middle](https://arxiv.org/abs/2307.03172) — long-context models use facts at the start and end best
+- [Anthropic: prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): breakpoints, the 20-block lookback, lifetimes, prices and what invalidates each level
+- [OpenAI: prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching): automatic caching, `prompt_cache_key` and cached-token usage
+- [Anthropic: effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): compaction, note-taking, sub-agents and just-in-time retrieval
+- [Anthropic: context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing): clearing tool results past a threshold, and why it invalidates the cache
+- [vLLM: automatic prefix caching](https://docs.vllm.ai/en/latest/design/prefix_caching.html): KV blocks identified by a hash of the parent block and the block's tokens
+- [Chroma: context rot](https://www.trychroma.com/research/context-rot): 18 models degrading with input length, even on simple tasks
+- [Lost in the middle](https://arxiv.org/abs/2307.03172): long-context models use facts at the start and end best
 
 ## Interview angle
 
@@ -137,8 +137,8 @@ Provider facts change often. The ones this model relies on, as published in Dece
 
 ## Challenges
 
-1. **`cacheUsage`** — given requests with a time, an optional lifetime (300 s by default) and blocks, some marked as breakpoints, return the tokens read, written and sent uncached for each. Blocks match when both id and token count match. Each breakpoint looks back at most 20 blocks, itself included, for a live entry; the longest one found is read, and every entry found is renewed. Each breakpoint whose prefix reaches the minimum (1,024 tokens by default) writes or renews an entry; an entry never expires earlier than it already would. Tokens up to the last such breakpoint that were not read are written; the rest are uncached. More than 4 breakpoints is a `RangeError`.
-2. **`packContext`** — choose, for each item, the full text, its summary or nothing, to get the most value within the token budget. Pinned items always go in full, and a budget too small for them is a `RangeError`. Return the choices in history order, the tokens used and the value; among equal values, use fewer tokens.
+1. **`cacheUsage`**: given requests with a time, an optional lifetime (300 s by default) and blocks, some marked as breakpoints, return the tokens read, written and sent uncached for each. Blocks match when both id and token count match. Each breakpoint looks back at most 20 blocks, itself included, for a live entry; the longest one found is read, and every entry found is renewed. Each breakpoint whose prefix reaches the minimum (1,024 tokens by default) writes or renews an entry; an entry never expires earlier than it already would. Tokens up to the last such breakpoint that were not read are written; the rest are uncached. More than 4 breakpoints is a `RangeError`.
+2. **`packContext`**: choose, for each item, the full text, its summary or nothing, to get the most value within the token budget. Pinned items always go in full, and a budget too small for them is a `RangeError`. Return the choices in history order, the tokens used and the value; among equal values, use fewer tokens.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 105-context-engineering-and-prompt-caching
@@ -148,7 +148,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 91 (shared agent state) — snapshots and deltas, the same trade between resending and patching
-- Chapter 94 (agent observability and cost) — token usage accounting, including cached and cache-write tokens
-- Chapter 06 (HTTP caching) — cache keys, lifetimes and what makes a response uncacheable
-- [SGLang's RadixAttention](https://lmsys.org/blog/2024-01-17-sglang/) — sharing cached prefixes across requests in a radix tree
+- Chapter 91 (shared agent state): snapshots and deltas, the same trade between resending and patching
+- Chapter 94 (agent observability and cost): token usage accounting, including cached and cache-write tokens
+- Chapter 06 (HTTP caching): cache keys, lifetimes and what makes a response uncacheable
+- [SGLang's RadixAttention](https://lmsys.org/blog/2024-01-17-sglang/): sharing cached prefixes across requests in a radix tree

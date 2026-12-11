@@ -56,11 +56,11 @@ Per-field subscriptions make keystrokes cheap but scatter state: a submit button
 
 ## How it's done in production
 
-- React Hook Form, [Advanced usage](https://react-hook-form.com/advanced-usage) — uncontrolled inputs and isolated re-renders in large forms
-- TanStack Form, [Validation](https://tanstack.com/form/latest/docs/framework/react/guides/validation) — sync and async validators, debounce and when validation runs
-- MDN, [Constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation) — built-in browser validation before any JavaScript
-- W3C WAI, [Form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/) and WCAG [Error identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) — announcing errors so everyone can find and fix them (chapter 21)
-- web.dev, [Sign-up form best practices](https://web.dev/articles/sign-up-form-best-practices) — when to validate and how to show it
+- React Hook Form, [Advanced usage](https://react-hook-form.com/advanced-usage): uncontrolled inputs and isolated re-renders in large forms
+- TanStack Form, [Validation](https://tanstack.com/form/latest/docs/framework/react/guides/validation): sync and async validators, debounce and when validation runs
+- MDN, [Constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation): built-in browser validation before any JavaScript
+- W3C WAI, [Form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/) and WCAG [Error identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html): announcing errors so everyone can find and fix them (chapter 21)
+- web.dev, [Sign-up form best practices](https://web.dev/articles/sign-up-form-best-practices): when to validate and how to show it
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ Per-field subscriptions make keystrokes cheap but scatter state: a submit button
 
 ## Challenges
 
-1. **`validateCrossField`** — apply cross-field rules and return each failing rule's message keyed by its target field; with **`fieldsToRevalidate`**, return the targets of every rule that involves a changed field.
-2. **`createAutosave`** — debounce edits for `delay` ms on a `Clock`, save with the base version, enter a `conflict` status when the server has moved on, and `resolve("mine")` by saving the local values on top of the server's version.
+1. **`validateCrossField`**: apply cross-field rules and return each failing rule's message keyed by its target field; with **`fieldsToRevalidate`**, return the targets of every rule that involves a changed field.
+2. **`createAutosave`**: debounce edits for `delay` ms on a `Clock`, save with the base version, enter a `conflict` status when the server has moved on, and `resolve("mine")` by saving the local values on top of the server's version.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 45-forms-and-validation
@@ -95,8 +95,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 01 (debounce and throttle) — choosing when async checks fire
-- Chapter 08 (abort, races and stale responses) — the request-id guard used here
-- Chapter 21 (accessible patterns) — errors and announcements for assistive technology
-- Chapter 42 (state taxonomy and ownership) — form drafts as their own kind of state
-- Zod, [API reference](https://zod.dev/api) — schema validation with refinements for cross-field rules
+- Chapter 01 (debounce and throttle): choosing when async checks fire
+- Chapter 08 (abort, races and stale responses): the request-id guard used here
+- Chapter 21 (accessible patterns): errors and announcements for assistive technology
+- Chapter 42 (state taxonomy and ownership): form drafts as their own kind of state
+- Zod, [API reference](https://zod.dev/api): schema validation with refinements for cross-field rules

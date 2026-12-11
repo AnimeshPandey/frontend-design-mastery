@@ -12,14 +12,14 @@ A phishing email sends 10,000 users to `https://example-login.com`, a copy of th
 
 A passkey is a key pair scoped to a relying party ID (`RP_ID`, here `example.com`). `rpIdAllowed` is the browser's rule: a page may only ask for credentials whose RP ID is its own host or a parent domain of it. `createAuthenticator` signs a `clientData` record that contains the challenge and the page's real origin, plus a signature counter; the model signs with an HMAC where a real authenticator uses a private key. `createServer` checks the origin, the RP ID hash and the signature, and then applies one of three challenge policies.
 
-`phishing` runs the campaign against three sign-in factors with the same visitors. On the look-alike page the browser refuses to use the `example.com` passkey, and the look-alike's own host has no passkey, so nothing is handed over and 0 accounts are taken over; even a relayed challenge would come back with the look-alike's origin inside the signed data. `replays` runs 1,000 genuine sign-ins, 117 of them finished after the tab sat open for 10–60 minutes, then replays 200 captured assertions up to a day later. Checking only the signature accepts all 200, and so does checking that the challenge was issued without consuming it. A single-use challenge with a 5-minute lifetime accepts 0 replays and turns away all 117 stale sign-ins, which retry with a fresh challenge.
+`phishing` runs the campaign against three sign-in factors with the same visitors. On the look-alike page the browser refuses to use the `example.com` passkey, and the look-alike's own host has no passkey, so nothing is handed over and 0 accounts are taken over; even a relayed challenge would come back with the look-alike's origin inside the signed data. `replays` runs 1,000 genuine sign-ins, 117 of them finished after the tab sat open for 10-60 minutes, then replays 200 captured assertions up to a day later. Checking only the signature accepts all 200, and so does checking that the challenge was issued without consuming it. A single-use challenge with a 5-minute lifetime accepts 0 replays and turns away all 117 stale sign-ins, which retry with a fresh challenge.
 
 ## The code
 
-- [`RP_ID`, `ORIGIN`, `rpIdAllowed`, `createAuthenticator`](webauthn-and-passkeys.ts) — the browser's RP ID rule and what an authenticator signs
-- [`createServer`, `signAssertion`](webauthn-and-passkeys.ts) — origin, RP ID and signature checks under three challenge policies
-- [`phishing`](webauthn-and-passkeys.ts) — a look-alike page against passwords, one-time codes and passkeys
-- [`replays`](webauthn-and-passkeys.ts) — stale and replayed assertions
+- [`RP_ID`, `ORIGIN`, `rpIdAllowed`, `createAuthenticator`](webauthn-and-passkeys.ts): the browser's RP ID rule and what an authenticator signs
+- [`createServer`, `signAssertion`](webauthn-and-passkeys.ts): origin, RP ID and signature checks under three challenge policies
+- [`phishing`](webauthn-and-passkeys.ts): a look-alike page against passwords, one-time codes and passkeys
+- [`replays`](webauthn-and-passkeys.ts): stale and replayed assertions
 
 ## Run it
 
@@ -57,12 +57,12 @@ Passkeys remove phishing and password reuse, but account recovery becomes the we
 
 ## How it's done in production
 
-- [W3C Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/) and its [RP ID rules](https://www.w3.org/TR/webauthn-3/#rp-id) — what the browser enforces and what the relying party must verify
-- [MDN: `PublicKeyCredentialRequestOptions`](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions) — `challenge`, `rpId`, `allowCredentials` and `userVerification`
-- [passkeys.dev](https://passkeys.dev/docs/) and [Google: passkeys for developers](https://developers.google.com/identity/passkeys) — implementation guides for relying parties
-- [web.dev: passkey form autofill](https://web.dev/articles/passkey-form-autofill) — conditional mediation, offering passkeys in the username field
-- [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) — phishing-resistant authenticators and what counts as one
-- [CISA: implementing phishing-resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf) — why codes relayed in real time do not stop phishing
+- [W3C Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/) and its [RP ID rules](https://www.w3.org/TR/webauthn-3/#rp-id): what the browser enforces and what the relying party must verify
+- [MDN: `PublicKeyCredentialRequestOptions`](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions): `challenge`, `rpId`, `allowCredentials` and `userVerification`
+- [passkeys.dev](https://passkeys.dev/docs/) and [Google: passkeys for developers](https://developers.google.com/identity/passkeys): implementation guides for relying parties
+- [web.dev: passkey form autofill](https://web.dev/articles/passkey-form-autofill): conditional mediation, offering passkeys in the username field
+- [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html): phishing-resistant authenticators and what counts as one
+- [CISA: implementing phishing-resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf): why codes relayed in real time do not stop phishing
 
 ## Interview angle
 
@@ -85,8 +85,8 @@ Passkeys remove phishing and password reuse, but account recovery becomes the we
 
 ## Challenges
 
-1. **`createChallengeStore`** — single-use challenges bound to a session, with a lifetime and a cap on outstanding challenges per session that evicts the oldest.
-2. **`createCredentialRegistry`** — bind each credential to one account and reject unknown credentials, another user's credential, bad signatures and counters that do not increase, while allowing authenticators that always report 0.
+1. **`createChallengeStore`**: single-use challenges bound to a session, with a lifetime and a cap on outstanding challenges per session that evicts the oldest.
+2. **`createCredentialRegistry`**: bind each credential to one account and reject unknown credentials, another user's credential, bad signatures and counters that do not increase, while allowing authenticators that always report 0.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 75-webauthn-and-passkeys
@@ -96,7 +96,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 73 (OAuth, OIDC and PKCE) — what happens after sign-in: codes, tokens and sessions
-- Chapter 23 (tokens and storage) — the session cookie that a passkey sign-in usually ends in
-- Chapter 72 (CORS and preflight) — origins, the same concept the RP ID check builds on
-- [RFC 6238: TOTP](https://datatracker.ietf.org/doc/html/rfc6238) — how time-based one-time codes work, and their validity window
+- Chapter 73 (OAuth, OIDC and PKCE): what happens after sign-in: codes, tokens and sessions
+- Chapter 23 (tokens and storage): the session cookie that a passkey sign-in usually ends in
+- Chapter 72 (CORS and preflight): origins, the same concept the RP ID check builds on
+- [RFC 6238: TOTP](https://datatracker.ietf.org/doc/html/rfc6238): how time-based one-time codes work, and their validity window

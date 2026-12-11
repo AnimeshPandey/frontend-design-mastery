@@ -53,11 +53,11 @@ GPU compute pays off for large, parallel, uniform work where the upload cost is 
 
 ## How it's done in production
 
-- MDN [WebGPU API](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) — adapters, devices, buffers and pipelines
-- W3C [WebGPU](https://www.w3.org/TR/webgpu/) — the specification, including limits and error handling
-- Chrome for Developers [WebGPU](https://developer.chrome.com/docs/web-platform/webgpu) — availability and getting started
-- MDN [`GPU.requestAdapter()`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) — the call that returns null when no adapter exists
-- [WebGPU Fundamentals](https://webgpufundamentals.org/) — a worked introduction to compute shaders
+- MDN [WebGPU API](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API): adapters, devices, buffers and pipelines
+- W3C [WebGPU](https://www.w3.org/TR/webgpu/): the specification, including limits and error handling
+- Chrome for Developers [WebGPU](https://developer.chrome.com/docs/web-platform/webgpu): availability and getting started
+- MDN [`GPU.requestAdapter()`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter): the call that returns null when no adapter exists
+- [WebGPU Fundamentals](https://webgpufundamentals.org/): a worked introduction to compute shaders
 
 ## Interview angle
 
@@ -80,8 +80,8 @@ GPU compute pays off for large, parallel, uniform work where the upload cost is 
 
 ## Challenges
 
-1. **`createUploadBudget`** — `upload(bytes)` rejects a buffer larger than `maxBytes`.
-2. **`detectWebGpu`** — walk the adapter, device and queue chain, and return `path: 'cpu'` when `navigator.gpu` is missing.
+1. **`createUploadBudget`**: `upload(bytes)` rejects a buffer larger than `maxBytes`.
+2. **`detectWebGpu`**: walk the adapter, device and queue chain, and return `path: 'cpu'` when `navigator.gpu` is missing.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 39-webgpu-hello-compute
@@ -91,7 +91,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 27 (web workers) — the CPU alternative for heavy compute
-- Chapter 05 (long tasks and yield) — when chunking is enough
-- Chapter 38 (canvas virtual grid) — drawing large grids without one node per cell
-- Chapter 20 (web vitals) — judging whether compute changes the metrics users feel
+- Chapter 27 (web workers): the CPU alternative for heavy compute
+- Chapter 05 (long tasks and yield): when chunking is enough
+- Chapter 38 (canvas virtual grid): drawing large grids without one node per cell
+- Chapter 20 (web vitals): judging whether compute changes the metrics users feel

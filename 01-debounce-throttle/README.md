@@ -20,8 +20,8 @@ Both take an injectable `clock` so demos and tests are deterministic.
 
 ## The code
 
-- [`debounce`](debounce-throttle.ts) — stores last args, resets timer, `cancel` / `flush`
-- [`throttle`](debounce-throttle.ts) — tracks `lastInvokeAt`, optional leading/trailing edges
+- [`debounce`](debounce-throttle.ts): stores last args, resets timer, `cancel` / `flush`
+- [`throttle`](debounce-throttle.ts): tracks `lastInvokeAt`, optional leading/trailing edges
 
 ## Run it
 
@@ -64,11 +64,11 @@ RESULT: raw 200 calls; debounce 300 ms → 1; throttle 100 ms → 21.
 
 ## How it's done in production
 
-- Lodash [`debounce` / `throttle`](https://lodash.com/docs/) — same leading/trailing ideas
+- Lodash [`debounce` / `throttle`](https://lodash.com/docs/): same leading/trailing ideas
 - MDN [Retrieving and buffering](https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event) patterns for `input`
-- Chrome teams often throttle scroll handlers to rAF; search boxes debounce 150–300 ms
-- MDN [`scroll` event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event) — fires faster than frames, the classic throttle target
-- MDN [`setTimeout`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout) — the timer both helpers are built on, and why it needs a clock you can fake
+- Chrome teams often throttle scroll handlers to rAF; search boxes debounce 150-300 ms
+- MDN [`scroll` event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event): fires faster than frames, the classic throttle target
+- MDN [`setTimeout`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout): the timer both helpers are built on, and why it needs a clock you can fake
 
 ## Interview angle
 
@@ -76,7 +76,7 @@ RESULT: raw 200 calls; debounce 300 ms → 1; throttle 100 ms → 21.
 2. How do you test debounce with a fake clock? *Hint:* Inject a Clock, call the debounced function, advance the fake clock past waitMs and assert exactly one call with the last arguments. *Follow-up:* How do you prove no call fires before waitMs has elapsed?
 3. Why is debouncing a Pay button dangerous? *Hint:* Debounce delays and collapses clicks, so a payment can feel dead or lose a click; payments need an immediate, idempotent submit. *Follow-up:* How do you prevent a double charge without relying on debounce?
 4. What does trailing-edge throttle buy you? *Hint:* It guarantees the last value in a burst is delivered, so the UI ends in the correct final state. *Follow-up:* What bug appears if you throttle with trailing switched off?
-5. Where should debounce live — component or API client? *Hint:* Debounce user intent in the input component and keep the API client free of timing, so other callers are not silently delayed. *Follow-up:* Where would you put it for a search hook shared by three screens?
+5. Where should debounce live: in the component or in the API client? *Hint:* Debounce user intent in the input component and keep the API client free of timing, so other callers are not silently delayed. *Follow-up:* Where would you put it for a search hook shared by three screens?
 6. How do you cancel a pending debounced call on navigation? *Hint:* Expose cancel() and call it from the teardown path so a timer cannot fire against an unmounted view. *Follow-up:* What leaks if you forget to cancel on a route change?
 7. When does adding `maxWait` to a debounce actually matter? *Hint:* Plain debounce can starve forever during continuous input; maxWait forces a call at least every N milliseconds. *Follow-up:* Name a UI where starvation hurts, such as autosave while typing.
 8. How does debounce compose with AbortController for typeahead? *Hint:* Debounce limits how often requests start, while abort cancels the previous in-flight one so only the latest response can paint. *Follow-up:* If you could keep only one of the two, which fixes stale results?
@@ -90,8 +90,8 @@ RESULT: raw 200 calls; debounce 300 ms → 1; throttle 100 ms → 21.
 
 ## Challenges
 
-1. **`debounce` with `maxWait`** — pass `{ maxWait }` as the fourth argument so a call fires at least every `maxWait` ms even if events never pause.
-2. **`debounce` with `immediate`** — pass `{ immediate: true }` to fire on the first call, then require a quiet period before the next.
+1. **`debounce` with `maxWait`**: pass `{ maxWait }` as the fourth argument so a call fires at least every `maxWait` ms even if events never pause.
+2. **`debounce` with `immediate`**: pass `{ immediate: true }` to fire on the first call, then require a quiet period before the next.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 01-debounce-throttle

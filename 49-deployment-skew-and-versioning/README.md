@@ -54,12 +54,12 @@ Keeping old assets is cheap with content-hashed file names and long cache lifeti
 
 ## How it's done in production
 
-- Vercel, [Skew protection](https://vercel.com/docs/skew-protection) — routing each client to the deployment it was loaded from
-- Cloudflare Workers, [Versions and deployments](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/) — several versions live at once and gradual deployments between them
-- Chrome for Developers, [Handling service worker updates](https://developer.chrome.com/docs/workbox/handling-service-worker-updates) — telling the page a new version is waiting and reloading at the right time
-- MDN [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) — immutable, long-lived caching for content-hashed assets
-- Protocol Buffers, [Updating a message type](https://protobuf.dev/programming-guides/proto3/#updating) — rules for changing a schema without breaking older readers
-- Martin Fowler, [Parallel change](https://martinfowler.com/bliki/ParallelChange.html) — expand, migrate and contract for breaking interface changes
+- Vercel, [Skew protection](https://vercel.com/docs/skew-protection): routing each client to the deployment it was loaded from
+- Cloudflare Workers, [Versions and deployments](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/): several versions live at once and gradual deployments between them
+- Chrome for Developers, [Handling service worker updates](https://developer.chrome.com/docs/workbox/handling-service-worker-updates): telling the page a new version is waiting and reloading at the right time
+- MDN [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control): immutable, long-lived caching for content-hashed assets
+- Protocol Buffers, [Updating a message type](https://protobuf.dev/programming-guides/proto3/#updating): rules for changing a schema without breaking older readers
+- Martin Fowler, [Parallel change](https://martinfowler.com/bliki/ParallelChange.html): expand, migrate and contract for breaking interface changes
 
 ## Interview angle
 
@@ -83,8 +83,8 @@ Keeping old assets is cheap with content-hashed file names and long cache lifeti
 
 ## Challenges
 
-1. **`createVersionPoller`** — poll a version endpoint on a `Clock`, report `updateAvailable()`, and from `onNavigate()` return `"reload"` only when an update is waiting and no form is dirty; `stop()` ends polling.
-2. **`breakingChanges`** — compare an old and new request and response schema and list what breaks old clients: a new required request field, a removed response field, and a changed type, sorted.
+1. **`createVersionPoller`**: poll a version endpoint on a `Clock`, report `updateAvailable()`, and from `onNavigate()` return `"reload"` only when an update is waiting and no form is dirty; `stop()` ends polling.
+2. **`breakingChanges`**: compare an old and new request and response schema and list what breaks old clients: a new required request field, a removed response field, and a changed type, sorted.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 49-deployment-skew-and-versioning
@@ -94,8 +94,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers) — immutable caching for hashed assets
-- Chapter 17 (code splitting) — the lazy chunks an old tab asks for
-- Chapter 32 (service worker cache) — versions pinned by a service worker
-- Chapter 50 (feature flags and rollouts) — separating deploy from release
-- Google SRE workbook, [Canarying releases](https://sre.google/workbook/canarying-releases/) — exposing a new version to a small share first
+- Chapter 06 (HTTP cache headers): immutable caching for hashed assets
+- Chapter 17 (code splitting): the lazy chunks an old tab asks for
+- Chapter 32 (service worker cache): versions pinned by a service worker
+- Chapter 50 (feature flags and rollouts): separating deploy from release
+- Google SRE workbook, [Canarying releases](https://sre.google/workbook/canarying-releases/): exposing a new version to a small share first

@@ -22,10 +22,10 @@ A support agent can search orders, show a chart, fill in a form, change a delive
 
 ## The code
 
-- [`TOOLS`, `session`, `deltas`, `runEvents`](tool-calls-and-human-in-the-loop.ts) — tools by location and risk, a day of calls, and the AG-UI events for each run
-- [`closeJsonLite`, `eagerAction`, `argDeltas`](tool-calls-and-human-in-the-loop.ts) — previewing streamed arguments, and what acting on the preview does
-- [`outcomeOf`, `pendingFromStream`, `roundTrip`](tool-calls-and-human-in-the-loop.ts) — the frontend tool round trip and the clients that get it wrong
-- [`POLICIES`, `catchChance`, `approvals`](tool-calls-and-human-in-the-loop.ts) — approval policies under an illustrative attention model
+- [`TOOLS`, `session`, `deltas`, `runEvents`](tool-calls-and-human-in-the-loop.ts): tools by location and risk, a day of calls, and the AG-UI events for each run
+- [`closeJsonLite`, `eagerAction`, `argDeltas`](tool-calls-and-human-in-the-loop.ts): previewing streamed arguments, and what acting on the preview does
+- [`outcomeOf`, `pendingFromStream`, `roundTrip`](tool-calls-and-human-in-the-loop.ts): the frontend tool round trip and the clients that get it wrong
+- [`POLICIES`, `catchChance`, `approvals`](tool-calls-and-human-in-the-loop.ts): approval policies under an illustrative attention model
 
 ## Run it
 
@@ -74,11 +74,11 @@ Waiting for `TOOL_CALL_END` delays execution by the time the arguments take to s
 
 ## How it's done in production
 
-- [AG-UI 1.0: tool calls](https://docs.ag-ui.com/spec/1.0/events/tool-calls) — streamed arguments, not acting before `TOOL_CALL_END`, result content, and the frontend tool round trip with `pendingToolCallIds`
-- [AG-UI 1.0: interrupts and resume](https://docs.ag-ui.com/spec/1.0/basic/patterns/interrupt-resume) and [AG-UI: tools](https://docs.ag-ui.com/concepts/tools) — approval as an interrupt, resume coverage, expiry, and advertising frontend tools in the run input
-- [OWASP Top 10 for LLM applications: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — limit what tools can do, and require a person to approve high-impact actions
-- [Nielsen Norman Group: confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/) — why overused confirmations become automatic, and why they must say exactly what will happen
-- [RFC 8259: JSON](https://www.rfc-editor.org/rfc/rfc8259) — the grammar a partial parser must accept a prefix of
+- [AG-UI 1.0: tool calls](https://docs.ag-ui.com/spec/1.0/events/tool-calls): streamed arguments, not acting before `TOOL_CALL_END`, result content, and the frontend tool round trip with `pendingToolCallIds`
+- [AG-UI 1.0: interrupts and resume](https://docs.ag-ui.com/spec/1.0/basic/patterns/interrupt-resume) and [AG-UI: tools](https://docs.ag-ui.com/concepts/tools): approval as an interrupt, resume coverage, expiry, and advertising frontend tools in the run input
+- [OWASP Top 10 for LLM applications: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): limit what tools can do, and require a person to approve high-impact actions
+- [Nielsen Norman Group: confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/): why overused confirmations become automatic, and why they must say exactly what will happen
+- [RFC 8259: JSON](https://www.rfc-editor.org/rfc/rfc8259): the grammar a partial parser must accept a prefix of
 
 ## Interview angle
 
@@ -101,8 +101,8 @@ Waiting for `TOOL_CALL_END` delays execution by the time the arguments take to s
 
 ## Challenges
 
-1. **`parsePartialJson`** — parse any prefix of a JSON document for preview: keep every complete value, keep the valid part of a number cut mid-token, drop a cut literal or a key without a value, handle escapes cut mid-sequence, agree with `JSON.parse` on complete documents, and throw on text that cannot start any JSON document.
-2. **`checkResume`** — check a resume list against the interrupts it answers: every interrupt covered by exactly one entry, status `resolved` or `cancelled`, no `null` payload, no `resolved` answer to an interrupt whose `expiresAt` has passed, and only a warning for an entry naming an unknown interrupt.
+1. **`parsePartialJson`**: parse any prefix of a JSON document for preview: keep every complete value, keep the valid part of a number cut mid-token, drop a cut literal or a key without a value, handle escapes cut mid-sequence, agree with `JSON.parse` on complete documents, and throw on text that cannot start any JSON document.
+2. **`checkResume`**: check a resume list against the interrupts it answers: every interrupt covered by exactly one entry, status `resolved` or `cancelled`, no `null` payload, no `resolved` answer to an interrupt whose `expiresAt` has passed, and only a warning for an entry naming an unknown interrupt.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 89-tool-calls-and-human-in-the-loop
@@ -112,7 +112,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 88 (the AG-UI event protocol) — the events and outcomes this chapter relies on
-- Chapter 44 (state machines and statecharts) — modelling a tool call from streaming to approved, executed or declined
-- Chapter 53 (client resilience patterns) — retries, timeouts and idempotency for tools that fail
-- Chapter 92 (agent UI security and evals) — when the arguments come from untrusted content
+- Chapter 88 (the AG-UI event protocol): the events and outcomes this chapter relies on
+- Chapter 44 (state machines and statecharts): modelling a tool call from streaming to approved, executed or declined
+- Chapter 53 (client resilience patterns): retries, timeouts and idempotency for tools that fail
+- Chapter 92 (agent UI security and evals): when the arguments come from untrusted content

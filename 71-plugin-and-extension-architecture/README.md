@@ -16,9 +16,9 @@ A document editor opens itself to third-party plugins, and the first version pas
 
 ## The code
 
-- [`createHost`, `capabilityFacade`, `CAPABILITIES`, `PRIVILEGED`](plugin-and-extension-architecture.ts) — the host API and per-plugin facades
-- [`makePlugins`, `attempts`, `runPlugins`](plugin-and-extension-architecture.ts) — grants, compromised plugins and what gets through
-- [`simulateEvents`](plugin-and-extension-architecture.ts) — long tasks with and without per-plugin attribution
+- [`createHost`, `capabilityFacade`, `CAPABILITIES`, `PRIVILEGED`](plugin-and-extension-architecture.ts): the host API and per-plugin facades
+- [`makePlugins`, `attempts`, `runPlugins`](plugin-and-extension-architecture.ts): grants, compromised plugins and what gets through
+- [`simulateEvents`](plugin-and-extension-architecture.ts): long tasks with and without per-plugin attribution
 
 ## Run it
 
@@ -54,12 +54,12 @@ A capability facade is the cheapest boundary and it stops honest plugins from ov
 
 ## How it's done in production
 
-- [VS Code: extension manifest](https://code.visualstudio.com/api/references/extension-manifest) and [extension host](https://code.visualstudio.com/api/advanced-topics/extension-host) — activation events, `engines.vscode` ranges and extensions running out of the UI process
-- [Figma: how plugins run](https://www.figma.com/plugin-docs/how-plugins-run/) — a main-thread sandbox with a restricted API plus an iframe for UI and network
-- [Chrome extensions: permissions list](https://developer.chrome.com/docs/extensions/reference/permissions-list) — capabilities declared in a manifest and shown to the user
-- [SES (Hardened JavaScript)](https://github.com/endojs/endo/tree/master/packages/ses) and the [ShadowRealm proposal](https://github.com/tc39/proposal-shadowrealm) — isolating untrusted code inside one page
-- [MDN: `PerformanceLongAnimationFrameTiming`](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongAnimationFrameTiming) — script attribution for slow frames, the browser's own answer to "which code blocked?"
-- [Wikipedia: capability-based security](https://en.wikipedia.org/wiki/Capability-based_security) — unforgeable references as authority, the model behind the first challenge
+- [VS Code: extension manifest](https://code.visualstudio.com/api/references/extension-manifest) and [extension host](https://code.visualstudio.com/api/advanced-topics/extension-host): activation events, `engines.vscode` ranges and extensions running out of the UI process
+- [Figma: how plugins run](https://www.figma.com/plugin-docs/how-plugins-run/): a main-thread sandbox with a restricted API plus an iframe for UI and network
+- [Chrome extensions: permissions list](https://developer.chrome.com/docs/extensions/reference/permissions-list): capabilities declared in a manifest and shown to the user
+- [SES (Hardened JavaScript)](https://github.com/endojs/endo/tree/master/packages/ses) and the [ShadowRealm proposal](https://github.com/tc39/proposal-shadowrealm): isolating untrusted code inside one page
+- [MDN: `PerformanceLongAnimationFrameTiming`](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongAnimationFrameTiming): script attribution for slow frames, the browser's own answer to "which code blocked?"
+- [Wikipedia: capability-based security](https://en.wikipedia.org/wiki/Capability-based_security): unforgeable references as authority, the model behind the first challenge
 
 ## Interview angle
 
@@ -82,8 +82,8 @@ A capability facade is the cheapest boundary and it stops honest plugins from ov
 
 ## Challenges
 
-1. **`createAuthority`** — capability tokens: `mint` returns an opaque token that a copy or JSON round trip cannot forge, `attenuate` derives a token with a subset of the capabilities, and `revoke` disables a token and every token derived from it.
-2. **`createExtensionHost`** — a versioned extension contract: given the contract versions the host supports and the methods each provides, bind a plugin to the newest contract its caret range accepts and report methods it uses that the contract lacks.
+1. **`createAuthority`**: capability tokens: `mint` returns an opaque token that a copy or JSON round trip cannot forge, `attenuate` derives a token with a subset of the capabilities, and `revoke` disables a token and every token derived from it.
+2. **`createExtensionHost`**: a versioned extension contract: given the contract versions the host supports and the methods each provides, bind a plugin to the newest contract its caret range accepts and report methods it uses that the contract lacks.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 71-plugin-and-extension-architecture
@@ -93,8 +93,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 05 (long tasks and yield) — why splitting work into tasks keeps input responsive
-- Chapter 36 (iframe isolation) — the realm boundary untrusted plugins need
-- Chapter 53 (client resilience patterns) — containing failures per dependency, applied to plugins
-- Chapter 68 (component API design) — versioning a public API that other people build on
-- [VS Code: extension host](https://code.visualstudio.com/api/advanced-topics/extension-host) — a large plugin system that runs extensions out of the UI process
+- Chapter 05 (long tasks and yield): why splitting work into tasks keeps input responsive
+- Chapter 36 (iframe isolation): the realm boundary untrusted plugins need
+- Chapter 53 (client resilience patterns): containing failures per dependency, applied to plugins
+- Chapter 68 (component API design): versioning a public API that other people build on
+- [VS Code: extension host](https://code.visualstudio.com/api/advanced-topics/extension-host): a large plugin system that runs extensions out of the UI process

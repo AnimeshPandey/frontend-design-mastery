@@ -60,13 +60,13 @@ Top-down rendering is the simplest model to reason about: state is plain data an
 
 ## How it's done in production
 
-- TC39 [Signals proposal](https://github.com/tc39/proposal-signals) — the shared model of `State`, `Computed` and a watcher that several frameworks are converging on
-- Angular [Signals guide](https://angular.dev/guide/signals) — `signal`, `computed` and `effect`, with lazy, memoized computeds
-- Vue [Reactivity in depth](https://vuejs.org/guide/extras/reactivity-in-depth.html) — dependency tracking through proxies, and why it re-tracks on every run
-- Preact [Signals](https://preactjs.com/guide/v10/signals/) — signals that update text nodes without re-rendering the component
-- React [Render and commit](https://react.dev/learn/render-and-commit) and [`memo`](https://react.dev/reference/react/memo) — the top-down model and its opt-out
-- AngularJS [Scopes](https://docs.angularjs.org/guide/scope) — the `$digest` loop, watchers and the 10-iteration limit
-- [Reactively](https://github.com/milomg/reactively) — a small push-dirty, pull-value implementation with benchmarks of the coloring algorithm
+- TC39 [Signals proposal](https://github.com/tc39/proposal-signals): the shared model of `State`, `Computed` and a watcher that several frameworks are converging on
+- Angular [Signals guide](https://angular.dev/guide/signals): `signal`, `computed` and `effect`, with lazy, memoized computeds
+- Vue [Reactivity in depth](https://vuejs.org/guide/extras/reactivity-in-depth.html): dependency tracking through proxies, and why it re-tracks on every run
+- Preact [Signals](https://preactjs.com/guide/v10/signals/): signals that update text nodes without re-rendering the component
+- React [Render and commit](https://react.dev/learn/render-and-commit) and [`memo`](https://react.dev/reference/react/memo): the top-down model and its opt-out
+- AngularJS [Scopes](https://docs.angularjs.org/guide/scope): the `$digest` loop, watchers and the 10-iteration limit
+- [Reactively](https://github.com/milomg/reactively): a small push-dirty, pull-value implementation with benchmarks of the coloring algorithm
 
 ## Interview angle
 
@@ -90,8 +90,8 @@ Top-down rendering is the simplest model to reason about: state is plain data an
 
 ## Challenges
 
-1. **`createBatchingGraph`** — a signal graph with `batch(fn)`: two writes inside a batch run each effect once, and nested batches flush only when the outermost one exits.
-2. **`createScopedGraph`** — a signal graph with `scope(fn)` that returns `dispose`; disposing stops every effect created inside and removes their subscriptions, so `subscribers(signal)` returns 0.
+1. **`createBatchingGraph`**: a signal graph with `batch(fn)`: two writes inside a batch run each effect once, and nested batches flush only when the outermost one exits.
+2. **`createScopedGraph`**: a signal graph with `scope(fn)` that returns `dispose`; disposing stops every effect created inside and removes their subscriptions, so `subscribers(signal)` returns 0.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 43-reactivity-models
@@ -101,8 +101,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 29 (React reconciliation model) — what a top-down render actually compares
-- Chapter 31 (React concurrent model) — splitting top-down work so it can be interrupted
-- Chapter 09 (normalized cache) — one entity in one place, so a change has one source to notify
-- Chapter 02 (event loop) — where an effect flush runs relative to rendering
-- Ryan Carniato, [A hands-on introduction to fine-grained reactivity](https://dev.to/ryansolid/a-hands-on-introduction-to-fine-grained-reactivity-3ndf) — building signals from scratch
+- Chapter 29 (React reconciliation model): what a top-down render actually compares
+- Chapter 31 (React concurrent model): splitting top-down work so it can be interrupted
+- Chapter 09 (normalized cache): one entity in one place, so a change has one source to notify
+- Chapter 02 (event loop): where an effect flush runs relative to rendering
+- Ryan Carniato, [A hands-on introduction to fine-grained reactivity](https://dev.to/ryansolid/a-hands-on-introduction-to-fine-grained-reactivity-3ndf): building signals from scratch

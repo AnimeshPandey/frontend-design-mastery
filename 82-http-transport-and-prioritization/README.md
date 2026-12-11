@@ -18,9 +18,9 @@ With 2% packet loss, a lost TCP packet holds back every byte behind it on the co
 
 ## The code
 
-- [`page`](http-transport-and-prioritization.ts) — the page's resources with urgency, incremental flag and discovery order
-- [`share`](http-transport-and-prioritization.ts) — one millisecond of bandwidth, by priority or equally
-- [`load`](http-transport-and-prioritization.ts) — connections, setup, multiplexing, packet loss and head-of-line blocking
+- [`page`](http-transport-and-prioritization.ts): the page's resources with urgency, incremental flag and discovery order
+- [`share`](http-transport-and-prioritization.ts): one millisecond of bandwidth, by priority or equally
+- [`load`](http-transport-and-prioritization.ts): connections, setup, multiplexing, packet loss and head-of-line blocking
 
 ## Run it
 
@@ -59,12 +59,12 @@ Multiplexing removes HTTP/1.1's six-request limit and its per-request round trip
 
 ## How it's done in production
 
-- [RFC 9218: extensible prioritization](https://www.rfc-editor.org/rfc/rfc9218) — urgency, incremental and the `Priority` header
-- [web.dev: Fetch Priority](https://web.dev/articles/fetch-priority) — `fetchpriority` on images, scripts and fetches
-- [RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113), [RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114) and [RFC 9000: QUIC](https://www.rfc-editor.org/rfc/rfc9000) — the protocols themselves
-- [Cloudflare: the road to QUIC](https://blog.cloudflare.com/the-road-to-quic/) — head-of-line blocking and why QUIC runs over UDP
-- [MDN: connection management in HTTP/1.x](https://developer.mozilla.org/en-US/docs/Web/HTTP/Connection_management_in_HTTP_1.x) and [web.dev: HTTP/2](https://web.dev/articles/performance-http2) — what multiplexing replaced
-- [Chrome: removing HTTP/2 push](https://developer.chrome.com/blog/removing-push), [MDN: 103 Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103) and [MDN: `preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect) — starting work before the HTML says what it needs
+- [RFC 9218: extensible prioritization](https://www.rfc-editor.org/rfc/rfc9218): urgency, incremental and the `Priority` header
+- [web.dev: Fetch Priority](https://web.dev/articles/fetch-priority): `fetchpriority` on images, scripts and fetches
+- [RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113), [RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114) and [RFC 9000: QUIC](https://www.rfc-editor.org/rfc/rfc9000): the protocols themselves
+- [Cloudflare: the road to QUIC](https://blog.cloudflare.com/the-road-to-quic/): head-of-line blocking and why QUIC runs over UDP
+- [MDN: connection management in HTTP/1.x](https://developer.mozilla.org/en-US/docs/Web/HTTP/Connection_management_in_HTTP_1.x) and [web.dev: HTTP/2](https://web.dev/articles/performance-http2): what multiplexing replaced
+- [Chrome: removing HTTP/2 push](https://developer.chrome.com/blog/removing-push), [MDN: 103 Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103) and [MDN: `preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect): starting work before the HTML says what it needs
 
 ## Interview angle
 
@@ -87,8 +87,8 @@ Multiplexing removes HTTP/1.1's six-request limit and its per-request round trip
 
 ## Challenges
 
-1. **`parsePriority`** — parse the RFC 9218 `Priority` header: urgency 0 to 7 with default 3, incremental with default false, last value wins, parameters and unknown keys ignored, invalid values ignored.
-2. **`allocate`** — share one round of bandwidth: lower urgency first, sequential streams in order, incremental streams split what is left equally, with any share a stream cannot use passed on to the others.
+1. **`parsePriority`**: parse the RFC 9218 `Priority` header: urgency 0 to 7 with default 3, incremental with default false, last value wins, parameters and unknown keys ignored, invalid values ignored.
+2. **`allocate`**: share one round of bandwidth: lower urgency first, sequential streams in order, incremental streams split what is left equally, with any share a stream cannot use passed on to the others.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 82-http-transport-and-prioritization
@@ -98,7 +98,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 03 (critical rendering path) — which resources block the first render
-- Chapter 06 (HTTP cache headers) — the requests that never reach the network
-- Chapter 07 (request waterfalls) — discovery chains that priorities cannot fix
-- Chapter 81 (CDN and edge architecture) — the edge that schedules these responses
+- Chapter 03 (critical rendering path): which resources block the first render
+- Chapter 06 (HTTP cache headers): the requests that never reach the network
+- Chapter 07 (request waterfalls): discovery chains that priorities cannot fix
+- Chapter 81 (CDN and edge architecture): the edge that schedules these responses

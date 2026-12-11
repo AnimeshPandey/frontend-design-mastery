@@ -12,14 +12,14 @@ A feed sentinel fires `IntersectionObserver` callbacks as fast as the user fling
 
 ![Diagram](../assets/12-infinite-scroll.svg)
 
-- **Cursor** — each page returns `nextCursor` (or `null` when done).
-- **Loading lock** — while a fetch is in flight, extra `loadMore` calls return immediately.
-- **pageKey set** — refuse to append a key you have already seen.
-- **done** — terminal cursor stops the loop.
+- **Cursor**: each page returns `nextCursor` (or `null` when done).
+- **Loading lock**: while a fetch is in flight, extra `loadMore` calls return immediately.
+- **pageKey set**: refuse to append a key you have already seen.
+- **done**: terminal cursor stops the loop.
 
 ## The code
 
-- [`createInfiniteScroll`](infinite-scroll.ts) — `InfiniteScrollModel` with cursor, lock, pageKeys
+- [`createInfiniteScroll`](infinite-scroll.ts): `InfiniteScrollModel` with cursor, lock, pageKeys
 
 ## Run it
 
@@ -67,15 +67,15 @@ Infinite scroll trades navigability for flow: there are no stable page numbers, 
 - [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
 - Cursor pagination on most social feed APIs
 - Prefetch next page when the sentinel is within `rootMargin`
-- MDN [`rootMargin`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin) — how far before the sentinel the callback fires
-- Google Search Central [Pagination and incremental page loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading) — what crawlers can and cannot see
-- Slack Engineering [Evolving API pagination](https://slack.engineering/evolving-api-pagination-at-slack/) — why Slack moved from offsets to cursors
+- MDN [`rootMargin`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin): how far before the sentinel the callback fires
+- Google Search Central [Pagination and incremental page loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading): what crawlers can and cannot see
+- Slack Engineering [Evolving API pagination](https://slack.engineering/evolving-api-pagination-at-slack/): why Slack moved from offsets to cursors
 
 ## Interview angle
 
 1. Offset vs cursor pagination for an infinite feed? *Hint:* Cursors anchor to a position, so inserts and deletes do not shift pages the way offsets do, avoiding duplicates and gaps. *Follow-up:* Deletes mid-list.
 2. Prevent duplicate page loads under rapid scroll. *Hint:* A loading lock returns immediately while a fetch is in flight, and a pageKey set refuses a key that was already appended. *Follow-up:* Where does the lock live when two components share the feed?
-3. Bidirectional chat history scroll — design. *Hint:* Keep cursors for both directions, prepend while preserving the scroll offset, and cap loaded pages to bound memory. *Follow-up:* How do you stop the viewport jumping when older messages prepend?
+3. How would you design chat history that scrolls in both directions? *Hint:* Keep cursors for both directions, prepend while preserving the scroll offset, and cap loaded pages to bound memory. *Follow-up:* How do you stop the viewport jumping when older messages prepend?
 4. Restore scroll position when returning to a feed? *Hint:* Persist the cursor list and scroll offset in the router or a cache, then rehydrate the same pages before restoring position. *Follow-up:* What if the feed changed while the user was away?
 5. How do you tune IntersectionObserver rootMargin for a feed? *Hint:* A positive bottom margin fires the sentinel before the user arrives, hiding latency; larger margins prefetch more but waste data. *Follow-up:* How would you pick the margin from measured fetch latency?
 6. Error retry UX without dup pages. *Hint:* Keep the failed cursor, show an inline retry and reuse the same page key, so a successful retry appends exactly once. *Follow-up:* Should failures retry automatically with backoff?
@@ -91,8 +91,8 @@ Infinite scroll trades navigability for flow: there are no stable page numbers, 
 
 ## Challenges
 
-1. **`createBidirectionalScroll`** — up + down cursors without dup keys.
-2. **`createWindowedScroll`** — evict pages outside `maxPages`.
+1. **`createBidirectionalScroll`**: up + down cursors without dup keys.
+2. **`createWindowedScroll`**: evict pages outside `maxPages`.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/12-infinite-scroll).
 

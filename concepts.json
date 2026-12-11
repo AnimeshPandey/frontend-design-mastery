@@ -1609,7 +1609,7 @@
     "also": [
       "30"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "vdom diff"
     ]
@@ -1620,7 +1620,7 @@
     "also": [
       "30"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "render",
       "commit"
@@ -1632,7 +1632,7 @@
     "also": [
       "30"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "pure",
       "render"
@@ -1644,7 +1644,7 @@
     "also": [
       "30"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "bailout"
     ]
@@ -1655,7 +1655,7 @@
     "also": [
       "19"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "keys",
       "list",
@@ -1668,7 +1668,7 @@
     "also": [
       "19"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "effect",
       "deps",
@@ -1681,7 +1681,7 @@
     "also": [
       "19"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "strict mode",
       "double invoke"
@@ -1694,7 +1694,7 @@
       "07",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "lanes",
       "priority"
@@ -1707,7 +1707,7 @@
       "07",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "tearing"
     ]
@@ -1719,7 +1719,7 @@
       "07",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "transitions",
       "urgent",
@@ -1733,7 +1733,7 @@
       "07",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "suspense",
       "boundary"
@@ -1745,7 +1745,7 @@
     "also": [
       "06"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "service",
       "worker",
@@ -1758,7 +1758,7 @@
     "also": [
       "06"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "precach",
       "runtime caching"
@@ -1770,7 +1770,7 @@
     "also": [
       "06"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "cache",
       "strategies"
@@ -1782,7 +1782,7 @@
     "also": [
       "06"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "update",
       "ux"
@@ -1795,7 +1795,7 @@
       "10",
       "28"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "outbox",
       "queue"
@@ -1808,7 +1808,7 @@
       "10",
       "28"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "idempotent",
       "mutations"
@@ -1821,7 +1821,7 @@
       "10",
       "28"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "conflict",
       "ui"
@@ -1834,7 +1834,7 @@
       "10",
       "28"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "background",
       "sync"
@@ -1846,7 +1846,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "icu",
       "messages"
@@ -1858,7 +1858,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "plurals"
     ]
@@ -1869,7 +1869,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "select"
     ]
@@ -1880,7 +1880,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "interpolation",
       "safety"
@@ -1892,7 +1892,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "locale",
       "negotiation"
@@ -1904,7 +1904,7 @@
     "also": [
       "18"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "dir=rtl"
     ]
@@ -1915,7 +1915,7 @@
     "also": [
       "18"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "logical",
       "css",
@@ -1928,7 +1928,7 @@
     "also": [
       "18"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "bidi",
       "text"
@@ -1940,7 +1940,7 @@
     "also": [
       "18"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "switching",
       "reflow"
@@ -1952,7 +1952,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "iframe",
       "sandbox"
@@ -1964,7 +1964,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "postmessage",
       "provenance"
@@ -1976,7 +1976,7 @@
     "also": [
       "22"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "isolation",
       "cost"
@@ -1989,7 +1989,7 @@
       "17",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "shared dep"
     ]
@@ -2001,7 +2001,7 @@
       "17",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "compatible versions"
     ]
@@ -2013,7 +2013,7 @@
       "17",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "failure",
       "isolation"
@@ -2026,7 +2026,7 @@
       "17",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "deploy",
       "independence"
@@ -2038,7 +2038,7 @@
     "also": [
       "11"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "canvas",
       "dom",
@@ -2051,7 +2051,7 @@
     "also": [
       "11"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "dirty rectangles"
     ]
@@ -2062,7 +2062,7 @@
     "also": [
       "11"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "hit",
       "testing"
@@ -2074,7 +2074,7 @@
     "also": [
       "11"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "a11y",
       "mirror",
@@ -2087,7 +2087,7 @@
     "also": [
       "27"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "gpu",
       "adapter",
@@ -2100,7 +2100,7 @@
     "also": [
       "27"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "buffer",
       "upload",
@@ -2113,7 +2113,7 @@
     "also": [
       "27"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "fallback",
       "path"
@@ -2125,7 +2125,7 @@
     "also": [
       "04"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "tokens as data"
     ]
@@ -2136,7 +2136,7 @@
     "also": [
       "04"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "css",
       "variables",
@@ -2150,7 +2150,7 @@
     "also": [
       "04"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "cascade",
       "cost"
@@ -2163,7 +2163,7 @@
       "03",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "theme",
       "flash"
@@ -2176,7 +2176,7 @@
       "03",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "prefers-color-scheme"
     ]
@@ -2188,7 +2188,7 @@
       "03",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "html",
       "class"
@@ -2201,7 +2201,7 @@
       "03",
       "26"
     ],
-    "category": "Packs (chs 29–41)",
+    "category": "Packs (chs 29-41)",
     "terms": [
       "paint",
       "containment"

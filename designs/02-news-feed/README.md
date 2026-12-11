@@ -4,7 +4,7 @@
 
 ## The problem
 
-You need a runnable mini-system that cites chapter demos by number — not a framework app.
+You need a small runnable system that cites chapter demos by number. It is plain TypeScript, with no framework.
 
 ## How it is composed
 
@@ -37,4 +37,4 @@ Headless deterministic models beat pixel UI for interview prep. Interactive HTML
 
 ## Challenges
 
-None on `main` — implement product variants in your own branch after the paired mock.
+None on `main`. Implement product variants in your own branch after the paired mock.

@@ -22,11 +22,11 @@ A chat panel streams a model's answer as Server-Sent Events, one small event per
 
 ## The code
 
-- [`answer`, `tokenize`, `schedule`, `onTheWire`](streaming-llm-output.ts) — a markdown answer, subword-like tokens, and SSE frames cut at arbitrary network reads
-- [`naiveParse`, `createSseParser`](streaming-llm-output.ts) — splitting reads on blank lines against a line-buffered SSE parser
-- [`blocks`, `rawMarkersVisible`](streaming-llm-output.ts) — finished blocks and the open block, fence-aware, and unclosed markup at the tail
-- [`DEVICES`, `STRATEGIES`, `simulateRender`](streaming-llm-output.ts) — render per token, per frame, and per frame with incremental parsing
-- [`stopAt`](streaming-llm-output.ts) — what Stop costs with and without aborting the request
+- [`answer`, `tokenize`, `schedule`, `onTheWire`](streaming-llm-output.ts): a markdown answer, subword-like tokens, and SSE frames cut at arbitrary network reads
+- [`naiveParse`, `createSseParser`](streaming-llm-output.ts): splitting reads on blank lines against a line-buffered SSE parser
+- [`blocks`, `rawMarkersVisible`](streaming-llm-output.ts): finished blocks and the open block, fence-aware, and unclosed markup at the tail
+- [`DEVICES`, `STRATEGIES`, `simulateRender`](streaming-llm-output.ts): render per token, per frame, and per frame with incremental parsing
+- [`stopAt`](streaming-llm-output.ts): what Stop costs with and without aborting the request
 
 ## Run it
 
@@ -72,11 +72,11 @@ Rendering per frame adds up to one frame of latency to each token, which nobody 
 
 ## How it's done in production
 
-- [WHATWG HTML: server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) — the event stream grammar: line endings, `data`, `id`, `event`, `retry` and comments
-- [MDN: using readable streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams) and [MDN: TextDecoderStream](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream) — reading a `fetch` body incrementally, the way an SSE client over POST does
-- [Chrome for Developers: best practices to render streamed LLM responses](https://developer.chrome.com/docs/ai/render-llm-responses) — avoid re-parsing everything into `innerHTML`; use a streaming markdown parser and a sanitiser on the combined output
-- [MDN: AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) and [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) — stopping the request and batching renders per frame
-- [CommonMark: fenced code blocks](https://spec.commonmark.org/0.31.2/#fenced-code-blocks) and [AG-UI: HTTP and Server-Sent Events binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse) — why a blank line inside a fence does not end the block, and an agent protocol that pins one JSON event per `data:` field with LF line endings
+- [WHATWG HTML: server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html): the event stream grammar: line endings, `data`, `id`, `event`, `retry` and comments
+- [MDN: using readable streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams) and [MDN: TextDecoderStream](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream): reading a `fetch` body incrementally, the way an SSE client over POST does
+- [Chrome for Developers: best practices to render streamed LLM responses](https://developer.chrome.com/docs/ai/render-llm-responses): avoid re-parsing everything into `innerHTML`; use a streaming markdown parser and a sanitiser on the combined output
+- [MDN: AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) and [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame): stopping the request and batching renders per frame
+- [CommonMark: fenced code blocks](https://spec.commonmark.org/0.31.2/#fenced-code-blocks) and [AG-UI: HTTP and Server-Sent Events binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse): why a blank line inside a fence does not end the block, and an agent protocol that pins one JSON event per `data:` field with LF line endings
 
 ## Interview angle
 
@@ -99,8 +99,8 @@ Rendering per frame adds up to one frame of latency to each token, which nobody 
 
 ## Challenges
 
-1. **`parseSse`** — parse the full SSE grammar across network reads: CRLF, CR and LF line endings (including a CR at the end of one read), a leading byte order mark, comments, `event`, `id` (ignoring values containing NUL), numeric `retry`, multi-line `data`, a field with no colon, and discarding an event that never got its blank line.
-2. **`guardTail`** — split the text into what to show and what to hold back: the earliest unclosed `**`, backtick or link in the open block, and nothing when the open block is a fenced code block.
+1. **`parseSse`**: parse the full SSE grammar across network reads: CRLF, CR and LF line endings (including a CR at the end of one read), a leading byte order mark, comments, `event`, `id` (ignoring values containing NUL), numeric `retry`, multi-line `data`, a field with no colon, and discarding an event that never got its blank line.
+2. **`guardTail`**: split the text into what to show and what to hold back: the earliest unclosed `**`, backtick or link in the open block, and nothing when the open block is a fenced code block.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 87-streaming-llm-output
@@ -110,7 +110,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 28 (realtime transport) — reconnecting SSE and WebSockets, and why replay needs event ids
-- Chapter 05 (long tasks and yield) — keeping input responsive while work runs
-- Chapter 88 (the AG-UI event protocol) — the events an agent streams besides text
-- Chapter 22 (XSS-safe HTML) — sanitising what you render
+- Chapter 28 (realtime transport): reconnecting SSE and WebSockets, and why replay needs event ids
+- Chapter 05 (long tasks and yield): keeping input responsive while work runs
+- Chapter 88 (the AG-UI event protocol): the events an agent streams besides text
+- Chapter 22 (XSS-safe HTML): sanitising what you render

@@ -56,11 +56,11 @@ Retries raise success when failures are brief and independent, which is why the 
 
 ## How it's done in production
 
-- Marc Brooker (AWS Builders' Library), [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) — retry budgets and why retries amplify load
-- Google SRE book, [Handling overload](https://sre.google/sre-book/handling-overload/) and [Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/) — client-side throttling and retry limits
-- Martin Fowler, [Circuit breaker](https://martinfowler.com/bliki/CircuitBreaker.html) and Microsoft Azure Architecture Center, [Circuit breaker pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) — closed, open and half-open states
-- React, [Catching rendering errors with an error boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) — where boundaries go and what they catch
-- Dean and Barroso (Google Research), [The tail at scale](https://research.google/pubs/the-tail-at-scale/) — hedged requests for tail latency
+- Marc Brooker (AWS Builders' Library), [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/): retry budgets and why retries amplify load
+- Google SRE book, [Handling overload](https://sre.google/sre-book/handling-overload/) and [Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/): client-side throttling and retry limits
+- Martin Fowler, [Circuit breaker](https://martinfowler.com/bliki/CircuitBreaker.html) and Microsoft Azure Architecture Center, [Circuit breaker pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker): closed, open and half-open states
+- React, [Catching rendering errors with an error boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary): where boundaries go and what they catch
+- Dean and Barroso (Google Research), [The tail at scale](https://research.google/pubs/the-tail-at-scale/): hedged requests for tail latency
 
 ## Interview angle
 
@@ -84,8 +84,8 @@ Retries raise success when failures are brief and independent, which is why the 
 
 ## Challenges
 
-1. **`createCircuitBreaker`** — closed, open and half-open states on an injected clock: open after `failureThreshold` consecutive failures, reject while open, let exactly one probe through after `openMs`, close on its success and reopen on its failure.
-2. **`hedge`** — start an attempt, start a second one if the first has not answered after `hedgeAfterMs`, resolve with the first answer and abort the other attempt's `AbortSignal`.
+1. **`createCircuitBreaker`**: closed, open and half-open states on an injected clock: open after `failureThreshold` consecutive failures, reject while open, let exactly one probe through after `openMs`, close on its success and reopen on its failure.
+2. **`hedge`**: start an attempt, start a second one if the first has not answered after `hedgeAfterMs`, resolve with the first answer and abort the other attempt's `AbortSignal`.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 53-client-resilience-patterns
@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 07 (request waterfalls) — fewer calls means fewer things to retry
-- Chapter 08 (abort races and stale responses) — cancelling the loser of a hedged request
-- Chapter 28 (realtime transport) — reconnecting with backoff and jitter
-- Chapter 52 (frontend observability) — making sure fallbacks are still reported
+- Chapter 07 (request waterfalls): fewer calls means fewer things to retry
+- Chapter 08 (abort races and stale responses): cancelling the loser of a hedged request
+- Chapter 28 (realtime transport): reconnecting with backoff and jitter
+- Chapter 52 (frontend observability): making sure fallbacks are still reported

@@ -16,10 +16,10 @@ Each `Initiative` has a size in points and a value: the cost of delay it removes
 
 ## The code
 
-- [`wsjf`, `greedy`](tech-debt-and-roi.ts) — ranking by value per point and filling the capacity
-- [`optimum`](tech-debt-and-roi.ts) — the best combination that fits, by exhaustive search
-- [`weeklySaving`, `payback`](tech-debt-and-roi.ts) — what a build-time investment saves and when it pays back
-- [`randomItems`](tech-debt-and-roi.ts) — random initiatives for the property test
+- [`wsjf`, `greedy`](tech-debt-and-roi.ts): ranking by value per point and filling the capacity
+- [`optimum`](tech-debt-and-roi.ts): the best combination that fits, by exhaustive search
+- [`weeklySaving`, `payback`](tech-debt-and-roi.ts): what a build-time investment saves and when it pays back
+- [`randomItems`](tech-debt-and-roi.ts): random initiatives for the property test
 
 ## Run it
 
@@ -77,12 +77,12 @@ Putting debt and features on one scale, cost of delay, is what lets debt compete
 
 ## How it's done in production
 
-- [Black Swan Farming: cost of delay](https://blackswanfarming.com/cost-of-delay/) — pricing delay so debt and features compete on one scale
-- [Martin Fowler: technical debt](https://martinfowler.com/bliki/TechnicalDebt.html) and [the debt quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html) — what counts as debt and how it was taken on
-- [Martin Fowler: is high quality software worth the cost?](https://martinfowler.com/articles/is-quality-worth-cost.html) — why internal quality speeds teams up within weeks
-- [DORA](https://dora.dev/) — delivery metrics to measure before and after a platform investment
-- [Bazel: remote caching](https://bazel.build/remote/caching) — the kind of build investment priced here (chapter 65)
-- [Knapsack problem](https://en.wikipedia.org/wiki/Knapsack_problem), [payback period](https://en.wikipedia.org/wiki/Payback_period) and [net present value](https://en.wikipedia.org/wiki/Net_present_value) — the methods behind the selection and the payback
+- [Black Swan Farming: cost of delay](https://blackswanfarming.com/cost-of-delay/): pricing delay so debt and features compete on one scale
+- [Martin Fowler: technical debt](https://martinfowler.com/bliki/TechnicalDebt.html) and [the debt quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html): what counts as debt and how it was taken on
+- [Martin Fowler: is high quality software worth the cost?](https://martinfowler.com/articles/is-quality-worth-cost.html): why internal quality speeds teams up within weeks
+- [DORA](https://dora.dev/): delivery metrics to measure before and after a platform investment
+- [Bazel: remote caching](https://bazel.build/remote/caching): the kind of build investment priced here (chapter 65)
+- [Knapsack problem](https://en.wikipedia.org/wiki/Knapsack_problem), [payback period](https://en.wikipedia.org/wiki/Payback_period) and [net present value](https://en.wikipedia.org/wiki/Net_present_value): the methods behind the selection and the payback
 
 ## Interview angle
 
@@ -105,8 +105,8 @@ Putting debt and features on one scale, cost of delay, is what lets debt compete
 
 ## Challenges
 
-1. **`selectWithPrerequisites`** — the best set of initiatives within capacity where every chosen item's prerequisites are also chosen, including chains and mutual prerequisites.
-2. **`discountedPayback`** — payback with each week's net saving discounted at an annual rate, returning the payback week (or none within the horizon) and the net present value at the horizon.
+1. **`selectWithPrerequisites`**: the best set of initiatives within capacity where every chosen item's prerequisites are also chosen, including chains and mutual prerequisites.
+2. **`discountedPayback`**: payback with each week's net saving discounted at an annual rate, returning the payback week (or none within the horizon) and the net present value at the horizon.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 85-tech-debt-and-roi
@@ -116,7 +116,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 65 (monorepo and build caching) — where the build-time savings come from
-- Chapter 55 (performance regression and budgets) — metrics to agree before an investment
-- Chapter 67 (migration strategies) — refactor and migrate instead of rewrite
-- Chapter 84 (decision frameworks and ADRs) — recording why an investment was made
+- Chapter 65 (monorepo and build caching): where the build-time savings come from
+- Chapter 55 (performance regression and budgets): metrics to agree before an investment
+- Chapter 67 (migration strategies): refactor and migrate instead of rewrite
+- Chapter 84 (decision frameworks and ADRs): recording why an investment was made

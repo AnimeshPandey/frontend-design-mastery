@@ -55,11 +55,11 @@ Transitions keep input responsive by deferring non-urgent renders, but they add 
 
 ## How it's done in production
 
-- React [`useTransition`](https://react.dev/reference/react/useTransition) — marking an update as non-urgent and showing pending state
-- React [`Suspense`](https://react.dev/reference/react/Suspense) — loading boundaries and what they reveal together
-- React [`startTransition`](https://react.dev/reference/react/startTransition) — the same priority split outside a component
-- React [`useSyncExternalStore`](https://react.dev/reference/react/useSyncExternalStore) — consistent reads from stores, the tearing fix
-- React [v18 release notes](https://react.dev/blog/2022/03/29/react-v18) — the original explanation of concurrent features
+- React [`useTransition`](https://react.dev/reference/react/useTransition): marking an update as non-urgent and showing pending state
+- React [`Suspense`](https://react.dev/reference/react/Suspense): loading boundaries and what they reveal together
+- React [`startTransition`](https://react.dev/reference/react/startTransition): the same priority split outside a component
+- React [`useSyncExternalStore`](https://react.dev/reference/react/useSyncExternalStore): consistent reads from stores, the tearing fix
+- React [v18 release notes](https://react.dev/blog/2022/03/29/react-v18): the original explanation of concurrent features
 
 ## Interview angle
 
@@ -81,8 +81,8 @@ Transitions keep input responsive by deferring non-urgent renders, but they add 
 
 ## Challenges
 
-1. **`createTearingProbe`** — `write(key, value, lane)` per lane, and `torn(key)` reports when lanes disagree about a value.
-2. **`measureSuspenseGraph`** — time a graph of Suspense reads run `sequential` or `parallel`, so parallel finishes sooner.
+1. **`createTearingProbe`**: `write(key, value, lane)` per lane, and `torn(key)` reports when lanes disagree about a value.
+2. **`measureSuspenseGraph`**: time a graph of Suspense reads run `sequential` or `parallel`, so parallel finishes sooner.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 31-react-concurrent-model
@@ -92,7 +92,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 29 (reconciliation model) — what a render and a commit are
-- Chapter 07 (request waterfalls) — the cost of sequential Suspense reads
-- Chapter 26 (SSR and hydration) — Suspense with streaming and selective hydration
-- Chapter 05 (long tasks and yield) — the cooperative scheduling idea underneath
+- Chapter 29 (reconciliation model): what a render and a commit are
+- Chapter 07 (request waterfalls): the cost of sequential Suspense reads
+- Chapter 26 (SSR and hydration): Suspense with streaming and selective hydration
+- Chapter 05 (long tasks and yield): the cooperative scheduling idea underneath

@@ -16,9 +16,9 @@ Every page on a 40-page site takes 450 ms to load after a click. One proposal pr
 
 ## The code
 
-- [`makeSite`, `pick`](prefetch-prerender-and-bfcache.ts) — a site of linked pages with skewed popularity
-- [`browse`, `LATENCY`, `KB`](prefetch-prerender-and-bfcache.ts) — hit rate, waste and navigation time by prefetch policy
-- [`bfcacheEligible`, `backNavigations`](prefetch-prerender-and-bfcache.ts) — which pages the back/forward cache can restore
+- [`makeSite`, `pick`](prefetch-prerender-and-bfcache.ts): a site of linked pages with skewed popularity
+- [`browse`, `LATENCY`, `KB`](prefetch-prerender-and-bfcache.ts): hit rate, waste and navigation time by prefetch policy
+- [`bfcacheEligible`, `backNavigations`](prefetch-prerender-and-bfcache.ts): which pages the back/forward cache can restore
 
 ## Run it
 
@@ -59,12 +59,12 @@ Speculation trades bandwidth, server load and battery for latency, so the policy
 
 ## How it's done in production
 
-- [MDN: Speculation Rules API](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API) and [Chrome: prerender pages](https://developer.chrome.com/docs/web-platform/prerender-pages) — declarative prefetch and prerender with eagerness levels
-- [MDN: `rel="prefetch"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/prefetch) — the older resource hint for low-priority fetches
-- [instant.page](https://instant.page/) and [quicklink](https://github.com/GoogleChromeLabs/quicklink) — prefetch on hover, and prefetch links in the viewport during idle time
-- [web.dev: back/forward cache](https://web.dev/articles/bfcache) and [Chrome DevTools: test the back/forward cache](https://developer.chrome.com/docs/devtools/application/back-forward-cache) — what blocks it and how to check
-- [Chrome: deprecating the unload event](https://developer.chrome.com/docs/web-platform/deprecating-unload) and [MDN: `pagehide`](https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event) — the replacement for unload handlers
-- [MDN: `NotRestoredReasons`](https://developer.mozilla.org/en-US/docs/Web/API/NotRestoredReasons) — reporting why a page was not restored from the field
+- [MDN: Speculation Rules API](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API) and [Chrome: prerender pages](https://developer.chrome.com/docs/web-platform/prerender-pages): declarative prefetch and prerender with eagerness levels
+- [MDN: `rel="prefetch"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/prefetch): the older resource hint for low-priority fetches
+- [instant.page](https://instant.page/) and [quicklink](https://github.com/GoogleChromeLabs/quicklink): prefetch on hover, and prefetch links in the viewport during idle time
+- [web.dev: back/forward cache](https://web.dev/articles/bfcache) and [Chrome DevTools: test the back/forward cache](https://developer.chrome.com/docs/devtools/application/back-forward-cache): what blocks it and how to check
+- [Chrome: deprecating the unload event](https://developer.chrome.com/docs/web-platform/deprecating-unload) and [MDN: `pagehide`](https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event): the replacement for unload handlers
+- [MDN: `NotRestoredReasons`](https://developer.mozilla.org/en-US/docs/Web/API/NotRestoredReasons): reporting why a page was not restored from the field
 
 ## Interview angle
 
@@ -87,8 +87,8 @@ Speculation trades bandwidth, server load and battery for latency, so the policy
 
 ## Challenges
 
-1. **`createIntentPrefetcher`** — prefetch a link after the pointer dwells on it for 65 ms or immediately on press, each link once, within a budget, and only on press when Save-Data is on.
-2. **`bfcacheBlockers`** — list every reason a page would not be restored from the back/forward cache: unload listeners, `no-store` in any header casing, open WebSockets and WebRTC connections, and IndexedDB transactions in progress.
+1. **`createIntentPrefetcher`**: prefetch a link after the pointer dwells on it for 65 ms or immediately on press, each link once, within a budget, and only on press when Save-Data is on.
+2. **`bfcacheBlockers`**: list every reason a page would not be restored from the back/forward cache: unload listeners, `no-store` in any header casing, open WebSockets and WebRTC connections, and IndexedDB transactions in progress.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 80-prefetch-prerender-and-bfcache
@@ -98,7 +98,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — the route chunks a prefetch loads
-- Chapter 25 (client routing) — navigation inside a single-page app
-- Chapter 20 (web vitals) — how navigation speed shows up in LCP
-- Chapter 79 (server components and islands) — streaming the page a prefetch or prerender fetches
+- Chapter 17 (code splitting): the route chunks a prefetch loads
+- Chapter 25 (client routing): navigation inside a single-page app
+- Chapter 20 (web vitals): how navigation speed shows up in LCP
+- Chapter 79 (server components and islands): streaming the page a prefetch or prerender fetches

@@ -44,9 +44,9 @@ Cloudflare Workflows' `step.waitForEvent`, Temporal's signals and Step Functions
 
 ## The code
 
-- [`agentRuns`, `RECOVER`, `recover`](background-agents-and-durable-runs.ts) — surviving crashes: in memory, restart, checkpoints, a journal with idempotency keys
-- [`approvals`, `WAIT`, `wait`](background-agents-and-durable-runs.ts) — waiting for a person with a worker held or the run parked
-- [`inFlight`, `DEPLOY`, `deploy`](background-agents-and-durable-runs.ts) — deploying new code under runs in flight
+- [`agentRuns`, `RECOVER`, `recover`](background-agents-and-durable-runs.ts): surviving crashes: in memory, restart, checkpoints, a journal with idempotency keys
+- [`approvals`, `WAIT`, `wait`](background-agents-and-durable-runs.ts): waiting for a person with a worker held or the run parked
+- [`inFlight`, `DEPLOY`, `deploy`](background-agents-and-durable-runs.ts): deploying new code under runs in flight
 
 ## Run it
 
@@ -93,13 +93,13 @@ A durable engine is another service to run, and its rules (deterministic code be
 
 ## How it's done in production
 
-- [Temporal: workflow definitions](https://docs.temporal.io/workflow-definition) and [versioning in TypeScript](https://docs.temporal.io/develop/typescript/versioning) — determinism, replay, and `patched()` for changing running code
-- [Inngest: how functions are executed](https://www.inngest.com/docs/learn/how-functions-are-executed) — memoized steps and re-running from the top
-- [Cloudflare Workflows: rules of workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/) — idempotent steps, state only from step results, deterministic step names
-- [Restate: durable execution](https://docs.restate.dev/concepts/durable_execution), [DBOS architecture](https://docs.dbos.dev/architecture) and [Workflow DevKit: workflows and steps](https://useworkflow.dev/docs/foundations/workflows-and-steps) — the same idea in other engines
-- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests) — what the receiving side of an idempotency key does
-- [AWS Step Functions: callback tasks](https://docs.aws.amazon.com/step-functions/latest/dg/callback-task-sample-sqs.html) — parking a run until something answers
-- [AI SDK: resuming streams](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams) and [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) — following a run from the browser after a reconnect
+- [Temporal: workflow definitions](https://docs.temporal.io/workflow-definition) and [versioning in TypeScript](https://docs.temporal.io/develop/typescript/versioning): determinism, replay, and `patched()` for changing running code
+- [Inngest: how functions are executed](https://www.inngest.com/docs/learn/how-functions-are-executed): memoized steps and re-running from the top
+- [Cloudflare Workflows: rules of workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/): idempotent steps, state only from step results, deterministic step names
+- [Restate: durable execution](https://docs.restate.dev/concepts/durable_execution), [DBOS architecture](https://docs.dbos.dev/architecture) and [Workflow DevKit: workflows and steps](https://useworkflow.dev/docs/foundations/workflows-and-steps): the same idea in other engines
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests): what the receiving side of an idempotency key does
+- [AWS Step Functions: callback tasks](https://docs.aws.amazon.com/step-functions/latest/dg/callback-task-sample-sqs.html): parking a run until something answers
+- [AI SDK: resuming streams](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams) and [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html): following a run from the browser after a reconnect
 
 ## Interview angle
 
@@ -124,8 +124,8 @@ A durable engine is another service to run, and its rules (deterministic code be
 
 ## Challenges
 
-1. **`replay`** — run a workflow against its journal. The workflow gets `step(name, fn)` and `waitFor(name)`. While the journal has entries, each call must match the next entry's kind and name, and returns its recorded value without calling `fn`; a mismatch, or the workflow finishing with entries left, throws an error whose message contains `non-deterministic`. Past the journal, `step` calls `fn`, records its value and adds the name to `ran`; `waitFor` records and returns the signal's value if `signals` has it, and otherwise parks the run. Return `{ status: "waiting", waitingFor, history, ran }` when parked and `{ status: "done", result, history, ran }` when finished; a step that throws is not recorded and its error propagates.
-2. **`effectsOnce`** — wrap an effect so each idempotency key performs it at most once. Keys are 1-255 characters, or throw a `RangeError`. Compare payloads as JSON with object keys sorted. A key seen with a different payload throws an error containing `reused`; a key still `started` throws one containing `in progress`; a `done` key returns its saved result without performing. Otherwise mark the key `started`, perform, save the result as `done` and return it; if the effect throws, forget the key so a retry can perform it, and rethrow.
+1. **`replay`**: run a workflow against its journal. The workflow gets `step(name, fn)` and `waitFor(name)`. While the journal has entries, each call must match the next entry's kind and name, and returns its recorded value without calling `fn`; a mismatch, or the workflow finishing with entries left, throws an error whose message contains `non-deterministic`. Past the journal, `step` calls `fn`, records its value and adds the name to `ran`; `waitFor` records and returns the signal's value if `signals` has it, and otherwise parks the run. Return `{ status: "waiting", waitingFor, history, ran }` when parked and `{ status: "done", result, history, ran }` when finished; a step that throws is not recorded and its error propagates.
+2. **`effectsOnce`**: wrap an effect so each idempotency key performs it at most once. Keys are 1-255 characters, or throw a `RangeError`. Compare payloads as JSON with object keys sorted. A key seen with a different payload throws an error containing `reused`; a key still `started` throws one containing `in progress`; a `done` key returns its saved result without performing. Otherwise mark the key `started`, perform, save the result as `done` and return it; if the effect throws, forget the key so a retry can perform it, and rethrow.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 110-background-agents-and-durable-runs
@@ -135,7 +135,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 53 (client resilience patterns) — retries, backoff and idempotency for single requests
-- Chapter 88 (the AG-UI event protocol) — the events a UI follows while a run works and waits
-- Chapter 33 (offline sync conflicts) — journals and replay on the client side
-- Chapter 109 (delegated authority for agents) — the approvals a parked run waits for
+- Chapter 53 (client resilience patterns): retries, backoff and idempotency for single requests
+- Chapter 88 (the AG-UI event protocol): the events a UI follows while a run works and waits
+- Chapter 33 (offline sync conflicts): journals and replay on the client side
+- Chapter 109 (delegated authority for agents): the approvals a parked run waits for

@@ -2,7 +2,7 @@
 
 > Level: L4 · Part 2 · Builds on: 06
 
-> Lists hold ids; entities live once — one `updateEntity` updates every list view.
+> Lists hold ids and each entity is stored once, so one `updateEntity` updates every list view.
 
 ## The problem
 
@@ -14,15 +14,15 @@ API responses are nested trees. The UI clones the same user into a feed, a leade
 
 `EntityStore`:
 
-- `upsert` / `updateEntity` — single source of truth per id
-- `setList` / `listIds` / `listEntities` — views are id lists + joins
-- `listIntegrity` — every list id resolves or is reported missing
+- `upsert` / `updateEntity`: single source of truth per id
+- `setList` / `listIds` / `listEntities`: views are id lists + joins
+- `listIntegrity`: every list id resolves or is reported missing
 
 Demo: three lists share `u1`; one patch → three reads see the new name.
 
 ## The code
 
-- [`EntityStore`](normalized-cache.ts) — upsert, get, listIds, updateEntity, listEntities
+- [`EntityStore`](normalized-cache.ts): upsert, get, listIds, updateEntity, listEntities
 
 ## Run it
 
@@ -70,9 +70,9 @@ Normalization pays off once the same entity appears in more than one place. For 
 - Historical Normalizr / Redux patterns; GraphQL client caches (Apollo, Relay, urql)
 - Pagination: page lists of ids, entities elsewhere
 - Tombstones for deletes so lists do not resurrect ghosts
-- Redux docs [Normalizing state shape](https://redux.js.org/usage/structuring-reducers/normalizing-state-shape) — the by-id plus id-list pattern
-- Apollo Client [caching overview](https://www.apollographql.com/docs/react/caching/overview) — normalization by `__typename` and id
-- Relay [thinking in GraphQL](https://relay.dev/docs/principles-and-architecture/thinking-in-graphql/) — fragments reading from a normalized store
+- Redux docs [Normalizing state shape](https://redux.js.org/usage/structuring-reducers/normalizing-state-shape): the by-id plus id-list pattern
+- Apollo Client [caching overview](https://www.apollographql.com/docs/react/caching/overview): normalization by `__typename` and id
+- Relay [thinking in GraphQL](https://relay.dev/docs/principles-and-architecture/thinking-in-graphql/): fragments reading from a normalized store
 
 ## Interview angle
 
@@ -80,9 +80,9 @@ Normalization pays off once the same entity appears in more than one place. For 
 2. How do you update a user name shown in 12 lists? *Hint:* Call updateEntity once for the user id; each list holds only ids, so all 12 views read the new name on their next join. *Follow-up:* How do subscribers learn which lists to re-render?
 3. Design keys for entities without stable ids. *Hint:* Build a compound key from type plus natural fields, or assign a client-generated id and map it to the server id on arrival. *Follow-up:* What happens to lists when a temporary id is replaced?
 4. How do you handle deletes / tombstones? *Hint:* Mark the entity deleted instead of removing it so list ids still resolve, then garbage-collect once nothing references it. *Follow-up:* How does listIntegrity report a missing id?
-5. Pagination + normalization — where do page lists live? *Hint:* Lists of ids per query or cursor live beside the entity map; pages append ids while entities merge into the shared store. *Follow-up:* How do you merge a page that overlaps the previous one?
+5. With pagination and normalization, where do page lists live? *Hint:* Lists of ids per query or cursor live beside the entity map; pages append ids while entities merge into the shared store. *Follow-up:* How do you merge a page that overlaps the previous one?
 6. When is denormalized server-state OK? *Hint:* When data is read-only, shown in one place and replaced wholesale on refetch, so there is no fan-out to keep consistent. *Follow-up:* What signal tells you to migrate to a normalized store?
-7. Compare normalized cache to “keep server HTML fragments”. *Hint:* Fragments are simplest but cannot update one field across views, while a normalized cache supports targeted and optimistic writes. *Follow-up:* When are server-rendered fragments the better choice?
+7. Compare normalized cache to "keep server HTML fragments". *Hint:* Fragments are simplest but cannot update one field across views, while a normalized cache supports targeted and optimistic writes. *Follow-up:* When are server-rendered fragments the better choice?
 8. How do GraphQL clients approach this? (prod) *Hint:* Apollo and Relay normalize by __typename plus id into a flat cache and rebuild query results from references. *Follow-up:* What do they do when an object has no id?
 
 ## Red flags
@@ -94,8 +94,8 @@ Normalization pays off once the same entity appears in more than one place. For 
 
 ## Challenges
 
-1. **`CompoundEntityStore`** — type+id compound keys.
-2. **`EntityStoreWithGc`** — GC entities not referenced by any list.
+1. **`CompoundEntityStore`**: type+id compound keys.
+2. **`EntityStoreWithGc`**: GC entities not referenced by any list.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 09-normalized-cache

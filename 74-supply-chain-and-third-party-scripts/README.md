@@ -16,10 +16,10 @@ Most of the code a front end ships was written by someone else. Each of the demo
 
 ## The code
 
-- [`makeEcosystem`, `closure`, `makeApps`](supply-chain-and-third-party-scripts.ts) — dependency graphs and what each app installs
-- [`exposedApps`](supply-chain-and-third-party-scripts.ts) — a malicious version against three install policies
-- [`sri`, `THIRD_PARTIES`, `tamperedRuns`](supply-chain-and-third-party-scripts.ts) — integrity hashes and a compromised CDN
-- [`mainThread`](supply-chain-and-third-party-scripts.ts) — third-party main-thread cost, eager against lazy
+- [`makeEcosystem`, `closure`, `makeApps`](supply-chain-and-third-party-scripts.ts): dependency graphs and what each app installs
+- [`exposedApps`](supply-chain-and-third-party-scripts.ts): a malicious version against three install policies
+- [`sri`, `THIRD_PARTIES`, `tamperedRuns`](supply-chain-and-third-party-scripts.ts): integrity hashes and a compromised CDN
+- [`mainThread`](supply-chain-and-third-party-scripts.ts): third-party main-thread cost, eager against lazy
 
 ## Run it
 
@@ -65,11 +65,11 @@ A lockfile with a minimum release age trades freshness for safety: security fixe
 
 ## How it's done in production
 
-- [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) and the [W3C SRI specification](https://www.w3.org/TR/SRI/) — the `integrity` attribute, hash format and how browsers choose the strongest algorithm
-- [npm: package-lock.json](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json) and [`npm audit`](https://docs.npmjs.com/cli/v10/commands/npm-audit) — pinned trees with integrity hashes and known-vulnerability checks
-- [npm: provenance statements](https://docs.npmjs.com/generating-provenance-statements) and [SLSA levels](https://slsa.dev/spec/v1.0/levels) — proving a package was built from a given source by a given pipeline
-- [OpenSSF Scorecard](https://openssf.org/projects/scorecard/) — automated checks of a dependency's maintenance and security practices
-- [web.dev: loading third-party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript) and [Lighthouse: third-party summary](https://developer.chrome.com/docs/lighthouse/performance/third-party-summary) — measuring and deferring third-party cost
+- [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) and the [W3C SRI specification](https://www.w3.org/TR/SRI/): the `integrity` attribute, hash format and how browsers choose the strongest algorithm
+- [npm: package-lock.json](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json) and [`npm audit`](https://docs.npmjs.com/cli/v10/commands/npm-audit): pinned trees with integrity hashes and known-vulnerability checks
+- [npm: provenance statements](https://docs.npmjs.com/generating-provenance-statements) and [SLSA levels](https://slsa.dev/spec/v1.0/levels): proving a package was built from a given source by a given pipeline
+- [OpenSSF Scorecard](https://openssf.org/projects/scorecard/): automated checks of a dependency's maintenance and security practices
+- [web.dev: loading third-party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript) and [Lighthouse: third-party summary](https://developer.chrome.com/docs/lighthouse/performance/third-party-summary): measuring and deferring third-party cost
 
 ## Interview angle
 
@@ -93,8 +93,8 @@ A lockfile with a minimum release age trades freshness for safety: security fixe
 
 ## Challenges
 
-1. **`verifyIntegrity`** — the browser's Subresource Integrity check: parse the metadata, keep only supported algorithms, and accept the body if it matches any hash of the strongest algorithm present.
-2. **`createResolver`** — a dependency-confusion-safe resolver: internal names and scopes resolve only from the private registry, never falling back to the public one, and everything else resolves from the public registry within a caret range.
+1. **`verifyIntegrity`**: the browser's Subresource Integrity check: parse the metadata, keep only supported algorithms, and accept the body if it matches any hash of the strongest algorithm present.
+2. **`createResolver`**: a dependency-confusion-safe resolver: internal names and scopes resolve only from the private registry, never falling back to the public one, and everything else resolves from the public registry within a caret range.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 74-supply-chain-and-third-party-scripts
@@ -104,8 +104,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 20 (web vitals) — how third-party blocking time shows up in INP and the field data
-- Chapter 24 (CSP and Trusted Types) — limiting what a compromised script can load and where it can send data
-- Chapter 36 (iframe isolation) — running untrusted third parties outside the page's origin
-- Chapter 66 (dependency graph health) — the same graph thinking inside your own code
-- [SLSA levels](https://slsa.dev/spec/v1.0/levels) — what each level of build provenance guarantees
+- Chapter 20 (web vitals): how third-party blocking time shows up in INP and the field data
+- Chapter 24 (CSP and Trusted Types): limiting what a compromised script can load and where it can send data
+- Chapter 36 (iframe isolation): running untrusted third parties outside the page's origin
+- Chapter 66 (dependency graph health): the same graph thinking inside your own code
+- [SLSA levels](https://slsa.dev/spec/v1.0/levels): what each level of build provenance guarantees

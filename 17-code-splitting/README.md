@@ -68,10 +68,10 @@ Splitting trades a smaller first load for a possible wait on navigation, which p
 - Vite/webpack code splitting guides
 - web.dev loading performance
 - `<link rel=modulepreload>` / framework router preload
-- webpack [Code splitting guide](https://webpack.js.org/guides/code-splitting/) — entry points, dynamic `import()` and `SplitChunksPlugin`
-- Vite [features: dynamic import](https://vite.dev/guide/features.html) — route-level chunks and `modulepreload` out of the box
-- MDN [`import()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) — the language feature every bundler splits on
-- web.dev [Performance budgets 101](https://web.dev/articles/performance-budgets-101) — turning bundle size into a CI gate
+- webpack [Code splitting guide](https://webpack.js.org/guides/code-splitting/): entry points, dynamic `import()` and `SplitChunksPlugin`
+- Vite [features: dynamic import](https://vite.dev/guide/features.html): route-level chunks and `modulepreload` out of the box
+- MDN [`import()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import): the language feature every bundler splits on
+- web.dev [Performance budgets 101](https://web.dev/articles/performance-budgets-101): turning bundle size into a CI gate
 
 ## Interview angle
 
@@ -93,8 +93,8 @@ Splitting trades a smaller first load for a possible wait on navigation, which p
 
 ## Challenges
 
-1. **`createBundleGraphWithShared`** — attribute a shared module's bytes once, so the second route downloads only its own chunk.
-2. **`createVisibleImport`** — start the download when a sentinel becomes visible, through `onVisible(nowMs)`.
+1. **`createBundleGraphWithShared`**: attribute a shared module's bytes once, so the second route downloads only its own chunk.
+2. **`createVisibleImport`**: start the download when a sentinel becomes visible, through `onVisible(nowMs)`.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/17-code-splitting).
 

@@ -18,10 +18,10 @@ The support agent from the last few chapters is in production, and three questio
 
 ## The code
 
-- [`call`, `raw`, `toUsage`, `cost`, `CONSUMERS`, `counted`](agent-observability-and-cost.ts) — provider reports, AG-UI token accounting and pricing by part
-- [`trace`, `spans`](agent-observability-and-cost.ts) — an AG-UI event log for one run, and the span tree built from it
-- [`METHODS`, `attribute`](agent-observability-and-cost.ts) — three ways to say where the time went
-- [`day`, `GUARDS`, `spend`](agent-observability-and-cost.ts) — budget guards over a day of runs, some of them stuck in loops
+- [`call`, `raw`, `toUsage`, `cost`, `CONSUMERS`, `counted`](agent-observability-and-cost.ts): provider reports, AG-UI token accounting and pricing by part
+- [`trace`, `spans`](agent-observability-and-cost.ts): an AG-UI event log for one run, and the span tree built from it
+- [`METHODS`, `attribute`](agent-observability-and-cost.ts): three ways to say where the time went
+- [`day`, `GUARDS`, `spend`](agent-observability-and-cost.ts): budget guards over a day of runs, some of them stuck in loops
 
 ## Run it
 
@@ -75,11 +75,11 @@ Translating at the producer keeps every consumer simple, but the translation is 
 
 ## How it's done in production
 
-- [AG-UI: run lifecycle and token usage](https://docs.ag-ui.com/spec/1.0/events/lifecycle) — totals and parts, absent versus zero, and which run reports which calls
-- [AG-UI: subagents](https://docs.ag-ui.com/spec/1.0/events/subagents) — attributing events to a delegated invocation within one run
-- [OpenTelemetry: traces](https://opentelemetry.io/docs/concepts/signals/traces/) — spans, parents and trace context
-- [OpenTelemetry semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) and [its spans](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/) — standard attributes for model calls, tools and agents
-- [Brendan Gregg: flame graphs](https://www.brendangregg.com/flamegraphs.html) — showing where time goes in a tree of calls
+- [AG-UI: run lifecycle and token usage](https://docs.ag-ui.com/spec/1.0/events/lifecycle): totals and parts, absent versus zero, and which run reports which calls
+- [AG-UI: subagents](https://docs.ag-ui.com/spec/1.0/events/subagents): attributing events to a delegated invocation within one run
+- [OpenTelemetry: traces](https://opentelemetry.io/docs/concepts/signals/traces/): spans, parents and trace context
+- [OpenTelemetry semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) and [its spans](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/): standard attributes for model calls, tools and agents
+- [Brendan Gregg: flame graphs](https://www.brendangregg.com/flamegraphs.html): showing where time goes in a tree of calls
 
 ## Interview angle
 
@@ -103,8 +103,8 @@ Translating at the producer keeps every consumer simple, but the translation is 
 
 ## Challenges
 
-1. **`traceTree`** — build a span tree from an AG-UI event log: runs, steps, subagents (announced or inferred from `subagentRunId`), messages and tool calls, each nested under its owner's innermost open step; close everything on `RUN_FINISHED` or `RUN_ERROR`, close subagents on `SUBAGENT_FINISHED` or `SUBAGENT_ERROR`, and leave spans of a cut-off log open at its last timestamp.
-2. **`threadCost`** — price a thread from its runs' `usage`: count each run once (a `RUN_ERROR` after `RUN_FINISHED` marks it failed but adds nothing), price each part at its own rate, and leave out entries that break the accounting (no price, a missing total, a wrong `totalTokens`, parts larger than their totals), reporting each problem.
+1. **`traceTree`**: build a span tree from an AG-UI event log: runs, steps, subagents (announced or inferred from `subagentRunId`), messages and tool calls, each nested under its owner's innermost open step; close everything on `RUN_FINISHED` or `RUN_ERROR`, close subagents on `SUBAGENT_FINISHED` or `SUBAGENT_ERROR`, and leave spans of a cut-off log open at its last timestamp.
+2. **`threadCost`**: price a thread from its runs' `usage`: count each run once (a `RUN_ERROR` after `RUN_FINISHED` marks it failed but adds nothing), price each part at its own rate, and leave out entries that break the accounting (no price, a missing total, a wrong `totalTokens`, parts larger than their totals), reporting each problem.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 94-agent-observability-and-cost
@@ -114,7 +114,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 52 (frontend observability) — traces and metrics from the browser
-- Chapter 56 (SLOs and error budgets) — turning latency percentiles into targets
-- Chapter 88 (AG-UI event protocol) — the events the trace is built from
-- Chapter 89 (tool calls and human in the loop) — approvals for the calls a budget guard lets through
+- Chapter 52 (frontend observability): traces and metrics from the browser
+- Chapter 56 (SLOs and error budgets): turning latency percentiles into targets
+- Chapter 88 (AG-UI event protocol): the events the trace is built from
+- Chapter 89 (tool calls and human in the loop): approvals for the calls a budget guard lets through

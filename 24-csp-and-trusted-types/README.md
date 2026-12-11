@@ -73,10 +73,10 @@ Enforcing CSP can break pages that rely on inline code, so ship report-only firs
 - MDN Content Security Policy
 - W3C Trusted Types
 - Nonce pipelines with SSR (ch 26)
-- MDN [Content Security Policy guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) — directives, nonces and hashes
-- W3C [Trusted Types](https://www.w3.org/TR/trusted-types/) — the sink-guarding spec this chapter models
-- web.dev [Mitigate XSS with a strict CSP](https://web.dev/articles/strict-csp) — nonce-based policy with `strict-dynamic`
-- MDN [`Content-Security-Policy-Report-Only`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only) — roll out without breaking pages
+- MDN [Content Security Policy guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP): directives, nonces and hashes
+- W3C [Trusted Types](https://www.w3.org/TR/trusted-types/): the sink-guarding spec this chapter models
+- web.dev [Mitigate XSS with a strict CSP](https://web.dev/articles/strict-csp): nonce-based policy with `strict-dynamic`
+- MDN [`Content-Security-Policy-Report-Only`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only): roll out without breaking pages
 
 ## Interview angle
 
@@ -98,8 +98,8 @@ Enforcing CSP can break pages that rely on inline code, so ship report-only firs
 
 ## Challenges
 
-1. **`createNoncePipeline`** — a fresh nonce per request, attached to allowed inline scripts.
-2. **`createCspMode`** — report-only versus enforce, with violation metrics.
+1. **`createNoncePipeline`**: a fresh nonce per request, attached to allowed inline scripts.
+2. **`createCspMode`**: report-only versus enforce, with violation metrics.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/24-csp-and-trusted-types).
 

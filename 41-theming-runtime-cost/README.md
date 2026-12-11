@@ -51,11 +51,11 @@ An inline blocking script guarantees no flash but adds a few hundred bytes of re
 
 ## How it's done in production
 
-- MDN [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) — reading and reacting to the system setting
-- web.dev [`prefers-color-scheme`: hello darkness, my old friend](https://web.dev/articles/prefers-color-scheme) — building dark mode without a flash
-- MDN [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme) — telling the browser which themes the page supports
-- W3C [WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) — the thresholds the audit checks
-- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/contain) — limiting how much a theme repaint touches
+- MDN [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme): reading and reacting to the system setting
+- web.dev [`prefers-color-scheme`: hello darkness, my old friend](https://web.dev/articles/prefers-color-scheme): building dark mode without a flash
+- MDN [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme): telling the browser which themes the page supports
+- W3C [WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): the thresholds the audit checks
+- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/contain): limiting how much a theme repaint touches
 
 ## Interview angle
 
@@ -78,8 +78,8 @@ An inline blocking script guarantees no flash but adds a few hundred bytes of re
 
 ## Challenges
 
-1. **`themeRepaint`** — with `contain` set, a theme switch paints fewer than all `nodes`.
-2. **`resolveTheme`** — an explicit user preference wins over the system preference.
+1. **`themeRepaint`**: with `contain` set, a theme switch paints fewer than all `nodes`.
+2. **`resolveTheme`**: an explicit user preference wins over the system preference.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 41-theming-runtime-cost
@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 26 (SSR and hydration) — server HTML that already carries the theme
-- Chapter 40 (design tokens and performance) — the tokens a theme switch rewrites
-- Chapter 38 (canvas virtual grid) — theming content that is drawn rather than styled
-- Chapter 18 (images and CLS) — other first-paint shifts to avoid
+- Chapter 26 (SSR and hydration): server HTML that already carries the theme
+- Chapter 40 (design tokens and performance): the tokens a theme switch rewrites
+- Chapter 38 (canvas virtual grid): theming content that is drawn rather than styled
+- Chapter 18 (images and CLS): other first-paint shifts to avoid

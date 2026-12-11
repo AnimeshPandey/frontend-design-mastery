@@ -32,10 +32,10 @@ Google Sheets runs its calculation engine in a Web Worker. Porting that worker f
 
 ## The code
 
-- [`sheet`, `id`, `precedents`, `dependents`](formula-engines-and-incremental-recalculation.ts) — a 100,000-cell sheet and its dependency graph
-- [`edits`, `reach`, `discoveryOrder`](formula-engines-and-incremental-recalculation.ts) — dirty cells, and what evaluating them in the wrong order does
-- [`THREADS`, `timing`](formula-engines-and-incremental-recalculation.ts) — the main thread against a calculation worker
-- [`STORES`, `storage`](formula-engines-and-incremental-recalculation.ts) — three ways to store range references
+- [`sheet`, `id`, `precedents`, `dependents`](formula-engines-and-incremental-recalculation.ts): a 100,000-cell sheet and its dependency graph
+- [`edits`, `reach`, `discoveryOrder`](formula-engines-and-incremental-recalculation.ts): dirty cells, and what evaluating them in the wrong order does
+- [`THREADS`, `timing`](formula-engines-and-incremental-recalculation.ts): the main thread against a calculation worker
+- [`STORES`, `storage`](formula-engines-and-incremental-recalculation.ts): three ways to store range references
 
 ## Run it
 
@@ -82,9 +82,9 @@ Incremental recalculation needs the dependency graph in memory and up to date as
 
 ## How it's done in production
 
-- [web.dev: why Google Sheets ported its calculation worker from JavaScript to WasmGC](https://web.dev/case-studies/google-sheets-wasmgc) — the calculation engine in a Web Worker, and about twice the speed
-- [Microsoft: Excel recalculation](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation) — the dependency tree, the calculation chain, dirty cells and volatile functions
-- [HyperFormula: dependency graph](https://hyperformula.handsontable.com/guide/dependency-graph.html) — cells and ranges in the graph, and optimizations for large ranges
+- [web.dev: why Google Sheets ported its calculation worker from JavaScript to WasmGC](https://web.dev/case-studies/google-sheets-wasmgc): the calculation engine in a Web Worker, and about twice the speed
+- [Microsoft: Excel recalculation](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation): the dependency tree, the calculation chain, dirty cells and volatile functions
+- [HyperFormula: dependency graph](https://hyperformula.handsontable.com/guide/dependency-graph.html): cells and ranges in the graph, and optimizations for large ranges
 
 ## Interview angle
 
@@ -108,8 +108,8 @@ Incremental recalculation needs the dependency graph in memory and up to date as
 
 ## Challenges
 
-1. **`parseRefs`** — return the cell and range references in a formula, in order, with zero-based columns and rows and the `$` markers. Skip text in double quotes (where `""` is an escaped quote), function names such as `LOG10(`, numbers such as `1E5`, and rows below 1.
-2. **`recalcOrder`** — given each formula cell's inputs and the cells that changed, return every cell that must be recalculated, changed formulas included, each after its inputs, with earlier rows and then earlier columns first among cells that are ready. If the affected cells contain a cycle, return it as a closed list in which each cell reads the one before it; a cycle elsewhere in the sheet does not matter.
+1. **`parseRefs`**: return the cell and range references in a formula, in order, with zero-based columns and rows and the `$` markers. Skip text in double quotes (where `""` is an escaped quote), function names such as `LOG10(`, numbers such as `1E5`, and rows below 1.
+2. **`recalcOrder`**: given each formula cell's inputs and the cells that changed, return every cell that must be recalculated, changed formulas included, each after its inputs, with earlier rows and then earlier columns first among cells that are ready. If the affected cells contain a cycle, return it as a closed list in which each cell reads the one before it; a cycle elsewhere in the sheet does not matter.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 101-formula-engines-and-incremental-recalculation
@@ -119,7 +119,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 27 (web workers) — moving the engine off the main thread
-- Chapter 43 (reactivity models) — glitches, push and pull
-- Chapter 38 (canvas virtual grid) — drawing 100,000 cells
-- Chapter 98 (metadata-driven applications) — the same dependency graph for form rules
+- Chapter 27 (web workers): moving the engine off the main thread
+- Chapter 43 (reactivity models): glitches, push and pull
+- Chapter 38 (canvas virtual grid): drawing 100,000 cells
+- Chapter 98 (metadata-driven applications): the same dependency graph for form rules

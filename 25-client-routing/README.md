@@ -56,11 +56,11 @@ Client routing gives instant transitions and shared layout state, but you now ow
 
 ## How it's done in production
 
-- MDN [History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API) — `pushState`, `popstate` and what a router builds on
-- MDN [`history.scrollRestoration`](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration) — turn off the browser's guess and restore scroll yourself
-- React Router [`useBlocker`](https://reactrouter.com/api/hooks/useBlocker) — a production take on the dirty-form blocker
-- MDN [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) — the newer platform primitive for intercepting navigations
-- web.dev [Back/forward cache](https://web.dev/articles/bfcache) — why pages restored from bfcache skip your router entirely
+- MDN [History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API): `pushState`, `popstate` and what a router builds on
+- MDN [`history.scrollRestoration`](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration): turn off the browser's guess and restore scroll yourself
+- React Router [`useBlocker`](https://reactrouter.com/api/hooks/useBlocker): a production take on the dirty-form blocker
+- MDN [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API): the newer platform primitive for intercepting navigations
+- web.dev [Back/forward cache](https://web.dev/articles/bfcache): why pages restored from bfcache skip your router entirely
 
 ## Interview angle
 
@@ -83,8 +83,8 @@ Client routing gives instant transitions and shared layout state, but you now ow
 
 ## Challenges
 
-1. **`createNestedRouter`** — match a path to a chain of `layouts` plus the leaf route, so each parent layout renders a child outlet.
-2. **`createParallelRouter`** — resolve named slots such as `primary` and `aside` from one navigation with `slot(name)`.
+1. **`createNestedRouter`**: match a path to a chain of `layouts` plus the leaf route, so each parent layout renders a child outlet.
+2. **`createParallelRouter`**: resolve named slots such as `primary` and `aside` from one navigation with `slot(name)`.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 25-client-routing
@@ -94,7 +94,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — per-route chunks and preload on hover
-- Chapter 07 (request waterfalls) — route loaders versus fetch-on-render
-- Chapter 26 (SSR and hydration) — what the server must know about the route
-- Chapter 21 (accessible patterns) — move focus to the new view after navigation
+- Chapter 17 (code splitting): per-route chunks and preload on hover
+- Chapter 07 (request waterfalls): route loaders versus fetch-on-render
+- Chapter 26 (SSR and hydration): what the server must know about the route
+- Chapter 21 (accessible patterns): move focus to the new view after navigation

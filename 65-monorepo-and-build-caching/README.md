@@ -16,8 +16,8 @@ A front-end monorepo with 60 packages builds everything on every pull request. A
 
 ## The code
 
-- [`makeWorkspace`, `dependents`, `affected`, `apiAffected`](monorepo-and-build-caching.ts) — the package graph and the two ways to choose what to rebuild
-- [`criticalPath`, `makespan`, `randomCommit`, `fnv1a`](monorepo-and-build-caching.ts) — wall-time bounds, a simple scheduler, commits and a hash for cache keys
+- [`makeWorkspace`, `dependents`, `affected`, `apiAffected`](monorepo-and-build-caching.ts): the package graph and the two ways to choose what to rebuild
+- [`criticalPath`, `makespan`, `randomCommit`, `fnv1a`](monorepo-and-build-caching.ts): wall-time bounds, a simple scheduler, commits and a hash for cache keys
 
 ## Run it
 
@@ -64,12 +64,12 @@ Affected-only builds need nothing but the graph and a git diff, but they trust t
 
 ## How it's done in production
 
-- [Nx: affected](https://nx.dev/ci/features/affected) — running tasks only for projects a change can reach in the project graph
-- [Turborepo: caching](https://turborepo.com/docs/crafting-your-repository/caching) and [`turbo run --affected`](https://turborepo.com/docs/reference/run#--affected) — task hashes from declared inputs, outputs and environment variables
-- [Bazel: remote caching](https://bazel.build/remote/caching) and [hermeticity](https://bazel.build/basics/hermeticity) — content-addressed action caches and why undeclared inputs break them
-- [TypeScript: project references](https://www.typescriptlang.org/docs/handbook/project-references.html) — incremental builds where dependents read declaration output rather than source
-- [pnpm: workspaces](https://pnpm.io/workspaces) — how packages in one repository depend on each other
-- [Wikipedia: list scheduling](https://en.wikipedia.org/wiki/List_scheduling) — greedy scheduling and Graham's bound on how far it can be from the best schedule
+- [Nx: affected](https://nx.dev/ci/features/affected): running tasks only for projects a change can reach in the project graph
+- [Turborepo: caching](https://turborepo.com/docs/crafting-your-repository/caching) and [`turbo run --affected`](https://turborepo.com/docs/reference/run#--affected): task hashes from declared inputs, outputs and environment variables
+- [Bazel: remote caching](https://bazel.build/remote/caching) and [hermeticity](https://bazel.build/basics/hermeticity): content-addressed action caches and why undeclared inputs break them
+- [TypeScript: project references](https://www.typescriptlang.org/docs/handbook/project-references.html): incremental builds where dependents read declaration output rather than source
+- [pnpm: workspaces](https://pnpm.io/workspaces): how packages in one repository depend on each other
+- [Wikipedia: list scheduling](https://en.wikipedia.org/wiki/List_scheduling): greedy scheduling and Graham's bound on how far it can be from the best schedule
 
 ## Interview angle
 
@@ -92,8 +92,8 @@ Affected-only builds need nothing but the graph and a git diff, but they trust t
 
 ## Challenges
 
-1. **`taskKeys`** — Merkle-style cache keys: each package's key hashes its own source with its dependencies' keys, or with their API hashes when those are given, so a change alters exactly the keys of the packages it can reach.
-2. **`schedule`** — an event-driven scheduler that, whenever a worker is free, starts the ready build with the longest remaining path to the end of the graph; on a four-package example it finishes in 8 seconds where id order takes 11.
+1. **`taskKeys`**: Merkle-style cache keys: each package's key hashes its own source with its dependencies' keys, or with their API hashes when those are given, so a change alters exactly the keys of the packages it can reach.
+2. **`schedule`**: an event-driven scheduler that, whenever a worker is free, starts the ready build with the longest remaining path to the end of the graph; on a four-package example it finishes in 8 seconds where id order takes 11.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 65-monorepo-and-build-caching
@@ -103,8 +103,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 07 (request waterfalls) — the same critical-path reasoning applied to network requests
-- Chapter 64 (module graph and tree shaking) — the module-level graph inside each package
-- Chapter 54 (testing architecture) — sharding and flaky tests, the other half of CI time
-- Chapter 66 (dependency graph health) — keeping the package graph shallow, which shortens the critical path
-- [Bazel: remote caching](https://bazel.build/remote/caching) — the most thorough treatment of content-addressed builds
+- Chapter 07 (request waterfalls): the same critical-path reasoning applied to network requests
+- Chapter 64 (module graph and tree shaking): the module-level graph inside each package
+- Chapter 54 (testing architecture): sharding and flaky tests, the other half of CI time
+- Chapter 66 (dependency graph health): keeping the package graph shallow, which shortens the critical path
+- [Bazel: remote caching](https://bazel.build/remote/caching): the most thorough treatment of content-addressed builds

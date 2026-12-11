@@ -16,8 +16,8 @@ Three measurements describe the graph. `modulesInCycles` counts modules that can
 
 ## The code
 
-- [`makeCodebase`, `allowed`, `addImport`, `erode`, `clone`](dependency-graph-health.ts) — layers, the boundary rule and a year of new imports
-- [`violations`, `modulesInCycles`, `reaches`, `blastRadius`, `instability`](dependency-graph-health.ts) — the health measurements a CI job can report
+- [`makeCodebase`, `allowed`, `addImport`, `erode`, `clone`](dependency-graph-health.ts): layers, the boundary rule and a year of new imports
+- [`violations`, `modulesInCycles`, `reaches`, `blastRadius`, `instability`](dependency-graph-health.ts): the health measurements a CI job can report
 
 ## Run it
 
@@ -64,12 +64,12 @@ A boundary rule in CI is cheap and stops the worst erosion, but only for the rul
 
 ## How it's done in production
 
-- [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) — rules for forbidden, required and circular dependencies, with a known-violations baseline
-- [Nx: enforce module boundaries](https://nx.dev/docs/features/enforce-module-boundaries) — tags on projects and a lint rule that rejects imports across them
-- [eslint-plugin-boundaries](https://github.com/javierbrea/eslint-plugin-boundaries) — element types and allowed imports between them, checked by ESLint
-- [madge](https://github.com/pahen/madge) — finding circular dependencies and drawing the module graph
-- [Wikipedia: Tarjan's strongly connected components algorithm](https://en.wikipedia.org/wiki/Tarjan%27s_strongly_connected_components_algorithm) — every cycle in one linear pass
-- [Wikipedia: software package metrics](https://en.wikipedia.org/wiki/Software_package_metrics) — afferent and efferent coupling, instability and abstractness
+- [dependency-cruiser](https://github.com/sverweij/dependency-cruiser): rules for forbidden, required and circular dependencies, with a known-violations baseline
+- [Nx: enforce module boundaries](https://nx.dev/docs/features/enforce-module-boundaries): tags on projects and a lint rule that rejects imports across them
+- [eslint-plugin-boundaries](https://github.com/javierbrea/eslint-plugin-boundaries): element types and allowed imports between them, checked by ESLint
+- [madge](https://github.com/pahen/madge): finding circular dependencies and drawing the module graph
+- [Wikipedia: Tarjan's strongly connected components algorithm](https://en.wikipedia.org/wiki/Tarjan%27s_strongly_connected_components_algorithm): every cycle in one linear pass
+- [Wikipedia: software package metrics](https://en.wikipedia.org/wiki/Software_package_metrics): afferent and efferent coupling, instability and abstractness
 
 ## Interview angle
 
@@ -92,8 +92,8 @@ A boundary rule in CI is cheap and stops the worst erosion, but only for the rul
 
 ## Challenges
 
-1. **`stronglyConnected`** — Tarjan's algorithm without recursion: return every group of modules that import each other in a cycle, in one linear pass, and survive a 100,000-module cycle that would overflow the call stack.
-2. **`ratchet`** — a known-violations baseline: the first run records the current violations, later runs fail only on violations not in it, and the baseline drops entries as they are fixed and never grows.
+1. **`stronglyConnected`**: Tarjan's algorithm without recursion: return every group of modules that import each other in a cycle, in one linear pass, and survive a 100,000-module cycle that would overflow the call stack.
+2. **`ratchet`**: a known-violations baseline: the first run records the current violations, later runs fail only on violations not in it, and the baseline drops entries as they are fixed and never grows.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 66-dependency-graph-health
@@ -103,8 +103,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 64 (module graph and tree shaking) — the same graph seen by the bundler
-- Chapter 65 (monorepo and build caching) — blast radius as rebuild cost
-- Chapter 67 (migration strategies) — moving code safely once boundaries exist
-- Chapter 37 (module federation trade-offs) — what extraction into separate builds costs
-- [Wikipedia: software package metrics](https://en.wikipedia.org/wiki/Software_package_metrics) — where instability and abstractness come from
+- Chapter 64 (module graph and tree shaking): the same graph seen by the bundler
+- Chapter 65 (monorepo and build caching): blast radius as rebuild cost
+- Chapter 67 (migration strategies): moving code safely once boundaries exist
+- Chapter 37 (module federation trade-offs): what extraction into separate builds costs
+- [Wikipedia: software package metrics](https://en.wikipedia.org/wiki/Software_package_metrics): where instability and abstractness come from

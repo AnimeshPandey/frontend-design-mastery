@@ -51,10 +51,10 @@ A verified agent is still acting for someone. Which user, and with what authorit
 
 ## The code
 
-- [`tasks`, `DRIVE`, `drive`](apps-that-agents-can-use.ts) — how an agent drives the app and how often it completes the task
-- [`traffic`, `ADMIT`, `admits`, `admitting`](apps-that-agents-can-use.ts) — what a site checks before trusting a request from an agent
-- [`EXPOSE`, `expose`](apps-that-agents-can-use.ts) — which actions to declare as tools
-- [lab](apps-that-agents-can-use.lab.spec.ts) — the accessibility tree an agent sees, and which agent and built-in AI APIs each engine exposes
+- [`tasks`, `DRIVE`, `drive`](apps-that-agents-can-use.ts): how an agent drives the app and how often it completes the task
+- [`traffic`, `ADMIT`, `admits`, `admitting`](apps-that-agents-can-use.ts): what a site checks before trusting a request from an agent
+- [`EXPOSE`, `expose`](apps-that-agents-can-use.ts): which actions to declare as tools
+- [lab](apps-that-agents-can-use.lab.spec.ts): the accessibility tree an agent sees, and which agent and built-in AI APIs each engine exposes
 
 ## Run it
 
@@ -102,13 +102,13 @@ Declared tools are faster and more reliable than driving the UI, but they are a 
 
 ## How it's done in production
 
-- [WebMCP](https://webmachinelearning.github.io/webmcp/) and [its explainer repository](https://github.com/webmachinelearning/webmcp) — the draft API for pages to declare tools to agents in the browser
-- [HTTP Message Signatures for automated traffic](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) and [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421) — how agents sign requests, and the signature format
-- [Cloudflare: Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/) — verifying signed agents in practice, including the older `Signature-Agent` form it expects
-- [Playwright MCP](https://github.com/microsoft/playwright-mcp) — an agent that drives pages through the accessibility tree
-- [Anthropic: computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) — an agent that drives screens through screenshots and clicks
-- [Chrome: built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis) — which on-device model APIs are stable, in trial or extension-only
-- [MDN: accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree) and [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/) — roles and names, which is what tree-reading agents see
+- [WebMCP](https://webmachinelearning.github.io/webmcp/) and [its explainer repository](https://github.com/webmachinelearning/webmcp): the draft API for pages to declare tools to agents in the browser
+- [HTTP Message Signatures for automated traffic](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) and [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421): how agents sign requests, and the signature format
+- [Cloudflare: Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/): verifying signed agents in practice, including the older `Signature-Agent` form it expects
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp): an agent that drives pages through the accessibility tree
+- [Anthropic: computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): an agent that drives screens through screenshots and clicks
+- [Chrome: built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis): which on-device model APIs are stable, in trial or extension-only
+- [MDN: accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree) and [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/): roles and names, which is what tree-reading agents see
 
 ## Interview angle
 
@@ -133,8 +133,8 @@ Declared tools are faster and more reliable than driving the UI, but they are a 
 
 ## Challenges
 
-1. **`toolsFromActions`** — turn an action registry into tool declarations for one user and one view. Keep actions whose permission the user has and whose views include the view or `"*"` (all actions when no view is given). The name is the action id with each run of characters outside letters, digits, `_`, `.` and `-` replaced by `_`, cut to 128 characters. The input schema is an object with one property per parameter (its `type`, and `enum` and `description` when given), `required` only when some parameter is required, and no additional properties. `readOnlyHint` is true for reads and `consequentialHint` for irreversible actions. Sort by name and throw an error naming any name that appears twice.
-2. **`verifyAgent`** — verify a request signed in the Web Bot Auth style. Fail, in this order, with `unsigned` (a missing `Signature-Input`, `Signature` or `Signature-Agent` header), `wrong tag` (not `web-bot-auth`), `not yet valid` (before `created`), `expired` (at or after `expires`), `lifetime over 24 hours`, `authority not covered` (neither `@authority` nor `@target-uri`), `signature-agent not covered`, `unknown agent`, `unknown key` and `bad signature`. Accept `Signature-Agent` as a dictionary entry with the signature's label or as a bare quoted URL. Build the signature base as one line per covered component, `"name": value`, then `"@signature-params": ` and the inner list with its parameters, joined by newlines, and pass it to the `verify` function with the signature and the key from the directory.
+1. **`toolsFromActions`**: turn an action registry into tool declarations for one user and one view. Keep actions whose permission the user has and whose views include the view or `"*"` (all actions when no view is given). The name is the action id with each run of characters outside letters, digits, `_`, `.` and `-` replaced by `_`, cut to 128 characters. The input schema is an object with one property per parameter (its `type`, and `enum` and `description` when given), `required` only when some parameter is required, and no additional properties. `readOnlyHint` is true for reads and `consequentialHint` for irreversible actions. Sort by name and throw an error naming any name that appears twice.
+2. **`verifyAgent`**: verify a request signed in the Web Bot Auth style. Fail, in this order, with `unsigned` (a missing `Signature-Input`, `Signature` or `Signature-Agent` header), `wrong tag` (not `web-bot-auth`), `not yet valid` (before `created`), `expired` (at or after `expires`), `lifetime over 24 hours`, `authority not covered` (neither `@authority` nor `@target-uri`), `signature-agent not covered`, `unknown agent`, `unknown key` and `bad signature`. Accept `Signature-Agent` as a dictionary entry with the signature's label or as a bare quoted URL. Build the signature base as one line per covered component, `"name": value`, then `"@signature-params": ` and the inner list with its parameters, joined by newlines, and pass it to the `verify` function with the signature and the key from the directory.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 108-apps-that-agents-can-use
@@ -144,7 +144,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 21 (accessible patterns) — names, roles and states, which agents read too
-- Chapter 89 (tool calls and the human in the loop) — the same tools seen from the agent's side, and asking before acting
-- Chapter 93 (the agent protocol landscape) — MCP, A2A and AG-UI, where a page's tools fit
-- Chapter 109 (delegated authority for agents) — which user an agent acts for, and with what
+- Chapter 21 (accessible patterns): names, roles and states, which agents read too
+- Chapter 89 (tool calls and the human in the loop): the same tools seen from the agent's side, and asking before acting
+- Chapter 93 (the agent protocol landscape): MCP, A2A and AG-UI, where a page's tools fit
+- Chapter 109 (delegated authority for agents): which user an agent acts for, and with what

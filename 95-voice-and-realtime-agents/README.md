@@ -18,9 +18,9 @@ The support agent gets a voice. Its answers now arrive as 20 ms packets of audio
 
 ## The code
 
-- [`stream`, `PLAYERS`, `target`, `play`](voice-and-realtime-agents.ts) — packet timing under congestion, and four ways to schedule playback
-- [`turns`, `POLICIES`, `bargeIn`](voice-and-realtime-agents.ts) — echo, coughs, backchannels and interruptions, and four barge-in policies
-- [`HISTORIES`, `unheardMs`](voice-and-realtime-agents.ts) — what the agent believes the user heard after a stop
+- [`stream`, `PLAYERS`, `target`, `play`](voice-and-realtime-agents.ts): packet timing under congestion, and four ways to schedule playback
+- [`turns`, `POLICIES`, `bargeIn`](voice-and-realtime-agents.ts): echo, coughs, backchannels and interruptions, and four barge-in policies
+- [`HISTORIES`, `unheardMs`](voice-and-realtime-agents.ts): what the agent believes the user heard after a stop
 
 ## Run it
 
@@ -67,11 +67,11 @@ Every millisecond of buffer is a millisecond of conversational delay, and conver
 
 ## How it's done in production
 
-- [RFC 3550, section 6.4.1: interarrival jitter](https://www.rfc-editor.org/rfc/rfc3550#section-6.4.1) — the running jitter estimate RTP receivers keep
-- [WebRTC NetEq](https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_coding/neteq/) — the adaptive jitter buffer inside browsers' WebRTC audio
-- [MDN: Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) and [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet) — scheduling and processing audio off the main thread
-- [MDN: echoCancellation](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation) — asking the browser to remove the speaker's sound from the mic
-- [OpenAI Realtime API: conversation.item.truncate](https://platform.openai.com/docs/api-reference/realtime-client-events/conversation/item/truncate) — telling the server how much of an answer's audio was played
+- [RFC 3550, section 6.4.1: interarrival jitter](https://www.rfc-editor.org/rfc/rfc3550#section-6.4.1): the running jitter estimate RTP receivers keep
+- [WebRTC NetEq](https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_coding/neteq/): the adaptive jitter buffer inside browsers' WebRTC audio
+- [MDN: Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) and [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet): scheduling and processing audio off the main thread
+- [MDN: echoCancellation](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation): asking the browser to remove the speaker's sound from the mic
+- [OpenAI Realtime API: conversation.item.truncate](https://platform.openai.com/docs/api-reference/realtime-client-events/conversation/item/truncate): telling the server how much of an answer's audio was played
 
 ## Interview angle
 
@@ -95,8 +95,8 @@ Every millisecond of buffer is a millisecond of conversational delay, and conver
 
 ## Challenges
 
-1. **`bargeInActions`** — turn agent playback events (`agentAudioStart`, `agentAudioEnd`, `played`) and mic events (`speechStart`, `speechEnd`) into duck, unduck and stop actions: thresholds count the overlap of speech with playback and fire only if the speech is still going when they are reached, a stop carries the last played position at or before it, and playback that ends while ducked unducks.
-2. **`playoutSchedule`** — given packets in arrival order (possibly reordered or duplicated) and a target delay, anchor the schedule on the first packet to arrive, report how many packets play, which are late and which are lost, and compute the RFC 3550 interarrival jitter over the unique packets in arrival order.
+1. **`bargeInActions`**: turn agent playback events (`agentAudioStart`, `agentAudioEnd`, `played`) and mic events (`speechStart`, `speechEnd`) into duck, unduck and stop actions: thresholds count the overlap of speech with playback and fire only if the speech is still going when they are reached, a stop carries the last played position at or before it, and playback that ends while ducked unducks.
+2. **`playoutSchedule`**: given packets in arrival order (possibly reordered or duplicated) and a target delay, anchor the schedule on the first packet to arrive, report how many packets play, which are late and which are lost, and compute the RFC 3550 interarrival jitter over the unique packets in arrival order.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 95-voice-and-realtime-agents
@@ -106,7 +106,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 27 (web workers) — work off the main thread
-- Chapter 28 (realtime transport) — WebSocket, SSE and WebRTC trade-offs
-- Chapter 60 (adaptive bitrate and media pipeline) — buffering for video, where delay matters less
-- Chapter 94 (agent observability and cost) — tracing a voice turn like any other run
+- Chapter 27 (web workers): work off the main thread
+- Chapter 28 (realtime transport): WebSocket, SSE and WebRTC trade-offs
+- Chapter 60 (adaptive bitrate and media pipeline): buffering for video, where delay matters less
+- Chapter 94 (agent observability and cost): tracing a voice turn like any other run

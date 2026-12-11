@@ -40,9 +40,9 @@ Model APIs with built-in citations return the quoted text and its location in th
 
 ## The code
 
-- [`corpus`, `readable`, `queries`, `WHERE`, `retrieve`, `where`](permission-aware-retrieval-and-citations.ts) — where permissions apply during retrieval
-- [`removals`, `SYNC`, `stale`](permission-aware-retrieval-and-citations.ts) — a stale copy of permissions in the index
-- [`answers`, `normalise`, `numbersIn`, `VERIFY`, `passes`, `verify`](permission-aware-retrieval-and-citations.ts) — checking citations against their sources
+- [`corpus`, `readable`, `queries`, `WHERE`, `retrieve`, `where`](permission-aware-retrieval-and-citations.ts): where permissions apply during retrieval
+- [`removals`, `SYNC`, `stale`](permission-aware-retrieval-and-citations.ts): a stale copy of permissions in the index
+- [`answers`, `normalise`, `numbersIn`, `VERIFY`, `passes`, `verify`](permission-aware-retrieval-and-citations.ts): checking citations against their sources
 
 ## Run it
 
@@ -90,14 +90,14 @@ Permission-aware retrieval only enforces the permissions that exist. Documents s
 
 ## How it's done in production
 
-- [Microsoft: get ready for Copilot with SharePoint Advanced Management](https://learn.microsoft.com/en-us/sharepoint/sharepoint-copilot-best-practices) — oversharing, access reviews and data access governance reports
-- [Microsoft: restricted content discovery](https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery) — hiding a site from Copilot and company-wide search without changing who can open it
-- [OpenFGA: search with permissions](https://openfga.dev/docs/interacting/search-with-permissions) — search then check, a local index fed by a change feed, or listing allowed objects first
-- [Elastic: document and field level security](https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level) — restricting which documents a role's searches return
-- [Pinecone: filter by metadata](https://docs.pinecone.io/guides/search/filter-by-metadata) — pre-filtering a vector search
-- [Zanzibar](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/) and [AuthZed on the new-enemy problem](https://authzed.com/blog/new-enemies) — why a stale copy of permissions leaks
-- [Anthropic: citations](https://platform.claude.com/docs/en/build-with-claude/citations) — cited text with character, page or block locations that are guaranteed to be valid
-- [Enabling LLMs to generate text with citations (ALCE)](https://arxiv.org/abs/2305.14627) — even the best models lacked complete citation support half the time on one dataset
+- [Microsoft: get ready for Copilot with SharePoint Advanced Management](https://learn.microsoft.com/en-us/sharepoint/sharepoint-copilot-best-practices): oversharing, access reviews and data access governance reports
+- [Microsoft: restricted content discovery](https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery): hiding a site from Copilot and company-wide search without changing who can open it
+- [OpenFGA: search with permissions](https://openfga.dev/docs/interacting/search-with-permissions): search then check, a local index fed by a change feed, or listing allowed objects first
+- [Elastic: document and field level security](https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level): restricting which documents a role's searches return
+- [Pinecone: filter by metadata](https://docs.pinecone.io/guides/search/filter-by-metadata): pre-filtering a vector search
+- [Zanzibar](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/) and [AuthZed on the new-enemy problem](https://authzed.com/blog/new-enemies): why a stale copy of permissions leaks
+- [Anthropic: citations](https://platform.claude.com/docs/en/build-with-claude/citations): cited text with character, page or block locations that are guaranteed to be valid
+- [Enabling LLMs to generate text with citations (ALCE)](https://arxiv.org/abs/2305.14627): even the best models lacked complete citation support half the time on one dataset
 
 ## Interview angle
 
@@ -121,8 +121,8 @@ Permission-aware retrieval only enforces the permissions that exist. Documents s
 
 ## Challenges
 
-1. **`permittedTopK`** — fetch result pages in order and check each page with one batch call, until `k` documents are allowed, results run out (an empty page) or `maxPages` pages (5 by default) have been fetched. Never check or return a document twice when pages overlap, and skip the call when a page holds only documents already seen. Return the allowed ids, the pages fetched, the batch calls made and whether the result is complete.
-2. **`verifyCitations`** — for each sentence, check each citation: the source must exist and the normalised quote (case, whitespace, curly quotes, dashes and thousands separators) must appear in the normalised source. Every standalone number in the sentence must appear in a quote that was found. Report problems in citation order, then numbers; a sentence with no citations has the single problem `no citation`. A sentence is supported when at least one quote was found and no number is missing.
+1. **`permittedTopK`**: fetch result pages in order and check each page with one batch call, until `k` documents are allowed, results run out (an empty page) or `maxPages` pages (5 by default) have been fetched. Never check or return a document twice when pages overlap, and skip the call when a page holds only documents already seen. Return the allowed ids, the pages fetched, the batch calls made and whether the result is complete.
+2. **`verifyCitations`**: for each sentence, check each citation: the source must exist and the normalised quote (case, whitespace, curly quotes, dashes and thousands separators) must appear in the normalised source. Every standalone number in the sentence must appear in a quote that was found. Report problems in citation order, then numbers; a sentence with no citations has the single problem `no citation`. A sentence is supported when at least one quote was found and no number is missing.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 106-permission-aware-retrieval-and-citations
@@ -132,7 +132,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 96 (authorization in the UI) — relationship-based permissions, batch checks and consistency tokens
-- Chapter 92 (agent UI security and evals) — what a model can leak through what the interface renders
-- Chapter 13 (typeahead) — ranking, latency budgets and racing requests in search
-- [OpenFGA: ListObjects](https://openfga.dev/docs/getting-started/perform-list-objects) — listing what a user may open before searching
+- Chapter 96 (authorization in the UI): relationship-based permissions, batch checks and consistency tokens
+- Chapter 92 (agent UI security and evals): what a model can leak through what the interface renders
+- Chapter 13 (typeahead): ranking, latency budgets and racing requests in search
+- [OpenFGA: ListObjects](https://openfga.dev/docs/getting-started/perform-list-objects): listing what a user may open before searching

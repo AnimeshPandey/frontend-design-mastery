@@ -2,7 +2,7 @@
 
 > Level: L3 · Part 7 · Builds on: 02
 
-> VDOM diff counters — same props → 0 child work. (No react package.)
+> VDOM diff counters: the same props mean 0 child work. (No react package.)
 
 ## The problem
 
@@ -53,11 +53,11 @@ Bailouts through memo and stable props skip work but cost a comparison on every 
 
 ## How it's done in production
 
-- React [Render and commit](https://react.dev/learn/render-and-commit) — the three steps this model counts
-- React [`memo`](https://react.dev/reference/react/memo) — the bailout, and why inline objects defeat it
-- React [Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state) — position, type and key decide identity
-- React [Keeping components pure](https://react.dev/learn/keeping-components-pure) — why render must have no side effects
-- React legacy docs [Reconciliation](https://legacy.reactjs.org/docs/reconciliation.html) — the diffing heuristics in the original words
+- React [Render and commit](https://react.dev/learn/render-and-commit): the three steps this model counts
+- React [`memo`](https://react.dev/reference/react/memo): the bailout, and why inline objects defeat it
+- React [Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state): position, type and key decide identity
+- React [Keeping components pure](https://react.dev/learn/keeping-components-pure): why render must have no side effects
+- React legacy docs [Reconciliation](https://legacy.reactjs.org/docs/reconciliation.html): the diffing heuristics in the original words
 
 ## Interview angle
 
@@ -79,8 +79,8 @@ Bailouts through memo and stable props skip work but cost a comparison on every 
 
 ## Challenges
 
-1. **`createKeyedReconciler`** — match children by key so a reorder reports `moves` and no `creates`.
-2. **`createMemoReconciler`** — accept a custom comparator so deep-equal props bail out.
+1. **`createKeyedReconciler`**: match children by key so a reorder reports `moves` and no `creates`.
+2. **`createMemoReconciler`**: accept a custom comparator so deep-equal props bail out.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 29-react-reconciliation-model
@@ -90,7 +90,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 30 (keys, lists and effects) — identity and the effect lifecycle
-- Chapter 31 (concurrent model) — render work that can be interrupted
-- Chapter 11 (virtualized list) — avoiding the work instead of bailing out of it
-- Chapter 04 (layout thrashing) — what the commit phase can cost
+- Chapter 30 (keys, lists and effects): identity and the effect lifecycle
+- Chapter 31 (concurrent model): render work that can be interrupted
+- Chapter 11 (virtualized list): avoiding the work instead of bailing out of it
+- Chapter 04 (layout thrashing): what the commit phase can cost

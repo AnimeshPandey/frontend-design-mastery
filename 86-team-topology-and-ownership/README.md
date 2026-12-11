@@ -16,10 +16,10 @@ A front-end group of four teams is organised by layer: a UI components team, a s
 
 ## The code
 
-- [`DOMAINS`, `LAYERS`, `SHARED`, `MODULES`, `history`](team-topology-and-ownership.ts) — the modules and a synthetic pull-request log
-- [`byLayer`, `crossTeam`](team-topology-and-ownership.ts) — ownership by layer and how often changes need several teams
-- [`coChange`, `cluster`, `ownershipFromClusters`](team-topology-and-ownership.ts) — clustering modules by co-change into team boundaries
-- [`viaReleases`](team-topology-and-ownership.ts) — the platform team's modules consumed as versioned releases
+- [`DOMAINS`, `LAYERS`, `SHARED`, `MODULES`, `history`](team-topology-and-ownership.ts): the modules and a synthetic pull-request log
+- [`byLayer`, `crossTeam`](team-topology-and-ownership.ts): ownership by layer and how often changes need several teams
+- [`coChange`, `cluster`, `ownershipFromClusters`](team-topology-and-ownership.ts): clustering modules by co-change into team boundaries
+- [`viaReleases`](team-topology-and-ownership.ts): the platform team's modules consumed as versioned releases
 
 ## Run it
 
@@ -71,11 +71,11 @@ Teams aligned to product areas own a change from end to end, which cuts hand-off
 
 ## How it's done in production
 
-- [Team Topologies: key concepts](https://teamtopologies.com/key-concepts) and [Martin Fowler: Team Topologies](https://martinfowler.com/bliki/TeamTopologies.html) — stream-aligned and platform teams and their interaction modes
-- [Melvin Conway: Conway's law](https://www.melconway.com/Home/Conways_Law.html) and [Martin Fowler: Conway's law](https://martinfowler.com/bliki/ConwaysLaw.html) — systems mirror the communication structure of the teams that build them
-- [GitHub: code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — encoding ownership so reviews are requested automatically
-- [code-maat](https://github.com/adamtornhill/code-maat) — mining version control for coupling and co-change
-- [Jaccard index](https://en.wikipedia.org/wiki/Jaccard_index) and [hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering) — the similarity measure and the clustering method used here
+- [Team Topologies: key concepts](https://teamtopologies.com/key-concepts) and [Martin Fowler: Team Topologies](https://martinfowler.com/bliki/TeamTopologies.html): stream-aligned and platform teams and their interaction modes
+- [Melvin Conway: Conway's law](https://www.melconway.com/Home/Conways_Law.html) and [Martin Fowler: Conway's law](https://martinfowler.com/bliki/ConwaysLaw.html): systems mirror the communication structure of the teams that build them
+- [GitHub: code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners): encoding ownership so reviews are requested automatically
+- [code-maat](https://github.com/adamtornhill/code-maat): mining version control for coupling and co-change
+- [Jaccard index](https://en.wikipedia.org/wiki/Jaccard_index) and [hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering): the similarity measure and the clustering method used here
 
 ## Interview angle
 
@@ -98,8 +98,8 @@ Teams aligned to product areas own a change from end to end, which cuts hand-off
 
 ## Challenges
 
-1. **`rebalance`** — improve ownership by swapping modules between teams, taking the swap that removes the most cross-team pull requests each step, and stopping when none helps, even if a better arrangement needs two coordinated swaps.
-2. **`teamApiViolations`** — list imports that cross team boundaries without a declared team interaction, plus imports of modules no team owns.
+1. **`rebalance`**: improve ownership by swapping modules between teams, taking the swap that removes the most cross-team pull requests each step, and stopping when none helps, even if a better arrangement needs two coordinated swaps.
+2. **`teamApiViolations`**: list imports that cross team boundaries without a declared team interaction, plus imports of modules no team owns.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 86-team-topology-and-ownership
@@ -109,7 +109,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 66 (dependency graph health) — enforcing boundaries between modules
-- Chapter 65 (monorepo and build caching) — what ownership looks like in a monorepo
-- Chapter 84 (decision frameworks and ADRs) — a reorganisation is a one-way door
-- [Architecture kit](../architecture-kit/) — the review checklist's questions on ownership
+- Chapter 66 (dependency graph health): enforcing boundaries between modules
+- Chapter 65 (monorepo and build caching): what ownership looks like in a monorepo
+- Chapter 84 (decision frameworks and ADRs): a reorganisation is a one-way door
+- [Architecture kit](../architecture-kit/): the review checklist's questions on ownership

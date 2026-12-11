@@ -55,14 +55,14 @@ A uniform grid is the simplest spatial index and works well when shapes are of s
 
 ## How it's done in production
 
-- [MDN: optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) — layering, off-screen rendering and avoiding full redraws
-- [MDN: setTransform](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setTransform) and [MDN: DOMMatrix](https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix) — the six-number affine matrix this chapter uses
-- [W3C Geometry Interfaces](https://www.w3.org/TR/geometry-1/) — the specification of `DOMMatrix` and `DOMRect`
-- [MDN: isPointInPath](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/isPointInPath) — the browser's exact hit test for paths
-- [MDN: OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas) — rendering cached layers or whole scenes off the main thread
-- Figma, [Building a professional design tool on the web](https://www.figma.com/blog/building-a-professional-design-tool-on-the-web/) — a custom renderer and document model instead of the DOM
-- [tldraw: the editor](https://tldraw.dev/docs/editor) — a shape store, hit testing and transforms in an open-source canvas editor
-- [Konva: performance tips](https://konvajs.org/docs/performance/All_Performance_Tips.html) — caching, layers and listening only where needed
+- [MDN: optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas): layering, off-screen rendering and avoiding full redraws
+- [MDN: setTransform](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setTransform) and [MDN: DOMMatrix](https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix): the six-number affine matrix this chapter uses
+- [W3C Geometry Interfaces](https://www.w3.org/TR/geometry-1/): the specification of `DOMMatrix` and `DOMRect`
+- [MDN: isPointInPath](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/isPointInPath): the browser's exact hit test for paths
+- [MDN: OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas): rendering cached layers or whole scenes off the main thread
+- Figma, [Building a professional design tool on the web](https://www.figma.com/blog/building-a-professional-design-tool-on-the-web/): a custom renderer and document model instead of the DOM
+- [tldraw: the editor](https://tldraw.dev/docs/editor): a shape store, hit testing and transforms in an open-source canvas editor
+- [Konva: performance tips](https://konvajs.org/docs/performance/All_Performance_Tips.html): caching, layers and listening only where needed
 
 ## Interview angle
 
@@ -86,8 +86,8 @@ A uniform grid is the simplest spatial index and works well when shapes are of s
 
 ## Challenges
 
-1. **`createQuadtree`** — a quadtree over a fixed area with `insert(id, box)`, `query(box)` returning every id whose box intersects, and `compared()` reporting how many boxes the last query compared; the test checks answers against brute force over 20,000 boxes and requires fewer than 400 comparisons per query on average.
-2. **`snap`** — align a moving box's left, centre or right edge (and top, middle or bottom) to the closest edge of any other box within a threshold, returning the offsets and the guide positions to draw, or `null` when nothing is close enough.
+1. **`createQuadtree`**: a quadtree over a fixed area with `insert(id, box)`, `query(box)` returning every id whose box intersects, and `compared()` reporting how many boxes the last query compared; the test checks answers against brute force over 20,000 boxes and requires fewer than 400 comparisons per query on average.
+2. **`snap`**: align a moving box's left, centre or right edge (and top, middle or bottom) to the closest edge of any other box within a threshold, returning the offsets and the guide positions to draw, or `null` when nothing is close enough.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 59-scene-graph-and-canvas-editor
@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo) — operations on scene data as the undo history
-- Chapter 38 (canvas virtual grid) — drawing only what is visible
-- Chapter 57 (CRDT and OT basics) — sharing scene edits between collaborators
-- Chapter 63 (map tiles and spatial rendering) — spatial indexing and caching at map scale
-- [W3C Geometry Interfaces](https://www.w3.org/TR/geometry-1/) — matrix and rectangle semantics in detail
+- Chapter 15 (undo and redo): operations on scene data as the undo history
+- Chapter 38 (canvas virtual grid): drawing only what is visible
+- Chapter 57 (CRDT and OT basics): sharing scene edits between collaborators
+- Chapter 63 (map tiles and spatial rendering): spatial indexing and caching at map scale
+- [W3C Geometry Interfaces](https://www.w3.org/TR/geometry-1/): matrix and rectangle semantics in detail

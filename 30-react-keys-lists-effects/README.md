@@ -54,10 +54,10 @@ Stable ids cost you an identifier per item, which is usually already there, and 
 
 ## How it's done in production
 
-- React [Rendering lists](https://react.dev/learn/rendering-lists) — where keys come from and the rules for them
-- React [Synchronizing with effects](https://react.dev/learn/synchronizing-with-effects) — setup, cleanup and dependencies
-- React [`StrictMode`](https://react.dev/reference/react/StrictMode) — why effects run twice in development
-- React [You might not need an effect](https://react.dev/learn/you-might-not-need-an-effect) — when to remove the effect instead of fixing it
+- React [Rendering lists](https://react.dev/learn/rendering-lists): where keys come from and the rules for them
+- React [Synchronizing with effects](https://react.dev/learn/synchronizing-with-effects): setup, cleanup and dependencies
+- React [`StrictMode`](https://react.dev/reference/react/StrictMode): why effects run twice in development
+- React [You might not need an effect](https://react.dev/learn/you-might-not-need-an-effect): when to remove the effect instead of fixing it
 
 ## Interview angle
 
@@ -79,8 +79,8 @@ Stable ids cost you an identifier per item, which is usually already there, and 
 
 ## Challenges
 
-1. **`checkExhaustiveDeps`** — given the values the body reads and the dependency array, report the missing ones.
-2. **`createPhaseModel`** — `scheduleLayout` and `scheduleEffect`, with `flush()` running layout work before effects.
+1. **`checkExhaustiveDeps`**: given the values the body reads and the dependency array, report the missing ones.
+2. **`createPhaseModel`**: `scheduleLayout` and `scheduleEffect`, with `flush()` running layout work before effects.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 30-react-keys-lists-effects
@@ -90,7 +90,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 29 (reconciliation model) — how keys feed the diff
-- Chapter 19 (memory leaks) — the same listener growth measured as retained listeners
-- Chapter 11 (virtualized list) — keys when rows mount and unmount as you scroll
-- Chapter 08 (abort and stale) — effects that fetch need cleanup too
+- Chapter 29 (reconciliation model): how keys feed the diff
+- Chapter 19 (memory leaks): the same listener growth measured as retained listeners
+- Chapter 11 (virtualized list): keys when rows mount and unmount as you scroll
+- Chapter 08 (abort and stale): effects that fetch need cleanup too

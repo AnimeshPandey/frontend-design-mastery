@@ -16,10 +16,10 @@ A team must choose a rendering strategy for a new product area. Someone builds a
 
 ## The code
 
-- [`totals`, `winner`](decision-frameworks-and-adrs.ts) — the weighted decision matrix
-- [`reweight`, `flipPoint`](decision-frameworks-and-adrs.ts) — the exact weight change that flips the winner
-- [`isOneWay`, `review`, `REVIEW`](decision-frameworks-and-adrs.ts) — one-way and two-way doors and the cost of each review policy
-- [`randomMatrix`](decision-frameworks-and-adrs.ts) — random matrices for the property test
+- [`totals`, `winner`](decision-frameworks-and-adrs.ts): the weighted decision matrix
+- [`reweight`, `flipPoint`](decision-frameworks-and-adrs.ts): the exact weight change that flips the winner
+- [`isOneWay`, `review`, `REVIEW`](decision-frameworks-and-adrs.ts): one-way and two-way doors and the cost of each review policy
+- [`randomMatrix`](decision-frameworks-and-adrs.ts): random matrices for the property test
 
 ## Run it
 
@@ -66,13 +66,13 @@ A decision matrix makes the criteria and their weights explicit, which is its re
 
 ## How it's done in production
 
-- [Michael Nygard: documenting architecture decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) and [adr.github.io](https://adr.github.io/) — the original ADR format and the tools around it
-- [Joel Parker Henderson: ADR examples and templates](https://github.com/joelparkerhenderson/architecture-decision-record) — many worked templates
-- [Thoughtworks Radar: lightweight ADRs](https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records) and [Microsoft: architecture decision records](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) — ADRs kept with the code
-- [Andrew Harmel-Law: scaling the practice of architecture, conversationally](https://martinfowler.com/articles/scaling-architecture-conversationally.html) — the advice process as an alternative to a review board
-- [Amazon 2016 shareholder letter](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders) — reversible two-way-door decisions and a lightweight process for them
-- [RFC 7282: on consensus and humming in the IETF](https://www.rfc-editor.org/rfc/rfc7282) — rough consensus, and addressing objections rather than counting votes
-- [Multiple-criteria decision analysis](https://en.wikipedia.org/wiki/Multiple-criteria_decision_analysis) and [sensitivity analysis](https://en.wikipedia.org/wiki/Sensitivity_analysis) — the methods behind the matrix and the flip point
+- [Michael Nygard: documenting architecture decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) and [adr.github.io](https://adr.github.io/): the original ADR format and the tools around it
+- [Joel Parker Henderson: ADR examples and templates](https://github.com/joelparkerhenderson/architecture-decision-record): many worked templates
+- [Thoughtworks Radar: lightweight ADRs](https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records) and [Microsoft: architecture decision records](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record): ADRs kept with the code
+- [Andrew Harmel-Law: scaling the practice of architecture, conversationally](https://martinfowler.com/articles/scaling-architecture-conversationally.html): the advice process as an alternative to a review board
+- [Amazon 2016 shareholder letter](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders): reversible two-way-door decisions and a lightweight process for them
+- [RFC 7282: on consensus and humming in the IETF](https://www.rfc-editor.org/rfc/rfc7282): rough consensus, and addressing objections rather than counting votes
+- [Multiple-criteria decision analysis](https://en.wikipedia.org/wiki/Multiple-criteria_decision_analysis) and [sensitivity analysis](https://en.wikipedia.org/wiki/Sensitivity_analysis): the methods behind the matrix and the flip point
 
 ## Interview angle
 
@@ -95,8 +95,8 @@ A decision matrix makes the criteria and their weights explicit, which is its re
 
 ## Challenges
 
-1. **`rankStability`** — Monte Carlo sensitivity: perturb every weight by up to a given spread, renormalise, and report how often each option wins across the samples, using an injected random number generator.
-2. **`lintAdr`** — check an ADR against this repository's template: a valid status and calendar date, all six sections, at least two options including keeping the current system, numbers in the context, and a revisit trigger.
+1. **`rankStability`**: Monte Carlo sensitivity: perturb every weight by up to a given spread, renormalise, and report how often each option wins across the samples, using an injected random number generator.
+2. **`lintAdr`**: check an ADR against this repository's template: a valid status and calendar date, all six sections, at least two options including keeping the current system, numbers in the context, and a revisit trigger.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 84-decision-frameworks-and-adrs
@@ -106,7 +106,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 50 (feature flags and rollouts) — making decisions reversible
-- Chapter 67 (migration strategies) — what it costs to undo a one-way door
-- [Architecture kit](../architecture-kit/) — the ADR template and ten worked ADRs
-- Chapter 56 (SLOs and error budgets) — numbers worth putting in an ADR's context
+- Chapter 50 (feature flags and rollouts): making decisions reversible
+- Chapter 67 (migration strategies): what it costs to undo a one-way door
+- [Architecture kit](../architecture-kit/): the ADR template and ten worked ADRs
+- Chapter 56 (SLOs and error budgets): numbers worth putting in an ADR's context

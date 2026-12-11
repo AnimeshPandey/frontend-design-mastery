@@ -66,10 +66,10 @@ HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and token
 - OWASP Session Management
 - RFC 6265bis / cookie prefixes
 - `Secure` + `SameSite`
-- OWASP [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) — cookie attributes and rotation
-- MDN [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) — `Secure`, `HttpOnly` and `SameSite` in practice
-- IETF [RFC 6265bis draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) — the current cookie spec, including `SameSite` and prefixes
-- OWASP [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) — double-submit and header checks
+- OWASP [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html): cookie attributes and rotation
+- MDN [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies): `Secure`, `HttpOnly` and `SameSite` in practice
+- IETF [RFC 6265bis draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis): the current cookie spec, including `SameSite` and prefixes
+- OWASP [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html): double-submit and header checks
 
 ## Interview angle
 
@@ -91,8 +91,8 @@ HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and token
 
 ## Challenges
 
-1. **`createRefreshRotator`** — rotate refresh tokens and invalidate the previous one.
-2. **`createCsrfGuard`** — compare double-submit tokens against cross-site requests.
+1. **`createRefreshRotator`**: rotate refresh tokens and invalidate the previous one.
+2. **`createCsrfGuard`**: compare double-submit tokens against cross-site requests.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/23-tokens-and-storage).
 

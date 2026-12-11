@@ -54,11 +54,11 @@ Federation buys independent deploys and team autonomy, but pays with runtime cou
 
 ## How it's done in production
 
-- webpack [Module Federation](https://webpack.js.org/concepts/module-federation/) — hosts, remotes and the `shared` configuration
-- [Module Federation](https://module-federation.io/) — the bundler-independent project and its runtime
-- Martin Fowler [Micro Frontends](https://martinfowler.com/articles/micro-frontends.html) — integration approaches and their trade-offs
-- [micro-frontends.org](https://micro-frontends.org/) — the original case for independently deployed front ends
-- MDN [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) — a native way to share one copy of a module
+- webpack [Module Federation](https://webpack.js.org/concepts/module-federation/): hosts, remotes and the `shared` configuration
+- [Module Federation](https://module-federation.io/): the bundler-independent project and its runtime
+- Martin Fowler [Micro Frontends](https://martinfowler.com/articles/micro-frontends.html): integration approaches and their trade-offs
+- [micro-frontends.org](https://micro-frontends.org/): the original case for independently deployed front ends
+- MDN [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap): a native way to share one copy of a module
 
 ## Interview angle
 
@@ -81,8 +81,8 @@ Federation buys independent deploys and team autonomy, but pays with runtime cou
 
 ## Challenges
 
-1. **`createRangedFederation`** — share a dependency when a remote's version satisfies the host's semver `range`.
-2. **`createContractGate`** — `acceptRemote({ contract })` rejects a remote whose contract differs from `hostContract`.
+1. **`createRangedFederation`**: share a dependency when a remote's version satisfies the host's semver `range`.
+2. **`createContractGate`**: `acceptRemote({ contract })` rejects a remote whose contract differs from `hostContract`.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 37-module-federation-tradeoffs
@@ -92,7 +92,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting) — the simpler alternative with one build
-- Chapter 26 (SSR and hydration) — why server-rendering remotes is hard
-- Chapter 36 (iframe isolation) — the heavier isolation option
-- Chapter 24 (CSP and Trusted Types) — restricting where remote code can load from
+- Chapter 17 (code splitting): the simpler alternative with one build
+- Chapter 26 (SSR and hydration): why server-rendering remotes is hard
+- Chapter 36 (iframe isolation): the heavier isolation option
+- Chapter 24 (CSP and Trusted Types): restricting where remote code can load from
