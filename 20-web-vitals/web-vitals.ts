@@ -85,3 +85,18 @@ export function cumulativeLayoutShift(trace: Trace): number {
   }
   return sum;
 }
+
+export type ElementTimingEvent = { type: "element-timing"; atMs: number; elementId: string; name: string };
+
+export function attributeLcp(trace: { events: (TraceEvent | ElementTimingEvent)[] }) {
+  const paints = trace.events.filter((e): e is TraceEvent => e.type !== "element-timing");
+  const lcp = largestContentfulPaint({ events: paints });
+  const timing = trace.events.find(
+    (e): e is ElementTimingEvent => e.type === "element-timing" && e.elementId === lcp.elementId,
+  );
+  return { elementId: lcp.elementId, lcpMs: lcp.lcpMs, name: timing?.name ?? null, renderMs: timing?.atMs ?? null };
+}
+
+export function interactionToNextPaintFiltered(trace: { events: (TraceEvent & { exclude?: boolean })[] }): number {
+  return interactionToNextPaint({ events: trace.events.filter((e) => !(e.type === "interaction" && e.exclude)) });
+}

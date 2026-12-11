@@ -82,3 +82,50 @@ export function createSpaNavigator(): SpaNavigator {
     },
   };
 }
+
+type HeapNode = { id: string; attached: boolean };
+
+export function detectDetachedRetention(opts: { createNode: () => { id: string }; holdInClosure: boolean }) {
+  const node: HeapNode = { ...opts.createNode(), attached: true };
+  const document = new Set<HeapNode>([node]);
+  const closures: HeapNode[][] = [];
+  if (opts.holdInClosure) closures.push([node]);
+  document.delete(node);
+  node.attached = false;
+  const reachable = new Set<HeapNode>([...document, ...closures.flat()]);
+  const detached = [...reachable].filter((n) => !n.attached);
+  return {
+    detachedCount: detached.length,
+    detachedIds: detached.map((n) => n.id),
+    retainedByClosure: detached.some((n) => closures.some((c) => c.includes(n))),
+  };
+}
+
+export class WeakRefCache<K, V extends object> {
+  private entries = new Map<K, WeakRef<V>>();
+
+  set(key: K, value: V): void {
+    this.entries.set(key, new WeakRef(value));
+  }
+
+  get(key: K): V | undefined {
+    const value = this.entries.get(key)?.deref();
+    if (value === undefined) this.entries.delete(key);
+    return value;
+  }
+
+  collect(): number {
+    let dropped = 0;
+    for (const [key, ref] of this.entries) {
+      if (ref.deref() === undefined) {
+        this.entries.delete(key);
+        dropped++;
+      }
+    }
+    return dropped;
+  }
+
+  get size(): number {
+    return this.entries.size;
+  }
+}

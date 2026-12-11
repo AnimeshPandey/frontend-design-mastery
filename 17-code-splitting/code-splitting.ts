@@ -91,3 +91,41 @@ export function createBundleGraph(opts: BundleGraphOptions): BundleGraph {
     },
   };
 }
+
+export function createBundleGraphWithShared(opts: BundleGraphOptions) {
+  const graph = createBundleGraph(opts);
+  const owner = new Map<string, string>();
+  for (const id of graph.initialModuleIds()) owner.set(id, opts.entry);
+  const usage = new Map<string, number>();
+  for (const mods of Object.values(opts.routes)) for (const id of mods) usage.set(id, (usage.get(id) ?? 0) + 1);
+  return {
+    ...graph,
+    navigate(routeId: string, nav: { nowMs: number; networkBytesPerMs: number }): NavigateResult {
+      for (const id of opts.routes[routeId] ?? []) if (!owner.has(id)) owner.set(id, routeId);
+      return graph.navigate(routeId, nav);
+    },
+    sharedModules(): string[] {
+      return [...usage].filter(([, n]) => n > 1).map(([id]) => id).sort();
+    },
+    attributedTo(moduleId: string): string | undefined {
+      return owner.get(moduleId);
+    },
+  };
+}
+
+export function createVisibleImport(opts: { moduleId: string; bytes: number }) {
+  let startedAtMs: number | null = null;
+  return {
+    moduleId: opts.moduleId,
+    bytes: opts.bytes,
+    get started() {
+      return startedAtMs !== null;
+    },
+    get startedAtMs() {
+      return startedAtMs;
+    },
+    onVisible(atMs: number) {
+      startedAtMs ??= atMs;
+    },
+  };
+}

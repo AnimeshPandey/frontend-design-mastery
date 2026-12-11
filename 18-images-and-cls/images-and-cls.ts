@@ -93,3 +93,30 @@ export function createImageSlot(opts: {
     },
   };
 }
+
+export function pickSrcSet(opts: { candidates: { url: string; width: number }[]; cssWidth: number; dpr: number }): string {
+  if (opts.candidates.length === 0) throw new Error("pickSrcSet needs at least one candidate");
+  const target = opts.cssWidth * opts.dpr;
+  const sorted = [...opts.candidates].sort((a, b) => a.width - b.width);
+  return (sorted.find((c) => c.width >= target) ?? sorted.at(-1)!).url;
+}
+
+export function createLqipSlot(opts: { width: number; height: number; viewport: Viewport; x?: number; y?: number }) {
+  const box: Rect = { x: opts.x ?? 0, y: opts.y ?? 0, width: opts.width, height: opts.height };
+  let stage: "empty" | "placeholder" | "full" = "empty";
+  return {
+    get stage() {
+      return stage;
+    },
+    showPlaceholder() {
+      stage = "placeholder";
+      return { box: { ...box }, shift: 0 };
+    },
+    showFull(naturalWidth: number, naturalHeight: number) {
+      stage = "full";
+      const scale = Math.min(box.width / naturalWidth, box.height / naturalHeight);
+      const content = { width: naturalWidth * scale, height: naturalHeight * scale };
+      return { box: { ...box }, content, shift: layoutShiftScore(box, box, opts.viewport) };
+    },
+  };
+}

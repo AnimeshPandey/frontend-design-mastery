@@ -26,6 +26,8 @@ export type HistoryStack<S> = {
   execute(command: Command<S>): void;
   undo(): void;
   redo(): void;
+  beginTransaction(): void;
+  commitTransaction(label?: string): void;
 };
 
 type Entry<S> = { command: Command<S>; before: S; at: number };
@@ -41,6 +43,7 @@ export function createHistoryStack<S>(
   let state = initial;
   const undoStack: Entry<S>[] = [];
   const redoStack: Entry<S>[] = [];
+  let tx: { before: S; commands: Command<S>[] } | null = null;
 
   return {
     get state() {
@@ -58,7 +61,33 @@ export function createHistoryStack<S>(
     get redoDepth() {
       return redoStack.length;
     },
+    beginTransaction() {
+      if (tx) throw new Error("transaction already open");
+      tx = { before: state, commands: [] };
+    },
+    commitTransaction(label = "transaction") {
+      if (!tx) throw new Error("no open transaction");
+      const { before, commands } = tx;
+      tx = null;
+      if (commands.length === 0) return;
+      const after = state;
+      const composite: Command<S> = {
+        id: `tx-${commands.map((c) => c.id).join("+")}`,
+        label,
+        apply: (st) => commands.reduce((acc, c) => c.apply(acc), st),
+        invert: () => ({ id: `inv-tx`, label: `undo ${label}`, apply: () => before, invert: () => composite }),
+      };
+      undoStack.push({ command: composite, before, at: now() });
+      if (undoStack.length > limit) undoStack.shift();
+      redoStack.length = 0;
+      state = after;
+    },
     execute(command: Command<S>) {
+      if (tx) {
+        state = command.apply(state);
+        tx.commands.push(command);
+        return;
+      }
       const t = now();
       const top = undoStack[undoStack.length - 1];
       if (
@@ -148,6 +177,34 @@ export function insertTextCommand(
       if (!next.id.startsWith("ins-")) return null;
       const nextChunk = next.id.slice(4);
       return insertTextCommand(chunk + nextChunk);
+    },
+  };
+}
+
+export function createBranchingHistory<S>(initial: S, _opts: { now?: () => number } = {}) {
+  const log: Command<S>[] = [];
+  let state = initial;
+  const replay = () => {
+    state = log.reduce((acc, c) => c.apply(acc), initial);
+  };
+  return {
+    get state() {
+      return state;
+    },
+    get commands(): readonly Command<S>[] {
+      return log;
+    },
+    execute(command: Command<S>) {
+      log.push(command);
+      state = command.apply(state);
+    },
+    undo() {
+      if (log.pop()) replay();
+    },
+    undoSelective(index: number) {
+      if (index < 0 || index >= log.length) throw new Error(`no command at ${index}`);
+      log.splice(index, 1);
+      replay();
     },
   };
 }
