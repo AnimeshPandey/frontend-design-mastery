@@ -6613,5 +6613,77 @@
       "local check",
       "escalat"
     ]
+  },
+  {
+    "concept": "paired evaluation",
+    "chapter": "113",
+    "also": [
+      "51"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "paired",
+      "flipped"
+    ]
+  },
+  {
+    "concept": "LLM judge",
+    "chapter": "113",
+    "also": [
+      "92"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "judge",
+      "criteria"
+    ]
+  },
+  {
+    "concept": "Cohen's kappa",
+    "chapter": "113",
+    "also": [
+      "51"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "kappa",
+      "chance"
+    ]
+  },
+  {
+    "concept": "criteria drift",
+    "chapter": "113",
+    "also": [
+      "92"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "criteria drift",
+      "labelling"
+    ]
+  },
+  {
+    "concept": "pinned model snapshot",
+    "chapter": "113",
+    "also": [
+      "49"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "pin",
+      "snapshot"
+    ]
+  },
+  {
+    "concept": "per-slice canary",
+    "chapter": "113",
+    "also": [
+      "50"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "canary",
+      "slice"
+    ]
   }
 ]
