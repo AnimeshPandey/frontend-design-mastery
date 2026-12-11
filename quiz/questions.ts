@@ -211,4 +211,8 @@ export const QUESTIONS: Q[] = [
   ["51", "What does a sample ratio mismatch indicate?", ["The treatment worked","Assignment or logging is losing or misplacing users in one arm","The test needs more metrics","The conversion rate is low"], 1, "Results from a broken split are suspect."],
   ["51", "What do both arms of an A/A test receive?", ["Different prices","Different layouts","The same experience","No logging"], 2, "Any significant difference is a false positive or a bug."],
   ["51", "In the chapter 51 demo, what false-positive rates do one look and 10 peeks give?", ["0% and 5%","5% and 5%","19.5% and 4.9%","4.9% with one look and 19.5% with 10 peeks"], 3, "Peeking roughly quadruples the false-positive rate."],
+  ["52", "Why does grouping errors by raw message create thousands of issues?", ["Messages embed ids, URLs and values that differ for the same bug","Browsers translate messages","Errors are encrypted","Messages are truncated"], 0, "Normalize the message and drop frame locations."],
+  ["52", "Which transport reliably sends the last events when a page is hidden?", ["A plain fetch in unload","sendBeacon or fetch with keepalive on pagehide","A setTimeout after unload","A synchronous XHR in a promise"], 1, "The browser keeps the request alive after the page goes."],
+  ["52", "What does tail-based sampling make possible?", ["Faster page loads","Smaller bundles","Keeping every session that ended with an error while sampling the rest","Deleting old events"], 2, "The decision is made after the trace ends."],
+  ["52", "In the chapter 52 demo, how many issues do 1,000 errors from 3 bugs form?", ["1,000 by fingerprint","3 by raw message","999 for both","999 by raw message and 3 by fingerprint"], 3, "Fingerprints strip ids and locations."],
 ];
