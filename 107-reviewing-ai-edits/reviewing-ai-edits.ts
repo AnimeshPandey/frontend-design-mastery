@@ -124,3 +124,60 @@ export function review(rng: Rng, cs: Change[], how: Review) {
   }
   return { shippedPer1000: (shipped / hunks) * 1_000, discardedPer1000: (discarded / hunks) * 1_000, seconds: seconds / cs.length };
 }
+
+export type LineHunk = { at: number; remove: number; insert: string[] };
+
+export function diffHunks(a: string[], b: string[]): LineHunk[] {
+  const L = Array.from({ length: a.length + 1 }, () => new Int32Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) L[i]![j] = a[i] === b[j] ? L[i + 1]![j + 1]! + 1 : Math.max(L[i + 1]![j]!, L[i]![j + 1]!);
+  const hunks: LineHunk[] = [];
+  let cur: LineHunk | null = null;
+  for (let i = 0, j = 0; i < a.length || j < b.length; ) {
+    if (i < a.length && j < b.length && a[i] === b[j]) {
+      cur = null;
+      i++;
+      j++;
+      continue;
+    }
+    if (!cur) hunks.push((cur = { at: i, remove: 0, insert: [] }));
+    if (j < b.length && (i === a.length || L[i]![j + 1]! >= L[i + 1]![j]!)) cur.insert.push(b[j++]!);
+    else (cur.remove++, i++);
+  }
+  return hunks;
+}
+
+const MARK = { mine: "<<<<<<< mine", split: "=======", theirs: ">>>>>>> theirs" };
+
+export function merge3(base: string[], mine: string[], theirs: string[]) {
+  const all = [...diffHunks(base, mine).map((h) => ({ ...h, side: 0 })), ...diffHunks(base, theirs).map((h) => ({ ...h, side: 1 }))].sort((x, y) => x.at - y.at || x.side - y.side);
+  const lines: string[] = [];
+  let conflicts = 0;
+  let pos = 0;
+  for (let k = 0; k < all.length; ) {
+    const group = [all[k++]!];
+    const start = group[0]!.at;
+    let end = start + group[0]!.remove;
+    while (k < all.length && (all[k]!.at < end || group.some((g) => g.at === all[k]!.at))) {
+      end = Math.max(end, all[k]!.at + all[k]!.remove);
+      group.push(all[k++]!);
+    }
+    const version = (side: number) => {
+      const out: string[] = [];
+      let p = start;
+      for (const h of group.filter((g) => g.side === side)) {
+        out.push(...base.slice(p, h.at), ...h.insert);
+        p = h.at + h.remove;
+      }
+      return [...out, ...base.slice(p, end)];
+    };
+    lines.push(...base.slice(pos, start));
+    const [m, t] = [version(0), version(1)];
+    const sides = new Set(group.map((g) => g.side));
+    if (sides.size === 1) lines.push(...(sides.has(0) ? m : t));
+    else if (m.join("\n") === t.join("\n")) lines.push(...m);
+    else (lines.push(MARK.mine, ...m, MARK.split, ...t, MARK.theirs), conflicts++);
+    pos = end;
+  }
+  return { lines: [...lines, ...base.slice(pos)], conflicts };
+}
