@@ -3041,5 +3041,69 @@
       "snap",
       "guide"
     ]
+  },
+  {
+    "concept": "adaptive bitrate streaming",
+    "chapter": "60",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "bitrate",
+      "ladder",
+      "segment"
+    ]
+  },
+  {
+    "concept": "throughput-based ABR",
+    "chapter": "60",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "throughput rule",
+      "safety margin"
+    ]
+  },
+  {
+    "concept": "buffer-based ABR",
+    "chapter": "60",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "buffer-based",
+      "reservoir",
+      "cushion"
+    ]
+  },
+  {
+    "concept": "video quality of experience",
+    "chapter": "60",
+    "also": [
+      "52"
+    ],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "qoe",
+      "stall",
+      "startup"
+    ]
+  },
+  {
+    "concept": "Media Source Extensions",
+    "chapter": "60",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "media source extensions"
+    ]
+  },
+  {
+    "concept": "switching hysteresis",
+    "chapter": "60",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "hysteresis",
+      "one rung"
+    ]
   }
 ]
