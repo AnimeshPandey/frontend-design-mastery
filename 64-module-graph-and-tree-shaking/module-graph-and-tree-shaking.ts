@@ -64,3 +64,43 @@ export function instances(map: ExportsMap, importers: Array<"import" | "require"
     return wraps[file] ?? file;
   })).size;
 }
+
+export function evaluationOrder(mods: Mod[], entry: string): { order: string[]; backEdges: [string, string][] } {
+  const byId = new Map(mods.map((m) => [m.id, m]));
+  const order: string[] = [];
+  const backEdges: [string, string][] = [];
+  const state = new Map<string, "active" | "done">();
+  const visit = (id: string) => {
+    state.set(id, "active");
+    for (const { from } of byId.get(id)!.imports) {
+      const s = state.get(from);
+      if (s === "active") backEdges.push([id, from]);
+      else if (!s) visit(from);
+    }
+    state.set(id, "done");
+    order.push(id);
+  };
+  visit(entry);
+  return { order, backEdges };
+}
+
+export type Stmt = { declares?: string; uses: string[]; pure: boolean };
+
+export function shake(stmts: Stmt[], usedExports: string[]): number[] {
+  const kept = new Set<number>();
+  const need = [...usedExports];
+  const want = (i: number) => {
+    if (kept.has(i)) return;
+    kept.add(i);
+    need.push(...stmts[i]!.uses);
+  };
+  stmts.forEach((s, i) => !s.pure && want(i));
+  const seen = new Set<string>();
+  while (need.length) {
+    const name = need.pop()!;
+    if (seen.has(name)) continue;
+    seen.add(name);
+    stmts.forEach((s, i) => s.declares === name && want(i));
+  }
+  return [...kept].sort((a, b) => a - b);
+}
