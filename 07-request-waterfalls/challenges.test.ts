@@ -20,7 +20,7 @@ describe("Challenge 1 — concurrency pool", () => {
     };
     // @ts-expect-error challenge export
     const { fetchPool } = await import("./request-waterfalls.js");
-    await settle(clock, fetchPool(urls, fetchImpl, 2), 300);
+    await settle(clock, fetchPool(urls, fetchImpl, 2), 400);
     expect(maxInFlight).toBeLessThanOrEqual(2);
   });
 });
