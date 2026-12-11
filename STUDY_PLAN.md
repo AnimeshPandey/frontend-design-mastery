@@ -130,6 +130,17 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 88 | [77 cross-origin-isolation](77-cross-origin-isolation/) |
 | 89 | Mock [22](interviews/22-auth-and-session.md), scored with [LEVELS.md](interviews/LEVELS.md) |
 
+## Week 14 — Advanced rendering and delivery (Part 18)
+
+| Day | Unit |
+|-----|------|
+| 90 | [78 animation-pipeline](78-animation-pipeline/) |
+| 91 | [79 rsc-and-islands](79-rsc-and-islands/) |
+| 92 | [80 prefetch-prerender-and-bfcache](80-prefetch-prerender-and-bfcache/) |
+| 93 | [81 cdn-and-edge-architecture](81-cdn-and-edge-architecture/) |
+| 94 | [82 http-transport-and-prioritization](82-http-transport-and-prioritization/) |
+| 95 | [83 adaptive-loading-and-device-tiers](83-adaptive-loading-and-device-tiers/), then run the [labs](labs/README.md) on all three engines |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01–02
@@ -141,5 +152,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Collaboration and media:** 57–63, then 15, 28, 33, 38
 - **Platform architecture:** 64–71, then 17, 37, 40, 54
 - **Security, identity and privacy:** 72–77, then 22, 23, 24, 36
+- **Advanced rendering and delivery:** 78–83, then 03, 06, 17, 20, 26
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

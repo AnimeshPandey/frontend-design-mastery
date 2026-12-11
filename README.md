@@ -37,16 +37,16 @@ npm run demo -- 01          # debounce vs throttle
 npm run demo -- 07          # request waterfalls
 npm run demo -- 11          # virtualized list
 npm run demo -- 12          # infinite scroll
-npm test                    # unit and property tests across 77 chapters + designs
+npm test                    # unit and property tests across 83 chapters + designs
 ```
 
 **Have an hour?** Read [START_HERE.md](START_HERE.md) — four predict-then-run stops (ends on Design 01).
 
-Sample demo captures: [assets/demos/](assets/demos/) · Browser labs (soft CI): `npm run labs`
+Sample demo captures: [assets/demos/](assets/demos/) · Browser labs on Chromium, Firefox and WebKit (soft CI): `npm run labs`, see [labs/README.md](labs/README.md)
 
-## Chapters (v1.7 — 77)
+## Chapters (v1.8 — 83)
 
-Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
+Parts 1–12 (01–41) cover the browser, data, interaction, performance, accessibility, security, architecture and the packs. Part 13 (42–48, Architect Edition) covers client state and data: who owns state, how it propagates, and how it reaches the server and the URL. Part 14 (49–56) covers delivery and reliability: shipping safely, measuring what users get, and alerting on it. Part 15 (57–63) covers collaboration, editors and media: documents that merge, canvases, video, charts, calendars and maps. Part 16 (64–71) covers platform architecture: module graphs, builds, boundaries, migrations, component APIs, CSS at scale and plugins. Part 17 (72–77) covers security, identity and privacy: CORS, OAuth and PKCE, the supply chain, passkeys, consent and cross-origin isolation. Part 18 (78–83) covers advanced rendering and delivery: the animation pipeline, server components and islands, speculation and the back/forward cache, CDNs and the edge, HTTP transport and priorities, and adaptive loading. Each chapter from 42 carries a `Level` line (L3–L6) and the chapters it builds on.
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -127,6 +127,12 @@ Parts 1–12 (01–41) cover the browser, data, interaction, performance, access
 | 75 | [75 · WebAuthn & Passkeys](75-webauthn-and-passkeys/) | a look-alike page takes 727 accounts with passwords, 661 with one-time codes, 0 with passkeys; 0 of 200 replays accepted. |
 | 76 | [76 · Privacy & Consent Architecture](76-privacy-and-consent-architecture/) | 7 of 7 optional scripts run before the choice when loaded eagerly, 0 with a default-deny loader; placeholders stop frame tracking. |
 | 77 | [77 · Cross-Origin Isolation](77-cross-origin-isolation/) | COOP + COEP require-corp blocks 4 of 9 embeds and breaks 2 of 2 popup flows, 0 and 0 after fixes; filter 800 ms → 115 ms. |
+| 78 | [78 · Animation Pipeline](78-animation-pipeline/) | animating left/top drops 50 of 120 frames, a compositor transform 0; explicit Euler springs reach 6.51e+3 with 250 ms frames, substeps stay at 1.000. |
+| 79 | [79 · Server Components & Islands](79-rsc-and-islands/) | full hydration ships 327 KB and hydrates 1220 nodes, islands 106 KB and 160; 3 of 8 props cannot cross a client boundary. |
+| 80 | [80 · Prefetch, Prerender & bfcache](80-prefetch-prerender-and-bfcache/) | prefetching every link: 147 ms but 850 KB wasted a navigation, hover 273 ms for 120 KB; an unload listener turns 10 ms back navigations into 453 ms. |
+| 81 | [81 · CDN & Edge Architecture](81-cdn-and-edge-architecture/) | a normalised key lifts the edge hit rate from 33.8% to 60.4%, a shield cuts origin requests to 24542; Vary: Cookie hits 0.3%. |
+| 82 | [82 · HTTP Transport & Prioritization](82-http-transport-and-prioritization/) | HTTP/2 without priorities paints the hero at 3569 ms against 1832 ms on HTTP/1.1, 880 ms with fetchpriority; loss holds back 19 of 31 resources on TCP, 0 on QUIC. |
+| 83 | [83 · Adaptive Loading & Device Tiers](83-adaptive-loading-and-device-tiers/) | the full page loads in 14.7 s at p75 and kills 1009 tabs; lite first with a measured upgrade loads in 2.6 s, kills 0 and gives 40% the full page. |
 
 Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLOSSARY.md](GLOSSARY.md).
 
@@ -139,7 +145,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (308 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (616). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (332 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (664). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 
@@ -163,6 +169,8 @@ All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Design a component library, CSS system or plugin API | 68, 69, 70, 71, 40 |
 | Design sign-in, sessions or passkeys | 73, 75, 72, 23, 26 |
 | Secure third parties, consent or shared memory | 74, 76, 77, 24, 36 |
+| Make animation and interaction smooth on slow devices | 78, 83, 04, 05, 20 |
+| Speed up navigation and delivery | 80, 81, 82, 79, 06, 17 |
 
 ## How to study
 
