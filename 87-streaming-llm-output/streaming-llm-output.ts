@@ -167,3 +167,49 @@ export function stopAt(chunks: NetworkChunk[], stopMs: number, abort: boolean): 
   const late = chunks.filter((c) => c.at > stopMs).flatMap((c) => c.tokens);
   return { tokensAfterStop: late.length, bytesAfterStop: late.reduce((n, t) => n + frame(t).length, 0) };
 }
+
+export function parseSse(reads: string[]): { events: { type: string; data: string; id: string }[]; retry: number | null } {
+  const events: { type: string; data: string; id: string }[] = [];
+  let retry: number | null = null;
+  let lastId = "";
+  let type = "";
+  let data = "";
+  let text = reads.join("");
+  if (text.startsWith("﻿")) text = text.slice(1);
+  const lines = text.split(/\r\n|\r|\n/);
+  lines.pop();
+  for (const line of lines) {
+    if (line === "") {
+      if (data !== "") events.push({ type: type || "message", data: data.slice(0, -1), id: lastId });
+      data = "";
+      type = "";
+      continue;
+    }
+    if (line.startsWith(":")) continue;
+    const colon = line.indexOf(":");
+    const field = colon < 0 ? line : line.slice(0, colon);
+    let value = colon < 0 ? "" : line.slice(colon + 1);
+    if (value.startsWith(" ")) value = value.slice(1);
+    if (field === "data") data += value + "\n";
+    else if (field === "event") type = value;
+    else if (field === "id" && !value.includes("\0")) lastId = value;
+    else if (field === "retry" && /^\d+$/.test(value)) retry = Number(value);
+  }
+  return { events, retry };
+}
+
+export function guardTail(text: string): { shown: string; held: string } {
+  const { open } = blocks(text);
+  if (open.startsWith("```")) return { shown: text, held: "" };
+  const base = text.length - open.length;
+  const cuts: number[] = [];
+  const bold = [...open.matchAll(/\*\*/g)].map((m) => m.index!);
+  if (bold.length % 2) cuts.push(bold[bold.length - 1]!);
+  const ticks = [...open.matchAll(/`/g)].map((m) => m.index!);
+  if (ticks.length % 2) cuts.push(ticks[ticks.length - 1]!);
+  const link = /\[[^\]]*(\]\([^)]*)?$/.exec(open);
+  if (link) cuts.push(link.index);
+  if (!cuts.length) return { shown: text, held: "" };
+  const at = base + Math.min(...cuts);
+  return { shown: text.slice(0, at), held: text.slice(at) };
+}
