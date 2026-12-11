@@ -128,3 +128,66 @@ export function memory(rng: Rng, rates: number[], how: Memory, days: number): { 
   peaks.sort((a, b) => a - b);
   return { peakP95: peaks[Math.floor(peaks.length * 0.95)]!, crashesPer1000: (crashes / rates.length) * 1000 * (30 / days), idleReloads: reloads / rates.length * (30 / days) };
 }
+
+type AuditApp = {
+  webPreferences: { nodeIntegration: boolean; contextIsolation: boolean; sandbox: boolean };
+  exposed: { name: string; channel?: string; passthrough?: boolean }[];
+  handlers: { channel: string; capability: Capability; validatesArgs: boolean; checksSender: boolean }[];
+};
+type Severity = "critical" | "high" | "medium" | "low";
+type Finding = { rule: string; severity: Severity; detail?: string };
+const SEVERITIES: Severity[] = ["critical", "high", "medium", "low"];
+
+export function ipcAudit(app: AuditApp): { risk: Severity | "none"; reachable: string[]; findings: Finding[] } {
+  const { nodeIntegration, contextIsolation, sandbox } = app.webPreferences;
+  const findings: Finding[] = [];
+  if (nodeIntegration) findings.push({ rule: "node-integration", severity: "critical" });
+  if (!contextIsolation) findings.push({ rule: "no-context-isolation", severity: "critical" });
+  if (!sandbox) findings.push({ rule: "no-sandbox", severity: "high" });
+  for (const e of app.exposed) if (e.passthrough) findings.push({ rule: "raw-ipc", severity: "critical", detail: e.name });
+  for (const e of app.exposed) if (e.channel && !app.handlers.some((h) => h.channel === e.channel)) findings.push({ rule: "unknown-channel", severity: "low", detail: e.name });
+  const everything = nodeIntegration || !contextIsolation || app.exposed.some((e) => e.passthrough);
+  const reachable = app.handlers.filter((h) => everything || app.exposed.some((e) => e.channel === h.channel));
+  for (const h of reachable) {
+    if (h.capability === "ui") continue;
+    if (!h.validatesArgs) findings.push({ rule: "unvalidated-args", severity: "high", detail: h.channel });
+    if (!h.checksSender) findings.push({ rule: "unchecked-sender", severity: "medium", detail: h.channel });
+  }
+  const risk = SEVERITIES.find((s) => findings.some((f) => f.severity === s)) ?? "none";
+  return { risk, reachable: reachable.map((h) => h.channel), findings };
+}
+
+const compareIds = (a: string, b: string) => {
+  const na = /^\d+$/.test(a);
+  const nb = /^\d+$/.test(b);
+  return na && nb ? Number(a) - Number(b) : na ? -1 : nb ? 1 : a < b ? -1 : a > b ? 1 : 0;
+};
+
+const compareVersions = (a: string, b: string) => {
+  const [coreA, preA] = [a.split("-")[0]!, a.split("-").slice(1).join("-")];
+  const [coreB, preB] = [b.split("-")[0]!, b.split("-").slice(1).join("-")];
+  const ca = coreA.split(".").map(Number);
+  const cb = coreB.split(".").map(Number);
+  for (let i = 0; i < 3; i++) if (ca[i] !== cb[i]) return ca[i]! - cb[i]!;
+  if (!preA || !preB) return preA ? -1 : preB ? 1 : 0;
+  const pa = preA.split(".");
+  const pb = preB.split(".");
+  for (let i = 0; i < Math.min(pa.length, pb.length); i++) {
+    const c = compareIds(pa[i]!, pb[i]!);
+    if (c) return c;
+  }
+  return pa.length - pb.length;
+};
+
+export function supportWindow(clients: Record<string, number>, slo: number): { oldest: string; versions: string[]; covered: number } {
+  const live = Object.entries(clients).filter(([, n]) => n > 0).sort(([a], [b]) => compareVersions(b, a));
+  const total = live.reduce((s, [, n]) => s + n, 0);
+  const versions: string[] = [];
+  let sum = 0;
+  for (const [v, n] of live) {
+    versions.push(v);
+    sum += n;
+    if (sum / total >= slo) break;
+  }
+  return { oldest: versions[versions.length - 1]!, versions, covered: sum / total };
+}
