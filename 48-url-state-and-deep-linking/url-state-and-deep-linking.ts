@@ -128,3 +128,37 @@ export function typeQuery(text: string, policy: "push" | "replace-then-push") {
   }
   return { keystrokes: text.length, entries: h.length() - startLength, backsToLeave: backs };
 }
+
+export function canonicalize(search: string, defaults: Record<string, string>): string {
+  const pairs = new Map<string, [string, string]>();
+  for (const [k, v] of new URLSearchParams(search)) {
+    if (v === "" || defaults[k] === v) continue;
+    pairs.set(`${k}\u0000${v}`, [k, v]);
+  }
+  const sorted = [...pairs.values()].sort(([ak, av], [bk, bv]) => (ak === bk ? (av < bv ? -1 : 1) : ak < bk ? -1 : 1));
+  return new URLSearchParams(sorted).toString();
+}
+
+export function createRestoringRouter(initial: string) {
+  const entries: { url: string; transient: Record<string, unknown> }[] = [{ url: initial, transient: {} }];
+  let index = 0;
+  const at = () => ({ url: entries[index]!.url, transient: { ...entries[index]!.transient } });
+  return {
+    navigate(url: string) {
+      entries.splice(index + 1);
+      entries.push({ url, transient: {} });
+      index++;
+    },
+    setTransient(state: Record<string, unknown>) {
+      entries[index]!.transient = { ...state };
+    },
+    back() {
+      if (index > 0) index--;
+      return at();
+    },
+    forward() {
+      if (index < entries.length - 1) index++;
+      return at();
+    },
+  };
+}
