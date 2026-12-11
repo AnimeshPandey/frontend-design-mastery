@@ -61,3 +61,31 @@ export function payback(b: BuildCase, horizon = 104) {
 export function randomItems(rng: Rng, n: number): Initiative[] {
   return Array.from({ length: n }, (_, k) => ({ name: `item ${k + 1}`, kind: rng.next() < 0.5 ? "debt" : "product", points: rng.int(1, 12), value: rng.int(1, 100) }));
 }
+
+export function selectWithPrerequisites(items: Initiative[], capacity: number, requires: Record<string, string[]>) {
+  let best = { mask: 0, value: 0, points: 0 };
+  const index = new Map(items.map((i, k) => [i.name, k]));
+  for (let mask = 0; mask < 1 << items.length; mask++) {
+    let points = 0;
+    let value = 0;
+    let ok = true;
+    items.forEach((i, k) => {
+      if (!(mask & (1 << k))) return;
+      points += i.points;
+      value += i.value;
+      for (const need of requires[i.name] ?? []) if (!(mask & (1 << index.get(need)!))) ok = false;
+    });
+    if (ok && points <= capacity && (value > best.value || (value === best.value && points < best.points))) best = { mask, value, points };
+  }
+  return { chosen: items.filter((_, k) => best.mask & (1 << k)).map((i) => i.name), value: best.value };
+}
+
+export function discountedPayback(o: { investment: number; weeklySaving: number; weeklyCost: number; rampWeeks: number; annualRate: number; horizonWeeks: number }) {
+  let npv = -o.investment;
+  let week: number | null = null;
+  for (let w = 1; w <= o.horizonWeeks; w++) {
+    npv += (o.weeklySaving * Math.min(1, w / o.rampWeeks) - o.weeklyCost) * (1 + o.annualRate) ** (-w / 52);
+    if (week === null && npv >= 0) week = w;
+  }
+  return { week, npv };
+}
