@@ -137,3 +137,82 @@ export function deploy(fs: InFlight[], at: number, d: Deploy) {
   }
   return { failed, skipped, codeDays: d.branch ? oldDays : 0, workerDays: d.keepOld ? oldDays : 0 };
 }
+
+export type JournalEntry = { kind: "step" | "signal"; name: string; value: unknown };
+export type RunContext = { step<T>(name: string, fn: () => T): T; waitFor(name: string): unknown };
+
+const PARK = Symbol("park");
+
+export function replay<R>(history: JournalEntry[], workflow: (ctx: RunContext) => R, signals: Record<string, unknown> = {}) {
+  const out = [...history];
+  const ran: string[] = [];
+  let pos = 0;
+  let waitingFor = "";
+  const recorded = (kind: JournalEntry["kind"], name: string) => {
+    const e = out[pos];
+    if (!e) return undefined;
+    if (e.kind !== kind || e.name !== name) throw new Error(`non-deterministic: journal has ${e.kind} "${e.name}" at ${pos}, code asked for ${kind} "${name}"`);
+    pos++;
+    return e;
+  };
+  const ctx: RunContext = {
+    step<T>(name: string, fn: () => T): T {
+      const e = recorded("step", name);
+      if (e) return e.value as T;
+      const value = fn();
+      out.push({ kind: "step", name, value });
+      ran.push(name);
+      pos++;
+      return value;
+    },
+    waitFor(name: string) {
+      const e = recorded("signal", name);
+      if (e) return e.value;
+      if (!Object.hasOwn(signals, name)) {
+        waitingFor = name;
+        throw PARK;
+      }
+      out.push({ kind: "signal", name, value: signals[name] });
+      pos++;
+      return signals[name];
+    },
+  };
+  let result: R;
+  try {
+    result = workflow(ctx);
+  } catch (e) {
+    if (e === PARK) return { status: "waiting" as const, waitingFor, history: out, ran };
+    throw e;
+  }
+  if (pos < out.length) throw new Error(`non-deterministic: the code finished with ${out.length - pos} journal entries left`);
+  return { status: "done" as const, result, history: out, ran };
+}
+
+const canonical = (v: unknown): string =>
+  Array.isArray(v) ? `[${v.map(canonical).join(",")}]`
+  : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`).join(",")}}`
+  : JSON.stringify(v);
+
+export type EffectRecord<R> = { payload: string; state: "started" | "done"; result?: R };
+
+export function effectsOnce<P, R>(perform: (payload: P) => R, store: Map<string, EffectRecord<R>>) {
+  return (key: string, payload: P): R => {
+    if (!key || key.length > 255) throw new RangeError("idempotency keys are 1-255 characters");
+    const p = canonical(payload);
+    const seen = store.get(key);
+    if (seen) {
+      if (seen.payload !== p) throw new Error(`idempotency key "${key}" reused with a different payload`);
+      if (seen.state === "started") throw new Error(`idempotency key "${key}" is in progress`);
+      return seen.result as R;
+    }
+    store.set(key, { payload: p, state: "started" });
+    try {
+      const result = perform(payload);
+      store.set(key, { payload: p, state: "done", result });
+      return result;
+    } catch (e) {
+      store.delete(key);
+      throw e;
+    }
+  };
+}
