@@ -96,3 +96,62 @@ export function accepts(handler: (typeof HANDLERS)[number], m: Message, declared
   if (m.source !== "app A") return false;
   return handler === "check the source window" || contractOk(m.data, declaredModes);
 }
+
+const VIEW_METHODS = new Set([...ALLOWED, "notifications/message"]);
+const BEFORE_INIT = new Set(["ui/initialize", "ui/notifications/initialized", "ping"]);
+
+export function validateMessage(msg: unknown, state: { initialized: boolean; declaredModes: string[] }): string[] {
+  if (msg === null || typeof msg !== "object" || Array.isArray(msg)) return ["message must be an object"];
+  const m = msg as Record<string, any>;
+  if (m.jsonrpc !== "2.0") return ['jsonrpc must be "2.0"'];
+  const hasId = "id" in m;
+  if (hasId && !(typeof m.id === "string" || Number.isInteger(m.id))) return ["id must be a string or an integer"];
+  if (!("method" in m)) {
+    if (!hasId || ("result" in m) === ("error" in m)) return ["a response needs an id and exactly one of result or error"];
+    if ("error" in m && !(Number.isInteger(m.error?.code) && typeof m.error?.message === "string")) return ["error needs an integer code and a string message"];
+    return [];
+  }
+  if (typeof m.method !== "string" || !VIEW_METHODS.has(m.method)) return [`method ${String(m.method)} is not allowed from a view`];
+  if ("params" in m && (m.params === null || typeof m.params !== "object")) return ["params must be an object or an array"];
+  if (m.method === "ui/initialize" && !hasId) return ["ui/initialize must be a request"];
+  if (!state.initialized && !BEFORE_INIT.has(m.method)) return [`${m.method} before the view is initialized`];
+  const p = m.params ?? {};
+  if (m.method === "ui/notifications/size-changed") {
+    for (const k of ["width", "height"]) if (k in p && !(typeof p[k] === "number" && Number.isFinite(p[k]) && p[k] >= 0)) return [`${k} must be a non-negative number`];
+  }
+  if (m.method === "ui/open-link" && !(typeof p.url === "string" && /^https?:\/\//i.test(p.url))) return ["url must be http or https"];
+  if (m.method === "ui/request-display-mode" && !state.declaredModes.includes(p.mode)) return [`mode ${String(p.mode)} was not declared`];
+  if (m.method === "tools/call" && typeof p.name !== "string") return ["tools/call needs a tool name"];
+  return [];
+}
+
+type Side = { versions: string[]; extensions: Record<string, Record<string, unknown>> };
+
+export function negotiate(client: Side, server: Side) {
+  const common = client.versions.filter((v) => server.versions.includes(v)).sort();
+  if (!common.length) throw new Error(`no common protocol version; the server supports ${[...server.versions].sort().join(", ")}`);
+  const extensions: Record<string, Record<string, unknown>> = {};
+  const dropped: string[] = [];
+  for (const id of new Set([...Object.keys(client.extensions), ...Object.keys(server.extensions)])) {
+    const a = client.extensions[id];
+    const b = server.extensions[id];
+    if (!a || !b) {
+      dropped.push(id);
+      continue;
+    }
+    const merged: Record<string, unknown> = {};
+    let ok = true;
+    for (const k of Object.keys(a).filter((k) => k in b)) {
+      const [x, y] = [a[k], b[k]];
+      if (Array.isArray(x) && Array.isArray(y)) {
+        const both = x.filter((v) => y.includes(v));
+        if (!both.length) ok = false;
+        merged[k] = both;
+      } else if (JSON.stringify(x) === JSON.stringify(y)) merged[k] = x;
+      else ok = false;
+    }
+    if (ok) extensions[id] = merged;
+    else dropped.push(id);
+  }
+  return { version: common.at(-1)!, extensions, dropped: dropped.sort() };
+}
