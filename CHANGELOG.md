@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.0
+
+- Part 15, collaboration, editors and media (Architect Edition): 57 CRDT and OT basics, 58 rich-text document model, 59 scene graph and canvas editor, 60 adaptive bitrate and media pipeline, 61 time-series downsampling and charts, 62 calendar layout and time, 63 map tiles and spatial rendering. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.
+- Mocks 15 to 19: a collaborative document editor, a whiteboard or design tool, a video streaming UI, an email client and a calendar application, each with level expectations.
+- `concepts.json` gains a "Collaboration, editors & media" category; 297 concepts in all.
+- Study plan week 11 and a collaboration and media short track.
+
 ## v1.4.0
 
 - Part 14, delivery and reliability (Architect Edition): 49 deployment skew and versioning, 50 feature flags and rollouts, 51 experimentation and metrics, 52 frontend observability, 53 client resilience patterns, 54 testing architecture, 55 performance regression and budgets, 56 SLOs and error budgets. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions.

@@ -52,6 +52,11 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 12 | [Design faceted product listing](12-faceted-search.md) | 12, 13, 18, 42, 46, 48 |
 | 13 | [Design an analytics and telemetry SDK](13-analytics-sdk.md) | 01, 20, 28, 33, 52 |
 | 14 | [Design a feature-flag and experiment client](14-feature-flag-client.md) | 26, 49, 50, 51 |
+| 15 | [Design a collaborative document editor](15-collaborative-editor.md) | 15, 28, 33, 57, 58 |
+| 16 | [Design a whiteboard or design tool](16-whiteboard-design-tool.md) | 15, 28, 38, 57, 59 |
+| 17 | [Design a video streaming UI](17-video-player.md) | 17, 18, 21, 60 |
+| 18 | [Design an email client](18-email-client.md) | 11, 12, 14, 33, 45, 46 |
+| 19 | [Design a calendar application](19-calendar-app.md) | 11, 33, 46, 62 |
 
 ## Red-flag bank
 
