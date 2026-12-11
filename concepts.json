@@ -6180,5 +6180,77 @@
       "oversharing",
       "restricted content discovery"
     ]
+  },
+  {
+    "concept": "three-way merge",
+    "chapter": "107",
+    "also": [
+      "57"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "three-way merge",
+      "conflict"
+    ]
+  },
+  {
+    "concept": "anchored edits",
+    "chapter": "107",
+    "also": [
+      "15"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "search and replace",
+      "unique"
+    ]
+  },
+  {
+    "concept": "line-number patches",
+    "chapter": "107",
+    "also": [
+      "58"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "line number",
+      "wrong lines"
+    ]
+  },
+  {
+    "concept": "speculative edits",
+    "chapter": "107",
+    "also": [
+      "87"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "speculative edits",
+      "whole file"
+    ]
+  },
+  {
+    "concept": "hunk-level review",
+    "chapter": "107",
+    "also": [
+      "15"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "hunk by hunk",
+      "unwanted"
+    ]
+  },
+  {
+    "concept": "minimal line diff",
+    "chapter": "107",
+    "also": [
+      "57"
+    ],
+    "category": "AI product engineering",
+    "terms": [
+      "minimal line diff",
+      "myers"
+    ]
   }
 ]
