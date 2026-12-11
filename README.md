@@ -148,7 +148,7 @@ Tracks: [STUDY_PLAN.md](STUDY_PLAN.md) · [CHEATSHEET.md](CHEATSHEET.md) · [GLO
 | [03 Data grid](designs/03-data-grid/) | Scroll window, undo, batched layouts | [Interview 05](interviews/05-data-grid.md) |
 | [04 Notifications](designs/04-notifications/) | Coalesce burst, optimistic read, live region | [Interview 04](interviews/04-notifications.md) |
 
-All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (344 MCQs). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (688). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
+All 22 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](interviews/LEVELS.md)): [interviews/](interviews/). Quiz: `npm run quiz` (344 MCQs; `npm run quiz -- --level L5` for one difficulty level). Flashcards: [flashcards/frontend-design-mastery.tsv](flashcards/frontend-design-mastery.tsv) (688), or import [the Anki file](flashcards/frontend-design-mastery.anki.txt) with File → Import (Anki 2.1.54 or later; tags by chapter, level and difficulty). Company loops: [COMPANY_MAPPING.md](COMPANY_MAPPING.md).
 
 ## Ace the interview
 

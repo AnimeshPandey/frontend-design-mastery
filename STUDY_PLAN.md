@@ -1,6 +1,6 @@
 # Study plan (v1.0 — ~8 weeks)
 
-Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki (`flashcards/frontend-design-mastery.tsv`).
+Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
 **Daily budget:** 1–2 hours; mock and design days run 2–3 hours. A mock may cite chapters you have not reached yet as preview items; day 35 revisits them.
 
