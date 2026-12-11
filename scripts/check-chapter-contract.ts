@@ -124,6 +124,10 @@ for (const dir of chapters) {
   );
   if (links.size < 3) fail("production links", dir, `${links.size} distinct https links (need ≥3)`);
   const challenges = numbered(sec.get("Challenges") ?? "");
+  if (!md.includes(`](../assets/${dir}.svg)`) || !existsSync(join(ROOT, "assets", `${dir}.svg`))) {
+    fail("diagram", dir, `How it works must embed ../assets/${dir}.svg`);
+  }
+  if (md.split(/\s+/).length < 750) fail("depth", dir, "README under 750 words");
   const unit = readdirSync(join(ROOT, dir)).find((f) => f.endsWith(".test.ts") && f !== "challenges.test.ts");
   if (!unit || !/\b(it|describe)\(\s*["'`][^"'`]*property/i.test(readFileSync(join(ROOT, dir, unit), "utf8"))) {
     fail("property test", dir, "no it()/describe() titled with \"property\" in the chapter's unit tests");
