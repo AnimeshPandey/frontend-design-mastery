@@ -2923,5 +2923,59 @@
     "terms": [
       "interleav"
     ]
+  },
+  {
+    "concept": "document schema and normalization",
+    "chapter": "58",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "schema",
+      "normaliz"
+    ]
+  },
+  {
+    "concept": "steps and step maps",
+    "chapter": "58",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "step",
+      "stepmap"
+    ]
+  },
+  {
+    "concept": "position mapping",
+    "chapter": "58",
+    "also": [
+      "57"
+    ],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "mappos",
+      "assoc"
+    ]
+  },
+  {
+    "concept": "marks and runs",
+    "chapter": "58",
+    "also": [],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "mark",
+      "run"
+    ]
+  },
+  {
+    "concept": "paste coercion",
+    "chapter": "58",
+    "also": [
+      "22"
+    ],
+    "category": "Collaboration, editors & media",
+    "terms": [
+      "paste",
+      "coerce"
+    ]
   }
 ]
