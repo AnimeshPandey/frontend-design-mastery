@@ -118,3 +118,44 @@ export function cadence(cs: Change[], c: Cadence) {
   }
   return { threatDays, openAtYearEnd, hours: Math.round(hours) };
 }
+
+export type Flow = { from: string; to: string; data: string };
+
+export function crossings(zones: Record<string, string>, flows: Flow[]) {
+  const seen = new Set<string>();
+  const out: (Flow & { boundary: string })[] = [];
+  for (const f of flows) {
+    const a = zones[f.from];
+    const b = zones[f.to];
+    if (a === undefined) throw new Error(`no zone for ${f.from}`);
+    if (b === undefined) throw new Error(`no zone for ${f.to}`);
+    const key = `${f.from}\u0000${f.to}\u0000${f.data}`;
+    if (a === b || seen.has(key)) continue;
+    seen.add(key);
+    out.push({ ...f, boundary: `${a} -> ${b}` });
+  }
+  return out;
+}
+
+export function planFixes(
+  ts: { id: string; likelihood: number; impact: number; cost: number }[],
+  { capacity, quarters }: { capacity: number; quarters: number },
+) {
+  const ratio = (t: (typeof ts)[number]) => (t.likelihood * t.impact) / t.cost;
+  const ranked = [...ts].sort((a, b) => ratio(b) - ratio(a) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const unschedulable = ranked.filter((t) => t.cost > capacity).map((t) => t.id);
+  let pending = ranked.filter((t) => t.cost <= capacity);
+  const plan: string[][] = [];
+  for (let q = 0; q < quarters; q++) {
+    let room = capacity;
+    const taken: string[] = [];
+    pending = pending.filter((t) => {
+      if (t.cost > room) return true;
+      room -= t.cost;
+      taken.push(t.id);
+      return false;
+    });
+    plan.push(taken);
+  }
+  return { quarters: plan, left: pending.map((t) => t.id), unschedulable };
+}
