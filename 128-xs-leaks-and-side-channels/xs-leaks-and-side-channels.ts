@@ -179,3 +179,36 @@ export function rollout(es: Endpoint[], r: Rollout) {
   }
   return { brokenDays, exposed };
 }
+
+export type FetchRequest = { site?: string; method: string; mode: string; dest: string; path: string; origin?: string };
+export type IsolationPolicy = { publicPaths: string[]; corsOrigins: string[]; framePaths: string[] };
+
+const under = (path: string, prefixes: string[]) => {
+  const p = path.split("?")[0]!;
+  return prefixes.some((x) => p === x || p.startsWith(`${x}/`));
+};
+
+export function isolationPolicy(req: FetchRequest, policy: IsolationPolicy): { allow: boolean; reason: string } {
+  if (!req.site) return { allow: true, reason: "no metadata" };
+  if (req.site !== "cross-site") return { allow: true, reason: "same site" };
+  if (under(req.path, policy.publicPaths)) return { allow: true, reason: "public path" };
+  if (req.mode === "cors" && req.origin && policy.corsOrigins.includes(req.origin)) return { allow: true, reason: "cors allowlist" };
+  if (req.mode === "navigate" && req.method === "GET") {
+    if (req.dest === "iframe" || req.dest === "frame") {
+      if (under(req.path, policy.framePaths)) return { allow: true, reason: "embeddable path" };
+    } else if (req.dest !== "object" && req.dest !== "embed") return { allow: true, reason: "navigation" };
+  }
+  return { allow: false, reason: "cross-site" };
+}
+
+export type ObservedResponse = { status: number; frames: number; redirected: boolean; framable: boolean };
+
+export function leakChannels(responses: ObservedResponse[]): string[] {
+  const differs = (f: (r: ObservedResponse) => unknown) => new Set(responses.map(f)).size > 1;
+  const out: string[] = [];
+  if (differs((r) => r.status >= 200 && r.status < 300)) out.push("error events");
+  if (differs((r) => r.frames)) out.push("frame counting");
+  if (differs((r) => r.redirected)) out.push("redirects");
+  if (differs((r) => r.framable)) out.push("framing");
+  return out;
+}
