@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createReconciler, h } from "./react-reconciliation-model.js";
+import { STATE_HOMES, createReconciler, h, keystrokeCost, renderPass } from "./react-reconciliation-model.js";
 import { mulberry32 } from "../lib/rng.js";
 import type { VNode } from "./react-reconciliation-model.js";
 
@@ -39,5 +39,30 @@ describe("property: bailouts", () => {
       expect(third.renders).toBe(third.bailouts + third.commits);
       expect(third.bailouts).toBe(t.children.length);
     }
+  });
+});
+
+describe("renderPass", () => {
+  it("renders a memo child only when its props changed", () => {
+    const tree = {
+      name: "P",
+      costMs: 1,
+      trigger: true,
+      children: [
+        { name: "A", costMs: 1, memo: true },
+        { name: "B", costMs: 1, memo: true, propsChange: true, children: [{ name: "C", costMs: 1 }] },
+      ],
+    };
+    expect(renderPass(tree)).toEqual({ renders: 3, compares: 2, ms: 3 });
+  });
+
+  it("counts renders per keystroke for each home of the form state", () => {
+    expect(STATE_HOMES.map((x) => keystrokeCost(x))).toEqual([
+      { renders: 275, compares: 0, ms: 57.1 },
+      { renders: 3, compares: 54, ms: 0.608 },
+      { renders: 51, compares: 1, ms: 5.102 },
+      { renders: 1, compares: 50, ms: 0.2 },
+      { renders: 1, compares: 0, ms: 0.1 },
+    ]);
   });
 });

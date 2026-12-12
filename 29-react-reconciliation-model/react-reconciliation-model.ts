@@ -93,3 +93,63 @@ export function createReconciler(): Reconciler {
     },
   };
 }
+
+export type Comp = { name: string; costMs: number; memo?: boolean; propsChange?: boolean; trigger?: boolean; selector?: boolean; children?: Comp[] };
+export const COMPARE_MS = 0.002;
+
+// A component renders when its own state, context or selection changed, or its parent rendered and memo did not stop it.
+export function renderPass(n: Comp, parentRendered = false, acc = { renders: 0, compares: 0, ms: 0 }) {
+  if (n.selector) acc.compares++;
+  let rendered = !!n.trigger;
+  if (!rendered && parentRendered) {
+    if (n.memo) acc.compares++;
+    rendered = !n.memo || !!n.propsChange;
+  }
+  if (rendered) {
+    acc.renders++;
+    acc.ms += n.costMs;
+  }
+  for (const c of n.children ?? []) renderPass(c, rendered, acc);
+  return acc;
+}
+
+export const STATE_HOMES = [
+  { how: "form values in App state", kind: "app" },
+  { how: "in App state, children wrapped in memo", kind: "appMemo" },
+  { how: "in a context every field reads", kind: "context" },
+  { how: "in an external store, each field selects its value", kind: "store" },
+  { how: "in the field's own state", kind: "local" },
+] as const;
+export type StateHome = (typeof STATE_HOMES)[number];
+
+// App > Header, Sidebar (20 items), Form (50 fields), Table (200 rows); the user types in field 0.
+export function formTree(home: StateHome): Comp {
+  const k = home.kind;
+  const memo = k === "appMemo";
+  const many = (n: number, f: (i: number) => Comp) => Array.from({ length: n }, (_, i) => f(i));
+  const field = (i: number): Comp => ({
+    name: "Field",
+    costMs: 0.1,
+    memo,
+    propsChange: i === 0,
+    trigger: (k === "context") || ((k === "local" || k === "store") && i === 0),
+    selector: k === "store",
+  });
+  const form: Comp = { name: "Form", costMs: 0.2, memo: memo || k === "context", propsChange: memo, children: many(50, field) };
+  return {
+    name: "App",
+    costMs: 0.2,
+    trigger: k === "app" || k === "appMemo",
+    children: [
+      { name: "Header", costMs: 0.1, memo },
+      { name: "Sidebar", costMs: 0.1, memo, children: many(20, () => ({ name: "Item", costMs: 0.05 })) },
+      k === "context" ? { name: "FormProvider", costMs: 0.1, trigger: true, children: [form] } : form,
+      { name: "Table", costMs: 0.5, memo, children: many(200, () => ({ name: "Row", costMs: 0.25 })) },
+    ],
+  };
+}
+
+export function keystrokeCost(home: StateHome) {
+  const r = renderPass(formTree(home));
+  return { renders: r.renders, compares: r.compares, ms: Math.round((r.ms + r.compares * COMPARE_MS) * 1000) / 1000 };
+}
