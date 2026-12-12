@@ -3,6 +3,7 @@
  * Bad index keys swap state; effect cleanup prevents listener growth.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type Row = { id: string; label: string };
 
 export type ListState = {
@@ -103,4 +104,50 @@ export function createLeakyEffectModel(): EffectHandle {
     listenerCount: () => listeners,
     unmount: () => 0,
   };
+}
+
+export type ChatSession = { screen: number[]; emits: number[][] };
+
+// Each render is a keystroke in the message box; 2% of them switch room, and every room posts now and then.
+export function chatSession(rng: Rng, renders: number, rooms = 20): ChatSession {
+  const screen: number[] = [];
+  const emits: number[][] = [];
+  let room = 0;
+  for (let i = 0; i < renders; i++) {
+    if (i > 0 && rng.next() < 0.02) room = (room + 1 + Math.floor(rng.next() * (rooms - 1))) % rooms;
+    screen.push(room);
+    emits.push(Array.from({ length: rooms }, (_, r) => r).filter(() => rng.next() < 0.03));
+  }
+  return { screen, emits };
+}
+
+export const EFFECT_DEPS = [
+  { how: "[options], an object built during render", kind: "object" },
+  { how: "[] so it connects once", kind: "empty" },
+  { how: "[roomId] without cleanup", kind: "noCleanup" },
+  { how: "[roomId] with cleanup", kind: "cleanup" },
+] as const;
+export type EffectDeps = (typeof EFFECT_DEPS)[number];
+
+export function chatEffectRun(s: ChatSession, e: EffectDeps) {
+  let sockets: number[] = [];
+  let opened = 0;
+  let wrong = 0;
+  let missed = 0;
+  s.screen.forEach((room, i) => {
+    const changed = i === 0 || room !== s.screen[i - 1];
+    const runs = e.kind === "object" || (e.kind === "empty" ? i === 0 : changed);
+    if (runs) {
+      if (e.kind !== "noCleanup") sockets = [];
+      sockets.push(room);
+      opened++;
+    }
+    for (const r of s.emits[i]!) {
+      const got = sockets.filter((x) => x === r).length;
+      if (r !== room) wrong += got;
+      else if (got === 0) missed++;
+      else wrong += got - 1;
+    }
+  });
+  return { opened, openAtEnd: sockets.length, wrong, missed };
 }
