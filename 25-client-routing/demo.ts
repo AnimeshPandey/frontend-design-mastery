@@ -1,5 +1,6 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { createRouter } from "./client-routing.js";
+import { mulberry32 } from "../lib/rng.js";
+import { RELEASES_H, SKEW_POLICIES, createRouter, openTabs, skewRun } from "./client-routing.js";
 
 const routes = [
   { path: "/", name: "home" },
@@ -53,9 +54,16 @@ table(
 section("[2/3] What changed");
 section("  Back/forward reuses history entries with saved scrollY.");
 section("  Dirty form sets a blocker so navigate returns blocked.");
-section("[3/3] What the numbers mean");
-section(`  Sample match /users/42 → name=${sample?.name} id=${sample?.params.id}`);
+section(`[3/3] 2,000 tabs over a week with ${RELEASES_H.length} releases: what old tabs do with lazy route chunks`);
+const tabsOpen = openTabs(mulberry32(25), 2000);
+const skew = SKEW_POLICIES.map((p) => ({ how: p.how, ...skewRun(tabsOpen, p) }));
+const pct = (n: number) => `${((100 * n) / skew[0]!.navs).toFixed(1)}%`;
+table(
+  ["after a release", "failed navigations", "full reloads", "navigations on superseded code", "longest on superseded code (h)"],
+  skew.map((r) => [r.how, String(r.failed), String(r.reloads), pct(r.stale), String(r.longestH)]),
+);
 result([
   `params ${paramOk}/50; scroll restores ${restoredOk}; blocked ${blocked}.`,
   "History keeps scroll Y; dirty forms block navigation.",
+  `${skew[0]!.navs} navigations: deleting old chunks failed ${skew[0]!.failed} and still left ${pct(skew[0]!.stale)} on superseded code; keeping them ${pct(skew[2]!.stale)} for up to ${skew[2]!.longestH} h; a full load on the first navigation after a release ${pct(skew[3]!.stale)} for ${skew[3]!.reloads} reloads.`,
 ]);

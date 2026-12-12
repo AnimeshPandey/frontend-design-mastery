@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRouter } from "./client-routing.js";
+import { SKEW_POLICIES, createRouter, skewRun } from "./client-routing.js";
 import { mulberry32 } from "../lib/rng.js";
 
 const routes = [
@@ -75,5 +75,17 @@ describe("property: history stays consistent", () => {
         expect(r.location()).toBe(here);
       }
     }
+  });
+});
+
+describe("skewRun", () => {
+  it("trades failed navigations, reloads and stale code after a release", () => {
+    const tab = [{ openH: 9, navsH: [9.5, 11, 12], routes: [0, 0, 1] }];
+    expect(SKEW_POLICIES.map((p) => skewRun(tab, p))).toEqual([
+      { navs: 3, failed: 1, reloads: 1, stale: 1, longestH: 1 },
+      { navs: 3, failed: 0, reloads: 1, stale: 1, longestH: 1 },
+      { navs: 3, failed: 0, reloads: 0, stale: 2, longestH: 2 },
+      { navs: 3, failed: 0, reloads: 1, stale: 0, longestH: 0 },
+    ]);
   });
 });
