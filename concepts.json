@@ -7477,5 +7477,77 @@
       "major",
       "api version"
     ]
+  },
+  {
+    "concept": "non-extractable device keys",
+    "chapter": "125",
+    "also": [
+      "23"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "non-extractable",
+      "indexeddb"
+    ]
+  },
+  {
+    "concept": "sealing content to device keys",
+    "chapter": "125",
+    "also": [
+      "75"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "x25519",
+      "hpke"
+    ]
+  },
+  {
+    "concept": "passkey prf backup",
+    "chapter": "125",
+    "also": [
+      "75"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "prf",
+      "printed key"
+    ]
+  },
+  {
+    "concept": "mls ratchet tree",
+    "chapter": "125",
+    "also": [
+      "99"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "ratchet tree",
+      "mls"
+    ]
+  },
+  {
+    "concept": "post-compromise security",
+    "chapter": "125",
+    "also": [
+      "99"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "post-compromise security",
+      "update"
+    ]
+  },
+  {
+    "concept": "client-side encrypted search",
+    "chapter": "125",
+    "also": [
+      "99"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "index",
+      "worker"
+    ]
   }
 ]
