@@ -16,6 +16,8 @@ Interview-shaped **frontend system design** curriculum in TypeScript: determinis
 
 Read it as a site, with the quiz and flashcards in the browser: [anmshpndy.com/frontend-design-mastery](https://anmshpndy.com/frontend-design-mastery/).
 
+Want to see one pattern break and get fixed, step by step? [The Frontend Casebook](https://frontendcasebook.com/) has interactive case studies with broken and fixed demos, by the same author ([anmshpndy.com](https://anmshpndy.com/)).
+
 > Pedagogical twin of [system-design-mastery](https://github.com/mannietech15/system-design-mastery) for the **client side**. Original FE content; not a fork.
 
 ## Why this exists
