@@ -102,3 +102,69 @@ export function protect(ts: Tamper[], p: Protect) {
   }
   return { blocked, detected, undetected };
 }
+
+type AuditEvent = { at: number; actor: string; onBehalfOf?: string; action: string; target: string };
+type AuditRecord = AuditEvent & { seq: number; prev: string; hash: string };
+type Verdict = { ok: true; head: { seq: number; hash: string } } | { ok: false; seq: number; reason: string };
+
+const canonical = (seq: number, prev: string, e: AuditEvent) => JSON.stringify([seq, prev, e.at, e.actor, e.onBehalfOf ?? null, e.action, e.target]);
+
+export function chainAudit(events: AuditEvent[], hash: (s: string) => string): AuditRecord[] {
+  let prev = "";
+  return events.map((e, i) => {
+    const seq = i + 1;
+    const record = { ...e, seq, prev, hash: hash(canonical(seq, prev, e)) };
+    prev = record.hash;
+    return record;
+  });
+}
+
+export function verifyAudit(records: AuditRecord[], hash: (s: string) => string, checkpoint?: { seq: number; hash: string }): Verdict {
+  let prev = "";
+  for (const [i, r] of records.entries()) {
+    const seq = i + 1;
+    if (r.seq !== seq) return { ok: false, seq, reason: "sequence gap" };
+    if (r.prev !== prev) return { ok: false, seq, reason: "broken link" };
+    if (r.hash !== hash(canonical(seq, prev, r))) return { ok: false, seq, reason: "hash mismatch" };
+    prev = r.hash;
+  }
+  if (checkpoint) {
+    if (records.length < checkpoint.seq) return { ok: false, seq: checkpoint.seq, reason: "missing records" };
+    if (records[checkpoint.seq - 1]!.hash !== checkpoint.hash) return { ok: false, seq: checkpoint.seq, reason: "checkpoint mismatch" };
+  }
+  return { ok: true, head: { seq: records.length, hash: prev } };
+}
+
+type SupportGrant = {
+  id: string; engineer: string; tenant: string; resources: string[]; actions: string[];
+  start: number; end: number; approvedBy?: string; breakGlass?: string; revokedAt?: number;
+};
+type SupportRequest = { engineer: string; tenant: string; resource: string; action: string };
+
+const REASONS = ["not yet", "expired", "revoked", "not approved", "out of scope", "action not allowed"] as const;
+
+function inScope(resource: string, patterns: string[]) {
+  if (resource.split("/").some((s) => s === "." || s === "..")) return false;
+  return patterns.some((p) => (p.endsWith("/*") ? resource.startsWith(p.slice(0, -1)) && resource.length > p.length - 1 : resource === p));
+}
+
+function failure(g: SupportGrant, r: SupportRequest, now: number) {
+  if (now < g.start) return 0;
+  if (now >= g.end) return 1;
+  if (g.revokedAt !== undefined && g.revokedAt <= now) return 2;
+  if (!g.approvedBy && !g.breakGlass?.trim()) return 3;
+  if (!inScope(r.resource, g.resources)) return 4;
+  if (!g.actions.includes(r.action)) return 5;
+  return -1;
+}
+
+export function checkSupportAccess(r: SupportRequest, grants: SupportGrant[], now: number) {
+  let worst = -1;
+  for (const g of grants) {
+    if (g.engineer !== r.engineer || g.tenant !== r.tenant) continue;
+    const f = failure(g, r, now);
+    if (f < 0) return { allow: true as const, grant: g.id, alert: !g.approvedBy };
+    worst = Math.max(worst, f);
+  }
+  return { allow: false as const, reason: worst < 0 ? "no grant" : REASONS[worst]! };
+}
