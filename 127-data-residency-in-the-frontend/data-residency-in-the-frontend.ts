@@ -114,3 +114,60 @@ export function routing(ss: SignIn[], p: Routing) {
   }
   return { outside, failed, tickets };
 }
+
+const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/g;
+const ID = /^(\d{3,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+
+function redactString(s: string, queryKeys: string[]) {
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      const u = new URL(s);
+      u.pathname = u.pathname.split("/").map((seg) => (ID.test(seg) ? ":id" : seg)).join("/");
+      for (const k of [...u.searchParams.keys()]) if (queryKeys.includes(k.toLowerCase())) u.searchParams.set(k, "[redacted]");
+      return u.toString().replace(EMAIL, "[email]");
+    } catch {
+      return s.replace(EMAIL, "[email]");
+    }
+  }
+  return s.replace(EMAIL, "[email]");
+}
+
+export function redactEvent(event: unknown, rules: { dropKeys: string[]; queryKeys: string[] }): unknown {
+  const drop = rules.dropKeys.map((k) => k.toLowerCase());
+  const seen = new WeakSet<object>();
+  const walk = (v: unknown): unknown => {
+    if (typeof v === "string") return redactString(v, rules.queryKeys);
+    if (v === null || typeof v !== "object") return v;
+    if (seen.has(v)) return "[circular]";
+    seen.add(v);
+    if (Array.isArray(v)) return v.map(walk);
+    const out: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) if (!drop.includes(k.toLowerCase())) out[k] = walk(x);
+    return out;
+  };
+  return walk(event);
+}
+
+export function checkResidency(requests: { url: string; personal: boolean }[], policy: { region: string; hosts: Record<string, string> }) {
+  const regionOf = (host: string) => {
+    if (policy.hosts[host] !== undefined) return policy.hosts[host];
+    let best: string | undefined;
+    let len = -1;
+    for (const [pattern, region] of Object.entries(policy.hosts)) {
+      if (!pattern.startsWith("*.")) continue;
+      const suffix = pattern.slice(1);
+      if (host.endsWith(suffix) && suffix.length > len) {
+        best = region;
+        len = suffix.length;
+      }
+    }
+    return best;
+  };
+  const out: { url: string; reason: string }[] = [];
+  for (const r of requests) {
+    const region = regionOf(new URL(r.url).hostname);
+    if (region === undefined) out.push({ url: r.url, reason: "unknown host" });
+    else if (r.personal && region !== policy.region) out.push({ url: r.url, reason: `personal data to ${region}` });
+  }
+  return out;
+}
