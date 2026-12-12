@@ -14,6 +14,8 @@ Dark mode needs the right theme applied before the first paint. If the page pain
 
 `createThemingModel()` resolves a `ThemeMode` of `light`, `dark` or `system` from the user's setting and the system's `prefers-color-scheme`. `bootWithoutBlocker` models applying the theme after the app loads and counts the `foucFrames` painted in the wrong theme, while `bootWithBlocker` models a small inline script in the head that reads the stored preference and sets the theme before first paint. `auditContrast(pairs)` counts foreground and background pairs that fail a contrast threshold. In the demo, the default boot paints 2 wrong-theme frames and the blocker boot paints 0, and the audit finds 1 failing pair.
 
+The third comparison prices the switch itself, after first paint. `themeViews` draws 10,000 page views with 1,000 to 6,000 elements on devices 1x to 4x slower than a fast laptop, and `switchCost` charges 0.005 ms per element to restyle and repaint, scaled by the device (model constants). Flipping the theme class on `html` cost 43 ms of main-thread work on average in one frame, and the longest frame at p75 was 59 ms: an abrupt change, but one frame. A fade through `* { transition: color, background-color 250ms }` cost 693 ms, because color is not a property the compositor can animate, so all 15 frames restyle and repaint every element; the fade ran at 60 fps on only 11% of views. Running the flip inside a View Transition cost 48 ms: the browser snapshots the old page, applies the new theme once, and crossfades the two snapshots with an opacity animation on the compositor, so the fade was smooth on every view.
+
 ## The code
 
 - [`createThemingModel`](theming-runtime-cost.ts)
@@ -31,15 +33,20 @@ SIMULATION: FOUC without pre-hydration theme vs inline blocker
 [1/3] Boot strategies
 strategy        foucFrames  applied
 --------------  ----------  -------
-no-blocker      2           dark   
-inline-blocker  0           dark   
+no-blocker      2           dark
+inline-blocker  0           dark
 [2/3] Contrast audit
   contrast failures: 1
-[3/3] What the numbers mean
-  Inline blocker reads prefers-color-scheme / stored pref before paint.
+[3/3] Switching theme on 10,000 page views (1,000 to 6,000 elements, devices 1x to 4x slower): main-thread cost
+theme switch                              main-thread ms (mean)  longest frame p75 ms  frames over 16.7 ms (mean)  fade smooth on
+----------------------------------------  ---------------------  --------------------  --------------------------  --------------
+flip the class on html                    43                     59                    0.9                         no fade
+flip with * { transition: colors 250ms }  693                    59                    14.2                        11% of views
+flip inside a View Transition crossfade   48                     65                    0.9                         100% of views
 
 RESULT: FOUC frames without blocker 2; with blocker 0; contrast fails 1.
         Pre-hydration theme script → 0 FOUC frames.
+        theme switch: flip 43 ms; color transitions 693 ms, smooth on 11% of views; View Transition 48 ms, smooth on 100%.
 ```
 <!-- demo-output:end -->
 
@@ -47,7 +54,9 @@ RESULT: FOUC frames without blocker 2; with blocker 0; contrast fails 1.
 
 An inline blocking script guarantees no flash but adds a few hundred bytes of render-blocking JavaScript that must run before the page paints. Following the system preference alone needs no storage but ignores users who choose differently, while storing a choice needs a precedence rule and a cookie if the server renders the page. Theme changes repaint the page, so paint containment can limit the cost, and every theme needs its own contrast check.
 
-**Model limits:** wrong-theme frames and contrast failures for one boot sequence; it omits theme classes rendered on the server from a cookie, transitions between themes and contrast of non-text elements.
+If the switch should animate, animate snapshots, not colors: wrap the flip in `document.startViewTransition` where it exists, flip directly where it does not or when `prefers-reduced-motion` is set, and never put a transition on every element to fade a theme.
+
+**Model limits:** wrong-theme frames and contrast failures for one boot sequence; it omits theme classes rendered on the server from a cookie and contrast of non-text elements. The switch comparison charges every element the same restyle and paint cost, ignores paint containment and GPU memory for the snapshots, and counts compositor frames as free for the main thread.
 
 ## How it's done in production
 
@@ -59,14 +68,14 @@ An inline blocking script guarantees no flash but adds a few hundred bytes of re
 
 ## Interview angle
 
-1. How do you avoid a theme flash on first load? *Hint:* Run a tiny inline script in the head that reads the stored or system preference and sets the theme before first paint, cutting the demo's 2 flash frames to 0. *Follow-up:* What does the blocking script cost you?
-2. How do system and user theme preferences interact? *Hint:* An explicit user choice should win over the system setting, and the system value applies only when the user picked automatic. *Follow-up:* How do you offer a way back to automatic?
-3. How do you check accessibility contrast across themes? *Hint:* Check text and UI component contrast ratios for every theme against WCAG thresholds, in the audit and in CI. *Follow-up:* Which colour pairs fail most often?
-4. How do you theme a canvas, compared with CSS (chapter 38)? *Hint:* A canvas does not inherit CSS, so read the resolved theme tokens in script and redraw when the theme changes. *Follow-up:* What redraw triggers do you wire up?
-5. How does prefers-color-scheme work, and how do you react to changes? *Hint:* The media query reflects the OS setting and a matchMedia listener fires when it changes, so update the theme if the user chose system. *Follow-up:* What happens to a tab that stays open overnight?
-6. Why put the theme as a class on the html element? *Hint:* A class on the root scopes all variables for the whole page and can be set in server HTML and by the early script before any render. *Follow-up:* What if two tabs disagree?
-7. Where should the theme preference be stored? *Hint:* Use localStorage for client-only apps, or a cookie so the server can render the right theme into the first HTML. *Follow-up:* What changes under a strict CSP?
-8. How do you measure theme flash in frames? *Hint:* Capture a filmstrip or trace of the first frames and count those painted in the wrong theme, as foucFrames does. *Follow-up:* How would you catch this regression in CI?
+1. How do you avoid a theme flash on first load? *Hint:* A tiny inline script in the head reads the stored or system preference and sets the theme class on `html` before first paint: 2 flash frames became 0. *Follow-up:* What does the blocking script cost?
+2. How do system and user theme preferences interact? *Hint:* An explicit user choice wins, and `prefers-color-scheme` applies only when the user picked automatic (challenge 2). *Follow-up:* How does the user get back to automatic?
+3. Why not fade a theme with a transition on every element? *Hint:* Color animates on the main thread, so all 15 frames restyle and repaint: 693 ms of work, smooth on 11% of views. *Follow-up:* Which properties can the compositor animate?
+4. How does a View Transition change the cost of a theme switch? *Hint:* It applies the theme once and crossfades two snapshots on the compositor: 48 ms of main-thread work and smooth on every view. *Follow-up:* What is your fallback where it is missing?
+5. Where should the theme class live, and why? *Hint:* On `html`, so one class scopes every variable and the early script or the server can set it before any render. *Follow-up:* What if two tabs disagree?
+6. How can paint containment limit the cost of a theme change? *Hint:* `contain: paint` on regions that keep their own theme bounds what repaints (challenge 1 builds theme islands). *Follow-up:* What does containment stop children from doing?
+7. How do you check contrast across themes? *Hint:* Check every text and UI pair against WCAG thresholds for each theme, in CI as well as in the audit, which found 1 failing pair. *Follow-up:* Which pairs fail most often in dark themes?
+8. Where should the theme preference be stored? *Hint:* `localStorage` for client-only apps, or a cookie so the server renders the right theme into the first HTML. *Follow-up:* What does a cookie cost your CDN cache?
 
 ## Red flags
 
