@@ -8558,5 +8558,77 @@
       "email_verified",
       "duplicate accounts"
     ]
+  },
+  {
+    "concept": "harvest now, decrypt later",
+    "chapter": "140",
+    "also": [
+      "125"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "harvest",
+      "shelf life"
+    ]
+  },
+  {
+    "concept": "Mosca's inequality",
+    "chapter": "140",
+    "also": [
+      "136"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "mosca",
+      "migration time"
+    ]
+  },
+  {
+    "concept": "hybrid key agreement",
+    "chapter": "140",
+    "also": [
+      "82"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "x25519mlkem768",
+      "ml-kem"
+    ]
+  },
+  {
+    "concept": "post-quantum signatures",
+    "chapter": "140",
+    "also": [
+      "82"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "ml-dsa",
+      "certificates"
+    ]
+  },
+  {
+    "concept": "session tokens and cookie size",
+    "chapter": "140",
+    "also": [
+      "131"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "4096 bytes",
+      "hmac"
+    ]
+  },
+  {
+    "concept": "crypto agility",
+    "chapter": "140",
+    "also": [
+      "125"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "inventory",
+      "app-layer"
+    ]
   }
 ]
