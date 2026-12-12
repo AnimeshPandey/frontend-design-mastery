@@ -1,5 +1,5 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { createListbox } from "./selection-and-focus.js";
+import { NAVS, createListbox, reachCost } from "./selection-and-focus.js";
 
 const list = createListbox({ size: 5, wrap: true });
 
@@ -37,9 +37,14 @@ table(
   ["index", "tabIndex"],
   tabIndexes.map((t, i) => [i, t]),
 );
-section("[3/3] What the numbers mean");
-section("  Tab enters once (one tabIndex=0); arrows move focus/selection inside.");
+section("[3/3] Reaching any of 50 options, and getting past the list, from the control before it");
+const nav = NAVS.map((x) => ({ how: x.how, ...reachCost(50, x) }));
+table(
+  ["keyboard model", "mean keys to reach an option", "worst keys", "keys to Tab past the list"],
+  nav.map((r) => [r.how, String(r.meanKeys), String(r.worstKeys), String(r.passKeys)]),
+);
 result([
   `activeIndex=${list.activeIndex}; tabIndex=0 count=${zeros}; aria-activedescendant=${list.ariaActiveDescendant()}.`,
   "Arrow keys move active index; only one tabIndex=0 among items.",
+  `50 options: every option a tab stop took ${nav[0]!.passKeys} presses to get past the list; roving took ${nav[1]!.passKeys}; reaching an option took ${nav[1]!.meanKeys} keys on average with arrows, ${nav[2]!.meanKeys} with Home and End, ${nav[3]!.meanKeys} with paging (worst ${nav[3]!.worstKeys}).`,
 ]);

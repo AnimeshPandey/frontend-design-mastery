@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createListbox } from "./selection-and-focus.js";
+import { NAVS, createListbox, reachCost } from "./selection-and-focus.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("ListboxModel / RovingTabindex", () => {
@@ -51,5 +51,16 @@ describe("property: roving tabindex under random key presses", () => {
         expect(lb.ariaActiveDescendant()).toBe(lb.itemId(expected));
       }
     }
+  });
+});
+
+describe("reachCost", () => {
+  it("counts the fewest key presses to each option and the presses to leave the list", () => {
+    expect(NAVS.map((x) => reachCost(25, x))).toEqual([
+      { meanKeys: 13, worstKeys: 25, passKeys: 26 },
+      { meanKeys: 13, worstKeys: 25, passKeys: 2 },
+      { meanKeys: 7.2, worstKeys: 13, passKeys: 2 },
+      { meanKeys: 3.7, worstKeys: 6, passKeys: 2 },
+    ]);
   });
 });

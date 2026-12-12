@@ -21,6 +21,8 @@ The active option is tracked by id rather than DOM focus, so the container keeps
 
 Each option exposes a name, role and value (its text, `role="option"` and `aria-selected`) so assistive technology can announce what it is and whether it is selected.
 
+The third comparison counts key presses in a 50-option list, starting from the control before it. Making every option a tab stop meant 51 presses of Tab just to get past the list, which is why a composite widget takes one tab stop; roving tabindex made it 2. Inside the list, arrows alone needed 25.5 presses on average and 50 at worst to reach an option. Home and End brought that to 13.5, and Page Up and Page Down by 10 to 4.9, never more than 8. Jumping by first letter, challenge 1, is the other common shortcut.
+
 ## The code
 
 - [`createListbox`](selection-and-focus.ts) / `RovingTabindex`
@@ -38,25 +40,31 @@ SIMULATION: 5-option listbox with roving tabindex
 [1/3] Arrow keys move the active index
 action            activeIndex  aria-activedescendant
 ----------------  -----------  ---------------------
-start             0            option-0             
-ArrowDown         1            option-1             
-ArrowDown         2            option-2             
-ArrowUp           1            option-1             
-End/setActive(4)  4            option-4             
-ArrowDown wrap    0            option-0             
+start             0            option-0
+ArrowDown         1            option-1
+ArrowDown         2            option-2
+ArrowUp           1            option-1
+End/setActive(4)  4            option-4
+ArrowDown wrap    0            option-0
 [2/3] Tab stops among items
 index  tabIndex
 -----  --------
-0      0       
-1      -1      
-2      -1      
-3      -1      
-4      -1      
-[3/3] What the numbers mean
-  Tab enters once (one tabIndex=0); arrows move focus/selection inside.
+0      0
+1      -1
+2      -1
+3      -1
+4      -1
+[3/3] Reaching any of 50 options, and getting past the list, from the control before it
+keyboard model                                          mean keys to reach an option  worst keys  keys to Tab past the list
+------------------------------------------------------  ----------------------------  ----------  -------------------------
+every option a tab stop                                 25.5                          50          51
+roving tabindex, arrow keys                             25.5                          50          2
+roving, arrows plus Home and End                        13.5                          26          2
+roving, arrows, Home, End, Page Up and Page Down by 10  4.9                           8           2
 
 RESULT: activeIndex=0; tabIndex=0 count=1; aria-activedescendant=option-0.
         Arrow keys move active index; only one tabIndex=0 among items.
+        50 options: every option a tab stop took 51 presses to get past the list; roving took 2; reaching an option took 25.5 keys on average with arrows, 13.5 with Home and End, 4.9 with paging (worst 8).
 ```
 <!-- demo-output:end -->
 
@@ -70,7 +78,9 @@ RESULT: activeIndex=0; tabIndex=0 count=1; aria-activedescendant=option-0.
 
 Roving tabindex asks you to keep two things in sync, the active index and the tabIndex attributes, and it needs extra care once rows are virtualized. aria-activedescendant keeps real focus on the container, which suits long lists but behaves less consistently across screen readers.
 
-**Model limits:** focus and selection as ids in one listbox; it omits real screen-reader output, typeahead by letter, multi-select ranges and differences between assistive technologies.
+One tab stop serves people passing the widget; Home, End and paging serve people using it. Long lists need both, and a list where paging still feels slow needs filtering or letter jumps.
+
+**Model limits:** focus and selection as ids in one listbox; it omits real screen-reader output, typeahead by letter, multi-select ranges and differences between assistive technologies. The key-count comparison assumes people take the shortest path and start from the first option each time.
 
 ## How it's done in production
 
@@ -83,14 +93,14 @@ Roving tabindex asks you to keep two things in sync, the active index and the ta
 
 ## Interview angle
 
-1. How would you implement a keyboard-navigable list? *Hint:* Use a roving tabindex or aria-activedescendant, handle Arrow, Home and End, and keep exactly one tab stop. *Follow-up:* Multi-select.
-2. When do you use aria-activedescendant instead of moving DOM focus? *Hint:* activedescendant keeps real focus on the container and suits virtualization, while moving focus is sturdier for screen readers but needs the row to exist. *Follow-up:* What breaks if the active row unmounts?
-3. How do you manage focus when the list is virtualized? *Hint:* Keep the active row mounted or scroll it into the window, and expose aria-setsize and aria-posinset so the full length is announced. *Follow-up:* How do you move to an item that is not rendered yet?
-4. What are the focus rules for nested widgets, such as a menu inside a dialog? *Hint:* Focus moves into the innermost widget on open, Escape returns it to the opener, and the outer composite keeps its own tab stop. *Follow-up:* Who owns the Escape key?
-5. When do skip links and landmark roles matter in a UI design interview? *Hint:* Skip links bypass repeated navigation and landmarks let screen reader users jump regions, which matters once a page has several composites. *Follow-up:* Where would the skip link point on a dashboard?
-6. How do you keep mouse and keyboard selection in parity? *Hint:* A click sets the same active and selected state that arrow keys set, so one state machine serves both inputs. *Follow-up:* How do you handle shift-click range selection from the keyboard?
-7. How do you test focus management? *Hint:* Assert document.activeElement or aria-activedescendant after each key event, and test the single tab stop in a real browser lab. *Follow-up:* What can a unit test not tell you about focus?
-8. Why is removing focus outlines a red flag, and what replaces them? *Hint:* Keyboard users lose their place without a visible indicator, so keep or restyle the outline instead of removing it. *Follow-up:* What contrast does a focus ring need?
+1. How would you implement a keyboard-navigable list? *Hint:* One tab stop with roving tabindex or `aria-activedescendant`, plus Arrow, Home and End: the demo kept exactly one `tabIndex=0` among 5 options. *Follow-up:* How does multi-select change it?
+2. Why should a list be a single tab stop? *Hint:* With every option focusable, getting past 50 options took 51 Tab presses; with roving tabindex it took 2. *Follow-up:* Which widgets in a typical app follow this pattern?
+3. Which keys make a long list usable? *Hint:* Arrows alone needed 25.5 presses on average for 50 options, Home and End 13.5, and paging by 10 brought it to 4.9 with 8 at worst. *Follow-up:* When is jumping by first letter (challenge 1) worth adding?
+4. When do you use `aria-activedescendant` instead of moving DOM focus? *Hint:* It keeps real focus on the container and suits virtualization; moving focus behaves more consistently across screen readers but needs the row to exist. *Follow-up:* What breaks if the active row unmounts?
+5. How do you manage focus when the list is virtualized? *Hint:* Keep the active row mounted or scroll it into the window, and expose `aria-setsize` and `aria-posinset` so the full length is announced. *Follow-up:* How do you move to an item that is not rendered yet?
+6. What are the focus rules for nested widgets, such as a menu inside a dialog? *Hint:* Focus moves into the innermost widget on open, Escape returns it to the opener, and the outer composite keeps its own tab stop (challenge 2). *Follow-up:* Who owns the Escape key?
+7. How do you keep mouse and keyboard selection in step? *Hint:* A click sets the same active and selected state that arrow keys set, so one state machine serves both inputs. *Follow-up:* How do you offer shift-click range selection from the keyboard?
+8. How do you test focus management? *Hint:* Assert `document.activeElement` or `aria-activedescendant` after each key and check the single tab stop in a real browser; never remove the focus outline without a visible replacement. *Follow-up:* What can a unit test not tell you about focus?
 
 ## Red flags
 
