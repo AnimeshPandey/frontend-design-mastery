@@ -1,6 +1,6 @@
 # frontend-design-mastery
 
-> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v2.3.1: 113 chapters, 4 designs, 30 mocks, 452 quiz Qs, 904 flashcards.
+> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v2.4: 119 chapters, 4 designs, 32 mocks, 476 quiz Qs, 952 flashcards.
 
 ## For AI agents / crawlers
 
@@ -17,7 +17,7 @@
 - Site: https://anmshpndy.com/frontend-design-mastery/
 - Topics: frontend-system-design, interview, typescript, web-performance, virtualization, accessibility, learn-by-doing
 
-## Chapters (v2.3)
+## Chapters (v2.4)
 
 - 01-debounce-throttle
 - 02-event-loop
@@ -132,6 +132,12 @@
 - 111-the-model-gateway
 - 112-models-in-the-browser
 - 113-releasing-prompt-and-model-changes
+- 114-agent-payments-and-mandates
+- 115-recognizing-agent-traffic
+- 116-agent-memory
+- 117-running-generated-code-safely
+- 118-ai-disclosure-and-content-provenance
+- 119-codebases-agents-can-change
 
 ## Designs
 

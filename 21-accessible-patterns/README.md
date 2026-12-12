@@ -69,6 +69,8 @@ RESULT: cycle cancel→confirm→close-x→cancel→close-x; restored=open-modal
 
 A trap alone does not hide the page behind it from assistive tech, so pair it with inert or aria-modal. Nested dialogs need a stack of traps and openers, otherwise closing the inner one drops focus to the page.
 
+The custom select is the pattern teams most often rebuild badly. Since Chrome 135, CSS `appearance: base-select` lets you style a native `<select>`, its options and its `::picker(select)` popup while the browser keeps the keyboard handling, focus and accessibility semantics. Other engines do not support it yet and show the ordinary select instead, which is a working fallback, so treat the styling as progressive enhancement. Build an ARIA listbox or combobox by hand only when you need behavior a select cannot have, such as typing to filter.
+
 **Model limits:** a focus trap and a polite live region over ids; it omits inert backgrounds, assertive announcements, real screen-reader timing and nested dialogs.
 
 ## How it's done in production
@@ -79,6 +81,7 @@ A trap alone does not hide the page behind it from assistive tech, so pair it wi
 - MDN [ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions): polite, assertive, and when announcements are dropped
 - MDN [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog): native modal behaviour, focus handling and `inert` backdrop
 - MDN [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion): respecting motion settings in carousels and dialogs
+- MDN [Customizable select elements](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) and Chrome's [customizable select](https://developer.chrome.com/blog/a-customizable-select): styling a native select with `appearance: base-select`
 
 ## Interview angle
 

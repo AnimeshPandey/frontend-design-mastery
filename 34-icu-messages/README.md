@@ -53,6 +53,8 @@ RESULT: PL few(3)="3 elementy"; escaped=2 in safe hello.
 
 ICU message syntax is the widely supported standard, so translators and tools understand it, but nested plural and select forms get hard to read and need review by speakers. Fluent handles grammar with more expressive messages and a smaller ecosystem. Shipping every locale in the bundle is simple but heavy, so load catalogs lazily per locale, and use pseudo-localization to find hard-coded strings and layout overflow before translations arrive.
 
+The syntax in this chapter is ICU MessageFormat, now called MessageFormat 1. Unicode has since published MessageFormat 2 as part 9 of the CLDR specification (LDML), with a new syntax, explicit selectors and functions, and a stability policy for the functions it defines. A built-in `Intl.MessageFormat` for it is still a Stage 1 proposal at TC39, so no browser ships one. For a new product, the `messageformat` package implements MessageFormat 2 in JavaScript and acts as a polyfill for the proposed API; for an existing ICU catalog, keep the MF1 strings and compile them to MF2 with `@messageformat/icu-messageformat-1` when you move, so translators are not asked to rewrite everything at once.
+
 **Model limits:** plural categories for a few locales and `#` substitution; it omits nested select and plural messages, ordinal rules, number and date formatting, and loading catalogs per locale.
 
 ## How it's done in production
@@ -62,6 +64,9 @@ ICU message syntax is the widely supported standard, so translators and tools un
 - MDN [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules): the platform's plural category selector
 - CLDR [Plural rules](https://cldr.unicode.org/index/cldr-spec/plural-rules): where the one, few and many categories are defined
 - [Project Fluent](https://projectfluent.org/): the alternative message format with richer grammar
+- [Unicode MessageFormat 2](https://messageformat.unicode.org/) and [LDML part 9: MessageFormat](https://unicode.org/reports/tr35/tr35-messageFormat.html): the successor syntax and its specification
+- [TC39 proposal: Intl.MessageFormat](https://github.com/tc39/proposal-intl-messageformat): the built-in API, still at Stage 1
+- [messageformat](https://github.com/messageformat/messageformat): a JavaScript implementation of MessageFormat 2, plus a compiler from MF1
 
 ## Interview angle
 
