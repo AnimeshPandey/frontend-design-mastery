@@ -22,6 +22,8 @@ CSP is defense in depth: it limits the damage when an XSS bug slips through, so 
 
 Allowlists of script hosts are weak in practice: an allowed host that serves JSONP, an old copy of a framework or user uploads lets an attacker run script inside the policy. Current guidance is a strict policy built on nonces or hashes with `'strict-dynamic'`, which trusts scripts that nonced scripts load and makes supporting browsers ignore the host list. Trusted Types needs `require-trusted-types-for 'script'` in the policy and named policies created at startup; [chapter 129](../129-dom-xss-gadgets-and-sanitizers/) shows why a pass-through default policy protects nothing.
 
+The third comparison runs five `script-src` shapes against 7 attacks and 5 scripts the app needs (an inline bootstrap, `/app.js`, a tag manager loader, a script that loader inserts, and a chart library from a CDN). A host allowlist with `'unsafe-inline'` let 4 attacks run: injected inline script, an injected event handler, a JSONP callback on an allowed host and an old framework build on the allowed CDN, whose script gadgets turn markup into code. Dropping `'unsafe-inline'` left the last 2 and broke the inline bootstrap. A nonce stopped all of those but let 1 through: an injected `<base>` tag moved the nonced `/app.js` to the attacker's host, and the browser loaded it with the nonce attached. Adding `base-uri 'none'` brought attacks to 0, but the script the tag manager inserts has no nonce, so it was blocked. Adding `'strict-dynamic'` let that script load and let 1 attack through: trusted code that loads a URL read from the page now runs whatever the URL points at. Trusted Types closes that gap, because `script.src` then needs a `TrustedScriptURL` from a policy.
+
 ## The code
 
 - [`evaluateScript`](csp-and-trusted-types.ts)
@@ -39,22 +41,29 @@ npx vitest run 24-csp-and-trusted-types
 ```text
 SIMULATION: strict CSP + Trusted Types HTML sink
 [1/3] Script attempts under CSP
-attempt             allowed  reason               
+attempt             allowed  reason
 ------------------  -------  ---------------------
 inline (no nonce)   false    inline script blocked
-inline with nonce   true     nonce matched        
-external evil host  false    source not allowed   
-external /app.js    true     self                 
+inline with nonce   true     nonce matched
+external evil host  false    source not allowed
+external /app.js    true     self
 [2/3] Trusted Types sink
 assignment               rejected  accepted
 -----------------------  --------  --------
-raw string → innerHTML   true      false   
-TrustedHTML → innerHTML  false     true    
-[3/3] What the numbers mean
-  CSP blocks inline/unowned scripts; Trusted Types rejects string HTML sinks.
+raw string → innerHTML   true      false
+TrustedHTML → innerHTML  false     true
+[3/3] Five policy shapes against 7 attacks and 5 legitimate scripts
+script-src shape                            attacks that run (of 7)  legitimate scripts blocked (of 5)  what gets through
+------------------------------------------  -----------------------  ---------------------------------  -------------------------------------------------------------------------------------------------------------------------
+host allowlist + 'unsafe-inline'            4                        0                                  injected inline script; injected event handler; JSONP callback on an allowed host; old framework build on the allowed CDN
+host allowlist                              2                        1                                  JSONP callback on an allowed host; old framework build on the allowed CDN
+nonce                                       1                        1                                  injected <base> moving the nonced /app.js
+nonce + base-uri 'none'                     0                        1                                  -
+nonce + 'strict-dynamic' + base-uri 'none'  1                        0                                  trusted script loading a URL read from the page
 
 RESULT: inline blocked=true; string sink rejected=true; TrustedHTML assigns=1.
         Strict CSP blocks inline scripts; string→HTML sink throws under Trusted Types.
+        attacks that ran: allowlist + 'unsafe-inline' 4, allowlist 2, nonce 1, nonce + base-uri 0 (blocking 1 legitimate script), nonce + strict-dynamic + base-uri 1 (blocking 0).
 ```
 <!-- demo-output:end -->
 
@@ -68,7 +77,9 @@ RESULT: inline blocked=true; string sink rejected=true; TrustedHTML assigns=1.
 
 Enforcing CSP can break pages that rely on inline code, so ship report-only first and read the reports. Trusted Types adds a second gate at the sink, but adopting it means every HTML assignment needs a policy.
 
-**Model limits:** script-src checks for inline, external and eval cases with nonces; it omits hashes, strict-dynamic, other directives, report-only mode and Trusted Types default policies.
+A host allowlist is only as strong as the weakest file on every allowed host, which no one audits. Nonces move trust from hosts to the page's own markup, so they need `base-uri 'none'` beside them, and `'strict-dynamic'` moves part of it again, to whatever code the nonced scripts run.
+
+**Model limits:** script-src checks for inline, external and eval cases with nonces; it omits hashes, report-only mode and Trusted Types default policies. The policy comparison matches hosts by prefix, gives every allowlist the same five hosts and models `base-uri` as the only other directive; it leaves out `object-src`, and attacks that need no script at all, such as dangling markup that leaks a token or a form posted to another site.
 
 ## How it's done in production
 
@@ -79,14 +90,14 @@ Enforcing CSP can break pages that rely on inline code, so ship report-only firs
 
 ## Interview angle
 
-1. How would you draft a strict CSP for a single-page app? *Hint:* Use a nonce-based script-src with strict-dynamic, no unsafe-inline, object-src none and base-uri none, and test it in report-only first. *Follow-up:* Third parties.
-2. When do you choose a nonce over a hash for inline scripts? *Hint:* Nonces suit dynamic server-rendered pages with a fresh value per response, while hashes suit static inline blocks that never change. *Follow-up:* What breaks nonces on a CDN-cached page?
-3. What problem does Trusted Types solve beyond CSP? *Hint:* Trusted Types guards the DOM sinks themselves, so injected strings that never touch a script URL still cannot reach innerHTML. *Follow-up:* What does a Trusted Types policy actually do?
-4. What do you look for when you deploy CSP in report-only mode first? *Hint:* Look for legitimate inline code, third-party scripts and extensions that would break, and tune the policy until reports go quiet. *Follow-up:* How long do you leave report-only on?
-5. Which classic CSP bypasses should you know about? *Hint:* Allowlisted JSONP endpoints, open redirects, user-uploaded scripts on allowed origins and base tag injection. *Follow-up:* Which of these does strict-dynamic address?
-6. How do SSR and hydration affect CSP nonces? *Hint:* Each response needs a fresh nonce, and cached HTML or streamed chunks must carry the matching value. *Follow-up:* What happens to a streamed chunk without a nonce?
-7. How do you weigh enforcement against breakage risk? *Hint:* Run report-only, fix violations, then enforce progressively per route, keeping an easy rollback. *Follow-up:* What is your rollback if enforcement breaks checkout?
-8. How do you measure the XSS attempts CSP blocks in production? *Hint:* Collect report-to or report-uri violations, group them by directive and blocked URI, and separate extension noise from real attacks. *Follow-up:* How do you stop reports from becoming a DoS vector?
+1. How would you write a strict CSP for a single-page app? *Hint:* A nonce with `'strict-dynamic'`, `base-uri 'none'` and `object-src 'none'`, no `'unsafe-inline'`, tested in report-only mode first: that shape let 1 of 7 attacks run and broke none of the 5 scripts. *Follow-up:* Which attack still runs, and what closes it?
+2. Why is a host allowlist weak? *Hint:* Any file on an allowed host counts: a JSONP callback and an old framework build still ran with `'unsafe-inline'` removed. *Follow-up:* How would you find such files on hosts you allow?
+3. What does `base-uri 'none'` protect a nonce policy from? *Hint:* An injected `<base>` moved the nonced `/app.js` to the attacker's host and it ran with the nonce; with `base-uri 'none'` attacks dropped from 1 to 0. *Follow-up:* What else in the page can redirect a relative URL?
+4. What does `'strict-dynamic'` buy and what does it cost? *Hint:* The tag manager's inserted script loaded again (0 blocked instead of 1), but trusted code that loads a URL from the page now runs it. *Follow-up:* How do Trusted Types limit that?
+5. When do you choose a nonce over a hash? *Hint:* Nonces suit server-rendered pages with a fresh value per response; hashes suit static inline blocks that never change. *Follow-up:* What breaks nonces on a CDN-cached page (challenge 1)?
+6. What problem do Trusted Types solve beyond CSP? *Hint:* They guard the DOM sinks: the demo's string assignment to `innerHTML` was rejected and only a `TrustedHTML` value got through. *Follow-up:* What does a pass-through default policy do to that guarantee?
+7. How do you roll CSP out without breaking production? *Hint:* Ship report-only, fix each violation, then enforce route by route with an easy rollback (challenge 2 compares the two modes). *Follow-up:* How do you tell extension noise from real attacks in the reports?
+8. Why is CSP a second line and not the fix for XSS? *Hint:* It limits what injected code can load and run, but the injection is still there, and attacks that need no script, such as dangling markup, pass straight through. *Follow-up:* What does output encoding catch that CSP cannot?
 
 ## Red flags
 

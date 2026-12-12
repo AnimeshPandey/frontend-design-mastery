@@ -4,6 +4,9 @@ import {
   createTrustedTypesPolicy,
   evaluateScript,
   parseCsp,
+  POLICY_SHAPES,
+  loadRuns,
+  policyAudit,
 } from "./csp-and-trusted-types.js";
 import { mulberry32 } from "../lib/rng.js";
 import type { ScriptAttempt } from "./csp-and-trusted-types.js";
@@ -64,5 +67,24 @@ describe("property: adding a source never blocks what was allowed", () => {
       sink.assign(policy.createHTML(`<b>${seed}</b>`));
       expect([sink.assignments, sink.rejected]).toEqual([1, 1]);
     }
+  });
+});
+
+describe("policyAudit", () => {
+  it("counts attacks that run and legitimate scripts blocked per policy shape", () => {
+    expect(POLICY_SHAPES.map((p) => [policyAudit(p).attacksRun.length, policyAudit(p).legitBlocked.length])).toEqual([
+      [4, 0],
+      [2, 1],
+      [1, 1],
+      [0, 1],
+      [1, 0],
+    ]);
+  });
+
+  it("lets a nonced script follow an injected base unless base-uri is set", () => {
+    const moved = { what: "moved", kind: "src" as const, url: "/app.js", nonced: true, baseTo: "https://evil.example/" };
+    expect(loadRuns(POLICY_SHAPES[2]!, moved)).toBe(true);
+    expect(loadRuns(POLICY_SHAPES[3]!, moved)).toBe(false);
+    expect(loadRuns(POLICY_SHAPES[1]!, moved)).toBe(false);
   });
 });

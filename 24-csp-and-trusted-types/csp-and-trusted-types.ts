@@ -119,3 +119,53 @@ export function createTtHtmlSink(enforced: boolean): TtSink {
     },
   };
 }
+
+export type PolicyShape = { how: string; unsafeInline: boolean; hosts: string[]; nonce: boolean; strictDynamic: boolean; baseUriNone: boolean };
+export type Load = { what: string; kind: "inline" | "handler" | "src"; url?: string; nonced?: boolean; byTrustedScript?: boolean; baseTo?: string };
+
+const ORIGIN = "https://app.example/";
+const HOSTS = [ORIGIN, "https://cdn.example/", "https://partner.example/", "https://tags.example/", "https://stats.example/"];
+
+export const POLICY_SHAPES: PolicyShape[] = [
+  { how: "host allowlist + 'unsafe-inline'", unsafeInline: true, hosts: HOSTS, nonce: false, strictDynamic: false, baseUriNone: false },
+  { how: "host allowlist", unsafeInline: false, hosts: HOSTS, nonce: false, strictDynamic: false, baseUriNone: false },
+  { how: "nonce", unsafeInline: false, hosts: [], nonce: true, strictDynamic: false, baseUriNone: false },
+  { how: "nonce + base-uri 'none'", unsafeInline: false, hosts: [], nonce: true, strictDynamic: false, baseUriNone: true },
+  { how: "nonce + 'strict-dynamic' + base-uri 'none'", unsafeInline: false, hosts: [], nonce: true, strictDynamic: true, baseUriNone: true },
+];
+
+export const LEGIT_LOADS: Load[] = [
+  { what: "inline bootstrap", kind: "inline", nonced: true },
+  { what: "/app.js", kind: "src", url: "/app.js", nonced: true },
+  { what: "tag manager loader", kind: "src", url: "https://tags.example/loader.js", nonced: true },
+  { what: "script the tag manager inserts", kind: "src", url: "https://stats.example/s.js", byTrustedScript: true },
+  { what: "chart library from the CDN", kind: "src", url: "https://cdn.example/chart.js", nonced: true },
+];
+
+export const ATTACKS: Load[] = [
+  { what: "injected inline script", kind: "inline" },
+  { what: "injected event handler", kind: "handler" },
+  { what: "script from the attacker's host", kind: "src", url: "https://evil.example/x.js" },
+  { what: "JSONP callback on an allowed host", kind: "src", url: "https://partner.example/jsonp?callback=steal" },
+  { what: "old framework build on the allowed CDN", kind: "src", url: "https://cdn.example/old-framework.js" },
+  { what: "injected <base> moving the nonced /app.js", kind: "src", url: "/app.js", nonced: true, baseTo: "https://evil.example/" },
+  { what: "trusted script loading a URL read from the page", kind: "src", url: "https://evil.example/y.js", byTrustedScript: true },
+];
+
+export function loadRuns(p: PolicyShape, l: Load): boolean {
+  if (l.kind === "handler") return p.unsafeInline && !p.nonce;
+  if (l.kind === "inline") return p.nonce ? !!l.nonced : p.unsafeInline;
+  // With base-uri 'none' the injected <base> is ignored, so the attacker's copy never loads.
+  if (l.baseTo && p.baseUriNone) return false;
+  const url = new URL(l.url!, l.baseTo ?? ORIGIN).href;
+  if (p.nonce && l.nonced) return true;
+  if (p.strictDynamic) return !!l.byTrustedScript;
+  return p.hosts.some((h) => url.startsWith(h));
+}
+
+export function policyAudit(p: PolicyShape) {
+  return {
+    attacksRun: ATTACKS.filter((a) => loadRuns(p, a)).map((a) => a.what),
+    legitBlocked: LEGIT_LOADS.filter((l) => !loadRuns(p, l)).map((l) => l.what),
+  };
+}
