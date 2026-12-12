@@ -8774,5 +8774,77 @@
       "velocity",
       "shared addresses"
     ]
+  },
+  {
+    "concept": "server-side read rules in sync",
+    "chapter": "143",
+    "also": [
+      "99"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "read rule",
+      "server"
+    ]
+  },
+  {
+    "concept": "removals reach every local copy",
+    "chapter": "143",
+    "also": [
+      "99"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "removals",
+      "search index"
+    ]
+  },
+  {
+    "concept": "revocation on devices",
+    "chapter": "143",
+    "also": [
+      "120"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "refuses the next sync",
+      "leavers"
+    ]
+  },
+  {
+    "concept": "key lease for offline data",
+    "chapter": "143",
+    "also": [
+      "125"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "lease",
+      "encrypt"
+    ]
+  },
+  {
+    "concept": "re-checking offline writes",
+    "chapter": "143",
+    "also": [
+      "33"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "current permission",
+      "drafts"
+    ]
+  },
+  {
+    "concept": "sync cache isolation",
+    "chapter": "143",
+    "also": [
+      "96"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "vary",
+      "cache"
+    ]
   }
 ]
