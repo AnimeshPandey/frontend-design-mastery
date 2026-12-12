@@ -7837,5 +7837,77 @@
       "object.prototype",
       "constructor.prototype"
     ]
+  },
+  {
+    "concept": "double-clickjacking",
+    "chapter": "130",
+    "also": [
+      "36"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "double-click",
+      "mousedown"
+    ]
+  },
+  {
+    "concept": "framing headers",
+    "chapter": "130",
+    "also": [
+      "36"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "frame-ancestors",
+      "x-frame-options"
+    ]
+  },
+  {
+    "concept": "frame-busting limits",
+    "chapter": "130",
+    "also": [
+      "36"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "frame-busting",
+      "sandbox"
+    ]
+  },
+  {
+    "concept": "visibility checks for embeds",
+    "chapter": "130",
+    "also": [
+      "124"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "intersectionobserver v2",
+      "isvisible"
+    ]
+  },
+  {
+    "concept": "gesture checks and accessibility",
+    "chapter": "130",
+    "also": [
+      "21"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "gesture",
+      "screen reader"
+    ]
+  },
+  {
+    "concept": "extension clickjacking",
+    "chapter": "130",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "password managers",
+      "autofill"
+    ]
   }
 ]
