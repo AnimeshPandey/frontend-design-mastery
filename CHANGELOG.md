@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.4.0
+
+Agents in the enterprise: 119 chapters in 23 parts, 32 mocks, 476 quiz questions and 952 flashcards.
+
+- Part 23, agents in the enterprise: 114 agent payments and mandates, 115 recognizing agent traffic, 116 agent memory, 117 running generated code safely, 118 AI disclosure and content provenance, 119 codebases agents can change. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions, and links production sources that were checked to load.
+- Mocks 31 (agent checkout for a retailer) and 32 (an AI image studio for a brand team), with Senior, Staff and Principal expectations.
+- Worked ADR 0011 (shopping agents are admitted by verified signature and pay through a checkout API with single-use mandates). It passes the chapter 84 ADR linter.
+- Refreshed chapters: 62 (Temporal reached Stage 4; ship against it with a polyfill where a browser lacks it), 34 (MessageFormat 2 and the Stage 1 `Intl.MessageFormat` proposal), 21 (customizable select with `appearance: base-select` as progressive enhancement).
+- `concepts.json` gains an "Agents in the enterprise" category; 633 concepts in all. Six glossary entries: AGENTS.md, C2PA content credentials, flaky test, mandate, opaque origin and Web Bot Auth.
+- Study plan week 19, an Agents in the enterprise track and short track.
+- The two slowest chapter 106 tests get a 20 second timeout, so a busy machine does not fail them.
+
 ## v2.3.1
 
 An editing pass over the prose in all 113 chapters, 30 mocks, 4 designs, the architecture kit and the top-level docs, to read less like generated text. No model, number, question or check changed.

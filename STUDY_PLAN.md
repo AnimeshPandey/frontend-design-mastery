@@ -1,4 +1,4 @@
-# Study plan (18 weeks, six tracks)
+# Study plan (19 weeks, seven tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
@@ -8,8 +8,9 @@
 | **Agentic** | L4-L6 | 16 | 87-95 (Part 20) plus [ADR 0007](architecture-kit/worked-adrs/0007-agent-ui-protocol.md) | 23, 24 | run mock 23 at the Staff bar and explain, with demo numbers, why ADR 0007 chose AG-UI |
 | **Enterprise** | L5-L6 | 17 | 96-104 (Part 21) plus [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) | 25, 26, 27 | run mock 25 at the Staff bar and defend ADR 0008's sync engine with demo numbers |
 | **AI product** | L5-L6 | 18 | 105-113 (Part 22) plus [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) | 28, 29, 30 | run mock 30 at the Staff bar and defend ADR 0010's token exchange with demo numbers |
+| **Agents in the enterprise** | L5-L6 | 19 | 114-119 (Part 23) plus [ADR 0011](architecture-kit/worked-adrs/0011-admitting-agent-traffic-and-payments.md) | 31, 32 | run mock 31 at the Staff bar and defend ADR 0011's mandate checks with demo numbers |
 
-Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, and the AI product track needs Foundations and Agentic. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, and the Agents in the enterprise track needs AI product. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
@@ -207,6 +208,18 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 129 | [113 releasing-prompt-and-model-changes](113-releasing-prompt-and-model-changes/) |
 | 130 | [Mock 28](interviews/28-enterprise-ai-search.md), [mock 29](interviews/29-ai-document-and-code-editor.md) or [mock 30](interviews/30-agent-that-buys-and-books.md), then read [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) |
 
+## Week 19: Agents in the enterprise (Part 23)
+
+| Day | Unit |
+|-----|------|
+| 131 | [114 agent-payments-and-mandates](114-agent-payments-and-mandates/) |
+| 132 | [115 recognizing-agent-traffic](115-recognizing-agent-traffic/) |
+| 133 | [116 agent-memory](116-agent-memory/) |
+| 134 | [117 running-generated-code-safely](117-running-generated-code-safely/) |
+| 135 | [118 ai-disclosure-and-content-provenance](118-ai-disclosure-and-content-provenance/) |
+| 136 | [119 codebases-agents-can-change](119-codebases-agents-can-change/) |
+| 137 | [Mock 31](interviews/31-agent-checkout-for-a-retailer.md) or [mock 32](interviews/32-ai-image-studio-for-a-brand-team.md), then read [ADR 0011](architecture-kit/worked-adrs/0011-admitting-agent-traffic-and-payments.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01-02
@@ -223,5 +236,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Agentic AI and AG-UI:** 87-95, then 02, 05, 22, 28, 36, 44, and mocks 23-24
 - **Enterprise applications:** 96-104, then 33, 42, 46, 49, 71, and mocks 25-27
 - **AI product engineering:** 105-113, then 87, 89, 92, 96, 50, 51, and mocks 28-30
+- **Agents in the enterprise:** 114-119, then 108, 109, 110, 36, 24, 54, and mocks 31-32
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).
