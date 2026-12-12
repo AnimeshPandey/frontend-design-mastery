@@ -16,7 +16,7 @@ Templates, checklists and worked examples for front-end architecture decisions, 
 
 ## Worked ADRs
 
-Nine filled-in ADRs for common front-end decisions. Each one quotes the chapter demos for its numbers. Read them for the shape of the argument, then replace the numbers with your own measurements.
+Filled-in ADRs for common front-end decisions. Each one quotes the chapter demos for its numbers. Read them for the shape of the argument, then replace the numbers with your own measurements.
 
 | ADR | Decision | Chapters it cites |
 |-----|----------|-------------------|
@@ -32,6 +32,7 @@ Nine filled-in ADRs for common front-end decisions. Each one quotes the chapter 
 | [0010 Delegated authority for agents](worked-adrs/0010-delegated-authority-for-agents.md) | Exchanged, down-scoped tokens bound to the agent and approvals for consequential actions, never the user's own token | 108, 109, 110 |
 | [0011 Admitting agent traffic and payments](worked-adrs/0011-admitting-agent-traffic-and-payments.md) | Agents verified by signature and limited per operator and end user, paying through a checkout API with single-use mandates | 114, 115, 109 |
 | [0012 Identity lifecycle for enterprise tenants](worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) | SCIM provisioning where deactivation revokes sessions, tokens and grants and clears open tabs, with service accounts and a weekly reconcile | 120, 121, 96 |
+| [0013 Session architecture against theft](worked-adrs/0013-session-architecture-against-theft.md) | A backend for frontend with device-bound sessions where supported, passkey step-up instead of sign-outs, and build ids for scoped revocation | 131, 133, 135 |
 
 ## How to use them
 

@@ -35,6 +35,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **cascade layers**: CSS `@layer` blocks that set precedence between groups of rules regardless of specificity or load order. Putting a component library in an earlier layer lets application overrides win without `!important`. ([70](70-css-architecture-at-scale/))
 - **CHIPS (partitioned cookies)**: A cookie set with the `Partitioned` attribute (and `Secure`), stored in a separate jar for each top-level site, so an embedded widget can keep state without tracking people across sites. The partition key is the top-level site, scheme included. ([124](124-embeddable-widgets/))
 - **circuit breaker**: A client-side switch that stops calling a failing dependency after repeated errors and tries again after a cool-down. It protects the dependency from retry storms and returns a fallback to the user quickly. ([53](53-client-resilience-patterns/))
+- **Clear-Site-Data**: A response header that tells the browser to clear an origin's `"cache"`, `"cookies"`, `"storage"` (including service worker registrations) or `"*"`. Types must be quoted; cookies are cleared for the whole registered domain. Useful at sign-out and after a browser incident. ([135](135-browser-incident-response/))
 - **CLS (Cumulative Layout Shift)**: A Core Web Vital that scores how much visible content moves unexpectedly. Each shift scores the share of the viewport that moved times the distance it moved; reserving space for images, ads and late content keeps it low. ([20](20-web-vitals/), [18](18-images-and-cls/))
 - **co-change clustering**: Grouping modules by how often they change in the same pull request, read from version control. The clusters show where team boundaries would let most changes stay inside one team. ([86](86-team-topology-and-ownership/))
 - **code splitting**: Splitting the JavaScript bundle so a route downloads only the code it needs, with the rest loaded on demand. It shrinks the entry bundle; preloading likely next routes hides the extra request. ([17](17-code-splitting/), [64](64-module-graph-and-tree-shaking/))
@@ -48,6 +49,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **Conway's law**: The observation that a system's structure mirrors the communication structure of the organisation that builds it. Teams split by layer produce layer-shaped code; teams split by product area produce modules by product area. ([86](86-team-topology-and-ownership/))
 - **cost of delay**: The value lost for each week an initiative is not done, used to rank work. Dividing it by size gives weighted shortest job first, which lets debt and features compete on one scale. ([85](85-tech-debt-and-roi/))
 - **CRDT (conflict-free replicated data type)**: A data structure whose replicas can apply the same edits in any order and still converge to the same state. Sequence CRDTs give each character a stable id so concurrent inserts never collide. ([57](57-crdt-and-ot-basics/))
+- **credential stuffing**: Trying email and password pairs leaked from other sites, each account once, through many proxy addresses, so per-account lockouts and per-IP limits rarely fire. Breach-list checks, step-up on new devices and passkeys are what stop it. ([133](133-account-takeover-and-abuse-defense/))
 - **critical rendering path**: The work between receiving HTML and the first paint: parsing, building the CSSOM, running blocking scripts and laying out. Shortening it means fewer, smaller blocking resources and sooner discovery of the ones that matter. ([03](03-critical-rendering-path/))
 - **cross-filtering**: Clicking a value in one chart to filter every other widget on a dashboard. The clicked widget keeps all its values and highlights the selection, and each click refreshes the others, so fast dashboards answer it from a local extract or a server cache. ([102](102-dashboard-query-orchestration/))
 - **cross-origin isolation**: A page state, enabled by COOP `same-origin` plus a COEP of `require-corp` or `credentialless`, in which no other origin shares its process. It is required for `SharedArrayBuffer` and precise timers, and every embed must opt in. ([77](77-cross-origin-isolation/))
@@ -57,11 +59,15 @@ Each term has a short definition and links to the chapters that teach it. Run th
 ## D
 
 - **data residency**: A promise that a customer's personal data is stored and processed only in a chosen region. Frontends break it through browser telemetry, sign-in lookups and edge locations that decrypt traffic, not only through databases. ([127](127-data-residency-in-the-frontend/))
+- **DBSC (Device Bound Session Credentials)**: A browser feature that binds a session to a key pair kept in hardware such as a TPM: the session cookie lives minutes and is refreshed only with a signature from that key, so a copied cookie stops working. In an origin trial since Chrome 135. ([131](131-session-theft-and-device-bound-sessions/))
 - **debounce**: Delaying a function until calls have stopped for a quiet period, then running it once with the last arguments. It suits search-as-you-type; it is wrong for actions that must fire immediately, such as a payment. ([01](01-debounce-throttle/), [13](13-typeahead/))
 - **defense in depth**: Layering independent controls so one failure does not become a breach: escaping output, CSP, Trusted Types, httpOnly cookies and server validation. Each layer assumes the others may fail. ([22](22-xss-safe-html/), [23](23-tokens-and-storage/), [24](24-csp-and-trusted-types/))
 - **dependency cycle**: Modules that import each other directly or through a chain. Cycles make build order, testing and code splitting harder, and they spread: one cycle tends to pull in more modules over time. ([66](66-dependency-graph-health/))
 - **deployment skew**: Users running an older front-end build against newer assets or APIs after a deploy. Deleting old chunks makes their next lazy import fail; keeping assets and polling for a new version avoids it. ([49](49-deployment-skew-and-versioning/))
 - **derived state**: A value computed from other state instead of stored separately, such as a filtered list or a total. Storing it creates a second copy that can drift; memoised selectors compute it cheaply instead. ([42](42-state-taxonomy-and-ownership/))
+- **DOM clobbering**: Injecting HTML elements whose `id` or `name` shadow global variables or document properties the app reads, such as `window.config`, so script-free markup changes what code does. Sanitizers must prefix or remove ids and names to prevent it. ([129](129-dom-xss-gadgets-and-sanitizers/))
+- **double-clickjacking**: A clickjacking variant that needs no frame: a page asks for a double-click, swaps a window to the target on the first mousedown, and the second click lands on a real button such as OAuth consent. Gesture checks stop it; framing headers do not. ([130](130-clickjacking-and-ui-redressing/))
+- **DPoP**: Demonstrating Proof of Possession (RFC 9449): the client signs a short proof for each request with its own key, and tokens are bound to that key's thumbprint, so a stolen token is useless without it. Server nonces stop proofs being pre-generated. ([131](131-session-theft-and-device-bound-sessions/))
 - **durable execution**: Running a long task so each step's result is recorded in a journal and reused on replay after a crash or deploy, instead of redone. Code between steps must be deterministic, and changes to it are versioned while runs are in flight. ([110](110-background-agents-and-durable-runs/), [49](49-deployment-skew-and-versioning/))
 
 ## E
@@ -76,6 +82,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 ## F
 
 - **feature flag**: A runtime switch that turns code on for some users without a deploy. Flags separate deploy from release and allow staged rollouts, at the cost of flag debt if they are not removed. ([50](50-feature-flags-and-rollouts/))
+- **Fetch Metadata**: Request headers such as `Sec-Fetch-Site`, `Sec-Fetch-Mode` and `Sec-Fetch-Dest` that tell the server where a request came from and how it will be used, so a resource isolation policy can refuse cross-site requests that real pages never make. ([128](128-xs-leaks-and-side-channels/))
 - **fetchpriority**: An HTML attribute (`fetchpriority`) and `fetch()` option (`priority`) that hint a resource's priority to the browser: `high`, `low` or `auto`. Raising the LCP image's priority can bring it forward by seconds on a busy connection. ([82](82-http-transport-and-prioritization/), [03](03-critical-rendering-path/))
 - **fitness function**: An automated check that a decision still holds, such as a bundle budget, a dependency rule or an SLO alert. It turns an architecture decision into something CI can enforce. ([84](84-decision-frameworks-and-adrs/), [66](66-dependency-graph-health/), [55](55-performance-regression-and-budgets/))
 - **flaky test**: A test that both passes and fails on the same code. Google has reported about 1.5% of its test runs as flaky. An agent treats a red test as real, so flaky tests send it to fix code that was fine; quarantine helps only if a quarantined test that keeps failing still blocks. ([119](119-codebases-agents-can-change/), [54](54-testing-architecture/))
@@ -191,6 +198,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **tool call (agent)**: A model's request to run a named function with JSON arguments, streamed in pieces. The client must not act until the arguments are complete, and asks a person before irreversible calls. ([89](89-tool-calls-and-human-in-the-loop/))
 - **transferable**: An object such as an `ArrayBuffer` whose ownership moves to a worker instead of being copied. The transfer is nearly free, but the sender can no longer use the object. ([27](27-web-workers/))
 - **tree shaking**: Removing exports a bundle never uses. It only works when the bundler can prove that skipping a module has no side effects. ([64](64-module-graph-and-tree-shaking/))
+- **trusted publishing**: Publishing a package from CI with a short-lived OIDC credential that the registry trusts for one repository and workflow, so there is no long-lived token to steal. npm generates provenance automatically with it and lets packages disallow tokens. ([134](134-package-publishing-and-build-provenance/))
 - **Trusted Types**: A browser API that makes DOM sinks like `innerHTML` reject plain strings and accept only values created by a named policy. Every HTML injection point then goes through reviewed code. ([24](24-csp-and-trusted-types/), [22](22-xss-safe-html/))
 
 ## V
@@ -204,6 +212,10 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **Web Worker**: A background thread for JavaScript with no DOM access. Heavy computation moves off the main thread, at the cost of copying or transferring data through messages. ([27](27-web-workers/), [05](05-long-tasks-and-yield/))
 - **WebSocket**: A bidirectional, long-lived connection between browser and server. It needs its own reconnect, backoff and replay logic, which SSE provides built in for one-way streams. ([28](28-realtime-transport/))
 - **weighted decision matrix**: Scoring options against weighted criteria and summing. Its real value is showing how much a weight must change before the winner changes. ([84](84-decision-frameworks-and-adrs/))
+
+## X
+
+- **XS-Leaks**: Cross-site leaks: ways a page on another site learns something about a signed-in user from observable side effects of their requests, such as error events, frame counts, timing or redirects. Fetch Metadata, COOP, framing protections and uniform responses close them. ([128](128-xs-leaks-and-side-channels/))
 
 ## Y
 
