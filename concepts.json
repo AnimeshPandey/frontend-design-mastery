@@ -7909,5 +7909,77 @@
       "password managers",
       "autofill"
     ]
+  },
+  {
+    "concept": "infostealer session theft",
+    "chapter": "131",
+    "also": [
+      "23"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "infostealer",
+      "cookie theft"
+    ]
+  },
+  {
+    "concept": "backend for frontend",
+    "chapter": "131",
+    "also": [
+      "73"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "backend for frontend",
+      "httponly"
+    ]
+  },
+  {
+    "concept": "device-bound sessions",
+    "chapter": "131",
+    "also": [
+      "23"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "device bound session credentials",
+      "tpm"
+    ]
+  },
+  {
+    "concept": "replay detection and step-up",
+    "chapter": "131",
+    "also": [
+      "75"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "step-up",
+      "replay"
+    ]
+  },
+  {
+    "concept": "refresh token rotation",
+    "chapter": "131",
+    "also": [
+      "73"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "rotation",
+      "reuse detection"
+    ]
+  },
+  {
+    "concept": "DPoP sender-constrained tokens",
+    "chapter": "131",
+    "also": [
+      "73"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "dpop",
+      "nonce"
+    ]
   }
 ]
