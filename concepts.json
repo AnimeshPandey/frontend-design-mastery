@@ -7693,5 +7693,77 @@
       "policy",
       "network panel"
     ]
+  },
+  {
+    "concept": "cross-site leaks",
+    "chapter": "128",
+    "also": [
+      "72"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "xs-leaks",
+      "side effects"
+    ]
+  },
+  {
+    "concept": "fetch metadata isolation",
+    "chapter": "128",
+    "also": [
+      "72"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "sec-fetch-site",
+      "resource isolation"
+    ]
+  },
+  {
+    "concept": "samesite cookie limits",
+    "chapter": "128",
+    "also": [
+      "23"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "samesite=lax",
+      "top-level"
+    ]
+  },
+  {
+    "concept": "coop for popups",
+    "chapter": "128",
+    "also": [
+      "77"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "same-origin-allow-popups",
+      "payment popups"
+    ]
+  },
+  {
+    "concept": "xs-search",
+    "chapter": "128",
+    "also": [
+      "22"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "search",
+      "uniform responses"
+    ]
+  },
+  {
+    "concept": "isolation rollout by inventory",
+    "chapter": "128",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "route inventory",
+      "report-only"
+    ]
   }
 ]
