@@ -116,3 +116,51 @@ export function remote(vs: View[], r: Remote) {
   }
   return { ips, opens, stale };
 }
+
+const TYPES: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+  pdf: "application/pdf",
+};
+const MARKUP = ["<html", "<script", "<svg", "<!doctype", "<body", "<iframe"];
+const latin1 = (b: Uint8Array) => String.fromCharCode(...b);
+const ext = (name: string) => {
+  const i = name.lastIndexOf(".");
+  return i < 0 ? "" : name.slice(i + 1).toLowerCase();
+};
+
+function signatureMatches(e: string, b: Uint8Array) {
+  const s = latin1(b.subarray(0, 12));
+  if (e === "png") return s.startsWith("\x89PNG\r\n\x1a\n");
+  if (e === "jpg" || e === "jpeg") return s.startsWith("\xff\xd8\xff");
+  if (e === "gif") return s.startsWith("GIF87a") || s.startsWith("GIF89a");
+  if (e === "webp") return s.startsWith("RIFF") && s.slice(8, 12) === "WEBP";
+  return s.startsWith("%PDF-");
+}
+
+export function sniffUpload(bytes: Uint8Array, name: string): { ok: true; type: string } | { ok: false; reason: "extension" | "signature" | "markup" } {
+  const e = ext(name);
+  const type = TYPES[e];
+  if (!type) return { ok: false, reason: "extension" };
+  if (!signatureMatches(e, bytes)) return { ok: false, reason: "signature" };
+  const head = latin1(bytes.subarray(0, 1024)).toLowerCase();
+  if (MARKUP.some((m) => head.includes(m))) return { ok: false, reason: "markup" };
+  return { ok: true, type };
+}
+
+export function uploadHeaders(name: string, opts: { inline: string[] }) {
+  const base = name.split(/[/\\]/).pop() || "download";
+  const type = ext(base) === "txt" ? "text/plain; charset=utf-8" : (TYPES[ext(base)] ?? "application/octet-stream");
+  const ascii = [...base].map((c) => (c >= " " && c <= "~" && c !== '"' && c !== "\\" ? c : "_")).join("");
+  const star = encodeURIComponent(base).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  const mode = opts.inline.includes(type.split(";")[0]!) ? "inline" : "attachment";
+  return {
+    "Content-Type": type,
+    "Content-Disposition": `${mode}; filename="${ascii}"; filename*=UTF-8''${star}`,
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "sandbox",
+  };
+}
