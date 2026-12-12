@@ -2,8 +2,11 @@ import { result, section, table } from "../lib/demo-format.js";
 import { mulberry32 } from "../lib/rng.js";
 import {
   createHydrationModel,
+  RENDER_MODES,
+  renderModeRun,
   renderStable,
   renderWithNow,
+  visits,
 } from "./ssr-hydration.js";
 
 const model = createHydrationModel();
@@ -40,9 +43,15 @@ table(
 section("[2/3] What changed");
 section("  Non-deterministic render inputs diverge server HTML from client.");
 section("  Identical inputs checksum-match → 0 mismatches.");
-section("[3/3] What the numbers mean");
-section("  Guard browser-only values or suppressHydrationWarning for known hosts.");
+section("[3/3] Four rendering modes over 10,000 visits on phones of mixed speed");
+const loads = visits(mulberry32(26), 10_000);
+const modes = RENDER_MODES.map((m) => ({ how: m.how, ...renderModeRun(loads, m) }));
+table(
+  ["rendering", "LCP p75 ms", "interactive p75 ms", "first tap before hydration"],
+  modes.map((r) => [r.how, String(r.lcpP75), String(r.ttiP75), `${r.deadTapPct}%`]),
+);
 result([
   `Date.now → ${bad.mismatches} mismatch(es); stable → ${good.mismatches}; random×10 → ${randomMismatches}.`,
   "Identical render inputs ⇒ 0 hydration mismatches.",
+  `LCP p75: client ${modes[0]!.lcpP75} ms, server ${modes[1]!.lcpP75}, static ${modes[2]!.lcpP75}; server rendering left ${modes[1]!.deadTapPct}% of first taps on a page not yet hydrated, islands ${modes[3]!.deadTapPct}% (interactive p75 ${modes[3]!.ttiP75} ms).`,
 ]);
