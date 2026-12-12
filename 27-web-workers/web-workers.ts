@@ -1,6 +1,7 @@
 /**
  * Worker pool model — job queue, transferables size, main-thread blocked ms.
  */
+import type { Rng } from "../lib/rng.js";
 import type { Clock } from "../lib/clock.js";
 import { realClock } from "../lib/clock.js";
 
@@ -93,5 +94,47 @@ export function createWorkerPool(opts: {
         }, job.mainBlockedMs);
       });
     },
+  };
+}
+
+export const DATA_MB = 20;
+export const SCAN_MS_PER_MB = 20;
+export const CLONE_MS_PER_MB = 10;
+export const VISIBLE_MB = 0.01;
+
+// Each keystroke narrows the match: about half the rows for one letter, half again for each letter after.
+export function keystrokeShares(rng: Rng, words: number): number[] {
+  const out: number[] = [];
+  for (let w = 0; w < words; w++) {
+    const len = 3 + Math.floor(rng.next() * 6);
+    for (let k = 1; k <= len; k++) out.push(Math.min(1, 0.5 ** k * (0.5 + rng.next())));
+  }
+  return out;
+}
+
+export const FILTER_PLANS = [
+  { how: "filter on the main thread", kind: "main" },
+  { how: "worker, dataset cloned with every query", kind: "cloneAll" },
+  { how: "dataset kept in the worker, matching rows cloned back", kind: "rows" },
+  { how: "dataset kept in the worker, only the visible rows sent back", kind: "visible" },
+] as const;
+export type FilterPlan = (typeof FILTER_PLANS)[number];
+
+export function filterCost(share: number, p: FilterPlan) {
+  const clone = (mb: number) => mb * CLONE_MS_PER_MB;
+  const scan = DATA_MB * SCAN_MS_PER_MB;
+  const back = p.kind === "visible" ? Math.min(share * DATA_MB, VISIBLE_MB) : share * DATA_MB;
+  if (p.kind === "main") return { blockedMs: scan, resultMs: scan };
+  const send = p.kind === "cloneAll" ? clone(DATA_MB) : 0;
+  return { blockedMs: send + clone(back), resultMs: 2 * send + scan + 2 * clone(back) };
+}
+
+export function filterRun(shares: number[], p: FilterPlan) {
+  const c = shares.map((s) => filterCost(s, p));
+  const mean = (xs: number[]) => Math.round((10 * xs.reduce((a, b) => a + b, 0)) / xs.length) / 10;
+  return {
+    blockedMs: mean(c.map((x) => x.blockedMs)),
+    longTasks: c.filter((x) => x.blockedMs > 50).length,
+    resultMs: mean(c.map((x) => x.resultMs)),
   };
 }
