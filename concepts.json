@@ -7261,5 +7261,77 @@
       "hash chain",
       "signed digest"
     ]
+  },
+  {
+    "concept": "keyed import batches",
+    "chapter": "122",
+    "also": [
+      "53"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "idempotency key",
+      "batch"
+    ]
+  },
+  {
+    "concept": "import preview in a worker",
+    "chapter": "122",
+    "also": [
+      "45"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "worker",
+      "preview"
+    ]
+  },
+  {
+    "concept": "select all that matches",
+    "chapter": "122",
+    "also": [
+      "10"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "select all",
+      "filter"
+    ]
+  },
+  {
+    "concept": "ids fixed at confirmation",
+    "chapter": "122",
+    "also": [
+      "99"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "fixed at confirmation",
+      "skipped"
+    ]
+  },
+  {
+    "concept": "undo from a change log",
+    "chapter": "122",
+    "also": [
+      "110"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "change log",
+      "edited since"
+    ]
+  },
+  {
+    "concept": "server-side import jobs",
+    "chapter": "122",
+    "also": [
+      "110"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "job",
+      "closed tab"
+    ]
   }
 ]
