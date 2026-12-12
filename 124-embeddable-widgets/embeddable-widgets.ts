@@ -108,3 +108,44 @@ export function release(is: Integrator[], p: Versions) {
   const majors = Math.max(...[0, ...BREAKING].map((d) => 1 + BREAKING.filter((b) => b <= d).length - BREAKING.filter((b) => b + SUPPORT <= d).length));
   return { broken: broken / is.length, exposed: exposed / is.length, kept: p.mode === "major" ? majors : kept };
 }
+
+type Policy = { origins: string[]; source?: unknown; protocol: string; versions: number[]; types: string[] };
+type Checked = { ok: true; version: number; type: string; payload: unknown } | { ok: false; reason: string };
+
+export function checkMessage(event: { origin: string; source: unknown; data: unknown }, policy: Policy): Checked {
+  if (event.origin === "null" || !policy.origins.includes(event.origin)) return { ok: false, reason: "wrong origin" };
+  if (policy.source !== undefined && event.source !== policy.source) return { ok: false, reason: "wrong source" };
+  const d = event.data as { protocol?: unknown; version?: unknown; type?: unknown; payload?: unknown } | null;
+  if (typeof d !== "object" || d === null || d.protocol !== policy.protocol) return { ok: false, reason: "not ours" };
+  const m = typeof d.version === "string" ? /^(\d+)\.(\d+)$/.exec(d.version) : null;
+  if (!m || !policy.versions.includes(Number(m[1]))) return { ok: false, reason: "unsupported version" };
+  if (typeof d.type !== "string" || !policy.types.includes(d.type)) return { ok: false, reason: "unknown type" };
+  return { ok: true, version: Number(m[1]), type: d.type, payload: d.payload };
+}
+
+type Cookie = { name: string; host: string; secure: boolean; partition?: string };
+
+function siteOf(u: string, suffixes: string[]) {
+  const url = new URL(u);
+  const labels = url.hostname.split(".");
+  let n = 1;
+  for (const s of suffixes) {
+    const k = s.split(".").length;
+    if (k > n && (url.hostname === s || url.hostname.endsWith("." + s))) n = k;
+  }
+  return `${url.protocol}//${labels.slice(-Math.min(labels.length, n + 1)).join(".")}`;
+}
+
+export function cookiesFor(jar: Cookie[], request: { url: string; topLevel: string; blockThirdParty: boolean }, suffixes: string[]) {
+  const url = new URL(request.url);
+  const top = siteOf(request.topLevel, suffixes);
+  const sameSite = siteOf(request.url, suffixes) === top;
+  return jar
+    .filter((c) => {
+      if (c.host !== url.hostname) return false;
+      if (c.secure && url.protocol !== "https:") return false;
+      if (c.partition !== undefined) return c.secure && c.partition === top;
+      return sameSite || !request.blockThirdParty;
+    })
+    .map((c) => c.name);
+}
