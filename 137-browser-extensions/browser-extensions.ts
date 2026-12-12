@@ -137,3 +137,52 @@ export function messages(rs: Reach[], m: Message) {
   const prompts = m.id === "confirm" ? rs.reduce((s, r) => s + r.sensitive, 0) / rs.length : 0;
   return { hit: Math.round(hit), prompts: Math.round(prompts * 10) / 10 };
 }
+
+type Pattern = { all: true } | { all: false; scheme: string; host: string; port: string | undefined; path: string };
+
+function parsePattern(p: string): Pattern {
+  if (p === "<all_urls>") return { all: true };
+  const m = /^(\*|https?|file):\/\/([^/]*)(\/.*)$/.exec(p);
+  if (!m) throw new Error(`invalid pattern ${p}`);
+  const [hostPart, port] = m[2]!.split(":");
+  const host = hostPart!;
+  const rest = host.startsWith("*.") ? host.slice(2) : host === "*" ? "" : host;
+  if (rest.includes("*")) throw new Error(`invalid pattern ${p}`);
+  return { all: false, scheme: m[1]!, host, port, path: m[3]! };
+}
+
+const hostCovers = (pattern: string, host: string) =>
+  pattern === "*" || (pattern.startsWith("*.") ? host === pattern.slice(2) || host.endsWith(pattern.slice(1)) : pattern === host);
+
+const glob = (g: string) => new RegExp(`^${g.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`);
+
+export function matchesPattern(pattern: string, url: string) {
+  const p = parsePattern(pattern);
+  const u = new URL(url);
+  const scheme = u.protocol.slice(0, -1);
+  if (p.all) return scheme === "http" || scheme === "https" || scheme === "file";
+  if (p.scheme === "*" ? scheme !== "http" && scheme !== "https" : p.scheme !== scheme) return false;
+  if (!hostCovers(p.host, u.hostname)) return false;
+  if (p.port !== undefined && p.port !== "*" && p.port !== (u.port || (scheme === "https" ? "443" : "80"))) return false;
+  return glob(p.path).test(u.pathname + u.search);
+}
+
+function covers(b: Pattern, a: Pattern) {
+  if (b.all) return true;
+  if (a.all) return false;
+  const scheme = b.scheme === a.scheme || (b.scheme === "*" && (a.scheme === "http" || a.scheme === "https"));
+  const host = a.host.startsWith("*.") ? b.host === "*" || (b.host.startsWith("*.") && hostCovers(b.host, a.host.slice(2))) : hostCovers(b.host, a.host);
+  return scheme && host;
+}
+
+export function addedHostAccess(before: string[], after: string[]) {
+  const held = before.map(parsePattern);
+  const added: string[] = [];
+  for (const raw of after) {
+    const p = parsePattern(raw);
+    if (held.some((b) => covers(b, p))) continue;
+    held.push(p);
+    added.push(raw);
+  }
+  return added;
+}
