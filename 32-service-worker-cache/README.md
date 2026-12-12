@@ -16,6 +16,8 @@ A site that must open offline or on a flaky network cannot rely on the HTTP cach
 
 Precaching stores the app shell at install time; runtime caching stores responses as the app requests them, with a strategy per route such as cache-first, network-first or stale-while-revalidate.
 
+The third comparison is about the page itself. `navigations` draws 10,000 loads: 80% on a good network, 12% slow, 5% on lie-fi (connected but never answering, given up after 30 s) and 3% offline; half find the worker stopped, so it needs 60 ms to start, and 20% come after a release the cache does not have yet. Without a service worker the p75 was 419 ms, and 799 loads ended on an error page. Network-first HTML removed the errors by falling back to the cache, but on lie-fi it waited the full 30 s first, so the p99 stayed at 30080 ms; a 3 s timeout before the fallback brought p99 to 3080 ms. Both made good loads slower (p75 453 ms), because the request waited for the worker to start; navigation preload sends the request while the worker boots and gave back the 419 ms. A cache-first app shell answered in 80 ms every time, but 1973 loads got the shell of an older release, against 163 for the network-first strategies, which use the cache only when the network fails.
+
 ## The code
 
 - [`createServiceWorkerModel`](service-worker-cache.ts)
@@ -33,20 +35,27 @@ SIMULATION: cache-first navigations + skipWaiting update
 [1/3] Cache-first hit ratio
 metric          value
 --------------  -----
-hits            5    
-misses          2    
-hit ratio       0.71 
-active version  v1   
+hits            5
+misses          2
+hit ratio       0.71
+active version  v1
 [2/3] Version bump
 phase              waiting  clients
 -----------------  -------  -------
-v2 installed       v2       4      
-after skipWaiting  -        4      
-[3/3] What the numbers mean
-  Precache hits raise ratio; skipWaiting activates the waiting worker.
+v2 installed       v2       4
+after skipWaiting  -        4
+[3/3] 10,000 page loads on good, slow, lie-fi and offline networks: how the HTML arrives
+HTML strategy                                   p75 ms  p99 ms  error pages  pages from an older release
+----------------------------------------------  ------  ------  -----------  ---------------------------
+no service worker                               419     30000   799          0
+network-first HTML                              453     30080   0            163
+network-first, 3 s timeout to cache             453     3080    0            163
+network-first, 3 s timeout, navigation preload  419     3080    0            163
+cache-first app shell                           80      80      0            1973
 
 RESULT: cache-first hit ratio 0.71 (5h/2m); skipWaiting clients 4.
         SW lifecycle: install → waiting → activate; cache-first serves precache.
+        10,000 loads: without a worker 799 error pages; network-first p99 30080 ms; a 3 s timeout 3080 ms; navigation preload p75 419 ms against 453; cache-first shell 80 ms but 1973 pages from an older release.
 ```
 <!-- demo-output:end -->
 
@@ -54,7 +63,9 @@ RESULT: cache-first hit ratio 0.71 (5h/2m); skipWaiting clients 4.
 
 Cache-first gives instant, offline-capable loads for static assets but can serve stale content until the next version activates. Network-first keeps data fresh and falls back to cache offline, at the cost of waiting for the network first. Stale-while-revalidate answers instantly and refreshes behind the scenes. `skipWaiting` activates updates faster but can mix old pages with new worker logic, so many apps prompt the user to reload instead.
 
-**Model limits:** a lifecycle and one cache with three strategies; it omits the HTTP cache beneath the service worker, navigation preload, storage quotas and eviction, and periodic update checks.
+For HTML, network-first with a timeout and navigation preload keeps pages current and survives a dead network, at about the cost of no worker at all. Cache-first HTML is the fastest option and the stalest one: it suits an app shell whose data arrives separately, with an update flow that tells the user when a new version is ready.
+
+**Model limits:** a lifecycle and one cache with three strategies; it omits the HTTP cache beneath the service worker, storage quotas and eviction, and periodic update checks. The HTML comparison assumes the cache always holds a shell, gives every worker start 60 ms and times only the HTML, not the data or assets the page loads next.
 
 ## How it's done in production
 
@@ -67,14 +78,14 @@ Cache-first gives instant, offline-capable loads for static assets but can serve
 
 ## Interview angle
 
-1. How large should a precache budget be, and what goes in it? *Hint:* Precache only the shell and critical assets that make the first offline load work, since every byte is paid on install and on each update. *Follow-up:* What do you do when the budget is exceeded?
-2. How do you keep API requests out of a cache-first strategy? *Hint:* Route by URL in the fetch handler so /api uses network-first or network-only, and never match it with the static asset rule. *Follow-up:* How do you handle an API response that is safe to cache?
-3. What update and reload UX do you give users when a new worker is waiting? *Hint:* Detect the waiting worker, tell the user an update is ready and reload on their consent instead of swapping code under a running page. *Follow-up:* What if the user never reloads?
-4. What does a service worker's scope allow, and what security limits apply? *Hint:* A worker controls pages under its scope and requires HTTPS, and a compromised one can intercept every request, so keep the script and scope tight. *Follow-up:* Why must the script URL not be cached for long?
-5. How does a service worker cache differ from the HTTP cache (chapter 06)? *Hint:* It is programmable and ignores header rules, so you decide freshness in code, while the HTTP cache follows response headers. *Follow-up:* Which layer would you debug first?
-6. What are the risks of skipWaiting? *Hint:* It activates the new worker while old pages still run old code, which can break assumptions between page and worker. *Follow-up:* How would you migrate stored data safely across versions?
-7. How do you version caches and clean up old ones? *Hint:* Name caches with a version, and on activate delete every cache that is not in the current allowlist. *Follow-up:* What happens to open pages when their cache is deleted?
-8. How do you measure cache hit ratio in practice? *Hint:* Count hits and misses in the fetch handler and report them, as the demo does with 5 hits and 2 misses for a 0.71 ratio. *Follow-up:* How would you segment the ratio by strategy?
+1. How do you serve HTML from a service worker? *Hint:* Network-first with a timeout to the cache: no error pages, p99 3080 ms instead of 30080 ms without the timeout. *Follow-up:* How do you pick the timeout?
+2. What is lie-fi, and why does it hurt network-first? *Hint:* The device looks connected but requests never answer, so network-first waits for the browser to give up before it falls back. *Follow-up:* How does a timeout change what the user sees?
+3. What does navigation preload fix? *Hint:* The request waits for a stopped worker to start; preload sends it during the boot, bringing p75 back from 453 ms to 419 ms. *Follow-up:* What header tells the server a request is a preload?
+4. When is cache-first HTML right? *Hint:* For an app shell whose data loads separately: 80 ms on every load, but 1973 of 10,000 loads showed an older release. *Follow-up:* What update UX tells the user a new version is ready?
+5. How do you keep API requests out of a cache-first strategy? *Hint:* Route by URL in the fetch handler so `/api` goes network-first or network-only (challenge 2). *Follow-up:* Which API responses are safe to cache, and how would stale-while-revalidate serve them (challenge 1)?
+6. What are the risks of `skipWaiting`? *Hint:* The new worker takes over pages that still run old code: the demo activated v2 for 4 open clients at once. *Follow-up:* How do you migrate stored data across versions?
+7. How do you version caches and clean up old ones? *Hint:* Name caches by version and delete every cache not on the current list during activate. *Follow-up:* What happens to an open page whose cache is deleted?
+8. How does the service worker cache differ from the HTTP cache (chapter 06)? *Hint:* It is code: you decide freshness per route, while the HTTP cache follows response headers; the demo's precache gave a 0.71 hit ratio. *Follow-up:* Which layer would you debug first?
 
 ## Red flags
 
