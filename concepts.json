@@ -8125,5 +8125,77 @@
       "privacy pass",
       "private state tokens"
     ]
+  },
+  {
+    "concept": "install-script worms",
+    "chapter": "134",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "shai-hulud",
+      "postinstall"
+    ]
+  },
+  {
+    "concept": "trusted publishing",
+    "chapter": "134",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "trusted publishing",
+      "oidc"
+    ]
+  },
+  {
+    "concept": "short-lived tokens and FIDO 2FA",
+    "chapter": "134",
+    "also": [
+      "75"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "granular tokens",
+      "fido"
+    ]
+  },
+  {
+    "concept": "reviewed release environments",
+    "chapter": "134",
+    "also": [
+      "65"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "release environment",
+      "reviewer"
+    ]
+  },
+  {
+    "concept": "blocking dependency build scripts",
+    "chapter": "134",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "allowbuilds",
+      "install scripts"
+    ]
+  },
+  {
+    "concept": "minimum release age and trust policy",
+    "chapter": "134",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "minimumreleaseage",
+      "no-downgrade"
+    ]
   }
 ]
