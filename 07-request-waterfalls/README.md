@@ -16,7 +16,9 @@ A page needs user, config, and feature flags. The code does `await getUser(); aw
 - **Parallel**: `Promise.all` starts all at once. Elapsed ≈ max latency.
 - **DAG**: express dependencies (`c` needs `a` and `b`). Elapsed ≈ longest path, not the sum of every node.
 
-This chapter uses a fake network and injectable clock so the numbers are exact and CI-stable.
+The model uses a fake network and an injectable clock so the numbers are exact and CI-stable.
+
+The third comparison puts the same idea on a real page. A dashboard needs the user, then the org, then 6 widgets, then each widget's details: four levels of dependency. `pageReady` gives each level one round trip plus 30 ms of server time, and the route's code two round trips plus 100 ms. Fetching in component effects waits for the code, then walks the chain: 2020 ms on a 300 ms round trip. A route loader that starts with navigation overlaps the chain with the code: 1320 ms. Taking the org id from the URL removes two false dependencies, so only widgets and their details remain in a row: 700 ms, the time the code takes anyway. One BFF call that runs the whole chain inside the data center needed a single browser round trip and was also ready at 700 ms. On a 40 ms round trip the four plans were ready at 460, 280, 180 and 180 ms: the order is the same, but slow networks multiply every extra level.
 
 ## The code
 
@@ -36,17 +38,23 @@ SIMULATION: three resources, each 200 ms on the fake network
 [1/3] Sequential await vs Promise.all vs a small DAG
 strategy                      elapsed ms  requests
 ----------------------------  ----------  --------
-sequential (await in a loop)  600         3       
-parallel (Promise.all)        200         3       
-DAG: c depends on a,b         400         3       
+sequential (await in a loop)  600         3
+parallel (Promise.all)        200         3
+DAG: c depends on a,b         400         3
 [2/3] What changed
   Sequential paid for every hop. Parallel paid for the slowest hop.
   The DAG paid longest-path time (a|b then c), not the sum of all three.
-[3/3] What the numbers mean
-  Independent data should not be awaited in a loop — that is a waterfall.
+[3/3] A dashboard: user, then org, then 6 widgets, then their details, on two networks
+where the fetches start                                             browser round trips in a row  ready on 40 ms RTT  ready on 300 ms RTT
+------------------------------------------------------------------  ----------------------------  ------------------  -------------------
+fetch in component effects after the code loads                     4                             460                 2020
+route loader started with navigation                                4                             280                 1320
+route loader with only the real dependencies (org id from the URL)  2                             180                 700
+one BFF call that runs the chain inside the data center             1                             180                 700
 
 RESULT: sequential 600 ms; parallel 200 ms; DAG 400 ms.
         Three 200 ms resources: waterfalls add; parallelism and DAGs don't.
+        on a 300 ms round trip the dashboard was ready at 2020 ms fetching in effects, 1320 with a route loader, 700 once false dependencies were removed, and 700 with one BFF call; on 40 ms: 460, 280, 180 and 180.
 ```
 <!-- demo-output:end -->
 
@@ -54,7 +62,9 @@ RESULT: sequential 600 ms; parallel 200 ms; DAG 400 ms.
 
 Parallelism needs care: thundering herds, browser connection limits, and backends that prefer batched APIs. A BFF can collapse waterfalls server-side. Suspense and route loaders change *where* the waterfall appears; the round trips still happen.
 
-**Model limits:** fixed latencies on a fake network with unlimited parallel connections; it omits connection limits, bandwidth sharing, request priorities and latency variance.
+Count the round trips in a row, not the requests: fourteen requests in four levels cost four round trips, and on a slow network each level costs more than the server work behind it.
+
+**Model limits:** fixed latencies on a fake network with unlimited parallel connections; it omits connection limits, bandwidth sharing, request priorities and latency variance; the dashboard comparison uses one fixed round trip per level, 30 ms of server time per call and a fixed code download.
 
 ## How it's done in production
 
@@ -68,14 +78,14 @@ Parallelism needs care: thundering herds, browser connection limits, and backend
 
 ## Interview angle
 
-1. Sketch a waterfall from a bad effect chain. *Hint:* A parent effect fetches, the child mounts only after the data arrives and fetches its own data, so each step waits for the previous render. *Follow-up:* How does moving the fetches into the route loader change the timeline?
-2. When is sequential fetch correct? *Hint:* When a request genuinely needs the previous response, such as an id or token, so the dependency forces the order. *Follow-up:* How do you spot a dependency that is not real?
-3. How do you compute the critical path of a fetch DAG? *Hint:* Take the longest chain by summed latency along dependency edges; total time equals that chain, not the sum of all requests. *Follow-up:* In the demo, which chain makes the DAG take 400 ms?
-4. What are the trade-offs between aggregating on the client and in a BFF? *Hint:* A BFF collapses round trips and hides fan-out from slow clients but adds a hop to own, while client aggregation is simpler but exposes latency. *Follow-up:* When would GraphQL be the aggregation layer instead?
-5. Why would you cap concurrency at 4? *Hint:* Browsers and servers throttle per-origin connections, so firing 50 requests just queues them and delays the important ones. *Follow-up:* How would you prioritise critical requests inside the pool?
-6. How do you preload data for the next route before the user clicks? *Hint:* Start the route's fetch on hover or intent, or in the route loader, and cache it so navigation reads an in-flight or finished request. *Follow-up:* What do you do when the user never navigates?
-7. How do waterfalls interact with SSR/TTFB? *Hint:* Server-side waterfalls add to TTFB because HTML cannot stream until data resolves, so parallel fetching matters even more. *Follow-up:* How does streaming SSR hide a slow dependency?
-8. Quote a demo number in an interview answer. *Hint:* Quote the scripted result, such as three 200 ms calls taking 600 ms sequentially but 200 ms in parallel, and state the assumption. *Follow-up:* How would that number change with a concurrency cap of 2?
+1. Sketch a waterfall caused by fetching in effects. *Hint:* The parent fetches, the child mounts after the data arrives and fetches its own: on a 300 ms round trip the dashboard took 2020 ms. *Follow-up:* What changes when the fetches move into the route loader?
+2. When is a sequential fetch correct? *Hint:* When a request needs the previous response, such as an id or a token; three 200 ms calls took 600 ms in a row and 200 ms in parallel. *Follow-up:* How do you spot a dependency that is not real?
+3. How do you find the critical path of a fetch graph? *Hint:* Take the longest chain of dependent requests; the demo's graph took 400 ms because c needs a and b. *Follow-up:* Which edge would you remove first?
+4. Why does a route loader help even when the chain is unchanged? *Hint:* It starts the chain with navigation, in parallel with the code: 1320 ms instead of 2020 on a 300 ms round trip. *Follow-up:* What does the component render while the loader runs?
+5. How would you remove a false dependency in practice? *Hint:* Put the id the next request needs into the URL or the session, so the org and widget calls start at once: 700 ms. *Follow-up:* What risk does trusting an id from the URL add?
+6. When is a backend for frontend worth it? *Hint:* One browser round trip and the chain runs over 2 ms data-center hops: 700 ms on the slow network, with room to spare. *Follow-up:* What do you now own that the client used to?
+7. Why would you cap request concurrency? *Hint:* Browsers and servers limit connections per origin, so firing 50 requests just queues them behind each other; challenge 1 builds a pool. *Follow-up:* How would you put critical requests first inside the pool?
+8. How do waterfalls affect server rendering? *Hint:* A server-side chain adds to time to first byte because HTML waits for data; streaming lets the shell go first. *Follow-up:* Which part of the page would you stream last?
 
 ## Red flags
 

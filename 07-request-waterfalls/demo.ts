@@ -2,10 +2,12 @@ import { fakeClock, settle } from "../lib/clock.js";
 import { createFakeNetwork } from "../lib/fake-network.js";
 import { result, section, table } from "../lib/demo-format.js";
 import {
+  PLANS,
   fetchDag,
   fetchParallel,
   fetchSequential,
   networkFetch,
+  pageReady,
   setNow,
 } from "./request-waterfalls.js";
 
@@ -58,11 +60,16 @@ async function main() {
   section("[2/3] What changed");
   section("  Sequential paid for every hop. Parallel paid for the slowest hop.");
   section("  The DAG paid longest-path time (a|b then c), not the sum of all three.");
-  section("[3/3] What the numbers mean");
-  section("  Independent data should not be awaited in a loop — that is a waterfall.");
+  section("[3/3] A dashboard: user, then org, then 6 widgets, then their details, on two networks");
+  const plans = PLANS.map((p) => ({ how: p.how, fast: pageReady(p, 40), slow: pageReady(p, 300) }));
+  table(
+    ["where the fetches start", "browser round trips in a row", "ready on 40 ms RTT", "ready on 300 ms RTT"],
+    plans.map((r) => [r.how, String(r.fast.roundTrips), String(r.fast.readyMs), String(r.slow.readyMs)]),
+  );
   result([
     `sequential ${sequentialMs} ms; parallel ${parallelMs} ms; DAG ${dagMs} ms.`,
     "Three 200 ms resources: waterfalls add; parallelism and DAGs don't.",
+    `on a 300 ms round trip the dashboard was ready at ${plans[0]!.slow.readyMs} ms fetching in effects, ${plans[1]!.slow.readyMs} with a route loader, ${plans[2]!.slow.readyMs} once false dependencies were removed, and ${plans[3]!.slow.readyMs} with one BFF call; on 40 ms: ${plans[0]!.fast.readyMs}, ${plans[1]!.fast.readyMs}, ${plans[2]!.fast.readyMs} and ${plans[3]!.fast.readyMs}.`,
   ]);
 }
 

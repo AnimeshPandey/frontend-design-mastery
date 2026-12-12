@@ -70,3 +70,21 @@ export function setNow(fn: () => number): void {
 function performanceNow(): number {
   return nowFn();
 }
+
+export const SERVER_MS = 30;
+export const DATACENTER_RTT_MS = 2;
+
+export const PLANS = [
+  { how: "fetch in component effects after the code loads", levels: 4, afterCode: true, bff: false },
+  { how: "route loader started with navigation", levels: 4, afterCode: false, bff: false },
+  { how: "route loader with only the real dependencies (org id from the URL)", levels: 2, afterCode: false, bff: false },
+  { how: "one BFF call that runs the chain inside the data center", levels: 4, afterCode: false, bff: true },
+] as const;
+export type Plan = (typeof PLANS)[number];
+
+// The route's code needs two round trips plus 100 ms; data needs one round trip plus server time per level.
+export function pageReady(p: Plan, rttMs: number) {
+  const code = 2 * rttMs + 100;
+  const data = p.bff ? rttMs + p.levels * (DATACENTER_RTT_MS + SERVER_MS) : p.levels * (rttMs + SERVER_MS);
+  return { readyMs: p.afterCode ? code + data : Math.max(code, data), roundTrips: p.bff ? 1 : p.levels };
+}

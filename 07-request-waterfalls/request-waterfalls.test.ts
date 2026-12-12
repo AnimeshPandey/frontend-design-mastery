@@ -6,6 +6,8 @@ import {
   fetchParallel,
   fetchSequential,
   networkFetch,
+  pageReady,
+  PLANS,
   setNow,
 } from "./request-waterfalls.js";
 import { mulberry32 } from "../lib/rng.js";
@@ -94,5 +96,16 @@ describe("property: elapsed time follows the dependency graph", () => {
       expect(dag.elapsedMs).toBeLessThanOrEqual(longest + 3 * n);
       expect(Object.keys(dag.results).sort()).toEqual([...ids].sort());
     }
+  });
+});
+
+describe("pageReady", () => {
+  it("adds the data chain after the code, overlaps it, shortens it, or moves it into the data center", () => {
+    expect(PLANS.map((p) => pageReady(p, 100))).toEqual([
+      { readyMs: 820, roundTrips: 4 },
+      { readyMs: 520, roundTrips: 4 },
+      { readyMs: 300, roundTrips: 2 },
+      { readyMs: 300, roundTrips: 1 },
+    ]);
   });
 });
