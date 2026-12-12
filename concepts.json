@@ -8342,5 +8342,77 @@
       "threat-days",
       "yearly review"
     ]
+  },
+  {
+    "concept": "host permissions and match patterns",
+    "chapter": "137",
+    "also": [
+      "74"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "host permissions",
+      "match pattern"
+    ]
+  },
+  {
+    "concept": "content script isolated worlds",
+    "chapter": "137",
+    "also": [
+      "36"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "isolated world",
+      "content script"
+    ]
+  },
+  {
+    "concept": "the cookies API and HttpOnly",
+    "chapter": "137",
+    "also": [
+      "131"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "cookies api",
+      "httponly"
+    ]
+  },
+  {
+    "concept": "activeTab and optional permissions",
+    "chapter": "137",
+    "also": [
+      "109"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "activetab",
+      "optional host access"
+    ]
+  },
+  {
+    "concept": "page to extension messaging",
+    "chapter": "137",
+    "also": [
+      "129"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "externally_connectable",
+      "event.source"
+    ]
+  },
+  {
+    "concept": "step-up against in-tab takeover",
+    "chapter": "137",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "step-up",
+      "passkey"
+    ]
   }
 ]
