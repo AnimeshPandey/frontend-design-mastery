@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   cumulativeLayoutShift,
+  INP_VIEWS,
+  inpOf,
+  inpReport,
   interactionToNextPaint,
   largestContentfulPaint,
 } from "./web-vitals.js";
@@ -69,5 +72,22 @@ describe("property: metrics respond only to the events they measure", () => {
       expect(interactionToNextPaint({ events: [...events, { type: "long-task", atMs: rng.int(0, 5_000), durationMs: 200 }] })).toBeGreaterThanOrEqual(inp);
       expect(largestContentfulPaint({ events: [...events, { type: "shift", atMs: 1, score: 0.5 }] })).toEqual(lcp);
     }
+  });
+});
+
+describe("inpReport", () => {
+  it("skips one slow interaction per 50 within a visit", () => {
+    expect(inpOf(Array.from({ length: 120 }, (_, i) => i + 1))).toBe(118);
+    expect(inpOf([5, 9, 3])).toBe(9);
+  });
+
+  it("reports the lab figure, the mean, or a p75 across visits", () => {
+    const visits = [
+      { cpu: 1, latencies: [50, 300] },
+      { cpu: 6, latencies: [100] },
+      { cpu: 1, latencies: [40] },
+      { cpu: 2.5, latencies: [200, 80] },
+    ];
+    expect(INP_VIEWS.map((v) => inpReport(visits, v))).toEqual([100, 128, 200, 200]);
   });
 });

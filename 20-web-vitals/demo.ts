@@ -1,6 +1,11 @@
 import { result, section, table } from "../lib/demo-format.js";
+import { mulberry32 } from "../lib/rng.js";
 import {
+  INP_VIEWS,
   cumulativeLayoutShift,
+  fieldVisits,
+  inpReport,
+  inpVerdict,
   interactionToNextPaint,
   largestContentfulPaint,
   type Trace,
@@ -55,10 +60,15 @@ table(
     ["+ shifts", inpBad, clsRounded],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  LCP tracks the largest paint; INP rises when a long task blocks the interaction;");
-section("  CLS sums shift scores on the synthetic trace.");
+section("[3/3] One page, four ways to report its responsiveness over 2,000 field visits");
+const visits = fieldVisits(mulberry32(20), 2_000);
+const views = INP_VIEWS.map((v) => ({ how: v.how, ms: inpReport(visits, v) }));
+table(
+  ["how it is measured", "reported ms", "verdict"],
+  views.map((r) => [r.how, String(r.ms), inpVerdict(r.ms)]),
+);
 result([
   `LCP=${lcp.elementId}@${lcp.lcpMs}ms; INP ${inpBase}→${inpBad} ms; CLS ${clsRounded}.`,
   "Textbook formulas on synthetic traces: hero wins LCP; long task inflates INP; shifts add CLS.",
+  `same page: the lab said ${views[0]!.ms} ms (${inpVerdict(views[0]!.ms)}), the field mean ${views[1]!.ms} ms, the slowest interaction at p75 ${views[2]!.ms} ms, and INP at p75 ${views[3]!.ms} ms (${inpVerdict(views[3]!.ms)}).`,
 ]);

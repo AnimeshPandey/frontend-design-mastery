@@ -20,6 +20,8 @@ The synthetic trace is a list of paints, interactions, long tasks and shifts wit
 
 TTFB (time to first byte) is the part of LCP spent waiting for the server. Real-user monitoring (RUM) collects these metrics from real sessions through `PerformanceObserver`; CrUX is the public aggregate of that field data.
 
+The third comparison asks which number to report for responsiveness. `fieldVisits` generates 2,000 visits from three device tiers, 40% fast, 40% mid-range and 20% low-end, each with a varying number of interactions and 5% of interactions overlapping a long task. A lab run on one mid-range device with a few clicks reported 100 ms, comfortably good. The mean of every field interaction was 118 ms, also good, because an average hides the slow tail. INP takes each visit's slowest interaction, skipping one for every 50 so a single freak event does not define a long session, then reports the 75th percentile across visits: 407 ms, which needs improvement. Without the skip, the slowest interaction at p75 was 422 ms.
+
 ## The code
 
 - [`largestContentfulPaint`](web-vitals.ts)
@@ -37,23 +39,28 @@ npx vitest run 20-web-vitals
 ```text
 SIMULATION: synthetic performance trace (LCP / INP / CLS)
 [1/3] Identify LCP element
-metric       value   
+metric       value
 -----------  --------
 LCP element  hero-img
-LCP ms       900     
-LCP size     120000  
+LCP ms       900
+LCP size     120000
 [2/3] Inject long task and layout shifts
-scenario              INP ms  CLS 
+scenario              INP ms  CLS
 --------------------  ------  ----
-interaction only      40      0   
-+ long task on click  260     0   
+interaction only      40      0
++ long task on click  260     0
 + shifts              260     0.17
-[3/3] What the numbers mean
-  LCP tracks the largest paint; INP rises when a long task blocks the interaction;
-  CLS sums shift scores on the synthetic trace.
+[3/3] One page, four ways to report its responsiveness over 2,000 field visits
+how it is measured                              reported ms  verdict
+----------------------------------------------  -----------  -----------------
+lab: one mid-range device, a few clicks         100          good
+field: mean of every interaction                118          good
+field: p75 of each visit's slowest interaction  422          needs improvement
+field: p75 of INP                               407          needs improvement
 
 RESULT: LCP=hero-img@900ms; INP 40→260 ms; CLS 0.17.
         Textbook formulas on synthetic traces: hero wins LCP; long task inflates INP; shifts add CLS.
+        same page: the lab said 100 ms (good), the field mean 118 ms, the slowest interaction at p75 422 ms, and INP at p75 407 ms (needs improvement).
 ```
 <!-- demo-output:end -->
 
@@ -67,7 +74,9 @@ RESULT: LCP=hero-img@900ms; INP 40→260 ms; CLS 0.17.
 
 Lab runs are repeatable and good for debugging a regression, but they use one device and network. Field data from real users decides whether a release is healthy, so gate budgets on field percentiles rather than a single Lighthouse score.
 
-**Model limits:** a synthetic trace scored with simplified rules; it omits LCP candidates that change after scroll or input, the INP percentile over many interactions, CLS session windows and field variance.
+Report the p75 of the real metric from the field and debug in the lab. A lab device shows the page's typical cost; the field shows who suffers, so split INP by device class before deciding what to fix.
+
+**Model limits:** a synthetic trace scored with simplified rules; it omits LCP candidates that change after scroll or input, and CLS session windows ([chapter 18](../18-images-and-cls/) adds them). The field comparison invents device tiers, interaction counts and the long-task rate, and its lab figure is a fixed number, not a simulated run.
 
 ## How it's done in production
 
@@ -78,14 +87,14 @@ Lab runs are repeatable and good for debugging a regression, but they use one de
 
 ## Interview angle
 
-1. How would you explain LCP, INP and CLS to a product manager? *Hint:* LCP is when the main content appears, INP is how quickly the page responds to input, and CLS is how much the layout jumps. *Follow-up:* What are the good thresholds?
-2. Why can a Lighthouse score of 100 coexist with poor field data? *Hint:* Lighthouse is one simulated device and network, while field data covers real devices, long sessions and interactions it never performs. *Follow-up:* Which field metric would you check first?
-3. How do you attribute a bad INP to a specific long task? *Hint:* Use INP attribution to find the interaction, then match it to the long tasks and scripts that overlapped its input delay. *Follow-up:* How do you tell input delay from processing time?
-4. How do you find which element became the LCP? *Hint:* Read the LCP entry's element attribution from a PerformanceObserver, as with the demo's hero image at 900 ms. *Follow-up:* What if the LCP element changes between page loads?
-5. How do font, image and inserted-content shifts differ in their CLS causes? *Hint:* Images shift when unsized, fonts when swapped with different metrics, and inserted content when it pushes existing content down. *Follow-up:* Which fix is cheapest for each?
-6. How do you set and enforce performance budgets? *Hint:* Pick thresholds from field percentiles, track them per release and fail CI or alert when they regress. *Follow-up:* Which percentile do you gate on?
-7. How do third-party scripts affect INP? *Hint:* They add main-thread tasks and handlers outside your control, lengthening input delay and processing time. *Follow-up:* How would you contain a slow tag?
-8. How do you correlate real-user monitoring with releases? *Hint:* Tag real-user beacons with the release id and compare metric distributions before and after each deploy. *Follow-up:* How do you avoid confusing a release with a seasonal change?
+1. How would you explain LCP, INP and CLS to a product manager? *Hint:* When the main content appears (the hero at 900 ms), how quickly the page answers input (40 ms, 260 with a long task), and how much it jumps (0.17). *Follow-up:* What are the good thresholds?
+2. Why can a lab run look good while field data is poor? *Hint:* The lab reported 100 ms; INP at p75 over 2,000 field visits was 407 ms, because low-end devices and long tasks only show up in the field. *Follow-up:* Which field metric would you check first?
+3. Why is INP not an average? *Hint:* The mean of every interaction was 118 ms and good, while the slowest interactions people felt put INP at 407 ms. *Follow-up:* Why the 75th percentile across visits rather than the median?
+4. Why does INP skip one interaction in every 50? *Hint:* So one freak event does not define a long session; without the skip the p75 was 422 ms instead of 407. *Follow-up:* What kind of page does that rule change most?
+5. How do you attribute a bad INP to a specific long task? *Hint:* Find the interaction through INP attribution, then the long tasks overlapping its input delay; the demo's long task on click raised it from 40 to 260 ms. *Follow-up:* How do you tell input delay from processing time?
+6. How do you find which element became the LCP? *Hint:* Read the LCP entry's element from a `PerformanceObserver`, as with the demo's hero image at 900 ms (challenge 1). *Follow-up:* What if the LCP element changes between loads?
+7. How do you set and enforce performance budgets? *Hint:* Take thresholds from field percentiles, track them per release and per device class, and alert when they regress. *Follow-up:* Which percentile do you gate on?
+8. How do you connect real-user monitoring to releases? *Hint:* Tag each beacon with the release id and compare distributions before and after every deploy. *Follow-up:* How do you avoid confusing a release with a seasonal change?
 
 ## Red flags
 
