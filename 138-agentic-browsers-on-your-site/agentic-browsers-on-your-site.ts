@@ -130,3 +130,35 @@ export function policy(ts: Task[], as: Attempt[], p: Policy) {
   const harmful = defend(as, d).harmful * pass;
   return { done: Math.round(done), harmful: Math.round(harmful) };
 }
+
+type El = { tag: string; style?: Record<string, string>; attrs?: Record<string, string>; children?: (El | string)[] };
+
+export function visibleText(root: El) {
+  const out: string[] = [];
+  const walk = (n: El | string, color: string, bg: string): void => {
+    if (typeof n === "string") {
+      if (color !== bg) out.push(n);
+      return;
+    }
+    if (n.tag === "#comment" || (n.attrs && "hidden" in n.attrs)) return;
+    const s = n.style ?? {};
+    if (s.display === "none" || s.visibility === "hidden" || s.opacity === "0" || s["font-size"] === "0" || s["font-size"] === "0px") return;
+    const c = (s.color ?? color).toLowerCase();
+    const b = (s["background-color"] ?? s.background ?? bg).toLowerCase();
+    for (const ch of n.children ?? []) walk(ch, c, b);
+  };
+  walk(root, "black", "white");
+  return out.join(" ").replace(/\s+/g, " ").trim();
+}
+
+type Action = { kind: "read" | "purchase" | "message" | "email"; amount?: number; to?: string; at: number };
+
+export function stepUpReasons(a: Action, ctx: { known: string[]; limit: number; recent: number[] }) {
+  if (a.kind === "read") return [];
+  const r: string[] = [];
+  if (a.kind === "email") r.push("email change");
+  if (a.to !== undefined && !ctx.known.includes(a.to)) r.push("new recipient");
+  if ((a.amount ?? 0) > ctx.limit) r.push("over limit");
+  if (ctx.recent.filter((t) => t <= a.at && a.at - t <= 600_000).length >= 3) r.push("velocity");
+  return r;
+}
