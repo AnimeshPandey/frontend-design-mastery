@@ -111,3 +111,49 @@ export function pollute(as: Attempt[], p: Pollution) {
   }
   return { polluted, xss, librariesBroken: p.frozen ? LIBRARIES.patchPrototypesLate : 0 };
 }
+
+const BANNED = new Set(["__proto__", "constructor", "prototype"]);
+const isPlain = (v: unknown): v is Record<string, unknown> => {
+  if (typeof v !== "object" || v === null) return false;
+  const p = Object.getPrototypeOf(v);
+  return p === Object.prototype || p === null;
+};
+
+export function safeMerge(target: Record<string, unknown>, source: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const obj of [target, source]) {
+    for (const key of Object.keys(obj)) {
+      if (BANNED.has(key)) continue;
+      const v = obj[key];
+      const prev = Object.hasOwn(out, key) ? out[key] : undefined;
+      if (isPlain(v)) out[key] = safeMerge(isPlain(prev) ? prev : {}, v);
+      else out[key] = v;
+    }
+  }
+  return out;
+}
+
+export type ViolationReport = { directive: string; sourceFile: string; line: number; sample: string };
+
+export function groupViolations(reports: ViolationReport[], ignorePrefixes: string[]) {
+  const sinks = new Map<string, { sink: string; location: string; count: number; samples: string[] }>();
+  const policies = new Map<string, number>();
+  for (const r of reports) {
+    if (ignorePrefixes.some((p) => r.sourceFile.startsWith(p))) continue;
+    if (r.directive === "trusted-types") policies.set(r.sample, (policies.get(r.sample) ?? 0) + 1);
+    if (r.directive !== "require-trusted-types-for") continue;
+    const cut = r.sample.indexOf("|");
+    const sink = cut < 0 ? r.sample : r.sample.slice(0, cut);
+    const value = cut < 0 ? "" : r.sample.slice(cut + 1);
+    const location = `${r.sourceFile}:${r.line}`;
+    const key = `${sink}\u0000${location}`;
+    const g = sinks.get(key) ?? { sink, location, count: 0, samples: [] };
+    g.count++;
+    if (g.samples.length < 3 && !g.samples.includes(value)) g.samples.push(value);
+    sinks.set(key, g);
+  }
+  return {
+    sinks: [...sinks.values()].sort((a, b) => b.count - a.count || a.location.localeCompare(b.location) || a.sink.localeCompare(b.sink)),
+    policies: [...policies].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+  };
+}
