@@ -56,4 +56,4 @@ Then read [designs/01-typeahead](designs/01-typeahead/) and skim [interviews/01-
 
 ## Next
 
-v2.4 ships **119 chapters**, **4 designs**, **32 mocks**, **476 quiz Qs**, **952 flashcards**. Pick a track in [STUDY_PLAN.md](STUDY_PLAN.md), skim [CHEATSHEET.md](CHEATSHEET.md), or `npm run quiz -- --answers`. Open an issue if a demo number looks wrong.
+v2.5 ships **127 chapters**, **4 designs**, **34 mocks**, **508 quiz Qs**, **1016 flashcards**. Pick a track in [STUDY_PLAN.md](STUDY_PLAN.md), skim [CHEATSHEET.md](CHEATSHEET.md), or `npm run quiz -- --answers`. Open an issue if a demo number looks wrong.
