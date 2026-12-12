@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OptimisticQueue } from "./optimistic-ui.js";
+import { OptimisticQueue, optimismAudit } from "./optimistic-ui.js";
 
 describe("OptimisticQueue", () => {
   it("apply updates state immediately; confirm keeps it", () => {
@@ -21,5 +21,17 @@ describe("OptimisticQueue", () => {
       expect(rolled).toEqual(before);
       expect(q.pendingIds()).toEqual([]);
     }
+  });
+});
+
+describe("optimismAudit", () => {
+  it("splits failures into rollbacks seen and ones that land after the person left", () => {
+    expect(
+      optimismAudit([
+        { latencyMs: 100, dwellMs: 500, fails: true },
+        { latencyMs: 900, dwellMs: 500, fails: true },
+        { latencyMs: 1400, dwellMs: 100, fails: false },
+      ]),
+    ).toEqual({ savedS: 2, seen: 1, missed: 1 });
   });
 });

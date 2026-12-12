@@ -1,6 +1,7 @@
 import { fakeClock } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
-import { OptimisticQueue } from "./optimistic-ui.js";
+import { mulberry32 } from "../lib/rng.js";
+import { ACTIONS, OptimisticQueue, optimismAudit, trials } from "./optimistic-ui.js";
 
 type LikeState = { liked: boolean; count: number };
 
@@ -42,9 +43,15 @@ section("  Optimistic painted at t=0 and confirmed at RTT; pessimistic waited RT
 section(
   `  Failed like rolled back from ${mid.count} → ${afterRollback.count} (exact snapshot).`,
 );
-section("[3/3] What the numbers mean");
-section("  Optimism buys instant UI; you must own confirm + rollback.");
+section("[3/3] 10,000 of each action shown optimistically: waiting saved against failures");
+const rng = mulberry32(10);
+const audit = ACTIONS.map((x) => ({ what: x.what, fail: x.fail, ...optimismAudit(trials(rng, 10_000, x)) }));
+table(
+  ["action", "failure rate %", "waiting saved s", "rollbacks seen", "failures after the person moved on"],
+  audit.map((r) => [r.what, String(r.fail * 100), String(r.savedS), String(r.seen), String(r.missed)]),
+);
 result([
   `optimistic paint ${optimisticPaintAt} ms / confirm ${optimisticConfirmAt} ms; pessimistic paint ${pessimisticPaintAt} ms.`,
   "Rollback restores the pre-apply snapshot exactly.",
+  `10,000 each: likes saved ${audit[0]!.savedS} s of waiting with ${audit[0]!.missed} failures after the person moved on; renames showed ${audit[2]!.seen} rollbacks; payments saved ${audit[3]!.savedS} s but ${audit[3]!.missed} of ${audit[3]!.seen + audit[3]!.missed} failures arrived after the person had left believing they paid.`,
 ]);
