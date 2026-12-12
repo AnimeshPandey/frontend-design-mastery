@@ -51,12 +51,12 @@ AlbumRoute
 
 ## Deep dives
 
-- [11 virtualized list](../11-virtualized-list/): a naive list mounts 50,000 nodes while the window mounts 23, so a 10,000-photo grid mounts only the visible rows.
-- [18 images and CLS](../18-images-and-cls/): an unsized image scores a CLS of 1.0000 and a reserved box scores 0.0000, so every thumbnail and the lightbox image declare their size from the API.
-- [21 accessible patterns](../21-accessible-patterns/): closing the dialog restores focus to open-modal-btn and records 2 polite announcements, so closing a lightbox returns focus to the thumbnail that opened it.
-- [14 selection and focus](../14-selection-and-focus/): one tabIndex of 0 makes the grid a single tab stop, with arrows moving between thumbnails.
-- [17 code splitting](../17-code-splitting/): the initial download is 60 B because lazy routes stay out, a cold navigation waits 8 ms and a preloaded one waits 0 ms, so the lightbox is a lazy chunk preloaded on thumbnail hover.
-- [08 abort, races and stale results](../08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so rapid arrow presses cancel image loads for photos the user has already passed.
+- [11 virtualized list](../chapters/part-03/11-virtualized-list/): a naive list mounts 50,000 nodes while the window mounts 23, so a 10,000-photo grid mounts only the visible rows.
+- [18 images and CLS](../chapters/part-04/18-images-and-cls/): an unsized image scores a CLS of 1.0000 and a reserved box scores 0.0000, so every thumbnail and the lightbox image declare their size from the API.
+- [21 accessible patterns](../chapters/part-04/21-accessible-patterns/): closing the dialog restores focus to open-modal-btn and records 2 polite announcements, so closing a lightbox returns focus to the thumbnail that opened it.
+- [14 selection and focus](../chapters/part-03/14-selection-and-focus/): one tabIndex of 0 makes the grid a single tab stop, with arrows moving between thumbnails.
+- [17 code splitting](../chapters/part-04/17-code-splitting/): the initial download is 60 B because lazy routes stay out, a cold navigation waits 8 ms and a preloaded one waits 0 ms, so the lightbox is a lazy chunk preloaded on thumbnail hover.
+- [08 abort, races and stale results](../chapters/part-02/08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so rapid arrow presses cancel image loads for photos the user has already passed.
 
 ## Accessibility and security
 
@@ -64,7 +64,7 @@ The lightbox is a modal dialog: trap Tab, set `aria-modal`, make the background 
 
 ## Wrap
 
-Prefetch the next and previous photo, apply EXIF orientation on the server or with `image-orientation`, and watch memory during rapid swiping: [19 memory leaks](../19-memory-leaks/) shows 100 retained listeners without cleanup against 2 with it, which is the check for the lightbox's key handlers. Track LCP on album pages, CLS on open, and INP for arrow navigation.
+Prefetch the next and previous photo, apply EXIF orientation on the server or with `image-orientation`, and watch memory during rapid swiping: [19 memory leaks](../chapters/part-04/19-memory-leaks/) shows 100 retained listeners without cleanup against 2 with it, which is the check for the lightbox's key handlers. Track LCP on album pages, CLS on open, and INP for arrow navigation.
 
 ## Level expectations
 

@@ -1,10 +1,11 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { listChapters } from "./paths.js";
 
 const root = resolve(import.meta.dirname, "..");
-const chapters = readdirSync(root)
-  .filter((n) => /^\d{2,3}-/.test(n))
-  .sort((a, b) => parseInt(a) - parseInt(b));
+const listed = listChapters();
+const chapters = listed.map((c) => c.name);
+const rels = new Map(listed.map((c) => [c.name, c.rel]));
 
 const DIFFICULTY: Record<string, string> = { L3: "easy", L4: "medium", L5: "hard", L6: "expert" };
 const clean = (s: string) => s.replace(/\t/g, " ").trim();
@@ -22,7 +23,7 @@ const anki = [
 const problems: string[] = [];
 
 for (const name of chapters) {
-  const readme = readFileSync(resolve(root, name, "README.md"), "utf8").replace(/\r\n/g, "\n");
+  const readme = readFileSync(resolve(root, rels.get(name)!, "README.md"), "utf8").replace(/\r\n/g, "\n");
   const section = readme.match(/## Interview angle\n([\s\S]*?)(?:\n## |\s*$)/)?.[1] ?? "";
   const level = /^> Level: (L[3-6])/m.exec(readme)?.[1];
   if (!level) problems.push(`${name}: no "> Level:" line`);

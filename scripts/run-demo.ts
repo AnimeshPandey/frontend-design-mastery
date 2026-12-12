@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { listChapters } from "./paths.js";
 
 const id = process.argv[2];
 if (!id) {
@@ -14,14 +15,12 @@ const padded = /^\d+$/.test(id) ? id.padStart(2, "0") : id;
 
 let dir = resolve(root, id);
 if (!existsSync(resolve(dir, "demo.ts"))) {
-  const found = readdirSync(root, { withFileTypes: true }).find(
-    (e) => e.isDirectory() && e.name.startsWith(`${padded}-`),
-  );
+  const found = listChapters(root).find((c) => c.name.startsWith(`${padded}-`));
   if (!found) {
     console.error(`No chapter matching ${id}`);
     process.exit(1);
   }
-  dir = resolve(root, found.name);
+  dir = found.dir;
 }
 
 const tsxCli = resolve(root, "node_modules", "tsx", "dist", "cli.mjs");

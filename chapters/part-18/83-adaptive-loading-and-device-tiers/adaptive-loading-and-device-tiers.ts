@@ -1,0 +1,86 @@
+import type { Rng } from "../../../lib/rng.js";
+
+export const TIERS = [
+  { name: "high", share: 0.25, memoryGB: 8, cores: 8, speed: 1, hintless: 0.6 },
+  { name: "mid", share: 0.35, memoryGB: 4, cores: 8, speed: 0.45, hintless: 0.3 },
+  { name: "low", share: 0.3, memoryGB: 2, cores: 8, speed: 0.2, hintless: 0.15 },
+  { name: "very low", share: 0.1, memoryGB: 1, cores: 4, speed: 0.1, hintless: 0.1 },
+];
+export const NETS = [
+  { type: "4g", share: 0.7, kbPerMs: 1.25, rttMs: 60 },
+  { type: "3g", share: 0.25, kbPerMs: 0.19, rttMs: 300 },
+  { type: "2g", share: 0.05, kbPerMs: 0.03, rttMs: 1_400 },
+];
+export const VARIANTS = {
+  full: { kb: 2_520, jsKB: 1_320, memoryMB: 900 },
+  lite: { kb: 320, jsKB: 120, memoryMB: 150 },
+};
+export const JS_MS_PER_KB = 0.4;
+
+export type Visitor = { tier: (typeof TIERS)[number]; net: (typeof NETS)[number]; hints: boolean; saveData: boolean };
+
+const weighted = <T extends { share: number }>(rng: Rng, xs: T[]): T => {
+  let x = rng.next();
+  for (const v of xs) if ((x -= v.share) < 0) return v;
+  return xs[xs.length - 1]!;
+};
+
+export function visitors(rng: Rng, n: number): Visitor[] {
+  return Array.from({ length: n }, () => {
+    const tier = weighted(rng, TIERS);
+    const net = weighted(rng, NETS);
+    const hints = rng.next() >= tier.hintless;
+    return { tier, net, hints, saveData: hints && rng.next() < 0.08 };
+  });
+}
+
+export const loadMs = (v: Visitor, variant: keyof typeof VARIANTS) =>
+  3 * v.net.rttMs + VARIANTS[variant].kb / v.net.kbPerMs + (VARIANTS[variant].jsKB * JS_MS_PER_KB) / v.tier.speed;
+
+export const killed = (v: Visitor, variant: keyof typeof VARIANTS) => VARIANTS[variant].memoryMB > v.tier.memoryGB * 512;
+
+export type Strategy =
+  | "full page for everyone"
+  | "lite page for everyone"
+  | "client hints; no hints means full"
+  | "client hints; no hints means lite"
+  | "lite first, upgrade after measuring";
+
+export function decide(v: Visitor, s: Strategy): { first: "full" | "lite"; upgrade: boolean } {
+  const liteByHints = v.saveData || v.tier.memoryGB <= 2 || v.net.type !== "4g";
+  switch (s) {
+    case "full page for everyone":
+      return { first: "full", upgrade: false };
+    case "lite page for everyone":
+      return { first: "lite", upgrade: false };
+    case "client hints; no hints means full":
+      return { first: v.hints && liteByHints ? "lite" : "full", upgrade: false };
+    case "client hints; no hints means lite":
+      return { first: v.hints && !liteByHints ? "full" : "lite", upgrade: false };
+    case "lite first, upgrade after measuring": {
+      const coreMs = (VARIANTS.lite.jsKB * JS_MS_PER_KB) / v.tier.speed;
+      const measuredKbPerMs = v.net.kbPerMs;
+      return { first: "lite", upgrade: !v.saveData && coreMs < 150 && measuredKbPerMs >= 0.5 };
+    }
+  }
+}
+
+export function evaluate(vs: Visitor[], s: Strategy) {
+  const p75 = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length * 0.75)] ?? 0;
+  const loads: number[] = [];
+  const lowLoads: number[] = [];
+  let kills = 0;
+  let rich = 0;
+  let kb = 0;
+  for (const v of vs) {
+    const d = decide(v, s);
+    const ms = loadMs(v, d.first);
+    loads.push(ms);
+    if (v.tier.speed <= 0.2) lowLoads.push(ms);
+    const final = d.upgrade ? "full" : d.first;
+    if (killed(v, final)) kills++;
+    if (final === "full") rich++;
+    kb += d.upgrade ? VARIANTS.lite.kb + VARIANTS.full.kb - 120 : VARIANTS[d.first].kb;
+  }
+  return { p75Ms: p75(loads), p75LowMs: p75(lowLoads), kills, richShare: rich / vs.length, meanKB: kb / vs.length };
+}

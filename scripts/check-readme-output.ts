@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { listChapters } from "./paths.js";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const BLOCK =
@@ -20,10 +21,7 @@ function normalise(text: string): string[] {
 }
 
 function chapterDirs(): string[] {
-  return readdirSync(ROOT, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && /^\d{2,3}-[a-z0-9-]+$/.test(d.name))
-    .map((d) => d.name)
-    .sort();
+  return listChapters().map((c) => c.rel);
 }
 
 function designDirs(): string[] {

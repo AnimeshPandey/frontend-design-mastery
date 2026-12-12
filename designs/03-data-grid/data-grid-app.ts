@@ -5,13 +5,13 @@ import {
   batchedReadWrite,
   interleavedReadWrite,
   LayoutModel,
-} from "../../04-layout-thrashing/layout-thrashing.js";
-import { virtualize } from "../../11-virtualized-list/virtualized-list.js";
-import { createListbox } from "../../14-selection-and-focus/selection-and-focus.js";
+} from "../../chapters/part-01/04-layout-thrashing/layout-thrashing.js";
+import { virtualize } from "../../chapters/part-03/11-virtualized-list/virtualized-list.js";
+import { createListbox } from "../../chapters/part-03/14-selection-and-focus/selection-and-focus.js";
 import {
   createHistoryStack,
   type Command,
-} from "../../15-undo-redo/undo-redo.js";
+} from "../../chapters/part-03/15-undo-redo/undo-redo.js";
 
 export type CellMap = Record<string, string>;
 

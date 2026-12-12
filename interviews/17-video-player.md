@@ -57,10 +57,10 @@ WatchPage (server-rendered shell, poster with reserved size)
 
 ## Deep dives
 
-- [60 adaptive bitrate and media pipeline](../60-adaptive-bitrate-and-media-pipeline/): on a 60 s buffer the throughput rule stalls 18 times across 100 videos and buffer-based selection 0, at 1991 versus 2452 kbps, but with a 12 s buffer buffer-based stalls 188 times against 93, so on-demand playback leans on buffer level, live leans on throughput, and both add hysteresis because buffer-based switches 28.8 times per video.
-- [17 code splitting](../17-code-splitting/): a cold lazy route waits 8 ms in the model and a preloaded one 0 ms, so the player core is a separate chunk that loads on intent (hover or the poster entering the viewport) and the catalogue never downloads it.
-- [18 images and CLS](../18-images-and-cls/): an unsized hero gives a layout shift of 1.0000 and a reserved one 0.0000, so the poster and player box reserve the video's aspect ratio before anything loads, and late controls or ad slots never push the page.
-- [21 accessible patterns](../21-accessible-patterns/): the dialog demo restores focus to its opener and records 2 live-region announcements, so the settings and captions menus trap and restore focus, and state changes such as "captions on" are announced politely without interrupting playback.
+- [60 adaptive bitrate and media pipeline](../chapters/part-15/60-adaptive-bitrate-and-media-pipeline/): on a 60 s buffer the throughput rule stalls 18 times across 100 videos and buffer-based selection 0, at 1991 versus 2452 kbps, but with a 12 s buffer buffer-based stalls 188 times against 93, so on-demand playback leans on buffer level, live leans on throughput, and both add hysteresis because buffer-based switches 28.8 times per video.
+- [17 code splitting](../chapters/part-04/17-code-splitting/): a cold lazy route waits 8 ms in the model and a preloaded one 0 ms, so the player core is a separate chunk that loads on intent (hover or the poster entering the viewport) and the catalogue never downloads it.
+- [18 images and CLS](../chapters/part-04/18-images-and-cls/): an unsized hero gives a layout shift of 1.0000 and a reserved one 0.0000, so the poster and player box reserve the video's aspect ratio before anything loads, and late controls or ad slots never push the page.
+- [21 accessible patterns](../chapters/part-04/21-accessible-patterns/): the dialog demo restores focus to its opener and records 2 live-region announcements, so the settings and captions menus trap and restore focus, and state changes such as "captions on" are announced politely without interrupting playback.
 
 ## Accessibility and security
 

@@ -57,11 +57,11 @@ BoardRoute
 
 ## Deep dives
 
-- [59 scene graph and canvas editor](../59-scene-graph-and-canvas-editor/): with 100,000 shapes a linear scan checks 73354 shapes per click and a grid index checks 9.14, with the same answer in 500 of 500 queries, so pointer handling goes through a spatial index and an exact test in each shape's local space.
-- [59 scene graph and canvas editor](../59-scene-graph-and-canvas-editor/): moving one shape repaints 10.22 shapes on average instead of 100,000, so the renderer tracks dirty rectangles and falls back to a full redraw only for pan and zoom.
-- [38 canvas virtual grid](../38-canvas-virtual-grid/): a 100000-cell grid needs 100000 DOM nodes but only 324 canvas draws, so the board draws only what intersects the viewport and keeps the scene out of the DOM.
-- [57 CRDT and OT basics](../57-crdt-and-ot-basics/): last writer wins agrees in 1000 orders but keeps every edit in 0 for sequences, so last-writer-wins is used per shape property (position, colour), where it is correct, and z-order and text inside sticky notes need sequence-aware merging.
-- [28 realtime transport](../28-realtime-transport/): backoff opens 4 sockets where a naive reconnect opens 20, so the board keeps one socket and replays missed operations after reconnecting instead of reloading.
+- [59 scene graph and canvas editor](../chapters/part-15/59-scene-graph-and-canvas-editor/): with 100,000 shapes a linear scan checks 73354 shapes per click and a grid index checks 9.14, with the same answer in 500 of 500 queries, so pointer handling goes through a spatial index and an exact test in each shape's local space.
+- [59 scene graph and canvas editor](../chapters/part-15/59-scene-graph-and-canvas-editor/): moving one shape repaints 10.22 shapes on average instead of 100,000, so the renderer tracks dirty rectangles and falls back to a full redraw only for pan and zoom.
+- [38 canvas virtual grid](../chapters/part-11/38-canvas-virtual-grid/): a 100000-cell grid needs 100000 DOM nodes but only 324 canvas draws, so the board draws only what intersects the viewport and keeps the scene out of the DOM.
+- [57 CRDT and OT basics](../chapters/part-15/57-crdt-and-ot-basics/): last writer wins agrees in 1000 orders but keeps every edit in 0 for sequences, so last-writer-wins is used per shape property (position, colour), where it is correct, and z-order and text inside sticky notes need sequence-aware merging.
+- [28 realtime transport](../chapters/part-06/28-realtime-transport/): backoff opens 4 sockets where a naive reconnect opens 20, so the board keeps one socket and replays missed operations after reconnecting instead of reloading.
 
 ## Accessibility and security
 

@@ -56,12 +56,12 @@ Loader (tiny, async, queues calls made before the SDK loads)
 
 ## Deep dives
 
-- [52 frontend observability](../52-frontend-observability/): a plain `fetch` on pagehide loses 88.0% of final batches and `sendBeacon` or `fetch` with `keepalive` loses 0, so the last batch is flushed on `pagehide` and `visibilitychange` with a keepalive transport; fingerprints turn 999 message groups into 3 issues, so errors are grouped by normalized message and function names before alerting.
-- [52 frontend observability](../52-frontend-observability/): a 10% weighted sample keeps events over 10,000 within 4.2% of the truth but a rare checkout error is off by up to 40.3%, so sampling is per session, purchases and errors are always kept, and every kept event carries its weight.
-- [33 offline sync conflicts](../33-offline-sync-conflicts/): the outbox applied 9 mutations with the duplicate skipped on replay, so unacknowledged batches are persisted with a batch id and replayed once when the connection returns, and the collector deduplicates on that id.
-- [01 debounce and throttle](../01-debounce-throttle/): 200 raw events became 21 with a 100 ms throttle, so scroll depth and pointer movement are throttled at capture instead of queued one by one.
-- [28 realtime transport](../28-realtime-transport/): naive reconnects opened 20 connections where backoff opened 4, so when the collector fails the SDK backs off with jitter and a cap instead of retrying every batch at once from 300 customer sites.
-- [20 web vitals](../20-web-vitals/): one long task moved INP from 40 to 260 ms and layout shifts added up to a CLS of 0.17, so both are values that grow during a page view; the SDK reports each vital once per view with its final value on page hide, not every time it changes.
+- [52 frontend observability](../chapters/part-14/52-frontend-observability/): a plain `fetch` on pagehide loses 88.0% of final batches and `sendBeacon` or `fetch` with `keepalive` loses 0, so the last batch is flushed on `pagehide` and `visibilitychange` with a keepalive transport; fingerprints turn 999 message groups into 3 issues, so errors are grouped by normalized message and function names before alerting.
+- [52 frontend observability](../chapters/part-14/52-frontend-observability/): a 10% weighted sample keeps events over 10,000 within 4.2% of the truth but a rare checkout error is off by up to 40.3%, so sampling is per session, purchases and errors are always kept, and every kept event carries its weight.
+- [33 offline sync conflicts](../chapters/part-08/33-offline-sync-conflicts/): the outbox applied 9 mutations with the duplicate skipped on replay, so unacknowledged batches are persisted with a batch id and replayed once when the connection returns, and the collector deduplicates on that id.
+- [01 debounce and throttle](../chapters/part-01/01-debounce-throttle/): 200 raw events became 21 with a 100 ms throttle, so scroll depth and pointer movement are throttled at capture instead of queued one by one.
+- [28 realtime transport](../chapters/part-06/28-realtime-transport/): naive reconnects opened 20 connections where backoff opened 4, so when the collector fails the SDK backs off with jitter and a cap instead of retrying every batch at once from 300 customer sites.
+- [20 web vitals](../chapters/part-04/20-web-vitals/): one long task moved INP from 40 to 260 ms and layout shifts added up to a CLS of 0.17, so both are values that grow during a page view; the SDK reports each vital once per view with its final value on page hide, not every time it changes.
 
 ## Accessibility and security
 

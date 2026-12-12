@@ -55,11 +55,11 @@ Browser
 
 ## Deep dives
 
-- [50 feature flags and rollouts](../50-feature-flags-and-rollouts/): hashing the flag key and user id gives 0 variant flips over 1,000 evaluations against 616,122 flips with a random number per evaluation, so variants come from a stable hash, and the flag key is part of the hash so experiments do not share treatment groups.
-- [50 feature flags and rollouts](../50-feature-flags-and-rollouts/): a 1, 10, 50, 100% ramp with an error gate exposes 992 users to a bad build against 100000 at once, so every release flag ramps behind an automatic stop tied to error and vitals metrics.
-- [26 SSR and hydration](../26-ssr-hydration/): a non-deterministic input gave 1 hydration mismatch and stable inputs gave 0, so the server evaluates flags once and embeds the values, and the client hydrates from them instead of evaluating again.
-- [49 deployment skew and versioning](../49-deployment-skew-and-versioning/): deleting old assets breaks 44.2% of post-deploy navigations and keeping them with a version poll breaks 0, so flag values carry the rules version and old code paths stay deployed until no open session can reach them.
-- [51 experimentation and metrics](../51-experimentation-and-metrics/): peeking 10 times raises A/A false positives from 4.9% to 19.5%, and a 52/48 split of 10,000 users is z = 4.00, so the client logs exposures exactly once when the variant renders and every experiment gets a sample ratio check before anyone reads its results.
+- [50 feature flags and rollouts](../chapters/part-14/50-feature-flags-and-rollouts/): hashing the flag key and user id gives 0 variant flips over 1,000 evaluations against 616,122 flips with a random number per evaluation, so variants come from a stable hash, and the flag key is part of the hash so experiments do not share treatment groups.
+- [50 feature flags and rollouts](../chapters/part-14/50-feature-flags-and-rollouts/): a 1, 10, 50, 100% ramp with an error gate exposes 992 users to a bad build against 100000 at once, so every release flag ramps behind an automatic stop tied to error and vitals metrics.
+- [26 SSR and hydration](../chapters/part-06/26-ssr-hydration/): a non-deterministic input gave 1 hydration mismatch and stable inputs gave 0, so the server evaluates flags once and embeds the values, and the client hydrates from them instead of evaluating again.
+- [49 deployment skew and versioning](../chapters/part-14/49-deployment-skew-and-versioning/): deleting old assets breaks 44.2% of post-deploy navigations and keeping them with a version poll breaks 0, so flag values carry the rules version and old code paths stay deployed until no open session can reach them.
+- [51 experimentation and metrics](../chapters/part-14/51-experimentation-and-metrics/): peeking 10 times raises A/A false positives from 4.9% to 19.5%, and a 52/48 split of 10,000 users is z = 4.00, so the client logs exposures exactly once when the variant renders and every experiment gets a sample ratio check before anyone reads its results.
 
 ## Accessibility and security
 

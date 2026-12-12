@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { listChapters } from "./paths.js";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const BANNED: [RegExp, string][] = [
@@ -27,7 +28,7 @@ const folders = (base: string) =>
         .filter((d) => d.isDirectory() && /^\d{2,3}-[a-z0-9-]+$/.test(d.name))
         .map((d) => join(base, d.name))
     : [];
-const demoDirs = [...folders(ROOT), ...folders(join(ROOT, "designs"))].sort();
+const demoDirs = [...listChapters().map((c) => c.dir), ...folders(join(ROOT, "designs"))].sort();
 
 const problems: string[] = [];
 for (const dir of [...demoDirs, join(ROOT, "lib")]) {

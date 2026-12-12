@@ -1,13 +1,13 @@
 /**
  * Design 02 — News feed: normalize (09) + virtualize (11) + infinite scroll (12) + optimistic like (10).
  */
-import { EntityStore } from "../../09-normalized-cache/normalized-cache.js";
-import { OptimisticQueue } from "../../10-optimistic-ui/optimistic-ui.js";
-import { virtualize } from "../../11-virtualized-list/virtualized-list.js";
+import { EntityStore } from "../../chapters/part-02/09-normalized-cache/normalized-cache.js";
+import { OptimisticQueue } from "../../chapters/part-02/10-optimistic-ui/optimistic-ui.js";
+import { virtualize } from "../../chapters/part-03/11-virtualized-list/virtualized-list.js";
 import {
   createInfiniteScroll,
   type FetchPage,
-} from "../../12-infinite-scroll/infinite-scroll.js";
+} from "../../chapters/part-03/12-infinite-scroll/infinite-scroll.js";
 
 export type Post = { id: string; authorId: string; text: string; liked: boolean };
 export type Author = { id: string; name: string };

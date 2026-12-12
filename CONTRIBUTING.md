@@ -14,8 +14,9 @@
 ## Chapter shape
 
 ```text
-NN-kebab-name/
+chapters/part-PP/NN-kebab-name/
   README.md
+  diagram.svg
   <name>.ts
   demo.ts
   <name>.test.ts
@@ -23,7 +24,9 @@ NN-kebab-name/
   # optional: <name>.lab.spec.ts + labs/fixtures (soft CI)
 ```
 
-Diagrams: opaque SVG under `assets/NN-slug.svg` using the curriculum palette (see `scripts/make-banner.ts`). Link from "How it works".
+`PP` is the part number from the README's Level line; `npm run check:contract` fails if the folder and the Level line disagree. `npm run new:chapter -- NN slug --part PP` creates the folder with its diagram.
+
+Diagrams: an opaque `diagram.svg` in the chapter folder using the curriculum palette (see `scripts/make-banner.ts`), embedded in "How it works" as `![Diagram](diagram.svg)`.
 
 Browser labs (`npm run labs`) are optional and must not become the only proof of a claim. They run on Chromium, Firefox and WebKit; where engines differ by design, assert per engine with the `browserName` fixture.
 

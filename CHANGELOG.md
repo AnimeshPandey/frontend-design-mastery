@@ -1,5 +1,23 @@
 # Changelog
 
+## v3.0.0
+
+Repository layout: chapters move into part folders and the root shrinks to entry points. Content is unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards. Every page on the docs site keeps its URL.
+
+| Was | Now |
+|---|---|
+| `NN-slug/` at the root | `chapters/part-PP/NN-slug/`, where `PP` is the part on the README's Level line |
+| `assets/NN-slug.svg` | `chapters/part-PP/NN-slug/diagram.svg` |
+| `START_HERE.md`, `STUDY_PLAN.md`, `CHEATSHEET.md`, `GLOSSARY.md`, `COMPANY_MAPPING.md` | `docs/` |
+| `quiz.ts`, `mutation-baseline.json` | `scripts/` |
+
+- Each part folder has a README listing its chapters, and `chapters/README.md` lists the 26 parts. The docs site publishes them as `/part-PP/`; every other page keeps its old address.
+- Demo commands change path (`npx tsx chapters/part-01/01-debounce-throttle/demo.ts`); `npm run demo -- 01` works as before.
+- Every relative link, import and solutions-branch link is rewritten for the new paths. GitHub file links from outside the repo to the old paths stop resolving; links to the repo root and the docs site are unaffected.
+- `scripts/paths.ts` is the one place that lists chapters; the checks, site build, flashcards, quiz, mutation run and demo runner all use it.
+- `npm run check:contract` fails when a chapter's folder and its Level line name different parts. `npm run new:chapter -- NN slug --part PP` creates the folder and its `diagram.svg` in the right part.
+- `npm run quiz -- --level L5` now finds the levels of chapters 100-143, which it used to treat as L3.
+
 ## v2.8.0
 
 Rebuilt foundations: chapters 01-41 each gain a third comparison and new interview questions. Counts are unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.

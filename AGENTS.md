@@ -14,4 +14,8 @@ This repository teaches **frontend system design** by running small TypeScript d
 
 ## Discovery
 
-Humans and agents should start at `START_HERE.md`. Full curriculum roadmap: `STUDY_PLAN.md`.
+Humans and agents should start at `docs/START_HERE.md`. Full curriculum roadmap: `docs/STUDY_PLAN.md`.
+
+## Layout
+
+Chapters live in `chapters/part-PP/NN-slug/` (each part folder has a README listing its chapters); worked designs in `designs/`; mocks in `interviews/`; study docs in `docs/`; shared helpers in `lib/`; tooling in `scripts/` (`scripts/paths.ts` lists the chapters). Run a demo with `npm run demo -- NN`.
