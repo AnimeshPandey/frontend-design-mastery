@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTokenPerfModel } from "./design-tokens-perf.js";
+import { TOKEN_UPDATES, createTokenPerfModel, tokenUpdate } from "./design-tokens-perf.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("design tokens perf", () => {
@@ -29,5 +29,17 @@ describe("property: cost of a theme switch", () => {
       expect([inline.layoutCount, inline.styleWrites]).toEqual([count, count * Object.keys(next).length]);
       expect(m.theme()).toEqual(next);
     }
+  });
+});
+
+describe("tokenUpdate", () => {
+  it("restyles the subtree under the variable and lays out the page unless contained", () => {
+    expect(TOKEN_UPDATES.map((u) => tokenUpdate([500, 300], 1, u))).toEqual([
+      { writes: 60, restyled: 60, laidOut: 0, ms: 0.18 },
+      { writes: 1, restyled: 800, laidOut: 0, ms: 1.601 },
+      { writes: 1, restyled: 300, laidOut: 0, ms: 0.601 },
+      { writes: 1, restyled: 300, laidOut: 800, ms: 3.801 },
+      { writes: 1, restyled: 300, laidOut: 300, ms: 1.801 },
+    ]);
   });
 });

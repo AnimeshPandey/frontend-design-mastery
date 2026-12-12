@@ -1,5 +1,6 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { createTokenPerfModel } from "./design-tokens-perf.js";
+import { mulberry32 } from "../lib/rng.js";
+import { TOKEN_UPDATES, createTokenPerfModel, dashboard, tokenRun } from "./design-tokens-perf.js";
 
 const model = createTokenPerfModel({
   "--color-bg": "#fff",
@@ -27,9 +28,15 @@ table(
 section("[2/3] What changed");
 section("  CSS variables: one cascade pass on the root.");
 section("  Inline styles: write every token on every component → N layouts.");
-section("[3/3] What the numbers mean");
-section("  Prefer token CSS variables for runtime theme switches.");
+const widgets = dashboard(mulberry32(40), 12);
+section(`[3/3] Changing one token for one widget on a dashboard of ${widgets.length} widgets and ${widgets.reduce((x, y) => x + y, 0)} elements, mean over widgets`);
+const updates = TOKEN_UPDATES.map((u) => ({ how: u.how, ...tokenRun(widgets, u) }));
+table(
+  ["where the token changes", "style writes", "elements restyled", "elements laid out", "model ms"],
+  updates.map((r) => [r.how, String(r.writes), String(r.restyled), String(r.laidOut), String(r.ms)]),
+);
 result([
   `css-vars layouts ${css.layoutCount}; inline layouts ${inline.layoutCount} (${N} components).`,
   "Theme switch cost: CSS vars ≪ per-node inline styles.",
+  `one widget's accent: on :root ${updates[1]!.ms} ms, on the widget ${updates[2]!.ms} ms; its gap ${updates[3]!.ms} ms, or ${updates[4]!.ms} ms with contain: strict.`,
 ]);
