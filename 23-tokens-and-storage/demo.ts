@@ -1,7 +1,11 @@
 import { result, section, table } from "../lib/demo-format.js";
+import { mulberry32 } from "../lib/rng.js";
 import {
+  SCHEMES,
   createBrowserStorage,
   httpOnlyBlocksJsAccess,
+  incidents,
+  theftHours,
 } from "./tokens-and-storage.js";
 
 const ls = createBrowserStorage();
@@ -34,9 +38,15 @@ table(
 section("[2/3] What changed");
 section("  Page JS can read localStorage — XSS exfils the bearer token.");
 section("  httpOnly cookies are invisible to document.cookie in the model.");
-section("[3/3] What the numbers mean");
-section("  Token placement decides whether XSS becomes full account takeover.");
+section("[3/3] Four session designs: sign-ins a month against 10,000 thefts of each kind");
+const xs = incidents(mulberry32(23), 10_000);
+const designs = SCHEMES.map((x) => ({ how: x.how, ...theftHours(xs, x) }));
+table(
+  ["session design", "sign-ins a month", "attacker hours after XSS copies what script can read", "attacker hours after malware copies the profile"],
+  designs.map((r) => [r.how, String(r.signIns), String(r.xssH), String(r.diskH)]),
+);
 result([
   `localStorage stolen=${lsStolen}; httpOnly stolen=${cookieStolen}; document.cookie blocked=${blocked}.`,
   "XSS reads localStorage tokens; cannot read httpOnly cookies via the JS API.",
+  `after an XSS copy, a localStorage JWT gave ${designs[0]!.xssH} h, an in-memory token ${designs[1]!.xssH} h, HttpOnly cookies ${designs[2]!.xssH}; after malware copied the profile, the 30-day cookie gave ${designs[2]!.diskH} h and the 8 h BFF session ${designs[3]!.diskH} h, at ${designs[3]!.signIns} sign-ins a month against ${designs[2]!.signIns}.`,
 ]);
