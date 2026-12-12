@@ -126,3 +126,112 @@ export function drift(cs: Change[], p: Sync, horizon = 90) {
   }
   return { staleDays: staleDays / moves, orphans, handLeft };
 }
+
+const PATCH_OP = "urn:ietf:params:scim:api:messages:2.0:PatchOp";
+const SCALARS = new Set(["userName", "displayName", "name.givenName", "name.familyName"]);
+const MEMBER_FILTER = /^members\[value eq "([^"]*)"\]$/;
+
+type Member = { value: string };
+type Resource = Record<string, unknown> & { members?: Member[]; name?: Record<string, unknown> };
+type PatchResult = { ok: true; resource: Resource } | { ok: false; status: 400; scimType: string };
+
+class ScimError extends Error {}
+
+function bool(v: unknown) {
+  if (typeof v === "boolean") return v;
+  if (typeof v === "string" && /^(true|false)$/i.test(v)) return v.toLowerCase() === "true";
+  throw new ScimError("invalidValue");
+}
+
+function setPath(r: Resource, path: string, op: string, value: unknown) {
+  if (path === "active") {
+    if (op === "remove") delete r.active;
+    else r.active = bool(value);
+  } else if (path === "name") {
+    if (op === "remove") delete r.name;
+    else if (value && typeof value === "object") r.name = { ...r.name, ...(value as object) };
+    else throw new ScimError("invalidValue");
+  } else if (SCALARS.has(path)) {
+    const [head, sub] = path.split(".") as [string, string | undefined];
+    if (!sub) {
+      if (op === "remove") delete r[head];
+      else r[head] = value;
+    } else {
+      const name = { ...r.name };
+      if (op === "remove") delete name[sub];
+      else name[sub] = value;
+      r.name = name;
+    }
+  } else if (path === "members") {
+    const ids = Array.isArray(value) ? value.map((m: Member) => m.value) : [];
+    const current = r.members ?? [];
+    if (op === "add") r.members = [...current, ...ids.filter((id, i) => !current.some((m) => m.value === id) && ids.indexOf(id) === i).map((value) => ({ value }))];
+    else if (op === "replace") r.members = ids.map((value) => ({ value }));
+    else r.members = value === undefined ? [] : current.filter((m) => !ids.includes(m.value));
+  } else {
+    const m = MEMBER_FILTER.exec(path);
+    if (!m || op !== "remove") throw new ScimError("invalidPath");
+    r.members = (r.members ?? []).filter((x) => x.value !== m[1]);
+  }
+}
+
+export function applyPatch(resource: Resource, body: { schemas?: string[]; Operations?: unknown }): PatchResult {
+  try {
+    if (!body.schemas?.includes(PATCH_OP) || !Array.isArray(body.Operations)) throw new ScimError("invalidSyntax");
+    const r: Resource = structuredClone(resource);
+    for (const o of body.Operations as { op?: unknown; path?: string; value?: unknown }[]) {
+      const op = typeof o.op === "string" ? o.op.toLowerCase() : "";
+      if (!["add", "replace", "remove"].includes(op)) throw new ScimError("invalidSyntax");
+      if (o.path !== undefined) setPath(r, o.path, op, o.value);
+      else if (op === "remove") throw new ScimError("noTarget");
+      else if (o.value && typeof o.value === "object" && !Array.isArray(o.value)) for (const [k, v] of Object.entries(o.value)) setPath(r, k, op, v);
+      else throw new ScimError("invalidValue");
+    }
+    return { ok: true, resource: r };
+  } catch (e) {
+    if (e instanceof ScimError) return { ok: false, status: 400, scimType: e.message };
+    throw e;
+  }
+}
+
+const SESSION_REVOKED = "https://schemas.openid.net/secevent/caep/event-type/session-revoked";
+
+type Subject = { format: string; iss?: string; sub?: string; email?: string };
+type SecurityEvent = { jti: string; iat: number; sub_id: Subject; events: Record<string, { event_timestamp?: number }> };
+type AccessToken = { iss: string; sub: string; email?: string; iat: number; exp: number };
+
+function subjectKey(s: Subject) {
+  if (s.format === "iss_sub" && s.iss && s.sub) return `iss_sub ${s.iss} ${s.sub}`;
+  if (s.format === "email" && s.email) return `email ${s.email.toLowerCase()}`;
+  return undefined;
+}
+
+export function createRevocationList({ maxTokenLife }: { maxTokenLife: number }) {
+  const cutoffs = new Map<string, number>();
+  const seen = new Map<string, number>();
+  return {
+    receive(set: SecurityEvent): "applied" | "duplicate" | "ignored" {
+      if (seen.has(set.jti)) return "duplicate";
+      const event = set.events[SESSION_REVOKED];
+      const key = subjectKey(set.sub_id);
+      if (!event || !key) return "ignored";
+      seen.set(set.jti, set.iat);
+      const at = event.event_timestamp ?? set.iat;
+      cutoffs.set(key, Math.max(cutoffs.get(key) ?? -Infinity, at));
+      return "applied";
+    },
+    allows(t: AccessToken, now: number) {
+      if (t.exp <= now) return false;
+      const keys = [subjectKey({ format: "iss_sub", iss: t.iss, sub: t.sub }), t.email ? subjectKey({ format: "email", email: t.email }) : undefined];
+      return keys.every((k) => k === undefined || !(t.iat <= (cutoffs.get(k) ?? -Infinity)));
+    },
+    prune(now: number) {
+      const before = now - maxTokenLife;
+      let removed = 0;
+      for (const [k, at] of cutoffs) if (at <= before) (cutoffs.delete(k), removed++);
+      for (const [j, iat] of seen) if (iat <= before) seen.delete(j);
+      return removed;
+    },
+    size: () => cutoffs.size,
+  };
+}
