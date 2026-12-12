@@ -189,3 +189,47 @@ export function writes(stale: { before: number; after: number }, forged: number,
   if (w.id === "rollback") return { applied: 0, forged: 0, lost: all, drafts: 0 };
   return { applied: 0, forged: 0, lost: 0, drafts: all };
 }
+
+type Rule = { field: string; eq: unknown } | { field: string; in: unknown } | { all: Rule[] } | { any: Rule[] };
+
+export function compileRule(rule: Rule, ctx: Record<string, unknown>): (row: Record<string, unknown>) => boolean {
+  const value = (v: unknown) => {
+    if (typeof v !== "string" || !v.startsWith("$")) return v;
+    const key = v.slice(1);
+    if (!(key in ctx)) throw new Error(`unknown variable ${v}`);
+    return ctx[key];
+  };
+  if ("all" in rule) {
+    const parts = rule.all.map((r) => compileRule(r, ctx));
+    return (row) => parts.every((p) => p(row));
+  }
+  if ("any" in rule) {
+    const parts = rule.any.map((r) => compileRule(r, ctx));
+    return (row) => parts.some((p) => p(row));
+  }
+  if ("in" in rule) {
+    const list = value(rule.in);
+    if (!Array.isArray(list)) throw new Error(`"in" needs an array for ${rule.field}`);
+    return (row) => list.includes(row[rule.field]);
+  }
+  const want = value(rule.eq);
+  return (row) => row[rule.field] === want;
+}
+
+export function replay(batch: { id: string; row: string; project: string }[], canWrite: (project: string) => boolean, seen: Set<string>) {
+  const applied: string[] = [];
+  const rejected: string[] = [];
+  const duplicates: string[] = [];
+  const blocked = new Set<string>();
+  for (const m of batch) {
+    if (seen.has(m.id)) duplicates.push(m.id);
+    else if (blocked.has(m.row) || !canWrite(m.project)) {
+      blocked.add(m.row);
+      rejected.push(m.id);
+    } else {
+      seen.add(m.id);
+      applied.push(m.id);
+    }
+  }
+  return { applied, rejected, duplicates };
+}
