@@ -112,3 +112,74 @@ export function rollout(ms: Merchant[], p: Rollout) {
   }
   return { broken: broken / ms.length, unprotected: p.learn, skimmers };
 }
+
+import { createHash } from "node:crypto";
+
+const SRI_ALGORITHMS = ["sha256", "sha384", "sha512"] as const;
+
+export function checkIntegrity(bytes: string | Uint8Array, integrity: string): "match" | "mismatch" | "no metadata" {
+  const valid = integrity
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => {
+      const [alg, value = ""] = token.split("?")[0]!.split(/-(.*)/s) as [string, string?];
+      return { rank: SRI_ALGORITHMS.indexOf(alg as (typeof SRI_ALGORITHMS)[number]), alg, value };
+    })
+    .filter((m) => m.rank >= 0);
+  if (!valid.length) return "no metadata";
+  const strongest = Math.max(...valid.map((m) => m.rank));
+  const actual = createHash(SRI_ALGORITHMS[strongest]!).update(bytes).digest("base64");
+  return valid.some((m) => m.rank === strongest && m.value === actual) ? "match" : "mismatch";
+}
+
+type Snapshot = { headers: Record<string, string>; scripts: { src?: string; integrity?: string; inline?: string }[] };
+type Alert = { kind: "header" | "script" | "inline"; id: string; change: string };
+
+const WATCHED = ["content-security-policy", "content-security-policy-report-only", "integrity-policy", "integrity-policy-report-only", "reporting-endpoints"];
+
+function normalHeaders(h: Record<string, string>) {
+  const out = new Map<string, string>();
+  for (const [k, v] of Object.entries(h)) {
+    const name = k.toLowerCase();
+    if (!WATCHED.includes(name)) continue;
+    const value = name.startsWith("content-security-policy")
+      ? v.split(";").map((d) => d.trim().split(/\s+/).filter(Boolean)).filter((d) => d.length).map(([dir, ...src]) => [dir!.toLowerCase(), ...src.sort()].join(" ")).sort().join("; ")
+      : v.trim().replace(/\s+/g, " ");
+    out.set(name, value);
+  }
+  return out;
+}
+
+function count<T>(xs: T[]) {
+  const m = new Map<T, number>();
+  for (const x of xs) m.set(x, (m.get(x) ?? 0) + 1);
+  return m;
+}
+
+export function detectChanges(baseline: Snapshot, observed: Snapshot): Alert[] {
+  const alerts: Alert[] = [];
+  const hb = normalHeaders(baseline.headers);
+  const ho = normalHeaders(observed.headers);
+  for (const name of new Set([...hb.keys(), ...ho.keys()])) {
+    if (!ho.has(name)) alerts.push({ kind: "header", id: name, change: "removed" });
+    else if (!hb.has(name)) alerts.push({ kind: "header", id: name, change: "added" });
+    else if (hb.get(name) !== ho.get(name)) alerts.push({ kind: "header", id: name, change: "changed" });
+  }
+  const ext = (s: Snapshot) => new Map(s.scripts.filter((x) => x.src !== undefined).map((x) => [x.src!, x.integrity ?? ""]));
+  const eb = ext(baseline);
+  const eo = ext(observed);
+  for (const src of new Set([...eb.keys(), ...eo.keys()])) {
+    if (!eo.has(src)) alerts.push({ kind: "script", id: src, change: "removed" });
+    else if (!eb.has(src)) alerts.push({ kind: "script", id: src, change: "added" });
+    else if (eb.get(src) !== eo.get(src)) alerts.push({ kind: "script", id: src, change: "integrity changed" });
+  }
+  const inline = (s: Snapshot) => count(s.scripts.filter((x) => x.inline !== undefined).map((x) => `sha256-${createHash("sha256").update(x.inline!.trim()).digest("base64")}`));
+  const ib = inline(baseline);
+  const io = inline(observed);
+  for (const id of new Set([...ib.keys(), ...io.keys()])) {
+    const d = (io.get(id) ?? 0) - (ib.get(id) ?? 0);
+    if (d > 0) alerts.push({ kind: "inline", id, change: "added" });
+    if (d < 0) alerts.push({ kind: "inline", id, change: "removed" });
+  }
+  return alerts.sort((a, b) => (a.kind + " " + a.id < b.kind + " " + b.id ? -1 : a.kind + " " + a.id > b.kind + " " + b.id ? 1 : 0));
+}
