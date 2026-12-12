@@ -14,6 +14,8 @@ Module federation lets separately built and deployed applications load each othe
 
 `createFederationModel()` registers a host and remotes with their dependencies as `Package`s, each with a name, size and version. `bundleBytes('shared')` counts a dependency once when versions match, while `'isolated'` counts it per remote and lists the duplicates. `loadRemote(name)` reports whether the host stayed up and whether the remote loaded, returning an error such as `remote-unavailable` when a remote is down. In the demo, sharing React gives 290,000 bytes against 390,000 isolated, and a down checkout remote leaves the host up with the admin remote still loading.
 
+The third comparison prices loading the remotes. A page shows two remotes of 60 KB and 80 KB beside a 150 KB host that carries React, and `links` draws 10,000 loads with round trips from 50 ms up and between 2 and 12 ms per KB. Built as one app with route chunks, the page needed 4 requests and 290 KB and loaded in 3064 ms p75. With federation the host finds its remotes at runtime: it loads, then fetches each 10 KB remote entry, then each module, two more round trips in a chain, for 3551 ms p75. Writing the entries and modules into the HTML as preloads, which needs the server to know the page's remotes, removed the chain and gave 3258 ms; the 20 KB of entries remain. When one remote shipped its own copy of React because its version did not match the host's, the page grew to 410 KB and 4503 ms, and two Reacts on one page also break shared hooks and context.
+
 ## The code
 
 - [`createFederationModel`](module-federation-tradeoffs.ts)
@@ -29,20 +31,26 @@ npx vitest run 37-module-federation-tradeoffs
 ```text
 SIMULATION: host+remote — shared singleton vs duplicate bytes
 [1/3] Bundle cost
-mode      totalBytes  shared  duplicated 
+mode      totalBytes  shared  duplicated
 --------  ----------  ------  -----------
-shared    290000      react   react      
+shared    290000      react   react
 isolated  390000      -       react,react
 [2/3] Failure isolation
-remote          hostUp  loaded  error             
+remote          hostUp  loaded  error
 --------------  ------  ------  ------------------
 checkout(down)  true    false   remote-unavailable
-admin(up)       true    true    -                 
-[3/3] What the numbers mean
-  Sharing matching versions saves bytes; isolation duplicates; host stays up.
+admin(up)       true    true    -
+[3/3] A page with two remotes, 10,000 loads on mixed networks: how the remotes arrive
+composition                                              requests  KB   load p75 ms
+-------------------------------------------------------  --------  ---  -----------
+one build, route chunks                                  4         290  3064
+federation, remotes found at runtime                     6         310  3551
+federation, entries and modules preloaded from the HTML  6         310  3258
+found at runtime, one remote ships its own React         6         410  4503
 
 RESULT: shared 290000B vs isolated 390000B; remote fail hostUp=true.
         Federation trades deploy independence for shared-dep coupling.
+        load p75: one build 3064 ms; runtime remotes 3551 ms; preloaded 3258 ms; a second React 4503 ms and 410 KB.
 ```
 <!-- demo-output:end -->
 
@@ -50,7 +58,9 @@ RESULT: shared 290000B vs isolated 390000B; remote fail hostUp=true.
 
 Federation buys independent deploys and team autonomy, but pays with runtime coupling: shared singletons such as React must agree, version ranges must be managed, and a remote is code you load and run at runtime, so you must trust it. It also complicates SSR, testing and debugging. For one team or one release train, lazy-loaded routes in a single build (chapter 17) are simpler and safer.
 
-**Model limits:** bytes for shared or isolated dependencies and whether a remote loads; it omits semver ranges for shared versions, the network cost of loading remotes and runtime type mismatches between them.
+Runtime composition costs round trips that a single build does not pay, so make the remotes discoverable early (a manifest in the HTML, preload hints) and keep shared dependencies to one copy, or the page pays for each team's choices in bytes.
+
+**Model limits:** bytes for shared or isolated dependencies and whether a remote loads; it omits semver ranges for shared versions and runtime type mismatches between remotes. The load comparison shares bandwidth evenly, ignores caching across pages and treats execution time as free.
 
 ## How it's done in production
 
@@ -62,14 +72,14 @@ Federation buys independent deploys and team autonomy, but pays with runtime cou
 
 ## Interview angle
 
-1. When should you not use microfrontends? *Hint:* When one team ships one product on one release train, since the runtime coupling and tooling cost buy no independence. *Follow-up:* What would be a better split for that team?
-2. How do you version the contract between host and remote? *Hint:* Expose a small versioned interface, reject incompatible contracts at load time and keep old versions alive during a rollout. *Follow-up:* How long do you support the old contract?
-3. What makes SSR with microfrontends painful (chapter 26)? *Hint:* The server must resolve and render remotes too, and hydration needs the same remote versions as the HTML, which multiplies failure modes. *Follow-up:* Where do shared remotes get cached?
-4. How do you secure code that is loaded from a remote? *Hint:* Load only from allowlisted origins over HTTPS, pin or integrity-check versions where possible and use CSP to limit script sources. *Follow-up:* What does subresource integrity not cover?
-5. What are the risks of shared singletons? *Hint:* Two copies of React break hooks and context, so the host must guarantee one instance and compatible versions. *Follow-up:* How do you enforce a single instance?
-6. How does federation deliver deploy independence, and what does it cost? *Hint:* Teams deploy on their own schedule, at the price of runtime version coupling, shared dependencies and harder end-to-end testing. *Follow-up:* Which tests catch version skew?
-7. How do you isolate a failing remote? *Hint:* Wrap each remote in an error boundary with a fallback and a timeout, so the demo's down checkout leaves the host and admin working. *Follow-up:* What does the user see when a remote times out?
-8. How do you measure duplicated bytes? *Hint:* Compare total bytes in shared and isolated modes, such as 290,000 versus 390,000, and report the duplicated package names. *Follow-up:* Which duplicates are worth removing first?
+1. When should you not use microfrontends? *Hint:* When one team ships one product on one release train: one build loaded in 3064 ms p75 against 3551 ms for runtime remotes, and the coupling buys no independence. *Follow-up:* What split would serve that team better?
+2. What does finding remotes at runtime cost? *Hint:* The host loads, then fetches remote entries, then modules: 6 requests and two extra round trips in a chain. *Follow-up:* How would you see the chain in a trace?
+3. How do you remove the remote loading chain? *Hint:* Put the remote entries and modules in the HTML as preloads when the server knows the page's remotes: 3258 ms p75. *Follow-up:* What does the server need to know for that?
+4. What are the risks of shared singletons? *Hint:* A version mismatch made one remote ship its own React: 410 KB and 4503 ms p75, and two Reacts break hooks and context. *Follow-up:* How do you enforce one instance (challenge 1 checks the version range)?
+5. How do you version the contract between host and remote? *Hint:* Expose a small versioned interface and reject incompatible contracts at load time (challenge 2). *Follow-up:* How long do you keep the old contract alive?
+6. How do you isolate a failing remote? *Hint:* An error boundary with a fallback and a timeout around each remote: the down checkout left the host and admin working. *Follow-up:* What does the user see when a remote times out?
+7. How do you secure code loaded from a remote? *Hint:* Load only from allowlisted origins over HTTPS, pin versions and limit script sources with CSP. *Follow-up:* What does subresource integrity not cover?
+8. What makes SSR with microfrontends painful (chapter 26)? *Hint:* The server must resolve and render remotes too, and hydration needs the same remote versions as the HTML. *Follow-up:* Where do shared remotes get cached?
 
 ## Red flags
 
