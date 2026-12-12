@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.5.0
+
+Regulated enterprise frontends: 127 chapters in 24 parts, 34 mocks, 508 quiz questions and 1016 flashcards.
+
+- Part 24, regulated enterprise frontends: 120 SSO, SCIM and deprovisioning, 121 audit logs and support access, 122 bulk imports and operations, 123 payment pages and script integrity, 124 embeddable widgets, 125 end-to-end encryption in web apps, 126 accessibility compliance at scale, 127 data residency in the frontend. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions, and links production sources that were checked to load.
+- Mocks 33 (an HR and payroll admin console) and 34 (an embedded checkout platform), with Senior, Staff and Principal expectations.
+- Worked ADR 0012 (enterprise tenants are provisioned by SCIM, and deactivation revokes sessions, tokens and open tabs at once). It passes the chapter 84 ADR linter.
+- `concepts.json` gains a "Regulated enterprise frontends" category. Six glossary entries: Accessibility Conformance Report, CHIPS, data residency, Integrity-Policy, MLS and SCIM.
+- Study plan week 20, a Regulated enterprise track and short track.
+- The chapter 91 property test gets a 20 second timeout, so a busy machine does not fail it.
+
 ## v2.4.0
 
 Agents in the enterprise: 119 chapters in 23 parts, 32 mocks, 476 quiz questions and 952 flashcards.

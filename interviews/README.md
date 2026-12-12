@@ -70,6 +70,8 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 30 | [Design an agent that buys and books for people](30-agent-that-buys-and-books.md) | 108, 109, 110 |
 | 31 | [Design agent checkout for a retailer](31-agent-checkout-for-a-retailer.md) | 114, 115, 109 |
 | 32 | [Design an AI image studio for a brand team](32-ai-image-studio-for-a-brand-team.md) | 117, 118, 113 |
+| 33 | [Design an HR and payroll admin console](33-hr-and-payroll-admin-console.md) | 120, 121, 122, 126 |
+| 34 | [Design an embedded checkout platform](34-embedded-checkout-platform.md) | 123, 124, 127 |
 
 ## Red-flag bank
 

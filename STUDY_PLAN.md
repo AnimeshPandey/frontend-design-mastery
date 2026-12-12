@@ -1,4 +1,4 @@
-# Study plan (19 weeks, seven tracks)
+# Study plan (20 weeks, eight tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
@@ -9,8 +9,9 @@
 | **Enterprise** | L5-L6 | 17 | 96-104 (Part 21) plus [ADR 0008](architecture-kit/worked-adrs/0008-sync-engine-for-the-issue-tracker.md) and [ADR 0009](architecture-kit/worked-adrs/0009-relationship-based-permissions.md) | 25, 26, 27 | run mock 25 at the Staff bar and defend ADR 0008's sync engine with demo numbers |
 | **AI product** | L5-L6 | 18 | 105-113 (Part 22) plus [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) | 28, 29, 30 | run mock 30 at the Staff bar and defend ADR 0010's token exchange with demo numbers |
 | **Agents in the enterprise** | L5-L6 | 19 | 114-119 (Part 23) plus [ADR 0011](architecture-kit/worked-adrs/0011-admitting-agent-traffic-and-payments.md) | 31, 32 | run mock 31 at the Staff bar and defend ADR 0011's mandate checks with demo numbers |
+| **Regulated enterprise** | L5-L6 | 20 | 120-127 (Part 24) plus [ADR 0012](architecture-kit/worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) | 33, 34 | run mock 33 at the Staff bar and defend ADR 0012's revocation design with demo numbers |
 
-Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, and the Agents in the enterprise track needs AI product. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, the Agents in the enterprise track needs AI product, and the Regulated enterprise track needs Enterprise. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
@@ -220,6 +221,20 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 136 | [119 codebases-agents-can-change](119-codebases-agents-can-change/) |
 | 137 | [Mock 31](interviews/31-agent-checkout-for-a-retailer.md) or [mock 32](interviews/32-ai-image-studio-for-a-brand-team.md), then read [ADR 0011](architecture-kit/worked-adrs/0011-admitting-agent-traffic-and-payments.md) |
 
+## Week 20: Regulated enterprise frontends (Part 24)
+
+| Day | Unit |
+|-----|------|
+| 138 | [120 sso-scim-and-deprovisioning](120-sso-scim-and-deprovisioning/) |
+| 139 | [121 audit-logs-and-support-access](121-audit-logs-and-support-access/) |
+| 140 | [122 bulk-imports-and-operations](122-bulk-imports-and-operations/) |
+| 141 | [123 payment-pages-and-script-integrity](123-payment-pages-and-script-integrity/) |
+| 142 | [124 embeddable-widgets](124-embeddable-widgets/) |
+| 143 | [125 end-to-end-encryption-in-web-apps](125-end-to-end-encryption-in-web-apps/) |
+| 144 | [126 accessibility-compliance-at-scale](126-accessibility-compliance-at-scale/) |
+| 145 | [127 data-residency-in-the-frontend](127-data-residency-in-the-frontend/) |
+| 146 | [Mock 33](interviews/33-hr-and-payroll-admin-console.md) or [mock 34](interviews/34-embedded-checkout-platform.md), then read [ADR 0012](architecture-kit/worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01-02
@@ -237,5 +252,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Enterprise applications:** 96-104, then 33, 42, 46, 49, 71, and mocks 25-27
 - **AI product engineering:** 105-113, then 87, 89, 92, 96, 50, 51, and mocks 28-30
 - **Agents in the enterprise:** 114-119, then 108, 109, 110, 36, 24, 54, and mocks 31-32
+- **Regulated enterprise:** 120-127, then 23, 24, 36, 52, 74, 96, 97, and mocks 33-34
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

@@ -31,6 +31,7 @@ Nine filled-in ADRs for common front-end decisions. Each one quotes the chapter 
 | [0009 Relationship-based permissions](worked-adrs/0009-relationship-based-permissions.md) | A permission service with batch checks, consistency tokens and pushed revocations, instead of role checks in the client | 96, 97 |
 | [0010 Delegated authority for agents](worked-adrs/0010-delegated-authority-for-agents.md) | Exchanged, down-scoped tokens bound to the agent and approvals for consequential actions, never the user's own token | 108, 109, 110 |
 | [0011 Admitting agent traffic and payments](worked-adrs/0011-admitting-agent-traffic-and-payments.md) | Agents verified by signature and limited per operator and end user, paying through a checkout API with single-use mandates | 114, 115, 109 |
+| [0012 Identity lifecycle for enterprise tenants](worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) | SCIM provisioning where deactivation revokes sessions, tokens and grants and clears open tabs, with service accounts and a weekly reconcile | 120, 121, 96 |
 
 ## How to use them
 
