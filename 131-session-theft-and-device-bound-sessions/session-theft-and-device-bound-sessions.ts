@@ -117,3 +117,62 @@ export function refresh(vs: Victim[], r: Refresh) {
   const hs = vs.map((v) => stolenRefresh(v, r)).sort((a, b) => a - b);
   return { mean: hs.reduce((a, b) => a + b, 0) / hs.length, overADay: hs.filter((h) => h > 24).length };
 }
+
+import { createHash } from "node:crypto";
+
+export type DpopProof = { header: { typ?: string; alg?: string; jwk?: Record<string, unknown> }; payload: { jti: string; htm: string; htu: string; iat: number; ath?: string; nonce?: string } };
+export type DpopContext = { method: string; url: string; now: number; accessToken?: string; nonce?: string; seen: Set<string>; algs: string[]; skew: number };
+
+const target = (u: string) => {
+  const url = new URL(u);
+  return `${url.protocol}//${url.host}${url.pathname}`;
+};
+
+export function checkDpopProof(proof: DpopProof, ctx: DpopContext): { ok: true } | { ok: false; error: string } {
+  const { header: h, payload: p } = proof;
+  const fail = (error: string) => ({ ok: false as const, error });
+  if (h.typ !== "dpop+jwt") return fail("typ");
+  if (!h.alg || h.alg === "none" || !ctx.algs.includes(h.alg)) return fail("alg");
+  if (!h.jwk || "d" in h.jwk) return fail("jwk");
+  if (p.htm !== ctx.method) return fail("htm");
+  if (target(p.htu) !== target(ctx.url)) return fail("htu");
+  if (Math.abs(ctx.now - p.iat) > ctx.skew) return fail("iat");
+  if (ctx.nonce !== undefined && p.nonce !== ctx.nonce) return fail("nonce");
+  if (ctx.accessToken !== undefined && p.ath !== createHash("sha256").update(ctx.accessToken).digest("base64url")) return fail("ath");
+  if (ctx.seen.has(p.jti)) return fail("replay");
+  ctx.seen.add(p.jti);
+  return { ok: true };
+}
+
+export function createRefreshStore(opts: { lifetimeMs: number }) {
+  const families = new Map<string, { startedAt: number; revoked: boolean; n: number }>();
+  const tokens = new Map<string, { family: string; used: boolean }>();
+  return {
+    start(family: string, now: number) {
+      if (families.has(family)) throw new Error(`family ${family} exists`);
+      families.set(family, { startedAt: now, revoked: false, n: 0 });
+      const token = `${family}.0`;
+      tokens.set(token, { family, used: false });
+      return token;
+    },
+    refresh(token: string, now: number): { ok: true; token: string } | { ok: false; error: string } {
+      const t = tokens.get(token);
+      if (!t) return { ok: false, error: "unknown" };
+      const f = families.get(t.family)!;
+      if (f.revoked) return { ok: false, error: "revoked" };
+      if (now - f.startedAt >= opts.lifetimeMs) return { ok: false, error: "expired" };
+      if (t.used) {
+        f.revoked = true;
+        return { ok: false, error: "reused" };
+      }
+      t.used = true;
+      const next = `${t.family}.${++f.n}`;
+      tokens.set(next, { family: t.family, used: false });
+      return { ok: true, token: next };
+    },
+    revoke(family: string) {
+      const f = families.get(family);
+      if (f) f.revoked = true;
+    },
+  };
+}
