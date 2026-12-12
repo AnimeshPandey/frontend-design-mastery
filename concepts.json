@@ -7621,5 +7621,77 @@
       "european accessibility act",
       "en 301 549"
     ]
+  },
+  {
+    "concept": "browser telemetry residency",
+    "chapter": "127",
+    "also": [
+      "52"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "session replay",
+      "error tracking"
+    ]
+  },
+  {
+    "concept": "first-party telemetry collector",
+    "chapter": "127",
+    "also": [
+      "52"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "collector",
+      "tokens"
+    ]
+  },
+  {
+    "concept": "regional tls termination",
+    "chapter": "127",
+    "also": [
+      "81"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "regional services",
+      "tls"
+    ]
+  },
+  {
+    "concept": "host split by data",
+    "chapter": "127",
+    "also": [
+      "81"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "static assets",
+      "api hosts"
+    ]
+  },
+  {
+    "concept": "region routing at sign-in",
+    "chapter": "127",
+    "also": [
+      "97"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "workspace",
+      "regional links"
+    ]
+  },
+  {
+    "concept": "residency policy checks",
+    "chapter": "127",
+    "also": [
+      "76"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "policy",
+      "network panel"
+    ]
   }
 ]
