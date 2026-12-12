@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { simulateCrp, type Resource } from "./critical-rendering-path.js";
+import { CSS_PLANS, firstPaint, simulateCrp, type Resource } from "./critical-rendering-path.js";
 
 describe("simulateCrp", () => {
   it("delays FCP until blocking CSS finishes", () => {
@@ -39,5 +39,12 @@ describe("simulateCrp", () => {
     ]);
     expect(t.parseEndMs).toBe(100);
     expect(t.fcpMs).toBe(100);
+  });
+});
+
+describe("firstPaint", () => {
+  it("waits for the slowest blocking resource: stylesheet, HTML or a third-party script on a new origin", () => {
+    const net = { name: "test", rttMs: 100, kbPerMs: 1 };
+    expect(CSS_PLANS.map((p) => firstPaint(p, net))).toEqual([680, 540, 444, 1040]);
   });
 });
