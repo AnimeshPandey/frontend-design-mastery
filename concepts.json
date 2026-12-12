@@ -8414,5 +8414,77 @@
       "step-up",
       "passkey"
     ]
+  },
+  {
+    "concept": "indirect prompt injection through user content",
+    "chapter": "138",
+    "also": [
+      "92"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "planted instructions",
+      "hidden text"
+    ]
+  },
+  {
+    "concept": "agents acting with the user's session",
+    "chapter": "138",
+    "also": [
+      "109"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "hijacked agents",
+      "session"
+    ]
+  },
+  {
+    "concept": "step-up an agent cannot click through",
+    "chapter": "138",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "step-up",
+      "passkey"
+    ]
+  },
+  {
+    "concept": "risk-based step-up for agent traffic",
+    "chapter": "138",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "new payees",
+      "risk-based"
+    ]
+  },
+  {
+    "concept": "blocking agents versus serving them",
+    "chapter": "138",
+    "also": [
+      "108"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "detected as automation",
+      "delegated tasks"
+    ]
+  },
+  {
+    "concept": "browser-side agent safeguards",
+    "chapter": "138",
+    "also": [
+      "92"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "origin sets",
+      "alignment critic"
+    ]
   }
 ]
