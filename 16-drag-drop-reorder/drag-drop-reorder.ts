@@ -2,6 +2,7 @@
  * ReorderController: pointer + keyboard reorder that always yields a permutation of ids.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type ReorderController = {
   readonly ids: ReadonlyArray<string>;
   readonly draggingId: string | null;
@@ -81,4 +82,72 @@ export function isPermutation(a: readonly string[], b: readonly string[]): boole
   const sa = [...a].sort();
   const sb = [...b].sort();
   return sa.every((v, i) => v === sb[i]);
+}
+
+export type Move = [from: number, to: number];
+
+export function localMoves(rng: Rng, n: number, count: number): Move[] {
+  return Array.from({ length: count }, () => {
+    const from = Math.floor(rng.next() * n);
+    return [from, Math.min(n - 1, Math.max(0, from + Math.floor((rng.next() - 0.5) * 40)))];
+  });
+}
+
+// Digit strings read as fractions (0.xyz); returns a key strictly between a and b, where b null means 1.
+export function midKey(a: string, b: string | null): string {
+  let n = 0;
+  while (b !== null && (a[n] ?? "0") === b[n]) n++;
+  const prefix = b === null ? "" : b.slice(0, n);
+  const da = Number(a[n] ?? "0");
+  const db = b === null || n >= b.length ? 10 : Number(b[n]);
+  if (db - da > 1) return prefix + String(Math.floor((da + db) / 2));
+  return prefix + String(da) + midKey(a.slice(n + 1), null);
+}
+
+export const ORDERINGS = [
+  { how: "save the whole order", kind: "whole" },
+  { how: "renumber integer positions", kind: "renumber" },
+  { how: "fractional index as a float, renumber all when it runs out", kind: "float" },
+  { how: "fractional index as a digit string", kind: "string" },
+] as const;
+export type Ordering = (typeof ORDERINGS)[number];
+
+// Consecutive moves are treated as two people saving at once from the same starting order.
+export function orderingCost(n: number, moves: Move[], o: Ordering) {
+  let rows = 0;
+  let lost = 0;
+  let longest = 0;
+  if (o.kind === "whole" || o.kind === "renumber") {
+    for (const [f, t] of moves) rows += o.kind === "whole" ? n : Math.abs(f - t) + 1;
+    for (let i = 0; i + 1 < moves.length; i += 2) {
+      const [a, b] = [moves[i]!, moves[i + 1]!];
+      const overlap = Math.max(Math.min(...a), Math.min(...b)) <= Math.min(Math.max(...a), Math.max(...b));
+      if (o.kind === "whole" || overlap) lost++;
+    }
+    return { rows, lost, longest: o.kind === "whole" ? 0 : String(n).length };
+  }
+  const digits = String(n + 1).length + 1;
+  let keys: (number | string)[] = Array.from({ length: n }, (_, i) =>
+    o.kind === "float" ? i + 1 : String(Math.round(((i + 1) / (n + 1)) * 10 ** digits)).padStart(digits, "0").replace(/0+$/, ""),
+  );
+  for (const [f, t] of moves) {
+    keys.splice(f, 1);
+    const lo = keys[t - 1];
+    const hi = keys[t];
+    let key: number | string;
+    if (o.kind === "float") {
+      const a = (lo as number | undefined) ?? 0;
+      key = hi === undefined ? a + 1 : (a + (hi as number)) / 2;
+      if (key <= a || (hi !== undefined && key >= (hi as number))) {
+        keys.splice(t, 0, 0);
+        keys = keys.map((_, i) => i + 1);
+        rows += n;
+        continue;
+      }
+    } else key = midKey((lo as string | undefined) ?? "", (hi as string | undefined) ?? null);
+    keys.splice(t, 0, key);
+    rows++;
+    longest = Math.max(longest, String(key).length);
+  }
+  return { rows, lost, longest: o.kind === "float" ? 8 : longest };
 }
