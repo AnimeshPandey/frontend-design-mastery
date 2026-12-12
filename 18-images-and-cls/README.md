@@ -82,7 +82,7 @@ Every source of late content needs a reserved box, not only images: ads, embeds 
 
 ## Interview angle
 
-1. How do you stop images from shifting the layout? *Hint:* Reserve the box with width and height attributes or `aspect-ratio`: the hero's shift went from 1.0 to 0. *Follow-up:* What about ads and embeds whose size is unknown?
+1. How do you stop images from shifting the layout? *Hint:* Reserve the box with width and height attributes or `aspect-ratio`, so the browser knows the intrinsic size before the bytes arrive: the hero's shift went from 1.0 to 0. *Follow-up:* What about ads and embeds whose size is unknown?
 2. How is CLS actually computed? *Hint:* It is the largest burst of shifts less than 1 s apart within 5 s, ignoring shifts just after input; summing everything would have reported 1.136 instead of 0.376. *Follow-up:* Why does a long-lived page need windows instead of a total?
 3. Which fixes matter most on a real page? *Hint:* Sizing images took p75 from 0.376 to 0.15, an ad min-height to 0.114 and an overlay banner to 0.033. *Follow-up:* How would you find the biggest sources in field data?
 4. Why did the Load more shift not count? *Hint:* Shifts within 500 ms of a discrete input are excluded, so its 0.3 never entered CLS. *Follow-up:* What if the new content arrives 2 s after the click?

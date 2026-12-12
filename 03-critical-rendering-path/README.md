@@ -91,7 +91,7 @@ A synchronous script from another origin in the head costs more than any stylesh
 5. Why can a tag manager in the head undo your CSS work? *Hint:* A synchronous third-party script needs its own connection and blocks the parser: first paint went from 820 back to 1800 ms. *Follow-up:* How would you load it instead?
 6. How do preload and prefetch differ? *Hint:* Preload fetches something this page needs at high priority; prefetch fetches for a likely next navigation at low priority. *Follow-up:* Which one can steal bandwidth from the LCP image?
 7. How do you find the critical path in DevTools? *Hint:* In the Performance panel, find when each blocking stylesheet and script finished and when the first-paint marker fired. *Follow-up:* How would you test it on a slow network profile?
-8. How does HTTP/2 or HTTP/3 change these tactics? *Hint:* Multiplexing makes many small requests cheaper, but CSS still blocks rendering and a new origin still needs its own handshakes. *Follow-up:* Does HTTP/2 make inlining critical CSS pointless?
+8. How do web fonts delay text, and what does `font-display` change? *Hint:* With `block`, text stays invisible until the font arrives; `swap` paints a fallback first and `optional` keeps the fallback if the font is late (challenge 2 compares them). *Follow-up:* When is `font-display: optional` the right choice?
 
 ## Red flags
 
