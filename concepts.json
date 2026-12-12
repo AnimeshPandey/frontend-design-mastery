@@ -7189,5 +7189,77 @@
       "just-in-time",
       "reconcile"
     ]
+  },
+  {
+    "concept": "server-side audit events",
+    "chapter": "121",
+    "also": [
+      "52"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "audit",
+      "forged"
+    ]
+  },
+  {
+    "concept": "exports built on the server",
+    "chapter": "121",
+    "also": [
+      "52"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "exports built on the server",
+      "watermark"
+    ]
+  },
+  {
+    "concept": "customer-approved support access",
+    "chapter": "121",
+    "also": [
+      "96"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "approves",
+      "time-boxed"
+    ]
+  },
+  {
+    "concept": "impersonation attribution",
+    "chapter": "121",
+    "also": [
+      "109"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "log in as",
+      "acting for"
+    ]
+  },
+  {
+    "concept": "break-glass access",
+    "chapter": "121",
+    "also": [
+      "120"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "break-glass",
+      "alert"
+    ]
+  },
+  {
+    "concept": "tamper-evident audit logs",
+    "chapter": "121",
+    "also": [
+      "109"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "hash chain",
+      "signed digest"
+    ]
   }
 ]
