@@ -23,6 +23,8 @@ APIs return `Cache-Control: no-store` on hashed static assets, or omit validator
 
 Production policies use directives the model leaves out. `immutable` tells browsers that support it not to revalidate a fresh response even on reload, which suits hashed asset URLs. `stale-while-revalidate` lets a cache answer with a stale response while it fetches a fresh one in the background ([chapter 81](../81-cdn-and-edge-architecture/) covers it at the CDN). `private` keeps a response out of shared caches such as CDNs, so anything personal needs `private` or `no-store`, and `s-maxage` gives shared caches a lifetime of their own. The usual split is a year of `immutable` caching for hashed files and `no-cache` (always revalidate) for HTML, so a deploy shows up on the next navigation.
 
+The third comparison tests that split against a real day. `views` gives 1,000 people sessions of page views a couple of minutes apart, every few hours, across 10 routes; `deployDay` deploys at 06:00, 12:00 and 18:00, each changing the app shell and one route bundle. With `max-age=1 hour` on everything and no hashes in file names, 1176 of 41313 views showed an old release and 786 mixed two releases, such as new HTML with an old app shell, which is how a deploy breaks pages for people who were already on the site. `no-cache` everywhere was always current but cost 5 requests per view, almost all of them 304s. Hashed, immutable assets with `no-cache` HTML cost 1.37 requests per view with no stale or mixed views. Giving the HTML `max-age=10 minutes` saved a little more (1.16) and showed an old release in 60 views, never a mixed one, because hashed HTML always names the bundles it was built with.
+
 ## The code
 
 - [`CachePolicy`](http-cache-headers.ts) / [`evaluate`](http-cache-headers.ts)
@@ -40,18 +42,24 @@ SIMULATION: max-age=60 response with ETag, requests at t=30s and t=90s
 [1/3] Cache decisions
 when                   outcome     age ms  network?
 ---------------------  ----------  ------  --------
-t=30s same URL         HIT         30000   0       
-t=90s same URL + ETag  REVALIDATE  90000   1       
-wrong URL              MISS        0       1       
-no-store stored        MISS        0       1       
+t=30s same URL         HIT         30000   0
+t=90s same URL + ETag  REVALIDATE  90000   1
+wrong URL              MISS        0       1
+no-store stored        MISS        0       1
 [2/3] What changed
   Inside max-age the cache served a HIT with zero network.
   Past max-age the ETag forced REVALIDATE (conditional GET / 304 path).
-[3/3] What the numbers mean
-  Freshness (max-age) and validation (ETag) are different levers.
+[3/3] A day with deploys at 06:00, 12:00 and 18:00: 1,000 people, 10 routes, an app shell and route bundles
+headers                                                  requests per view  MB transferred  views of an old release  views mixing two releases
+-------------------------------------------------------  -----------------  --------------  -----------------------  -------------------------
+max-age=1 hour on everything, file names without hashes  1.89               1407.5          1176                     786
+no-cache on everything                                   5                  1454.1          0                        0
+hashed assets immutable for a year, HTML no-cache        1.37               1409.1          0                        0
+hashed assets immutable, HTML max-age=10 minutes         1.16               1405.8          60                       0
 
 RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
         max-age=60: fresh HIT, then REVALIDATE when stale validators exist.
+        over 41313 views: max-age=1 hour on unhashed files gave 1176 views of an old release and 786 mixing two; no-cache everywhere 5 requests per view; hashed immutable assets with no-cache HTML 1.37 and 1409.1 MB with none stale; HTML max-age=10 minutes 60 old views.
 ```
 <!-- demo-output:end -->
 
@@ -65,7 +73,9 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 | `no-cache` + ETag | Always validate, reuse body on 304 | Extra RTT every time |
 | `no-store` | Sensitive personalized data | Immutable CDN assets |
 
-**Model limits:** max-age, no-cache, no-store and validators for one stored response; it omits s-maxage, Vary, stale-while-revalidate, heuristic freshness, the Age header and shared caches.
+Revalidation mostly costs round trips: `no-cache` everywhere moved only a few more megabytes than the hashed setup but added four requests to every view. Long caching on unhashed files does its worst damage through skew, HTML and code from different releases on one page, more than through staleness.
+
+**Model limits:** max-age, no-cache, no-store and validators for one stored response; it omits s-maxage, Vary, stale-while-revalidate, heuristic freshness, the Age header and shared caches; the deploy day models one private cache per person, sessions and routes drawn at random, and no CDN, service worker or deleted old assets.
 
 ## How it's done in production
 
@@ -79,14 +89,14 @@ RESULT: t=30s → HIT (network 0); t=90s → REVALIDATE (validate with ETag).
 
 ## Interview angle
 
-1. Explain max-age vs Expires vs ETag. *Hint:* max-age is a relative freshness lifetime that supersedes the absolute Expires date, and ETag is the validator used once freshness ends. *Follow-up:* What is a 304?
-2. When do you choose no-store vs no-cache? *Hint:* no-store forbids keeping any copy, for sensitive data, while no-cache allows storing but forces revalidation before each reuse. *Follow-up:* Which one fits an account page with personal data?
-3. How does `Vary: Accept-Encoding` / Cookie break cache hit rate? *Hint:* Each distinct value of a varied header creates its own cache entry, so Vary: Cookie fragments a shared cache per user. *Follow-up:* How would you keep personalisation from varying the whole page?
-4. Design cache headers for hashed JS (`app.abc123.js`) vs `index.html`. *Hint:* Hashed JS gets a long max-age with immutable because its URL changes per release, while index.html uses no-cache so it always revalidates. *Follow-up:* What goes wrong if index.html is cached for a day?
-5. What does stale-while-revalidate mean for the user experience? *Hint:* The user gets the cached copy instantly while a background request refreshes it for the next view. *Follow-up:* What does the user see if the background refresh fails?
-6. How do CDNs and browser caches differ for HTML? *Hint:* A CDN is shared across users and honours s-maxage and purges, while a browser cache is private and follows max-age. *Follow-up:* How do you purge HTML at the edge after a release?
-7. How would a Service Worker change your header strategy? (high level) *Hint:* A service worker can answer from its own cache whatever the headers say, so headers then govern the worker's own fetches and updates. *Follow-up:* Why must the service worker script itself avoid long caching?
-8. How do you debug "why didn't it cache?" in DevTools? *Hint:* Read the response headers for Cache-Control, Vary and validators and check the Network size column for disk cache or 304. *Follow-up:* What does the DevTools disable-cache checkbox change?
+1. How do `max-age`, `Expires` and `ETag` differ? *Hint:* max-age is a relative lifetime that overrides the absolute Expires date; ETag is the validator once freshness ends: at 30 s the demo served a HIT, at 90 s a REVALIDATE. *Follow-up:* What does a 304 save, and what does it not?
+2. When do you choose `no-store` and when `no-cache`? *Hint:* no-store keeps no copy, for sensitive data; no-cache stores but revalidates before every use. *Follow-up:* Which fits an account page with personal data?
+3. Design cache headers for hashed JS and for `index.html`. *Hint:* Hashed files immutable for a year, HTML no-cache: 1.37 requests per view and no stale or mixed views across three deploys. *Follow-up:* What happens to people mid-session during a deploy?
+4. What goes wrong with `max-age=1 hour` on files without hashes? *Hint:* 1176 views showed an old release and 786 mixed new HTML with old code from another release. *Follow-up:* Which errors would that show in production logs?
+5. Why not just use `no-cache` on everything? *Hint:* Always current, but 5 requests per view, nearly all 304s, so the cost is round trips. *Follow-up:* When is that cost acceptable?
+6. Is a short `max-age` on HTML safe with hashed assets? *Hint:* 10 minutes cut requests to 1.16 per view and showed an old release in 60 views, but never mixed releases. *Follow-up:* What has to stay on the server for those 60 views to work?
+7. How does `Vary` affect hit rate? *Hint:* Each distinct value of a varied header is its own cache entry, so `Vary: Cookie` splits a shared cache per user. *Follow-up:* How would you keep personalisation from varying the whole page?
+8. How do you debug "why didn't it cache?" in DevTools? *Hint:* Read Cache-Control, Vary and validators on the response and check whether the size column says disk cache or the status is 304. *Follow-up:* What does the disable-cache checkbox change?
 
 ## Red flags
 
