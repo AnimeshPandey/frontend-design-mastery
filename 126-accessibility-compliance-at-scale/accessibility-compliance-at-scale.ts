@@ -123,3 +123,41 @@ export function report(bs: Break[], p: Report, years: number) {
   const days = bs.map((b) => falseDays(b, p, end));
   return { falseDays: days.reduce((s, d) => s + d, 0) / years, onAnyDay: days.reduce((s, d) => s + d, 0) / end, longest: Math.max(0, ...days) };
 }
+
+function luminance(hex: string) {
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex);
+  if (!m) throw new Error(`not a hex color: ${hex}`);
+  const h = m[1]!.length === 3 ? [...m[1]!].map((c) => c + c).join("") : m[1]!;
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function checkContrast(fg: string, bg: string, text: { pt: number; bold: boolean } = { pt: 12, bold: false }) {
+  const [a, b] = [luminance(fg), luminance(bg)];
+  const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  const large = text.pt >= 18 || (text.bold && text.pt >= 14);
+  return { ratio, large, aa: ratio >= (large ? 3 : 4.5), aaa: ratio >= (large ? 4.5 : 7) };
+}
+
+type El = { id: string; tag: string; parent?: string; tabindex?: number; disabled?: boolean; hidden?: boolean; inert?: boolean; href?: string; type?: string; contenteditable?: boolean };
+
+const CONTROLS = ["button", "input", "select", "textarea"];
+
+export function tabOrder(els: El[]) {
+  const byId = new Map(els.map((e) => [e.id, e]));
+  const blocked = (e: El) => {
+    for (let x: El | undefined = e; x; x = x.parent === undefined ? undefined : byId.get(x.parent)) if (x.hidden || x.inert) return true;
+    return false;
+  };
+  const tabbable = els.filter((e) => {
+    const control = CONTROLS.includes(e.tag);
+    if (blocked(e) || (control && e.disabled) || (e.tag === "input" && e.type === "hidden")) return false;
+    if (e.tabindex !== undefined) return e.tabindex >= 0;
+    return control || (e.tag === "a" && e.href !== undefined) || e.contenteditable === true;
+  });
+  const positive = tabbable.filter((e) => (e.tabindex ?? 0) > 0).sort((a, b) => a.tabindex! - b.tabindex!);
+  return [...positive, ...tabbable.filter((e) => (e.tabindex ?? 0) <= 0)].map((e) => e.id);
+}
