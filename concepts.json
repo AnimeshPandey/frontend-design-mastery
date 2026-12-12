@@ -7765,5 +7765,77 @@
       "route inventory",
       "report-only"
     ]
+  },
+  {
+    "concept": "dom clobbering",
+    "chapter": "129",
+    "also": [
+      "22"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "id",
+      "name"
+    ]
+  },
+  {
+    "concept": "mutation xss",
+    "chapter": "129",
+    "also": [
+      "22"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "parser mutations",
+      "sanitized string"
+    ]
+  },
+  {
+    "concept": "sanitizer api",
+    "chapter": "129",
+    "also": [
+      "22"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "sethtml",
+      "safe default"
+    ]
+  },
+  {
+    "concept": "framework script gadgets",
+    "chapter": "129",
+    "also": [
+      "90"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "data- attributes",
+      "gadgets"
+    ]
+  },
+  {
+    "concept": "trusted types rollout",
+    "chapter": "129",
+    "also": [
+      "24"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "report-only",
+      "default policy"
+    ]
+  },
+  {
+    "concept": "prototype pollution",
+    "chapter": "129",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "object.prototype",
+      "constructor.prototype"
+    ]
   }
 ]
