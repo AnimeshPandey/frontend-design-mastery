@@ -10,6 +10,7 @@ Frontend cybersecurity: 135 chapters in 25 parts, 36 mocks, 540 quiz questions a
 - `concepts.json` gains a "Frontend cybersecurity" category. Nine glossary entries: Clear-Site-Data, credential stuffing, DBSC, DOM clobbering, double-clickjacking, DPoP, Fetch Metadata, trusted publishing and XS-Leaks.
 - Study plan week 21, a Frontend security track and short track, and four goal rows in the README.
 - Review of all chapters: production paragraphs added to chapters 06, 08, 12, 13, 15, 16, 19, 22, 23 and 24; 30 duplicate source bullets removed from chapters 15-24; 495 chapter references in Go further sections are now links; forward links into Part 25 from chapters 22, 23, 24, 32, 36, 74 and 75; chapter 74 cites SLSA v1.1 instead of the retired v1.0; chapter 36's cookie partitioning hint is corrected; all 1,021 external links load.
+- The README links The Frontend Casebook, interactive case studies by the same author (PR #22).
 
 ## v2.5.0
 
