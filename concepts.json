@@ -7981,5 +7981,77 @@
       "dpop",
       "nonce"
     ]
+  },
+  {
+    "concept": "sandbox domains for user files",
+    "chapter": "132",
+    "also": [
+      "36"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "googleusercontent.com",
+      "separate domain"
+    ]
+  },
+  {
+    "concept": "same-site subdomains and cookie tossing",
+    "chapter": "132",
+    "also": [
+      "128"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "same site",
+      "subdomain"
+    ]
+  },
+  {
+    "concept": "one origin per file",
+    "chapter": "132",
+    "also": [
+      "36"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "one origin per file",
+      "capability urls"
+    ]
+  },
+  {
+    "concept": "file response headers",
+    "chapter": "132",
+    "also": [
+      "129"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "nosniff",
+      "content-disposition"
+    ]
+  },
+  {
+    "concept": "upload checks and re-encoding",
+    "chapter": "132",
+    "also": [
+      "122"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "signature",
+      "polyglots"
+    ]
+  },
+  {
+    "concept": "image proxies for remote content",
+    "chapter": "132",
+    "also": [
+      "128"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "proxy",
+      "tracking image"
+    ]
   }
 ]
