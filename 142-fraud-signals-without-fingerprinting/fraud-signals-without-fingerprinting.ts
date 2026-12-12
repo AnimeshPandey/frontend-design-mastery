@@ -148,3 +148,33 @@ export function limit(cs: Charge[], l: Limit) {
   }
   return { answered, blocked, challenged };
 }
+
+export function slidingLimiter(max: number, windowMs: number) {
+  const hits = new Map<string, number[]>();
+  let last = -Infinity;
+  return {
+    hit(key: string, at: number) {
+      if (at < last) throw new Error(`time went backwards: ${at} < ${last}`);
+      last = at;
+      const recent = (hits.get(key) ?? []).filter((t) => t > at - windowMs);
+      const ok = recent.length < max;
+      if (ok) recent.push(at);
+      hits.set(key, recent);
+      return ok;
+    },
+  };
+}
+
+export function riskAction(signals: Record<string, boolean>, weights: Record<string, number>, bands: { stepUp: number; block: number }) {
+  let total = 0;
+  const reasons: string[] = [];
+  for (const [name, present] of Object.entries(signals)) {
+    if (!(name in weights)) throw new Error(`unknown signal ${name}`);
+    if (!present) continue;
+    total += weights[name]!;
+    if (weights[name]! > 0) reasons.push(name);
+  }
+  reasons.sort((a, b) => weights[b]! - weights[a]! || (a < b ? -1 : a > b ? 1 : 0));
+  const action = total >= bands.block ? "block" : total >= bands.stepUp ? "step up" : "allow";
+  return { score: total, action, reasons };
+}
