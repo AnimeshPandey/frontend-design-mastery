@@ -2,6 +2,7 @@
  * Entity store: lists hold ids; one entity write fans out to every list view.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type Entity = { id: string } & Record<string, unknown>;
 
 export class EntityStore<T extends Entity = Entity> {
@@ -61,4 +62,37 @@ export class EntityStore<T extends Entity = Entity> {
     }
     return { ok: missing.length === 0, missing };
   }
+}
+
+// Popular users appear in many lists, so draw ids with a skew towards low numbers.
+export function feedLists(rng: Rng, lists: number, rows: number, users: number): number[][] {
+  return Array.from({ length: lists }, () => Array.from({ length: rows }, () => Math.floor(rng.next() ** 2 * users)));
+}
+
+export const UPDATES = [
+  { how: "a copy in each list, patch the list that was edited", kind: "patch-one" },
+  { how: "a copy in each list, refetch every list", kind: "refetch" },
+  { how: "normalized, every list subscribes to the whole store", kind: "store" },
+  { how: "normalized, each row subscribes to its entity", kind: "entity" },
+] as const;
+export type Update = (typeof UPDATES)[number];
+
+export function renameCost(lists: number[][], edits: [number, number][], u: Update) {
+  const total = lists.reduce((a, l) => a + l.length, 0);
+  let stale = 0;
+  let requests = 0;
+  let rows = 0;
+  for (const [li, ri] of edits) {
+    const user = lists[li]![ri]!;
+    const shown = lists.map((l) => l.filter((x) => x === user).length);
+    const copies = shown.reduce((a, b) => a + b, 0);
+    if (u.kind === "patch-one") {
+      stale += copies - shown[li]!;
+      rows += shown[li]!;
+    } else if (u.kind === "refetch") {
+      requests += lists.length;
+      rows += total;
+    } else rows += u.kind === "store" ? total : copies;
+  }
+  return { stale, requests, rows };
 }
