@@ -2,6 +2,7 @@
  * RTL reflow layout model — logical vs physical property bug counts.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type Box = {
   id: string;
   /** Physical props (buggy under RTL). */
@@ -103,4 +104,57 @@ export function createReflowModel(initial: "ltr" | "rtl" = "ltr"): ReflowModel {
       return boxes * (dir === "rtl" ? 2 : 1);
     },
   };
+}
+
+export const CHAR_PX = 8;
+export const PAD_PX = 24;
+export const GAP_PX = 8;
+export const BAR_PX = 760;
+export const FIXED_PX = 128;
+export const MORE_PX = 56;
+export type Toolbar = { lens: number[]; noise: number[] };
+
+export function toolbars(rng: Rng, n: number): Toolbar[] {
+  return Array.from({ length: n }, () => {
+    const k = 4 + Math.floor(rng.next() * 4);
+    return { lens: Array.from({ length: k }, () => 4 + Math.floor(rng.next() * 10)), noise: Array.from({ length: k }, () => rng.next()) };
+  });
+}
+
+export const EXPANSIONS = [
+  { name: "English", factor: 1 },
+  { name: "30% longer", factor: 1.3 },
+  { name: "60% longer", factor: 1.6 },
+];
+
+// Short labels grow most in translation, so they get an extra 30%.
+export function labelPx(len: number, factor: number, noise: number): number {
+  const f = factor === 1 ? 1 : factor * (0.8 + 0.4 * noise) * (len <= 6 ? 1.3 : 1);
+  return Math.round(len * f) * CHAR_PX + PAD_PX;
+}
+
+export const TOOLBAR_LAYOUTS = [
+  { how: "fixed 128 px buttons", cost: "labels cut off" },
+  { how: "buttons sized to content, wrapping", cost: "toolbars that grow a second row" },
+  { how: "buttons sized to content, overflow menu", cost: "buttons moved into More" },
+] as const;
+
+export function toolbarIssues(bars: Toolbar[], layout: number, factor: number): number {
+  let n = 0;
+  for (const b of bars) {
+    const w = b.lens.map((len, i) => labelPx(len, factor, b.noise[i]!));
+    if (layout === 0) n += w.filter((x) => x > FIXED_PX).length;
+    else {
+      const total = w.reduce((a, x) => a + x, 0) + GAP_PX * (w.length - 1);
+      if (total <= BAR_PX) continue;
+      if (layout === 1) n++;
+      else {
+        let used = MORE_PX;
+        let fit = 0;
+        while (fit < w.length && used + w[fit]! + GAP_PX <= BAR_PX) used += w[fit++]! + GAP_PX;
+        n += w.length - fit;
+      }
+    }
+  }
+  return n;
 }
