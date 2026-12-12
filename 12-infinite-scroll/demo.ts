@@ -1,6 +1,7 @@
 import { fakeClock, settle } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
-import { createInfiniteScroll } from "./infinite-scroll.js";
+import { mulberry32 } from "../lib/rng.js";
+import { PAGINGS, createInfiniteScroll, feedHistory, readFeed } from "./infinite-scroll.js";
 
 async function main() {
   const clock = fakeClock(0);
@@ -49,11 +50,27 @@ async function main() {
   section("[2/3] What changed");
   section("  Three overlapping loadMore calls collapsed into one in-flight fetch.");
   section("  Later pages appended once each; terminal cursor stopped the loop.");
-  section("[3/3] What the numbers mean");
-  section("  Without a loading lock, rapid scroll would duplicate page keys.");
+  section("[3/3] 300 readers, 10 pages of 20 each, about 4 new posts and 0.5 deletes between pages");
+  const rng = mulberry32(12);
+  const histories = Array.from({ length: 300 }, () => feedHistory(rng, 10, 4, 0.5));
+  const reads = PAGINGS.map((p) => {
+    const t = { dups: 0, skipped: 0, shown: 0 };
+    for (const h of histories) {
+      const r = readFeed(h, p);
+      t.dups += r.dups;
+      t.skipped += r.skipped;
+      t.shown += r.shown;
+    }
+    return { how: p.how, ...t };
+  });
+  table(
+    ["paging", "duplicates shown", "posts skipped", "distinct posts shown"],
+    reads.map((r) => [r.how, String(r.dups), String(r.skipped), String(r.shown)]),
+  );
   result([
     `fetches ${fetches}; pages [${feed.pageKeys.join(",")}]; items ${feed.items.length}; done=${feed.done}.`,
     "Rapid sentinel fires → one in-flight load; no duplicate page keys; ends at terminal cursor.",
+    `300 readers: offset paging showed ${reads[0]!.dups} duplicates and skipped ${reads[0]!.skipped} posts; dropping seen ids hid the duplicates but still skipped ${reads[1]!.skipped}; paging the first-load snapshot skipped ${reads[2]!.skipped}; a cursor showed ${reads[3]!.dups} duplicates and skipped ${reads[3]!.skipped}.`,
   ]);
 }
 
