@@ -111,3 +111,39 @@ export function rollout(ps: Page[], r: Rollout) {
   }
   return { broken: Math.round(broken), reports: Math.round(reports), days: Math.round(lastDay) };
 }
+
+const KEYWORDS = new Set(["self", "none", "unsafe-inline", "unsafe-eval", "strict-dynamic", "unsafe-hashes", "report-sample", "wasm-unsafe-eval"]);
+
+const quote = (s: string) => {
+  const bare = s.replace(/^'(.*)'$/, "$1");
+  return KEYWORDS.has(bare) || /^(nonce|sha256|sha384|sha512)-/.test(bare) ? `'${bare}'` : s;
+};
+
+export function compileCsp(policy: Record<string, string[]>, known: string[]) {
+  const names = Object.keys(policy).sort((a, b) => (a === "default-src" ? -1 : b === "default-src" ? 1 : a < b ? -1 : a > b ? 1 : 0));
+  return names
+    .map((name) => {
+      if (!known.includes(name)) throw new Error(`unknown directive ${name}`);
+      const sources = [...new Set(policy[name]!.map(quote))];
+      if (sources.includes("'none'") && sources.length > 1) throw new Error(`'none' cannot be combined in ${name}`);
+      return sources.length ? `${name} ${sources.join(" ")}` : name;
+    })
+    .join("; ");
+}
+
+function allowedBy(header: string, directive: string, source: string, self: string) {
+  const dirs = new Map<string, string[]>();
+  for (const part of header.split(";")) {
+    const [name, ...srcs] = part.trim().split(/\s+/);
+    if (name && !dirs.has(name)) dirs.set(name, srcs);
+  }
+  const list = dirs.get(directive) ?? (directive.endsWith("-src") ? dirs.get("default-src") : undefined);
+  if (list === undefined) return true;
+  return list.some((s) =>
+    s === "'self'" ? source === self : s === "*" ? /^https?:/.test(source) : s.endsWith(":") ? source.startsWith(s) : s === source,
+  );
+}
+
+export function allows(headers: string[], directive: string, source: string, self: string) {
+  return headers.every((h) => allowedBy(h, directive, source, self));
+}
