@@ -68,6 +68,8 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 28 | [Design an enterprise AI search assistant](28-enterprise-ai-search.md) | 96, 105, 106, 111 |
 | 29 | [Design an AI editor for documents and code](29-ai-document-and-code-editor.md) | 105, 107, 113 |
 | 30 | [Design an agent that buys and books for people](30-agent-that-buys-and-books.md) | 108, 109, 110 |
+| 31 | [Design agent checkout for a retailer](31-agent-checkout-for-a-retailer.md) | 114, 115, 109 |
+| 32 | [Design an AI image studio for a brand team](32-ai-image-studio-for-a-brand-team.md) | 117, 118, 113 |
 
 ## Red-flag bank
 
