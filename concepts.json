@@ -8630,5 +8630,77 @@
       "inventory",
       "app-layer"
     ]
+  },
+  {
+    "concept": "security headers as code",
+    "chapter": "141",
+    "also": [
+      "24"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "typed policy",
+      "compiled"
+    ]
+  },
+  {
+    "concept": "header coverage across layers",
+    "chapter": "141",
+    "also": [
+      "132"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "middleware",
+      "error pages"
+    ]
+  },
+  {
+    "concept": "production header scans",
+    "chapter": "141",
+    "also": [
+      "135"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "production scan",
+      "stripped"
+    ]
+  },
+  {
+    "concept": "CSP nonces and caching",
+    "chapter": "141",
+    "also": [
+      "24"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "nonce",
+      "hashes"
+    ]
+  },
+  {
+    "concept": "staged CSP rollout",
+    "chapter": "141",
+    "also": [
+      "50"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "report-only",
+      "quiet days"
+    ]
+  },
+  {
+    "concept": "HSTS preload",
+    "chapter": "141",
+    "also": [
+      "128"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "hsts",
+      "includesubdomains"
+    ]
   }
 ]
