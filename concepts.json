@@ -8269,5 +8269,78 @@
       "runbook",
       "kill switch"
     ]
+  },
+  {
+    "concept": "threat modeling's four questions",
+    "chapter": "136",
+    "also": [
+      "84"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "four questions",
+      "what can go wrong"
+    ]
+  },
+  {
+    "concept": "trust boundaries in a single-page app",
+    "chapter": "136",
+    "also": [
+      "23",
+      "36"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "trust boundary",
+      "data flows"
+    ]
+  },
+  {
+    "concept": "ranking fixes by expected loss per engineer-day",
+    "chapter": "136",
+    "also": [
+      "85"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "expected loss per engineer-day",
+      "likelihood"
+    ]
+  },
+  {
+    "concept": "STRIDE",
+    "chapter": "136",
+    "also": [
+      "24"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "stride",
+      "elevation of privilege"
+    ]
+  },
+  {
+    "concept": "abuse cases for logic flaws",
+    "chapter": "136",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "abuse cases",
+      "logic flaws"
+    ]
+  },
+  {
+    "concept": "boundary-triggered threat modeling",
+    "chapter": "136",
+    "also": [
+      "135"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "threat-days",
+      "yearly review"
+    ]
   }
 ]
