@@ -7333,5 +7333,77 @@
       "job",
       "closed tab"
     ]
+  },
+  {
+    "concept": "payment page script inventory",
+    "chapter": "123",
+    "also": [
+      "74"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "6.4.3",
+      "inventory"
+    ]
+  },
+  {
+    "concept": "payment page change detection",
+    "chapter": "123",
+    "also": [
+      "52"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "11.6.1",
+      "weekly"
+    ]
+  },
+  {
+    "concept": "subresource integrity",
+    "chapter": "123",
+    "also": [
+      "74"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "subresource integrity",
+      "strongest algorithm"
+    ]
+  },
+  {
+    "concept": "integrity-policy header",
+    "chapter": "123",
+    "also": [
+      "24"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "integrity-policy",
+      "report-only"
+    ]
+  },
+  {
+    "concept": "hosted payment fields",
+    "chapter": "123",
+    "also": [
+      "36"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "hosted fields",
+      "iframe"
+    ]
+  },
+  {
+    "concept": "browser violation reports",
+    "chapter": "123",
+    "also": [
+      "52"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "reporting-endpoints",
+      "report-to"
+    ]
   }
 ]
