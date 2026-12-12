@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createOfflineSync } from "./offline-sync-conflicts.js";
+import { createOfflineSync, reconnect } from "./offline-sync-conflicts.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("OfflineSync", () => {
@@ -49,5 +49,21 @@ describe("property: replay accounts for every mutation once", () => {
       expect(s.conflictList()).toHaveLength(res.conflicts);
       expect(s.replay()).toEqual({ applied: 0, conflicts: 0, duplicatesSkipped: 0 });
     }
+  });
+});
+
+describe("reconnect", () => {
+  it("compacts autosaves per field and counts conflicts per record or per field", () => {
+    const mine = [
+      { atH: 0, record: 0, field: 0, saves: 3 },
+      { atH: 0, record: 0, field: 0, saves: 2 },
+      { atH: 0, record: 1, field: 2, saves: 1 },
+    ];
+    const team = [
+      { atH: 0.5, record: 0, field: 1, saves: 1 },
+      { atH: 2, record: 1, field: 2, saves: 1 },
+    ];
+    expect(reconnect(mine, team, 1)).toEqual({ saved: 6, compacted: 2, recordConflicts: 1, fieldConflicts: 0 });
+    expect(reconnect(mine, team, 3)).toEqual({ saved: 6, compacted: 2, recordConflicts: 2, fieldConflicts: 1 });
   });
 });

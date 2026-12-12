@@ -2,6 +2,7 @@
  * Offline outbox queue — idempotent replay, conflict counting.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type Mutation = {
   idempotencyKey: string;
   entityId: string;
@@ -83,5 +84,35 @@ export function createOfflineSync(): OfflineSync {
     outboxSize: () => outbox.length,
     conflictList: () => conflicts,
     serverGet: (id) => server.get(id),
+  };
+}
+
+export const RECORDS = 200;
+export const FIELDS = 8;
+export type Edit = { atH: number; record: number; field: number; saves: number };
+
+// A few records are hot; an edit autosaves several times while the user types.
+const pick = (rng: Rng) => ({ record: Math.floor(rng.next() ** 2 * RECORDS), field: Math.floor(rng.next() * FIELDS) });
+
+export function userEdits(rng: Rng, n: number): Edit[] {
+  return Array.from({ length: n }, () => ({ atH: 0, ...pick(rng), saves: 1 + Math.floor(-Math.log(1 - rng.next()) * 4) }));
+}
+
+export function teamEdits(rng: Rng, perHour: number, hours: number): Edit[] {
+  const out: Edit[] = [];
+  for (let t = 0; t < hours; t += -Math.log(1 - rng.next()) / perHour) out.push({ atH: t, ...pick(rng), saves: 1 });
+  return out;
+}
+
+export function reconnect(user: Edit[], team: Edit[], offlineH: number) {
+  const seen = team.filter((e) => e.atH < offlineH);
+  const records = new Set(seen.map((e) => e.record));
+  const cells = new Set(seen.map((e) => e.record * FIELDS + e.field));
+  const compacted = [...new Set(user.map((e) => e.record * FIELDS + e.field))];
+  return {
+    saved: user.reduce((a, e) => a + e.saves, 0),
+    compacted: compacted.length,
+    recordConflicts: compacted.filter((c) => records.has(Math.floor(c / FIELDS))).length,
+    fieldConflicts: compacted.filter((c) => cells.has(c)).length,
   };
 }
