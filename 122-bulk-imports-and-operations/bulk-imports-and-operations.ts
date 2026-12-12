@@ -140,3 +140,139 @@ export function undo(ws: WrongImport[], p: Undo) {
   const per = (x: number) => x / ws.length;
   return { silent: per(silent), listed: per(listed), lost: per(lost), hours: per(hours) };
 }
+
+type Field = { name: string; label?: string; aliases?: string[]; required?: boolean; type?: "text" | "email" | "number" | "date" };
+type PreviewError = { line: number; field: string | null; message: string };
+
+function parseCsv(text: string): { records: { line: number; cells: string[] }[]; error?: PreviewError } {
+  const s = text.startsWith("﻿") ? text.slice(1) : text;
+  const records: { line: number; cells: string[] }[] = [];
+  let line = 1;
+  let i = 0;
+  while (i < s.length) {
+    const start = line;
+    const cells: string[] = [];
+    let cell = "";
+    let quotedAny = false;
+    for (;;) {
+      if (s[i] === '"' && cell === "") {
+        quotedAny = true;
+        i++;
+        for (;;) {
+          if (i >= s.length) return { records, error: { line: start, field: null, message: "unterminated quote" } };
+          if (s[i] === '"' && s[i + 1] === '"') (cell += '"'), (i += 2);
+          else if (s[i] === '"') {
+            i++;
+            break;
+          } else {
+            if (s[i] === "\n") line++;
+            cell += s[i++];
+          }
+        }
+      }
+      if (i >= s.length || s[i] === "\n" || (s[i] === "\r" && s[i + 1] === "\n")) {
+        cells.push(cell);
+        i += s[i] === "\r" ? 2 : 1;
+        line++;
+        break;
+      }
+      if (s[i] === ",") {
+        cells.push(cell);
+        cell = "";
+        i++;
+        continue;
+      }
+      cell += s[i++];
+    }
+    if (cells.length === 1 && cells[0] === "" && !quotedAny) continue;
+    records.push({ line: start, cells });
+  }
+  return { records };
+}
+
+const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+function isDate(v: string) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  return mo >= 1 && mo <= 12 && d >= 1 && d <= (mo === 2 && leap ? 29 : DAYS[mo - 1]!);
+}
+
+function check(v: string, f: Field) {
+  if (v === "") return f.required ? "required" : null;
+  if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "not an email";
+  if (f.type === "number" && !/^-?\d+(\.\d+)?$/.test(v)) return "not a number";
+  if (f.type === "date" && !isDate(v)) return "not a date";
+  return null;
+}
+
+export function previewImport(text: string, fields: Field[]) {
+  const { records, error } = parseCsv(text);
+  const mapping: Record<string, number> = {};
+  const unmapped: string[] = [];
+  const rows: { line: number; values: Record<string, string> }[] = [];
+  const errors: PreviewError[] = [];
+  const [header, ...data] = records;
+  if (header) {
+    header.cells.forEach((h, col) => {
+      const key = h.trim().toLowerCase();
+      const f = fields.find((x) => [x.name, x.label, ...(x.aliases ?? [])].some((n) => n?.toLowerCase() === key));
+      if (f && !(f.name in mapping)) mapping[f.name] = col;
+      else unmapped.push(h.trim());
+    });
+    for (const f of fields) if (f.required && !(f.name in mapping)) errors.push({ line: header.line, field: f.name, message: "missing column" });
+    for (const r of data) {
+      if (r.cells.length !== header.cells.length) {
+        errors.push({ line: r.line, field: null, message: `expected ${header.cells.length} columns, got ${r.cells.length}` });
+        continue;
+      }
+      const values: Record<string, string> = {};
+      const found: PreviewError[] = [];
+      for (const f of fields) {
+        if (!(f.name in mapping)) continue;
+        const v = r.cells[mapping[f.name]!]!.trim();
+        const problem = check(v, f);
+        if (problem) found.push({ line: r.line, field: f.name, message: problem });
+        values[f.name] = v;
+      }
+      if (found.length) errors.push(...found);
+      else rows.push({ line: r.line, values });
+    }
+  }
+  if (error) errors.push(error);
+  return { mapping, unmapped, rows, errors };
+}
+
+type Row = Record<string, unknown>;
+
+function same(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => same(x, b[i]));
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    const ka = Object.keys(a);
+    const kb = Object.keys(b);
+    return ka.length === kb.length && ka.every((k) => Object.hasOwn(b, k) && same((a as Row)[k], (b as Row)[k]));
+  }
+  return false;
+}
+
+export function planUndo(log: { id: string; before: Row | null; after: Row }[], current: Record<string, Row | undefined>) {
+  const changes = new Map<string, { before: Row | null; after: Row }>();
+  for (const e of log) {
+    const seen = changes.get(e.id);
+    changes.set(e.id, { before: seen ? seen.before : e.before, after: e.after });
+  }
+  const restore: { id: string; row: Row }[] = [];
+  const del: string[] = [];
+  const skipped: { id: string; reason: string }[] = [];
+  for (const [id, { before, after }] of changes) {
+    const now = current[id];
+    if (now === undefined) skipped.push({ id, reason: "deleted since import" });
+    else if (!same(now, after)) skipped.push({ id, reason: "edited since import" });
+    else if (before === null) del.push(id);
+    else restore.push({ id, row: before });
+  }
+  return { restore, delete: del, skipped };
+}
