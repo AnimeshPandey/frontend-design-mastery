@@ -8197,5 +8197,77 @@
       "minimumreleaseage",
       "no-downgrade"
     ]
+  },
+  {
+    "concept": "evicting a bad build from browsers",
+    "chapter": "135",
+    "also": [
+      "49"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "version check",
+      "revoked build"
+    ]
+  },
+  {
+    "concept": "service worker replacement",
+    "chapter": "135",
+    "also": [
+      "32"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "skipwaiting",
+      "cached shell"
+    ]
+  },
+  {
+    "concept": "scoped session revocation",
+    "chapter": "135",
+    "also": [
+      "131"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "build id",
+      "revoke"
+    ]
+  },
+  {
+    "concept": "Clear-Site-Data",
+    "chapter": "135",
+    "also": [
+      "131"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "clear-site-data",
+      "executioncontexts"
+    ]
+  },
+  {
+    "concept": "detecting browser incidents",
+    "chapter": "135",
+    "also": [
+      "74"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "csp violation reports",
+      "report-to"
+    ]
+  },
+  {
+    "concept": "incident runbooks",
+    "chapter": "135",
+    "also": [
+      "50"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "runbook",
+      "kill switch"
+    ]
   }
 ]
