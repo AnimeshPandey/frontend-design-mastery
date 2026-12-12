@@ -1,5 +1,5 @@
-import { debounce } from "../../01-debounce-throttle/debounce-throttle.js";
-import { createTypeahead } from "../../13-typeahead/typeahead.js";
+import { debounce } from "../../chapters/part-01/01-debounce-throttle/debounce-throttle.js";
+import { createTypeahead } from "../../chapters/part-03/13-typeahead/typeahead.js";
 import type { Clock } from "../../lib/clock.js";
 import { realClock } from "../../lib/clock.js";
 

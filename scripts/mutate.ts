@@ -2,9 +2,10 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { mulberry32 } from "../lib/rng.js";
+import { listChapters } from "./paths.js";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const BASELINE = join(ROOT, "mutation-baseline.json");
+const BASELINE = join(ROOT, "scripts", "mutation-baseline.json");
 const args = process.argv.slice(2);
 const flag = (name: string, fallback: string) => (args.includes(name) ? args[args.indexOf(name) + 1]! : fallback);
 const seed = Number(flag("--seed", "1"));
@@ -28,7 +29,7 @@ const SWAPS: [RegExp, string][] = [
 ];
 
 const rng = mulberry32(seed);
-const chapters = readdirSync(ROOT).filter((d) => /^\d{2,3}-/.test(d)).sort((a, b) => parseInt(a) - parseInt(b));
+const chapters = listChapters().map((c) => c.rel);
 const picked = new Set<string>();
 while (picked.size < Math.min(sample, chapters.length)) picked.add(chapters[rng.int(0, chapters.length - 1)]!);
 const models = [...picked].sort().flatMap((d) => readdirSync(join(ROOT, d)).filter((f) => f.endsWith(".ts") && !/\.(test|spec)\.ts$/.test(f) && f !== "demo.ts").map((f) => `${d}/${f}`));

@@ -51,13 +51,13 @@ StreamClient (backoff + jitter, Last-Event-ID) -> SeriesStore (ring buffers)
 
 ## Deep dives
 
-- [07 request waterfalls](../07-request-waterfalls/): three 200 ms steps cost 600 ms sequentially, 200 ms in parallel and 400 ms as a DAG, so fetch the config and the first metrics together instead of one after the other.
-- [20 web vitals](../20-web-vitals/): the hero image is the LCP at 900 ms and a long task lifts INP from 40 ms to 260 ms, so measure the dashboard's own responsiveness while charts update.
-- [05 long tasks and yield](../05-long-tasks-and-yield/): a 10,000 ms task becomes chunks with a longest span of 8 ms across 1,249 yields, so heavy aggregation is chunked between frames.
-- [27 web workers](../27-web-workers/): the same parse blocks the main thread for 220 ms locally and 2 ms through a pool, so downsampling long ranges belongs in a worker.
-- [09 normalized cache](../09-normalized-cache/): 1 updateEntity fans out to 3 lists, so series stored by id update every widget that references them.
-- [28 realtime transport](../28-realtime-transport/): 20 drops cost 4 opens with backoff against 20 naive, and an SSE replay filled the 2 missed events, so the stream reconnects politely and drops the oldest points when the UI cannot keep up.
-- [25 client routing](../25-client-routing/): 50 of 50 params parse and 50 scroll restores work, so filters live in the URL and a shared link reproduces the view.
+- [07 request waterfalls](../chapters/part-02/07-request-waterfalls/): three 200 ms steps cost 600 ms sequentially, 200 ms in parallel and 400 ms as a DAG, so fetch the config and the first metrics together instead of one after the other.
+- [20 web vitals](../chapters/part-04/20-web-vitals/): the hero image is the LCP at 900 ms and a long task lifts INP from 40 ms to 260 ms, so measure the dashboard's own responsiveness while charts update.
+- [05 long tasks and yield](../chapters/part-01/05-long-tasks-and-yield/): a 10,000 ms task becomes chunks with a longest span of 8 ms across 1,249 yields, so heavy aggregation is chunked between frames.
+- [27 web workers](../chapters/part-06/27-web-workers/): the same parse blocks the main thread for 220 ms locally and 2 ms through a pool, so downsampling long ranges belongs in a worker.
+- [09 normalized cache](../chapters/part-02/09-normalized-cache/): 1 updateEntity fans out to 3 lists, so series stored by id update every widget that references them.
+- [28 realtime transport](../chapters/part-06/28-realtime-transport/): 20 drops cost 4 opens with backoff against 20 naive, and an SSE replay filled the 2 missed events, so the stream reconnects politely and drops the oldest points when the UI cannot keep up.
+- [25 client routing](../chapters/part-06/25-client-routing/): 50 of 50 params parse and 50 scroll restores work, so filters live in the URL and a shared link reproduces the view.
 
 ## Accessibility and security
 
@@ -65,7 +65,7 @@ Give every chart a text alternative and a data table view, announce threshold al
 
 ## Wrap
 
-Bound every array, because an unbounded series is a memory leak on a wall display that never reloads; [19 memory leaks](../19-memory-leaks/) is the pattern. Pause rendering when the tab is hidden, show a stale badge when the stream lags, and track render time per tick, dropped points and reconnects.
+Bound every array, because an unbounded series is a memory leak on a wall display that never reloads; [19 memory leaks](../chapters/part-04/19-memory-leaks/) is the pattern. Pause rendering when the tab is hidden, show a stale badge when the stream lags, and track render time per tick, dropped points and reconnects.
 
 ## Level expectations
 

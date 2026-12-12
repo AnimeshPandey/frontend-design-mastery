@@ -52,12 +52,12 @@ HistoryStack (commands with invert) + SortWorker
 
 ## Deep dives
 
-- [11 virtualized list](../11-virtualized-list/): 50,000 rows mount only 23 nodes at mid-list, and the same windowing applied to columns turns 500,000 cells into a window of a few hundred.
-- [04 layout thrashing](../04-layout-thrashing/): interleaving reads and writes costs 500 forced layouts against 1 when batched, so measure cells in one pass before writing styles.
-- [15 undo and redo](../15-undo-redo/): coalesced typing gives an undo depth of 1 and 100 edits undo and redo to the same state, so cell edits become inverse commands.
-- [14 selection and focus](../14-selection-and-focus/): one tabIndex of 0 and an active index keep the grid a single tab stop while arrows move the active cell.
-- [05 long tasks and yield](../05-long-tasks-and-yield/): one 10,000 ms task becomes chunks with a longest span of 8 ms, so a sort can yield between chunks.
-- [27 web workers](../27-web-workers/): the same parse blocks the main thread for 220 ms locally and 2 ms through a worker pool, which decides where the sort runs.
+- [11 virtualized list](../chapters/part-03/11-virtualized-list/): 50,000 rows mount only 23 nodes at mid-list, and the same windowing applied to columns turns 500,000 cells into a window of a few hundred.
+- [04 layout thrashing](../chapters/part-01/04-layout-thrashing/): interleaving reads and writes costs 500 forced layouts against 1 when batched, so measure cells in one pass before writing styles.
+- [15 undo and redo](../chapters/part-03/15-undo-redo/): coalesced typing gives an undo depth of 1 and 100 edits undo and redo to the same state, so cell edits become inverse commands.
+- [14 selection and focus](../chapters/part-03/14-selection-and-focus/): one tabIndex of 0 and an active index keep the grid a single tab stop while arrows move the active cell.
+- [05 long tasks and yield](../chapters/part-01/05-long-tasks-and-yield/): one 10,000 ms task becomes chunks with a longest span of 8 ms, so a sort can yield between chunks.
+- [27 web workers](../chapters/part-06/27-web-workers/): the same parse blocks the main thread for 220 ms locally and 2 ms through a worker pool, which decides where the sort runs.
 
 The design demo shows the window at mid-scroll with 28 nodes, batched layouts of 1 against 200 interleaved, and undo restoring an empty cell.
 

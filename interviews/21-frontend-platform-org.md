@@ -62,13 +62,13 @@ Governance
 
 ## Deep dives
 
-- [65 monorepo and build caching](../65-monorepo-and-build-caching/): one change rebuilt 8 of 60 packages with affected-only builds and an API-keyed cache averaged 2.8, with mean wall time 55 s against 308 s, so the first platform investment is the task graph and a remote cache, before any repository split.
-- [54 testing architecture](../54-testing-architecture/): a flaky suite turned 63.9% of clean runs red, retry once 2.0%, and quarantine plus retry 0.3% while still catching 92.2% of real bugs, so flaky tests are quarantined automatically with an owner and a deadline, never deleted silently.
-- [55 performance regression and budgets](../55-performance-regression-and-budgets/): a single run caught 67.1% of 5% regressions with 25.0% false alarms, the median of 15 runs 82.4% at 4.1%, so performance gates use repeated runs and robust statistics, or teams learn to ignore them.
-- [66 dependency graph health](../66-dependency-graph-health/): with no check 57 of 104 modules ended up in cycles after a year, with a layer rule plus a cycle check 0, so boundaries are rules in CI with a baseline that only shrinks.
-- [67 migration strategies](../67-migration-strategies/): busiest-first moved 76.9% of traffic by sprint 3, and a 5% canary cut the worst exposure to 0.1%, so the old framework is replaced route by route without a feature freeze.
-- [56 SLOs and error budgets](../56-slos-and-error-budgets/): a naive threshold raised 87 alerts in a healthy month and multi-window burn-rate alerts none, so each team gets SLOs on its routes and burn-rate alerts routed through the ownership file.
-- [68 component API design](../68-component-api-design/): 326 of 550 breaking prop changes removed nothing, so the design system's public API is a reviewed report and breaking changes ship only in planned majors with codemods.
+- [65 monorepo and build caching](../chapters/part-16/65-monorepo-and-build-caching/): one change rebuilt 8 of 60 packages with affected-only builds and an API-keyed cache averaged 2.8, with mean wall time 55 s against 308 s, so the first platform investment is the task graph and a remote cache, before any repository split.
+- [54 testing architecture](../chapters/part-14/54-testing-architecture/): a flaky suite turned 63.9% of clean runs red, retry once 2.0%, and quarantine plus retry 0.3% while still catching 92.2% of real bugs, so flaky tests are quarantined automatically with an owner and a deadline, never deleted silently.
+- [55 performance regression and budgets](../chapters/part-14/55-performance-regression-and-budgets/): a single run caught 67.1% of 5% regressions with 25.0% false alarms, the median of 15 runs 82.4% at 4.1%, so performance gates use repeated runs and robust statistics, or teams learn to ignore them.
+- [66 dependency graph health](../chapters/part-16/66-dependency-graph-health/): with no check 57 of 104 modules ended up in cycles after a year, with a layer rule plus a cycle check 0, so boundaries are rules in CI with a baseline that only shrinks.
+- [67 migration strategies](../chapters/part-16/67-migration-strategies/): busiest-first moved 76.9% of traffic by sprint 3, and a 5% canary cut the worst exposure to 0.1%, so the old framework is replaced route by route without a feature freeze.
+- [56 SLOs and error budgets](../chapters/part-14/56-slos-and-error-budgets/): a naive threshold raised 87 alerts in a healthy month and multi-window burn-rate alerts none, so each team gets SLOs on its routes and burn-rate alerts routed through the ownership file.
+- [68 component API design](../chapters/part-16/68-component-api-design/): 326 of 550 breaking prop changes removed nothing, so the design system's public API is a reviewed report and breaking changes ship only in planned majors with codemods.
 
 ## Accessibility and security
 

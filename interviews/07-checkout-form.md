@@ -53,12 +53,12 @@ FocusManager (moves focus to the step heading on change)
 
 ## Deep dives
 
-- [10 optimistic UI](../10-optimistic-ui/): an optimistic flow paints at 0 ms and a pessimistic one at 200 ms, and payment is the case where you wait: show a pending state and confirm only when the server does.
-- [15 undo and redo](../15-undo-redo/): coalesced typing gives an undo depth of 1 and 100 edits undo and redo to the same state, so address edits within a step can be undone without a server call.
-- [25 client routing](../25-client-routing/): 50 scroll restores and 1 blocked navigation show a dirty-form blocker, so leaving a half-filled step asks before discarding it.
-- [21 accessible patterns](../21-accessible-patterns/): a polite live region recorded 2 announcements in the scripted flow, so validation summaries are announced and focus moves to the first error.
-- [08 abort, races and stale results](../08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so a timed-out confirm cannot later overwrite a newer retry.
-- [23 tokens and storage](../23-tokens-and-storage/): an XSS payload reads the localStorage token but cannot read an HttpOnly cookie, so the session lives in a Secure, HttpOnly, SameSite cookie with a CSRF token on the confirm call.
+- [10 optimistic UI](../chapters/part-02/10-optimistic-ui/): an optimistic flow paints at 0 ms and a pessimistic one at 200 ms, and payment is the case where you wait: show a pending state and confirm only when the server does.
+- [15 undo and redo](../chapters/part-03/15-undo-redo/): coalesced typing gives an undo depth of 1 and 100 edits undo and redo to the same state, so address edits within a step can be undone without a server call.
+- [25 client routing](../chapters/part-06/25-client-routing/): 50 scroll restores and 1 blocked navigation show a dirty-form blocker, so leaving a half-filled step asks before discarding it.
+- [21 accessible patterns](../chapters/part-04/21-accessible-patterns/): a polite live region recorded 2 announcements in the scripted flow, so validation summaries are announced and focus moves to the first error.
+- [08 abort, races and stale results](../chapters/part-02/08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so a timed-out confirm cannot later overwrite a newer retry.
+- [23 tokens and storage](../chapters/part-05/23-tokens-and-storage/): an XSS payload reads the localStorage token but cannot read an HttpOnly cookie, so the session lives in a Secure, HttpOnly, SameSite cookie with a CSRF token on the confirm call.
 
 ## Accessibility and security
 

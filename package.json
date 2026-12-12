@@ -1,6 +1,6 @@
 {
   "name": "frontend-design-mastery",
-  "version": "2.8.0",
+  "version": "3.0.0",
   "private": true,
   "description": "Runnable frontend system design curriculum: TypeScript demos, challenges, and interview mocks for web performance, data fetching, virtualization, accessibility, and browser fundamentals.",
   "type": "module",
@@ -39,7 +39,7 @@
     "test:challenges-should-fail": "tsx scripts/expect-challenges-fail.ts",
     "check:readme": "tsx scripts/check-readme-output.ts",
     "typecheck": "tsc --noEmit",
-    "quiz": "tsx quiz.ts",
+    "quiz": "tsx scripts/quiz.ts",
     "ci": "npm run typecheck && npm run test && npm run check:readme && npm run check:flashcards && npm run check:imports && npm run check:contract && npm run check:determinism && npm run check:concepts && npm run test:challenges-should-fail",
     "flashcards": "tsx scripts/make-flashcards.ts",
     "check:flashcards": "tsx scripts/check-flashcards.ts",

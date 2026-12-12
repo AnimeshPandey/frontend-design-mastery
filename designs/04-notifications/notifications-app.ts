@@ -1,7 +1,7 @@
-import { debounce } from "../../01-debounce-throttle/debounce-throttle.js";
-import { LatestOnlyFetcher } from "../../08-abort-races-and-stale/abort-races-and-stale.js";
-import { OptimisticQueue } from "../../10-optimistic-ui/optimistic-ui.js";
-import { createLiveRegion } from "../../21-accessible-patterns/accessible-patterns.js";
+import { debounce } from "../../chapters/part-01/01-debounce-throttle/debounce-throttle.js";
+import { LatestOnlyFetcher } from "../../chapters/part-02/08-abort-races-and-stale/abort-races-and-stale.js";
+import { OptimisticQueue } from "../../chapters/part-02/10-optimistic-ui/optimistic-ui.js";
+import { createLiveRegion } from "../../chapters/part-04/21-accessible-patterns/accessible-patterns.js";
 import type { Clock } from "../../lib/clock.js";
 import { realClock } from "../../lib/clock.js";
 import { createFakeNetwork } from "../../lib/fake-network.js";

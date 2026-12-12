@@ -54,13 +54,13 @@ StreamClient (backoff + jitter, Last-Event-ID) -> EntityStore -> OptimisticQueue
 
 ## Deep dives
 
-- [28 realtime transport](../28-realtime-transport/): 20 drops cost 20 opens without backoff against 4 with it, and a replay delivered the 2 missed events, so presence and comment events use ids and a gap fill after every reconnect.
-- [10 optimistic UI](../10-optimistic-ui/): an optimistic comment paints at 0 ms and a pessimistic one at 200 ms, so a new comment appears immediately and rolls back to the exact snapshot if the server rejects it.
-- [15 undo and redo](../15-undo-redo/): coalesced typing gives an undo depth of 1 and 100 edits undo and redo to the same state, so undo covers only the user's own composer text, not other people's comments.
-- [22 XSS and safe HTML](../22-xss-safe-html/): the innerHTML path ran 1 sink execution against 0 for textContent, so rich text is stored as a restricted structure and rendered through text nodes.
-- [08 abort, races and stale results](../08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so a slow edit response cannot overwrite a newer one.
-- [23 tokens and storage](../23-tokens-and-storage/): an XSS payload reads a localStorage token but not an HttpOnly cookie, so the session is a cookie and the stream refreshes auth before it expires.
-- [09 normalized cache](../09-normalized-cache/): 1 updateEntity changes every view of an entity, so a resolved thread updates the pane, the margin marker and the count together.
+- [28 realtime transport](../chapters/part-06/28-realtime-transport/): 20 drops cost 20 opens without backoff against 4 with it, and a replay delivered the 2 missed events, so presence and comment events use ids and a gap fill after every reconnect.
+- [10 optimistic UI](../chapters/part-02/10-optimistic-ui/): an optimistic comment paints at 0 ms and a pessimistic one at 200 ms, so a new comment appears immediately and rolls back to the exact snapshot if the server rejects it.
+- [15 undo and redo](../chapters/part-03/15-undo-redo/): coalesced typing gives an undo depth of 1 and 100 edits undo and redo to the same state, so undo covers only the user's own composer text, not other people's comments.
+- [22 XSS and safe HTML](../chapters/part-05/22-xss-safe-html/): the innerHTML path ran 1 sink execution against 0 for textContent, so rich text is stored as a restricted structure and rendered through text nodes.
+- [08 abort, races and stale results](../chapters/part-02/08-abort-races-and-stale/): 1 request is aborted and 0 remain in flight, so a slow edit response cannot overwrite a newer one.
+- [23 tokens and storage](../chapters/part-05/23-tokens-and-storage/): an XSS payload reads a localStorage token but not an HttpOnly cookie, so the session is a cookie and the stream refreshes auth before it expires.
+- [09 normalized cache](../chapters/part-02/09-normalized-cache/): 1 updateEntity changes every view of an entity, so a resolved thread updates the pane, the margin marker and the count together.
 
 ## Accessibility and security
 

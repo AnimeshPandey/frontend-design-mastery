@@ -53,12 +53,12 @@ EntityStore (posts, actors) + OptimisticQueue
 
 ## Deep dives
 
-- [11 virtualized list](../11-virtualized-list/): a naive list mounts 50,000 nodes while the virtualized one mounts 23 at mid-list, which is why the feed windows its rows.
-- [12 infinite scroll](../12-infinite-scroll/): rapid sentinel fires produce 3 fetches and 6 items with no duplicate page keys, because a loading lock refuses overlapping loads.
-- [09 normalized cache](../09-normalized-cache/): 1 updateEntity changes the actor name in 3 lists at once, so a renamed account updates every row that shows it.
-- [10 optimistic UI](../10-optimistic-ui/): the optimistic like paints at 0 ms against 200 ms for a pessimistic flow, and a failure restores the exact snapshot.
-- [18 images and CLS](../18-images-and-cls/): an unsized image scores a CLS of 1.0000 while a reserved box scores 0.0000, so every post image declares width and height.
-- [28 realtime transport](../28-realtime-transport/): an optional new-post toast over SSE replays from the last event id, and 20 drops cost 4 opens with backoff against 20 without.
+- [11 virtualized list](../chapters/part-03/11-virtualized-list/): a naive list mounts 50,000 nodes while the virtualized one mounts 23 at mid-list, which is why the feed windows its rows.
+- [12 infinite scroll](../chapters/part-03/12-infinite-scroll/): rapid sentinel fires produce 3 fetches and 6 items with no duplicate page keys, because a loading lock refuses overlapping loads.
+- [09 normalized cache](../chapters/part-02/09-normalized-cache/): 1 updateEntity changes the actor name in 3 lists at once, so a renamed account updates every row that shows it.
+- [10 optimistic UI](../chapters/part-02/10-optimistic-ui/): the optimistic like paints at 0 ms against 200 ms for a pessimistic flow, and a failure restores the exact snapshot.
+- [18 images and CLS](../chapters/part-04/18-images-and-cls/): an unsized image scores a CLS of 1.0000 while a reserved box scores 0.0000, so every post image declares width and height.
+- [28 realtime transport](../chapters/part-06/28-realtime-transport/): an optional new-post toast over SSE replays from the last event id, and 20 drops cost 4 opens with backoff against 20 without.
 
 The design demo caps virtualized nodes at 18 for a 10,000-post feed, loads pages with unique keys and rolls back a failed like.
 
@@ -68,7 +68,7 @@ Virtualization removes offscreen posts from find-in-page and from screen reader 
 
 ## Wrap
 
-Serve an app shell for fast first paint, load the first page with the HTML to avoid a request waterfall, pause video outside the viewport, and watch memory over long sessions: [19 memory leaks](../19-memory-leaks/) shows 100 retained listeners without cleanup against 2 with it. Track LCP, CLS, INP while scrolling and the like rollback rate.
+Serve an app shell for fast first paint, load the first page with the HTML to avoid a request waterfall, pause video outside the viewport, and watch memory over long sessions: [19 memory leaks](../chapters/part-04/19-memory-leaks/) shows 100 retained listeners without cleanup against 2 with it. Track LCP, CLS, INP while scrolling and the like rollback rate.
 
 ## Level expectations
 

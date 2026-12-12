@@ -54,12 +54,12 @@ SearchPage (reads filters from the URL)
 
 ## Deep dives
 
-- [48 URL state and deep linking](../48-url-state-and-deep-linking/): filters kept in memory reproduce 0 of 100 shared links and URL state reproduces 100 of 100; pushing on every keystroke makes 40 history entries for a 40-character query against 1 with replace, so text and sliders replace while committed facet changes push.
-- [46 query cache and invalidation](../46-query-cache-and-invalidation/): 8 simultaneous mounts of one query cost 1 request with in-flight dedup, so the result grid and the result count share one request keyed by the canonical filter string, and Back to a previous filter set is served from cache.
-- [13 typeahead](../13-typeahead/): 6 keystrokes cost 1 request with a debounce and Backspace hits the cache, so the search box debounces, aborts and never paints a stale suggestion list.
-- [18 images and CLS](../18-images-and-cls/): an unsized image scores a CLS of 1.0000 and a reserved box 0.0000, so every card reserves its thumbnail box and filtering never shifts the grid.
-- [12 infinite scroll](../12-infinite-scroll/): a rapid sentinel fires 3 fetches for pages p0 to p2 with no duplicate page keys, so mobile scroll uses one in-flight load per cursor and stops at the terminal cursor.
-- [42 state taxonomy and ownership](../42-state-taxonomy-and-ownership/): copies of state made 4 desyncs over 40 actions while one owner made 0, so the facet panel, chips and results all read the URL instead of keeping their own copies.
+- [48 URL state and deep linking](../chapters/part-13/48-url-state-and-deep-linking/): filters kept in memory reproduce 0 of 100 shared links and URL state reproduces 100 of 100; pushing on every keystroke makes 40 history entries for a 40-character query against 1 with replace, so text and sliders replace while committed facet changes push.
+- [46 query cache and invalidation](../chapters/part-13/46-query-cache-and-invalidation/): 8 simultaneous mounts of one query cost 1 request with in-flight dedup, so the result grid and the result count share one request keyed by the canonical filter string, and Back to a previous filter set is served from cache.
+- [13 typeahead](../chapters/part-03/13-typeahead/): 6 keystrokes cost 1 request with a debounce and Backspace hits the cache, so the search box debounces, aborts and never paints a stale suggestion list.
+- [18 images and CLS](../chapters/part-04/18-images-and-cls/): an unsized image scores a CLS of 1.0000 and a reserved box 0.0000, so every card reserves its thumbnail box and filtering never shifts the grid.
+- [12 infinite scroll](../chapters/part-03/12-infinite-scroll/): a rapid sentinel fires 3 fetches for pages p0 to p2 with no duplicate page keys, so mobile scroll uses one in-flight load per cursor and stops at the terminal cursor.
+- [42 state taxonomy and ownership](../chapters/part-13/42-state-taxonomy-and-ownership/): copies of state made 4 desyncs over 40 actions while one owner made 0, so the facet panel, chips and results all read the URL instead of keeping their own copies.
 
 ## Accessibility and security
 

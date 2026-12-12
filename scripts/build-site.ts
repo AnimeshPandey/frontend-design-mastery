@@ -2,6 +2,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { dirname, join, posix, relative, resolve } from "node:path";
 import { marked, type Tokens } from "marked";
 import { QUESTIONS } from "../quiz/questions.js";
+import { listChapters } from "./paths.js";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, "_site");
@@ -15,7 +16,8 @@ function markdownFiles(dir: string): string[] {
   });
 }
 
-const pageOf = (md: string) => md.replace(/(^|\/)README\.md$/, "$1index.md").replace(/\.md$/, ".html");
+const siteOf = (p: string) => p.replace(/^chapters\/part-\d{2}\/(?=\d{2,3}-)/, "").replace(/^chapters\/(?=part-\d{2}\/)/, "").replace(/^docs\//, "");
+const pageOf = (md: string) => siteOf(md).replace(/(^|\/)README\.md$/, "$1index.md").replace(/\.md$/, ".html");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function rewrite(href: string, from: string): string {
@@ -25,8 +27,9 @@ function rewrite(href: string, from: string): string {
   const suffix = hash ? `#${hash}` : "";
   let mapped: string;
   if (target.endsWith(".md")) mapped = pageOf(target);
-  else if (existsSync(join(ROOT, target, "README.md"))) mapped = `${target.replace(/\/$/, "")}/index.html`;
+  else if (existsSync(join(ROOT, target, "README.md"))) mapped = pageOf(`${target.replace(/\/$/, "")}/README.md`);
   else if (target.startsWith("assets/")) mapped = target;
+  else if (target.endsWith("/diagram.svg")) mapped = `assets/${posix.basename(posix.dirname(target))}.svg`;
   else return REPO + target + suffix;
   return (posix.relative(posix.dirname(pageOf(from)), mapped) || posix.basename(mapped)) + suffix;
 }
@@ -57,6 +60,7 @@ function page(title: string, at: string, body: string): string {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
+for (const c of listChapters()) cpSync(join(c.dir, "diagram.svg"), join(OUT, "assets", `${c.name}.svg`));
 
 const files = markdownFiles(ROOT);
 for (const md of files) {
@@ -74,7 +78,7 @@ for (const md of files) {
 }
 
 const levels = Object.fromEntries(
-  readdirSync(ROOT).filter((d) => /^\d{2,3}-/.test(d)).map((d) => [d.split("-")[0]!, /^> Level: (L[3-6])/m.exec(readFileSync(join(ROOT, d, "README.md"), "utf8"))?.[1] ?? "L3"]),
+  listChapters().map((c) => [c.num, /^> Level: (L[3-6])/m.exec(readFileSync(join(c.dir, "README.md"), "utf8"))?.[1] ?? "L3"]),
 );
 const quiz = QUESTIONS.map(([ch, prompt, options, answer, why]) => ({ ch, level: levels[ch], prompt, options, answer, why }));
 const cards = readFileSync(join(ROOT, "flashcards/frontend-design-mastery.tsv"), "utf8").trim().split(/\r?\n/).slice(1).map((l) => {

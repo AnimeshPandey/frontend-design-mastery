@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { listChapters } from "./paths.js";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const HEADINGS = [
@@ -92,10 +93,8 @@ function resultNumbers(dir: string): Set<string> {
   return new Set(result.match(/\d[\d,.]*/g)?.map((n) => n.replace(/[.,]+$/, "")) ?? []);
 }
 
-const chapters = readdirSync(ROOT, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && /^\d{2,3}-[a-z0-9-]+$/.test(d.name))
-  .map((d) => d.name)
-  .sort();
+const listed = listChapters();
+const chapters = listed.map((c) => c.rel);
 
 for (const dir of chapters) {
   const md = readFileSync(join(ROOT, dir, "README.md"), "utf8");
@@ -124,8 +123,12 @@ for (const dir of chapters) {
   );
   if (links.size < 3) fail("production links", dir, `${links.size} distinct https links (need ≥3)`);
   const challenges = numbered(sec.get("Challenges") ?? "");
-  if (!md.includes(`](../assets/${dir}.svg)`) || !existsSync(join(ROOT, "assets", `${dir}.svg`))) {
-    fail("diagram", dir, `How it works must embed ../assets/${dir}.svg`);
+  if (!md.includes("](diagram.svg)") || !existsSync(join(ROOT, dir, "diagram.svg"))) {
+    fail("diagram", dir, "How it works must embed diagram.svg from the chapter folder");
+  }
+  const levelPart = Number(LEVEL_LINE.exec(md)?.[1]);
+  if (levelPart && `part-${String(levelPart).padStart(2, "0")}` !== dir.split("/")[1]) {
+    fail("part folder", dir, `Level line says Part ${levelPart} but the folder is ${dir.split("/")[1]}`);
   }
   if (md.split(/\s+/).length < 750) fail("depth", dir, "README under 750 words");
   const unit = readdirSync(join(ROOT, dir)).find((f) => f.endsWith(".test.ts") && f !== "challenges.test.ts");
@@ -147,7 +150,7 @@ for (const dir of chapters) {
       fail("scaffold markers", dir, `${f} still has TODO(scaffold) markers`);
     }
   }
-  for (const img of md.matchAll(/!\[[^\]]*\]\((\.\.\/assets\/[^)]+)\)/g)) {
+  for (const img of md.matchAll(/!\[[^\]]*\]\(((?![a-z]+:)[^)\s]+)\)/g)) {
     if (!existsSync(join(ROOT, dir, img[1]!))) fail("diagram", dir, `${img[1]} does not exist`);
   }
   for (const s of BOILERPLATE) {
@@ -188,7 +191,7 @@ for (const [ch, prompt, options, answer] of QUESTIONS) {
   });
 }
 for (const dir of chapters) {
-  const ch = dir.split("-")[0]!;
+  const ch = dir.split("/").pop()!.split("-")[0]!;
   const n = perChapter.get(ch) ?? 0;
   if (n !== 4) fail("quiz", ch, `${n} questions (need 4)`);
 }
@@ -218,7 +221,7 @@ for (const file of mocks) {
   if (endpoints < 2) fail("mocks", file, `${endpoints} endpoints in code format (need ≥2)`);
   let good = 0;
   for (const item of (sec.get("Deep dives") ?? "").split(/\n(?=[-*] )/)) {
-    const ref = item.match(/\.\.\/(\d{2,3}-[a-z0-9-]+)\//)?.[1];
+    const ref = item.match(/\.\.\/(chapters\/part-\d{2}\/\d{2,3}-[a-z0-9-]+)\//)?.[1];
     if (!ref || !existsSync(join(ROOT, ref, "README.md"))) continue;
     const nums = resultNumbers(ref);
     const hit = [...nums].some((n) => new RegExp(`(^|[^\\d])${n.replace(/\./g, "\\.")}($|[^\\d])`).test(item));

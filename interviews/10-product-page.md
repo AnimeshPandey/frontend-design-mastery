@@ -52,12 +52,12 @@ ProductPage (server-rendered, streamed)
 
 ## Deep dives
 
-- [26 SSR and hydration](../26-ssr-hydration/): a drifting clock gives 1 mismatch, stable inputs give 0 and ten random renders give 10, so randomised recommendations must not be rendered into server HTML.
-- [18 images and CLS](../18-images-and-cls/): an unsized image scores a CLS of 1.0000 and a reserved box scores 0.0000, so the gallery and the reviews insertion reserve their space.
-- [17 code splitting](../17-code-splitting/): the initial download is 60 B with lazy routes excluded, a cold load waits 8 ms and a preloaded one waits 0 ms, so reviews are a lazy chunk preloaded when the section nears the viewport.
-- [06 HTTP cache headers](../06-http-cache-headers/): at t=30 s a max-age=60 response is a HIT with no network and at t=90 s it revalidates, so the HTML gets a short shared cache while personalised data is fetched separately.
-- [07 request waterfalls](../07-request-waterfalls/): sequential steps cost 600 ms against 200 ms in parallel, so product, reviews summary and inventory are requested together, not one after another.
-- [20 web vitals](../20-web-vitals/): the demo's LCP is hero-img at 900 ms and a long task lifts INP from 40 ms to 260 ms, so field data per template decides whether the page is healthy.
+- [26 SSR and hydration](../chapters/part-06/26-ssr-hydration/): a drifting clock gives 1 mismatch, stable inputs give 0 and ten random renders give 10, so randomised recommendations must not be rendered into server HTML.
+- [18 images and CLS](../chapters/part-04/18-images-and-cls/): an unsized image scores a CLS of 1.0000 and a reserved box scores 0.0000, so the gallery and the reviews insertion reserve their space.
+- [17 code splitting](../chapters/part-04/17-code-splitting/): the initial download is 60 B with lazy routes excluded, a cold load waits 8 ms and a preloaded one waits 0 ms, so reviews are a lazy chunk preloaded when the section nears the viewport.
+- [06 HTTP cache headers](../chapters/part-02/06-http-cache-headers/): at t=30 s a max-age=60 response is a HIT with no network and at t=90 s it revalidates, so the HTML gets a short shared cache while personalised data is fetched separately.
+- [07 request waterfalls](../chapters/part-02/07-request-waterfalls/): sequential steps cost 600 ms against 200 ms in parallel, so product, reviews summary and inventory are requested together, not one after another.
+- [20 web vitals](../chapters/part-04/20-web-vitals/): the demo's LCP is hero-img at 900 ms and a long task lifts INP from 40 ms to 260 ms, so field data per template decides whether the page is healthy.
 
 ## Accessibility and security
 

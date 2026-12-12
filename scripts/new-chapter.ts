@@ -18,7 +18,8 @@ if (!nn || !/^\d{2,3}$/.test(nn) || !slug || !/^[a-z0-9-]+$/.test(slug) || !valu
 }
 
 const ROOT = resolve(import.meta.dirname, "..");
-const dir = `${nn}-${slug}`;
+const name = `${nn}-${slug}`;
+const dir = `chapters/part-${String(values.part).padStart(2, "0")}/${name}`;
 const abs = join(ROOT, dir);
 if (existsSync(abs)) {
   console.error(`${dir} already exists`);
@@ -44,7 +45,7 @@ ${todo("the problem, with a concrete failure and numbers from the demo")}
 
 ## How it works
 
-![Diagram](../assets/${dir}.svg)
+![Diagram](diagram.svg)
 
 ${todo("the mechanism, naming the exported functions and quoting RESULT numbers")}
 
@@ -110,7 +111,7 @@ describe("${slug}", () => {
 });
 `;
 
-const demo = `import { result, section } from "../lib/demo-format.js";
+const demo = `import { result, section } from "../../../lib/demo-format.js";
 import { ${factory} } from "./${slug}.js";
 
 section("MODEL: ${title}");
@@ -170,5 +171,5 @@ writeFileSync(join(abs, `${slug}.ts`), code);
 writeFileSync(join(abs, `${slug}.test.ts`), test);
 writeFileSync(join(abs, "demo.ts"), demo);
 writeFileSync(join(abs, "challenges.test.ts"), challenges);
-writeFileSync(join(ROOT, "assets", `${dir}.svg`), svg);
-console.log(`Created ${dir}/ and assets/${dir}.svg. Replace every TODO(scaffold) marker; check:contract fails until then.`);
+writeFileSync(join(abs, "diagram.svg"), svg);
+console.log(`Created ${dir}/ with diagram.svg. Replace every TODO(scaffold) marker; check:contract fails until then.`);

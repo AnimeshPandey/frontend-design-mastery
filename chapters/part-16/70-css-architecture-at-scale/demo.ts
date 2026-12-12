@@ -1,0 +1,38 @@
+import { result, section, table } from "../../../lib/demo-format.js";
+import { mulberry32 } from "../../../lib/rng.js";
+import { createStyler, makeOverrides, overrideOutcome, type StyleMode } from "./css-architecture-at-scale.js";
+
+const OVERRIDES = 200;
+const overrides = makeOverrides(mulberry32(70), OVERRIDES);
+const plain = overrideOutcome(overrides, false);
+const layered = overrideOutcome(overrides, true);
+
+section(`MODEL: ${OVERRIDES} app overrides of a third-party component library's rules, and a 500-row table whose bar widths change on every render`);
+section("[1/2] Overriding library styles, app selectors written naturally (1–2 classes)");
+table(["stylesheet structure", "win as written", "need !important or a specificity hack", "win only if app CSS loads last"], [
+  ["unlayered library + app CSS", plain.wins, plain.needImportant, plain.orderDependent],
+  ["@layer reset, library, components, app", layered.wins, layered.needImportant, layered.orderDependent],
+]);
+
+const ROWS = 500;
+const RENDERS = 10;
+const modes: StyleMode[] = ["runtime CSS-in-JS", "extracted CSS + custom property"];
+const rng = mulberry32(7_000);
+const frames = Array.from({ length: RENDERS }, () => Array.from({ length: ROWS }, () => rng.int(0, 2_000)));
+const runs = modes.map((mode) => {
+  const styler = createStyler(mode);
+  return { mode, per: frames.map((f) => styler.render(f)) };
+});
+const shown = [0, 1, 4, 9];
+section(`[2/2] ${ROWS} rows, bar width 0–2,000 px from fresh data on each of ${RENDERS} renders`);
+table(
+  ["render", ...runs.flatMap((r) => [`${r.mode}: rules inserted`, "rules held"]), "custom-property writes"],
+  shown.map((i) => [i + 1, ...runs.flatMap((r) => [r.per[i]!.inserted, r.per[i]!.held]), runs[1]!.per[i]!.styleWrites]),
+);
+
+const [rt, ex] = runs;
+const totalInserted = rt!.per.reduce((s, p) => s + p.inserted, 0);
+result([
+  `${plain.needImportant} of ${OVERRIDES} natural overrides lose to the library without layers and ${plain.orderDependent} more win only if the app's CSS loads last; with @layer, ${layered.needImportant} and ${layered.orderDependent}.`,
+  `runtime CSS-in-JS inserts ${rt!.per[0]!.inserted} rules on the first render and ${totalInserted} over ${RENDERS}, holding ${rt!.per.at(-1)!.held}; extracted CSS inserts ${ex!.per.reduce((s, p) => s + p.inserted, 0)} and writes ${ROWS} custom properties a render.`,
+]);

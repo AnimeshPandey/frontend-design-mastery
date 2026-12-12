@@ -1,0 +1,14 @@
+# Part 25: Frontend cybersecurity
+
+Chapters 128 to 135. Each folder has the chapter README, the model, a deterministic `demo.ts`, its tests and `challenges.test.ts`. The full list of parts is in the [main README](../../README.md).
+
+| # | Chapter | What the demo proves |
+|---|---------|----------------------|
+| 128 | [128 · XS-Leaks and Side Channels](128-xs-leaks-and-side-channels/) | with no checks attacker pages learn 899.7 answers per 1,000 probes, with frame-ancestors and COOP 64.9; a 404-for-no-results search loses 1,956 of 2,000 codes; enforcing Fetch Metadata by route inventory breaks 2 endpoint-days instead of 184. |
+| 129 | [129 · DOM XSS, Gadgets and Sanitizers](129-dom-xss-gadgets-and-sanitizers/) | a regex allowlist lets 5,869 of 10,000 malicious comments run, DOMPurify with prefixed ids and no data- attributes 30; Trusted Types with named policies leave 0 exploitable sinks; freezing Object.prototype stops all pollution gadgets. |
+| 130 | [130 · Clickjacking and UI Redressing](130-clickjacking-and-ui-redressing/) | frame-ancestors leaves 1,522 of 10,000 consent attacks, all double-click swaps, and a gesture check 0; disabling buttons until the mouse moves locks out 363 assistive technology users a day, asking for a second click none. |
+| 131 | [131 · Session Theft and Device-Bound Sessions](131-session-theft-and-device-bound-sessions/) | tokens in storage give an XSS attacker 720.0 hours per victim, a BFF 0.5; infostealers keep 445.1 until sessions are short (5.9) or device-bound (180.0 at 60% support); rotating refresh tokens kept only in memory leave 2,791 working over a day. |
+| 132 | [132 · Hosting Untrusted Content](132-hosting-untrusted-content/) | uploads served from the app origin run 10,000 of 10,000 as the app; a subdomain allows 4,890 same-site forgeries, a shared sandbox origin 3,243 file reads, one origin per file none; re-encoding strips 24,495 photo locations. |
+| 133 | [133 · Account Takeover and Abuse Defense](133-account-takeover-and-abuse-defense/) | lockout and IP limits leave all 10,034 stuffing takeovers; breach-list checks leave 1,981 and a new-device step-up 71; uneven hashing still identifies 19,218 customers by timing; a puzzle for everyone blocks 1,814 people. |
+| 134 | [134 · Package Publishing and Build Provenance](134-package-publishing-and-build-provenance/) | long-lived tokens let a worm reach 4,595 maintainers in a week, trusted publishing 23, a reviewed release environment none beyond the seeds; blocking install scripts takes malicious CI runs from 496 to 0. |
+| 135 | [135 · Browser Incident Response](135-browser-incident-response/) | waiting leaves 43,220 clients on a bad build a day later, a skip-waiting service worker 1,154; revoking by build id and token window stops every stolen session with 150,000 signed out instead of 400,000; CSP reports find 30 of 40 incidents within an hour. |
