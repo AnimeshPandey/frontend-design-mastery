@@ -2,6 +2,7 @@
  * BundleGraph: model route-level code splitting, lazy edges, and preload overlap.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type ModuleNode = {
   id: string;
   bytes: number;
@@ -89,5 +90,70 @@ export function createBundleGraph(opts: BundleGraphOptions): BundleGraph {
 
       return { waitMs, downloadedBytes, fromCacheBytes };
     },
+  };
+}
+
+export const ROUTE_KB = [60, 80, 120, 40, 100, 160, 50, 90, 70, 110];
+export const KB_PER_MS = 0.2;
+export const RTT_MS = 150;
+const fetchMs = (r: number) => RTT_MS + ROUTE_KB[r]! / KB_PER_MS;
+
+export type Visit = { route: number; dwellMs: number; leadMs: number; strayHover: number | null };
+
+// Half of all navigations go to the next route in order, the pattern analytics would reveal.
+export function sessions(rng: Rng, count: number, navs: number): Visit[][] {
+  const exp = (mean: number) => -Math.log(1 - rng.next()) * mean;
+  return Array.from({ length: count }, () => {
+    let at = 0;
+    return Array.from({ length: navs }, () => {
+      at = rng.next() < 0.5 ? (at + 1) % 10 : (at + 1 + Math.floor(rng.next() * 9)) % 10;
+      const strayHover = rng.next() < 0.3 ? Math.floor(rng.next() * 10) : null;
+      return { route: at, dwellMs: 2000 + exp(15_000), leadMs: 80 + exp(250), strayHover };
+    });
+  });
+}
+
+export const PREFETCHES = [
+  { how: "no prefetch", kind: "none" },
+  { how: "prefetch every route once the first page is idle", kind: "all" },
+  { how: "prefetch a route on hover or touchstart", kind: "hover" },
+  { how: "prefetch the most likely next route", kind: "likely" },
+] as const;
+export type Prefetch = (typeof PREFETCHES)[number];
+
+export function prefetchRun(ss: Visit[][], p: Prefetch) {
+  const waits: number[] = [];
+  let wasteKb = 0;
+  for (const s of ss) {
+    const ready = new Map<number, number>([[0, 0]]);
+    const used = new Set([0]);
+    if (p.kind === "all") {
+      let t = RTT_MS;
+      for (let r = 1; r < 10; r++) ready.set(r, (t += ROUTE_KB[r]! / KB_PER_MS));
+    }
+    let now = 0;
+    let cur = 0;
+    for (const v of s) {
+      const next = (cur + 1) % 10;
+      if (p.kind === "likely" && !ready.has(next)) ready.set(next, now + fetchMs(next));
+      now += v.dwellMs;
+      if (p.kind === "hover") {
+        for (const r of [v.strayHover, v.route]) if (r !== null && !ready.has(r)) ready.set(r, now - v.leadMs + fetchMs(r));
+      }
+      if (!ready.has(v.route)) ready.set(v.route, now + fetchMs(v.route));
+      const wait = Math.max(0, ready.get(v.route)! - now);
+      waits.push(wait);
+      now += wait;
+      used.add(v.route);
+      cur = v.route;
+    }
+    for (const r of ready.keys()) if (!used.has(r)) wasteKb += ROUTE_KB[r]!;
+  }
+  waits.sort((a, b) => a - b);
+  const mean = waits.reduce((a, b) => a + b, 0) / waits.length;
+  return {
+    meanMs: Math.round(mean),
+    p95Ms: Math.round(waits[Math.min(waits.length - 1, Math.floor(waits.length * 0.95))]!),
+    wasteKb: Math.round(wasteKb / ss.length),
   };
 }

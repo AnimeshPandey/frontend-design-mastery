@@ -1,5 +1,6 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { createBundleGraph } from "./code-splitting.js";
+import { mulberry32 } from "../lib/rng.js";
+import { PREFETCHES, createBundleGraph, prefetchRun, sessions } from "./code-splitting.js";
 
 const SPEED = 10; // bytes / ms
 
@@ -76,9 +77,15 @@ table(
     ["preload 50 ms earlier", withPreload.waitMs, withPreload.downloadedBytes],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  Preload overlaps chunk download with idle time; wait ≈ remaining bytes / bandwidth.");
+section("[3/3] 400 sessions of 6 navigations across 10 route chunks on slow 4G");
+const ss = sessions(mulberry32(17), 400, 6);
+const pf = PREFETCHES.map((p) => ({ how: p.how, ...prefetchRun(ss, p) }));
+table(
+  ["prefetching", "mean wait ms", "p95 wait ms", "KB fetched and never used, per session"],
+  pf.map((r) => [r.how, String(r.meanMs), String(r.p95Ms), String(r.wasteKb)]),
+);
 result([
   `initial ${initial} B (no lazy); cold wait ${noPreload.waitMs} ms; preload wait ${withPreload.waitMs} ms.`,
   "Lazy routes stay out of the entry set; preload shrinks navigation wait.",
+  `6 navigations per session: no prefetch waited ${pf[0]!.meanMs} ms on average (p95 ${pf[0]!.p95Ms}); prefetching everything ${pf[1]!.meanMs} ms but wasted ${pf[1]!.wasteKb} KB; on hover ${pf[2]!.meanMs} ms and ${pf[2]!.wasteKb} KB; the likely next route ${pf[3]!.meanMs} ms and ${pf[3]!.wasteKb} KB.`,
 ]);
