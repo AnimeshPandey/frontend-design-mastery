@@ -100,3 +100,50 @@ export function install(bs: Bad[], s: Install, securityFixes: number) {
   }
   return { ciRuns, shipped, fixDelayDays: (securityFixes * s.minAgeH) / 24 };
 }
+
+type Semver = [number, number, number];
+const parse = (s: string): Semver | null => {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(s);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+};
+const cmp = (a: Semver, b: Semver) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+
+function satisfies(v: Semver, range: string) {
+  if (!range.startsWith("^")) {
+    const exact = parse(range);
+    return exact !== null && cmp(v, exact) === 0;
+  }
+  const lo = parse(range.slice(1));
+  if (!lo || cmp(v, lo) < 0) return false;
+  if (lo[0] > 0) return v[0] === lo[0];
+  if (lo[1] > 0) return v[0] === 0 && v[1] === lo[1];
+  return v[0] === 0 && v[1] === 0 && v[2] === lo[2];
+}
+
+export function pickVersion(
+  versions: { version: string; publishedAt: number }[],
+  range: string,
+  opts: { now: number; minimumReleaseAgeMinutes: number; exempt: boolean },
+): string | null {
+  let best: { v: Semver; s: string } | null = null;
+  for (const { version, publishedAt } of versions) {
+    const v = parse(version);
+    if (!v || !satisfies(v, range)) continue;
+    if (!opts.exempt && opts.now - publishedAt < opts.minimumReleaseAgeMinutes * 60_000) continue;
+    if (!best || cmp(v, best.v) > 0) best = { v, s: version };
+  }
+  return best?.s ?? null;
+}
+
+const RANK: Record<string, number> = { none: 0, provenance: 1, "trusted-publisher": 2 };
+
+export function trustDowngrades(history: { version: string; publishedAt: number; evidence: string }[]) {
+  let strongest = -1;
+  const refused: string[] = [];
+  for (const h of [...history].sort((a, b) => a.publishedAt - b.publishedAt)) {
+    const rank = RANK[h.evidence] ?? 0;
+    if (rank < strongest) refused.push(h.version);
+    strongest = Math.max(strongest, rank);
+  }
+  return refused;
+}
