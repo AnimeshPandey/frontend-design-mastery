@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
-import { createTypeahead } from "./typeahead.js";
+import { CACHES, createTypeahead, typeaheadCost } from "./typeahead.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("createTypeahead", () => {
@@ -168,5 +168,18 @@ describe("property: the screen always shows the last query typed", () => {
       expect(painted.at(-1)).toBe(last);
       ta.dispose();
     }
+  });
+});
+
+describe("typeaheadCost", () => {
+  it("answers retypes from an exact cache and longer queries from a complete shorter result", () => {
+    const names = ["aaa", "aab", "abc"];
+    const users = [[["ab", "aa", "aa", "aab"]]];
+    expect(CACHES.map((c) => typeaheadCost(names, users, c))).toEqual([
+      { queries: 4, requests: 4, kb: 1.8, localPct: 0 },
+      { queries: 4, requests: 3, kb: 1.3, localPct: 25 },
+      { queries: 4, requests: 2, kb: 0.9, localPct: 50 },
+      { queries: 4, requests: 1, kb: 40, localPct: 75 },
+    ]);
   });
 });
