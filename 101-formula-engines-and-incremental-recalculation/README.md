@@ -119,7 +119,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 27 (web workers): moving the engine off the main thread
-- Chapter 43 (reactivity models): glitches, push and pull
-- Chapter 38 (canvas virtual grid): drawing 100,000 cells
-- Chapter 98 (metadata-driven applications): the same dependency graph for form rules
+- [Chapter 27](../27-web-workers/) (web workers): moving the engine off the main thread
+- [Chapter 43](../43-reactivity-models/) (reactivity models): glitches, push and pull
+- [Chapter 38](../38-canvas-virtual-grid/) (canvas virtual grid): drawing 100,000 cells
+- [Chapter 98](../98-metadata-driven-applications/) (metadata-driven applications): the same dependency graph for form rules

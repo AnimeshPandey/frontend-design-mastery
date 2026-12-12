@@ -98,7 +98,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting): the route chunks a prefetch loads
-- Chapter 25 (client routing): navigation inside a single-page app
-- Chapter 20 (web vitals): how navigation speed shows up in LCP
-- Chapter 79 (server components and islands): streaming the page a prefetch or prerender fetches
+- [Chapter 17](../17-code-splitting/) (code splitting): the route chunks a prefetch loads
+- [Chapter 25](../25-client-routing/) (client routing): navigation inside a single-page app
+- [Chapter 20](../20-web-vitals/) (web vitals): how navigation speed shows up in LCP
+- [Chapter 79](../79-rsc-and-islands/) (server components and islands): streaming the page a prefetch or prerender fetches

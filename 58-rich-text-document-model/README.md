@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo): inverted steps as the undo history
-- Chapter 22 (XSS-safe HTML): sanitizing pasted HTML before it is coerced
-- Chapter 57 (CRDT and OT basics): the sequence underneath a collaborative document
-- Chapter 59 (scene graph and canvas editor): a document model for shapes instead of text
+- [Chapter 15](../15-undo-redo/) (undo and redo): inverted steps as the undo history
+- [Chapter 22](../22-xss-safe-html/) (XSS-safe HTML): sanitizing pasted HTML before it is coerced
+- [Chapter 57](../57-crdt-and-ot-basics/) (CRDT and OT basics): the sequence underneath a collaborative document
+- [Chapter 59](../59-scene-graph-and-canvas-editor/) (scene graph and canvas editor): a document model for shapes instead of text
 - [ProseMirror guide: document transformations](https://prosemirror.net/docs/guide/): the full step and mapping design

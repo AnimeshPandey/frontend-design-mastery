@@ -101,8 +101,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 29 (React reconciliation model): what a top-down render actually compares
-- Chapter 31 (React concurrent model): splitting top-down work so it can be interrupted
-- Chapter 09 (normalized cache): one entity in one place, so a change has one source to notify
-- Chapter 02 (event loop): where an effect flush runs relative to rendering
+- [Chapter 29](../29-react-reconciliation-model/) (React reconciliation model): what a top-down render actually compares
+- [Chapter 31](../31-react-concurrent-model/) (React concurrent model): splitting top-down work so it can be interrupted
+- [Chapter 09](../09-normalized-cache/) (normalized cache): one entity in one place, so a change has one source to notify
+- [Chapter 02](../02-event-loop/) (event loop): where an effect flush runs relative to rendering
 - Ryan Carniato, [A hands-on introduction to fine-grained reactivity](https://dev.to/ryansolid/a-hands-on-introduction-to-fine-grained-reactivity-3ndf): building signals from scratch

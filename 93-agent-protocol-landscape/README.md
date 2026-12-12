@@ -114,7 +114,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation): origins, `sandbox` and message channels
-- Chapter 71 (plugin and extension architecture): capability negotiation and versioned host APIs
-- Chapter 88 (AG-UI event protocol): the agent-to-app edge in detail
-- Chapter 90 (generative UI): catalog rendering versus sandboxed HTML
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): origins, `sandbox` and message channels
+- [Chapter 71](../71-plugin-and-extension-architecture/) (plugin and extension architecture): capability negotiation and versioned host APIs
+- [Chapter 88](../88-ag-ui-event-protocol/) (AG-UI event protocol): the agent-to-app edge in detail
+- [Chapter 90](../90-generative-ui/) (generative UI): catalog rendering versus sandboxed HTML

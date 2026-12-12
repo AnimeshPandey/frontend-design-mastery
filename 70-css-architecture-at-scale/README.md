@@ -95,8 +95,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 04 (layout thrashing): what a style recalculation costs once it is triggered
-- Chapter 40 (design tokens and performance): custom properties as the bridge between data and CSS
-- Chapter 41 (theming runtime cost): the same runtime-versus-static trade-off for themes
-- Chapter 69 (web components and shadow DOM): encapsulation as the other answer to leaking styles
+- [Chapter 04](../04-layout-thrashing/) (layout thrashing): what a style recalculation costs once it is triggered
+- [Chapter 40](../40-design-tokens-perf/) (design tokens and performance): custom properties as the bridge between data and CSS
+- [Chapter 41](../41-theming-runtime-cost/) (theming runtime cost): the same runtime-versus-static trade-off for themes
+- [Chapter 69](../69-web-components-and-shadow-dom/) (web components and shadow DOM): encapsulation as the other answer to leaking styles
 - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer): syntax and examples

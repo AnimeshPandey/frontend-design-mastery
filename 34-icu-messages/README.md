@@ -100,7 +100,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 (XSS and safe HTML): why interpolation is a sink
-- Chapter 35 (RTL and reflow layout): mirrored layout and font swaps per locale
-- Chapter 17 (code splitting): lazy-loading catalogs per locale
-- Chapter 18 (images and CLS): text expansion that shifts layout
+- [Chapter 22](../22-xss-safe-html/) (XSS and safe HTML): why interpolation is a sink
+- [Chapter 35](../35-rtl-reflow-layout/) (RTL and reflow layout): mirrored layout and font swaps per locale
+- [Chapter 17](../17-code-splitting/) (code splitting): lazy-loading catalogs per locale
+- [Chapter 18](../18-images-and-cls/) (images and CLS): text expansion that shifts layout

@@ -90,7 +90,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 01 (debounce and throttle): the same coalescing idea on the input side
-- Chapter 10 (optimistic UI): reconciling local state with server acknowledgements
-- Chapter 23 (tokens and storage): expiring auth on a long-lived socket
-- Chapter 33 (offline sync and conflicts): an outbox for messages sent while disconnected
+- [Chapter 01](../01-debounce-throttle/) (debounce and throttle): the same coalescing idea on the input side
+- [Chapter 10](../10-optimistic-ui/) (optimistic UI): reconciling local state with server acknowledgements
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): expiring auth on a long-lived socket
+- [Chapter 33](../33-offline-sync-conflicts/) (offline sync and conflicts): an outbox for messages sent while disconnected

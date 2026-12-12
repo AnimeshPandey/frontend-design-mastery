@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 03 (critical rendering path): what the browser does with the HTML it receives
-- Chapter 17 (code splitting): the chunks the server and client must agree on
-- Chapter 24 (CSP and Trusted Types): per-response nonces with SSR
-- Chapter 31 (React concurrent model): Suspense boundaries and selective hydration
+- [Chapter 03](../03-critical-rendering-path/) (critical rendering path): what the browser does with the HTML it receives
+- [Chapter 17](../17-code-splitting/) (code splitting): the chunks the server and client must agree on
+- [Chapter 24](../24-csp-and-trusted-types/) (CSP and Trusted Types): per-response nonces with SSR
+- [Chapter 31](../31-react-concurrent-model/) (React concurrent model): Suspense boundaries and selective hydration

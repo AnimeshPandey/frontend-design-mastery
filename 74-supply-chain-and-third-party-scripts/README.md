@@ -67,7 +67,7 @@ A lockfile with a minimum release age trades freshness for safety: security fixe
 
 - [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) and the [W3C SRI specification](https://www.w3.org/TR/SRI/): the `integrity` attribute, hash format and how browsers choose the strongest algorithm
 - [npm: package-lock.json](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json) and [`npm audit`](https://docs.npmjs.com/cli/v10/commands/npm-audit): pinned trees with integrity hashes and known-vulnerability checks
-- [npm: provenance statements](https://docs.npmjs.com/generating-provenance-statements) and [SLSA levels](https://slsa.dev/spec/v1.0/levels): proving a package was built from a given source by a given pipeline
+- [npm: provenance statements](https://docs.npmjs.com/generating-provenance-statements) and [SLSA levels](https://slsa.dev/spec/v1.1/levels): proving a package was built from a given source by a given pipeline
 - [OpenSSF Scorecard](https://openssf.org/projects/scorecard/): automated checks of a dependency's maintenance and security practices
 - [web.dev: loading third-party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript) and [Lighthouse: third-party summary](https://developer.chrome.com/docs/lighthouse/performance/third-party-summary): measuring and deferring third-party cost
 
@@ -104,8 +104,9 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 20 (web vitals): how third-party blocking time shows up in INP and the field data
-- Chapter 24 (CSP and Trusted Types): limiting what a compromised script can load and where it can send data
-- Chapter 36 (iframe isolation): running untrusted third parties outside the page's origin
-- Chapter 66 (dependency graph health): the same graph thinking inside your own code
-- [SLSA levels](https://slsa.dev/spec/v1.0/levels): what each level of build provenance guarantees
+- [Chapter 20](../20-web-vitals/) (web vitals): how third-party blocking time shows up in INP and the field data
+- [Chapter 24](../24-csp-and-trusted-types/) (CSP and Trusted Types): limiting what a compromised script can load and where it can send data
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): running untrusted third parties outside the page's origin
+- [Chapter 66](../66-dependency-graph-health/) (dependency graph health): the same graph thinking inside your own code
+- [SLSA levels](https://slsa.dev/spec/v1.1/levels): what each level of build provenance guarantees
+- [Chapter 134](../134-package-publishing-and-build-provenance/) (package publishing and build provenance): the same attack from the publisher's side

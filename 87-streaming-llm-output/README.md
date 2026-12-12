@@ -110,7 +110,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 28 (realtime transport): reconnecting SSE and WebSockets, and why replay needs event ids
-- Chapter 05 (long tasks and yield): keeping input responsive while work runs
-- Chapter 88 (the AG-UI event protocol): the events an agent streams besides text
-- Chapter 22 (XSS-safe HTML): sanitising what you render
+- [Chapter 28](../28-realtime-transport/) (realtime transport): reconnecting SSE and WebSockets, and why replay needs event ids
+- [Chapter 05](../05-long-tasks-and-yield/) (long tasks and yield): keeping input responsive while work runs
+- [Chapter 88](../88-ag-ui-event-protocol/) (the AG-UI event protocol): the events an agent streams besides text
+- [Chapter 22](../22-xss-safe-html/) (XSS-safe HTML): sanitising what you render

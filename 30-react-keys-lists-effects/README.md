@@ -90,7 +90,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 29 (reconciliation model): how keys feed the diff
-- Chapter 19 (memory leaks): the same listener growth measured as retained listeners
-- Chapter 11 (virtualized list): keys when rows mount and unmount as you scroll
-- Chapter 08 (abort and stale): effects that fetch need cleanup too
+- [Chapter 29](../29-react-reconciliation-model/) (reconciliation model): how keys feed the diff
+- [Chapter 19](../19-memory-leaks/) (memory leaks): the same listener growth measured as retained listeners
+- [Chapter 11](../11-virtualized-list/) (virtualized list): keys when rows mount and unmount as you scroll
+- [Chapter 08](../08-abort-races-and-stale/) (abort and stale): effects that fetch need cleanup too

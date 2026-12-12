@@ -94,7 +94,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 34 (ICU messages): the locale data that drives direction
-- Chapter 18 (images and CLS): shift from late-loading fonts and media
-- Chapter 40 (design tokens and performance): logical spacing tokens
-- Chapter 41 (theming runtime cost): another preference that must apply before first paint
+- [Chapter 34](../34-icu-messages/) (ICU messages): the locale data that drives direction
+- [Chapter 18](../18-images-and-cls/) (images and CLS): shift from late-loading fonts and media
+- [Chapter 40](../40-design-tokens-perf/) (design tokens and performance): logical spacing tokens
+- [Chapter 41](../41-theming-runtime-cost/) (theming runtime cost): another preference that must apply before first paint

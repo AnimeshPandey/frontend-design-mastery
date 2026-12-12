@@ -108,8 +108,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 14 (selection and focus): the keyboard behaviour a component's API has to protect
-- Chapter 40 (design tokens and performance): the tokens the variants map to
-- Chapter 66 (dependency graph health): how many apps a breaking change reaches
-- Chapter 69 (web components and shadow DOM): the same API questions for custom elements
+- [Chapter 14](../14-selection-and-focus/) (selection and focus): the keyboard behaviour a component's API has to protect
+- [Chapter 40](../40-design-tokens-perf/) (design tokens and performance): the tokens the variants map to
+- [Chapter 66](../66-dependency-graph-health/) (dependency graph health): how many apps a breaking change reaches
+- [Chapter 69](../69-web-components-and-shadow-dom/) (web components and shadow DOM): the same API questions for custom elements
 - [API Extractor](https://api-extractor.com/pages/overview/intro/): turning the public surface into a reviewed file

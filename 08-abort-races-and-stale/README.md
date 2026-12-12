@@ -22,6 +22,8 @@ Demo uses `lib/fake-network` + `fakeClock` so aborts and latency are determinist
 
 Aborting is safe for reads. An aborted write may still have reached the server, so retry only idempotent requests, or send an idempotency key the server uses to drop duplicates.
 
+Two newer APIs replace most hand-written timers. `AbortSignal.timeout(ms)` gives a request a deadline and rejects it with a `TimeoutError`, and `AbortSignal.any([a, b])` combines a user's cancel with that deadline into one signal. Treat an `AbortError` from a cancelled request as expected and keep it out of error reporting, or every fast typist shows up as a failure on the dashboard.
+
 ## The code
 
 - [`LatestOnlyFetcher`](abort-races-and-stale.ts) / [`createRaceSafeSearch`](abort-races-and-stale.ts)
@@ -107,5 +109,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 13 typeahead composes debounce + abort + cache
-- Chapter 10 optimistic UI also needs generation-safe confirms
+- [Chapter 13](../13-typeahead/) typeahead composes debounce + abort + cache
+- [Chapter 10](../10-optimistic-ui/) optimistic UI also needs generation-safe confirms

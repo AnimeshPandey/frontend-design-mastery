@@ -96,7 +96,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 74 (supply chain and third-party scripts): the same third parties, seen as code you run
-- Chapter 36 (iframe isolation): the frame boundary that consent has to cross
-- Chapter 52 (front-end observability): telemetry that keeps working without personal identifiers
+- [Chapter 74](../74-supply-chain-and-third-party-scripts/) (supply chain and third-party scripts): the same third parties, seen as code you run
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): the frame boundary that consent has to cross
+- [Chapter 52](../52-frontend-observability/) (front-end observability): telemetry that keeps working without personal identifiers
 - [MDN: `Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie): `Max-Age`, `Expires` and the attributes an audit checks

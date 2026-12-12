@@ -96,7 +96,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 73 (OAuth, OIDC and PKCE): what happens after sign-in: codes, tokens and sessions
-- Chapter 23 (tokens and storage): the session cookie that a passkey sign-in usually ends in
-- Chapter 72 (CORS and preflight): origins, the same concept the RP ID check builds on
+- [Chapter 73](../73-oauth-oidc-pkce-for-spas/) (OAuth, OIDC and PKCE): what happens after sign-in: codes, tokens and sessions
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): the session cookie that a passkey sign-in usually ends in
+- [Chapter 72](../72-cors-and-preflight/) (CORS and preflight): origins, the same concept the RP ID check builds on
 - [RFC 6238: TOTP](https://datatracker.ietf.org/doc/html/rfc6238): how time-based one-time codes work, and their validity window
+- [Chapter 131](../131-session-theft-and-device-bound-sessions/) (session theft) and [chapter 133](../133-account-takeover-and-abuse-defense/) (account takeover): what attackers do once sign-in is phishing-resistant

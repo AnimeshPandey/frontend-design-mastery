@@ -116,7 +116,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 65 (monorepo and build caching): where the build-time savings come from
-- Chapter 55 (performance regression and budgets): metrics to agree before an investment
-- Chapter 67 (migration strategies): refactor and migrate instead of rewrite
-- Chapter 84 (decision frameworks and ADRs): recording why an investment was made
+- [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): where the build-time savings come from
+- [Chapter 55](../55-performance-regression-and-budgets/) (performance regression and budgets): metrics to agree before an investment
+- [Chapter 67](../67-migration-strategies/) (migration strategies): refactor and migrate instead of rewrite
+- [Chapter 84](../84-decision-frameworks-and-adrs/) (decision frameworks and ADRs): recording why an investment was made

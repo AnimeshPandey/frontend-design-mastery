@@ -4,7 +4,7 @@
 
 ## The problem
 
-A business app's support queue fills with "I didn't change my payroll details" tickets. Nobody broke the app: someone bought a list of a million email and password pairs from other sites' breaches and tried each one once, from residential proxy addresses that each sent about ten attempts a day. The rate limits per IP address and the five-strike lockout never fired, and about 1% of the pairs worked, because people reuse passwords. The same week, a bot farm opened 50,000 free accounts to send spam invites, and the sign-in form's "No account with that email" message had already told the attackers which addresses to try.
+A business app's support queue fills with "I didn't change my payroll details" tickets. Someone had bought a list of a million email and password pairs from other sites' breaches and tried each one once, from residential proxy addresses that each sent about ten attempts a day. The rate limits per IP address and the five-strike lockout never fired, and about 1% of the pairs worked, because people reuse passwords. The same week, a bot farm opened 50,000 free accounts to send spam invites, and the sign-in form's "No account with that email" message had already told the attackers which addresses to try.
 
 Account takeover and sign-up abuse are fought at the forms the frontend owns: what they say, how fast they answer, which challenges they show and to whom, and what a correct password is allowed to do on its own. Every defense also lands on real people, including those who mistype, share an office IP address, or use a screen reader, so the costs are counted next to the attacks stopped.
 
@@ -131,8 +131,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 75 (WebAuthn and passkeys): the step-up that a stolen password cannot pass
-- Chapter 115 (recognizing agent traffic): telling good automation from bad
-- Chapter 131 (session theft and device-bound sessions): what attackers do once they are in
-- Chapter 21 (accessible patterns): building challenges everyone can complete
-- Chapter 50 (feature flags and rollouts): rolling out breach checks and step-up gradually
+- [Chapter 75](../75-webauthn-and-passkeys/) (WebAuthn and passkeys): the step-up that a stolen password cannot pass
+- [Chapter 115](../115-recognizing-agent-traffic/) (recognizing agent traffic): telling good automation from bad
+- [Chapter 131](../131-session-theft-and-device-bound-sessions/) (session theft and device-bound sessions): what attackers do once they are in
+- [Chapter 21](../21-accessible-patterns/) (accessible patterns): building challenges everyone can complete
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): rolling out breach checks and step-up gradually

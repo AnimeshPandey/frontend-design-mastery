@@ -132,7 +132,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 45 (forms and validation): the form state the rules feed
-- Chapter 49 (deployment skew and versioning): old clients against new servers
-- Chapter 90 (generative UI): a model producing the metadata instead of an admin
-- Chapter 96 (authorization in the UI): which fields a user may see at all, before layouts decide where
+- [Chapter 45](../45-forms-and-validation/) (forms and validation): the form state the rules feed
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): old clients against new servers
+- [Chapter 90](../90-generative-ui/) (generative UI): a model producing the metadata instead of an admin
+- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): which fields a user may see at all, before layouts decide where

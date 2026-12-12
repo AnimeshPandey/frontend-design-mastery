@@ -101,7 +101,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers): freshness and shared caches, which `Vary` builds on
-- Chapter 23 (tokens and storage): cookies against bearer tokens, and what each means for CORS and CSRF
-- Chapter 47 (API styles and BFF): a backend-for-frontend on the app's origin
+- [Chapter 06](../06-http-cache-headers/) (HTTP cache headers): freshness and shared caches, which `Vary` builds on
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): cookies against bearer tokens, and what each means for CORS and CSRF
+- [Chapter 47](../47-api-styles-and-bff/) (API styles and BFF): a backend-for-frontend on the app's origin
 - [OWASP: testing CORS](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/07-Testing_Cross_Origin_Resource_Sharing): a checklist for reviewing a CORS configuration

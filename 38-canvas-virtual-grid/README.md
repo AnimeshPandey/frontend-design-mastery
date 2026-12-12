@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 11 (virtualized list): the DOM windowing alternative
-- Chapter 14 (selection and focus): the keyboard model the mirror needs
-- Chapter 27 (web workers): OffscreenCanvas and off-thread drawing
-- Chapter 41 (theming runtime cost): theming pixels you draw yourself
+- [Chapter 11](../11-virtualized-list/) (virtualized list): the DOM windowing alternative
+- [Chapter 14](../14-selection-and-focus/) (selection and focus): the keyboard model the mirror needs
+- [Chapter 27](../27-web-workers/) (web workers): OffscreenCanvas and off-thread drawing
+- [Chapter 41](../41-theming-runtime-cost/) (theming runtime cost): theming pixels you draw yourself

@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 13 (typeahead): the input whose keystrokes this chapter keeps out of history
-- Chapter 25 (client routing): the router that owns URL state
-- Chapter 42 (state taxonomy and ownership): URL state as its own kind of state
+- [Chapter 13](../13-typeahead/) (typeahead): the input whose keystrokes this chapter keeps out of history
+- [Chapter 25](../25-client-routing/) (client routing): the router that owns URL state
+- [Chapter 42](../42-state-taxonomy-and-ownership/) (state taxonomy and ownership): URL state as its own kind of state
 - Chrome for Developers, [Navigation API](https://developer.chrome.com/docs/web-platform/navigation-api): a newer API for intercepting navigations and keeping per-entry state

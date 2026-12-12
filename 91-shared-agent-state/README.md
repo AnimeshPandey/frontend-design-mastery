@@ -111,7 +111,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 88 (the AG-UI event protocol): `STATE_SNAPSHOT`, `STATE_DELTA` and the run lifecycle
-- Chapter 42 (state taxonomy and ownership): who owns which state
-- Chapter 57 (CRDT and OT basics): merging concurrent edits in general
-- Chapter 33 (offline sync and conflicts): the same problem with the network in the middle
+- [Chapter 88](../88-ag-ui-event-protocol/) (the AG-UI event protocol): `STATE_SNAPSHOT`, `STATE_DELTA` and the run lifecycle
+- [Chapter 42](../42-state-taxonomy-and-ownership/) (state taxonomy and ownership): who owns which state
+- [Chapter 57](../57-crdt-and-ot-basics/) (CRDT and OT basics): merging concurrent edits in general
+- [Chapter 33](../33-offline-sync-conflicts/) (offline sync and conflicts): the same problem with the network in the middle

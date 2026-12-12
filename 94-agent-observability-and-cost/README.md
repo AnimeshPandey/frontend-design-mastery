@@ -114,7 +114,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 52 (frontend observability): traces and metrics from the browser
-- Chapter 56 (SLOs and error budgets): turning latency percentiles into targets
-- Chapter 88 (AG-UI event protocol): the events the trace is built from
-- Chapter 89 (tool calls and human in the loop): approvals for the calls a budget guard lets through
+- [Chapter 52](../52-frontend-observability/) (frontend observability): traces and metrics from the browser
+- [Chapter 56](../56-slos-and-error-budgets/) (SLOs and error budgets): turning latency percentiles into targets
+- [Chapter 88](../88-ag-ui-event-protocol/) (AG-UI event protocol): the events the trace is built from
+- [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and human in the loop): approvals for the calls a budget guard lets through

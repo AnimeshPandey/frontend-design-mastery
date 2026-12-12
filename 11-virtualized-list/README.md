@@ -100,4 +100,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - Sticky headers inside virtual lists
-- Chapter 12 infinite scroll + chapter 04 layout thrashing
+- [Chapter 12](../12-infinite-scroll/) infinite scroll + [chapter 04](../04-layout-thrashing/) layout thrashing

@@ -76,8 +76,6 @@ The custom select is the pattern teams most often rebuild badly. Since Chrome 13
 ## How it's done in production
 
 - APG [Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
-- ARIA live regions
-- `inert` attribute
 - MDN [ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions): polite, assertive, and when announcements are dropped
 - MDN [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog): native modal behaviour, focus handling and `inert` backdrop
 - MDN [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion): respecting motion settings in carousels and dialogs
@@ -110,5 +108,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 14 roving tabindex
+- [Chapter 14](../14-selection-and-focus/) roving tabindex
 - Design 04 notifications

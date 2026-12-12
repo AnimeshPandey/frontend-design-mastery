@@ -129,7 +129,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 57 (CRDT and OT basics): merging edits without a central merge step
-- Chapter 58 (the rich text document model): positions, transactions and steps in an editor
-- Chapter 15 (undo and redo): making an accepted edit one step
+- [Chapter 57](../57-crdt-and-ot-basics/) (CRDT and OT basics): merging edits without a central merge step
+- [Chapter 58](../58-rich-text-document-model/) (the rich text document model): positions, transactions and steps in an editor
+- [Chapter 15](../15-undo-redo/) (undo and redo): making an accepted edit one step
 - [Neil Fraser: diff strategies](https://neil.fraser.name/writing/diff/): speedups and clean-ups that make diffs readable

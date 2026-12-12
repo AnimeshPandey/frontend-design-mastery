@@ -99,7 +99,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 26 (SSR and hydration): server and client computing the same variant
-- Chapter 49 (deployment skew and versioning): deploys that flags let you decouple from release
-- Chapter 51 (experimentation and metrics): reading the results of the experiment you bucketed
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): server and client computing the same variant
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): deploys that flags let you decouple from release
+- [Chapter 51](../51-experimentation-and-metrics/) (experimentation and metrics): reading the results of the experiment you bucketed
 - Statsig, [Feature flags overview](https://docs.statsig.com/feature-flags/overview): gates, rollouts and their metrics in one product

@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 07 (request waterfalls): fewer calls means fewer things to retry
-- Chapter 08 (abort races and stale responses): cancelling the loser of a hedged request
-- Chapter 28 (realtime transport): reconnecting with backoff and jitter
-- Chapter 52 (frontend observability): making sure fallbacks are still reported
+- [Chapter 07](../07-request-waterfalls/) (request waterfalls): fewer calls means fewer things to retry
+- [Chapter 08](../08-abort-races-and-stale/) (abort races and stale responses): cancelling the loser of a hedged request
+- [Chapter 28](../28-realtime-transport/) (realtime transport): reconnecting with backoff and jitter
+- [Chapter 52](../52-frontend-observability/) (frontend observability): making sure fallbacks are still reported

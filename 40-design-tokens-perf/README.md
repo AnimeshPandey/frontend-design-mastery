@@ -91,7 +91,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 04 (layout thrashing): why per-node writes force layout
-- Chapter 41 (theming runtime cost): avoiding the flash before the theme applies
-- Chapter 26 (SSR and hydration): class-based themes in server HTML
-- Chapter 35 (RTL and reflow layout): logical spacing tokens
+- [Chapter 04](../04-layout-thrashing/) (layout thrashing): why per-node writes force layout
+- [Chapter 41](../41-theming-runtime-cost/) (theming runtime cost): avoiding the flash before the theme applies
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): class-based themes in server HTML
+- [Chapter 35](../35-rtl-reflow-layout/) (RTL and reflow layout): logical spacing tokens

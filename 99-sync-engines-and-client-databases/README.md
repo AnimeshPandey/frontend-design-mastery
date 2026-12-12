@@ -128,7 +128,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 33 (offline sync and conflicts): queues, retries and conflict policies
-- Chapter 46 (query cache and invalidation): the fetch-on-navigate model a sync engine replaces
-- Chapter 57 (CRDT and OT basics): merging without an authoritative server
-- Chapter 96 (authorization in the UI): revocation when the data already sits on the device
+- [Chapter 33](../33-offline-sync-conflicts/) (offline sync and conflicts): queues, retries and conflict policies
+- [Chapter 46](../46-query-cache-and-invalidation/) (query cache and invalidation): the fetch-on-navigate model a sync engine replaces
+- [Chapter 57](../57-crdt-and-ot-basics/) (CRDT and OT basics): merging without an authoritative server
+- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): revocation when the data already sits on the device

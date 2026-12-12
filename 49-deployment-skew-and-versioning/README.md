@@ -94,8 +94,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers): immutable caching for hashed assets
-- Chapter 17 (code splitting): the lazy chunks an old tab asks for
-- Chapter 32 (service worker cache): versions pinned by a service worker
-- Chapter 50 (feature flags and rollouts): separating deploy from release
+- [Chapter 06](../06-http-cache-headers/) (HTTP cache headers): immutable caching for hashed assets
+- [Chapter 17](../17-code-splitting/) (code splitting): the lazy chunks an old tab asks for
+- [Chapter 32](../32-service-worker-cache/) (service worker cache): versions pinned by a service worker
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): separating deploy from release
 - Google SRE workbook, [Canarying releases](https://sre.google/workbook/canarying-releases/): exposing a new version to a small share first

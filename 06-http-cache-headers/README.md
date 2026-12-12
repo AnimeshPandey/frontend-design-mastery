@@ -21,6 +21,8 @@ APIs return `Cache-Control: no-store` on hashed static assets, or omit validator
 | `STALE` | Expired with no validator |
 | `MISS` | No entry, wrong URL, unsafe method, or `no-store` |
 
+Production policies use directives the model leaves out. `immutable` tells browsers that support it not to revalidate a fresh response even on reload, which suits hashed asset URLs. `stale-while-revalidate` lets a cache answer with a stale response while it fetches a fresh one in the background ([chapter 81](../81-cdn-and-edge-architecture/) covers it at the CDN). `private` keeps a response out of shared caches such as CDNs, so anything personal needs `private` or `no-store`, and `s-maxage` gives shared caches a lifetime of their own. The usual split is a year of `immutable` caching for hashed files and `no-cache` (always revalidate) for HTML, so a deploy shows up on the next navigation.
+
 ## The code
 
 - [`CachePolicy`](http-cache-headers.ts) / [`evaluate`](http-cache-headers.ts)
@@ -106,5 +108,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Service Worker caching strategies (roadmap offline pack)
-- Chapter 09 normalized client cache (different layer than HTTP)
+- [Chapter 32](../32-service-worker-cache/) service worker caching strategies, and [chapter 33](../33-offline-sync-conflicts/) for writes made offline
+- [Chapter 09](../09-normalized-cache/) normalized client cache (different layer than HTTP)

@@ -100,7 +100,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 04 (layout thrashing): batching reads and writes, which FLIP depends on
-- Chapter 05 (long tasks and yield): why main-thread animation stutters while the page works
-- Chapter 11 (virtualized list): animating only what is on screen
+- [Chapter 04](../04-layout-thrashing/) (layout thrashing): batching reads and writes, which FLIP depends on
+- [Chapter 05](../05-long-tasks-and-yield/) (long tasks and yield): why main-thread animation stutters while the page works
+- [Chapter 11](../11-virtualized-list/) (virtualized list): animating only what is on screen
 - [Chrome: hardware-accelerated animations](https://developer.chrome.com/blog/hardware-accelerated-animations): which animations Chromium moves off the main thread

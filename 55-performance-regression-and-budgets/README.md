@@ -93,7 +93,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting): the per-route chunks a size budget checks
-- Chapter 20 (web vitals): field metrics that confirm what lab checks predict
-- Chapter 51 (experimentation and metrics): false positives from repeated looks
-- Chapter 54 (testing architecture): the same noise problem for flaky tests
+- [Chapter 17](../17-code-splitting/) (code splitting): the per-route chunks a size budget checks
+- [Chapter 20](../20-web-vitals/) (web vitals): field metrics that confirm what lab checks predict
+- [Chapter 51](../51-experimentation-and-metrics/) (experimentation and metrics): false positives from repeated looks
+- [Chapter 54](../54-testing-architecture/) (testing architecture): the same noise problem for flaky tests

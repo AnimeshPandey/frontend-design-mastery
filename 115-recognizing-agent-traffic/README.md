@@ -136,8 +136,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 108 (apps that agents can use): what to offer agents once you know who they are
-- Chapter 111 (the model gateway): rate limits and quotas on the other side of the conversation
-- Chapter 81 (CDN and edge architecture): where verification usually runs
-- Chapter 114 (agent payments and mandates): what a recognized agent may buy
-- Chapter 74 (supply chain and third-party scripts): another place where identity is a claim until verified
+- [Chapter 108](../108-apps-that-agents-can-use/) (apps that agents can use): what to offer agents once you know who they are
+- [Chapter 111](../111-the-model-gateway/) (the model gateway): rate limits and quotas on the other side of the conversation
+- [Chapter 81](../81-cdn-and-edge-architecture/) (CDN and edge architecture): where verification usually runs
+- [Chapter 114](../114-agent-payments-and-mandates/) (agent payments and mandates): what a recognized agent may buy
+- [Chapter 74](../74-supply-chain-and-third-party-scripts/) (supply chain and third-party scripts): another place where identity is a claim until verified

@@ -20,6 +20,8 @@ Frameworks escape by default, but escape hatches such as dangerouslySetInnerHTML
 
 The unsafe path models what the browser would do with markup: a script tag, an inline handler or a javascript: URL counts as an execution. The text path never builds markup, so its execution count stays at zero by construction.
 
+Markup that passes a sanitizer can still change what code does: an `id` or `name` attribute can shadow a global the app reads (DOM clobbering), and a library that reads `data-` attributes can turn harmless markup into script (a script gadget). Order matters too. Sanitize last, after markdown rendering or any other transformation, because a later step can rebuild what the sanitizer removed. [Chapter 129](../129-dom-xss-gadgets-and-sanitizers/) measures these attacks against real sanitizer settings.
+
 ## The code
 
 - [`createDomModel`](xss-safe-html.ts): `renderText` / `renderUnsafeHtml`
@@ -64,9 +66,6 @@ Escaping is the default for text, and sanitizing is only for content that must k
 
 ## How it's done in production
 
-- OWASP XSS Prevention
-- DOMPurify (production)
-- Trusted Types (chapter 24)
 - OWASP [Cross Site Scripting](https://owasp.org/www-community/attacks/xss/): stored, reflected and DOM variants
 - OWASP [XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html): output encoding rules by context
 - [DOMPurify](https://github.com/cure53/DOMPurify): the maintained sanitizer to use instead of a regex
@@ -99,5 +98,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 24 CSP + Trusted Types
-- Chapter 13 highlight ranges
+- [Chapter 24](../24-csp-and-trusted-types/) CSP + Trusted Types
+- [Chapter 13](../13-typeahead/) highlight ranges
+- [Chapter 129](../129-dom-xss-gadgets-and-sanitizers/) (DOM XSS, gadgets and sanitizers): what gets past a sanitizer

@@ -127,8 +127,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation): framing others safely
-- Chapter 128 (XS-Leaks and side channels): `frame-ancestors` and COOP as leak defenses
-- Chapter 21 (accessible patterns): why disabled buttons fail assistive technology users
-- Chapter 124 (embeddable widgets): building the widget that must be framed
-- Chapter 89 (tool calls and human in the loop): approvals that must reflect real intent
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): framing others safely
+- [Chapter 128](../128-xs-leaks-and-side-channels/) (XS-Leaks and side channels): `frame-ancestors` and COOP as leak defenses
+- [Chapter 21](../21-accessible-patterns/) (accessible patterns): why disabled buttons fail assistive technology users
+- [Chapter 124](../124-embeddable-widgets/) (embeddable widgets): building the widget that must be framed
+- [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and human in the loop): approvals that must reflect real intent

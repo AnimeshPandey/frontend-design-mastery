@@ -65,9 +65,6 @@ Reserving space costs a little markup and a decision about aspect ratio, but it 
 
 ## How it's done in production
 
-- web.dev CLS
-- HTML width/height attributes history
-- Don't `loading=lazy` your LCP image
 - web.dev [Cumulative Layout Shift](https://web.dev/articles/cls): definition, thresholds and the score formula
 - web.dev [Optimize CLS](https://web.dev/articles/optimize-cls): images, ads, fonts and dynamic content fixes
 - web.dev [Browser-level image lazy-loading](https://web.dev/articles/browser-level-image-lazy-loading): and why not to apply it to the LCP image
@@ -100,5 +97,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 20 web vitals
+- [Chapter 20](../20-web-vitals/) web vitals
 - CrUX field CLS

@@ -71,9 +71,6 @@ Lab runs are repeatable and good for debugging a regression, but they use one de
 
 ## How it's done in production
 
-- web-vitals library
-- CrUX methodology
-- Good thresholds: LCP / INP / CLS on web.dev
 - web.dev [Web Vitals](https://web.dev/articles/vitals): the three metrics and their good, needs-improvement and poor thresholds
 - [`web-vitals`](https://github.com/GoogleChrome/web-vitals) library: how field data is collected, including attribution builds
 - Chrome [CrUX methodology](https://developer.chrome.com/docs/crux/methodology): what the 75th-percentile field numbers actually mean
@@ -106,5 +103,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 05 long tasks
-- Chapter 18 CLS images
+- [Chapter 05](../05-long-tasks-and-yield/) long tasks
+- [Chapter 18](../18-images-and-cls/) CLS images

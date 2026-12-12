@@ -112,7 +112,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 88 (the AG-UI event protocol): the events and outcomes this chapter relies on
-- Chapter 44 (state machines and statecharts): modelling a tool call from streaming to approved, executed or declined
-- Chapter 53 (client resilience patterns): retries, timeouts and idempotency for tools that fail
-- Chapter 92 (agent UI security and evals): when the arguments come from untrusted content
+- [Chapter 88](../88-ag-ui-event-protocol/) (the AG-UI event protocol): the events and outcomes this chapter relies on
+- [Chapter 44](../44-state-machines-and-statecharts/) (state machines and statecharts): modelling a tool call from streaming to approved, executed or declined
+- [Chapter 53](../53-client-resilience-patterns/) (client resilience patterns): retries, timeouts and idempotency for tools that fail
+- [Chapter 92](../92-agent-ui-security-and-evals/) (agent UI security and evals): when the arguments come from untrusted content

@@ -106,7 +106,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 (XSS-safe HTML): sanitising what the model writes
-- Chapter 24 (CSP and Trusted Types): enforcing image and script sources in the browser
-- Chapter 74 (supply chain and third-party scripts): untrusted code, the same problem one layer down
-- Chapter 89 (tool calls and human in the loop): approvals for the calls that remain risky
+- [Chapter 22](../22-xss-safe-html/) (XSS-safe HTML): sanitising what the model writes
+- [Chapter 24](../24-csp-and-trusted-types/) (CSP and Trusted Types): enforcing image and script sources in the browser
+- [Chapter 74](../74-supply-chain-and-third-party-scripts/) (supply chain and third-party scripts): untrusted code, the same problem one layer down
+- [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and human in the loop): approvals for the calls that remain risky

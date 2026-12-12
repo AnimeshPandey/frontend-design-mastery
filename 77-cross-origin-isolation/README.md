@@ -104,7 +104,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation): the frame boundary that COEP and credentialless iframes extend
-- Chapter 27 (web workers): the workers that shared memory lets you coordinate
-- Chapter 72 (CORS and preflight): the CORS headers that CORS-mode subresources still need
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): the frame boundary that COEP and credentialless iframes extend
+- [Chapter 27](../27-web-workers/) (web workers): the workers that shared memory lets you coordinate
+- [Chapter 72](../72-cors-and-preflight/) (CORS and preflight): the CORS headers that CORS-mode subresources still need
 - [MDN: `performance.now()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now): how timer precision depends on isolation

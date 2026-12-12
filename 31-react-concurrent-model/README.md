@@ -92,7 +92,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 29 (reconciliation model): what a render and a commit are
-- Chapter 07 (request waterfalls): the cost of sequential Suspense reads
-- Chapter 26 (SSR and hydration): Suspense with streaming and selective hydration
-- Chapter 05 (long tasks and yield): the cooperative scheduling idea underneath
+- [Chapter 29](../29-react-reconciliation-model/) (reconciliation model): what a render and a commit are
+- [Chapter 07](../07-request-waterfalls/) (request waterfalls): the cost of sequential Suspense reads
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): Suspense with streaming and selective hydration
+- [Chapter 05](../05-long-tasks-and-yield/) (long tasks and yield): the cooperative scheduling idea underneath

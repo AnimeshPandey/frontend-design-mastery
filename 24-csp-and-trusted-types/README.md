@@ -20,6 +20,8 @@ A policy is parsed into directives, and each script attempt is checked against `
 
 CSP is defense in depth: it limits the damage when an XSS bug slips through, so it complements output encoding and sanitizing rather than replacing them.
 
+Allowlists of script hosts are weak in practice: an allowed host that serves JSONP, an old copy of a framework or user uploads lets an attacker run script inside the policy. Current guidance is a strict policy built on nonces or hashes with `'strict-dynamic'`, which trusts scripts that nonced scripts load and makes supporting browsers ignore the host list. Trusted Types needs `require-trusted-types-for 'script'` in the policy and named policies created at startup; [chapter 129](../129-dom-xss-gadgets-and-sanitizers/) shows why a pass-through default policy protects nothing.
+
 ## The code
 
 - [`evaluateScript`](csp-and-trusted-types.ts)
@@ -70,9 +72,6 @@ Enforcing CSP can break pages that rely on inline code, so ship report-only firs
 
 ## How it's done in production
 
-- MDN Content Security Policy
-- W3C Trusted Types
-- Nonce pipelines with SSR (ch 26)
 - MDN [Content Security Policy guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP): directives, nonces and hashes
 - W3C [Trusted Types](https://www.w3.org/TR/trusted-types/): the sink-guarding spec this chapter models
 - web.dev [Mitigate XSS with a strict CSP](https://web.dev/articles/strict-csp): nonce-based policy with `strict-dynamic`
@@ -105,5 +104,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 XSS sinks
-- Chapter 26 SSR nonce propagation
+- [Chapter 22](../22-xss-safe-html/) XSS sinks
+- [Chapter 26](../26-ssr-hydration/) SSR nonce propagation
+- [Chapter 129](../129-dom-xss-gadgets-and-sanitizers/) (DOM XSS, gadgets and sanitizers): Trusted Types policies that hold

@@ -65,9 +65,6 @@ Splitting trades a smaller first load for a possible wait on navigation, which p
 
 ## How it's done in production
 
-- Vite/webpack code splitting guides
-- web.dev loading performance
-- `<link rel=modulepreload>` / framework router preload
 - webpack [Code splitting guide](https://webpack.js.org/guides/code-splitting/): entry points, dynamic `import()` and `SplitChunksPlugin`
 - Vite [features: dynamic import](https://vite.dev/guide/features.html): route-level chunks and `modulepreload` out of the box
 - MDN [`import()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import): the language feature every bundler splits on
@@ -100,5 +97,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 07 waterfalls of JS
-- Chapter 25 routing loaders
+- [Chapter 07](../07-request-waterfalls/) waterfalls of JS
+- [Chapter 25](../25-client-routing/) routing loaders

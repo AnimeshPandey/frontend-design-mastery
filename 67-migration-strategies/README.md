@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 50 (feature flags and rollouts): the flags and ramps each migrated route rides on
-- Chapter 65 (monorepo and build caching): building and testing two apps side by side without doubling CI time
-- Chapter 66 (dependency graph health): the boundaries that make slicing by route possible
-- Chapter 49 (deployment skew and versioning): what happens when old and new code meet in one session
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): the flags and ramps each migrated route rides on
+- [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): building and testing two apps side by side without doubling CI time
+- [Chapter 66](../66-dependency-graph-health/) (dependency graph health): the boundaries that make slicing by route possible
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): what happens when old and new code meet in one session
 - Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html): the original description and later notes

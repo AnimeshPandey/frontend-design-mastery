@@ -135,7 +135,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 53 (client resilience patterns): retries, backoff and idempotency for single requests
-- Chapter 88 (the AG-UI event protocol): the events a UI follows while a run works and waits
-- Chapter 33 (offline sync conflicts): journals and replay on the client side
-- Chapter 109 (delegated authority for agents): the approvals a parked run waits for
+- [Chapter 53](../53-client-resilience-patterns/) (client resilience patterns): retries, backoff and idempotency for single requests
+- [Chapter 88](../88-ag-ui-event-protocol/) (the AG-UI event protocol): the events a UI follows while a run works and waits
+- [Chapter 33](../33-offline-sync-conflicts/) (offline sync conflicts): journals and replay on the client side
+- [Chapter 109](../109-delegated-authority-for-agents/) (delegated authority for agents): the approvals a parked run waits for

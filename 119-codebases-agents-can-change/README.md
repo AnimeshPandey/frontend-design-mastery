@@ -135,8 +135,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 54 (testing architecture): what each layer of tests should catch
-- Chapter 65 (monorepo and build caching): affected builds and incremental type checking
-- Chapter 66 (dependency graph health): boundaries between packages and layers
-- Chapter 86 (team topology and ownership): who owns a quarantined test or a convention
-- Chapter 107 (reviewing AI edits): what review still has to catch
+- [Chapter 54](../54-testing-architecture/) (testing architecture): what each layer of tests should catch
+- [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): affected builds and incremental type checking
+- [Chapter 66](../66-dependency-graph-health/) (dependency graph health): boundaries between packages and layers
+- [Chapter 86](../86-team-topology-and-ownership/) (team topology and ownership): who owns a quarantined test or a convention
+- [Chapter 107](../107-reviewing-ai-edits/) (reviewing AI edits): what review still has to catch

@@ -17,6 +17,8 @@ Global search fires on every key. Without control you hammer the API, race respo
 - **Cache**: identical queries skip the network. A cache hit still aborts the in-flight search, so an older, slower response cannot paint over it.
 - **Latest-wins**: only the current generation may paint.
 
+Production comboboxes follow the WAI-ARIA combobox pattern: focus stays in the input, `aria-activedescendant` names the highlighted option, and a polite live region announces how many results arrived ([chapter 14](../14-selection-and-focus/)). Input methods for Chinese, Japanese and Korean build a character over several keystrokes, so a search fired between `compositionstart` and `compositionend` sends half-typed text; start the debounce after `compositionend`.
+
 ## The code
 
 - [`createTypeahead`](typeahead.ts): composes [`debounce`](../01-debounce-throttle/debounce-throttle.ts)
@@ -98,5 +100,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 08 abort races
-- Chapter 14 listbox keyboard model
+- [Chapter 08](../08-abort-races-and-stale/) abort races
+- [Chapter 14](../14-selection-and-focus/) listbox keyboard model

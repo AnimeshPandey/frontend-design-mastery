@@ -105,5 +105,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 10 optimistic updates against normalized entities
-- Chapter 12 infinite scroll page lists of ids
+- [Chapter 10](../10-optimistic-ui/) optimistic updates against normalized entities
+- [Chapter 12](../12-infinite-scroll/) infinite scroll page lists of ids

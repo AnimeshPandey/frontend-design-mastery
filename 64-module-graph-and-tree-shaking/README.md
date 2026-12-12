@@ -101,8 +101,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting): deciding which modules load later, after deciding which load at all
-- Chapter 37 (module federation trade-offs): sharing modules across separately built apps, where duplicate instances return
-- Chapter 65 (monorepo and build caching): the same graph, used to decide what to rebuild
-- Chapter 66 (dependency graph health): cycles and layer rules across a whole codebase
+- [Chapter 17](../17-code-splitting/) (code splitting): deciding which modules load later, after deciding which load at all
+- [Chapter 37](../37-module-federation-tradeoffs/) (module federation trade-offs): sharing modules across separately built apps, where duplicate instances return
+- [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): the same graph, used to decide what to rebuild
+- [Chapter 66](../66-dependency-graph-health/) (dependency graph health): cycles and layer rules across a whole codebase
 - [webpack: tree shaking](https://webpack.js.org/guides/tree-shaking/): the canonical explanation of how sideEffects and usedExports combine

@@ -92,7 +92,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo): command history, which collaboration makes per user
-- Chapter 28 (realtime transport): delivering operations to every replica
-- Chapter 33 (offline sync conflicts): the outbox that sends operations after being offline
-- Chapter 58 (rich-text document model): a structured document on top of a sequence
+- [Chapter 15](../15-undo-redo/) (undo and redo): command history, which collaboration makes per user
+- [Chapter 28](../28-realtime-transport/) (realtime transport): delivering operations to every replica
+- [Chapter 33](../33-offline-sync-conflicts/) (offline sync conflicts): the outbox that sends operations after being offline
+- [Chapter 58](../58-rich-text-document-model/) (rich-text document model): a structured document on top of a sequence

@@ -135,8 +135,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 90 (generative UI): where generated content enters the interface
-- Chapter 18 (images and CLS): the responsive image pipeline that has to keep credentials
-- Chapter 81 (CDN and edge architecture): transforms at the edge
-- Chapter 58 (rich-text document model): the document structure that per-character authorship lives in
-- Chapter 117 (running generated code safely): the other kind of generated output
+- [Chapter 90](../90-generative-ui/) (generative UI): where generated content enters the interface
+- [Chapter 18](../18-images-and-cls/) (images and CLS): the responsive image pipeline that has to keep credentials
+- [Chapter 81](../81-cdn-and-edge-architecture/) (CDN and edge architecture): transforms at the edge
+- [Chapter 58](../58-rich-text-document-model/) (rich-text document model): the document structure that per-character authorship lives in
+- [Chapter 117](../117-running-generated-code-safely/) (running generated code safely): the other kind of generated output

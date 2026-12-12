@@ -105,7 +105,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers): the headers every layer here reads
-- Chapter 26 (SSR and hydration): the pages being cached
-- Chapter 72 (CORS and preflight): why `Vary: Origin` matters for shared caches
+- [Chapter 06](../06-http-cache-headers/) (HTTP cache headers): the headers every layer here reads
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): the pages being cached
+- [Chapter 72](../72-cors-and-preflight/) (CORS and preflight): why `Vary: Origin` matters for shared caches
 - [web.dev: time to first byte](https://web.dev/articles/ttfb): where the edge shows up in field metrics

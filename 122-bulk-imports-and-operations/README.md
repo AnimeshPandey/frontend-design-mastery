@@ -130,8 +130,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 10 (optimistic UI): what to show before the server confirms
-- Chapter 45 (forms and validation): sharing rules between the browser and the server
-- Chapter 53 (client resilience patterns): retries, backoff and idempotency keys
-- Chapter 99 (sync engines and client databases): ids that survive being created offline
-- Chapter 110 (background agents and durable runs): jobs that survive closed tabs and deploys
+- [Chapter 10](../10-optimistic-ui/) (optimistic UI): what to show before the server confirms
+- [Chapter 45](../45-forms-and-validation/) (forms and validation): sharing rules between the browser and the server
+- [Chapter 53](../53-client-resilience-patterns/) (client resilience patterns): retries, backoff and idempotency keys
+- [Chapter 99](../99-sync-engines-and-client-databases/) (sync engines and client databases): ids that survive being created offline
+- [Chapter 110](../110-background-agents-and-durable-runs/) (background agents and durable runs): jobs that survive closed tabs and deploys

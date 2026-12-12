@@ -96,8 +96,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting): fetching only what is needed next, applied to code instead of media
-- Chapter 28 (realtime transport): the network layer under live streams
-- Chapter 52 (frontend observability): collecting stall and startup metrics from real sessions
-- Chapter 61 (time-series downsampling and charts): another pipeline that trades fidelity for throughput
+- [Chapter 17](../17-code-splitting/) (code splitting): fetching only what is needed next, applied to code instead of media
+- [Chapter 28](../28-realtime-transport/) (realtime transport): the network layer under live streams
+- [Chapter 52](../52-frontend-observability/) (frontend observability): collecting stall and startup metrics from real sessions
+- [Chapter 61](../61-timeseries-downsampling-and-charts/) (time-series downsampling and charts): another pipeline that trades fidelity for throughput
 - Huang et al., [A buffer-based approach to rate adaptation](https://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf): the full argument and Netflix measurements

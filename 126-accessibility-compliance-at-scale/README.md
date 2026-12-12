@@ -131,8 +131,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 14 (selection and focus): managing focus in a single-page app
-- Chapter 21 (accessible patterns): the components worth building once
-- Chapter 54 (testing architecture): where automated checks run
-- Chapter 55 (performance regression and budgets): the same budget idea, applied to accessibility
-- Chapter 68 (component API design): APIs that make the accessible path the easy one
+- [Chapter 14](../14-selection-and-focus/) (selection and focus): managing focus in a single-page app
+- [Chapter 21](../21-accessible-patterns/) (accessible patterns): the components worth building once
+- [Chapter 54](../54-testing-architecture/) (testing architecture): where automated checks run
+- [Chapter 55](../55-performance-regression-and-budgets/) (performance regression and budgets): the same budget idea, applied to accessibility
+- [Chapter 68](../68-component-api-design/) (component API design): APIs that make the accessible path the easy one
