@@ -1,5 +1,5 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { classicOrder, runEventLoopModel } from "./event-loop.js";
+import { YIELDS, chunked, classicOrder, runEventLoopModel } from "./event-loop.js";
 
 const classic = classicOrder();
 
@@ -27,10 +27,14 @@ table(
     ["microtasks queued", withNested.microtaskCount],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  After the script task, every microtask runs before the next macrotask.");
-section("  setTimeout(0) is a macrotask — it loses to Promise.then.");
+section("[3/3] 2 s of work in 400 chunks of 5 ms: how the loop yields between them");
+const yl = YIELDS.map((y) => ({ how: y.how, ...chunked(400, 5, y) }));
+table(
+  ["between chunks", "total ms", "frames painted", "worst wait for a click (ms)"],
+  yl.map((r) => [r.how, String(r.totalMs), String(r.frames), String(r.worstInputMs)]),
+);
 result([
   `classic order: ${classic.join(" → ")}.`,
   "Microtasks drain before the next macrotask; timeout(0) is not 'immediately'.",
+  `a synchronous loop and awaiting between chunks both painted ${yl[0]!.frames} frame and made a click wait ${yl[1]!.worstInputMs} ms; setTimeout(0) painted ${yl[2]!.frames} frames but took ${yl[2]!.totalMs} ms because nested timers are clamped to 4 ms; MessageChannel painted ${yl[3]!.frames} in ${yl[3]!.totalMs} ms.`,
 ]);

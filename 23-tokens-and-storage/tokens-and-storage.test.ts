@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   createBrowserStorage,
   httpOnlyBlocksJsAccess,
+  SCHEMES,
+  theftHours,
 } from "./tokens-and-storage.js";
 import { mulberry32 } from "../lib/rng.js";
 
@@ -44,5 +46,20 @@ describe("property: what an injected script can read", () => {
         expect(httpOnlyBlocksJsAccess(s, name)).toBe(httpOnly);
       }
     }
+  });
+});
+
+describe("theftHours", () => {
+  it("caps a stolen credential by its remaining life and, when revocable, by detection", () => {
+    const xs = [
+      { u: 0.5, detectH: 2 },
+      { u: 0, detectH: 30 },
+    ];
+    expect(SCHEMES.map((x) => theftHours(xs, x))).toEqual([
+      { signIns: 22, xssH: 18, diskH: 18 },
+      { signIns: 1, xssH: 0.2, diskH: 16 },
+      { signIns: 1, xssH: 0, diskH: 16 },
+      { signIns: 22, xssH: 0, diskH: 5 },
+    ]);
   });
 });

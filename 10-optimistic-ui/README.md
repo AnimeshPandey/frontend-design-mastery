@@ -20,6 +20,8 @@ A like button that waits 200 ms RTT feels broken. Optimistic UI updates local st
 
 Demo contrasts optimistic paint at 0 ms vs pessimistic paint at RTT, plus a failed like rollback.
 
+The third comparison asks which actions deserve optimism. `trials` draws 10,000 uses of four actions, each with its own failure rate and response time, and assumes people move on about 2 s after they see success. Optimistic likes saved 1992 s of waiting; of 16 failures, 2 arrived after the person had moved on. Renames failed 6% of the time because the name was taken, so 554 people watched a rename snap back, a rollback rate high enough to check the name before showing success. Payments saved the most waiting, 27293 s, because they are slow, and the same slowness hid their failures: 245 of 360 arrived after the person had left believing they had paid.
+
 Server truth wins over client truth: optimistic state is a guess until the response arrives. Optimistic concurrency adds a version or ETag to each write so the server rejects an edit made against stale data (HTTP 412) instead of overwriting a newer one.
 
 ## The code
@@ -39,18 +41,24 @@ SIMULATION: like button; network RTT 200 ms on fake clock
 [1/3] Paint time: optimistic vs pessimistic; rollback restores snapshot
 path                 UI paint at ms  liked after  count
 -------------------  --------------  -----------  -----
-optimistic apply     0               true         11   
-optimistic confirm   200             true         11   
-pessimistic wait     200             true         11   
-rollback after fail  0               false        10   
+optimistic apply     0               true         11
+optimistic confirm   200             true         11
+pessimistic wait     200             true         11
+rollback after fail  0               false        10
 [2/3] What changed
   Optimistic painted at t=0 and confirmed at RTT; pessimistic waited RTT to paint.
   Failed like rolled back from 11 → 10 (exact snapshot).
-[3/3] What the numbers mean
-  Optimism buys instant UI; you must own confirm + rollback.
+[3/3] 10,000 of each action shown optimistically: waiting saved against failures
+action                              failure rate %  waiting saved s  rollbacks seen  failures after the person moved on
+----------------------------------  --------------  ---------------  --------------  ----------------------------------
+like a post                         0.2             1992             14              2
+add to cart                         1               3019             77              14
+rename a file (name already taken)  6               2483             554             74
+pay for an order                    4               27293            115             245
 
 RESULT: optimistic paint 0 ms / confirm 200 ms; pessimistic paint 200 ms.
         Rollback restores the pre-apply snapshot exactly.
+        10,000 each: likes saved 1992 s of waiting with 2 failures after the person moved on; renames showed 554 rollbacks; payments saved 27293 s but 245 of 360 failures arrived after the person had left believing they paid.
 ```
 <!-- demo-output:end -->
 
@@ -66,7 +74,9 @@ RESULT: optimistic paint 0 ms / confirm 200 ms; pessimistic paint 200 ms.
 
 Optimistic updates trade correctness risk for perceived speed: you now own rollback, ordering and duplicate-submit protection. Watch the rollback rate; if it climbs, the optimism is lying to users and a pessimistic flow is the honest choice.
 
-**Model limits:** one queue of whole-state snapshots with instant confirm or rollback; it omits overlapping writes to the same entity that resolve out of order, retries and server-side merges.
+Optimism suits fast, rarely failing, reversible actions. A slow action turns its failures into silent ones because people have moved on by the time the response arrives; show a pending state for those, or make sure a failure reaches the person wherever they are now.
+
+**Model limits:** one queue of whole-state snapshots with instant confirm or rollback; it omits overlapping writes to the same entity that resolve out of order, retries and server-side merges. The action audit uses invented failure rates and response times and assumes people leave after 2 s on average.
 
 ## How it's done in production
 
@@ -79,14 +89,14 @@ Optimistic updates trade correctness risk for perceived speed: you now own rollb
 
 ## Interview angle
 
-1. When is optimistic UI worth the complexity? *Hint:* When failure is rare, the action is reversible and latency is noticeable, as with likes, toggles and reordering. *Follow-up:* When is it wrong?
-2. Design rollback for failed "like". *Hint:* Snapshot the prior state on apply and, on failure, restore that snapshot and show a short error so the UI never keeps a lie. *Follow-up:* What if two likes are in flight and only the first fails?
-3. How do you reconcile server acks that arrive out of order? *Hint:* Tag each mutation with an id and sequence number and apply confirms in order, so a late ack cannot overwrite newer state. *Follow-up:* How does the ordered queue in the first challenge decide?
-4. How do you keep a11y announcements correct during optimistic flips? *Hint:* Announce the settled state through a polite live region and announce rollbacks, so screen reader users are never told something untrue. *Follow-up:* Would you announce the optimistic flip itself at all?
-5. How do you move an optimistic create from a temporary client id to the server id? *Hint:* Show the item under a temporary id, swap in the server id on confirm and remap references such as selection and list order. *Follow-up:* How do you keep the DOM node stable across the id swap?
-6. How does optimistic UI differ from an offline-first outbox? *Hint:* Optimistic UI assumes the network answers soon and rolls back on failure, while an outbox persists intent and replays it after reconnecting. *Follow-up:* Where do idempotency keys belong in each approach?
-7. How do you prevent double-submit while optimistic? *Hint:* Ignore or disable the control while an operation with that id is pending, and make the server request idempotent. *Follow-up:* Why is a client-side flag alone not enough?
-8. Why track the rollback rate as a metric? *Hint:* A rising rollback rate means users saw state that was not true, so it measures the real cost of optimism. *Follow-up:* What rollback rate would make you switch to a pessimistic flow?
+1. When is optimistic UI worth the complexity? *Hint:* When failures are rare, the action is reversible and latency is noticeable: likes saved 1992 s of waiting across 10,000 taps with 16 failures. *Follow-up:* When is it the wrong choice?
+2. How do you roll back a failed like? *Hint:* Snapshot on apply, restore on failure and say so; the demo's failed like went from 11 back to exactly 10. *Follow-up:* What if two likes are in flight and only the first fails?
+3. Why is optimism risky for slow actions? *Hint:* Payments saved 27293 s of waiting, but 245 of 360 failures arrived after the person had left believing they paid. *Follow-up:* Where and how would you tell them?
+4. What does a high rollback rate tell you? *Hint:* Renames failed 6% of the time and 554 people watched a rename snap back; checking the name first would remove most of them. *Follow-up:* What rollback rate would make you switch to a pessimistic flow?
+5. How do you reconcile server acknowledgements that arrive out of order? *Hint:* Tag each mutation with an id and a sequence number and apply confirms in order (challenge 1). *Follow-up:* What should a late acknowledgement for an older write do?
+6. How do you keep screen reader announcements truthful? *Hint:* Announce the settled state through a polite live region, and announce rollbacks too. *Follow-up:* Would you announce the optimistic flip itself?
+7. How do you move an optimistic create from a temporary id to the server id? *Hint:* Show it under a client id, swap in the server id on confirm and remap selection and order. *Follow-up:* How do you keep the DOM node stable across the swap?
+8. How do you prevent a double submit while optimistic? *Hint:* Ignore the control while that operation is pending and make the server request idempotent with a key. *Follow-up:* Why is a client-side flag alone not enough?
 
 ## Red flags
 

@@ -1,6 +1,7 @@
 import { fakeClock } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
-import { createHistoryStack, insertTextCommand } from "./undo-redo.js";
+import { mulberry32 } from "../lib/rng.js";
+import { COALESCE, createHistoryStack, insertTextCommand, undoSteps, writing } from "./undo-redo.js";
 
 const clock = fakeClock(0);
 const hist = createHistoryStack(
@@ -50,9 +51,15 @@ table(
     ["after redo-all", restored.length],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  Coalesce collapses keystrokes in a window; history still invertibly restores state.");
+section("[3/3] Writing 3,000 characters: what one undo takes back under each coalescing rule");
+const keys = writing(mulberry32(15), 3_000);
+const co = COALESCE.map((c) => ({ how: c.how, ...undoSteps(keys, c) }));
+table(
+  ["coalescing", "undo steps", "mean characters per undo", "most characters one undo removes"],
+  co.map((r) => [r.how, String(r.steps), String(r.meanChars), String(r.worstChars)]),
+);
 result([
   `coalesced "${word}" → undoDepth ${undoDepthAfterTyping}; 100 edits undo/redo match (len ${restored.length}).`,
   "Coalesced typing = 1 undo step; full undo/redo round-trip matches golden state.",
+  `${keys.length} keystrokes: ${co[0]!.steps} undo steps uncoalesced; a 500 ms window ${co[1]!.steps} steps with up to ${co[1]!.worstChars} characters each; 2 s ${co[2]!.steps} with up to ${co[2]!.worstChars}; word boundaries ${co[3]!.steps} with up to ${co[3]!.worstChars}.`,
 ]);

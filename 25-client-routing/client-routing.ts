@@ -2,6 +2,7 @@
  * Client-side router model: history stack, match, params, scroll restoration, blockers.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type RouteDef = {
   path: string; // e.g. "/users/:id"
   name: string;
@@ -128,6 +129,70 @@ export function createRouter(routes: RouteDef[], initialPath = "/"): RouterModel
     location: () => stack[idx]!.pathname,
     entries: () => stack,
   };
+}
+
+export const ROUTE_COUNT = 12;
+export const RELEASES_H = [10, 16, 34, 40, 58, 64, 82, 88, 106, 112];
+export type Tab = { openH: number; navsH: number[]; routes: number[] };
+
+// Tabs opened in working hours; 30% stay open for days, and the user navigates about every 20 minutes.
+export function openTabs(rng: Rng, n: number, days = 7): Tab[] {
+  const exp = (mean: number) => -Math.log(1 - rng.next()) * mean;
+  return Array.from({ length: n }, () => {
+    const openH = Math.floor(rng.next() * days) * 24 + 8 + rng.next() * 10;
+    const end = Math.min(openH + (rng.next() < 0.3 ? exp(72) : exp(1)), days * 24);
+    const navsH: number[] = [];
+    const routes: number[] = [];
+    for (let h = openH + exp(1 / 3); h < end; h += exp(1 / 3)) {
+      navsH.push(h);
+      routes.push(Math.floor(rng.next() ** 2 * ROUTE_COUNT));
+    }
+    return { openH, navsH, routes };
+  });
+}
+
+export const SKEW_POLICIES = [
+  { how: "delete old chunks on release", kind: "delete" },
+  { how: "delete old chunks, reload when a chunk fails", kind: "reload" },
+  { how: "keep old chunks", kind: "keep" },
+  { how: "keep old chunks, full load on the first navigation after a release", kind: "check" },
+] as const;
+export type SkewPolicy = (typeof SKEW_POLICIES)[number];
+
+const releaseAt = (h: number) => RELEASES_H.filter((r) => r <= h).length;
+
+export function skewRun(tabs: Tab[], p: SkewPolicy) {
+  let failed = 0;
+  let reloads = 0;
+  let stale = 0;
+  let longestH = 0;
+  let navs = 0;
+  for (const t of tabs) {
+    let v = releaseAt(t.openH);
+    let loaded = new Set<number>();
+    t.navsH.forEach((h, i) => {
+      navs++;
+      const live = releaseAt(h);
+      const r = t.routes[i]!;
+      const reload = () => {
+        reloads++;
+        v = live;
+        loaded = new Set();
+      };
+      if (p.kind === "check" && v < live) reload();
+      if (!loaded.has(r) && v < live && p.kind !== "keep") {
+        // A lazy route chunk from a deleted release fails; the user refreshes, or the app does it for them.
+        if (p.kind === "delete") failed++;
+        reload();
+      }
+      loaded.add(r);
+      if (v < live) {
+        stale++;
+        longestH = Math.max(longestH, h - RELEASES_H[v]!);
+      }
+    });
+  }
+  return { navs, failed, reloads, stale, longestH: Math.round(longestH) };
 }
 
 export type NestedRouteDef = { path: string; name?: string; layout?: string; children?: NestedRouteDef[] };

@@ -1,6 +1,7 @@
 /**
  * WebGPU hello-compute model — CPU vs fake GPU dispatch; adapter fallback.
  */
+import type { Rng } from "../lib/rng.js";
 import type { Clock } from "../lib/clock.js";
 import { realClock } from "../lib/clock.js";
 
@@ -85,6 +86,49 @@ export function makeFloatRange(n: number): Float64Array {
   const a = new Float64Array(n);
   for (let i = 0; i < n; i++) a[i] = i % 10;
   return a;
+}
+
+// Whole-cent prices from $0.01 to $100.00, about $50 on average.
+export function priceCents(rng: Rng, n: number): number[] {
+  return Array.from({ length: n }, () => 1 + Math.floor(rng.next() * 10_000));
+}
+
+const f = Math.fround;
+
+export const SUMS: { how: string; total: (cents: number[]) => number }[] = [
+  {
+    how: "f32, one running total",
+    total: (c) => c.reduce((s, x) => f(s + f(x / 100)), 0),
+  },
+  {
+    how: "f32, pairwise reduction as a GPU workgroup does",
+    total: (c) => {
+      let a = c.map((x) => f(x / 100));
+      while (a.length > 1) a = Array.from({ length: Math.ceil(a.length / 2) }, (_, i) => f(a[2 * i]! + (a[2 * i + 1] ?? 0)));
+      return a[0] ?? 0;
+    },
+  },
+  {
+    how: "f32, Kahan compensated loop",
+    total: (c) => {
+      let s = 0;
+      let comp = 0;
+      for (const x of c) {
+        const y = f(f(x / 100) - comp);
+        const t = f(s + y);
+        comp = f(f(t - s) - y);
+        s = t;
+      }
+      return s;
+    },
+  },
+  { how: "u32 whole cents", total: (c) => c.reduce((s, x) => (s + x) >>> 0, 0) / 100 },
+  { how: "f64 (a JavaScript number), one running total", total: (c) => c.reduce((s, x) => s + x / 100, 0) },
+];
+
+export function sumErrors(cents: number[]) {
+  const exact = cents.reduce((a, b) => a + b, 0) / 100;
+  return { exact, errors: SUMS.map((m) => Math.abs(m.total(cents) - exact)) };
 }
 
 export function createUploadBudget(opts: { maxBytes: number }) {

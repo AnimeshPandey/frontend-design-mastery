@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.8.0
+
+Rebuilt foundations: chapters 01-41 each gain a third comparison and new interview questions. Counts are unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.
+
+- Each of chapters 01-41 adds a third comparison to its model, shown as a new `[3/3]` table in the demo with a third RESULT line and covered by a hand-computed unit test. A few examples: chapter 22 runs six attack strings through five output contexts under four escaping approaches, 36 embeds a third-party widget six ways and counts what hostile code inside it can do, 37 prices loading federated remotes at runtime against one build, 39 measures f32 and u32 summation error on 1,000,000 prices, and 41 compares the main-thread cost of a theme switch with color transitions and with a View Transition.
+- Each of those READMEs explains the comparison with the demo's numbers, adds a trade-offs paragraph and extends Model limits with what the new comparison leaves out.
+- All 328 interview questions in chapters 01-41 are rewritten around the new numbers and the chapter's challenges, each with a hint and a follow-up. The flashcard decks are regenerated to match.
+- Chapter numbers, challenge APIs and quiz questions are unchanged.
+
 ## v2.7.0
 
 Security architecture and trust: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.

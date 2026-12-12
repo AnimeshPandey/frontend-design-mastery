@@ -19,6 +19,8 @@ A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHe
 - **batched**: all writes, then all reads → one layout on the first read
 - **interleaved**: write→read each iteration → N layouts
 
+The third comparison asks what each layout costs. `frameLayout` resizes 50 rows a frame on a 5,000-node page at 2 microseconds per node. Reading and writing each row in turn forced 50 layouts of the whole page: 500 ms of layout in one frame, thirty times the 16.7 ms budget. Batching the writes before the reads forced 1 layout, 10 ms. Keeping the interleaved code but giving each fixed-size row `contain: strict` made each row its own layout root, so the 50 forced layouts touched 25 nodes each: 2.5 ms. Taking sizes from `ResizeObserver`, which reports after the frame's normal layout, forced none at all, at the cost of acting on sizes one frame later.
+
 On long pages, CSS containment (`contain: layout paint`) and `content-visibility: auto` stop a change from spreading past its container and skip rendering work for off-screen sections.
 
 ## The code
@@ -39,16 +41,22 @@ SIMULATION: 500 DOM write/read pairs on a LayoutModel
 [1/3] Forced layouts: interleaved vs batched
 strategy                          writes  reads  layouts
 --------------------------------  ------  -----  -------
-interleaved (write→read each)     500     500    500    
-batched (all writes, then reads)  500     500    1      
+interleaved (write→read each)     500     500    500
+batched (all writes, then reads)  500     500    1
 [2/3] What changed
   Interleaving forced a synchronous layout on every iteration.
   Batching dirtied once; the first read paid a single layout.
-[3/3] What the numbers mean
-  Reading geometry after writes in a loop is layout thrashing.
+[3/3] Resizing 50 rows a frame on a 5,000-node page: what each layout costs
+measuring                                            forced layouts  nodes laid out  layout ms per frame
+---------------------------------------------------  --------------  --------------  -------------------
+read and write each row in turn                      50              250000          500
+all writes, then all reads                           1               5000            10
+in turn, rows with contain: strict and a fixed size  50              1250            2.5
+sizes from ResizeObserver after the frame's layout   0               5000            10
 
 RESULT: interleaved 500 layouts; batched 1 layout.
         Same 500 writes and reads — order decides whether you thrash.
+        resizing 50 rows a frame: interleaved 500 ms of layout, batched 10, interleaved inside contained rows 2.5, sizes from ResizeObserver 10 with 0 forced layouts; the frame budget is 16.7 ms.
 ```
 <!-- demo-output:end -->
 
@@ -62,7 +70,9 @@ RESULT: interleaved 500 layouts; batched 1 layout.
 | Cost | O(N) forced layouts | O(1) forced layout | Compositor-friendly |
 | Limits | Scroll handlers thrash hard | Still need accurate geometry | Cannot replace all layout reads |
 
-**Model limits:** one dirty flag for the whole page and a count of forced layouts; it ignores how expensive each layout is, partial layout inside containment boundaries, and style recalculation that needs no layout.
+Batching fixes the count of layouts; containment fixes the size of each one. On a large page you usually need both, and code you cannot reorder, such as a third-party widget, is safest inside a contained box.
+
+**Model limits:** one dirty flag for the whole page and a count of forced layouts; the frame comparison charges a fixed 2 microseconds per node, treats every contained fixed-size row as a layout root, and ignores style recalculation, paint and the one-frame delay of ResizeObserver.
 
 ## How it's done in production
 
@@ -75,14 +85,14 @@ RESULT: interleaved 500 layouts; batched 1 layout.
 
 ## Interview angle
 
-1. What is layout thrashing? Show a 3-line example. *Hint:* Interleaving style writes with geometry reads forces a synchronous layout each time, for example write height then read offsetHeight in a loop. *Follow-up:* How do you fix it?
-2. Why does reading `offsetHeight` after writes flush layout? *Hint:* The browser must return up-to-date geometry, so it recalculates layout immediately instead of waiting for the next frame. *Follow-up:* Which other properties force the same flush?
-3. How would you structure a scroll-linked animation to avoid thrash? *Hint:* Read scroll position once per frame inside requestAnimationFrame, then apply every write using transform. *Follow-up:* Why not read the position inside the scroll event itself?
-4. When is `transform`/`opacity` preferable to top/left? *Hint:* They are compositor-friendly and skip layout, while top and left trigger layout on every frame. *Follow-up:* What does will-change cost you?
-5. How do you detect thrashing in Performance panel? *Hint:* Look for repeated purple Layout blocks with a forced reflow warning inside a single task. *Follow-up:* Which stack frame points at the culprit?
-6. Does React automatically prevent thrashing? Why/why not? *Hint:* No; React batches renders, but your own effects and refs can still interleave DOM reads and writes. *Follow-up:* Where would you place measurement code in a React component?
-7. How does virtualization interact with layout cost? *Hint:* Fewer DOM nodes means each forced layout touches less of the tree, so both cost per layout and node count drop. *Follow-up:* Does virtualizing remove the need to batch reads and writes?
-8. What is CSS `contain` and when does it help? *Hint:* contain promises that a subtree's layout and paint cannot affect the rest, so changes inside need not re-lay out the page. *Follow-up:* What is the risk of contain: size on content with dynamic height?
+1. What is layout thrashing? Show a 3-line example. *Hint:* Writing a height and then reading `offsetHeight` in a loop forces a layout on each read: 500 write and read pairs caused 500 layouts, batched 1. *Follow-up:* How do you fix it without changing the result?
+2. Why does reading `offsetHeight` after a write force layout? *Hint:* The browser must return current geometry, so it lays out immediately instead of at the next frame. *Follow-up:* Which other properties and methods force the same flush?
+3. Why does thrashing get worse as the page grows? *Hint:* Each forced layout covers the dirty page: 50 rows on a 5,000-node page cost 500 ms of layout in one frame. *Follow-up:* How would you find the page's node count in production?
+4. When does CSS containment help even if the code still interleaves? *Hint:* A fixed-size row with `contain: strict` is its own layout root: the same 50 forced layouts cost 2.5 ms. *Follow-up:* What goes wrong with size containment on content whose height changes?
+5. When would you use ResizeObserver instead of reading sizes yourself? *Hint:* It reports after the frame's normal layout, so it forced 0 layouts, but the code acts on sizes one frame late. *Follow-up:* What visual glitch can that one-frame delay cause?
+6. How would you structure a scroll-linked animation to avoid thrashing? *Hint:* Read scroll position once per frame in requestAnimationFrame, then write with transform. *Follow-up:* Why not read inside the scroll event itself?
+7. Does React prevent thrashing for you? *Hint:* No: React batches its own DOM writes, but effects and refs can still interleave reads and writes. *Follow-up:* Where would you put measurement code in a component?
+8. How do you find thrashing in the Performance panel? *Hint:* Look for repeated Layout blocks with a forced reflow warning inside one task, and the stack frame that read geometry. *Follow-up:* How would you catch it in CI before users do?
 
 ## Red flags
 

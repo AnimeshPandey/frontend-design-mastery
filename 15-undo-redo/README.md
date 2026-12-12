@@ -21,6 +21,8 @@ Storing a full document snapshot per keystroke burns memory and makes Undo painf
 
 Collaborative documents change what undo means. A shared stack would undo another person's edit, so editors keep a stack per user and undo only that user's changes, adjusted past what others did since; Yjs's `UndoManager`, for example, tracks only changes from chosen origins ([chapter 57](../57-crdt-and-ot-basics/) covers the merge side). Browsers report the platform's undo command as a `beforeinput` event with `inputType` set to `historyUndo` or `historyRedo`, so an editor can route the shortcut and the Edit menu to its own stack.
 
+The third comparison asks how much one undo should take back. `writing` produces 3003 keystrokes at about 8 a second, with a pause after each sentence and an occasional longer one, and `undoSteps` groups them four ways. Without coalescing, undoing a sentence took one press per character. A 500 ms window made 68 steps averaging 44.2 characters, up to 94: one press could remove most of a sentence. A 2 s window merged across sentence pauses into 32 steps of up to 335 characters, more than most people expect one undo to destroy. Breaking after each space or a 1 s pause gave 515 steps of 5.8 characters on average and never more than 9, roughly one word per undo.
+
 ## The code
 
 - [`createHistoryStack`](undo-redo.ts)
@@ -39,20 +41,26 @@ SIMULATION: coalesced typing + 100-edit undo/redo round-trip
 [1/3] Coalesce a word into one undo step
 metric                   value
 -----------------------  -----
-chars typed              5    
-undo depth after typing  1    
+chars typed              5
+undo depth after typing  1
 text                     hello
 [2/3] 100 edits: undo to empty, redo to end
 checkpoint       text length
 ---------------  -----------
-after 100 edits  100        
-after undo-all   0          
-after redo-all   100        
-[3/3] What the numbers mean
-  Coalesce collapses keystrokes in a window; history still invertibly restores state.
+after 100 edits  100
+after undo-all   0
+after redo-all   100
+[3/3] Writing 3,000 characters: what one undo takes back under each coalescing rule
+coalescing                                               undo steps  mean characters per undo  most characters one undo removes
+-------------------------------------------------------  ----------  ------------------------  --------------------------------
+every keystroke                                          3003        1                         1
+merge keys within 500 ms                                 68          44.2                      94
+merge keys within 2 s                                    32          93.8                      335
+merge within a word; break after a space or a 1 s pause  515         5.8                       9
 
 RESULT: coalesced "hello" → undoDepth 1; 100 edits undo/redo match (len 100).
         Coalesced typing = 1 undo step; full undo/redo round-trip matches golden state.
+        3003 keystrokes: 3003 undo steps uncoalesced; a 500 ms window 68 steps with up to 94 characters each; 2 s 32 with up to 335; word boundaries 515 with up to 9.
 ```
 <!-- demo-output:end -->
 
@@ -66,7 +74,9 @@ RESULT: coalesced "hello" → undoDepth 1; 100 edits undo/redo match (len 100).
 
 Commands keep memory flat by storing operations instead of copies, but every edit type must implement a correct invert, which is where most undo bugs live. Snapshots are trivial and fine for small documents, and become costly once the document is large or edits are frequent.
 
-**Model limits:** commands on an in-memory document with a fixed coalescing window; it omits other users' concurrent edits, selection restore and persisting the history.
+A time window alone ties undo size to typing speed, so fast typists lose whole sentences per press. Break steps on meaning as well, such as words, a change of cursor position or formatting, and keep the window only as an upper bound.
+
+**Model limits:** commands on an in-memory document with a fixed coalescing window; it omits other users' concurrent edits, selection restore and persisting the history. The coalescing comparison types only forward, with no corrections, at invented speeds and pauses.
 
 ## How it's done in production
 
@@ -76,14 +86,14 @@ Commands keep memory flat by storing operations instead of copies, but every edi
 
 ## Interview angle
 
-1. Design undo for a text editor. *Hint:* Model each edit as a command with apply and invert, coalesce adjacent typing into one step and bound the stack. *Follow-up:* Coalesce typing.
-2. How do commands and mementos compare on memory? *Hint:* Commands store small diffs and need correct inverses, while mementos store full snapshots, which is trivial but memory-heavy. *Follow-up:* At what document size do snapshots stop being viable?
-3. How do you undo a multi-step transaction as one step? *Hint:* Group several commands between beginTransaction and commitTransaction so a single undo reverts them all. *Follow-up:* What if a command inside the transaction throws?
-4. Why do naive undo stacks fail in collaborative editing? *Hint:* A local stack would undo other people's edits, so collaborative undo needs per-user operations transformed against remote changes with OT or CRDTs. *Follow-up:* Whose edit should an undo revert?
-5. How should undo behave across async optimistic operations? *Hint:* Undoing an optimistic operation must also cancel or compensate the pending server request, or the two states diverge. *Follow-up:* How does chapter 10's rollback interact with the undo stack?
-6. Should you persist the undo stack, and what are the privacy risks? *Hint:* Persisting lets users undo after a reload but can retain sensitive deleted text, so scope and expire it. *Follow-up:* What would you redact before saving?
-7. What makes selective, non-linear undo hard? *Hint:* Selective undo reverts a command in the middle and must rebase later commands on the new state, which can conflict. *Follow-up:* What happens to a later command that depended on the removed one?
-8. How do you test that every command's inverse is correct? *Hint:* For any command sequence, apply then invert must restore the exact prior state, which a property test can check on random sequences. *Follow-up:* What state does the golden 100-edit round trip compare?
+1. How would you design undo for a text editor? *Hint:* Model each edit as a command with apply and invert, coalesce typing and bound the stack: typing "hello" became one undo step. *Follow-up:* What should end a coalesced step?
+2. How long should the coalescing window be? *Hint:* Over 3003 keystrokes, 500 ms gave steps of up to 94 characters and 2 s up to 335, because a time window merges whatever a fast typist writes. *Follow-up:* What would a slow typist experience with the same window?
+3. Why break undo steps at word boundaries? *Hint:* Breaking after each space or a 1 s pause gave 515 steps of about one word, never more than 9 characters. *Follow-up:* Which other events should end a step?
+4. How do commands and snapshots compare on memory? *Hint:* Commands store small operations but each needs a correct invert; snapshots restore trivially but copy the whole document per step. *Follow-up:* At what document size do snapshots stop being viable?
+5. How do you undo a multi-step transaction as one step? *Hint:* Group commands between a begin and a commit so one undo reverts them all, and roll back if one throws (challenge 1). *Follow-up:* What if a command inside the transaction fails halfway?
+6. Why do naive undo stacks fail in collaborative editing? *Hint:* A shared stack would undo other people's edits, so each user keeps their own stack adjusted past remote changes. *Follow-up:* Whose edit should an undo revert?
+7. How should undo interact with optimistic server writes? *Hint:* Undoing an optimistic operation must also cancel or compensate the pending request, or client and server diverge. *Follow-up:* How does the rollback in chapter 10 interact with the undo stack?
+8. How do you test that every command's inverse is correct? *Hint:* Apply then invert must restore the exact prior state; the demo undid 100 edits to empty and redid them to the same 100 characters. *Follow-up:* How would a property test generate the command sequences?
 
 ## Red flags
 

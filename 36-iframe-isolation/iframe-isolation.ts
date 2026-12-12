@@ -61,6 +61,41 @@ export function createIframeModel(): IframeModel {
   };
 }
 
+export type FrameSetup = { how: string; sameOriginAsApp: boolean; sandbox: string[] | null };
+
+export const FRAME_SETUPS: FrameSetup[] = [
+  { how: "app's own origin, no sandbox", sameOriginAsApp: true, sandbox: null },
+  { how: "app's own origin, allow-scripts allow-same-origin", sameOriginAsApp: true, sandbox: ["allow-scripts", "allow-same-origin"] },
+  { how: "separate origin, no sandbox", sameOriginAsApp: false, sandbox: null },
+  { how: "separate origin, allow-scripts allow-same-origin allow-popups", sameOriginAsApp: false, sandbox: ["allow-scripts", "allow-same-origin", "allow-popups"] },
+  { how: "allow-scripts only", sameOriginAsApp: false, sandbox: ["allow-scripts"] },
+  { how: "sandbox with no tokens", sameOriginAsApp: false, sandbox: [] },
+];
+
+export const FRAME_ATTACKS = ["run script", "navigate the top page", "open popups", "submit forms", "show dialogs", "read or change the app's page and storage"];
+
+export function frameAudit(f: FrameSetup) {
+  const has = (t: string) => f.sandbox === null || f.sandbox.includes(t);
+  const scripts = has("allow-scripts");
+  const ownOrigin = has("allow-same-origin");
+  // Script that shares the app's origin can reach the parent and delete its own sandbox attribute.
+  const escapes = f.sandbox !== null && scripts && ownOrigin && f.sameOriginAsApp;
+  const free = f.sandbox === null || escapes;
+  const can = [
+    scripts,
+    free || has("allow-top-navigation"),
+    free || has("allow-popups"),
+    free || has("allow-forms"),
+    free || has("allow-modals"),
+    scripts && ownOrigin && f.sameOriginAsApp,
+  ];
+  return {
+    attacks: FRAME_ATTACKS.filter((_, i) => can[i]),
+    escapes,
+    widgetWorks: scripts && ownOrigin && (free || has("allow-popups")),
+  };
+}
+
 export function createResizeBridge(opts: { allowedOrigin: string; maxHeight?: number }) {
   let height = 0;
   let rejected = 0;

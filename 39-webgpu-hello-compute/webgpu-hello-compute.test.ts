@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
-import { createWebGpuModel, makeFloatRange } from "./webgpu-hello-compute.js";
+import { createWebGpuModel, makeFloatRange, sumErrors } from "./webgpu-hello-compute.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("webgpu model", () => {
@@ -45,5 +45,15 @@ describe("property: every path computes the same sum", () => {
       expect(auto.path).toBe(available ? "gpu" : "fallback-cpu");
       if (available) expect(auto.elapsedMs).toBe(5 + Math.max(1, Math.ceil(values.length / 2_000_000)));
     }
+  });
+});
+
+describe("sumErrors", () => {
+  it("loses whole units in f32 above 2^24 unless the sum compensates", () => {
+    expect(sumErrors([1_677_721_600, 100, 100])).toEqual({ exact: 16_777_218, errors: [2, 2, 0, 0, 0] });
+  });
+
+  it("wraps u32 cents past $42,949,672.95", () => {
+    expect(sumErrors([4_294_967_295, 1]).errors[3]).toBe(42_949_672.96);
   });
 });

@@ -2,6 +2,7 @@
  * FocusTrap + LiveRegion — modal focus cycle and polite announcements.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type FocusTrap = {
   readonly active: boolean;
   readonly focusId: string | null;
@@ -79,6 +80,78 @@ export function createLiveRegion(
       log.length = 0;
     },
   };
+}
+
+// Notifications arrive in bursts: a burst about every minute, a few messages each, under a second apart.
+export function burstyEvents(rng: Rng, minutes: number): number[] {
+  const exp = (mean: number) => -Math.log(1 - rng.next()) * mean;
+  const out: number[] = [];
+  for (let t = exp(60_000); t < minutes * 60_000; t += exp(60_000)) {
+    let at = t;
+    for (let n = 1 + Math.floor(exp(4)); n > 0; n--) out.push(Math.round((at += exp(400))));
+  }
+  return out.sort((a, b) => a - b);
+}
+
+export const MESSAGE_MS = 1800;
+export const COUNT_MS = 1200;
+export const QUIET_MS = 1000;
+
+export const ANNOUNCERS = [
+  { how: "announce every event", kind: "every" },
+  { how: "replace the region's text on each event", kind: "replace" },
+  { how: "after 1 s of quiet, announce a count", kind: "count" },
+  { how: "announce the first, then a count of the rest", kind: "first" },
+] as const;
+export type Announcer = (typeof ANNOUNCERS)[number];
+
+// One speech channel: an utterance waits until the previous one has finished.
+export function announceRun(events: number[], a: Announcer) {
+  const delays: number[] = [];
+  let free = 0;
+  let utterances = 0;
+  let speechMs = 0;
+  let lost = 0;
+  const speak = (at: number, dur: number, covers: number[]) => {
+    const start = Math.max(at, free);
+    for (const i of covers) delays.push(start - events[i]!);
+    free = start + dur;
+    utterances++;
+    speechMs += dur;
+  };
+  if (a.kind === "replace") {
+    let pending: number | null = null;
+    const flush = (until: number) => {
+      if (pending !== null && Math.max(free, events[pending]!) <= until) {
+        speak(events[pending]!, MESSAGE_MS, [pending]);
+        pending = null;
+      }
+    };
+    events.forEach((t, i) => {
+      flush(t);
+      if (pending !== null) lost++;
+      pending = i;
+      flush(t);
+    });
+    flush(Infinity);
+  } else if (a.kind === "every") events.forEach((t, i) => speak(t, MESSAGE_MS, [i]));
+  else {
+    let batch: number[] = [];
+    const close = () => {
+      const last = events[batch[batch.length - 1]!]!;
+      const rest = a.kind === "first" ? batch.slice(1) : batch;
+      if (rest.length) speak(last + QUIET_MS, COUNT_MS, rest);
+      batch = [];
+    };
+    events.forEach((t, i) => {
+      if (batch.length && t - events[batch[batch.length - 1]!]! >= QUIET_MS) close();
+      if (!batch.length && a.kind === "first") speak(t, MESSAGE_MS, [i]);
+      batch.push(i);
+    });
+    if (batch.length) close();
+  }
+  const meanDelayMs = Math.round(delays.reduce((x, y) => x + y, 0) / delays.length);
+  return { utterances, speechS: speechMs / 1000, meanDelayMs, lost };
 }
 
 export function createNestedFocusTrap() {

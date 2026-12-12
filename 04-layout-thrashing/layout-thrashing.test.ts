@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  MEASURES,
   batchedReadWrite,
+  frameLayout,
   interleavedReadWrite,
   LayoutModel,
 } from "./layout-thrashing.js";
@@ -30,5 +32,16 @@ describe("LayoutModel", () => {
     m.read();
     m.read();
     expect(m.stats().layouts).toBe(before);
+  });
+});
+
+describe("frameLayout", () => {
+  it("charges each forced layout for every node it lays out", () => {
+    expect(MEASURES.map((m) => frameLayout(10, m))).toEqual([
+      { forced: 10, nodes: 50_000, ms: 100 },
+      { forced: 1, nodes: 5_000, ms: 10 },
+      { forced: 10, nodes: 250, ms: 0.5 },
+      { forced: 0, nodes: 5_000, ms: 10 },
+    ]);
   });
 });

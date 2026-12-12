@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hitTest, windowGrid } from "./canvas-virtual-grid.js";
+import { SCROLL_PAINTS, hitTest, scrollRun, windowGrid } from "./canvas-virtual-grid.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("canvas virtual grid", () => {
@@ -60,5 +60,15 @@ describe("property: the window covers the viewport", () => {
         expect(hit.col).toBeLessThan(w.colEnd);
       }
     }
+  });
+});
+
+describe("scrollRun", () => {
+  it("counts draws per scrolling frame for full redraw, copy and strip, and tiles", () => {
+    expect(SCROLL_PAINTS.map((p) => scrollRun([24, 24, 300, 0, -48], p))).toEqual([
+      { frames: 4, meanDraws: 255, p95Draws: 260, maxDraws: 260, memMB: 7.3 },
+      { frames: 4, meanDraws: 46, p95Draws: 131, maxDraws: 131, memMB: 7.3 },
+      { frames: 4, meanDraws: 192, p95Draws: 556, maxDraws: 556, memMB: 16 },
+    ]);
   });
 });

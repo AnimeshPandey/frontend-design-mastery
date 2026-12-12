@@ -1,6 +1,7 @@
 /**
  * React concurrent MODEL (no react package) — transition vs urgent; Suspense timing.
  */
+import type { Rng } from "../lib/rng.js";
 import type { Clock, FakeClock } from "../lib/clock.js";
 import { realClock } from "../lib/clock.js";
 
@@ -119,6 +120,80 @@ export function createSuspense(clock: Clock = realClock()): SuspenseModel {
       showing = false;
     },
   };
+}
+
+export const INPUT_MS = 2;
+export const SLICE_MS = 5;
+export type Word = number[];
+
+// Keys about 180 ms apart, 3 to 9 per word, then a 1.5 s pause before the next word.
+export function typing(rng: Rng, words: number): Word[] {
+  const out: Word[] = [];
+  let t = 0;
+  for (let w = 0; w < words; w++) {
+    const keys: number[] = [];
+    for (let k = 3 + Math.floor(rng.next() * 7); k > 0; k--) keys.push(Math.round((t += 60 + -Math.log(1 - rng.next()) * 120)));
+    out.push(keys);
+    t += 1500;
+  }
+  return out;
+}
+
+export const FILTER_UPDATES = [
+  { how: "setState on every key, 120 ms list render", kind: "sync", renderMs: 120 },
+  { how: "debounce 300 ms, then a 120 ms render", kind: "debounce", renderMs: 120 },
+  { how: "list update in startTransition, 120 ms render", kind: "transition", renderMs: 120 },
+  { how: "startTransition with memoized rows, 30 ms render", kind: "transition", renderMs: 30 },
+] as const;
+export type FilterUpdate = (typeof FILTER_UPDATES)[number];
+
+export function typingRun(words: Word[], u: FilterUpdate) {
+  const R = u.renderMs;
+  const delays: number[] = [];
+  const results: number[] = [];
+  let free = 0;
+  let wasted = 0;
+  let ts = -Infinity;
+  let end = -Infinity;
+  let prevLast = true;
+  for (const keys of words) {
+    keys.forEach((t, i) => {
+      const last = i === keys.length - 1;
+      if (u.kind === "sync") {
+        const shown = Math.max(t, free) + R;
+        delays.push(shown - t);
+        free = shown;
+        if (last) results.push(shown - t);
+        else wasted += R;
+        return;
+      }
+      let start = Math.max(t, free);
+      if (u.kind === "transition" && t >= ts && t < end) {
+        // The key waits for the current slice to end, and the unfinished render is thrown away.
+        start = ts + Math.ceil((t - ts) / SLICE_MS) * SLICE_MS;
+        wasted += start - ts;
+      } else if (u.kind === "transition" && t >= end && !prevLast) wasted += R;
+      free = start + INPUT_MS;
+      delays.push(free - t);
+      if (u.kind === "transition") {
+        ts = free;
+        end = free + R;
+        prevLast = last;
+        if (last) results.push(end - t);
+        return;
+      }
+      const next = keys[i + 1];
+      if (next === undefined || next >= t + 300) {
+        const rs = Math.max(t + 300, free);
+        free = rs + R;
+        if (last) results.push(free - t);
+        else wasted += R;
+      }
+    });
+  }
+  const p75 = (xs: number[]) => Math.round([...xs].sort((a, b) => a - b)[Math.floor(xs.length * 0.75)]!);
+  const mean = (xs: number[]) => Math.round(xs.reduce((a, b) => a + b, 0) / xs.length);
+  return { inputP75: p75(delays), resultsMs: mean(results), wastedS: Math.round(wasted / 100) / 10 };
 }
 
 export type Lane = "urgent" | "transition";

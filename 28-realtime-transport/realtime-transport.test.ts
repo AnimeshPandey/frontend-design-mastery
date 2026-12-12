@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
 import { mulberry32 } from "../lib/rng.js";
-import { createSseClient, createWsClient } from "./realtime-transport.js";
+import { TRANSPORTS, createSseClient, createWsClient, deliver } from "./realtime-transport.js";
 
 describe("realtime transport", () => {
   it("keeps at most one active socket across reconnects", () => {
@@ -74,5 +74,18 @@ describe("property: drops never duplicate or lose events when the client replays
       expect(new Set(applied).size).toBe(applied.length);
       expect(new Set(applied)).toEqual(ids);
     }
+  });
+});
+
+describe("deliver", () => {
+  it("counts requests, bytes and delay per transport", () => {
+    const feed = { events: [1000, 1020, 70_000], phase: 0 };
+    expect(TRANSPORTS.map((t) => deliver(feed, t, 100_000))).toEqual([
+      { requests: 20, bytes: 14_600, delays: [4100, 4080, 100] },
+      { requests: 4, bytes: 3400, delays: [29_100, 29_080, 20_100] },
+      { requests: 6, bytes: 4800, delays: [50, 130, 50] },
+      { requests: 1, bytes: 1480, delays: [50, 50, 50] },
+      { requests: 1, bytes: 1342, delays: [50, 50, 50] },
+    ]);
   });
 });

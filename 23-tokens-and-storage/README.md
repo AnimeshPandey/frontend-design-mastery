@@ -20,6 +20,8 @@ The page's JavaScript can read `localStorage` and `document.cookie`, but the coo
 
 Storage choice limits theft by injected script. It does nothing against malware on the device, which copies cookie files, `HttpOnly` ones included, and replays them from another machine; a stolen session skips two-factor sign-in because the attacker never signs in. [Chapter 131](../131-session-theft-and-device-bound-sessions/) covers the answers: a backend for frontend, short sessions bound to a device key, and step-up checks. Two cookie details matter here as well. The `__Host-` prefix makes the browser reject the cookie unless it is `Secure`, has `Path=/` and no `Domain`, so a sibling subdomain cannot set or overwrite it. `SameSite=Lax` still sends the cookie on top-level `GET` navigations from other sites, so a `GET` that changes state stays open to CSRF.
 
+The third comparison weighs four session designs against two kinds of theft. `incidents` draws 10,000 thefts, each at a random point in the credential's life and noticed about 12 h later on average, when a revocable session is cut off. When injected script copied everything it could read, a JWT in localStorage stayed usable for 12 h on average, since nothing can revoke it; a 15-minute token kept in memory gave 0.1 h; HttpOnly cookies gave none, because script cannot read them (it can still act in the open tab). When malware copied the browser profile from disk, storage stopped mattering: the 30-day refresh or session cookie gave 11.9 h, cut off only by detection, and the localStorage JWT 12 h. Only a short session helped: the 8 h BFF session gave 3.2 h, at the price of signing in every working day, 22 times a month against once.
+
 ## The code
 
 - [`createBrowserStorage`](tokens-and-storage.ts)
@@ -36,18 +38,24 @@ npx vitest run 23-tokens-and-storage
 ```text
 SIMULATION: XSS tries to steal session credentials
 [1/3] localStorage token vs httpOnly cookie
-store                      XSS can read?  detail             
+store                      XSS can read?  detail
 -------------------------  -------------  -------------------
-localStorage access_token  true           100%               
+localStorage access_token  true           100%
 httpOnly session cookie    false          blocked by httpOnly
 [2/3] What changed
   Page JS can read localStorage — XSS exfils the bearer token.
   httpOnly cookies are invisible to document.cookie in the model.
-[3/3] What the numbers mean
-  Token placement decides whether XSS becomes full account takeover.
+[3/3] Four session designs: sign-ins a month against 10,000 thefts of each kind
+session design                                                         sign-ins a month  attacker hours after XSS copies what script can read  attacker hours after malware copies the profile
+---------------------------------------------------------------------  ----------------  ----------------------------------------------------  -----------------------------------------------
+JWT in localStorage, valid 24 h, no revocation                         22                12                                                    12
+15-minute token in memory, 30-day refresh token in an HttpOnly cookie  1                 0.1                                                   11.9
+HttpOnly session cookie, 30 days, revocable on the server              1                 0                                                     11.9
+BFF session in a __Host- cookie, 8 h, revocable                        22                0                                                     3.2
 
 RESULT: localStorage stolen=true; httpOnly stolen=false; document.cookie blocked=true.
         XSS reads localStorage tokens; cannot read httpOnly cookies via the JS API.
+        after an XSS copy, a localStorage JWT gave 12 h, an in-memory token 0.1 h, HttpOnly cookies 0; after malware copied the profile, the 30-day cookie gave 11.9 h and the 8 h BFF session 3.2 h, at 22 sign-ins a month against 1.
 ```
 <!-- demo-output:end -->
 
@@ -61,7 +69,9 @@ RESULT: localStorage stolen=true; httpOnly stolen=false; document.cookie blocked
 
 HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and tokens address. Neither option rescues an app that has XSS, because injected script can still act as the user, so storage choice is a damage limit and not a fix.
 
-**Model limits:** localStorage and a cookie jar with one httpOnly flag; it omits SameSite, path and domain scoping, CSRF, and what an XSS can still do while the tab is open.
+Storage decides what injected script can copy; lifetime and revocation decide how long a copied credential lasts. A short session buys safety with sign-ins, which is why the stronger answers bind the session to the device instead ([chapter 131](../131-session-theft-and-device-bound-sessions/)).
+
+**Model limits:** localStorage and a cookie jar with one httpOnly flag; it omits SameSite, path and domain scoping, CSRF, and what an XSS can still do while the tab is open. The session comparison assumes theft at a uniformly random point in each credential's life, detection after an exponential delay averaging 12 h, and 22 working days a month.
 
 ## How it's done in production
 
@@ -72,14 +82,14 @@ HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and token
 
 ## Interview angle
 
-1. Where do you store session tokens, and why? *Hint:* Prefer a Secure, HttpOnly, SameSite cookie for the session, because page script cannot read it. *Follow-up:* What changes in a mobile WebView?
-2. Why do localStorage tokens fail under XSS? *Hint:* Any injected script can read localStorage and send the token away, as the demo shows with stolen true. *Follow-up:* Would a short-lived token change the answer?
-3. How do you defend a cookie-based session against CSRF? *Hint:* Combine SameSite cookies with an anti-CSRF token or a custom header check, and verify the Origin. *Follow-up:* Why is a CORS policy not a CSRF defence?
-4. How do SameSite Lax, Strict and None differ? *Hint:* Strict never sends cross-site, Lax sends on top-level navigations, and None sends everywhere but requires Secure. *Follow-up:* Which setting is the browser default today?
-5. How should refresh token rotation behave for the user? *Hint:* Issue a new refresh token on each use, invalidate the old one and treat reuse as theft, without logging users out on benign retries. *Follow-up:* What does the user see when a stolen token is detected?
-6. What are the risks of silent token renewal in an iframe? *Hint:* Third-party cookie blocking breaks it, and the embedded flow widens the attack surface and complicates CSP. *Follow-up:* What replaces iframe renewal?
-7. What must be cleared on logout? *Hint:* Server session, cookies, local and session storage, caches and any in-memory tokens, plus a server-side revoke. *Follow-up:* How do you log out other devices?
-8. How does cookie authentication interact with a realtime WebSocket? *Hint:* The handshake carries cookies, so check Origin and refresh auth before expiry, because a socket outlives the token. *Follow-up:* How do you re-authenticate without dropping the socket?
+1. Where do you store session tokens, and why? *Hint:* In a Secure, HttpOnly, SameSite cookie: injected script read the localStorage token in the demo and could not read the HttpOnly one. *Follow-up:* What changes in a mobile WebView?
+2. Why do localStorage tokens fail under XSS? *Hint:* Script copies them, and with no revocation a stolen 24 h JWT stayed usable for 12 h on average. *Follow-up:* Would a shorter lifetime change the answer?
+3. Does keeping the access token in memory help? *Hint:* A 15-minute in-memory token gave an attacker 0.1 h after an XSS copy, but injected script can still read it while the tab is open. *Follow-up:* Where does the refresh token live, and why?
+4. What protects against malware that copies the browser profile? *Hint:* Not storage: the 30-day cookie still gave 11.9 h until detection, and only the 8 h session cut it to 3.2 h, at 22 sign-ins a month. *Follow-up:* How do device-bound sessions change this?
+5. How do SameSite Lax, Strict and None differ? *Hint:* Strict never sends the cookie cross-site, Lax sends it on top-level GET navigations, and None sends it everywhere but requires Secure. *Follow-up:* Why does a state-changing GET stay open to CSRF under Lax?
+6. How do you defend a cookie session against CSRF? *Hint:* SameSite plus an anti-CSRF token or a custom header check, and verify the Origin (challenge 2 compares double-submit with SameSite). *Follow-up:* Why is a CORS policy not a CSRF defence?
+7. How should refresh token rotation behave? *Hint:* Issue a new refresh token on each use, invalidate the old one and treat reuse as theft (challenge 1). *Follow-up:* What does the user see when reuse is detected?
+8. What must be cleared on logout? *Hint:* The server session, cookies, local and session storage, caches and in-memory tokens, plus a server-side revoke. *Follow-up:* How do you log out other devices?
 
 ## Red flags
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSpaNavigator } from "./memory-leaks.js";
+import { cacheRun, createSpaNavigator } from "./memory-leaks.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("SpaNavigator", () => {
@@ -68,5 +68,17 @@ describe("property: only pages without cleanup leak", () => {
       nav.dispose();
       expect(nav.listenerCount).toBe(leaked + (currentCleans ? 0 : current));
     }
+  });
+});
+
+describe("cacheRun", () => {
+  const keys = [1, 2, 1, 3, 4, 1];
+  const sizes = [0, 10, 20, 30, 40];
+  const policy = (p: Partial<{ maxEntries: number; maxKb: number; ttlS: number }>) => ({ maxEntries: Infinity, maxKb: Infinity, ttlS: Infinity, ...p });
+
+  it("keeps everything when unbounded, evicts least recently used, or drops idle entries", () => {
+    expect(cacheRun(keys, sizes, 100, policy({}))).toEqual({ hitPct: 33, endKb: 100, peakKb: 100 });
+    expect(cacheRun(keys, sizes, 100, policy({ maxEntries: 2 }))).toEqual({ hitPct: 17, endKb: 50, peakKb: 70 });
+    expect(cacheRun(keys, sizes, 100, policy({ ttlS: 150 }))).toEqual({ hitPct: 0, endKb: 50, peakKb: 70 });
   });
 });

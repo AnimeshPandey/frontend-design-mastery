@@ -97,6 +97,20 @@ export function clockYield(clock: Clock): YieldFn {
     });
 }
 
+export const YIELD_COST_MS = 0.5;
+export const BUDGETS = [2, 8, 50, 500] as const;
+
+// A click arriving mid-chunk waits for the chunk to end; one arriving between chunks runs at once.
+export function budgetTradeoff(workMs: number, itemMs: number, budgetMs: number) {
+  const perChunk = Math.max(1, Math.floor(budgetMs / itemMs)) * itemMs;
+  const lengths: number[] = [];
+  for (let left = workMs; left > 0; left -= perChunk) lengths.push(Math.min(perChunk, left));
+  const yields = lengths.length - 1;
+  const totalMs = workMs + yields * YIELD_COST_MS;
+  const waitArea = lengths.reduce((a, l) => a + (l * l) / 2, 0);
+  return { yields, totalMs, worstWaitMs: Math.max(...lengths), meanWaitMs: Math.round((waitArea / totalMs) * 10) / 10 };
+}
+
 /** Models scheduler.yield(): the continuation resumes ahead of other queued tasks. */
 export function processWithSchedulerYield<T, R>(
   items: readonly T[],

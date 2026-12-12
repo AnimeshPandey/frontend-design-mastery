@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
-import { createInfiniteScroll } from "./infinite-scroll.js";
+import { PAGINGS, createInfiniteScroll, readFeed } from "./infinite-scroll.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("InfiniteScrollModel", () => {
@@ -63,5 +63,21 @@ describe("property: random page chains", () => {
       expect(s.items).toEqual(kept.flatMap((p) => p.items).slice(0, s.items.length));
       if (s.done) expect(await s.loadMore()).toBe(false);
     }
+  });
+});
+
+describe("readFeed", () => {
+  it("repeats or skips posts with offsets when the list changes, and not with a cursor", () => {
+    const history = [
+      [7, 6, 5, 4, 3, 2, 1],
+      [8, 7, 6, 5, 4, 3, 2, 1],
+      [8, 7, 6, 4, 3, 2, 1],
+    ];
+    expect(PAGINGS.map((p) => readFeed(history, p, 2))).toEqual([
+      { dups: 1, skipped: 1, shown: 5 },
+      { dups: 0, skipped: 1, shown: 5 },
+      { dups: 0, skipped: 1, shown: 6 },
+      { dups: 0, skipped: 0, shown: 6 },
+    ]);
   });
 });

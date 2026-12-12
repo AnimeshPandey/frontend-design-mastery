@@ -1,6 +1,7 @@
 /**
  * Typeahead: debounce keystrokes, abort stale searches, cache hits skip the network.
  */
+import type { Rng } from "../lib/rng.js";
 import type { Clock } from "../lib/clock.js";
 import { realClock } from "../lib/clock.js";
 import { debounce } from "../01-debounce-throttle/debounce-throttle.js";
@@ -110,6 +111,79 @@ export function createTypeahead(opts: TypeaheadOptions): Typeahead {
       pending = false;
     },
   };
+}
+
+export const INDEX_KB = 40;
+const resultKb = (count: number) => 0.3 + 0.1 * Math.min(10, count);
+
+export function catalogue(rng: Rng, n: number, letters = "abcdefgh", len = 6): string[] {
+  return Array.from({ length: n }, () =>
+    Array.from({ length: len }, () => letters[Math.floor(rng.next() * letters.length)]).join(""),
+  ).sort();
+}
+
+const lowerBound = (xs: string[], q: string) => {
+  let lo = 0;
+  let hi = xs.length;
+  while (lo < hi) {
+    const m = (lo + hi) >> 1;
+    if (xs[m]! < q) lo = m + 1;
+    else hi = m;
+  }
+  return lo;
+};
+
+export const prefixCount = (names: string[], q: string) => lowerBound(names, q + "￿") - lowerBound(names, q);
+
+// Type a name from 2 letters until it is in the top 3; 15% of letters are a typo fixed with backspace.
+export function typeName(rng: Rng, names: string[]): string[] {
+  const target = names[Math.floor(rng.next() * names.length)]!;
+  const qs: string[] = [];
+  for (let i = 2; i <= target.length; i++) {
+    if (rng.next() < 0.15) {
+      qs.push(target.slice(0, i - 1) + "z");
+      if (i > 2) qs.push(target.slice(0, i - 1));
+    }
+    const q = target.slice(0, i);
+    qs.push(q);
+    if (lowerBound(names, target) - lowerBound(names, q) < 3) break;
+  }
+  return qs;
+}
+
+export const CACHES = [
+  { how: "no cache", kind: "none" },
+  { how: "exact-match cache", kind: "exact" },
+  { how: "exact match, plus filtering a complete shorter result", kind: "prefix" },
+  { how: "download the 5,000-name index once, search locally", kind: "index" },
+] as const;
+export type Cache = (typeof CACHES)[number];
+
+// A cached result with 10 or fewer matches is complete, so any longer query can filter it.
+export function typeaheadCost(names: string[], users: string[][][], c: Cache) {
+  let queries = 0;
+  let requests = 0;
+  let kb = 0;
+  let local = 0;
+  for (const user of users) {
+    const seen = new Map<string, number>();
+    for (const q of user.flat()) {
+      queries++;
+      const hit =
+        c.kind === "index"
+          ? seen.size > 0
+          : c.kind !== "none" && (seen.has(q) || (c.kind === "prefix" && [...seen].some(([p, k]) => k <= 10 && q.startsWith(p))));
+      if (hit) {
+        local++;
+        continue;
+      }
+      const n = prefixCount(names, q);
+      requests++;
+      kb += c.kind === "index" ? INDEX_KB : resultKb(n);
+      seen.set(q, n);
+    }
+  }
+  return { queries, requests, kb: Math.round(kb * 10) / 10, localPct: Math.round((local / queries) * 100) };
 }
 
 class LruMap<K, V> extends Map<K, V> {

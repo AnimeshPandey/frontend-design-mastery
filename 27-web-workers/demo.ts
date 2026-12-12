@@ -1,6 +1,7 @@
 import { fakeClock, settle } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
-import { createWorkerPool } from "./web-workers.js";
+import { mulberry32 } from "../lib/rng.js";
+import { DATA_MB, FILTER_PLANS, createWorkerPool, filterRun, keystrokeShares } from "./web-workers.js";
 
 const clock = fakeClock(0);
 const mainPool = createWorkerPool({ size: 1, clock, postMessageMs: 2 });
@@ -35,9 +36,15 @@ table(
 section("[2/3] What changed");
 section("  Worker path only pays postMessage overhead on the main thread.");
 section("  Main path blocks for the full parse cost (220ms model).");
-section("[3/3] What the numbers mean");
-section("  Move CPU-heavy work off the main thread when postMessage cost << work.");
+const shares = keystrokeShares(mulberry32(27), 200);
+section(`[3/3] Filter-as-you-type over ${DATA_MB} MB of rows: ${shares.length} keystrokes, four places for the data`);
+const plans = FILTER_PLANS.map((p) => ({ how: p.how, ...filterRun(shares, p) }));
+table(
+  ["plan", "main thread blocked per keystroke ms", "keystrokes with a long task", "time to results ms"],
+  plans.map((r) => [r.how, String(r.blockedMs), String(r.longTasks), String(r.resultMs)]),
+);
 result([
   `main blocked ${mainBlocked}ms; worker main blocked ${workerBlocked}ms.`,
   "Same 5MB parse job — worker keeps the UI thread near zero.",
+  `${shares.length} keystrokes: main thread ${plans[0]!.blockedMs} ms blocked each; cloning the dataset to a worker ${plans[1]!.blockedMs} ms and ${plans[1]!.resultMs} ms to results; matching rows back ${plans[2]!.blockedMs} ms with ${plans[2]!.longTasks} long tasks; visible rows only ${plans[3]!.blockedMs} ms and 0 long tasks.`,
 ]);

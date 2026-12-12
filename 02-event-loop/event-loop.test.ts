@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classicOrder, runEventLoopModel } from "./event-loop.js";
+import { chunked, classicOrder, runEventLoopModel, YIELDS } from "./event-loop.js";
 
 describe("runEventLoopModel", () => {
   it("runs sync, then microtasks, then macrotasks", () => {
@@ -49,5 +49,16 @@ describe("runEventLoopModel", () => {
       { kind: "promise", label: "micro" },
     ]);
     expect(order).toEqual(["micro", "a", "b"]);
+  });
+});
+
+describe("yielding between chunks", () => {
+  it("paints only between tasks and pays the 4 ms clamp on nested timers", () => {
+    expect(YIELDS.map((y) => chunked(10, 5, y))).toEqual([
+      { totalMs: 50, frames: 1, worstInputMs: 50 },
+      { totalMs: 50, frames: 1, worstInputMs: 50 },
+      { totalMs: 62, frames: 4, worstInputMs: 5 },
+      { totalMs: 50, frames: 4, worstInputMs: 5 },
+    ]);
   });
 });

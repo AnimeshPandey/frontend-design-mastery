@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
 import { createFakeNetwork } from "../lib/fake-network.js";
-import { LatestOnlyFetcher } from "./abort-races-and-stale.js";
+import { LatestOnlyFetcher, SEARCHES, searchRun } from "./abort-races-and-stale.js";
 
 describe("LatestOnlyFetcher", () => {
   it("ignores stale responses after a newer query", async () => {
@@ -41,5 +41,17 @@ describe("LatestOnlyFetcher", () => {
     await settle(clock, p, 50);
     expect(f.inFlight()).toBe(0);
     expect(net.inFlight()).toBe(0);
+  });
+});
+
+describe("searchRun", () => {
+  it("shows a slow older response, ignores it, stops downloading it, or never sends it", () => {
+    const ts = [{ keys: [0, 100], latency: [300, 50] }];
+    expect(SEARCHES.map((x) => searchRun(ts, x))).toEqual([
+      { stale: 1, wrongEnd: 1, serverRuns: 2, downloads: 2 },
+      { stale: 0, wrongEnd: 0, serverRuns: 2, downloads: 2 },
+      { stale: 0, wrongEnd: 0, serverRuns: 2, downloads: 1 },
+      { stale: 0, wrongEnd: 0, serverRuns: 1, downloads: 1 },
+    ]);
   });
 });

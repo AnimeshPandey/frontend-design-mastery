@@ -2,6 +2,7 @@
  * SpaNavigator model: mount/unmount pages and count retained listeners.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type Listener = () => void;
 
 export type PageHooks = {
@@ -81,6 +82,61 @@ export function createSpaNavigator(): SpaNavigator {
       currentCleanup = undefined;
     },
   };
+}
+
+// Popular items are opened far more often than the rest (a Zipf distribution with exponent 0.9).
+export function zipfKeys(rng: Rng, n: number, items: number): number[] {
+  const cdf: number[] = [];
+  let total = 0;
+  for (let r = 1; r <= items; r++) cdf.push((total += r ** -0.9));
+  return Array.from({ length: n }, () => {
+    const x = rng.next() * total;
+    let lo = 0;
+    let hi = items - 1;
+    while (lo < hi) {
+      const m = (lo + hi) >> 1;
+      if (cdf[m]! < x) lo = m + 1;
+      else hi = m;
+    }
+    return lo;
+  });
+}
+
+export type CachePolicy = { maxEntries: number; maxKb: number; ttlS: number };
+
+export const CACHE_POLICIES = [
+  { how: "unbounded Map", maxEntries: Infinity, maxKb: Infinity, ttlS: Infinity },
+  { how: "LRU, at most 200 entries", maxEntries: 200, maxKb: Infinity, ttlS: Infinity },
+  { how: "LRU, at most 1,000 entries", maxEntries: 1_000, maxKb: Infinity, ttlS: Infinity },
+  { how: "LRU, at most 20 MB", maxEntries: Infinity, maxKb: 20_000, ttlS: Infinity },
+  { how: "drop entries unused for 10 minutes", maxEntries: Infinity, maxKb: Infinity, ttlS: 600 },
+] as const;
+
+// A Map keeps insertion order, so re-inserting on every hit leaves the least recently used entry first.
+export function cacheRun(keys: number[], sizesKb: number[], gapS: number, c: CachePolicy) {
+  const m = new Map<number, number>();
+  let kb = 0;
+  let peakKb = 0;
+  let hits = 0;
+  const drop = (k: number) => {
+    m.delete(k);
+    kb -= sizesKb[k]!;
+  };
+  keys.forEach((k, i) => {
+    const now = i * gapS;
+    for (const [old, at] of m) {
+      if (now - at <= c.ttlS) break;
+      drop(old);
+    }
+    if (m.has(k)) {
+      hits++;
+      m.delete(k);
+    } else kb += sizesKb[k]!;
+    m.set(k, now);
+    while (m.size > c.maxEntries || kb > c.maxKb) drop(m.keys().next().value!);
+    peakKb = Math.max(peakKb, kb);
+  });
+  return { hitPct: Math.round((hits / keys.length) * 100), endKb: kb, peakKb };
 }
 
 type HeapNode = { id: string; attached: boolean };

@@ -3,6 +3,8 @@ import {
   createEffectModel,
   createLeakyEffectModel,
   reconcileList,
+  EFFECT_DEPS,
+  chatEffectRun,
 } from "./react-keys-lists-effects.js";
 import { mulberry32 } from "../lib/rng.js";
 
@@ -77,5 +79,17 @@ describe("property: state follows stable keys", () => {
       clean.unmount();
       expect(clean.listenerCount()).toBe(0);
     }
+  });
+});
+
+describe("chatEffectRun", () => {
+  it("counts connections, leaked sockets and misplaced or missed messages per dependency list", () => {
+    const session = { screen: [0, 0, 1, 1, 0], emits: [[], [0], [0, 1], [1], [0]] };
+    expect(EFFECT_DEPS.map((x) => chatEffectRun(session, x))).toEqual([
+      { opened: 5, openAtEnd: 1, wrong: 0, missed: 0 },
+      { opened: 1, openAtEnd: 1, wrong: 1, missed: 2 },
+      { opened: 3, openAtEnd: 3, wrong: 2, missed: 0 },
+      { opened: 3, openAtEnd: 1, wrong: 0, missed: 0 },
+    ]);
   });
 });

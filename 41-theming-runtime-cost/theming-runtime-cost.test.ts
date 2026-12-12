@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createThemingModel } from "./theming-runtime-cost.js";
+import { THEME_SWITCHES, createThemingModel, switchCost } from "./theming-runtime-cost.js";
 import { mulberry32 } from "../lib/rng.js";
 import type { ThemeMode } from "./theming-runtime-cost.js";
 
@@ -41,5 +41,15 @@ describe("property: a blocking theme script never paints the wrong theme", () =>
       expect(unblocked.appliedTheme).toBe(resolved);
       expect(unblocked.foucFrames === 0).toBe(fallback === resolved);
     }
+  });
+});
+
+describe("switchCost", () => {
+  it("repeats restyle and paint every frame for color transitions but not for a View Transition", () => {
+    expect(THEME_SWITCHES.map((x) => switchCost({ elements: 4000, slow: 2 }, x))).toEqual([
+      { setup: 40, perFrame: 0, frames: 0, mainMs: 40 },
+      { setup: 40, perFrame: 40, frames: 15, mainMs: 640 },
+      { setup: 44, perFrame: 0, frames: 15, mainMs: 44 },
+    ]);
   });
 });

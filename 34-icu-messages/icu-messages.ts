@@ -104,6 +104,33 @@ export function unsafeConcat(parts: string[]): string {
   return parts.join("");
 }
 
+export const PLURAL_LOCALES = ["en", "fr", "pl", "ru", "ar"] as const;
+
+const slavicTeensForgotten = (n: number) => (n === 1 ? "one" : n % 10 >= 2 && n % 10 <= 4 ? "few" : "many");
+const pickPluralRule = (n: number, l: string) => {
+  if (!l.startsWith("pl")) return n === 1 ? "one" : "other";
+  if (n === 1) return "one";
+  const t = n % 100;
+  return n % 10 >= 2 && n % 10 <= 4 && !(t >= 12 && t <= 14) ? "few" : "many";
+};
+
+export const PLURAL_PICKERS: { how: string; pick: (n: number, locale: string) => string }[] = [
+  { how: "n === 1 ? one : other, in every locale", pick: (n) => (n === 1 ? "one" : "other") },
+  { how: "hand-written few/many for pl and ru, teens forgotten", pick: (n, l) => (l === "pl" || l === "ru" ? slavicTeensForgotten(n) : n === 1 ? "one" : "other") },
+  { how: "this chapter's pickPlural: Polish rule, English elsewhere", pick: pickPluralRule },
+  { how: "Intl.PluralRules", pick: (n, l) => new Intl.PluralRules(l).select(n) },
+];
+
+// Assumes the catalog holds the right text for every CLDR category, so a wrong category means wrong words.
+export function wrongPlurals(pick: (n: number, locale: string) => string, upTo = 100): number[] {
+  return PLURAL_LOCALES.map((l) => {
+    const truth = new Intl.PluralRules(l);
+    let wrong = 0;
+    for (let n = 0; n <= upTo; n++) if (pick(n, l) !== truth.select(n)) wrong++;
+    return wrong;
+  });
+}
+
 type IcuNode = string | { arg: string; kind?: "plural" | "select"; options: Record<string, IcuNode[]> };
 
 function parseIcu(src: string, i = 0, depth = 0): [IcuNode[], number] {

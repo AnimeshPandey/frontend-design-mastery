@@ -19,6 +19,8 @@ Global search fires on every key. Without control you hammer the API, race respo
 
 Production comboboxes follow the WAI-ARIA combobox pattern: focus stays in the input, `aria-activedescendant` names the highlighted option, and a polite live region announces how many results arrived ([chapter 14](../14-selection-and-focus/)). Input methods for Chinese, Japanese and Korean build a character over several keystrokes, so a search fired between `compositionstart` and `compositionend` sends half-typed text; start the debounce after `compositionend`.
 
+The third comparison asks what to cache. `typeName` has 200 people search a catalogue of 5,000 product names 10 times each, typing until the name they want is in the top 3, with a typo and a backspace on 15% of letters. With no cache, 6779 queries made 6779 requests. An exact-match cache answered the prefixes retyped after a backspace and saved 11%. Also filtering a cached shorter result locally, when that result held every match (10 or fewer), answered 23% without a request: once "abc" has returned all 7 of its names, "abcd" is a filter over those 7. Downloading a 40 KB index of every name once per person cut requests to 200 but moved 8000 KB against 5365.9, because 10 searches did not repay the download.
+
 ## The code
 
 - [`createTypeahead`](typeahead.ts): composes [`debounce`](../01-debounce-throttle/debounce-throttle.ts)
@@ -36,20 +38,26 @@ SIMULATION: typeahead keystream + backspace into cache
 [1/3] Debounce + abort + cache
 metric                        value
 ----------------------------  -----
-keystrokes                    6    
-network requests              1    
-cache hits                    1    
-painted results               2    
+keystrokes                    6
+network requests              1
+cache hits                    1
+painted results               2
 last query                    react
-requests after cached retype  0    
+requests after cached retype  0
 [2/3] What changed
   Debounce collapsed the burst; only the final query hit the network first.
   Re-typing a known query served from cache (0 new requests).
-[3/3] What the numbers mean
-  Latest-wins abort + cache keep request count far below keystrokes.
+[3/3] 200 people, 10 searches each, over 5,000 product names
+cache                                                  requests  KB downloaded  queries answered without a request %
+-----------------------------------------------------  --------  -------------  ------------------------------------
+no cache                                               6779      6642.2         0
+exact-match cache                                      6026      5722.8         11
+exact match, plus filtering a complete shorter result  5241      5365.9         23
+download the 5,000-name index once, search locally     200       8000           97
 
 RESULT: keystrokes 6; requests 1; cacheHits 1; painted 2.
         Scripted keystream → requests ≪ keys; backspace hits cache; stale results never paint.
+        6779 queries: no cache 6779 requests; exact-match cache 6026; filtering complete shorter results 5241 (23% answered locally); a downloaded index 200 requests but 8000 KB against 5365.9.
 ```
 <!-- demo-output:end -->
 
@@ -63,7 +71,9 @@ RESULT: keystrokes 6; requests 1; cacheHits 1; painted 2.
 
 Debounce buys fewer requests at the cost of a short pause before results appear, so shorten it for fast APIs and warm caches. A memory cache saves repeat prefixes but needs a bound, and abort alone does not stop a stale response from painting.
 
-**Model limits:** fixed latencies, an exact-match cache and a scripted key sequence; it omits ranking, reuse of cached prefix results, cache expiry and server rate limits.
+A local index wins when the catalogue is small and people search often; it loses on large or fast-changing catalogues and on people who search twice and leave. Prefix filtering is free once the server says a result is complete, so return a total count or a complete flag with each response.
+
+**Model limits:** fixed latencies, an exact-match cache and a scripted key sequence; it omits ranking, cache expiry and server rate limits. The cache comparison draws names from 8 letters, sorts results alphabetically and treats a result of 10 or fewer as complete.
 
 ## How it's done in production
 
@@ -75,14 +85,14 @@ Debounce buys fewer requests at the cost of a short pause before results appear,
 
 ## Interview angle
 
-1. Design autocomplete for global search. *Hint:* Debounce input, abort the in-flight request, cache by query, paint only the latest generation and expose results through an accessible combobox. *Follow-up:* Mobile keyboard.
-2. Where do you put caching: the HTTP cache, an in-memory LRU, or both? *Hint:* Use the HTTP cache for cross-session reuse and a small in-memory LRU for instant backspace and retype, which is what the demo's cache hits measure. *Follow-up:* How big should the LRU be, and what evicts first?
-3. What are the accessibility essentials of the combobox pattern? *Hint:* An input with role combobox, a listbox popup, aria-expanded, aria-controls and aria-activedescendant, so focus stays in the input. *Follow-up:* How do you announce the result count to screen readers?
-4. How do you avoid XSS in highlights? *Hint:* Return highlight ranges as offsets and render text nodes with marks, never concatenate user text into an HTML string. *Follow-up:* Why is escaping the query alone not enough?
-5. Should ranking happen on the client or the server? *Hint:* Rank on the server where the full catalogue and signals live, and re-rank on the client only for recents and local boosts. *Follow-up:* What do you do when cached order disagrees with fresh results?
-6. How do you record impressions without flooding analytics? *Hint:* Log one impression per settled result set and batch or sample it, instead of firing an event per keystroke. *Follow-up:* How do you attribute a selection to its query and rank?
-7. What should typeahead do offline or on slow 2G? *Hint:* Serve cached prefixes, show a clear offline state, lengthen the debounce on slow links and never block typing on the network. *Follow-up:* Would you queue the query to replay on reconnect?
-8. Draw the pipeline that composes debounce and abort. *Hint:* Keystroke to debounce to cache lookup, then fetch with an abort signal, then a generation check before paint. *Follow-up:* Where does each of the two chapters guard against a different failure?
+1. Design autocomplete for global search. *Hint:* Debounce, abort the in-flight request, cache by query and paint only the latest generation: 6 keystrokes made 1 request in the demo. *Follow-up:* What changes on a mobile keyboard?
+2. What should the typeahead cache hold? *Hint:* Exact matches saved 11% of 6779 requests; filtering complete shorter results locally saved 23%. *Follow-up:* How does the client know a result is complete?
+3. When would you download the whole index instead? *Hint:* It cut requests from 6779 to 200 but moved 8000 KB against 5365.9 for 10 searches each, so it pays off for small catalogues and frequent searchers. *Follow-up:* How would you keep the index fresh?
+4. Where should suggestion caching live: the HTTP cache, an in-memory LRU, or both? *Hint:* The HTTP cache gives reuse across sessions; a small in-memory LRU makes backspace and retype instant (challenge 1 bounds it). *Follow-up:* How big should the LRU be, and what evicts first?
+5. What are the accessibility essentials of the combobox pattern? *Hint:* An input with role combobox, a listbox popup, `aria-expanded`, `aria-controls` and `aria-activedescendant`, so focus stays in the input. *Follow-up:* How do you announce the result count?
+6. How do you avoid XSS in highlights? *Hint:* Return highlight ranges as offsets and render text nodes with mark elements, never an HTML string built from user text (challenge 2). *Follow-up:* Why is escaping the query alone not enough?
+7. What goes wrong with Chinese, Japanese and Korean input? *Hint:* An input method composes a character over several keystrokes, so searching before `compositionend` sends half-typed text. *Follow-up:* How would you test that without an input method installed?
+8. Draw the pipeline that composes debounce, cache and abort. *Hint:* Keystroke, then debounce, then a cache lookup that also aborts the in-flight search, then a fetch with a signal, then a generation check before paint. *Follow-up:* Which step stops a stale response from painting?
 
 ## Red flags
 

@@ -1,6 +1,7 @@
 import { fakeClock } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
-import { debounce, throttle } from "./debounce-throttle.js";
+import { mulberry32 } from "../lib/rng.js";
+import { AUTOSAVE, autosave, debounce, throttle, typing } from "./debounce-throttle.js";
 
 const events = 200;
 const times: number[] = [];
@@ -62,9 +63,15 @@ table(
 section("[2/3] What changed");
 section("  Debounce waited for a 300 ms pause; only the quiet end fired.");
 section("  Throttle allowed about one call per 100 ms across the burst.");
-section("[3/3] What the numbers mean");
-section(`  Without control you would hit the network ${raw} times for one query.`);
+section("[3/3] Autosaving a 5-minute draft: requests against keys lost if the tab crashes");
+const keys = typing(mulberry32(1), 300_000);
+const saves = AUTOSAVE.map((a) => ({ how: a.how, ...autosave(keys, a) }));
+table(
+  ["autosave", "saves", "keys lost at a crash (mean)", "keys lost at a crash (worst)"],
+  saves.map((r) => [r.how, String(r.saves), String(r.meanLost), String(r.worstLost)]),
+);
 result([
   `raw ${raw} calls; debounce 300 ms → ${deb}; throttle 100 ms → ${thr}.`,
   "Same 200 key events. Debounce collapses the burst; throttle samples it.",
+  `autosaving ${keys.length} keys: every keystroke ${saves[0]!.saves} saves; debounce 1 s ${saves[1]!.saves} saves but up to ${saves[1]!.worstLost} keys lost; debounce 3 s ${saves[2]!.saves} and ${saves[2]!.worstLost}; throttle 5 s ${saves[3]!.saves} saves and never more than ${saves[3]!.worstLost}.`,
 ]);

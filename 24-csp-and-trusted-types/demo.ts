@@ -4,6 +4,8 @@ import {
   createTrustedTypesPolicy,
   evaluateScript,
   parseCsp,
+  POLICY_SHAPES,
+  policyAudit,
 } from "./csp-and-trusted-types.js";
 
 const policy = parseCsp(
@@ -52,9 +54,14 @@ table(
     ["TrustedHTML → innerHTML", "false", String(sink.assignments === 1)],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  CSP blocks inline/unowned scripts; Trusted Types rejects string HTML sinks.");
+section("[3/3] Five policy shapes against 7 attacks and 5 legitimate scripts");
+const audits = POLICY_SHAPES.map((p) => ({ how: p.how, ...policyAudit(p) }));
+table(
+  ["script-src shape", "attacks that run (of 7)", "legitimate scripts blocked (of 5)", "what gets through"],
+  audits.map((r) => [r.how, String(r.attacksRun.length), String(r.legitBlocked.length), r.attacksRun.join("; ") || "-"]),
+);
 result([
   `inline blocked=${!inline.allowed}; string sink rejected=${stringRejected}; TrustedHTML assigns=${sink.assignments}.`,
   "Strict CSP blocks inline scripts; string→HTML sink throws under Trusted Types.",
+  `attacks that ran: allowlist + 'unsafe-inline' ${audits[0]!.attacksRun.length}, allowlist ${audits[1]!.attacksRun.length}, nonce ${audits[2]!.attacksRun.length}, nonce + base-uri ${audits[3]!.attacksRun.length} (blocking ${audits[3]!.legitBlocked.length} legitimate script), nonce + strict-dynamic + base-uri ${audits[4]!.attacksRun.length} (blocking ${audits[4]!.legitBlocked.length}).`,
 ]);

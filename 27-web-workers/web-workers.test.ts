@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
-import { createWorkerPool } from "./web-workers.js";
+import { FILTER_PLANS, createWorkerPool, filterCost, filterRun } from "./web-workers.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("WorkerPool", () => {
@@ -51,5 +51,22 @@ describe("property: a pool of N workers", () => {
       expect(pool.totalMainBlockedMs()).toBe(jobs.length * post);
       expect(pool.pending()).toBe(0);
     }
+  });
+});
+
+describe("filterRun", () => {
+  it("charges the main thread for scanning or for cloning, depending on where the data lives", () => {
+    expect(FILTER_PLANS.map((p) => filterCost(0.5, p))).toEqual([
+      { blockedMs: 400, resultMs: 400 },
+      { blockedMs: 300, resultMs: 1000 },
+      { blockedMs: 100, resultMs: 600 },
+      { blockedMs: 0.1, resultMs: 400.2 },
+    ]);
+    expect(FILTER_PLANS.map((p) => filterRun([0.5, 0.001], p))).toEqual([
+      { blockedMs: 400, longTasks: 2, resultMs: 400 },
+      { blockedMs: 250.1, longTasks: 2, resultMs: 900.2 },
+      { blockedMs: 50.1, longTasks: 1, resultMs: 500.2 },
+      { blockedMs: 0.1, longTasks: 0, resultMs: 400.2 },
+    ]);
   });
 });

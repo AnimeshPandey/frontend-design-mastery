@@ -2,6 +2,7 @@
  * Browser-ish HTTP cache policy: freshness via max-age, validation via ETag.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type CacheOutcome = "HIT" | "STALE" | "MISS" | "REVALIDATE";
 
 export type CacheRequest = {
@@ -100,6 +101,80 @@ export function evaluate(
   now: number,
 ): EvaluateResult {
   return new CachePolicy().evaluate(request, stored, now);
+}
+
+export type View = { user: number; at: number; route: number };
+
+// Hours of the day: a session about every 3 hours, with page views about 2 minutes apart.
+export function views(rng: Rng, users: number, hours: number): View[] {
+  const exp = (mean: number) => -Math.log(1 - rng.next()) * mean;
+  const out: View[] = [];
+  for (let user = 0; user < users; user++) {
+    for (let start = rng.next() * 3; start < hours; start += exp(3)) {
+      let at = start;
+      do {
+        out.push({ user, at, route: Math.floor(rng.next() * 10) });
+        at += exp(2 / 60);
+      } while (rng.next() < 0.8 && at < hours);
+    }
+  }
+  return out.sort((a, b) => a.at - b.at);
+}
+
+export const DEPLOYS = [6, 12, 18];
+const HTML_KB = 30;
+const ASSET_KB = 50;
+const REVALIDATE_KB = 0.3;
+
+export const releaseAt = (t: number) => DEPLOYS.filter((d) => d <= t).length;
+
+// Asset 0 is the app shell and changes every deploy; deploy k also changes route asset k.
+export const assetVersion = (asset: number, release: number) =>
+  asset === 0 ? release : DEPLOYS.slice(0, release).filter((_, k) => k + 1 === asset).length;
+
+const routeAssets = (route: number) => [0, 1 + (route % 9), 1 + ((route + 1) % 9), 1 + ((route + 2) % 9)];
+
+export const POLICIES = [
+  { how: "max-age=1 hour on everything, file names without hashes", htmlH: 1, assetH: 1, hashed: false },
+  { how: "no-cache on everything", htmlH: 0, assetH: 0, hashed: false },
+  { how: "hashed assets immutable for a year, HTML no-cache", htmlH: 0, assetH: Infinity, hashed: true },
+  { how: "hashed assets immutable, HTML max-age=10 minutes", htmlH: 1 / 6, assetH: Infinity, hashed: true },
+] as const;
+export type Policy = (typeof POLICIES)[number];
+
+type Entry = { version: number; at: number };
+
+export function deployDay(vs: View[], p: Policy) {
+  const caches = new Map<number, Map<string, Entry>>();
+  let requests = 0;
+  let kb = 0;
+  let outdated = 0;
+  let mixed = 0;
+  const fetch = (cache: Map<string, Entry>, key: string, live: number, size: number, maxAgeH: number, t: number) => {
+    const e = cache.get(key);
+    if (e && t - e.at < maxAgeH) return e.version;
+    requests++;
+    kb += e && e.version === live ? REVALIDATE_KB : size;
+    cache.set(key, { version: live, at: t });
+    return live;
+  };
+  for (const v of vs) {
+    const cache = caches.get(v.user) ?? new Map<string, Entry>();
+    caches.set(v.user, cache);
+    const live = releaseAt(v.at);
+    const release = fetch(cache, `html${v.route}`, live, HTML_KB, p.htmlH, v.at);
+    let old = release < live;
+    let skew = false;
+    for (const a of routeAssets(v.route)) {
+      const want = assetVersion(a, release);
+      const used = p.hashed ? fetch(cache, `${a}@${want}`, want, ASSET_KB, p.assetH, v.at) : fetch(cache, `${a}`, assetVersion(a, live), ASSET_KB, p.assetH, v.at);
+      if (used !== want) skew = true;
+      if (used < assetVersion(a, live)) old = true;
+    }
+    if (old) outdated++;
+    if (skew) mixed++;
+  }
+  return { views: vs.length, perView: Math.round((requests / vs.length) * 100) / 100, mb: Math.round(kb / 100) / 10, outdated, mixed };
 }
 
 export type SwrResult = EvaluateResult & { revalidateInBackground: boolean; body?: unknown };

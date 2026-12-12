@@ -1,5 +1,6 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { createReflowModel } from "./rtl-reflow-layout.js";
+import { mulberry32 } from "../lib/rng.js";
+import { BAR_PX, EXPANSIONS, TOOLBAR_LAYOUTS, createReflowModel, toolbarIssues, toolbars } from "./rtl-reflow-layout.js";
 
 const model = createReflowModel("ltr");
 const boxes = [
@@ -36,9 +37,16 @@ table(
     ["logical start:16", "rtl", rtlLogical.inlineStart, String(rtlLogical.bug)],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  Physical left/right lie in RTL; logical inset/margin mirror correctly.");
+const bars = toolbars(mulberry32(35), 300);
+const labels = bars.reduce((n, b) => n + b.lens.length, 0);
+section(`[3/3] ${bars.length} toolbars, ${labels} labels, in a ${BAR_PX} px bar: what translation does to three layouts`);
+const issues = TOOLBAR_LAYOUTS.map((l, i) => ({ ...l, n: EXPANSIONS.map((e) => toolbarIssues(bars, i, e.factor)) }));
+table(
+  ["layout", "what goes wrong", ...EXPANSIONS.map((e) => e.name)],
+  issues.map((r) => [r.how, r.cost, ...r.n.map(String)]),
+);
 result([
   `physical bugs ${audit.physicalBugs}; logical ok ${audit.logicalOk}.`,
   "Prefer logical CSS properties for RTL-safe layout.",
+  `${labels} labels 60% longer: fixed buttons cut ${issues[0]!.n[2]}; wrapping grew ${issues[1]!.n[2]} of ${bars.length} toolbars; an overflow menu hid ${issues[2]!.n[2]} buttons (English: ${issues[0]!.n[0]}, ${issues[1]!.n[0]}, ${issues[2]!.n[0]}).`,
 ]);

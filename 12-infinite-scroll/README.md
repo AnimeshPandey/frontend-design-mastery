@@ -19,6 +19,8 @@ A feed sentinel fires `IntersectionObserver` callbacks as fast as the user fling
 
 Production feeds start the next request before the user reaches the end: an `IntersectionObserver` with a `rootMargin` of a screen or two watches the sentinel. Infinite lists also need care the model does not measure. A footer below the feed can never be reached, so its links belong elsewhere. Back navigation loses the scroll position unless the loaded pages and offset are restored. Screen reader users need the ARIA feed pattern, `role="feed"` with `aria-setsize` and `aria-posinset` on each article, to know where they are.
 
+The third comparison checks why the model pages by cursor. `feedHistory` replays the server's list for 300 readers who each load 10 pages of 20 while about 4 posts arrive and 0.5 are deleted between pages, and `readFeed` pages it four ways. Offset paging showed 9953 duplicates, about one row in six, because each new post pushed the rest down a row; deletes pulled rows up and skipped 19 posts that the inserts did not cancel out. Dropping ids already shown hid the duplicates, but pages came back short, so readers saw 50047 distinct posts instead of 60000. Paging only the posts that existed at first load stopped the duplicates, yet the deletes alone then skipped 656 posts. A cursor, posts older than the last one shown, showed every post once.
+
 ## The code
 
 - [`createInfiniteScroll`](infinite-scroll.ts): `InfiniteScrollModel` with cursor, lock, pageKeys
@@ -34,21 +36,27 @@ npx vitest run 12-infinite-scroll
 ```text
 SIMULATION: cursor feed, 100 ms pages, terminal after page 2
 [1/3] Rapid sentinel vs loading lock
-metric                    value   
+metric                    value
 ------------------------  --------
-fetch attempts (network)  3       
-pages appended            3       
+fetch attempts (network)  3
+pages appended            3
 page keys                 p0,p1,p2
-items                     6       
-done                      true    
+items                     6
+done                      true
 [2/3] What changed
   Three overlapping loadMore calls collapsed into one in-flight fetch.
   Later pages appended once each; terminal cursor stopped the loop.
-[3/3] What the numbers mean
-  Without a loading lock, rapid scroll would duplicate page keys.
+[3/3] 300 readers, 10 pages of 20 each, about 4 new posts and 0.5 deletes between pages
+paging                                              duplicates shown  posts skipped  distinct posts shown
+--------------------------------------------------  ----------------  -------------  --------------------
+offset: page n is rows 20n to 20n+19                9953              19             50047
+offset, dropping ids already shown                  0                 19             50047
+offset within the posts that existed at first load  0                 656            60000
+cursor: posts older than the last one shown         0                 0              60000
 
 RESULT: fetches 3; pages [p0,p1,p2]; items 6; done=true.
         Rapid sentinel fires → one in-flight load; no duplicate page keys; ends at terminal cursor.
+        300 readers: offset paging showed 9953 duplicates and skipped 19 posts; dropping seen ids hid the duplicates but still skipped 19; paging the first-load snapshot skipped 656; a cursor showed 0 duplicates and skipped 0.
 ```
 <!-- demo-output:end -->
 
@@ -62,7 +70,9 @@ RESULT: fetches 3; pages [p0,p1,p2]; items 6; done=true.
 
 Infinite scroll trades navigability for flow: there are no stable page numbers, deep links are harder and the footer is unreachable. Pair it with a visible end state, and consider a Load more button for lists that must be crawlable.
 
-**Model limits:** a scripted cursor API that never fails; it omits error and retry states, items inserted while paging, memory growth without windowing and scroll restoration on Back.
+Offset paging is only safe on a list that does not change while someone reads it. A cursor needs a stable sort key, usually a timestamp plus an id to break ties, and gives up jumping straight to page n.
+
+**Model limits:** a scripted cursor API that never fails; it omits error and retry states, items inserted while paging, memory growth without windowing and scroll restoration on Back. The paging comparison deletes only among the 200 newest posts and counts skips only between the newest and oldest post each reader saw.
 
 ## How it's done in production
 
@@ -75,14 +85,14 @@ Infinite scroll trades navigability for flow: there are no stable page numbers, 
 
 ## Interview angle
 
-1. Offset vs cursor pagination for an infinite feed? *Hint:* Cursors anchor to a position, so inserts and deletes do not shift pages the way offsets do, avoiding duplicates and gaps. *Follow-up:* Deletes mid-list.
-2. Prevent duplicate page loads under rapid scroll. *Hint:* A loading lock returns immediately while a fetch is in flight, and a pageKey set refuses a key that was already appended. *Follow-up:* Where does the lock live when two components share the feed?
-3. How would you design chat history that scrolls in both directions? *Hint:* Keep cursors for both directions, prepend while preserving the scroll offset, and cap loaded pages to bound memory. *Follow-up:* How do you stop the viewport jumping when older messages prepend?
-4. Restore scroll position when returning to a feed? *Hint:* Persist the cursor list and scroll offset in the router or a cache, then rehydrate the same pages before restoring position. *Follow-up:* What if the feed changed while the user was away?
-5. How do you tune IntersectionObserver rootMargin for a feed? *Hint:* A positive bottom margin fires the sentinel before the user arrives, hiding latency; larger margins prefetch more but waste data. *Follow-up:* How would you pick the margin from measured fetch latency?
-6. Error retry UX without dup pages. *Hint:* Keep the failed cursor, show an inline retry and reuse the same page key, so a successful retry appends exactly once. *Follow-up:* Should failures retry automatically with backoff?
-7. SEO implications of infinite scroll. *Hint:* Crawlers do not scroll, so content beyond the first load needs crawlable paginated URLs or a Load more link fallback. *Follow-up:* How would you expose page URLs without breaking the feed UX?
-8. When should you prefetch the next page? *Hint:* When the sentinel is within a margin of the end and the connection is fast, since prefetching spends data to hide latency. *Follow-up:* How do you avoid prefetching on metered connections?
+1. Offset or cursor pagination for an infinite feed? *Hint:* Offsets shift when posts arrive or go: 9953 duplicates across 300 readers, while a cursor showed every post once. *Follow-up:* What sort key keeps a cursor stable?
+2. Why doesn't dropping duplicate ids fix offset paging? *Hint:* It hides them, but pages come back short: 50047 distinct posts instead of 60000, and deletes still skip posts. *Follow-up:* How would a reader notice short pages?
+3. What do deletes do to offset paging? *Hint:* They pull later rows up, so a page boundary jumps over them: paging a fixed snapshot still skipped 656 posts. *Follow-up:* Why did plain offsets skip only 19?
+4. How do you prevent duplicate page loads under rapid scroll? *Hint:* A loading lock returns while a fetch is in flight and a page-key set refuses a key already appended: three overlapping calls made one fetch. *Follow-up:* Where does the lock live when two components share the feed?
+5. How would you design chat history that scrolls in both directions? *Hint:* Keep a cursor at each end, preserve the scroll offset when prepending and cap loaded pages (challenge 1). *Follow-up:* How do you stop the viewport jumping when older messages prepend?
+6. How do you restore the scroll position when returning to a feed? *Hint:* Persist the cursors and offset in the router or a cache, rehydrate the same pages, then restore the position. *Follow-up:* What if the feed changed while the user was away?
+7. How do you tune the `IntersectionObserver` `rootMargin` for a feed? *Hint:* A bottom margin of a screen or two fires the sentinel early enough to hide fetch latency. *Follow-up:* How would you pick the margin from measured latency?
+8. How do you make a feed usable with a screen reader and crawlable? *Hint:* Use `role="feed"` with `aria-setsize` and `aria-posinset`; crawlers do not scroll, so expose paginated URLs or a Load more link. *Follow-up:* How do you expose page URLs without breaking the feed?
 
 ## Red flags
 

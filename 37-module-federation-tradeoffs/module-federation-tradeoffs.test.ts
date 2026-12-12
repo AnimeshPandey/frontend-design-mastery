@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFederationModel } from "./module-federation-tradeoffs.js";
+import { COMPOSITIONS, composeLoad, createFederationModel } from "./module-federation-tradeoffs.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("federation model", () => {
@@ -42,5 +42,16 @@ describe("property: sharing never costs more than isolation", () => {
       expect(same.bundleBytes("shared")).toEqual({ totalBytes: hostDeps.reduce((a, d) => a + d.bytes, 0), duplicated: [], shared: names });
       for (let r = 0; r < remotes; r++) expect(f.loadRemote(`r${r}`).hostUp).toBe(true);
     }
+  });
+});
+
+describe("composeLoad", () => {
+  it("adds round trips for runtime discovery and bytes for a duplicated framework", () => {
+    expect(COMPOSITIONS.map((c) => composeLoad({ rttMs: 100, msPerKB: 5 }, c))).toEqual([
+      { kb: 290, requests: 4, ms: 1650 },
+      { kb: 310, requests: 6, ms: 1950 },
+      { kb: 310, requests: 6, ms: 1750 },
+      { kb: 410, requests: 6, ms: 2450 },
+    ]);
   });
 });

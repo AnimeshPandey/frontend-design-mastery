@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createReflowModel } from "./rtl-reflow-layout.js";
+import { EXPANSIONS, createReflowModel, labelPx, toolbarIssues } from "./rtl-reflow-layout.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("rtl reflow", () => {
@@ -36,5 +36,17 @@ describe("property: logical properties mirror, physical ones do not", () => {
       const physical = boxes.filter((b) => "left" in b).length;
       expect(createReflowModel().audit(boxes)).toEqual({ physicalBugs: physical, logicalOk: boxes.length - physical });
     }
+  });
+});
+
+describe("toolbarIssues", () => {
+  it("cuts, wraps or hides labels as translations get longer", () => {
+    const bar = [{ lens: [5, 10, 13, 13, 13, 13], noise: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5] }];
+    expect(labelPx(5, 1.3, 0.5)).toBe(88);
+    expect([0, 1, 2].map((i) => EXPANSIONS.map((e) => toolbarIssues(bar, i, e.factor)))).toEqual([
+      [0, 4, 5],
+      [0, 1, 1],
+      [0, 2, 2],
+    ]);
   });
 });

@@ -1,5 +1,5 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { createReconciler, h } from "./react-reconciliation-model.js";
+import { STATE_HOMES, createReconciler, h, keystrokeCost } from "./react-reconciliation-model.js";
 
 const rec = createReconciler();
 const child = (n: number) => h("Child", { n }, []);
@@ -21,9 +21,14 @@ table(
 section("[2/3] What changed");
 section("  Identical props bail out — zero child work on the second pass.");
 section("  A prop change commits and walks children again.");
-section("[3/3] What the numbers mean");
-section("  Memo/bailout is why pure props protect subtrees.");
+section("[3/3] One keystroke in a 275-component page: where the form state lives");
+const homes = STATE_HOMES.map((x) => ({ how: x.how, ...keystrokeCost(x) }));
+table(
+  ["form state", "components rendered", "memo or selector checks", "ms per keystroke"],
+  homes.map((r) => [r.how, String(r.renders), String(r.compares), String(r.ms)]),
+);
 result([
   `same props → ${same.childWork} child work; prop change → ${changed.childWork} child work.`,
   "VDOM model: same props ⇒ 0 child work.",
+  `one keystroke: App state rendered ${homes[0]!.renders} components in ${homes[0]!.ms} ms; memo ${homes[1]!.renders} after ${homes[1]!.compares} checks; a shared context ${homes[2]!.renders}; a store with selectors ${homes[3]!.renders} after ${homes[3]!.compares} selector runs; local state ${homes[4]!.renders}.`,
 ]);

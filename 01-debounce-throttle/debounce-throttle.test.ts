@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
-import { debounce, throttle } from "./debounce-throttle.js";
+import { AUTOSAVE, autosave, debounce, throttle } from "./debounce-throttle.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("debounce", () => {
@@ -89,5 +89,17 @@ describe("property: random bursts", () => {
       expect(debounced).toEqual(expected);
       for (let k = 1; k < throttled.length; k++) expect(throttled[k]! - throttled[k - 1]!).toBeGreaterThanOrEqual(wait);
     }
+  });
+});
+
+describe("autosave", () => {
+  it("trades saves against keys lost at a crash", () => {
+    const keys = [0, 100, 200, 2_000, 2_100];
+    expect(AUTOSAVE.map((a) => autosave(keys, a))).toEqual([
+      { saves: 5, meanLost: 0, worstLost: 0 },
+      { saves: 2, meanLost: 1.6, worstLost: 3 },
+      { saves: 1, meanLost: 3, worstLost: 5 },
+      { saves: 2, meanLost: 2, worstLost: 4 },
+    ]);
   });
 });

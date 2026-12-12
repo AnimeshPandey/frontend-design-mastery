@@ -3,6 +3,9 @@ import {
   createHydrationModel,
   renderStable,
   renderWithNow,
+  RENDER_MODES,
+  loadTimeline,
+  renderModeRun,
 } from "./ssr-hydration.js";
 import { mulberry32 } from "../lib/rng.js";
 
@@ -49,5 +52,22 @@ describe("property: identical inputs never mismatch", () => {
       }
       expect(model.mismatchCount()).toBe(expected);
     }
+  });
+});
+
+describe("loadTimeline", () => {
+  it("puts content and interactivity at different times per rendering mode", () => {
+    const v = { rttMs: 100, cpu: 2, tapAfterMs: 1000 };
+    expect(RENDER_MODES.map((m) => loadTimeline(v, m))).toEqual([
+      { lcp: 3330, tti: 3330 },
+      { lcp: 490, tti: 3350 },
+      { lcp: 340, tti: 3200 },
+      { lcp: 490, tti: 830 },
+    ]);
+  });
+
+  it("counts a tap before hydration as dead", () => {
+    const v = { rttMs: 100, cpu: 2, tapAfterMs: 1000 };
+    expect(RENDER_MODES.map((m) => renderModeRun([v], m).deadTapPct)).toEqual([0, 100, 100, 0]);
   });
 });

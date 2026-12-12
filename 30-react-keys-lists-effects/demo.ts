@@ -3,7 +3,11 @@ import {
   createEffectModel,
   createLeakyEffectModel,
   reconcileList,
+  chatEffectRun,
+  chatSession,
+  EFFECT_DEPS,
 } from "./react-keys-lists-effects.js";
+import { mulberry32 } from "../lib/rng.js";
 
 const prev = [
   { id: "a", label: "A" },
@@ -43,9 +47,17 @@ table(
     ["cleanup model", 5, clean.listenerCount()],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  Index keys attach local state to positions; stable ids follow rows.");
+const chat = chatSession(mulberry32(30), 2000);
+const switches = chat.screen.filter((r, i) => i > 0 && r !== chat.screen[i - 1]).length;
+const onScreen = chat.emits.reduce((n, rs, i) => n + rs.filter((r) => r === chat.screen[i]).length, 0);
+section(`[3/3] A chat room effect over ${chat.screen.length} renders and ${switches} room switches (${onScreen} messages for the room on screen)`);
+const deps = EFFECT_DEPS.map((x) => ({ how: x.how, ...chatEffectRun(chat, x) }));
+table(
+  ["effect dependencies", "connections opened", "sockets open at the end", "messages shown in the wrong room or twice", "messages missed"],
+  deps.map((r) => [r.how, String(r.opened), String(r.openAtEnd), String(r.wrong), String(r.missed)]),
+);
 result([
   `index swaps ${bad.swaps}; stable swaps ${good.swaps}; leak listeners ${leak.listenerCount()}; clean after unmount ${clean.listenerCount()}.`,
   "Bad keys swap drafts; missing effect cleanup grows listeners.",
+  `${switches} room switches: an object dependency opened ${deps[0]!.opened} connections; [] missed ${deps[1]!.missed} of ${onScreen} messages; [roomId] without cleanup left ${deps[2]!.openAtEnd} sockets and ${deps[2]!.wrong} misplaced messages; with cleanup ${deps[3]!.opened} connections and none misplaced.`,
 ]);

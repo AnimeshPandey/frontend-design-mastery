@@ -3,6 +3,7 @@
  * intersections cannot duplicate pages.
  */
 
+import type { Rng } from "../lib/rng.js";
 export type PageResult<T> = {
   pageKey: string;
   items: T[];
@@ -67,6 +68,57 @@ export function createInfiniteScroll<T>(
   };
 
   return model;
+}
+
+// The server's newest-first list of ids at each page fetch; deletes hit recent posts.
+export function feedHistory(rng: Rng, pages: number, arrivals: number, deletes: number, start = 1000): number[][] {
+  const poisson = (mean: number) => {
+    let k = 0;
+    for (let p = rng.next(); p > Math.exp(-mean); p *= rng.next()) k++;
+    return k;
+  };
+  let list = Array.from({ length: start }, (_, i) => start - i);
+  let next = start + 1;
+  const out: number[][] = [];
+  for (let k = 0; k < pages; k++) {
+    if (k > 0) {
+      const add = poisson(arrivals);
+      list = [...Array.from({ length: add }, (_, i) => next + add - 1 - i), ...list];
+      next += add;
+      for (let d = poisson(deletes); d > 0; d--) list.splice(Math.floor(rng.next() * 200), 1);
+    }
+    out.push(list);
+  }
+  return out;
+}
+
+export const PAGINGS = [
+  { how: "offset: page n is rows 20n to 20n+19", kind: "offset" },
+  { how: "offset, dropping ids already shown", kind: "dedupe" },
+  { how: "offset within the posts that existed at first load", kind: "snapshot" },
+  { how: "cursor: posts older than the last one shown", kind: "cursor" },
+] as const;
+export type Paging = (typeof PAGINGS)[number];
+
+export function readFeed(history: number[][], p: Paging, size = 20) {
+  const shown = new Set<number>();
+  const top = history[0]![0]!;
+  let dups = 0;
+  let last = Infinity;
+  history.forEach((list, k) => {
+    const page =
+      p.kind === "cursor"
+        ? list.filter((id) => id < last).slice(0, size)
+        : (p.kind === "snapshot" ? list.filter((id) => id <= top) : list).slice(k * size, k * size + size);
+    for (const id of page) {
+      if (!shown.has(id)) shown.add(id);
+      else if (p.kind !== "dedupe") dups++;
+    }
+    if (page.length) last = page[page.length - 1]!;
+  });
+  const oldest = Math.min(...shown);
+  const skipped = history[history.length - 1]!.filter((id) => id <= top && id >= oldest && !shown.has(id)).length;
+  return { dups, skipped, shown: shown.size };
 }
 
 export type Direction = "up" | "down";

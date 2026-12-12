@@ -97,6 +97,31 @@ export function simulateCrp(resources: Resource[]): CrpTimeline {
   return { events, fcpMs, domContentLoadedMs, parseEndMs };
 }
 
+export const NETWORKS = [
+  { name: "fast 4G", rttMs: 40, kbPerMs: 1.25 },
+  { name: "slow 4G", rttMs: 150, kbPerMs: 0.2 },
+] as const;
+export type Network = { name: string; rttMs: number; kbPerMs: number };
+
+export const CSS_PLANS = [
+  { how: "one 180 KB stylesheet for the whole site", htmlKb: 30, cssKb: 180, thirdPartyKb: 0 },
+  { how: "a 40 KB stylesheet per route", htmlKb: 30, cssKb: 40, thirdPartyKb: 0 },
+  { how: "14 KB of critical CSS inlined, the rest loaded later", htmlKb: 44, cssKb: 0, thirdPartyKb: 0 },
+  { how: "inlined, plus a synchronous 90 KB third-party script in the head", htmlKb: 44, cssKb: 0, thirdPartyKb: 90 },
+] as const;
+export type CssPlan = (typeof CSS_PLANS)[number];
+
+export const SCRIPT_RUN_MS = 150;
+
+// A new origin costs DNS, TCP and TLS round trips before the request's own.
+export function firstPaint(p: CssPlan, n: Network) {
+  const ttfb = 4 * n.rttMs;
+  const html = ttfb + p.htmlKb / n.kbPerMs;
+  const css = p.cssKb ? ttfb + n.rttMs + p.cssKb / n.kbPerMs : 0;
+  const thirdParty = p.thirdPartyKb ? ttfb + 4 * n.rttMs + p.thirdPartyKb / n.kbPerMs + SCRIPT_RUN_MS : 0;
+  return Math.round(Math.max(html, css, thirdParty));
+}
+
 export type Preload = { url: string; as: "style" | "script" | "font" | "image"; startMs: number };
 
 export function simulateCrpWithPreload(resources: Resource[], preloads: Preload[]): CrpTimeline {

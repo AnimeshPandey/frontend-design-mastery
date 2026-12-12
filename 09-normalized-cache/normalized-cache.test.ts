@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EntityStore } from "./normalized-cache.js";
+import { EntityStore, UPDATES, renameCost } from "./normalized-cache.js";
 
 describe("EntityStore", () => {
   it("one updateEntity is visible from every list that references the id", () => {
@@ -23,5 +23,24 @@ describe("EntityStore", () => {
     expect(bad.ok).toBe(false);
     expect(bad.missing).toEqual(["missing"]);
     expect(store.listEntities("partial").map((e) => e.id)).toEqual(["1", "3"]);
+  });
+});
+
+describe("renameCost", () => {
+  it("counts stale copies, refetches and re-rendered rows per update strategy", () => {
+    const lists = [
+      [1, 2],
+      [1, 3],
+    ];
+    const edits: [number, number][] = [
+      [0, 0],
+      [1, 1],
+    ];
+    expect(UPDATES.map((u) => renameCost(lists, edits, u))).toEqual([
+      { stale: 1, requests: 0, rows: 2 },
+      { stale: 0, requests: 4, rows: 8 },
+      { stale: 0, requests: 0, rows: 8 },
+      { stale: 0, requests: 0, rows: 3 },
+    ]);
   });
 });

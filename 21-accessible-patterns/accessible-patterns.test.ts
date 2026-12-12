@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFocusTrap, createLiveRegion } from "./accessible-patterns.js";
+import { ANNOUNCERS, announceRun, createFocusTrap, createLiveRegion } from "./accessible-patterns.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("FocusTrap", () => {
@@ -52,5 +52,16 @@ describe("property: focus never leaves the trap", () => {
       for (const m of messages) region.announce(m);
       expect(region.log).toEqual(messages.filter(Boolean));
     }
+  });
+});
+
+describe("announceRun", () => {
+  it("trades speech time, delay and dropped events across announcing strategies", () => {
+    expect(ANNOUNCERS.map((a) => announceRun([0, 500, 900, 5000], a))).toEqual([
+      { utterances: 4, speechS: 7.2, meanDelayMs: 1100, lost: 0 },
+      { utterances: 3, speechS: 5.4, meanDelayMs: 300, lost: 1 },
+      { utterances: 2, speechS: 2.4, meanDelayMs: 1325, lost: 0 },
+      { utterances: 3, speechS: 4.8, meanDelayMs: 600, lost: 0 },
+    ]);
   });
 });

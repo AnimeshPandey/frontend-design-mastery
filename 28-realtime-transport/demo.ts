@@ -1,7 +1,7 @@
 import { fakeClock } from "../lib/clock.js";
 import { mulberry32 } from "../lib/rng.js";
 import { result, section, table } from "../lib/demo-format.js";
-import { createSseClient, createWsClient } from "./realtime-transport.js";
+import { TRANSPORTS, createSseClient, createWsClient, feeds, transportRun } from "./realtime-transport.js";
 
 const drops = 20;
 
@@ -64,9 +64,16 @@ table(
 );
 section("[2/3] Last-Event-ID gap fill");
 section(`  replayed from 10 → ${gap.length} events; applied total ${sse.applied().length}`);
-section("[3/3] What the numbers mean");
-section("  Naive stacks reconnects into an open storm; backoff coalesces; SSE replays gaps.");
+section("[3/3] A notification feed, one hour per user, 1,000 users: five transports");
+const HOUR_MS = 3_600_000;
+const users = feeds(mulberry32(28), 1000, HOUR_MS);
+const ways = TRANSPORTS.map((t) => ({ how: t.how, ...transportRun(users, t, HOUR_MS) }));
+table(
+  ["transport", "requests per user-hour", "KB per user-hour", "mean delay ms"],
+  ways.map((r) => [r.how, String(r.requests), String(r.kb), String(r.delayMs)]),
+);
 result([
   `naive opens ${naiveOpens}; backoff opens ${backedOpens}; SSE replay ${gap.length}.`,
   "At-most-one active socket; Last-Event-ID fills gaps after drops.",
+  `per user-hour: polling every 5 s ${ways[0]!.requests} requests and ${ways[0]!.kb} KB for ${ways[0]!.delayMs} ms of delay; every 30 s ${ways[1]!.delayMs} ms; long polling ${ways[2]!.requests} requests at ${ways[2]!.delayMs} ms; SSE ${ways[3]!.kb} KB and WebSocket ${ways[4]!.kb} KB over one connection.`,
 ]);

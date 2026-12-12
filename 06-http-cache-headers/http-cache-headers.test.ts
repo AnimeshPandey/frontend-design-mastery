@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluate, type StoredResponse } from "./http-cache-headers.js";
+import { POLICIES, deployDay, evaluate, type StoredResponse } from "./http-cache-headers.js";
 
 const base = (over: Partial<StoredResponse> = {}): StoredResponse => ({
   url: "/a",
@@ -44,5 +44,17 @@ describe("evaluate", () => {
 
   it("MISS when nothing is stored", () => {
     expect(evaluate({ url: "/a" }, null, 0).outcome).toBe("MISS");
+  });
+});
+
+describe("deployDay", () => {
+  it("serves an old release from a fresh HTML cache and refetches only changed hashed assets", () => {
+    const vs = [5.9, 6.05, 7].map((at) => ({ user: 0, at, route: 0 }));
+    expect(POLICIES.map((p) => deployDay(vs, p)).map(({ perView, outdated, mixed }) => [perView, outdated, mixed])).toEqual([
+      [3.33, 1, 0],
+      [5, 0, 0],
+      [3, 0, 0],
+      [2.67, 1, 0],
+    ]);
   });
 });

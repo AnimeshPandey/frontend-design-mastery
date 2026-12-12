@@ -14,6 +14,8 @@ Parsing a 5 MB JSON payload, decoding images or sorting a large table on the mai
 
 `createWorkerPool({ size, postMessageMs })` queues `Job`s that carry a simulated CPU cost (`mainBlockedMs`), a `payloadBytes` size and an optional `transfer` flag. `enqueue` runs a job on a pooled worker and charges the main thread only the `postMessage` overhead, with at most `size` jobs running at once. `runOnMain` charges the full cost to the main thread, and `totalMainBlockedMs` sums what the UI thread paid. In the demo the same 5 MB parse blocks the main thread for 220 ms locally and 2 ms through the pool.
 
+The third comparison shows that where the data lives matters more than where the code runs. A filter-as-you-type box searches 20 MB of rows over 1079 keystrokes; `keystrokeShares` makes one letter match about half the rows and each further letter about half again. The model charges 20 ms per MB scanned and 10 ms per MB for structured clone on each side of a message. Filtering on the main thread blocked it for 400 ms on every keystroke. Moving the filter to a worker but posting the dataset with every query still blocked the main thread for 235 ms, the cost of serializing 20 MB, and took 869.9 ms to show results, slower than doing nothing. Keeping the dataset in the worker and cloning the matching rows back cut blocking to 35 ms on average, but 281 keystrokes, the short queries that match many rows, still caused a long task. Sending back only the rows the screen shows left the main thread with 0.1 ms per keystroke and no long tasks. The answer still took 400 ms: a worker frees the main thread, while only less work, such as an index (chapter 13), makes the answer faster.
+
 ## The code
 
 - [`createWorkerPool`](web-workers.ts)
@@ -31,16 +33,22 @@ SIMULATION: 5MB JSON parse — main thread vs worker pool
 [1/3] Main-thread blocked ms
 path         mainBlockedMs  completed
 -----------  -------------  ---------
-main thread  220            1        
-worker pool  2              1        
+main thread  220            1
+worker pool  2              1
 [2/3] What changed
   Worker path only pays postMessage overhead on the main thread.
   Main path blocks for the full parse cost (220ms model).
-[3/3] What the numbers mean
-  Move CPU-heavy work off the main thread when postMessage cost << work.
+[3/3] Filter-as-you-type over 20 MB of rows: 1079 keystrokes, four places for the data
+plan                                                         main thread blocked per keystroke ms  keystrokes with a long task  time to results ms
+-----------------------------------------------------------  ------------------------------------  ---------------------------  ------------------
+filter on the main thread                                    400                                   1079                         400
+worker, dataset cloned with every query                      235                                   1079                         869.9
+dataset kept in the worker, matching rows cloned back        35                                    281                          469.9
+dataset kept in the worker, only the visible rows sent back  0.1                                   0                            400.2
 
 RESULT: main blocked 220ms; worker main blocked 2ms.
         Same 5MB parse job — worker keeps the UI thread near zero.
+        1079 keystrokes: main thread 400 ms blocked each; cloning the dataset to a worker 235 ms and 869.9 ms to results; matching rows back 35 ms with 281 long tasks; visible rows only 0.1 ms and 0 long tasks.
 ```
 <!-- demo-output:end -->
 
@@ -48,7 +56,9 @@ RESULT: main blocked 220ms; worker main blocked 2ms.
 
 Workers remove long tasks from the main thread, but messages cost serialization time and memory, workers cannot touch the DOM, and each one has startup cost. Small jobs lose to postMessage overhead, and large payloads should be transferred rather than cloned. Yielding in chunks (chapter 05) keeps everything on one thread and is simpler when the work needs the DOM or is only slightly too long.
 
-**Model limits:** fixed costs per job and per message; it omits structured clone cost that grows with payload shape, worker start-up time and contention for CPU cores.
+Send data to a worker once and keep it there; then send queries in and small answers out. A message that grows with the dataset, in either direction, puts the cost back on the main thread as structured clone time.
+
+**Model limits:** fixed costs per job and per message; it omits worker start-up time and contention for CPU cores. The filter comparison charges a flat rate per MB for scanning and for structured clone, whatever the shape of the rows, and lets each keystroke finish before the next.
 
 ## How it's done in production
 
@@ -60,14 +70,14 @@ Workers remove long tasks from the main thread, but messages cost serialization 
 
 ## Interview angle
 
-1. What work belongs in a Web Worker, and what does not? *Hint:* Pure CPU work such as parsing, decoding and sorting belongs in a worker, while anything needing the DOM, or tiny work, does not. *Follow-up:* Which task in your own app would you move first?
-2. How do structured clone and transferable objects differ in cost? *Hint:* Structured clone copies the whole payload in time proportional to its size, while transferring an ArrayBuffer moves ownership in near-constant time. *Follow-up:* When is cloning still acceptable?
-3. How would you design a worker pool for image decode jobs? *Hint:* Size the pool near the core count, queue jobs, transfer buffers and reuse workers so startup cost is paid once. *Follow-up:* How many workers would you start on a 4-core phone?
-4. How do you cancel a running worker job? *Hint:* Send a cancel message that the worker checks between chunks, or terminate the worker and respawn it for a hard stop. *Follow-up:* What happens to results that arrive after the cancel?
-5. When would you use a SharedWorker instead of a dedicated worker? *Hint:* When several tabs or iframes must share one connection or cache, since a SharedWorker serves all of them from one thread. *Follow-up:* What is the browser support caveat?
-6. Where does OffscreenCanvas fit with workers? *Hint:* A worker can draw to a transferred OffscreenCanvas, keeping heavy rendering off the main thread. *Follow-up:* What does the main thread still own?
-7. How do you debug worker performance? *Hint:* Use the Performance panel's worker tracks and measure message size, queue wait and main-thread blocked time. *Follow-up:* Which demo number shows the main-thread win?
-8. How do you decide between yielding and moving work to a worker? *Hint:* Yield when the work is short and needs the DOM, and use a worker when it is long, pure CPU and its payload can be transferred cheaply. *Follow-up:* What overhead does the pool add that yielding avoids?
+1. What work belongs in a Web Worker, and what does not? *Hint:* Long pure CPU work such as parsing, decoding and filtering; not DOM work or tiny jobs, where `postMessage` overhead wins (the 5 MB parse went from 220 ms to 2 ms of main-thread time). *Follow-up:* Which task in your app would you move first?
+2. How do structured clone and transferables differ in cost? *Hint:* Clone copies the payload in time that grows with its size; transferring an `ArrayBuffer` moves ownership in near-constant time. *Follow-up:* When is cloning still acceptable?
+3. Why did moving the filter to a worker make it slower? *Hint:* Posting the 20 MB dataset with each query blocked the main thread 235 ms to serialize it, and results took 869.9 ms instead of 400. *Follow-up:* How would you notice this in a profile?
+4. Where should a worker's dataset live? *Hint:* In the worker, sent once: with only the visible rows sent back, main-thread blocking fell to 0.1 ms per keystroke and long tasks to 0. *Follow-up:* What does the main thread need to render a row it does not hold?
+5. Does a worker make the answer arrive sooner? *Hint:* No: results still took 400 ms, the scan time; the worker only moves the work off the main thread, and an index would make the scan itself faster. *Follow-up:* What would you show the user while the worker scans?
+6. How would you size a worker pool for image decoding? *Hint:* Near the core count, with jobs queued, buffers transferred and workers reused so start-up is paid once. *Follow-up:* How many workers on a 4-core phone?
+7. How do you cancel a running worker job? *Hint:* Post a cancel message the worker checks between chunks, or terminate and respawn it for a hard stop (challenge 2). *Follow-up:* What happens to results that arrive after the cancel?
+8. When would you use a SharedWorker instead of a dedicated worker? *Hint:* When several tabs must share one connection or cache from one thread (challenge 1). *Follow-up:* What is the browser support caveat?
 
 ## Red flags
 

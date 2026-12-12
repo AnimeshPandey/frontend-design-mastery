@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createBundleGraph } from "./code-splitting.js";
+import { PREFETCHES, createBundleGraph, prefetchRun } from "./code-splitting.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("BundleGraph", () => {
@@ -57,5 +57,22 @@ describe("property: bytes are downloaded once and preloads remove waiting", () =
       expect(g.navigate("a", { nowMs: 10, networkBytesPerMs: 2 })).toEqual({ waitMs: 0, downloadedBytes: 0, fromCacheBytes: routeBytes });
       expect(g.navigate("b", { nowMs: 1_000, networkBytesPerMs: 2 }).waitMs).toBe(0);
     }
+  });
+});
+
+describe("prefetchRun", () => {
+  it("trades navigation wait for bytes nobody used", () => {
+    const ss = [
+      [
+        { route: 1, dwellMs: 1000, leadMs: 200, strayHover: 2 },
+        { route: 3, dwellMs: 100, leadMs: 0, strayHover: null },
+      ],
+    ];
+    expect(PREFETCHES.map((p) => prefetchRun(ss, p))).toEqual([
+      { meanMs: 450, p95Ms: 550, wasteKb: 0 },
+      { meanMs: 125, p95Ms: 250, wasteKb: 700 },
+      { meanMs: 350, p95Ms: 350, wasteKb: 120 },
+      { meanMs: 175, p95Ms: 350, wasteKb: 120 },
+    ]);
   });
 });
