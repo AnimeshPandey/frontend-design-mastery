@@ -7549,5 +7549,77 @@
       "index",
       "worker"
     ]
+  },
+  {
+    "concept": "automated accessibility rules",
+    "chapter": "126",
+    "also": [
+      "54"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "automated rules",
+      "axe-core"
+    ]
+  },
+  {
+    "concept": "shared accessible components",
+    "chapter": "126",
+    "also": [
+      "21"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "shared components",
+      "hand-built widgets"
+    ]
+  },
+  {
+    "concept": "manual accessibility passes",
+    "chapter": "126",
+    "also": [
+      "14"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "screen reader",
+      "changed flows"
+    ]
+  },
+  {
+    "concept": "impact-based triage",
+    "chapter": "126",
+    "also": [
+      "55"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "blocked",
+      "per day of effort"
+    ]
+  },
+  {
+    "concept": "evidence-based conformance report",
+    "chapter": "126",
+    "also": [
+      "54"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "conformance report",
+      "act rules"
+    ]
+  },
+  {
+    "concept": "accessibility law",
+    "chapter": "126",
+    "also": [
+      "21"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "european accessibility act",
+      "en 301 549"
+    ]
   }
 ]
