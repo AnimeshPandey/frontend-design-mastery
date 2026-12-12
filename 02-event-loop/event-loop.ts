@@ -91,3 +91,38 @@ export function classicOrder(): string[] {
     { kind: "promise", label: "promise-then" },
   ]).order;
 }
+
+export const YIELDS = [
+  { how: "one synchronous loop", kind: "sync" },
+  { how: "await between chunks (microtasks)", kind: "micro" },
+  { how: "setTimeout(0) between chunks", kind: "timeout" },
+  { how: "MessageChannel between chunks", kind: "message" },
+] as const;
+export type Yield = (typeof YIELDS)[number];
+
+export const FRAME_MS = 1000 / 60;
+
+// Paint happens only between tasks; HTML clamps timers nested more than 5 deep to 4 ms.
+export function chunked(chunks: number, chunkMs: number, y: Yield) {
+  if (y.kind === "sync" || y.kind === "micro") {
+    const t = chunks * chunkMs;
+    return { totalMs: t, frames: 1, worstInputMs: t };
+  }
+  let t = 0;
+  let frames = 0;
+  let nextFrame = FRAME_MS;
+  const paintIfDue = () => {
+    if (t < nextFrame) return;
+    frames++;
+    nextFrame = (Math.floor(t / FRAME_MS) + 1) * FRAME_MS;
+  };
+  for (let i = 0; i < chunks; i++) {
+    t += chunkMs;
+    paintIfDue();
+    if (i < chunks - 1 && y.kind === "timeout" && i > 5) {
+      t += 4;
+      paintIfDue();
+    }
+  }
+  return { totalMs: Math.round(t), frames: frames + 1, worstInputMs: chunkMs };
+}
