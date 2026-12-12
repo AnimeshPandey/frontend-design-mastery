@@ -1,3 +1,4 @@
+import type { Rng } from "../lib/rng.js";
 import { realClock } from "../lib/clock.js";
 /**
  * Command history with optional coalesce so a burst of typing becomes one undo step.
@@ -150,4 +151,45 @@ export function insertTextCommand(
       return insertTextCommand(chunk + nextChunk);
     },
   };
+}
+
+export type Key = { at: number; ch: string };
+
+// About 8 keys a second, a pause after each sentence and now and then a longer one to think.
+export function writing(rng: Rng, chars: number): Key[] {
+  const exp = (mean: number) => -Math.log(1 - rng.next()) * mean;
+  const keys: Key[] = [];
+  let at = 0;
+  let words = 0;
+  let sentence = 8 + Math.floor(rng.next() * 8);
+  while (keys.length < chars) {
+    const len = 3 + Math.floor(rng.next() * 6);
+    for (let i = 0; i < len; i++) keys.push({ at: (at += 60 + exp(70)), ch: "w" });
+    if (++words === sentence) {
+      keys.push({ at: (at += 60 + exp(70)), ch: "." });
+      at += 1000 + exp(1000);
+      words = 0;
+      sentence = 8 + Math.floor(rng.next() * 8);
+    } else if (rng.next() < 0.03) at += 3000 + exp(2000);
+    keys.push({ at: (at += 60 + exp(70)), ch: " " });
+  }
+  return keys;
+}
+
+export const COALESCE = [
+  { how: "every keystroke", windowMs: 0, word: false },
+  { how: "merge keys within 500 ms", windowMs: 500, word: false },
+  { how: "merge keys within 2 s", windowMs: 2000, word: false },
+  { how: "merge within a word; break after a space or a 1 s pause", windowMs: 1000, word: true },
+] as const;
+export type Coalesce = (typeof COALESCE)[number];
+
+export function undoSteps(keys: Key[], c: Coalesce) {
+  const sizes: number[] = [];
+  keys.forEach((k, i) => {
+    const prev = keys[i - 1];
+    if (prev && k.at - prev.at <= c.windowMs && !(c.word && prev.ch === " ")) sizes[sizes.length - 1]!++;
+    else sizes.push(1);
+  });
+  return { steps: sizes.length, meanChars: Math.round((keys.length / sizes.length) * 10) / 10, worstChars: Math.max(...sizes) };
 }

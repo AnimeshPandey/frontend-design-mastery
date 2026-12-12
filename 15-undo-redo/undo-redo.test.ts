@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
-import { createHistoryStack, insertTextCommand } from "./undo-redo.js";
+import { COALESCE, createHistoryStack, insertTextCommand, undoSteps } from "./undo-redo.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("HistoryStack", () => {
@@ -71,5 +71,23 @@ describe("property: undo and redo are inverses", () => {
       h.execute(insertTextCommand("z"));
       expect(h.canRedo).toBe(false);
     }
+  });
+});
+
+describe("undoSteps", () => {
+  it("groups keystrokes by time window or by word", () => {
+    const keys = [
+      { at: 0, ch: "a" },
+      { at: 100, ch: "b" },
+      { at: 200, ch: " " },
+      { at: 900, ch: "c" },
+      { at: 3000, ch: "d" },
+    ];
+    expect(COALESCE.map((c) => undoSteps(keys, c))).toEqual([
+      { steps: 5, meanChars: 1, worstChars: 1 },
+      { steps: 3, meanChars: 1.7, worstChars: 3 },
+      { steps: 2, meanChars: 2.5, worstChars: 4 },
+      { steps: 3, meanChars: 1.7, worstChars: 3 },
+    ]);
   });
 });
