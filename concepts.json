@@ -8486,5 +8486,77 @@
       "origin sets",
       "alignment critic"
     ]
+  },
+  {
+    "concept": "FedCM",
+    "chapter": "139",
+    "also": [
+      "73"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "fedcm",
+      "account chooser"
+    ]
+  },
+  {
+    "concept": "sign-in methods without third-party cookies",
+    "chapter": "139",
+    "also": [
+      "124"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "third-party cookies",
+      "redirect fallback"
+    ]
+  },
+  {
+    "concept": "ID token validation",
+    "chapter": "139",
+    "also": [
+      "73"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "aud",
+      "nonce"
+    ]
+  },
+  {
+    "concept": "login CSRF",
+    "chapter": "139",
+    "also": [
+      "73"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "login csrf",
+      "session-bound nonce"
+    ]
+  },
+  {
+    "concept": "iss and sub as the user identifier",
+    "chapter": "139",
+    "also": [
+      "120"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "iss",
+      "sub"
+    ]
+  },
+  {
+    "concept": "federated account linking",
+    "chapter": "139",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "email_verified",
+      "duplicate accounts"
+    ]
   }
 ]
