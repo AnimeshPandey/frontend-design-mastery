@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapeHtml, formatMessage } from "./icu-messages.js";
+import { PLURAL_PICKERS, escapeHtml, formatMessage, wrongPlurals } from "./icu-messages.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("icu-messages", () => {
@@ -46,5 +46,16 @@ describe("property: interpolated values cannot inject markup", () => {
       const few = n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14);
       expect(pl).toBe(n === 1 ? "one" : few ? "few" : "many");
     }
+  });
+});
+
+describe("wrongPlurals", () => {
+  it("counts plural categories that disagree with CLDR for en, fr, pl, ru and ar", () => {
+    expect(PLURAL_PICKERS.map((p) => wrongPlurals(p.pick, 25))).toEqual([
+      [0, 1, 25, 25, 25],
+      [0, 1, 3, 4, 25],
+      [0, 1, 0, 25, 25],
+      [0, 0, 0, 0, 0],
+    ]);
   });
 });

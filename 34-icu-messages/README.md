@@ -14,6 +14,8 @@ Building a sentence by concatenating strings, such as the count plus the word it
 
 A `Catalog` maps message keys to a string, a `PluralForms` object (`one`, `few`, `many`, `other`) or a `SelectForms` object. The formatter picks the plural category for the locale and count, substitutes `#` with the number, and escapes interpolated values with `escapeHtml`, which reports how many characters it escaped. The demo prints English one and other forms and Polish one, few and many forms such as `3 elementy` and `5 elementów`, and shows that formatting `<img src=x onerror=alert(1)>` as a name is escaped instead of opening a sink.
 
+The third comparison counts wrong plural forms. `wrongPlurals` asks each rule for the plural category of every count from 0 to 100 in English, French, Polish, Russian and Arabic and compares it with CLDR's answer from `Intl.PluralRules`; it assumes the catalog has the right text for every category, so a wrong category means wrong words on screen. The English rule, `n === 1 ? one : other`, was wrong for 300 of 505: every count but 1 in Polish and Russian, where integers take one, few or many and never other, 99 in Arabic, which has zero, one, two, few, many and other, and 0 in French, which takes the singular. Hand-written few and many rules for Polish and Russian brought it to 114, but forgot that 12 to 14 take many and that Russian 21, 31 and so on take one, so Russian alone kept 11 errors. This chapter's own `pickPlural` is right for Polish and applies the English rule to Russian, for 200 errors. `Intl.PluralRules` made none.
+
 ## The code
 
 - [`formatMessage`](icu-messages.ts), [`escapeHtml`](icu-messages.ts)
@@ -29,23 +31,29 @@ npx vitest run 34-icu-messages
 ```text
 SIMULATION: ICU plurals EN/PL + safe interpolation
 [1/3] Plural forms
-locale  count  message    
+locale  count  message
 ------  -----  -----------
-en      1      1 item     
-en      5      5 items    
-pl      1      1 element  
-pl      3      3 elementy 
+en      1      1 item
+en      5      5 items
+pl      1      1 element
+pl      3      3 elementy
 pl      5      5 elementów
 [2/3] Interpolation safety
-path           sink/escaped  text preview                            
+path           sink/escaped  text preview
 -------------  ------------  ----------------------------------------
-unsafe concat  sink open     <img src=x onerror=alert                
+unsafe concat  sink open     <img src=x onerror=alert
 formatter      2             Hello, &lt;img src=x onerror=alert(1)&gt
-[3/3] What the numbers mean
-  Message catalogs pick plural categories; escaping blocks XSS sinks.
+[3/3] Plural category for counts 0 to 100: wrong picks per locale, against CLDR (Intl.PluralRules)
+plural rule                                                en  fr  pl   ru   ar  wrong of 505
+---------------------------------------------------------  --  --  ---  ---  --  ------------
+n === 1 ? one : other, in every locale                     0   1   100  100  99  300
+hand-written few/many for pl and ru, teens forgotten       0   1   3    11   99  114
+this chapter's pickPlural: Polish rule, English elsewhere  0   1   0    100  99  200
+Intl.PluralRules                                           0   0   0    0    0   0
 
 RESULT: PL few(3)="3 elementy"; escaped=2 in safe hello.
         ICU-like plural/select + escaped interpolation.
+        wrong plural forms for 0..100 in 5 locales: English rule 300; hand-written Slavic rules 114 (ru 11); one locale's rule reused elsewhere 200; Intl.PluralRules 0.
 ```
 <!-- demo-output:end -->
 
@@ -53,9 +61,11 @@ RESULT: PL few(3)="3 elementy"; escaped=2 in safe hello.
 
 ICU message syntax is the widely supported standard, so translators and tools understand it, but nested plural and select forms get hard to read and need review by speakers. Fluent handles grammar with more expressive messages and a smaller ecosystem. Shipping every locale in the bundle is simple but heavy, so load catalogs lazily per locale, and use pseudo-localization to find hard-coded strings and layout overflow before translations arrive.
 
-The syntax in this chapter is ICU MessageFormat, now called MessageFormat 1. Unicode has since published MessageFormat 2 as part 9 of the CLDR specification (LDML), with a new syntax, explicit selectors and functions, and a stability policy for the functions it defines. A built-in `Intl.MessageFormat` for it is still a Stage 1 proposal at TC39, so no browser ships one. For a new product, the `messageformat` package implements MessageFormat 2 in JavaScript and acts as a polyfill for the proposed API; for an existing ICU catalog, keep the MF1 strings and compile them to MF2 with `@messageformat/icu-messageformat-1` when you move, so translators are not asked to rewrite everything at once.
+The syntax used here is ICU MessageFormat, now called MessageFormat 1. Unicode has since published MessageFormat 2 as part 9 of the CLDR specification (LDML), with a new syntax, explicit selectors and functions, and a stability policy for the functions it defines. A built-in `Intl.MessageFormat` for it is still a Stage 1 proposal at TC39, so no browser ships one. For a new product, the `messageformat` package implements MessageFormat 2 in JavaScript and can polyfill the proposed API; for an existing ICU catalog, keep the MF1 strings and compile them to MF2 with `@messageformat/icu-messageformat-1` when you move, so translators are not asked to rewrite everything at once.
 
-**Model limits:** plural categories for a few locales and `#` substitution; it omits nested select and plural messages, ordinal rules, number and date formatting, and loading catalogs per locale.
+Never write plural rules by hand: the browser ships CLDR's rules in `Intl.PluralRules`, for cardinals and ordinals, and a message format library uses them. Catalogs must then provide every category the locale uses, which a translation tool can check.
+
+**Model limits:** plural categories for a few locales and `#` substitution; it omits nested select and plural messages, ordinal rules, number and date formatting, and loading catalogs per locale. The plural comparison checks whole numbers from 0 to 100 only; fractions and large numbers have rules of their own (Polish uses other for fractions, French many for millions).
 
 ## How it's done in production
 
@@ -70,14 +80,14 @@ The syntax in this chapter is ICU MessageFormat, now called MessageFormat 1. Uni
 
 ## Interview angle
 
-1. Why does string concatenation fail for internationalization? *Hint:* Word order, gender and plural forms differ by language, so a translatable unit must be a whole sentence with placeholders. *Follow-up:* How do you handle a sentence with two plurals?
-2. How do ICU message format and Fluent compare? *Hint:* ICU is the common standard with plural and select syntax, while Fluent allows richer grammar per message but has a smaller ecosystem. *Follow-up:* When would you choose Fluent?
-3. How do you bundle and ship message catalogs? *Hint:* Ship one catalog per locale, loaded on demand, and fall back to a default locale for missing keys. *Follow-up:* What do you show while a catalog loads?
-4. What is pseudo-localization, and when do you use it? *Hint:* Transform source strings into accented, padded, bracketed text to reveal hard-coded strings and layout overflow before translation. *Follow-up:* What would the pseudo-locale have caught in a real app?
-5. How can message interpolation lead to XSS (chapter 22)? *Hint:* If a formatted message is assigned to innerHTML, interpolated user text becomes markup, so escape values or render them as text. *Follow-up:* Where is the safest place to escape?
-6. How does locale negotiation work? *Hint:* Match the user's preferred languages to supported locales, with a fallback chain and an explicit saved user override. *Follow-up:* What if the saved preference is not supported?
-7. How do you format numbers and dates correctly per locale? *Hint:* Use Intl.NumberFormat and Intl.DateTimeFormat with the locale and explicit options, never manual separators. *Follow-up:* How do you test across locales in CI?
-8. How do you split catalogs and lazy-load locales? *Hint:* Split by locale and by feature, load the active locale first, and cache catalogs with content hashes. *Follow-up:* How do you keep catalogs and code in sync?
+1. Why does string concatenation fail for internationalization? *Hint:* Word order, gender and plural forms differ by language, so a translatable unit must be a whole sentence with placeholders. *Follow-up:* How do you handle a sentence with two plurals (challenge 1)?
+2. What goes wrong with `count === 1 ? singular : plural`? *Hint:* It picked the wrong plural form for 300 of 505 counts across 5 locales: every count but 1 in Polish and Russian, and 99 in Arabic. *Follow-up:* What does French do with 0?
+3. Why not hand-write the rules for the languages you support? *Hint:* The Slavic rules forgot the 12 to 14 exception and Russian 21, 31 and so on, leaving 114 errors; `Intl.PluralRules` made none. *Follow-up:* How would you catch these in a test?
+4. How do ICU MessageFormat and Fluent compare? *Hint:* ICU is the common standard with plural and select syntax, and MessageFormat 2 is its successor; Fluent allows richer grammar per message but has a smaller ecosystem. *Follow-up:* When would you choose Fluent?
+5. How can message interpolation lead to XSS (chapter 22)? *Hint:* If a formatted message reaches `innerHTML`, interpolated text becomes markup; the formatter escaped 2 characters in the demo's hostile name. *Follow-up:* Where is the safest place to escape?
+6. What is pseudo-localization, and when do you use it? *Hint:* Accented, padded, bracketed source strings reveal hard-coded text and layout overflow before translations arrive (challenge 2). *Follow-up:* What would it catch in your app?
+7. How do locale negotiation and catalog loading fit together? *Hint:* Match the user's preferred languages to supported locales with a fallback chain, then load that locale's catalog on demand, split by feature. *Follow-up:* What do you show while a catalog loads?
+8. How do you format numbers and dates per locale? *Hint:* With `Intl.NumberFormat` and `Intl.DateTimeFormat` and explicit options, never manual separators. *Follow-up:* How do you test across locales in CI?
 
 ## Red flags
 
