@@ -1,6 +1,7 @@
 import { fakeClock } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
-import { createScheduler, createSuspense } from "./react-concurrent-model.js";
+import { mulberry32 } from "../lib/rng.js";
+import { FILTER_UPDATES, createScheduler, createSuspense, typing, typingRun } from "./react-concurrent-model.js";
 
 const clock = fakeClock(0);
 const sched = createScheduler(clock);
@@ -32,9 +33,16 @@ table(
     ["t=100", status2, sus.fallbackVisibleMs()],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  Urgent updates preempt transitions; Suspense shows fallback for the delay.");
+const session = typing(mulberry32(31), 200);
+const keyCount = session.reduce((n, w) => n + w.length, 0);
+section(`[3/3] Typing ${session.length} words (${keyCount} keys) into a filter over a heavy list`);
+const updates = FILTER_UPDATES.map((u) => ({ how: u.how, ...typingRun(session, u) }));
+table(
+  ["list update", "input delay p75 ms", "results after the last key ms", "render work for replaced queries s"],
+  updates.map((r) => [r.how, String(r.inputP75), String(r.resultsMs), String(r.wastedS)]),
+);
 result([
   `commit order: ${order.join(" → ")}; fallback visible ${sus.fallbackVisibleMs()}ms.`,
   "startTransition yields to urgent clicks; Suspense times the fallback.",
+  `${keyCount} keys: setState held input ${updates[0]!.inputP75} ms p75; debounce showed results ${updates[1]!.resultsMs} ms after the last key; a transition ${updates[2]!.resultsMs} ms with input at ${updates[2]!.inputP75} ms but ${updates[2]!.wastedS} s of render work for replaced queries; memoized rows ${updates[3]!.resultsMs} ms and ${updates[3]!.wastedS} s.`,
 ]);

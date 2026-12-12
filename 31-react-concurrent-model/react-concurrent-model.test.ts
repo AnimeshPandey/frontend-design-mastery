@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock } from "../lib/clock.js";
-import { createScheduler, createSuspense } from "./react-concurrent-model.js";
+import { FILTER_UPDATES, createScheduler, createSuspense, typingRun } from "./react-concurrent-model.js";
 import { mulberry32 } from "../lib/rng.js";
 import type { Update } from "./react-concurrent-model.js";
 
@@ -38,5 +38,17 @@ describe("property: urgent work goes first", () => {
       expect(clock.now()).toBe(updates.reduce((a, u) => a + u.workMs, 0));
       expect(s.pending()).toBe(0);
     }
+  });
+});
+
+describe("typingRun", () => {
+  it("trades input delay, result latency and thrown-away render work", () => {
+    const word = [[0, 100, 500]];
+    expect(FILTER_UPDATES.map((u) => typingRun(word, u))).toEqual([
+      { inputP75: 140, resultsMs: 120, wastedS: 0.2 },
+      { inputP75: 22, resultsMs: 420, wastedS: 0.1 },
+      { inputP75: 4, resultsMs: 122, wastedS: 0.2 },
+      { inputP75: 2, resultsMs: 32, wastedS: 0.1 },
+    ]);
   });
 });
