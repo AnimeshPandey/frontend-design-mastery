@@ -8702,5 +8702,77 @@
       "hsts",
       "includesubdomains"
     ]
+  },
+  {
+    "concept": "device fingerprinting and consent",
+    "chapter": "142",
+    "also": [
+      "76"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "fingerprint",
+      "consent"
+    ]
+  },
+  {
+    "concept": "first-party fraud signals",
+    "chapter": "142",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "first-party signals",
+      "account age"
+    ]
+  },
+  {
+    "concept": "private state tokens",
+    "chapter": "142",
+    "also": [
+      "115"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "private state token",
+      "issuer"
+    ]
+  },
+  {
+    "concept": "step-up instead of block",
+    "chapter": "142",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "step-up",
+      "passkey"
+    ]
+  },
+  {
+    "concept": "card testing",
+    "chapter": "142",
+    "also": [
+      "123"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "card testing",
+      "card range"
+    ]
+  },
+  {
+    "concept": "velocity keys",
+    "chapter": "142",
+    "also": [
+      "133"
+    ],
+    "category": "Security architecture and trust",
+    "terms": [
+      "velocity",
+      "shared addresses"
+    ]
   }
 ]
