@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createDomModel } from "./xss-safe-html.js";
+import { ESCAPERS, breakouts, createDomModel, encodeFor } from "./xss-safe-html.js";
 import { mulberry32 } from "../lib/rng.js";
 
 describe("xss-safe-html", () => {
@@ -35,5 +35,22 @@ describe("property: the text sink never executes", () => {
       b.renderUnsafeHtml(`${value}<script>x()</script>`);
       expect(b.sinks.executedScripts).toBe(a.sinks.executedScripts + 1);
     }
+  });
+});
+
+describe("breakouts", () => {
+  it("counts payloads that escape each context, per escaping approach", () => {
+    expect(ESCAPERS.map((e) => breakouts(e.esc))).toEqual([
+      [2, 2, 5, 3, 3],
+      [0, 2, 4, 3, 2],
+      [0, 0, 4, 1, 0],
+      [0, 0, 0, 0, 0],
+    ]);
+  });
+
+  it("encodes for the context it is used in", () => {
+    expect(encodeFor('a"b', "script")).toBe('a\\"b');
+    expect(encodeFor("javascript:alert(1)", "href")).toBe("about:blank");
+    expect(encodeFor("a b", "unquoted")).toBe("a&#x20;b");
   });
 });

@@ -22,6 +22,8 @@ The unsafe path models what the browser would do with markup: a script tag, an i
 
 Markup that passes a sanitizer can still change what code does: an `id` or `name` attribute can shadow a global the app reads (DOM clobbering), and a library that reads `data-` attributes can turn harmless markup into script (a script gadget). Order matters too. Sanitize last, after markdown rendering or any other transformation, because a later step can rebuild what the sanitizer removed. [Chapter 129](../129-dom-xss-gadgets-and-sanitizers/) measures these attacks against real sanitizer settings.
 
+The third comparison shows why escaping depends on where the value lands. `breakouts` places 6 attack strings in 5 contexts (element text, a quoted attribute, an unquoted attribute, an `href` and a string inside a script) and counts those that start markup, leave their attribute or string, or run as a URL. With no escaping, 15 of 30 placements broke out. Escaping only `<`, `>` and `&` stopped text injection but still let 11 through, because quotes and spaces were left alone. Full HTML escaping, quotes included, brought it to 5: spaces still end an unquoted attribute, and `javascript:alert(1)` contains nothing to escape. It is also wrong inside a script, where `&quot;` is not decoded and shows up as literal text. An encoder chosen for each context (HTML entities for text and attributes, every symbol encoded in an unquoted attribute, a scheme allowlist for URLs, JSON with `<` written as `\u003c` for script strings) let none through.
+
 ## The code
 
 - [`createDomModel`](xss-safe-html.ts): `renderText` / `renderUnsafeHtml`
@@ -39,16 +41,22 @@ SIMULATION: attacker string through innerHTML vs textContent
 [1/3] Sink counters
 path              innerHTML calls  textContent calls  script/handler execs
 ----------------  ---------------  -----------------  --------------------
-unsafe innerHTML  1                0                  1                   
-safe textContent  0                1                  0                   
+unsafe innerHTML  1                0                  1
+safe textContent  0                1                  0
 [2/3] What changed
   innerHTML parsed markup and ran the onerror handler in the model.
   textContent stored the string as data — zero HTML sink executions.
-[3/3] What the numbers mean
-  Prefer text sinks for untrusted input; HTML sinks need a trust boundary.
+[3/3] 6 attack strings in 5 output contexts: how many break out under each escaping approach
+escaping                       text  quoted attribute  unquoted attribute  href  script string  total of 30
+-----------------------------  ----  ----------------  ------------------  ----  -------------  -----------
+no escaping                    2     2                 5                   3     3              15
+escape < > & only              0     2                 4                   3     2              11
+full HTML escaping everywhere  0     0                 4                   1     0              5
+an encoder for each context    0     0                 0                   0     0              0
 
 RESULT: innerHTML execs=1; textContent execs=0.
         Attacker string via innerHTML → sink executions > 0; textContent path → 0.
+        30 placements: no escaping let 15 break out; escaping < > & only 11; full HTML escaping 5, all in unquoted attributes and href; an encoder per context 0.
 ```
 <!-- demo-output:end -->
 
@@ -62,7 +70,9 @@ RESULT: innerHTML execs=1; textContent execs=0.
 
 Escaping is the default for text, and sanitizing is only for content that must keep markup and must come from a maintained library with an allowlist. Even then, pair it with CSP so one missed tag is not a full compromise.
 
-**Model limits:** counts three kinds of payload as executions; it omits mutation XSS, sanitiser bypasses, DOM clobbering and escaping for URL, CSS and attribute contexts.
+Escaping is only safe for the context it was written for. Templating engines that know the context, and framework text bindings, do this choice for you; hand-built strings and attribute values set from user input are where it goes wrong.
+
+**Model limits:** counts three kinds of payload as executions; it omits mutation XSS, sanitiser bypasses and DOM clobbering. The context comparison checks breakouts with simple string rules on 6 payloads, and leaves out CSS contexts, single-quoted attributes and template literals.
 
 ## How it's done in production
 
@@ -73,14 +83,14 @@ Escaping is the default for text, and sanitizing is only for content that must k
 
 ## Interview angle
 
-1. Show a DOM XSS and fix it. *Hint:* Assigning location.hash to innerHTML runs attacker markup; render it with textContent or a text node instead. *Follow-up:* Framework escaping limits.
-2. When, if ever, is innerHTML acceptable? *Hint:* Only for trusted, static or sanitized strings through an explicit, reviewed path, never for raw user input. *Follow-up:* Who reviews that path?
-3. What is the difference between sanitizing and escaping? *Hint:* Escaping turns markup into inert text, while sanitizing keeps allowed markup and strips the dangerous parts. *Follow-up:* Which one do you apply first, and when?
-4. What are the risks in a markdown-to-HTML pipeline? *Hint:* Markdown can embed raw HTML and link URLs, so render a safe subset and sanitize URLs and any HTML output. *Follow-up:* Where would you put the sanitizer in the pipeline?
-5. Why are javascript: and data: URLs dangerous in href attributes? *Hint:* They run script or load attacker-controlled documents when followed, so allow only http, https and mailto. *Follow-up:* What else could appear in a URL attribute?
-6. Why is CSP a mitigation and not a complete fix? *Hint:* CSP limits what injected script can do but does not remove the injection, and misconfigured policies are common. *Follow-up:* What does a nonce add?
-7. How do typeahead highlights stay safe from XSS? *Hint:* Return match ranges and build mark elements from text nodes, so user text never becomes markup. *Follow-up:* Why does escaping the query alone fall short?
-8. How do you threat-model user-generated HTML in comments? *Hint:* List sources, sinks and audience, then choose sanitization, CSP and Trusted Types layers for the highest-risk path. *Follow-up:* How do you handle stored XSS from old data?
+1. Show a DOM XSS and fix it. *Hint:* An image tag with an onerror handler ran once through `innerHTML` and never through `textContent`. *Follow-up:* Where does framework escaping stop protecting you?
+2. When, if ever, is `innerHTML` acceptable? *Hint:* Only for trusted, static or sanitized strings through an explicit, reviewed path, never for raw user input. *Follow-up:* Who reviews that path?
+3. Why is escaping `<` and `>` not enough? *Hint:* It stopped markup in text but 11 of 30 placements still broke out, through quotes in attributes and script strings. *Follow-up:* Which characters does an attribute value need escaped?
+4. Is full HTML escaping safe everywhere? *Hint:* No: 5 placements still broke out, because spaces end an unquoted attribute and `javascript:` has nothing to escape. *Follow-up:* What does HTML escaping do to a value inside a script tag?
+5. How do you put user data into an inline script safely? *Hint:* Serialize it as JSON and write `<` as `\u003c`, or `</script>` ends the script block whatever the JavaScript escaping. *Follow-up:* Why is a separate JSON script element or a data attribute often better?
+6. Why are `javascript:` and `data:` URLs dangerous in `href`? *Hint:* They run script or load attacker content when followed, so allow only listed schemes such as http, https and mailto (challenge 1). *Follow-up:* What else can appear in a URL attribute?
+7. What are the risks in a markdown-to-HTML pipeline? *Hint:* Markdown can embed raw HTML and link URLs, so render a safe subset and sanitize last, after every transformation (challenge 2). *Follow-up:* Where would you put the sanitizer?
+8. Why is CSP a mitigation and not a fix? *Hint:* It limits what injected script can do but leaves the injection in place, and misconfigured policies are common. *Follow-up:* What does a nonce add?
 
 ## Red flags
 

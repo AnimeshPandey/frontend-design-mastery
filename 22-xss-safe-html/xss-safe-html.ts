@@ -62,3 +62,53 @@ export function createDomModel(): DomModel {
     },
   };
 }
+
+export const PAYLOADS = [
+  `<img src=x onerror=alert(1)>`,
+  `" onmouseover="alert(1)`,
+  `x onmouseover=alert(1)`,
+  `javascript:alert(1)`,
+  `</script><script>alert(1)</script>`,
+  `"; alert(1); //`,
+];
+
+export type Context = "text" | "attr" | "unquoted" | "href" | "script";
+
+const decodeEntities = (s: string) =>
+  s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCharCode(Number(n)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+// True when the value, placed in that context, starts markup, leaves its attribute or string, or runs as a URL.
+export const CONTEXTS: { name: Context; where: string; breaks: (out: string) => boolean }[] = [
+  { name: "text", where: "<p>VALUE</p>", breaks: (o) => /<[a-z/!?]/i.test(o) },
+  { name: "attr", where: '<a title="VALUE">', breaks: (o) => o.includes('"') },
+  { name: "unquoted", where: "<a title=VALUE>", breaks: (o) => /[\s>]/.test(o) },
+  { name: "href", where: '<a href="VALUE">', breaks: (o) => o.includes('"') || /^\s*javascript:/i.test(decodeEntities(o)) },
+  { name: "script", where: '<script>var q = "VALUE";</script>', breaks: (o) => /<\/script/i.test(o) || /(^|[^\\])"/.test(o) },
+];
+
+const html = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+export function encodeFor(s: string, c: Context): string {
+  if (c === "unquoted") return s.replace(/[^a-z0-9]/gi, (ch) => `&#x${ch.charCodeAt(0).toString(16)};`);
+  if (c === "script") return JSON.stringify(s).slice(1, -1).replace(/</g, "\\u003c");
+  if (c === "href" && /^\s*[a-z][a-z0-9+.-]*:/i.test(s) && !/^\s*(https?|mailto):/i.test(s)) return "about:blank";
+  return html(s);
+}
+
+export const ESCAPERS: { how: string; esc: (s: string, c: Context) => string }[] = [
+  { how: "no escaping", esc: (s) => s },
+  { how: "escape < > & only", esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") },
+  { how: "full HTML escaping everywhere", esc: (s) => html(s) },
+  { how: "an encoder for each context", esc: encodeFor },
+];
+
+export function breakouts(esc: (s: string, c: Context) => string): number[] {
+  return CONTEXTS.map((c) => PAYLOADS.filter((p) => c.breaks(esc(p, c.name))).length);
+}
