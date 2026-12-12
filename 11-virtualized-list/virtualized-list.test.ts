@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../lib/rng.js";
-import { virtualize } from "./virtualized-list.js";
+import { OVERSCANS, fling, virtualize } from "./virtualized-list.js";
 
 describe("virtualize", () => {
   it("keeps rendered count near viewport size, not rowCount", () => {
@@ -37,5 +37,12 @@ describe("virtualize", () => {
       expect(w.start).toBeLessThanOrEqual(firstVisible);
       expect(w.end).toBeGreaterThanOrEqual(Math.min(rowCount, lastVisible));
     }
+  });
+});
+
+describe("fling", () => {
+  it("shows blank rows when the lagging window has no overscan to cover the scroll", () => {
+    expect(fling(OVERSCANS[0], 30, 0.5, 10, 20)).toEqual({ rows: 2.6, frames: 5, blankFrames: 3, worstBlank: 2 });
+    expect(fling(OVERSCANS[1], 30, 0.5, 10, 20)).toEqual({ rows: 8, frames: 5, blankFrames: 0, worstBlank: 0 });
   });
 });

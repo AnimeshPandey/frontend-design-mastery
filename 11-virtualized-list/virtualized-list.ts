@@ -44,3 +44,33 @@ export function virtualize(input: VirtualizerInput): VirtualizerWindow {
     visibleCount: Math.max(0, end - start),
   };
 }
+
+export const OVERSCANS = [
+  { how: "overscan 0", ahead: 0, behind: 0 },
+  { how: "overscan 3 each way", ahead: 3, behind: 3 },
+  { how: "overscan 10 each way", ahead: 10, behind: 10 },
+  { how: "10 ahead in the scroll direction, 1 behind", ahead: 10, behind: 1 },
+] as const;
+export type Overscan = (typeof OVERSCANS)[number];
+
+// The rows painted in a frame were chosen from the previous frame's scroll position.
+export function fling(o: Overscan, v0: number, decay: number, rowHeight = 36, viewport = 600) {
+  let top = 0;
+  let frames = 0;
+  let blankFrames = 0;
+  let worstBlank = 0;
+  let mounted = 0;
+  for (let v = v0; v >= 1; v *= decay) {
+    const s = Math.max(0, Math.floor(top / rowHeight) - o.behind);
+    const e = Math.ceil((top + viewport) / rowHeight) + o.ahead;
+    top += v;
+    const vs = Math.floor(top / rowHeight);
+    const ve = Math.ceil((top + viewport) / rowHeight);
+    const blank = Math.max(0, Math.min(ve, s) - vs) + Math.max(0, ve - Math.max(vs, e));
+    frames++;
+    mounted += e - s;
+    if (blank > 0) blankFrames++;
+    worstBlank = Math.max(worstBlank, blank);
+  }
+  return { rows: Math.round((mounted / frames) * 10) / 10, frames, blankFrames, worstBlank };
+}
