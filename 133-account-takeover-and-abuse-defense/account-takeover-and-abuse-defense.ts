@@ -121,3 +121,35 @@ export function challenge(ss: Signup[], c: Challenge) {
   }
   return { abuse, blocked, assistiveBlocked, friction };
 }
+
+import { createHash } from "node:crypto";
+
+export async function pwnedCount(password: string, fetchRange: (prefix: string) => Promise<string>) {
+  const hash = createHash("sha1").update(password).digest("hex").toUpperCase();
+  const body = await fetchRange(hash.slice(0, 5));
+  for (const line of body.split(/\r?\n/)) {
+    const [suffix, count] = line.trim().split(":");
+    if (suffix?.toUpperCase() === hash.slice(5)) return Number(count) || 0;
+  }
+  return 0;
+}
+
+export function createLoginLimiter(opts: { perAccount: number; perIp: number; windowMs: number }) {
+  const accounts = new Map<string, number[]>();
+  const ips = new Map<string, number[]>();
+  const recent = (m: Map<string, number[]>, k: string, now: number) => (m.get(k) ?? []).filter((t) => t > now - opts.windowMs).length;
+  return {
+    check(account: string, ip: string, now: number) {
+      if (recent(ips, ip, now) >= opts.perIp) return "deny";
+      if (recent(accounts, account, now) >= opts.perAccount) return "challenge";
+      return "allow";
+    },
+    record(account: string, ip: string, ok: boolean, now: number) {
+      if (ok) {
+        accounts.delete(account);
+        return;
+      }
+      for (const [m, k] of [[accounts, account], [ips, ip]] as const) m.set(k, [...(m.get(k) ?? []), now]);
+    },
+  };
+}
