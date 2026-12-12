@@ -115,3 +115,32 @@ export function linkPolicy(cs: Claim[], l: Link) {
   }
   return { takeovers, prompts, duplicates };
 }
+
+type IdClaims = { iss: string; aud: string | string[]; exp: number; iat: number; nonce?: string; azp?: string };
+type Expect = { iss: string; clientId: string; nonce: string; now: number; skew: number; maxAge: number; trusted?: string[] };
+
+export function checkIdToken(c: IdClaims, e: Expect) {
+  const problems: string[] = [];
+  const aud = Array.isArray(c.aud) ? c.aud : [c.aud];
+  const allowed = [e.clientId, ...(e.trusted ?? [])];
+  if (c.iss !== e.iss) problems.push("issuer");
+  if (!aud.includes(e.clientId) || aud.some((a) => !allowed.includes(a))) problems.push("audience");
+  if ((c.azp !== undefined && c.azp !== e.clientId) || (aud.length > 1 && c.azp === undefined)) problems.push("authorized party");
+  if (e.now >= c.exp + e.skew) problems.push("expired");
+  if (c.iat > e.now + e.skew) problems.push("issued in the future");
+  if (c.iat < e.now - e.maxAge) problems.push("too old");
+  if (c.nonce !== e.nonce) problems.push("nonce");
+  return problems;
+}
+
+type Assertion = { iss: string; sub: string; email?: string; email_verified?: boolean };
+type Account = { id: string; email: string; links: { iss: string; sub: string }[] };
+
+export function linkAction(a: Assertion, accounts: Account[], trusted: string[]) {
+  const known = accounts.find((acc) => acc.links.some((l) => l.iss === a.iss && l.sub === a.sub));
+  if (known) return { action: "sign in", account: known.id };
+  const email = a.email?.trim().toLowerCase();
+  const match = email ? accounts.find((acc) => acc.email.trim().toLowerCase() === email) : undefined;
+  if (!match) return { action: "create" };
+  return { action: a.email_verified === true && trusted.includes(a.iss) ? "link" : "prove ownership", account: match.id };
+}
