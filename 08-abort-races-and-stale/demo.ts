@@ -1,7 +1,8 @@
 import { fakeClock, settle } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
 import { createFakeNetwork } from "../lib/fake-network.js";
-import { LatestOnlyFetcher } from "./abort-races-and-stale.js";
+import { mulberry32 } from "../lib/rng.js";
+import { LatestOnlyFetcher, SEARCHES, searchRun, typingSessions } from "./abort-races-and-stale.js";
 
 async function main() {
   const clock = fakeClock(0);
@@ -44,11 +45,17 @@ async function main() {
   section("[2/3] What changed");
   section("  The early response was aborted/ignored; the UI kept the latest query.");
   section("  abort() dropped local inFlight to 0 without applying stale data.");
-  section("[3/3] What the numbers mean");
-  section("  Out-of-order fetches corrupt typeahead unless you abort or ignore stale.");
+  section("[3/3] 500 search sessions with real typing gaps and a slow tail of responses");
+  const ts = typingSessions(mulberry32(8), 500);
+  const runs = SEARCHES.map((x) => ({ how: x.how, ...searchRun(ts, x) }));
+  table(
+    ["strategy", "stale results shown", "sessions ending on wrong results", "queries run on the server", "responses downloaded"],
+    runs.map((r) => [r.how, String(r.stale), String(r.wrongEnd), String(r.serverRuns), String(r.downloads)]),
+  );
   result([
     `view="${view?.query}"; aborted ${aborted}; inFlight after abort=${afterAbort}.`,
     "LatestOnlyFetcher: stale ignored; abort clears in-flight.",
+    `applying every response showed ${runs[0]!.stale} stale results and left ${runs[0]!.wrongEnd} of 500 sessions on the wrong query; ignoring older responses fixed both but downloaded ${runs[1]!.downloads}; aborting cut downloads to ${runs[2]!.downloads} while the server still ran ${runs[2]!.serverRuns} queries; a 150 ms debounce cut server queries to ${runs[3]!.serverRuns}.`,
   ]);
 }
 

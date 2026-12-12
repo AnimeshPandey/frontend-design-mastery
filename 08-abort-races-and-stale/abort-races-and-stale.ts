@@ -1,6 +1,7 @@
 /**
  * Latest-wins fetcher: newer queries abort older ones; stale responses are ignored.
  */
+import type { Rng } from "../lib/rng.js";
 import type { FakeNetwork } from "../lib/fake-network.js";
 
 export type SearchView<T = unknown> = {
@@ -74,4 +75,63 @@ export class LatestOnlyFetcher<T = unknown> {
 
 export function createRaceSafeSearch<T = unknown>(net: FakeNetwork): LatestOnlyFetcher<T> {
   return new LatestOnlyFetcher<T>(net);
+}
+
+export type Typing = { keys: number[]; latency: number[] };
+
+// Search sessions of 5-15 keys; 5% of responses take an extra 800 ms.
+export function typingSessions(rng: Rng, n: number): Typing[] {
+  const exp = (mean: number) => -Math.log(1 - rng.next()) * mean;
+  return Array.from({ length: n }, () => {
+    const count = 5 + Math.floor(rng.next() * 11);
+    const keys: number[] = [];
+    const latency: number[] = [];
+    for (let i = 0, t = 0; i < count; i++, t += 40 + exp(110)) {
+      keys.push(Math.round(t));
+      latency.push(Math.round(60 + exp(120) + (rng.next() < 0.05 ? 800 : 0)));
+    }
+    return { keys, latency };
+  });
+}
+
+export const SEARCHES = [
+  { how: "apply every response", guard: false, abort: false, debounceMs: 0 },
+  { how: "latest wins: ignore older responses", guard: true, abort: false, debounceMs: 0 },
+  { how: "latest wins and abort the previous request", guard: true, abort: true, debounceMs: 0 },
+  { how: "debounce 150 ms, latest wins, abort", guard: true, abort: true, debounceMs: 150 },
+] as const;
+export type Search = (typeof SEARCHES)[number];
+
+export const TO_SERVER_MS = 40;
+
+// An abort only saves server work if it lands before the request reaches the server.
+export function searchRun(ts: Typing[], s: Search) {
+  let stale = 0;
+  let wrongEnd = 0;
+  let serverRuns = 0;
+  let downloads = 0;
+  for (const t of ts) {
+    const sent = t.keys
+      .map((at, i) => ({ i, at: at + s.debounceMs, gap: (t.keys[i + 1] ?? Infinity) - at }))
+      .filter((x) => x.gap >= s.debounceMs)
+      .map((x) => ({ at: x.at, arrive: x.at + t.latency[x.i]! }));
+    const done: number[] = [];
+    sent.forEach((x, k) => {
+      const abortAt = s.abort ? (sent[k + 1]?.at ?? Infinity) : Infinity;
+      if (x.at + TO_SERVER_MS < abortAt) serverRuns++;
+      if (x.arrive < abortAt) {
+        downloads++;
+        done.push(k);
+      }
+    });
+    let shown = -1;
+    for (const k of done.sort((a, b) => sent[a]!.arrive - sent[b]!.arrive)) {
+      const latest = sent.filter((x) => x.at <= sent[k]!.arrive).length - 1;
+      if (s.guard && k !== latest) continue;
+      if (k < latest) stale++;
+      shown = k;
+    }
+    if (shown !== sent.length - 1) wrongEnd++;
+  }
+  return { stale, wrongEnd, serverRuns, downloads };
 }

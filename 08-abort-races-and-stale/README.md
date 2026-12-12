@@ -20,6 +20,8 @@ Typeahead fires `/search?q=a` then `/search?q=ab`. The slow "a" response returns
 
 Demo uses `lib/fake-network` + `fakeClock` so aborts and latency are deterministic.
 
+The third comparison replays 500 search sessions. `typingSessions` gives each 5 to 15 keystrokes with realistic gaps, and responses that take 60 ms plus a random delay averaging 120 ms, with 5% taking an extra 800 ms. Applying every response showed 2748 stale results, and 183 of the 500 sessions ended on results for a query the user had already replaced. Ignoring older responses fixed both, yet all 4901 requests still downloaded. Aborting the previous request cut downloads to 2153, while the server still ran 4888 queries, because most requests had reached it before the next key arrived. A 150 ms debounce in front cut server queries to 2108: aborting saves bandwidth, debouncing saves server work.
+
 Aborting is safe for reads. An aborted write may still have reached the server, so retry only idempotent requests, or send an idempotency key the server uses to drop duplicates.
 
 Two newer APIs replace most hand-written timers. `AbortSignal.timeout(ms)` gives a request a deadline and rejects it with a `TimeoutError`, and `AbortSignal.any([a, b])` combines a user's cancel with that deadline into one signal. Treat an `AbortError` from a cancelled request as expected and keep it out of error reporting, or every fast typist shows up as a failure on the dashboard.
@@ -41,19 +43,25 @@ SIMULATION: slow query 'a' (300 ms) then newer 'ab' (100 ms)
 [1/3] Latest-wins view vs network history
 metric                     value
 -------------------------  -----
-view query                 ab   
-requests started           2    
-aborted                    1    
-completed                  1    
-inFlight after abort demo  0    
+view query                 ab
+requests started           2
+aborted                    1
+completed                  1
+inFlight after abort demo  0
 [2/3] What changed
   The early response was aborted/ignored; the UI kept the latest query.
   abort() dropped local inFlight to 0 without applying stale data.
-[3/3] What the numbers mean
-  Out-of-order fetches corrupt typeahead unless you abort or ignore stale.
+[3/3] 500 search sessions with real typing gaps and a slow tail of responses
+strategy                                    stale results shown  sessions ending on wrong results  queries run on the server  responses downloaded
+------------------------------------------  -------------------  --------------------------------  -------------------------  --------------------
+apply every response                        2748                 183                               4901                       4901
+latest wins: ignore older responses         0                    0                                 4901                       4901
+latest wins and abort the previous request  0                    0                                 4888                       2153
+debounce 150 ms, latest wins, abort         0                    0                                 2108                       1850
 
 RESULT: view="ab"; aborted 1; inFlight after abort=0.
         LatestOnlyFetcher: stale ignored; abort clears in-flight.
+        applying every response showed 2748 stale results and left 183 of 500 sessions on the wrong query; ignoring older responses fixed both but downloaded 4901; aborting cut downloads to 2153 while the server still ran 4888 queries; a 150 ms debounce cut server queries to 2108.
 ```
 <!-- demo-output:end -->
 
@@ -67,7 +75,9 @@ RESULT: view="ab"; aborted 1; inFlight after abort=0.
 | Ignore stale (no abort) | Simple | Wastes bandwidth; harder loading states |
 | Dedupe same key | Fewer identical GETs | Different from latest-wins on changing queries |
 
-**Model limits:** fixed latencies on a fake network; it omits partial responses, servers that keep working after the client aborts, and retries.
+Latest-wins is the correctness fix; abort and debounce only reduce cost. An abort rarely reaches the server in time to stop the query, so an expensive search endpoint needs a debounce or a server-side limit as well as `AbortController`.
+
+**Model limits:** fixed latencies on a fake network; it omits partial responses and retries. The session comparison counts a query as run once it has been on the wire for 40 ms and draws typing gaps and latencies from simple random distributions.
 
 ## How it's done in production
 
@@ -80,14 +90,14 @@ RESULT: view="ab"; aborted 1; inFlight after abort=0.
 
 ## Interview angle
 
-1. The user types fast and responses return out of order. What breaks? *Hint:* An older slow response can arrive last and overwrite the newer result, so the UI shows data for a query the user already replaced. *Follow-up:* Two fixes.
-2. If you implement latest-wins without AbortController, what gets worse? *Hint:* Tag each request with a generation id and ignore stale responses; the network work still completes, wasting bandwidth and server load. *Follow-up:* How does the in-flight count differ between ignoring and aborting?
-3. When do you abort vs ignore? *Hint:* Abort when the request is expensive and its result is useless; ignore when you cannot cancel or still want to cache the response. *Follow-up:* Which would you choose for a mutation, and why?
-4. How do you dedupe identical in-flight GETs? *Hint:* Key requests by method and URL and share one promise among callers until it settles, then clear the entry. *Follow-up:* What happens to the shared request if one caller aborts?
-5. How should retries interact with aborted signals? *Hint:* Check signal.aborted before every retry and never retry after an abort, or you resurrect work the user cancelled. *Follow-up:* How do you keep retry backoff itself cancellable?
-6. What can go wrong when confirming optimistic updates under races? *Hint:* A late confirm for an older mutation can overwrite newer state, so confirms must be matched by operation id and ordering. *Follow-up:* How does chapter 10's queue handle that?
-7. How do you test races with a fake clock/network? *Hint:* Script latencies so an early request resolves last, advance the fake clock and assert the view matches only the newest query. *Follow-up:* How do you assert that aborted requests release their in-flight slots?
-8. Where do races hide besides fetch (IndexedDB, postMessage)? *Hint:* Any async API with out-of-order completion, such as IndexedDB, postMessage replies and timers, needs the same ownership check. *Follow-up:* How would you version a postMessage reply to detect a stale answer?
+1. The user types fast and responses return out of order. What breaks? *Hint:* An older slow response lands last and overwrites the newer one: applying every response showed 2748 stale results across 500 sessions. *Follow-up:* Which two fixes are there?
+2. How do you build latest-wins without `AbortController`? *Hint:* Tag each request with a generation and drop any response that is not the latest: stale results and wrong endings both went to 0. *Follow-up:* What does that still leave on the network?
+3. What does aborting the previous request save? *Hint:* Downloads fell from 4901 to 2153, but the server still ran 4888 queries because most had already reached it. *Follow-up:* How could the server learn that the client gave up?
+4. Why add a debounce if you already abort? *Hint:* A 150 ms debounce cut server queries from 4888 to 2108 because most keystrokes never send a request. *Follow-up:* What does it cost someone who types one character and waits?
+5. How do you dedupe identical in-flight GETs? *Hint:* Key by method and URL and share one promise until it settles, then clear the entry (challenge 1). *Follow-up:* What happens to the shared request if one caller aborts?
+6. How should retries interact with aborted signals? *Hint:* Check `signal.aborted` before each retry and never retry after an abort, or you restart work the user cancelled (challenge 2). *Follow-up:* How do you keep the backoff wait itself cancellable?
+7. How do you keep cancelled requests out of error reporting? *Hint:* Treat `AbortError` as expected and use `AbortSignal.timeout` for deadlines, so a `TimeoutError` means something real. *Follow-up:* How do you combine a user's cancel and a deadline into one signal?
+8. How do you test races deterministically? *Hint:* Script latencies on a fake clock so an early request resolves last: the demo's 300 ms query for "a" lost to the 100 ms query for "ab". *Follow-up:* How do you assert that an abort released its in-flight slot?
 
 ## Red flags
 
