@@ -33,6 +33,7 @@ Filled-in ADRs for common front-end decisions. Each one quotes the chapter demos
 | [0011 Admitting agent traffic and payments](worked-adrs/0011-admitting-agent-traffic-and-payments.md) | Agents verified by signature and limited per operator and end user, paying through a checkout API with single-use mandates | 114, 115, 109 |
 | [0012 Identity lifecycle for enterprise tenants](worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) | SCIM provisioning where deactivation revokes sessions, tokens and grants and clears open tabs, with service accounts and a weekly reconcile | 120, 121, 96 |
 | [0013 Session architecture against theft](worked-adrs/0013-session-architecture-against-theft.md) | A backend for frontend with device-bound sessions where supported, passkey step-up instead of sign-outs, and build ids for scoped revocation | 131, 133, 135 |
+| [0014 Devices hold only what their user may read](worked-adrs/0014-devices-hold-only-what-their-user-may-read.md) | Server-side read rules with removals that purge every local copy, deletion on a refused sync, a 7-day key lease on the encrypted local store, and writes re-checked on the server | 143, 120, 99 |
 
 ## How to use them
 

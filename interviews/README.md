@@ -74,6 +74,8 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 34 | [Design an embedded checkout platform](34-embedded-checkout-platform.md) | 123, 124, 127 |
 | 35 | [Design a secure document collaboration suite](35-secure-document-collaboration-suite.md) | 128, 129, 132, 135 |
 | 36 | [Design online banking for a retail bank](36-online-banking-for-a-retail-bank.md) | 130, 131, 133, 134 |
+| 37 | [Design secure messaging and files for a regulated enterprise](37-secure-messaging-for-a-regulated-enterprise.md) | 136, 140, 141, 143 |
+| 38 | [Design a ticketing marketplace for sale day](38-ticketing-marketplace-on-sale-day.md) | 137, 138, 139, 142 |
 
 ## Red-flag bank
 
