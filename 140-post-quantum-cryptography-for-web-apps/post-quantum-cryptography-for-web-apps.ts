@@ -95,3 +95,32 @@ export function tokens(rng: Rng, pageLoads: number, t: Token, name = "session") 
   for (let i = 0; i < pageLoads; i++) requests += 20 + Math.floor(rng.next() * 100);
   return { bytes: value, cookies, gbPerMillion: Math.round(((requests * header) / pageLoads) * 1e6 / 1e8) / 10, quantumSafe: t.quantumSafe };
 }
+
+export function moscaAtRisk(classes: { name: string; shelf: number }[], migration: number, quantum: number) {
+  return classes
+    .map((c) => ({ name: c.name, gap: c.shelf + migration - quantum }))
+    .filter((c) => c.gap > 0)
+    .sort((a, b) => b.gap - a.gap || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+}
+
+export function chunkCookie(name: string, value: string, limit = COOKIE_LIMIT) {
+  if (name.length + 1 + value.length <= limit) return [{ name, value }];
+  const out: { name: string; value: string }[] = [];
+  for (let at = 0; at < value.length; ) {
+    const chunk = `${name}.${out.length}`;
+    const room = limit - chunk.length - 1;
+    if (room < 1) throw new Error(`cookie limit ${limit} is too small for ${chunk}`);
+    out.push({ name: chunk, value: value.slice(at, at + room) });
+    at += room;
+  }
+  return out;
+}
+
+export function joinCookies(jar: Record<string, string>, name: string) {
+  if (name in jar) return jar[name];
+  const parts: string[] = [];
+  while (`${name}.${parts.length}` in jar) parts.push(jar[`${name}.${parts.length}`]!);
+  if (parts.length === 0) return undefined;
+  const stray = Object.keys(jar).some((k) => k.startsWith(`${name}.`) && Number(k.slice(name.length + 1)) >= parts.length);
+  return stray ? undefined : parts.join("");
+}
