@@ -7117,5 +7117,77 @@
       "codemods",
       "migration"
     ]
+  },
+  {
+    "concept": "scim deprovisioning",
+    "chapter": "120",
+    "also": [
+      "73"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "scim",
+      "active"
+    ]
+  },
+  {
+    "concept": "session revocation on deactivation",
+    "chapter": "120",
+    "also": [
+      "23"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "revokes",
+      "refresh tokens"
+    ]
+  },
+  {
+    "concept": "caep session-revoked events",
+    "chapter": "120",
+    "also": [
+      "73"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "session-revoked",
+      "shared signals"
+    ]
+  },
+  {
+    "concept": "signing out open tabs",
+    "chapter": "120",
+    "also": [
+      "100"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "broadcastchannel",
+      "open tab"
+    ]
+  },
+  {
+    "concept": "service accounts for integrations",
+    "chapter": "120",
+    "also": [
+      "109"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "service accounts",
+      "integrations"
+    ]
+  },
+  {
+    "concept": "just-in-time provisioning",
+    "chapter": "120",
+    "also": [
+      "97"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "just-in-time",
+      "reconcile"
+    ]
   }
 ]

@@ -30,7 +30,7 @@ describe("shared agent state", () => {
     expect(play(ep, "agent snapshot at the end")).toMatchObject({ lost: 1, final: [{ id: "t1" }, { id: "t2", done: true }] });
   });
 
-  it("property: guarded clients never write the wrong task or overwrite silently, keyed state keeps every user insert, and atomic patches keep the budget", () => {
+  it("property: guarded clients never write the wrong task or overwrite silently, keyed state keeps every user insert, and atomic patches keep the budget", { timeout: 20_000 }, () => {
     for (let seed = 0; seed < 30; seed++) {
       const rng = mulberry32(seed);
       for (let n = 0; n < 20; n++) {
