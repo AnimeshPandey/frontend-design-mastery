@@ -105,5 +105,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - Firefox / Chrome layout logging
-- Chapter 11 virtualization reduces DOM size (less layout work)
-- Chapter 05 long tasks: thrashing often shows up as long tasks
+- [Chapter 11](../11-virtualized-list/) virtualization reduces DOM size (less layout work)
+- [Chapter 05](../05-long-tasks-and-yield/) long tasks: thrashing often shows up as long tasks

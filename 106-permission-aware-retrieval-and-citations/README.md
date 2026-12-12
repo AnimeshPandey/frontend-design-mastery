@@ -132,7 +132,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 96 (authorization in the UI): relationship-based permissions, batch checks and consistency tokens
-- Chapter 92 (agent UI security and evals): what a model can leak through what the interface renders
-- Chapter 13 (typeahead): ranking, latency budgets and racing requests in search
+- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): relationship-based permissions, batch checks and consistency tokens
+- [Chapter 92](../92-agent-ui-security-and-evals/) (agent UI security and evals): what a model can leak through what the interface renders
+- [Chapter 13](../13-typeahead/) (typeahead): ranking, latency budgets and racing requests in search
 - [OpenFGA: ListObjects](https://openfga.dev/docs/getting-started/perform-list-objects): listing what a user may open before searching

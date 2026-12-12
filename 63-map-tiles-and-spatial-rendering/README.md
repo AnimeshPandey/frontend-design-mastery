@@ -102,7 +102,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 38 (canvas virtual grid): drawing only the visible cells of a huge grid
-- Chapter 59 (scene graph and canvas editor): spatial indexes and dirty-rectangle redraws
-- Chapter 61 (time-series downsampling): precomputed levels, like a tile pyramid for one dimension
+- [Chapter 38](../38-canvas-virtual-grid/) (canvas virtual grid): drawing only the visible cells of a huge grid
+- [Chapter 59](../59-scene-graph-and-canvas-editor/) (scene graph and canvas editor): spatial indexes and dirty-rectangle redraws
+- [Chapter 61](../61-timeseries-downsampling-and-charts/) (time-series downsampling): precomputed levels, like a tile pyramid for one dimension
 - [OpenStreetMap wiki: slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames): worked conversions in many languages

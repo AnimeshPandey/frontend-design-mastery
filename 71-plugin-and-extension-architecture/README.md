@@ -93,8 +93,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 05 (long tasks and yield): why splitting work into tasks keeps input responsive
-- Chapter 36 (iframe isolation): the realm boundary untrusted plugins need
-- Chapter 53 (client resilience patterns): containing failures per dependency, applied to plugins
-- Chapter 68 (component API design): versioning a public API that other people build on
+- [Chapter 05](../05-long-tasks-and-yield/) (long tasks and yield): why splitting work into tasks keeps input responsive
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): the realm boundary untrusted plugins need
+- [Chapter 53](../53-client-resilience-patterns/) (client resilience patterns): containing failures per dependency, applied to plugins
+- [Chapter 68](../68-component-api-design/) (component API design): versioning a public API that other people build on
 - [VS Code: extension host](https://code.visualstudio.com/api/advanced-topics/extension-host): a large plugin system that runs extensions out of the UI process

@@ -109,7 +109,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 66 (dependency graph health): enforcing boundaries between modules
-- Chapter 65 (monorepo and build caching): what ownership looks like in a monorepo
-- Chapter 84 (decision frameworks and ADRs): a reorganisation is a one-way door
+- [Chapter 66](../66-dependency-graph-health/) (dependency graph health): enforcing boundaries between modules
+- [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): what ownership looks like in a monorepo
+- [Chapter 84](../84-decision-frameworks-and-adrs/) (decision frameworks and ADRs): a reorganisation is a one-way door
 - [Architecture kit](../architecture-kit/): the review checklist's questions on ownership

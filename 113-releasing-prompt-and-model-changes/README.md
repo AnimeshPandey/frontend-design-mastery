@@ -135,7 +135,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 92 (agent UI security and evals): what to evaluate in an agent UI
-- Chapter 50 (feature flags and rollouts): staging any change
-- Chapter 51 (experimentation and metrics): telling a real change from noise online
-- Chapter 49 (deployment skew and versioning): versions that run side by side
+- [Chapter 92](../92-agent-ui-security-and-evals/) (agent UI security and evals): what to evaluate in an agent UI
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): staging any change
+- [Chapter 51](../51-experimentation-and-metrics/) (experimentation and metrics): telling a real change from noise online
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): versions that run side by side

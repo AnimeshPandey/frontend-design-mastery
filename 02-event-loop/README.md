@@ -106,5 +106,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - `requestAnimationFrame` vs timeout vs microtasks
-- Chapter 05 (long tasks): yielding between macrotasks
-- Chapter 07: Promise scheduling and fetch timing
+- [Chapter 05](../05-long-tasks-and-yield/) (long tasks): yielding between macrotasks
+- [Chapter 07](../07-request-waterfalls/): Promise scheduling and fetch timing

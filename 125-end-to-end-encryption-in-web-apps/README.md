@@ -132,8 +132,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 23 (tokens and storage): what each browser storage option exposes
-- Chapter 75 (WebAuthn and passkeys): the credential behind PRF
-- Chapter 99 (sync engines and client databases): syncing encrypted documents and indexes
-- Chapter 121 (audit logs and support access): what support can still do when it cannot read content
-- Chapter 127 (data residency in the frontend): when the requirement is where data lives, not who can read it
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): what each browser storage option exposes
+- [Chapter 75](../75-webauthn-and-passkeys/) (WebAuthn and passkeys): the credential behind PRF
+- [Chapter 99](../99-sync-engines-and-client-databases/) (sync engines and client databases): syncing encrypted documents and indexes
+- [Chapter 121](../121-audit-logs-and-support-access/) (audit logs and support access): what support can still do when it cannot read content
+- [Chapter 127](../127-data-residency-in-the-frontend/) (data residency in the frontend): when the requirement is where data lives, not who can read it

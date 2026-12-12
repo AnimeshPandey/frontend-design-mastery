@@ -19,6 +19,8 @@ Storing a full document snapshot per keystroke burns memory and makes Undo painf
 
 `undo` pops the top command and calls its `invert`, moving it to the redo stack. A new `execute` after an undo clears redo because the timeline forked, and coalescing merges only when commands report they are compatible and arrive inside the window.
 
+Collaborative documents change what undo means. A shared stack would undo another person's edit, so editors keep a stack per user and undo only that user's changes, adjusted past what others did since; Yjs's `UndoManager`, for example, tracks only changes from chosen origins ([chapter 57](../57-crdt-and-ot-basics/) covers the merge side). Browsers report the platform's undo command as a `beforeinput` event with `inputType` set to `historyUndo` or `historyRedo`, so an editor can route the shortcut and the Edit menu to its own stack.
+
 ## The code
 
 - [`createHistoryStack`](undo-redo.ts)
@@ -68,9 +70,6 @@ Commands keep memory flat by storing operations instead of copies, but every edi
 
 ## How it's done in production
 
-- ProseMirror history plugin
-- Figma undo engineering talks
-- Transactional multi-step edits
 - ProseMirror [history module](https://prosemirror.net/docs/ref/#history): coalescing by time window and grouping into one undo event
 - [prosemirror-history source](https://github.com/ProseMirror/prosemirror-history): a compact reference implementation to read after the chapter
 - Figma Engineering [How Figma's multiplayer technology works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/): why collaborative undo is not a local stack
@@ -103,4 +102,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - OT/CRDT primers
-- Chapter 10 optimistic UI composition
+- [Chapter 10](../10-optimistic-ui/) optimistic UI composition

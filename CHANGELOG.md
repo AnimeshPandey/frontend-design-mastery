@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.6.0
+
+Frontend cybersecurity: 135 chapters in 25 parts, 36 mocks, 540 quiz questions and 1080 flashcards.
+
+- Part 25, frontend cybersecurity: 128 XS-Leaks and side channels, 129 DOM XSS, gadgets and sanitizers, 130 clickjacking and UI redressing, 131 session theft and device-bound sessions, 132 hosting untrusted content, 133 account takeover and abuse defense, 134 package publishing and build provenance, 135 browser incident response. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions, and links primary sources that were checked to load.
+- Mocks 35 (a secure document collaboration suite) and 36 (online banking for a retail bank), with Senior, Staff and Principal expectations.
+- Worked ADR 0013 (sessions live behind a backend for frontend, bound to the device where browsers allow it, with step-up instead of sign-outs). It passes the chapter 84 ADR linter.
+- `concepts.json` gains a "Frontend cybersecurity" category. Nine glossary entries: Clear-Site-Data, credential stuffing, DBSC, DOM clobbering, double-clickjacking, DPoP, Fetch Metadata, trusted publishing and XS-Leaks.
+- Study plan week 21, a Frontend security track and short track, and four goal rows in the README.
+- Review of all chapters: production paragraphs added to chapters 06, 08, 12, 13, 15, 16, 19, 22, 23 and 24; 30 duplicate source bullets removed from chapters 15-24; 495 chapter references in Go further sections are now links; forward links into Part 25 from chapters 22, 23, 24, 32, 36, 74 and 75; chapter 74 cites SLSA v1.1 instead of the retired v1.0; chapter 36's cookie partitioning hint is corrected; all 1,021 external links load.
+- The README links The Frontend Casebook, interactive case studies by the same author (PR #22).
+
 ## v2.5.0
 
 Regulated enterprise frontends: 127 chapters in 24 parts, 34 mocks, 508 quiz questions and 1016 flashcards.

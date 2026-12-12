@@ -103,8 +103,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 07 (request waterfalls): the same critical-path reasoning applied to network requests
-- Chapter 64 (module graph and tree shaking): the module-level graph inside each package
-- Chapter 54 (testing architecture): sharding and flaky tests, the other half of CI time
-- Chapter 66 (dependency graph health): keeping the package graph shallow, which shortens the critical path
+- [Chapter 07](../07-request-waterfalls/) (request waterfalls): the same critical-path reasoning applied to network requests
+- [Chapter 64](../64-module-graph-and-tree-shaking/) (module graph and tree shaking): the module-level graph inside each package
+- [Chapter 54](../54-testing-architecture/) (testing architecture): sharding and flaky tests, the other half of CI time
+- [Chapter 66](../66-dependency-graph-health/) (dependency graph health): keeping the package graph shallow, which shortens the critical path
 - [Bazel: remote caching](https://bazel.build/remote/caching): the most thorough treatment of content-addressed builds

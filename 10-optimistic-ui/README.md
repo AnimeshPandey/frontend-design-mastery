@@ -108,5 +108,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 08 races: generation-safe confirms
-- Chapter 09 normalize entities before optimistic patches
+- [Chapter 08](../08-abort-races-and-stale/) races: generation-safe confirms
+- [Chapter 09](../09-normalized-cache/) normalize entities before optimistic patches

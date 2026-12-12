@@ -124,7 +124,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 39 (WebGPU hello compute): the GPU API these models run on
-- Chapter 83 (adaptive loading and device tiers): choosing what to load per device
-- Chapter 27 (web workers): keeping inference off the main thread
-- Chapter 111 (the model gateway): the cloud path every on-device feature still needs
+- [Chapter 39](../39-webgpu-hello-compute/) (WebGPU hello compute): the GPU API these models run on
+- [Chapter 83](../83-adaptive-loading-and-device-tiers/) (adaptive loading and device tiers): choosing what to load per device
+- [Chapter 27](../27-web-workers/) (web workers): keeping inference off the main thread
+- [Chapter 111](../111-the-model-gateway/) (the model gateway): the cloud path every on-device feature still needs

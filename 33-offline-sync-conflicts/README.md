@@ -91,7 +91,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 10 (optimistic UI): the online counterpart of the outbox
-- Chapter 28 (realtime transport): ordering and gap fill for incoming events
-- Chapter 32 (service worker cache): offline reads that pair with offline writes
-- Chapter 15 (undo and redo): why undo across synced edits is hard
+- [Chapter 10](../10-optimistic-ui/) (optimistic UI): the online counterpart of the outbox
+- [Chapter 28](../28-realtime-transport/) (realtime transport): ordering and gap fill for incoming events
+- [Chapter 32](../32-service-worker-cache/) (service worker cache): offline reads that pair with offline writes
+- [Chapter 15](../15-undo-redo/) (undo and redo): why undo across synced edits is hard

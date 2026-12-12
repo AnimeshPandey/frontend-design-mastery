@@ -109,4 +109,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - APG composite widgets
-- Chapter 21 focus trap for dialogs
+- [Chapter 21](../21-accessible-patterns/) focus trap for dialogs

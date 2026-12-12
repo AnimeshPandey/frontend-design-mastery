@@ -95,8 +95,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 01 (debounce and throttle): choosing when async checks fire
-- Chapter 08 (abort, races and stale responses): the request-id guard used here
-- Chapter 21 (accessible patterns): errors and announcements for assistive technology
-- Chapter 42 (state taxonomy and ownership): form drafts as their own kind of state
+- [Chapter 01](../01-debounce-throttle/) (debounce and throttle): choosing when async checks fire
+- [Chapter 08](../08-abort-races-and-stale/) (abort, races and stale responses): the request-id guard used here
+- [Chapter 21](../21-accessible-patterns/) (accessible patterns): errors and announcements for assistive technology
+- [Chapter 42](../42-state-taxonomy-and-ownership/) (state taxonomy and ownership): form drafts as their own kind of state
 - Zod, [API reference](https://zod.dev/api): schema validation with refinements for cross-field rules

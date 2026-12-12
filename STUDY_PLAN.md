@@ -1,4 +1,4 @@
-# Study plan (20 weeks, eight tracks)
+# Study plan (21 weeks, nine tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
@@ -10,8 +10,9 @@
 | **AI product** | L5-L6 | 18 | 105-113 (Part 22) plus [ADR 0010](architecture-kit/worked-adrs/0010-delegated-authority-for-agents.md) | 28, 29, 30 | run mock 30 at the Staff bar and defend ADR 0010's token exchange with demo numbers |
 | **Agents in the enterprise** | L5-L6 | 19 | 114-119 (Part 23) plus [ADR 0011](architecture-kit/worked-adrs/0011-admitting-agent-traffic-and-payments.md) | 31, 32 | run mock 31 at the Staff bar and defend ADR 0011's mandate checks with demo numbers |
 | **Regulated enterprise** | L5-L6 | 20 | 120-127 (Part 24) plus [ADR 0012](architecture-kit/worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) | 33, 34 | run mock 33 at the Staff bar and defend ADR 0012's revocation design with demo numbers |
+| **Frontend security** | L6 | 21 | 128-135 (Part 25) plus [ADR 0013](architecture-kit/worked-adrs/0013-session-architecture-against-theft.md) | 35, 36 | run mock 36 at the Staff bar and defend ADR 0013's session design with demo numbers |
 
-Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, the Agents in the enterprise track needs AI product, and the Regulated enterprise track needs Enterprise. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, the Agents in the enterprise track needs AI product, the Regulated enterprise track needs Enterprise, and the Frontend security track needs Regulated enterprise. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
@@ -235,6 +236,20 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 145 | [127 data-residency-in-the-frontend](127-data-residency-in-the-frontend/) |
 | 146 | [Mock 33](interviews/33-hr-and-payroll-admin-console.md) or [mock 34](interviews/34-embedded-checkout-platform.md), then read [ADR 0012](architecture-kit/worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) |
 
+## Week 21: Frontend cybersecurity (Part 25)
+
+| Day | Unit |
+|-----|------|
+| 147 | [128 xs-leaks-and-side-channels](128-xs-leaks-and-side-channels/) |
+| 148 | [129 dom-xss-gadgets-and-sanitizers](129-dom-xss-gadgets-and-sanitizers/) |
+| 149 | [130 clickjacking-and-ui-redressing](130-clickjacking-and-ui-redressing/) |
+| 150 | [131 session-theft-and-device-bound-sessions](131-session-theft-and-device-bound-sessions/) |
+| 151 | [132 hosting-untrusted-content](132-hosting-untrusted-content/) |
+| 152 | [133 account-takeover-and-abuse-defense](133-account-takeover-and-abuse-defense/) |
+| 153 | [134 package-publishing-and-build-provenance](134-package-publishing-and-build-provenance/) |
+| 154 | [135 browser-incident-response](135-browser-incident-response/) |
+| 155 | [Mock 35](interviews/35-secure-document-collaboration-suite.md) or [mock 36](interviews/36-online-banking-for-a-retail-bank.md), then read [ADR 0013](architecture-kit/worked-adrs/0013-session-architecture-against-theft.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01-02
@@ -253,5 +268,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **AI product engineering:** 105-113, then 87, 89, 92, 96, 50, 51, and mocks 28-30
 - **Agents in the enterprise:** 114-119, then 108, 109, 110, 36, 24, 54, and mocks 31-32
 - **Regulated enterprise:** 120-127, then 23, 24, 36, 52, 74, 96, 97, and mocks 33-34
+- **Frontend security:** 128-135, then 23, 24, 36, 72, 73, 74, 75, 77, and mocks 35-36
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

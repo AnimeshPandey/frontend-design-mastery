@@ -72,6 +72,8 @@ Every mock ends with **Level expectations**: what a Senior, Staff and Principal 
 | 32 | [Design an AI image studio for a brand team](32-ai-image-studio-for-a-brand-team.md) | 117, 118, 113 |
 | 33 | [Design an HR and payroll admin console](33-hr-and-payroll-admin-console.md) | 120, 121, 122, 126 |
 | 34 | [Design an embedded checkout platform](34-embedded-checkout-platform.md) | 123, 124, 127 |
+| 35 | [Design a secure document collaboration suite](35-secure-document-collaboration-suite.md) | 128, 129, 132, 135 |
+| 36 | [Design online banking for a retail bank](36-online-banking-for-a-retail-bank.md) | 130, 131, 133, 134 |
 
 ## Red-flag bank
 

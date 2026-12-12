@@ -132,8 +132,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation): sandbox flags and what a frame can reach
-- Chapter 49 (deployment skew and versioning): old clients talking to new servers
-- Chapter 69 (web components and shadow DOM): what the shadow boundary does
-- Chapter 76 (privacy and consent architecture): what an embedded widget may store
-- Chapter 123 (payment pages and script integrity): the same problem from the host's side
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): sandbox flags and what a frame can reach
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): old clients talking to new servers
+- [Chapter 69](../69-web-components-and-shadow-dom/) (web components and shadow DOM): what the shadow boundary does
+- [Chapter 76](../76-privacy-and-consent-architecture/) (privacy and consent architecture): what an embedded widget may store
+- [Chapter 123](../123-payment-pages-and-script-integrity/) (payment pages and script integrity): the same problem from the host's side

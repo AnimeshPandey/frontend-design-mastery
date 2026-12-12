@@ -16,7 +16,7 @@ Every product that stores files, renders user HTML, previews documents or shows 
 
 - **App origin, Content-Type from the upload**: all 10,000 ran as the app.
 - **App origin, type from the extension, `X-Content-Type-Options: nosniff`, HTML as a download**: 3,800 still ran, all SVGs, because an SVG is an image type and runs script when opened directly. All 20,000 HTML previews became downloads.
-- **Plus `Content-Security-Policy: sandbox` on every file route**: the response gets an opaque origin and no script runs. 491 ran anyway through the routes that missed the header. A header-only defense is as strong as the least careful route.
+- **Plus `Content-Security-Policy: sandbox` on every file route**: the response gets an opaque origin and no script runs. 491 ran anyway through the routes that missed the header, so the protection depends on every file route remembering it.
 - **A subdomain of the app's site**: nothing ran as the app and previews work, but 4,890 uploads forged requests that carried `SameSite` cookies, and 3,243 read other people's files. A subdomain can also set cookies for the parent domain, which GitHub gave as a reason for moving Pages from `github.com` to `github.io` in 2013.
 - **A separate domain, one shared origin**: no forgeries, and the same 3,243 file reads. In the comments on Google's 2012 post, Michal Zalewski described it: an attacker who can host a file in the same origin as a private document can steal it.
 - **A separate domain, one origin per file, plus CSP sandbox**: 0. Google serves risky content from `googleusercontent.com`, using random or user-specific subdomains depending on how much isolation unrelated documents need. Private files on such a domain cannot use the app's cookies; Google puts a per-document token in the URL instead and notes that such URLs leak more easily than cookies, through the `Referer` header among other paths.
@@ -131,8 +131,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation): sandboxed frames for previews inside the app
-- Chapter 122 (bulk imports and operations): the upload flow these checks sit in
-- Chapter 129 (DOM XSS, gadgets and sanitizers): user markup rendered by the app itself
-- Chapter 128 (XS-Leaks and side channels): what a cross-site page can still learn
-- Chapter 135 (browser incident response): cleaning up after a malicious file was served
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): sandboxed frames for previews inside the app
+- [Chapter 122](../122-bulk-imports-and-operations/) (bulk imports and operations): the upload flow these checks sit in
+- [Chapter 129](../129-dom-xss-gadgets-and-sanitizers/) (DOM XSS, gadgets and sanitizers): user markup rendered by the app itself
+- [Chapter 128](../128-xs-leaks-and-side-channels/) (XS-Leaks and side channels): what a cross-site page can still learn
+- [Chapter 135](../135-browser-incident-response/) (browser incident response): cleaning up after a malicious file was served

@@ -106,7 +106,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 50 (feature flags and rollouts): making decisions reversible
-- Chapter 67 (migration strategies): what it costs to undo a one-way door
-- [Architecture kit](../architecture-kit/): the ADR template and ten worked ADRs
-- Chapter 56 (SLOs and error budgets): numbers worth putting in an ADR's context
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): making decisions reversible
+- [Chapter 67](../67-migration-strategies/) (migration strategies): what it costs to undo a one-way door
+- [Architecture kit](../architecture-kit/): the ADR template and the worked ADRs
+- [Chapter 56](../56-slos-and-error-budgets/) (SLOs and error budgets): numbers worth putting in an ADR's context

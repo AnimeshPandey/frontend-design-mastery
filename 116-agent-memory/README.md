@@ -133,8 +133,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 92 (agent UI security and evals): prompt injection and how to test for it
-- Chapter 105 (context engineering and prompt caching): what goes into each prompt, memories included
-- Chapter 106 (permission-aware retrieval and citations): checking access when a memory points at a source
-- Chapter 46 (query cache and invalidation): memory of a fact is a cache with an invalidation problem
-- Chapter 76 (privacy and consent architecture): retention, consent and deletion
+- [Chapter 92](../92-agent-ui-security-and-evals/) (agent UI security and evals): prompt injection and how to test for it
+- [Chapter 105](../105-context-engineering-and-prompt-caching/) (context engineering and prompt caching): what goes into each prompt, memories included
+- [Chapter 106](../106-permission-aware-retrieval-and-citations/) (permission-aware retrieval and citations): checking access when a memory points at a source
+- [Chapter 46](../46-query-cache-and-invalidation/) (query cache and invalidation): memory of a fact is a cache with an invalidation problem
+- [Chapter 76](../76-privacy-and-consent-architecture/) (privacy and consent architecture): retention, consent and deletion

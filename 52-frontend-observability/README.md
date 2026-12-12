@@ -101,7 +101,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 20 (web vitals): the field metrics this pipeline carries
-- Chapter 28 (realtime transport): another channel that must survive connection loss
-- Chapter 33 (offline sync conflicts): the same outbox idea for user writes
-- Chapter 56 (SLOs and error budgets): turning these events into service levels
+- [Chapter 20](../20-web-vitals/) (web vitals): the field metrics this pipeline carries
+- [Chapter 28](../28-realtime-transport/) (realtime transport): another channel that must survive connection loss
+- [Chapter 33](../33-offline-sync-conflicts/) (offline sync conflicts): the same outbox idea for user writes
+- [Chapter 56](../56-slos-and-error-budgets/) (SLOs and error budgets): turning these events into service levels

@@ -94,7 +94,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting): per-route chunks and preload on hover
-- Chapter 07 (request waterfalls): route loaders versus fetch-on-render
-- Chapter 26 (SSR and hydration): what the server must know about the route
-- Chapter 21 (accessible patterns): move focus to the new view after navigation
+- [Chapter 17](../17-code-splitting/) (code splitting): per-route chunks and preload on hover
+- [Chapter 07](../07-request-waterfalls/) (request waterfalls): route loaders versus fetch-on-render
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): what the server must know about the route
+- [Chapter 21](../21-accessible-patterns/) (accessible patterns): move focus to the new view after navigation

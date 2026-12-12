@@ -130,8 +130,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 (XSS-safe HTML): escaping and the basic sanitizer
-- Chapter 24 (CSP and Trusted Types): the CSP that enforces policies
-- Chapter 74 (supply chain and third-party scripts): libraries as a source of sinks and gadgets
-- Chapter 90 (generative UI): model output as another kind of user HTML
-- Chapter 132 (hosting untrusted content): when the content should not share an origin at all
+- [Chapter 22](../22-xss-safe-html/) (XSS-safe HTML): escaping and the basic sanitizer
+- [Chapter 24](../24-csp-and-trusted-types/) (CSP and Trusted Types): the CSP that enforces policies
+- [Chapter 74](../74-supply-chain-and-third-party-scripts/) (supply chain and third-party scripts): libraries as a source of sinks and gadgets
+- [Chapter 90](../90-generative-ui/) (generative UI): model output as another kind of user HTML
+- [Chapter 132](../132-hosting-untrusted-content/) (hosting untrusted content): when the content should not share an origin at all

@@ -140,7 +140,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 47 (API styles and the BFF): the gateway as a backend for frontend
-- Chapter 53 (client resilience patterns): retries, backoff and circuit breakers for any call
-- Chapter 87 (streaming LLM output): what the browser does with the stream the gateway sends
-- Chapter 94 (agent observability and cost): what to measure per request, tenant and feature
+- [Chapter 47](../47-api-styles-and-bff/) (API styles and the BFF): the gateway as a backend for frontend
+- [Chapter 53](../53-client-resilience-patterns/) (client resilience patterns): retries, backoff and circuit breakers for any call
+- [Chapter 87](../87-streaming-llm-output/) (streaming LLM output): what the browser does with the stream the gateway sends
+- [Chapter 94](../94-agent-observability-and-cost/) (agent observability and cost): what to measure per request, tenant and feature

@@ -102,7 +102,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 09 (normalized cache): the owner for server data, one entity in one place
-- Chapter 25 (client routing): the router as the owner of URL state
-- Chapter 43 (reactivity models): how derived values get recomputed when their owner changes
+- [Chapter 09](../09-normalized-cache/) (normalized cache): the owner for server data, one entity in one place
+- [Chapter 25](../25-client-routing/) (client routing): the router as the owner of URL state
+- [Chapter 43](../43-reactivity-models/) (reactivity models): how derived values get recomputed when their owner changes
 - Kent C. Dodds, [Application state management with React](https://kentcdodds.com/blog/application-state-management-with-react): colocating state and keeping server cache separate

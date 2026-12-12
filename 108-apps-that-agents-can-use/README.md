@@ -144,7 +144,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 21 (accessible patterns): names, roles and states, which agents read too
-- Chapter 89 (tool calls and the human in the loop): the same tools seen from the agent's side, and asking before acting
-- Chapter 93 (the agent protocol landscape): MCP, A2A and AG-UI, where a page's tools fit
-- Chapter 109 (delegated authority for agents): which user an agent acts for, and with what
+- [Chapter 21](../21-accessible-patterns/) (accessible patterns): names, roles and states, which agents read too
+- [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and the human in the loop): the same tools seen from the agent's side, and asking before acting
+- [Chapter 93](../93-agent-protocol-landscape/) (the agent protocol landscape): MCP, A2A and AG-UI, where a page's tools fit
+- [Chapter 109](../109-delegated-authority-for-agents/) (delegated authority for agents): which user an agent acts for, and with what

@@ -97,7 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers): the layer underneath the service worker
-- Chapter 33 (offline sync and conflicts): what to do with writes made offline
-- Chapter 17 (code splitting): deciding what is worth precaching
-- Chapter 25 (client routing): navigation requests versus asset requests
+- [Chapter 06](../06-http-cache-headers/) (HTTP cache headers): the layer underneath the service worker
+- [Chapter 33](../33-offline-sync-conflicts/) (offline sync and conflicts): what to do with writes made offline
+- [Chapter 17](../17-code-splitting/) (code splitting): deciding what is worth precaching
+- [Chapter 25](../25-client-routing/) (client routing): navigation requests versus asset requests
+- [Chapter 135](../135-browser-incident-response/) (browser incident response): evicting a bad build that a service worker cached

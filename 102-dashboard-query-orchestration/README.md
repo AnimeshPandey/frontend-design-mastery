@@ -119,7 +119,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 07 (request waterfalls): why queue order decides what people wait for
-- Chapter 46 (query cache and invalidation): caching results between loads and filters
-- Chapter 61 (time-series downsampling and charts): returning fewer points per chart
-- Chapter 82 (HTTP transport and prioritization): priorities for requests in flight
+- [Chapter 07](../07-request-waterfalls/) (request waterfalls): why queue order decides what people wait for
+- [Chapter 46](../46-query-cache-and-invalidation/) (query cache and invalidation): caching results between loads and filters
+- [Chapter 61](../61-timeseries-downsampling-and-charts/) (time-series downsampling and charts): returning fewer points per chart
+- [Chapter 82](../82-http-transport-and-prioritization/) (HTTP transport and prioritization): priorities for requests in flight

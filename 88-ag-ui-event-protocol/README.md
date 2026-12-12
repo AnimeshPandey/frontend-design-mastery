@@ -126,7 +126,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 87 (streaming LLM output): parsing the SSE stream these events arrive on
-- Chapter 89 (tool calls and human in the loop): frontend tools, `pendingToolCallIds` and interrupts
-- Chapter 91 (shared agent state): when the user and the agent edit the same state
-- Chapter 49 (deployment skew and versioning): old clients meeting newer servers
+- [Chapter 87](../87-streaming-llm-output/) (streaming LLM output): parsing the SSE stream these events arrive on
+- [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and human in the loop): frontend tools, `pendingToolCallIds` and interrupts
+- [Chapter 91](../91-shared-agent-state/) (shared agent state): when the user and the agent edit the same state
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): old clients meeting newer servers

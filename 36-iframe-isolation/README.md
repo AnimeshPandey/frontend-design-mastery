@@ -64,7 +64,7 @@ Iframes give the strongest isolation available in the browser, including separat
 1. When do you choose an iframe over JavaScript-level integration? *Hint:* Use an iframe for untrusted or independently deployed UI that needs hard isolation, and share code directly when teams trust each other. *Follow-up:* What does isolation cost you in performance?
 2. How do you handle iframe resizing and its performance cost? *Hint:* Have the frame post its height to the host, verify the origin, and cap the number of frames since each one costs memory and load time. *Follow-up:* How do you avoid a layout shift on load?
 3. How do you keep content accessible across frames? *Hint:* Give each frame a title, manage focus on entry and exit, and avoid trapping keyboard users inside an embedded document. *Follow-up:* How do you name frames for screen readers?
-4. What does cookie partitioning change for embedded content? *Hint:* Third-party cookies and storage are keyed by the top-level site, so an embedded session no longer carries across sites. *Follow-up:* How does the Storage Access API fit in?
+4. What does cookie partitioning change for embedded content? *Hint:* Embedded storage, and cookies set with the `Partitioned` attribute, are keyed by the top-level site, and Safari and Firefox block or partition other third-party cookies, so an embedded session no longer carries across sites. *Follow-up:* How does the Storage Access API fit in?
 5. Which sandbox tokens matter, and which combinations are dangerous? *Hint:* allow-scripts enables script and allow-same-origin keeps the real origin, and together on untrusted content they let it lift its own sandbox. *Follow-up:* Which token would you add for a payment frame?
 6. How do you establish postMessage provenance? *Hint:* Check event.origin against an allowlist and validate the message shape, as the demo's 5 rejected spoofs show. *Follow-up:* Why not use a wildcard target origin?
 7. How do CSP frame-ancestors and frame-src protect you? *Hint:* frame-ancestors controls who may embed you and frame-src controls what you may embed, so clickjacking and unwanted embeds are blocked. *Follow-up:* How would you report violations?
@@ -91,7 +91,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 (XSS and safe HTML): the sinks isolation is protecting
-- Chapter 24 (CSP and Trusted Types): frame-ancestors and frame-src
-- Chapter 37 (module federation tradeoffs): the lighter alternative and its cost
-- Chapter 23 (tokens and storage): what cookie partitioning does to embedded sessions
+- [Chapter 22](../22-xss-safe-html/) (XSS and safe HTML): the sinks isolation is protecting
+- [Chapter 24](../24-csp-and-trusted-types/) (CSP and Trusted Types): frame-ancestors and frame-src
+- [Chapter 37](../37-module-federation-tradeoffs/) (module federation tradeoffs): the lighter alternative and its cost
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): what cookie partitioning does to embedded sessions
+- [Chapter 130](../130-clickjacking-and-ui-redressing/) (clickjacking and UI redressing) and [chapter 132](../132-hosting-untrusted-content/) (hosting untrusted content): the attacks frames still allow

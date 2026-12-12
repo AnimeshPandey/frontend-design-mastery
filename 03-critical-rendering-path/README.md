@@ -104,4 +104,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - Resource hints (`preconnect`, `preload`)
-- Chapter 17 code-splitting and chapter 18 images/CLS
+- [Chapter 17](../17-code-splitting/) code-splitting and [chapter 18](../18-images-and-cls/) images/CLS

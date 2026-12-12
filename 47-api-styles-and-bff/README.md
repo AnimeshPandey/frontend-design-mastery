@@ -97,7 +97,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers): what REST responses get from the cache layers
-- Chapter 07 (request waterfalls): the client-side chains this chapter moves to the server
-- Chapter 46 (query cache and invalidation): caching what any of these APIs return
+- [Chapter 06](../06-http-cache-headers/) (HTTP cache headers): what REST responses get from the cache layers
+- [Chapter 07](../07-request-waterfalls/) (request waterfalls): the client-side chains this chapter moves to the server
+- [Chapter 46](../46-query-cache-and-invalidation/) (query cache and invalidation): caching what any of these APIs return
 - Roy Fielding, [REST APIs must be hypertext-driven](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven): what REST meant by its author

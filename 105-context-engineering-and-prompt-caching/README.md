@@ -148,7 +148,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 91 (shared agent state): snapshots and deltas, the same trade between resending and patching
-- Chapter 94 (agent observability and cost): token usage accounting, including cached and cache-write tokens
-- Chapter 06 (HTTP caching): cache keys, lifetimes and what makes a response uncacheable
+- [Chapter 91](../91-shared-agent-state/) (shared agent state): snapshots and deltas, the same trade between resending and patching
+- [Chapter 94](../94-agent-observability-and-cost/) (agent observability and cost): token usage accounting, including cached and cache-write tokens
+- [Chapter 06](../06-http-cache-headers/) (HTTP caching): cache keys, lifetimes and what makes a response uncacheable
 - [SGLang's RadixAttention](https://lmsys.org/blog/2024-01-17-sglang/): sharing cached prefixes across requests in a radix tree

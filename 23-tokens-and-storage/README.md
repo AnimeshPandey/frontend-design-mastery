@@ -18,6 +18,8 @@ Bearer tokens in `localStorage` are trivial to exfiltrate under XSS. **httpOnly*
 
 The page's JavaScript can read `localStorage` and `document.cookie`, but the cookie jar hides entries flagged httpOnly from the second. The exfiltration helper returns exactly what an injected script could send to an attacker.
 
+Storage choice limits theft by injected script. It does nothing against malware on the device, which copies cookie files, `HttpOnly` ones included, and replays them from another machine; a stolen session skips two-factor sign-in because the attacker never signs in. [Chapter 131](../131-session-theft-and-device-bound-sessions/) covers the answers: a backend for frontend, short sessions bound to a device key, and step-up checks. Two cookie details matter here as well. The `__Host-` prefix makes the browser reject the cookie unless it is `Secure`, has `Path=/` and no `Domain`, so a sibling subdomain cannot set or overwrite it. `SameSite=Lax` still sends the cookie on top-level `GET` navigations from other sites, so a `GET` that changes state stays open to CSRF.
+
 ## The code
 
 - [`createBrowserStorage`](tokens-and-storage.ts)
@@ -63,9 +65,6 @@ HttpOnly cookies trade XSS theft for a CSRF obligation, which SameSite and token
 
 ## How it's done in production
 
-- OWASP Session Management
-- RFC 6265bis / cookie prefixes
-- `Secure` + `SameSite`
 - OWASP [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html): cookie attributes and rotation
 - MDN [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies): `Secure`, `HttpOnly` and `SameSite` in practice
 - IETF [RFC 6265bis draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis): the current cookie spec, including `SameSite` and prefixes
@@ -98,5 +97,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 22 XSS
-- Chapter 28 WS auth
+- [Chapter 22](../22-xss-safe-html/) XSS
+- [Chapter 28](../28-realtime-transport/) WS auth
+- [Chapter 131](../131-session-theft-and-device-bound-sessions/) (session theft and device-bound sessions): when the attacker has the cookie file

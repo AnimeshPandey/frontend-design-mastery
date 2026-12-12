@@ -99,7 +99,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting): loading the rich parts only when they are wanted
-- Chapter 20 (web vitals): measuring p75 by segment
-- Chapter 80 (prefetch, prerender and the back/forward cache): turning speculation down on slow networks
+- [Chapter 17](../17-code-splitting/) (code splitting): loading the rich parts only when they are wanted
+- [Chapter 20](../20-web-vitals/) (web vitals): measuring p75 by segment
+- [Chapter 80](../80-prefetch-prerender-and-bfcache/) (prefetch, prerender and the back/forward cache): turning speculation down on slow networks
 - [web.dev: Interaction to Next Paint](https://web.dev/articles/inp): where heavy JavaScript on slow devices shows up

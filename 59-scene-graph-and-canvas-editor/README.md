@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo): operations on scene data as the undo history
-- Chapter 38 (canvas virtual grid): drawing only what is visible
-- Chapter 57 (CRDT and OT basics): sharing scene edits between collaborators
-- Chapter 63 (map tiles and spatial rendering): spatial indexing and caching at map scale
+- [Chapter 15](../15-undo-redo/) (undo and redo): operations on scene data as the undo history
+- [Chapter 38](../38-canvas-virtual-grid/) (canvas virtual grid): drawing only what is visible
+- [Chapter 57](../57-crdt-and-ot-basics/) (CRDT and OT basics): sharing scene edits between collaborators
+- [Chapter 63](../63-map-tiles-and-spatial-rendering/) (map tiles and spatial rendering): spatial indexing and caching at map scale
 - [W3C Geometry Interfaces](https://www.w3.org/TR/geometry-1/): matrix and rectangle semantics in detail

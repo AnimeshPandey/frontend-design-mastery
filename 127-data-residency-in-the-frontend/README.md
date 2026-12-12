@@ -128,8 +128,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 52 (frontend observability): what the browser should report at all
-- Chapter 76 (privacy and consent architecture): consent before collection
-- Chapter 81 (CDN and edge architecture): where the edge terminates and caches
-- Chapter 97 (multi-tenant SaaS frontends): tenant routing and hostnames
-- Chapter 111 (the model gateway): the same residency question for AI features
+- [Chapter 52](../52-frontend-observability/) (frontend observability): what the browser should report at all
+- [Chapter 76](../76-privacy-and-consent-architecture/) (privacy and consent architecture): consent before collection
+- [Chapter 81](../81-cdn-and-edge-architecture/) (CDN and edge architecture): where the edge terminates and caches
+- [Chapter 97](../97-multi-tenant-saas-frontends/) (multi-tenant SaaS frontends): tenant routing and hostnames
+- [Chapter 111](../111-the-model-gateway/) (the model gateway): the same residency question for AI features

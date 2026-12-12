@@ -99,7 +99,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 08 (abort, races and stale responses): the request-id half of the late-response problem
-- Chapter 10 (optimistic UI): states for pending, confirmed and rolled-back writes
-- Chapter 42 (state taxonomy and ownership): where a machine's state lives
+- [Chapter 08](../08-abort-races-and-stale/) (abort, races and stale responses): the request-id half of the late-response problem
+- [Chapter 10](../10-optimistic-ui/) (optimistic UI): states for pending, confirmed and rolled-back writes
+- [Chapter 42](../42-state-taxonomy-and-ownership/) (state taxonomy and ownership): where a machine's state lives
 - David Harel, "Statecharts: a visual formalism for complex systems" (1987): the paper that introduced hierarchy, concurrency and history

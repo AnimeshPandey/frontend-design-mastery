@@ -97,8 +97,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 23 (tokens and storage): cookies, storage and what an injected script can read
-- Chapter 72 (CORS and preflight): calling APIs from the SPA directly against through a same-origin backend
-- Chapter 22 (XSS-safe HTML): preventing the injected script that every token choice above assumes
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): cookies, storage and what an injected script can read
+- [Chapter 72](../72-cors-and-preflight/) (CORS and preflight): calling APIs from the SPA directly against through a same-origin backend
+- [Chapter 22](../22-xss-safe-html/) (XSS-safe HTML): preventing the injected script that every token choice above assumes
 - [OAuth.net: PKCE](https://oauth.net/2/pkce/): a short overview with links to library support
 - [Okta: authorization code with PKCE](https://developer.okta.com/docs/guides/implement-grant-type/authcodepkce/main/): the flow step by step for a browser app

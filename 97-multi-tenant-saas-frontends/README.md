@@ -110,8 +110,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 46 (query cache and invalidation): keys, garbage collection and invalidation
-- Chapter 50 (feature flags and rollouts): the same server-decides shape for flags
-- Chapter 81 (CDN and edge architecture): cache keys and rendering per tenant at the edge
-- Chapter 41 (theming runtime cost): what swapping design tokens costs at runtime
-- Chapter 96 (authorization in the UI): permissions inside one tenant
+- [Chapter 46](../46-query-cache-and-invalidation/) (query cache and invalidation): keys, garbage collection and invalidation
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): the same server-decides shape for flags
+- [Chapter 81](../81-cdn-and-edge-architecture/) (CDN and edge architecture): cache keys and rendering per tenant at the edge
+- [Chapter 41](../41-theming-runtime-cost/) (theming runtime cost): what swapping design tokens costs at runtime
+- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): permissions inside one tenant

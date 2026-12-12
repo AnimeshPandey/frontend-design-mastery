@@ -103,4 +103,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 - Underscore/Lodash source for edge-case matrices
 - [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame) as a throttle aligned to frames
-- Chapter 13 (typeahead) composes this with abort + cache
+- [Chapter 13](../13-typeahead/) (typeahead) composes this with abort + cache

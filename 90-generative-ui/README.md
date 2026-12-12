@@ -105,7 +105,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 68 (component API design): designing the components the catalog exposes
-- Chapter 22 (XSS-safe HTML): escaping and sanitising
-- Chapter 89 (tool calls and human in the loop): tool calls as the carrier for generated UI
-- Chapter 93 (the agent protocol landscape): MCP Apps and the iframe contract
+- [Chapter 68](../68-component-api-design/) (component API design): designing the components the catalog exposes
+- [Chapter 22](../22-xss-safe-html/) (XSS-safe HTML): escaping and sanitising
+- [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and human in the loop): tool calls as the carrier for generated UI
+- [Chapter 93](../93-agent-protocol-landscape/) (the agent protocol landscape): MCP Apps and the iframe contract

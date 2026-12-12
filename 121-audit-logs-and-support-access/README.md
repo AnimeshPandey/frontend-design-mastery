@@ -136,8 +136,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 52 (frontend observability): telemetry the browser may send, and why audit is different
-- Chapter 96 (authorization in the UI): checks the server must repeat
-- Chapter 109 (delegated authority for agents): the `act` claim and approvals for agents
-- Chapter 120 (SSO, SCIM and deprovisioning): ending a person's access when they leave
-- Chapter 122 (bulk imports and operations): auditing changes made a thousand rows at a time
+- [Chapter 52](../52-frontend-observability/) (frontend observability): telemetry the browser may send, and why audit is different
+- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): checks the server must repeat
+- [Chapter 109](../109-delegated-authority-for-agents/) (delegated authority for agents): the `act` claim and approvals for agents
+- [Chapter 120](../120-sso-scim-and-deprovisioning/) (SSO, SCIM and deprovisioning): ending a person's access when they leave
+- [Chapter 122](../122-bulk-imports-and-operations/) (bulk imports and operations): auditing changes made a thousand rows at a time

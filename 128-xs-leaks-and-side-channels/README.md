@@ -130,8 +130,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 72 (CORS and preflight): what CORS protects, and what it does not
-- Chapter 77 (cross-origin isolation): COOP and COEP for powerful features
-- Chapter 36 (iframe isolation): framing in the other direction
-- Chapter 124 (embeddable widgets): partitioned sessions for embeds
-- Chapter 129 (DOM XSS gadgets and sanitizers): when the attacker can run code instead of asking questions
+- [Chapter 72](../72-cors-and-preflight/) (CORS and preflight): what CORS protects, and what it does not
+- [Chapter 77](../77-cross-origin-isolation/) (cross-origin isolation): COOP and COEP for powerful features
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): framing in the other direction
+- [Chapter 124](../124-embeddable-widgets/) (embeddable widgets): partitioned sessions for embeds
+- [Chapter 129](../129-dom-xss-gadgets-and-sanitizers/) (DOM XSS gadgets and sanitizers): when the attacker can run code instead of asking questions

@@ -90,7 +90,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 30 (keys, lists and effects): identity and the effect lifecycle
-- Chapter 31 (concurrent model): render work that can be interrupted
-- Chapter 11 (virtualized list): avoiding the work instead of bailing out of it
-- Chapter 04 (layout thrashing): what the commit phase can cost
+- [Chapter 30](../30-react-keys-lists-effects/) (keys, lists and effects): identity and the effect lifecycle
+- [Chapter 31](../31-react-concurrent-model/) (concurrent model): render work that can be interrupted
+- [Chapter 11](../11-virtualized-list/) (virtualized list): avoiding the work instead of bailing out of it
+- [Chapter 04](../04-layout-thrashing/) (layout thrashing): what the commit phase can cost

@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 05 (long tasks and yield): chunking and yielding as the alternative
-- Chapter 20 (web vitals): how long tasks show up in INP
-- Chapter 38 (canvas virtual grid): OffscreenCanvas is the natural next step for drawing
+- [Chapter 05](../05-long-tasks-and-yield/) (long tasks and yield): chunking and yielding as the alternative
+- [Chapter 20](../20-web-vitals/) (web vitals): how long tasks show up in INP
+- [Chapter 38](../38-canvas-virtual-grid/) (canvas virtual grid): OffscreenCanvas is the natural next step for drawing
 - RPC wrappers that hide postMessage still pay the same clone and transfer costs

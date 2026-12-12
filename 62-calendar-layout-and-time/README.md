@@ -100,7 +100,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 11 (virtualized list): rendering long agenda views
-- Chapter 34 (ICU messages): formatting dates and times for each locale
-- Chapter 61 (time-series downsampling): another view where time is the main axis
+- [Chapter 11](../11-virtualized-list/) (virtualized list): rendering long agenda views
+- [Chapter 34](../34-icu-messages/) (ICU messages): formatting dates and times for each locale
+- [Chapter 61](../61-timeseries-downsampling-and-charts/) (time-series downsampling): another view where time is the main axis
 - [RFC 5545, section 3.3.10](https://www.rfc-editor.org/rfc/rfc5545): the full recurrence rule grammar

@@ -125,7 +125,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 16 (drag, drop and reorder): pointer handling behind dragging nodes and edges
-- Chapter 59 (scene graph and canvas editor): drawing large scenes on a canvas, and hit testing
-- Chapter 88 (AG-UI event protocol): streaming an agent's edits to the editor
-- Chapter 98 (metadata-driven applications): the same dependency graphs, for form rules
+- [Chapter 16](../16-drag-drop-reorder/) (drag, drop and reorder): pointer handling behind dragging nodes and edges
+- [Chapter 59](../59-scene-graph-and-canvas-editor/) (scene graph and canvas editor): drawing large scenes on a canvas, and hit testing
+- [Chapter 88](../88-ag-ui-event-protocol/) (AG-UI event protocol): streaming an agent's edits to the editor
+- [Chapter 98](../98-metadata-driven-applications/) (metadata-driven applications): the same dependency graphs, for form rules

@@ -96,7 +96,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 20 (web vitals): INP and the other field metrics an SLI is built from
-- Chapter 52 (frontend observability): getting the events to the SLI reliably
-- Chapter 50 (feature flags and rollouts): using the budget to gate a ramp
-- Chapter 55 (performance regression and budgets): catching regressions before they spend the budget
+- [Chapter 20](../20-web-vitals/) (web vitals): INP and the other field metrics an SLI is built from
+- [Chapter 52](../52-frontend-observability/) (frontend observability): getting the events to the SLI reliably
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): using the budget to gate a ramp
+- [Chapter 55](../55-performance-regression-and-budgets/) (performance regression and budgets): catching regressions before they spend the budget

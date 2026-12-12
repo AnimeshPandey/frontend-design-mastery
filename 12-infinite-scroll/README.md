@@ -17,6 +17,8 @@ A feed sentinel fires `IntersectionObserver` callbacks as fast as the user fling
 - **pageKey set**: refuse to append a key you have already seen.
 - **done**: terminal cursor stops the loop.
 
+Production feeds start the next request before the user reaches the end: an `IntersectionObserver` with a `rootMargin` of a screen or two watches the sentinel. Infinite lists also need care the model does not measure. A footer below the feed can never be reached, so its links belong elsewhere. Back navigation loses the scroll position unless the loaded pages and offset are restored. Screen reader users need the ARIA feed pattern, `role="feed"` with `aria-setsize` and `aria-posinset` on each article, to know where they are.
+
 ## The code
 
 - [`createInfiniteScroll`](infinite-scroll.ts): `InfiniteScrollModel` with cursor, lock, pageKeys
@@ -98,5 +100,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 11 virtualization + chapter 18 image CLS for feed cards
+- [Chapter 11](../11-virtualized-list/) virtualization + [chapter 18](../18-images-and-cls/) image CLS for feed cards
 - Twitter/Instagram eng posts on timeline cursors

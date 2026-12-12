@@ -119,7 +119,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 46 (query cache and invalidation): the same freshness questions for data
-- Chapter 73 (OAuth, OIDC and PKCE for SPAs): what the token can and cannot tell the UI
-- Chapter 28 (realtime transport): the channel that pushes revocations
-- Chapter 48 (URL state and deep links): a shared link opened by someone without access
+- [Chapter 46](../46-query-cache-and-invalidation/) (query cache and invalidation): the same freshness questions for data
+- [Chapter 73](../73-oauth-oidc-pkce-for-spas/) (OAuth, OIDC and PKCE for SPAs): what the token can and cannot tell the UI
+- [Chapter 28](../28-realtime-transport/) (realtime transport): the channel that pushes revocations
+- [Chapter 48](../48-url-state-and-deep-linking/) (URL state and deep links): a shared link opened by someone without access

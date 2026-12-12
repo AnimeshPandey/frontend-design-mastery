@@ -133,8 +133,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 24 (CSP and Trusted Types): writing a strict policy
-- Chapter 74 (supply chain and third-party scripts): where compromised scripts come from
-- Chapter 36 (iframe isolation): why a cross-origin frame keeps its fields to itself
-- Chapter 114 (agent payments and mandates): paying without a card form at all
-- Chapter 124 (embeddable widgets): the same problem from the vendor's side
+- [Chapter 24](../24-csp-and-trusted-types/) (CSP and Trusted Types): writing a strict policy
+- [Chapter 74](../74-supply-chain-and-third-party-scripts/) (supply chain and third-party scripts): where compromised scripts come from
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): why a cross-origin frame keeps its fields to itself
+- [Chapter 114](../114-agent-payments-and-mandates/) (agent payments and mandates): paying without a card form at all
+- [Chapter 124](../124-embeddable-widgets/) (embeddable widgets): the same problem from the vendor's side

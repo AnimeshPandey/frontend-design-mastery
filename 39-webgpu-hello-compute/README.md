@@ -91,7 +91,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 27 (web workers): the CPU alternative for heavy compute
-- Chapter 05 (long tasks and yield): when chunking is enough
-- Chapter 38 (canvas virtual grid): drawing large grids without one node per cell
-- Chapter 20 (web vitals): judging whether compute changes the metrics users feel
+- [Chapter 27](../27-web-workers/) (web workers): the CPU alternative for heavy compute
+- [Chapter 05](../05-long-tasks-and-yield/) (long tasks and yield): when chunking is enough
+- [Chapter 38](../38-canvas-virtual-grid/) (canvas virtual grid): drawing large grids without one node per cell
+- [Chapter 20](../20-web-vitals/) (web vitals): judging whether compute changes the metrics users feel

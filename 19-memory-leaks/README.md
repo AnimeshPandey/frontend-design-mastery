@@ -18,6 +18,8 @@ Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown
 
 Each route mount registers its listeners and returns a cleanup, and navigating away runs the previous cleanup before the next mount. The model counts live listeners and retained nodes, so growth shows up as a number instead of a heap chart.
 
+To find a leak in a real app, take a heap snapshot, repeat the suspect navigation several times, take another and compare them. Objects whose count grows by the same amount on each repeat, and detached DOM nodes still held by a listener, timer or closure, are the usual causes; typing `Detached` into a snapshot's class filter lists those nodes. Meta's open-source MemLab automates the repeat-and-compare loop in a headless browser, so a leak can fail CI. A cache keyed by DOM nodes or objects belongs in a `WeakMap`, which lets the key be collected.
+
 ## The code
 
 - [`createSpaNavigator`](memory-leaks.ts)
@@ -62,9 +64,6 @@ Explicit teardown costs discipline on every subscription but makes leaks testabl
 
 ## How it's done in production
 
-- Chrome Memory panel docs
-- React useEffect cleanup patterns (production notes)
-- WeakMap/WeakRef for caches
 - Chrome DevTools [Fix memory problems](https://developer.chrome.com/docs/devtools/memory-problems): the sawtooth, detached nodes and allocation timelines
 - Chrome DevTools [Heap snapshots](https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots): diffing retained size by constructor
 - MDN [Memory management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management): reachability, the only thing the collector cares about
@@ -97,5 +96,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 28 realtime teardown
+- [Chapter 28](../28-realtime-transport/) realtime teardown
 - Performance panel allocation instrumentation

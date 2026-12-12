@@ -95,4 +95,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 - Chrome DevTools Network waterfall reading
 - GraphQL / BFF patterns
-- Chapter 13 typeahead and chapter 25 routing compose with this
+- [Chapter 13](../13-typeahead/) typeahead and [chapter 25](../25-client-routing/) routing compose with this

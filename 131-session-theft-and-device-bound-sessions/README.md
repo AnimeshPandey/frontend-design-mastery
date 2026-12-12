@@ -4,7 +4,7 @@
 
 ## The problem
 
-A finance team signs in to a business app with passkeys, so phishing for passwords stopped working. Then one employee runs a cracked PDF tool that carries infostealer malware. It copies every cookie and every `localStorage` entry from the browser profile and uploads them. A day later the session cookie is replayed from a proxy in the employee's own city, and the attacker exports the customer list. Multi-factor sign-in never ran: the attacker did not sign in, they continued a session that had already signed in.
+A finance team signs in to a business app with passkeys, so phishing for passwords stopped working. Then one employee runs a cracked PDF tool that carries infostealer malware. It copies every cookie and every `localStorage` entry from the browser profile and uploads them. A day later the session cookie is replayed from a proxy in the employee's own city, and the attacker exports the customer list. Multi-factor sign-in never ran, because the attacker continued a session that had already passed it.
 
 Google's Chromium team named this directly when it announced device-bound sessions in April 2024: cookie theft happens after login, so it bypasses two-factor authentication, and stolen cookies keep working after the malware is removed. XSS is the other route to the same prize, from inside the page. A frontend architect decides where the session credential lives, how long it is worth stealing, whether it can leave the device at all, and how the server notices a replay.
 
@@ -131,8 +131,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 23 (tokens and storage): the storage options and their basic risks
-- Chapter 73 (OAuth, OIDC and PKCE for SPAs): the flows that issue these tokens
-- Chapter 75 (WebAuthn and passkeys): the step-up that a cookie thief cannot pass
-- Chapter 120 (SSO, SCIM and deprovisioning): revoking sessions everywhere
-- Chapter 135 (browser incident response): what to do when a session-stealing campaign is found
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): the storage options and their basic risks
+- [Chapter 73](../73-oauth-oidc-pkce-for-spas/) (OAuth, OIDC and PKCE for SPAs): the flows that issue these tokens
+- [Chapter 75](../75-webauthn-and-passkeys/) (WebAuthn and passkeys): the step-up that a cookie thief cannot pass
+- [Chapter 120](../120-sso-scim-and-deprovisioning/) (SSO, SCIM and deprovisioning): revoking sessions everywhere
+- [Chapter 135](../135-browser-incident-response/) (browser incident response): what to do when a session-stealing campaign is found

@@ -103,8 +103,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 64 (module graph and tree shaking): the same graph seen by the bundler
-- Chapter 65 (monorepo and build caching): blast radius as rebuild cost
-- Chapter 67 (migration strategies): moving code safely once boundaries exist
-- Chapter 37 (module federation trade-offs): what extraction into separate builds costs
+- [Chapter 64](../64-module-graph-and-tree-shaking/) (module graph and tree shaking): the same graph seen by the bundler
+- [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): blast radius as rebuild cost
+- [Chapter 67](../67-migration-strategies/) (migration strategies): moving code safely once boundaries exist
+- [Chapter 37](../37-module-federation-tradeoffs/) (module federation trade-offs): what extraction into separate builds costs
 - [Wikipedia: software package metrics](https://en.wikipedia.org/wiki/Software_package_metrics): where instability and abstractness come from

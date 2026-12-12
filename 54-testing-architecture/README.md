@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 15 (undo and redo): a design whose rules make natural property tests
-- Chapter 51 (experimentation and metrics): the same "many chances to be fooled" arithmetic
-- Chapter 55 (performance regression and budgets): telling real regressions from noise
+- [Chapter 15](../15-undo-redo/) (undo and redo): a design whose rules make natural property tests
+- [Chapter 51](../51-experimentation-and-metrics/) (experimentation and metrics): the same "many chances to be fooled" arithmetic
+- [Chapter 55](../55-performance-regression-and-budgets/) (performance regression and budgets): telling real regressions from noise
 - GitHub Docs, [Running variations of jobs in a workflow](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow): matrix jobs for shards

@@ -124,7 +124,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 28 (realtime transport): the stream the leader holds
-- Chapter 73 (OAuth, OIDC and PKCE for SPAs): access tokens, refresh tokens and rotation
-- Chapter 80 (prefetch, prerender and bfcache): page lifecycle, including pages frozen in the back/forward cache
-- Chapter 99 (sync engines and client databases): one sync connection and one local database for every tab
+- [Chapter 28](../28-realtime-transport/) (realtime transport): the stream the leader holds
+- [Chapter 73](../73-oauth-oidc-pkce-for-spas/) (OAuth, OIDC and PKCE for SPAs): access tokens, refresh tokens and rotation
+- [Chapter 80](../80-prefetch-prerender-and-bfcache/) (prefetch, prerender and bfcache): page lifecycle, including pages frozen in the back/forward cache
+- [Chapter 99](../99-sync-engines-and-client-databases/) (sync engines and client databases): one sync connection and one local database for every tab

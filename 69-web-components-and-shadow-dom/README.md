@@ -93,8 +93,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 40 (design tokens and performance): custom properties as the theming channel into a shadow root
-- Chapter 41 (theming runtime cost): what switching themes costs across many components
-- Chapter 68 (component API design): parts and custom properties are API and follow the same versioning rules
-- Chapter 36 (iframe isolation): the stronger, costlier boundary when style isolation is not enough
+- [Chapter 40](../40-design-tokens-perf/) (design tokens and performance): custom properties as the theming channel into a shadow root
+- [Chapter 41](../41-theming-runtime-cost/) (theming runtime cost): what switching themes costs across many components
+- [Chapter 68](../68-component-api-design/) (component API design): parts and custom properties are API and follow the same versioning rules
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): the stronger, costlier boundary when style isolation is not enough
 - [MDN: using shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM): the reference for everything above

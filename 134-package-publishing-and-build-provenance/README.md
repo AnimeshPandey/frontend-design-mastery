@@ -119,8 +119,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 74 (supply chain and third-party scripts): lockfiles, release-age delays and what provenance proves
-- Chapter 65 (monorepo and build caching): build pipelines and the caches a worm could poison
-- Chapter 131 (session theft and device-bound sessions): the same infostealer economics aimed at sessions
-- Chapter 75 (WebAuthn and passkeys): phishing-resistant factors for maintainers
-- Chapter 135 (browser incident response): what to do once a bad version reached users
+- [Chapter 74](../74-supply-chain-and-third-party-scripts/) (supply chain and third-party scripts): lockfiles, release-age delays and what provenance proves
+- [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): build pipelines and the caches a worm could poison
+- [Chapter 131](../131-session-theft-and-device-bound-sessions/) (session theft and device-bound sessions): the same infostealer economics aimed at sessions
+- [Chapter 75](../75-webauthn-and-passkeys/) (WebAuthn and passkeys): phishing-resistant factors for maintainers
+- [Chapter 135](../135-browser-incident-response/) (browser incident response): what to do once a bad version reached users

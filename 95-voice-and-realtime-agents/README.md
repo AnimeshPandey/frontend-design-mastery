@@ -106,7 +106,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 27 (web workers): work off the main thread
-- Chapter 28 (realtime transport): WebSocket, SSE and WebRTC trade-offs
-- Chapter 60 (adaptive bitrate and media pipeline): buffering for video, where delay matters less
-- Chapter 94 (agent observability and cost): tracing a voice turn like any other run
+- [Chapter 27](../27-web-workers/) (web workers): work off the main thread
+- [Chapter 28](../28-realtime-transport/) (realtime transport): WebSocket, SSE and WebRTC trade-offs
+- [Chapter 60](../60-adaptive-bitrate-and-media-pipeline/) (adaptive bitrate and media pipeline): buffering for video, where delay matters less
+- [Chapter 94](../94-agent-observability-and-cost/) (agent observability and cost): tracing a voice turn like any other run

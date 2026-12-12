@@ -108,7 +108,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 17 (code splitting): splitting what does ship to the client
-- Chapter 26 (SSR and hydration): what hydration has to match
-- Chapter 31 (React concurrent model): Suspense and transitions on the client
-- Chapter 18 (images and CLS): reserving space for content that arrives later
+- [Chapter 17](../17-code-splitting/) (code splitting): splitting what does ship to the client
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): what hydration has to match
+- [Chapter 31](../31-react-concurrent-model/) (React concurrent model): Suspense and transitions on the client
+- [Chapter 18](../18-images-and-cls/) (images and CLS): reserving space for content that arrives later

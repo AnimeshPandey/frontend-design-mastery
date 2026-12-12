@@ -19,6 +19,8 @@ Reorderable lists often ship mouse-only HTML5 DnD, drop focus on release, and oc
 
 The controller never touches the DOM: pointer and keyboard handlers both reduce to the same moves on an array of ids, which is what makes the permutation check easy. Hover only previews the target position, and the order commits on drop.
 
+The HTML drag and drop API has no keyboard path and behaves differently with touch, so list libraries usually build on Pointer Events, with `setPointerCapture` and `touch-action: none` on the handle. Keyboard users need a mode of their own: Space or Enter picks an item up, the arrow keys move it, Space drops it and Escape cancels, with each step announced in a live region ("Moved Invoice 4 to position 2 of 7"). dnd-kit, for example, ships pointer and keyboard sensors and screen reader announcements.
+
 ## The code
 
 - [`createReorderController`](drag-drop-reorder.ts)
@@ -66,9 +68,6 @@ Pointer-driven reorder feels direct but fights touch scrolling and needs announc
 
 ## How it's done in production
 
-- Prefer pointer events over HTML5 DnD for lists
-- APG sortable list patterns
-- Announce reorder to screen readers
 - MDN [Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events): one model for mouse, touch and pen
 - MDN [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API): what the native API gives you and where it stops
 - MDN [`setPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture): keep receiving moves when the pointer leaves the item
@@ -102,4 +101,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - Pointer Events MDN
-- Chapter 14 focus after drop
+- [Chapter 14](../14-selection-and-focus/) focus after drop

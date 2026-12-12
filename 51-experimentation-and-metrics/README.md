@@ -95,7 +95,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 50 (feature flags and rollouts): bucketing and exposure logging that experiments depend on
-- Chapter 52 (frontend observability): collecting the events experiments are measured with
-- Chapter 55 (performance regression and budgets): the same noise problem for performance numbers
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): bucketing and exposure logging that experiments depend on
+- [Chapter 52](../52-frontend-observability/) (frontend observability): collecting the events experiments are measured with
+- [Chapter 55](../55-performance-regression-and-budgets/) (performance regression and budgets): the same noise problem for performance numbers
 - Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments* (Cambridge University Press, 2020): the standard reference on running experiments at scale

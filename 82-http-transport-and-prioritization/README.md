@@ -98,7 +98,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 03 (critical rendering path): which resources block the first render
-- Chapter 06 (HTTP cache headers): the requests that never reach the network
-- Chapter 07 (request waterfalls): discovery chains that priorities cannot fix
-- Chapter 81 (CDN and edge architecture): the edge that schedules these responses
+- [Chapter 03](../03-critical-rendering-path/) (critical rendering path): which resources block the first render
+- [Chapter 06](../06-http-cache-headers/) (HTTP cache headers): the requests that never reach the network
+- [Chapter 07](../07-request-waterfalls/) (request waterfalls): discovery chains that priorities cannot fix
+- [Chapter 81](../81-cdn-and-edge-architecture/) (CDN and edge architecture): the edge that schedules these responses

@@ -136,8 +136,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation): sandbox tokens and `postMessage` origin checks
-- Chapter 90 (generative UI): the component catalog, for requests that do not need code
-- Chapter 77 (cross-origin isolation): process isolation and the headers that control it
-- Chapter 24 (CSP and Trusted Types): writing and testing the policy
-- Chapter 107 (reviewing AI edits): checking what generated code does for an honest user
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): sandbox tokens and `postMessage` origin checks
+- [Chapter 90](../90-generative-ui/) (generative UI): the component catalog, for requests that do not need code
+- [Chapter 77](../77-cross-origin-isolation/) (cross-origin isolation): process isolation and the headers that control it
+- [Chapter 24](../24-csp-and-trusted-types/) (CSP and Trusted Types): writing and testing the policy
+- [Chapter 107](../107-reviewing-ai-edits/) (reviewing AI edits): checking what generated code does for an honest user

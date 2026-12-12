@@ -95,8 +95,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 11 (virtualized list): rendering only what is visible, applied to rows
-- Chapter 27 (web workers): moving the downsampling off the main thread
-- Chapter 38 (canvas virtual grid): drawing large data sets on canvas
-- Chapter 60 (adaptive bitrate): another pipeline that trades fidelity for throughput
+- [Chapter 11](../11-virtualized-list/) (virtualized list): rendering only what is visible, applied to rows
+- [Chapter 27](../27-web-workers/) (web workers): moving the downsampling off the main thread
+- [Chapter 38](../38-canvas-virtual-grid/) (canvas virtual grid): drawing large data sets on canvas
+- [Chapter 60](../60-adaptive-bitrate-and-media-pipeline/) (adaptive bitrate): another pipeline that trades fidelity for throughput
 - Jugel et al., [M4](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf): the formal argument for pixel-aware aggregation

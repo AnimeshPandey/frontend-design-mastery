@@ -99,8 +99,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 06 (HTTP cache headers): the browser cache underneath the query cache
-- Chapter 08 (abort, races and stale responses): cancelling a deduplicated request safely
-- Chapter 09 (normalized cache): entities by id as an alternative to results by key
-- Chapter 10 (optimistic UI): showing a mutation before the refetch confirms it
+- [Chapter 06](../06-http-cache-headers/) (HTTP cache headers): the browser cache underneath the query cache
+- [Chapter 08](../08-abort-races-and-stale/) (abort, races and stale responses): cancelling a deduplicated request safely
+- [Chapter 09](../09-normalized-cache/) (normalized cache): entities by id as an alternative to results by key
+- [Chapter 10](../10-optimistic-ui/) (optimistic UI): showing a mutation before the refetch confirms it
 - Dominik Dorfmeister, [Automatic query invalidation after mutations](https://tkdodo.eu/blog/automatic-query-invalidation-after-mutations): wiring invalidation into the mutation layer

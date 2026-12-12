@@ -102,5 +102,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 02 event loop: yields are macrotask boundaries
-- Chapter 27 web workers (roadmap) for off-main-thread CPU
+- [Chapter 02](../02-event-loop/) event loop: yields are macrotask boundaries
+- [Chapter 27](../27-web-workers/) web workers for off-main-thread CPU

@@ -126,8 +126,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 109 (delegated authority for agents): the same idea for API tokens
-- Chapter 89 (tool calls and the human in the loop): what the approval screen must show
-- Chapter 53 (client resilience patterns): idempotency and retries in general
-- Chapter 110 (background agents and durable runs): why runs restart, and how they resume
-- Chapter 115 (recognizing agent traffic): how the merchant knows which agent is calling
+- [Chapter 109](../109-delegated-authority-for-agents/) (delegated authority for agents): the same idea for API tokens
+- [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and the human in the loop): what the approval screen must show
+- [Chapter 53](../53-client-resilience-patterns/) (client resilience patterns): idempotency and retries in general
+- [Chapter 110](../110-background-agents-and-durable-runs/) (background agents and durable runs): why runs restart, and how they resume
+- [Chapter 115](../115-recognizing-agent-traffic/) (recognizing agent traffic): how the merchant knows which agent is calling

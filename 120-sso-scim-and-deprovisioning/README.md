@@ -132,9 +132,9 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 23 (tokens and storage): where session and refresh tokens live in the browser
-- Chapter 73 (OAuth, OIDC and PKCE for SPAs): token lifetimes and silent refresh
-- Chapter 96 (authorization in the UI): what a group grant does on screen
-- Chapter 97 (multi-tenant SaaS front ends): one IdP configuration per tenant
-- Chapter 100 (many tabs, one user): signing every tab out at once
-- Chapter 109 (delegated authority for agents): tokens an agent still holds for someone who left
+- [Chapter 23](../23-tokens-and-storage/) (tokens and storage): where session and refresh tokens live in the browser
+- [Chapter 73](../73-oauth-oidc-pkce-for-spas/) (OAuth, OIDC and PKCE for SPAs): token lifetimes and silent refresh
+- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): what a group grant does on screen
+- [Chapter 97](../97-multi-tenant-saas-frontends/) (multi-tenant SaaS front ends): one IdP configuration per tenant
+- [Chapter 100](../100-cross-tab-coordination/) (many tabs, one user): signing every tab out at once
+- [Chapter 109](../109-delegated-authority-for-agents/) (delegated authority for agents): tokens an agent still holds for someone who left

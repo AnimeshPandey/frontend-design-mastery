@@ -89,7 +89,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 26 (SSR and hydration): server HTML that already carries the theme
-- Chapter 40 (design tokens and performance): the tokens a theme switch rewrites
-- Chapter 38 (canvas virtual grid): theming content that is drawn rather than styled
-- Chapter 18 (images and CLS): other first-paint shifts to avoid
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): server HTML that already carries the theme
+- [Chapter 40](../40-design-tokens-perf/) (design tokens and performance): the tokens a theme switch rewrites
+- [Chapter 38](../38-canvas-virtual-grid/) (canvas virtual grid): theming content that is drawn rather than styled
+- [Chapter 18](../18-images-and-cls/) (images and CLS): other first-paint shifts to avoid

@@ -126,8 +126,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 32 (service worker cache): the cache that keeps bad builds alive
-- Chapter 49 (deployment skew and versioning): version checks and build ids on requests
-- Chapter 50 (feature flags and rollouts): kill switches that work without a reload
-- Chapter 131 (session theft and device-bound sessions): what stolen sessions are worth
-- Chapter 134 (package publishing and build provenance): how the bad dependency got in
+- [Chapter 32](../32-service-worker-cache/) (service worker cache): the cache that keeps bad builds alive
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): version checks and build ids on requests
+- [Chapter 50](../50-feature-flags-and-rollouts/) (feature flags and rollouts): kill switches that work without a reload
+- [Chapter 131](../131-session-theft-and-device-bound-sessions/) (session theft and device-bound sessions): what stolen sessions are worth
+- [Chapter 134](../134-package-publishing-and-build-provenance/) (package publishing and build provenance): how the bad dependency got in

@@ -127,7 +127,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Chapter 36 (iframe isolation): the same boundary between trusted and untrusted code, in the browser
-- Chapter 49 (deployment skew and versioning): keeping old clients working against a new API
-- Chapter 71 (plugin and extension architecture): permissions for code you did not write
-- Chapter 19 (memory leaks): finding the leaks that a reload only hides
+- [Chapter 36](../36-iframe-isolation/) (iframe isolation): the same boundary between trusted and untrusted code, in the browser
+- [Chapter 49](../49-deployment-skew-and-versioning/) (deployment skew and versioning): keeping old clients working against a new API
+- [Chapter 71](../71-plugin-and-extension-architecture/) (plugin and extension architecture): permissions for code you did not write
+- [Chapter 19](../19-memory-leaks/) (memory leaks): finding the leaks that a reload only hides
