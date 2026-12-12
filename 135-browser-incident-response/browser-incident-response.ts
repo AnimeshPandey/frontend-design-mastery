@@ -111,3 +111,24 @@ export function detect(is: Incident[], d: Detect) {
   }
   return { hours: Math.round(hours), withinHour, prevented };
 }
+
+const CSD_TYPES = ["cache", "clientHints", "cookies", "executionContexts", "prefetchCache", "prerenderCache", "storage"];
+
+export function parseClearSiteData(value: string) {
+  const found = new Set<string>();
+  for (const part of value.split(",")) {
+    const m = /^"([^"]*)"$/.exec(part.trim());
+    if (!m) continue;
+    if (m[1] === "*") CSD_TYPES.forEach((t) => found.add(t));
+    else if (CSD_TYPES.includes(m[1]!)) found.add(m[1]!);
+  }
+  if (found.has("cache") || found.has("cookies")) found.add("clientHints");
+  return CSD_TYPES.filter((t) => found.has(t));
+}
+
+export function reloadDecision(build: number, policy: { revoked: number[]; minimum: number }, tab: { dirty: boolean; hidden: boolean; idleMs: number }) {
+  const reload = tab.dirty ? "save-then-reload" : "reload";
+  if (policy.revoked.includes(build)) return reload;
+  if (build < policy.minimum) return tab.hidden || tab.idleMs >= 300_000 ? reload : "reload-when-idle";
+  return "none";
+}
