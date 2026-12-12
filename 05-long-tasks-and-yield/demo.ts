@@ -1,6 +1,8 @@
 import { fakeClock, settle } from "../lib/clock.js";
 import { result, section, table } from "../lib/demo-format.js";
 import {
+  BUDGETS,
+  budgetTradeoff,
   clockYield,
   processAll,
   processChunked,
@@ -36,11 +38,16 @@ async function main() {
   section("[2/3] What changed");
   section("  processAll held the thread for the full item count with 0 yields.");
   section(`  Chunking yielded ${chunked.yields} times so input could run between slices.`);
-  section("[3/3] What the numbers mean");
-  section("  Long tasks block input; budgets near a frame (~8–16 ms) keep INP healthier.");
+  section("[3/3] Choosing the chunk budget for 10 s of work, with 0.5 ms of other work at each yield");
+  const bt = BUDGETS.map((b) => ({ b, ...budgetTradeoff(ITEMS, 1, b) }));
+  table(
+    ["budget ms", "yields", "total ms", "worst click wait ms", "mean click wait ms"],
+    bt.map((r) => [String(r.b), String(r.yields), String(r.totalMs), String(r.worstWaitMs), String(r.meanWaitMs)]),
+  );
   result([
     `processAll max span ${maxSpanAll} ms (0 yields); chunked max span ${maxSpanChunk} ms (${chunked.yields} yields).`,
     `${ITEMS} items: chunking trades a little overhead for responsiveness.`,
+    `budget 2 ms: ${bt[0]!.yields} yields, ${bt[0]!.totalMs} ms in total, clicks wait ${bt[0]!.worstWaitMs} ms at worst; 8 ms: ${bt[1]!.totalMs} ms and ${bt[1]!.worstWaitMs}; 50 ms: ${bt[2]!.totalMs} and ${bt[2]!.worstWaitMs}; 500 ms: ${bt[3]!.totalMs} and ${bt[3]!.worstWaitMs}.`,
   ]);
 }
 

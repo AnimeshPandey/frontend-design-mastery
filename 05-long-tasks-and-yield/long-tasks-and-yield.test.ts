@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fakeClock, settle } from "../lib/clock.js";
 import {
+  budgetTradeoff,
   clockYield,
   processAll,
   processChunked,
@@ -37,5 +38,12 @@ describe("processAll / processChunked", () => {
     expect(r.results).toEqual(items);
     expect(r.yields).toBeGreaterThan(0);
     expect(Math.max(...r.taskSpansMs)).toBeLessThanOrEqual(5);
+  });
+});
+
+describe("budgetTradeoff", () => {
+  it("trades total time for shorter waits as the budget shrinks", () => {
+    expect(budgetTradeoff(100, 1, 10)).toEqual({ yields: 9, totalMs: 104.5, worstWaitMs: 10, meanWaitMs: 4.8 });
+    expect(budgetTradeoff(100, 1, 1000)).toEqual({ yields: 0, totalMs: 100, worstWaitMs: 100, meanWaitMs: 50 });
   });
 });
