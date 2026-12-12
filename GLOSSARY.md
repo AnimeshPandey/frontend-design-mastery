@@ -7,6 +7,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **A2A (Agent2Agent)**: A protocol for one agent to call another. Each agent publishes an Agent Card at `/.well-known/agent-card.json` describing its skills and endpoint, and tasks and messages travel as JSON-RPC over HTTP, streamed with SSE. It sits beside MCP, which connects agents to tools, and AG-UI, which connects them to users. ([93](93-agent-protocol-landscape/))
 - **A/A test**: An experiment in which both arms get the same experience. Any significant difference it reports is a false positive, so running one checks the bucketing, the metric pipeline and the statistics before a real test depends on them. ([51](51-experimentation-and-metrics/))
 - **AbortController**: The browser object that cancels a `fetch` (or any API that accepts its `signal`). Aborting a read is safe and saves bandwidth; an aborted write may already have reached the server, so writes need idempotency keys instead. ([08](08-abort-races-and-stale/), [13](13-typeahead/))
+- **abuse case**: A scenario written from the attacker's side, such as "a refunded order is resold", walked through one flow at a time in a threat model. It finds logic flaws that checklists and data-flow diagrams miss. ([136](136-threat-modeling-a-frontend/))
 - **Accessibility Conformance Report**: A document, often built on the VPAT template, that says criterion by criterion how a product meets WCAG or EN 301 549. Buyers rely on it in procurement; it stays true only when generated from test evidence each release. ([126](126-accessibility-compliance-at-scale/))
 - **adaptive bitrate (ABR)**: Choosing the next video segment's quality from measured throughput, buffer level or both. Throughput rules react fast but oscillate; buffer rules are steadier but slow to start, so players add hysteresis before switching. ([60](60-adaptive-bitrate-and-media-pipeline/))
 - **affected-only build**: Building and testing only the packages a change can reach through the dependency graph. It turns a 60-package rebuild into a handful, and a cache keyed on inputs cuts it further. ([65](65-monorepo-and-build-caching/))
@@ -32,6 +33,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **cache key normalisation**: Reducing a request to only the parts that change the response before caching it, for example dropping tracking parameters and sorting the rest. It raises the CDN hit rate; including a header that does not matter, such as `Vary: Cookie`, does the opposite. ([81](81-cdn-and-edge-architecture/), [06](06-http-cache-headers/))
 - **cache validation**: Asking the server whether a stored response is still current with `If-None-Match` or `If-Modified-Since`. A `304 Not Modified` answer costs a round trip but no body. ([06](06-http-cache-headers/))
 - **capability negotiation**: A client telling the server which features or field types it understands, so the server can send a fallback for the rest. It lets metadata change faster than clients update, without breaking screens or wiping data in old clients. ([98](98-metadata-driven-applications/), [93](93-agent-protocol-landscape/))
+- **card testing**: Running many small charges with stolen card numbers to learn which ones still work, usually from rotating proxy addresses. Limits on card ranges and decline spikes catch it; per-IP limits mostly block honest buyers on shared addresses. ([142](142-fraud-signals-without-fingerprinting/))
 - **cascade layers**: CSS `@layer` blocks that set precedence between groups of rules regardless of specificity or load order. Putting a component library in an earlier layer lets application overrides win without `!important`. ([70](70-css-architecture-at-scale/))
 - **CHIPS (partitioned cookies)**: A cookie set with the `Partitioned` attribute (and `Secure`), stored in a separate jar for each top-level site, so an embedded widget can keep state without tracking people across sites. The partition key is the top-level site, scheme included. ([124](124-embeddable-widgets/))
 - **circuit breaker**: A client-side switch that stops calling a failing dependency after repeated errors and tries again after a cool-down. It protects the dependency from retry storms and returns a fallback to the user quickly. ([53](53-client-resilience-patterns/))
@@ -78,10 +80,12 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **error fingerprinting**: Grouping error reports by a stable signature such as the normalised stack, instead of by message text. It turns thousands of reports with varying messages into the few real causes. ([52](52-frontend-observability/))
 - **event loop**: The browser's scheduler: run one task to completion, drain the microtask queue, maybe render, then take the next task. Knowing the order explains why promises run before timers and why long tasks freeze the page. ([02](02-event-loop/))
 - **expand and contract**: Changing an interface in two releases: first add the new form alongside the old (expand), then remove the old once nothing uses it (contract). It keeps old and new clients working during the change. ([49](49-deployment-skew-and-versioning/), [67](67-migration-strategies/))
+- **externally_connectable**: A browser extension manifest key listing the web origins allowed to send messages to the extension. Messages from any other page never arrive, but a compromised script on a listed origin can still send them. ([137](137-browser-extensions/))
 
 ## F
 
 - **feature flag**: A runtime switch that turns code on for some users without a deploy. Flags separate deploy from release and allow staged rollouts, at the cost of flag debt if they are not removed. ([50](50-feature-flags-and-rollouts/))
+- **FedCM**: Federated Credential Management: a browser API that shows an identity provider's account chooser without third-party cookies or iframes, and tells the provider who the user is only after they pick an account. ([139](139-fedcm-and-federated-sign-in/))
 - **Fetch Metadata**: Request headers such as `Sec-Fetch-Site`, `Sec-Fetch-Mode` and `Sec-Fetch-Dest` that tell the server where a request came from and how it will be used, so a resource isolation policy can refuse cross-site requests that real pages never make. ([128](128-xs-leaks-and-side-channels/))
 - **fetchpriority**: An HTML attribute (`fetchpriority`) and `fetch()` option (`priority`) that hint a resource's priority to the browser: `high`, `low` or `auto`. Raising the LCP image's priority can bring it forward by seconds on a busy connection. ([82](82-http-transport-and-prioritization/), [03](03-critical-rendering-path/))
 - **fitness function**: An automated check that a decision still holds, such as a bundle budget, a dependency rule or an SLO alert. It turns an architecture decision into something CI can enforce. ([84](84-decision-frameworks-and-adrs/), [66](66-dependency-graph-health/), [55](55-performance-regression-and-budgets/))
@@ -96,6 +100,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## H
 
+- **harvest now, decrypt later**: Recording encrypted traffic today to decrypt it once a large quantum computer exists. It threatens data that must stay secret past that date; hybrid post-quantum key agreement in TLS stops it. ([140](140-post-quantum-cryptography-for-web-apps/))
 - **HTTP message signatures**: RFC 9421: signing chosen parts of an HTTP request, such as `@method`, `@authority` and `@path`, with a key the receiver can look up. Web Bot Auth uses them so a site can tell a declared agent from a scraper that copies its User-Agent. ([108](108-apps-that-agents-can-use/))
 - **httpOnly cookie**: A cookie the browser sends with requests but hides from `document.cookie`. Session cookies marked httpOnly cannot be read by injected scripts, though an XSS can still make requests while the page is open. ([23](23-tokens-and-storage/), [73](73-oauth-oidc-pkce-for-spas/))
 - **hydration**: Running the client-side framework over server-rendered HTML so it becomes interactive. It needs identical output on both sides and costs main-thread time that grows with the amount of hydrated UI. ([26](26-ssr-hydration/), [79](79-rsc-and-islands/))
@@ -113,6 +118,10 @@ Each term has a short definition and links to the chapters that teach it. Run th
 ## J
 
 - **jitter buffer**: A playout queue that holds incoming audio or video packets briefly so uneven arrival does not become audible gaps. Its size trades smoothness for conversational delay, so adaptive buffers size it from recent delays. ([95](95-voice-and-realtime-agents/))
+
+## K
+
+- **key lease**: A key to a device's encrypted local data that the app must renew from the server every few days. A revoked user or a lost device loses the ability to read the data when the lease runs out, even if it never connects again. ([143](143-authorization-in-sync-engines/))
 
 ## L
 
@@ -155,6 +164,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **platform team**: A team that provides shared capabilities, such as the design system, build tooling and HTTP client, as a service to product teams. It works best when others consume its work as versioned releases instead of editing it in place. ([86](86-team-topology-and-ownership/), [65](65-monorepo-and-build-caching/))
 - **preflight request**: An `OPTIONS` request the browser sends before a cross-origin request that is not "simple", asking whether the method and headers are allowed. `Access-Control-Max-Age` lets the browser cache the answer. ([72](72-cors-and-preflight/))
 - **prerender**: Loading and rendering a likely next page in the background, for example with speculation rules, so navigation is instant. It costs bandwidth and CPU for pages the user may never open. ([80](80-prefetch-prerender-and-bfcache/))
+- **Private State Tokens**: A browser API where an issuer vouches for a browser after it shows it is trustworthy, and other sites redeem the token to check that vouching without learning who the user is. ([142](142-fraud-signals-without-fingerprinting/))
 - **prompt caching**: Reusing a provider's work for a prompt prefix that is identical across requests, billed at a fraction of the input price. Anything that changes early in the prompt, such as a timestamp or reordered tools, invalidates everything after it. ([105](105-context-engineering-and-prompt-caching/))
 - **property test**: A test that checks an invariant over many generated inputs instead of a few examples. Every chapter here has one, seeded so failures reproduce. (every chapter)
 
@@ -163,6 +173,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 - **rebasing (pending edits)**: Reapplying a client's unconfirmed operations on top of the newest server state whenever the server sends changes. People see their own edits at once and never see them vanish, while the server stays authoritative. ([99](99-sync-engines-and-client-databases/))
 - **relationship-based access control (ReBAC)**: Permissions computed from relationships between users, groups and objects, such as being an editor of a folder that contains a document. It expresses sharing and nesting that role tables cannot, and Google's Zanzibar showed how to answer such checks at scale. ([96](96-authorization-in-the-ui/))
 - **render-blocking**: A resource the browser must finish before it paints, such as a stylesheet in the head or a synchronous script. Fewer and smaller blocking resources mean an earlier first paint. ([03](03-critical-rendering-path/))
+- **report-only (CSP)**: The `Content-Security-Policy-Report-Only` header: the browser reports what a policy would block without blocking anything, so a policy can be tested on real traffic before it is enforced. ([141](141-security-headers-as-code/))
 - **request collapsing**: Merging simultaneous requests for the same resource into one upstream request. CDNs do it at the edge, and query caches do it in the browser with in-flight deduplication. ([81](81-cdn-and-edge-architecture/), [46](46-query-cache-and-invalidation/))
 - **request waterfall**: A chain of requests where each starts only after the previous finishes. Starting independent requests together and expressing real dependencies as a graph cuts total time to the longest path. ([07](07-request-waterfalls/))
 - **retry budget**: A cap on retries as a share of normal traffic. It lets clients recover from occasional failures without multiplying load during an outage. ([53](53-client-resilience-patterns/))

@@ -1,4 +1,4 @@
-# Study plan (21 weeks, nine tracks)
+# Study plan (22 weeks, ten tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
@@ -11,8 +11,9 @@
 | **Agents in the enterprise** | L5-L6 | 19 | 114-119 (Part 23) plus [ADR 0011](architecture-kit/worked-adrs/0011-admitting-agent-traffic-and-payments.md) | 31, 32 | run mock 31 at the Staff bar and defend ADR 0011's mandate checks with demo numbers |
 | **Regulated enterprise** | L5-L6 | 20 | 120-127 (Part 24) plus [ADR 0012](architecture-kit/worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) | 33, 34 | run mock 33 at the Staff bar and defend ADR 0012's revocation design with demo numbers |
 | **Frontend security** | L6 | 21 | 128-135 (Part 25) plus [ADR 0013](architecture-kit/worked-adrs/0013-session-architecture-against-theft.md) | 35, 36 | run mock 36 at the Staff bar and defend ADR 0013's session design with demo numbers |
+| **Security architecture** | L6 | 22 | 136-143 (Part 26) plus [ADR 0014](architecture-kit/worked-adrs/0014-devices-hold-only-what-their-user-may-read.md) | 37, 38 | run mock 37 at the Staff bar and defend ADR 0014's rules for data on devices with demo numbers |
 
-Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, the Agents in the enterprise track needs AI product, the Regulated enterprise track needs Enterprise, and the Frontend security track needs Regulated enterprise. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
+Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, the Agents in the enterprise track needs AI product, the Regulated enterprise track needs Enterprise, the Frontend security track needs Regulated enterprise, and the Security architecture track needs Frontend security. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
 
 Daily loop: predict → `npm run demo -- NN` → tests → challenges → interview Qs aloud → optional Anki: import `flashcards/frontend-design-mastery.anki.txt` (File → Import), then filter by `difficulty::easy` … `difficulty::expert`.
 
@@ -250,6 +251,20 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 154 | [135 browser-incident-response](135-browser-incident-response/) |
 | 155 | [Mock 35](interviews/35-secure-document-collaboration-suite.md) or [mock 36](interviews/36-online-banking-for-a-retail-bank.md), then read [ADR 0013](architecture-kit/worked-adrs/0013-session-architecture-against-theft.md) |
 
+## Week 22: Security architecture and trust (Part 26)
+
+| Day | Unit |
+|-----|------|
+| 156 | [136 threat-modeling-a-frontend](136-threat-modeling-a-frontend/) |
+| 157 | [137 browser-extensions](137-browser-extensions/) |
+| 158 | [138 agentic-browsers-on-your-site](138-agentic-browsers-on-your-site/) |
+| 159 | [139 fedcm-and-federated-sign-in](139-fedcm-and-federated-sign-in/) |
+| 160 | [140 post-quantum-cryptography-for-web-apps](140-post-quantum-cryptography-for-web-apps/) |
+| 161 | [141 security-headers-as-code](141-security-headers-as-code/) |
+| 162 | [142 fraud-signals-without-fingerprinting](142-fraud-signals-without-fingerprinting/) |
+| 163 | [143 authorization-in-sync-engines](143-authorization-in-sync-engines/) |
+| 164 | [Mock 37](interviews/37-secure-messaging-for-a-regulated-enterprise.md) or [mock 38](interviews/38-ticketing-marketplace-on-sale-day.md), then read [ADR 0014](architecture-kit/worked-adrs/0014-devices-hold-only-what-their-user-may-read.md) |
+
 ## Short tracks
 
 - **Interview in 2 weeks:** 01, 07, 08, 11, 12, 13, 09, 10, 18, 22 + mocks 01-02
@@ -269,5 +284,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Agents in the enterprise:** 114-119, then 108, 109, 110, 36, 24, 54, and mocks 31-32
 - **Regulated enterprise:** 120-127, then 23, 24, 36, 52, 74, 96, 97, and mocks 33-34
 - **Frontend security:** 128-135, then 23, 24, 36, 72, 73, 74, 75, 77, and mocks 35-36
+- **Security architecture:** 136-143, then 96, 99, 120, 125, 131, 133, and mocks 37-38
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).
