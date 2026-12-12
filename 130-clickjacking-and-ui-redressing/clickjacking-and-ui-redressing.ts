@@ -89,3 +89,54 @@ export function gesture(ps: Person[], swaps: number, g: Gesture) {
   }
   return { hijacked: g.mode === "none" ? swaps : 0, lockedOut, extraSteps };
 }
+
+const sourceMatches = (src: string, origin: string, self: string) => {
+  if (src === "'self'") return origin === self;
+  const u = new URL(origin);
+  if (/^[a-z][a-z0-9+.-]*:$/i.test(src)) return u.protocol === src.toLowerCase();
+  const m = /^([a-z][a-z0-9+.-]*):\/\/(\*\.)?([^:/]+)(?::(\d+))?$/i.exec(src);
+  if (!m) return false;
+  const [, scheme, star, host, port] = m;
+  if (u.protocol !== `${scheme!.toLowerCase()}:`) return false;
+  if ((u.port || "") !== (port ?? "")) return false;
+  const h = u.hostname.toLowerCase();
+  return star ? h.endsWith(`.${host!.toLowerCase()}`) : h === host!.toLowerCase();
+};
+
+export function frameDecision(headers: { xFrameOptions?: string; csp?: string }, self: string, ancestors: string[]): "allowed" | "blocked" {
+  if (ancestors.length === 0) return "allowed";
+  const directive = (headers.csp ?? "").split(";").map((d) => d.trim().split(/\s+/)).find((d) => d[0]?.toLowerCase() === "frame-ancestors");
+  if (directive) {
+    const sources = directive.slice(1);
+    if (sources.includes("'none'")) return "blocked";
+    return ancestors.every((a) => sources.some((s) => sourceMatches(s, a, self))) ? "allowed" : "blocked";
+  }
+  const xfo = (headers.xFrameOptions ?? "").trim().toUpperCase();
+  if (xfo === "DENY") return "blocked";
+  if (xfo === "SAMEORIGIN") return ancestors.every((a) => a === self) ? "allowed" : "blocked";
+  return "allowed";
+}
+
+export type GateEvent = { t: number; type: "focus" | "pointermove" | "keydown" | "click" };
+
+export function gestureGate(events: GateEvent[], opts: { minGapMs: number }) {
+  const accepted: number[] = [];
+  const prompted: number[] = [];
+  let gesture = false;
+  let promptAt: number | null = null;
+  for (const e of events) {
+    if (e.type === "focus") {
+      gesture = false;
+      promptAt = null;
+    } else if (e.type === "pointermove" || e.type === "keydown") gesture = true;
+    else if (gesture) accepted.push(e.t);
+    else if (promptAt === null) {
+      promptAt = e.t;
+      prompted.push(e.t);
+    } else if (e.t - promptAt >= opts.minGapMs) {
+      accepted.push(e.t);
+      promptAt = null;
+    }
+  }
+  return { accepted, prompted };
+}
