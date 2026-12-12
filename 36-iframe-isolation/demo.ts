@@ -1,5 +1,5 @@
 import { result, section, table } from "../lib/demo-format.js";
-import { createIframeModel } from "./iframe-isolation.js";
+import { FRAME_SETUPS, createIframeModel, frameAudit } from "./iframe-isolation.js";
 
 const locked = createIframeModel();
 locked.setSandbox([]); // no allow-scripts
@@ -42,9 +42,14 @@ table(
     ["true", checked.accepted(), checked.rejected(), checked.spoofAccepted()],
   ],
 );
-section("[3/3] What the numbers mean");
-section("  Sandbox without allow-scripts blocks sinks; origin checks drop spoofs.");
+section("[3/3] A third-party chat widget, six ways to embed it: what hostile widget code can do");
+const frames = FRAME_SETUPS.map((x) => ({ how: x.how, ...frameAudit(x) }));
+table(
+  ["origin and sandbox", "attacks possible (of 6)", "sandbox removable", "widget works (script, own storage, login popup)"],
+  frames.map((r) => [r.how, String(r.attacks.length), r.escapes ? "yes" : "no", r.widgetWorks ? "yes" : "no"]),
+);
 result([
   `scripts blocked=${!blocked.ran}; spoofAccepted no-check=${noCheck.spoofAccepted()} check=${checked.spoofAccepted()}.`,
   "iframe isolation: sandbox + verify event.origin.",
+  `attacks: own origin ${frames[0]!.attacks.length} with or without sandbox (${frames[1]!.attacks.length}); separate origin ${frames[2]!.attacks.length}, sandboxed ${frames[3]!.attacks.length} with the widget working; allow-scripts alone ${frames[4]!.attacks.length} but the widget ${frames[4]!.widgetWorks ? "works" : "breaks"}.`,
 ]);

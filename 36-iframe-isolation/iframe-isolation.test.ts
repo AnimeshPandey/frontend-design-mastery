@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createIframeModel } from "./iframe-isolation.js";
+import { FRAME_SETUPS, createIframeModel, frameAudit } from "./iframe-isolation.js";
 import { mulberry32 } from "../lib/rng.js";
 import type { SandboxToken } from "./iframe-isolation.js";
 
@@ -43,5 +43,18 @@ describe("property: origin checks", () => {
       checked.setSandbox(tokens);
       expect(checked.runScript().ran).toBe(tokens.includes("allow-scripts"));
     }
+  });
+});
+
+describe("frameAudit", () => {
+  it("lets same-origin content lift its sandbox and keeps a separate origin contained", () => {
+    expect(FRAME_SETUPS.map((x) => [frameAudit(x).attacks.length, frameAudit(x).escapes, frameAudit(x).widgetWorks])).toEqual([
+      [6, false, true],
+      [6, true, true],
+      [5, false, true],
+      [2, false, true],
+      [1, false, false],
+      [0, false, false],
+    ]);
   });
 });
