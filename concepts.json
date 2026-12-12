@@ -8053,5 +8053,77 @@
       "proxy",
       "tracking image"
     ]
+  },
+  {
+    "concept": "credential stuffing",
+    "chapter": "133",
+    "also": [
+      "75"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "credential stuffing",
+      "residential proxy"
+    ]
+  },
+  {
+    "concept": "breached password checks",
+    "chapter": "133",
+    "also": [
+      "75"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "breach lists",
+      "pwned passwords"
+    ]
+  },
+  {
+    "concept": "new-device step-up",
+    "chapter": "133",
+    "also": [
+      "131"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "step-up",
+      "new device"
+    ]
+  },
+  {
+    "concept": "account enumeration",
+    "chapter": "133",
+    "also": [
+      "128"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "enumerate",
+      "quick exit"
+    ]
+  },
+  {
+    "concept": "accessible bot challenges",
+    "chapter": "133",
+    "also": [
+      "21"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "captcha",
+      "assistive technology"
+    ]
+  },
+  {
+    "concept": "trust tokens",
+    "chapter": "133",
+    "also": [
+      "115"
+    ],
+    "category": "Frontend cybersecurity",
+    "terms": [
+      "privacy pass",
+      "private state tokens"
+    ]
   }
 ]
