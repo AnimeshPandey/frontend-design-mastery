@@ -7405,5 +7405,77 @@
       "reporting-endpoints",
       "report-to"
     ]
+  },
+  {
+    "concept": "iframe embedding with a loader",
+    "chapter": "124",
+    "also": [
+      "36"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "loader",
+      "iframe"
+    ]
+  },
+  {
+    "concept": "shadow root isolation limits",
+    "chapter": "124",
+    "also": [
+      "69"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "shadow root",
+      "inherited"
+    ]
+  },
+  {
+    "concept": "message protocol validation",
+    "chapter": "124",
+    "also": [
+      "36"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "event.origin",
+      "protocol"
+    ]
+  },
+  {
+    "concept": "partitioned cookies",
+    "chapter": "124",
+    "also": [
+      "76"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "partitioned",
+      "top-level site"
+    ]
+  },
+  {
+    "concept": "storage access api",
+    "chapter": "124",
+    "also": [
+      "76"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "requeststorageaccess",
+      "user gesture"
+    ]
+  },
+  {
+    "concept": "widget versioning",
+    "chapter": "124",
+    "also": [
+      "49"
+    ],
+    "category": "Regulated enterprise frontends",
+    "terms": [
+      "major",
+      "api version"
+    ]
   }
 ]
