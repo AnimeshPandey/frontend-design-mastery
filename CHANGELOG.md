@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.7.0
+
+Security architecture and trust: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.
+
+- Part 26, security architecture and trust: 136 threat modeling a frontend, 137 browser extensions, 138 agentic browsers on your site, 139 FedCM and federated sign-in, 140 post-quantum cryptography for web apps, 141 security headers as code, 142 fraud signals without fingerprinting, 143 authorization in sync engines. Each has a deterministic demo, a seeded property test, two challenges with reference solutions, eight interview questions and four quiz questions, and links primary sources that were checked to load.
+- Mocks 37 (secure messaging and files for a regulated enterprise) and 38 (a ticketing marketplace on sale day), with Senior, Staff and Principal expectations.
+- Worked ADR 0014 (devices hold only the rows their user may read, and revocation removes them). It passes the chapter 84 ADR linter.
+- `concepts.json` gains a "Security architecture and trust" category. Eight glossary entries: abuse case, card testing, externally_connectable, FedCM, harvest now decrypt later, key lease, Private State Tokens and report-only CSP.
+- Study plan week 22, a Security architecture track and short track, and five goal rows in the README.
+
 ## v2.6.0
 
 Frontend cybersecurity: 135 chapters in 25 parts, 36 mocks, 540 quiz questions and 1080 flashcards.
