@@ -16,6 +16,16 @@ function markdownFiles(dir: string): string[] {
   });
 }
 
+const BOOK = "https://frontendcasebook.com/book/";
+const BOOK_PAGES: Record<string, string> = { "index.html": "", "interviews/index.html": "rounds/", "quiz.html": "quiz/", "flashcards.html": "cards/" };
+
+// frontendcasebook.com/book/ is the main copy; only pages that exist there get a canonical link.
+function canonical(at: string): string {
+  const m = /^(interviews\/)?(\d{2,3}-[^/]+?)(?:\/index)?\.html$/.exec(at);
+  const path = BOOK_PAGES[at] ?? (m && `${m[1] ? "rounds/" : ""}${m[2]}/`);
+  return path == null ? "" : `<link rel="canonical" href="${BOOK}${path}">`;
+}
+
 const siteOf = (p: string) => p.replace(/^chapters\/part-\d{2}\/(?=\d{2,3}-)/, "").replace(/^chapters\/(?=part-\d{2}\/)/, "").replace(/^docs\//, "");
 const pageOf = (md: string) => siteOf(md).replace(/(^|\/)README\.md$/, "$1index.md").replace(/\.md$/, ".html");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -54,7 +64,7 @@ button{font:inherit;padding:.4rem .8rem;margin:.2rem .4rem .2rem 0}.card{border:
 function page(title: string, at: string, body: string): string {
   const up = posix.relative(posix.dirname(at), ".") || ".";
   const nav = NAV.map(([href, label]) => `<a href="${up}/${href}">${label}</a>`).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Frontend Design Mastery</title><style>${CSS}</style></head><body><nav aria-label="Site">${nav}</nav><main>${body}</main></body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Frontend Design Mastery</title>${canonical(at)}<style>${CSS}</style></head><body><nav aria-label="Site">${nav}</nav><main>${body}</main></body></html>\n`;
 }
 
 rmSync(OUT, { recursive: true, force: true });
