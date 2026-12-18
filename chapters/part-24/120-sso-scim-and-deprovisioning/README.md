@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 24 · Builds on: 23, 73, 96, 100
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/120-sso-scim-and-deprovisioning/). Bug cases on this topic: [The Deploy That Broke Every Open Tab](https://frontendcasebook.com/deploy-skew-chunk-404/).
+<!-- casebook:end -->
+
 ## The problem
 
 A B2B app sells to enterprises, and its pricing page lists "SSO and SCIM" on the enterprise plan. A customer's security team runs an offboarding audit and finds a contractor who exported a customer list three hours after HR ended their contract. Their identity provider (IdP) had done its part: it disabled the account within the hour, and the SCIM sync set `active` to false in the app 40 minutes later. The app then refused new sign-ins. The contractor never needed one. Their 12 hour session cookie was still valid, a tab was still open on the export screen, and a personal API token they made a year earlier had no expiry at all.

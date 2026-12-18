@@ -4,6 +4,10 @@
 
 > dir=rtl logical vs physical bug counts.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/35-rtl-reflow-layout/). Bug cases on this topic: [RTL Layout Regressions Nobody Caught in CI](https://frontendcasebook.com/i18n-rtl-regression/), [Logical Properties for RTL-Ready UI](https://frontendcasebook.com/logical-properties-rtl/).
+<!-- casebook:end -->
+
 ## The problem
 
 Switching a page from left-to-right to right-to-left should mirror its layout. CSS written with physical properties such as left, margin-right and padding-left stays put, so icons, gutters and arrows end up on the wrong side for Arabic or Hebrew users. Locale switches also change fonts and text widths, which can shift the layout after load.

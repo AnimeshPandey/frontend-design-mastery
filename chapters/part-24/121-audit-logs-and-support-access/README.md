@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 24 · Builds on: 52, 96, 109
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/121-audit-logs-and-support-access/).
+<!-- casebook:end -->
+
 ## The problem
 
 A bank's security team asks its SaaS vendor a simple question during an investigation: who downloaded the full customer list on 3 March? The vendor's audit log shows nothing. The download was a CSV built in the browser from rows the grid had already loaded, so the server never saw an export. The same week, the bank finds that a change to its payment settings was recorded under its own admin's name. A vendor support engineer had used "log in as" to reproduce a bug and saved the form by mistake.

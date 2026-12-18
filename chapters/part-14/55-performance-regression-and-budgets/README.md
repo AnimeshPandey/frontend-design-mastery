@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 17, 20
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/55-performance-regression-and-budgets/). Bug cases on this topic: [Bundle Budgets as CI Gates (Not Slide Decks)](https://frontendcasebook.com/bundle-budget-ci-gate/).
+<!-- casebook:end -->
+
 ## The problem
 
 Performance gets worse a few percent at a time, and each step is smaller than the noise in a single measurement. A CI check that runs a benchmark once and alarms when it is 3% slower than usual is right about a third of the time it fires: in the demo it catches 67.1% of real 5% regressions but also alarms on 25.0% of builds that changed nothing, so the team learns to ignore it. Averaging 5 runs does not fix this, because one slow outlier drags the mean. Taking the median of several runs and setting the threshold from the spread of past runs, measured with the median absolute deviation (MAD), drops false alarms to 3.7%; with 5 runs it then catches only 41.4% of regressions, and with 15 runs 82.4% at 4.1% false alarms. Catching more regressions takes more runs; a lower threshold only brings the false alarms back.

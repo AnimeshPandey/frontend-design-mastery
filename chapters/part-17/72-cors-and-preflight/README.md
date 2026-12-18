@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 17 · Builds on: 06, 23
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/72-cors-and-preflight/). Bug cases on this topic: [Why Your OPTIONS Request Matters](https://frontendcasebook.com/cors-preflight-cost/).
+<!-- casebook:end -->
+
 ## The problem
 
 A single-page app on `https://app.example.com` calls its API on `https://api.example.com` with a bearer token. Every call carries an `Authorization` header, so the browser sends an `OPTIONS` preflight before it: 1,000 calls in a session become 1,839 requests and 67.1 s of added waiting at an 80 ms round trip. Someone "fixes" a CORS error in staging by echoing back whatever `Origin` arrives, with credentials allowed, and now any site the user visits can read the API as that user: 6 of 6 attacker origins in the demo get through. Then a CDN caches a response that names one origin in `Access-Control-Allow-Origin`, and the admin console starts failing at random: 4,178 of 9,833 cache hits are blocked.

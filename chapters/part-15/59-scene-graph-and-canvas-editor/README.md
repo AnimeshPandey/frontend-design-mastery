@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 15 · Builds on: 15, 38, 57
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/59-scene-graph-and-canvas-editor/).
+<!-- casebook:end -->
+
 ## The problem
 
 A design tool, whiteboard or diagram editor draws to a canvas, and a canvas is a bitmap: it does not know which shape is under the pointer or which pixels a move changed. The editor has to answer both questions itself, for every pointer move and every drag frame. Done naively, a click scans every shape from the top and repaints the whole canvas after each change. With the demo's 100,000 rectangles, a linear hit test checks 73354 shapes per query on average (every shape when the click misses), and a full redraw repaints 100,000 shapes to move one. Shapes also sit inside rotated, scaled groups, so "is the point inside this rectangle" needs the shape's full chain of transforms.

@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 46, 73, 48
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/96-authorization-in-the-ui/).
+<!-- casebook:end -->
+
 ## The problem
 
 A document workspace lets people share folders and files with other people and with groups, like most enterprise products. Its single-page app decides which buttons to show the way many apps start out: the sign-in token says the user is an `admin`, `member` or `guest`, and the bundle maps roles to actions. On a folder of 50 documents, that guessed 80.2 of the 200 View, Edit, Share and Delete buttons wrong, because sharing here is per folder and per document, not per role. Members saw Edit on documents nobody had shared with them, clicked it, and got an error. The obvious fix, asking the server about every button, was correct but took 2789 ms and 200 requests per screen.

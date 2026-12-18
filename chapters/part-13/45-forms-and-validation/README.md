@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 13 · Builds on: 01, 08, 21
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/45-forms-and-validation/). Bug cases on this topic: [Controlled vs Uncontrolled Forms](https://frontendcasebook.com/controlled-uncontrolled-inputs/).
+<!-- casebook:end -->
+
 ## The problem
 
 Large forms fail in two ways that small ones hide. The first is render cost: keep a 200-field form in one state object and every keystroke re-renders all 200 fields, because each field reads from the object that just changed. The second is async validation: a "username available?" check sent on each keystroke can resolve out of order, and if the last response to arrive wins, the field shows a result for a value the user has already changed. In the demo, typing "username" with responses taking 10 to 400 ms shows a stale result in 5,280 of 10,000 seeded runs. Per-field subscriptions cut renders to 1 per keystroke, and accepting only the response for the current input shows 0 stale results.

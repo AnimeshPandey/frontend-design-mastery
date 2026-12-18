@@ -4,6 +4,10 @@
 
 > ICU-like plural/select; safe interpolation.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/34-icu-messages/).
+<!-- casebook:end -->
+
 ## The problem
 
 Building a sentence by concatenating strings, such as the count plus the word items, works in English and fails elsewhere: Polish has different forms for 1, 2 to 4 and 5 or more, and word order changes between languages. Interpolating user text into a message is also an injection route when the result goes into HTML. A message format with plural and select rules, plus escaped interpolation, fixes both.

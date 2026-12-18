@@ -4,6 +4,10 @@
 
 > Index keys swap state; effect cleanup. (No react package.)
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/30-react-keys-lists-effects/). Bug cases on this topic: [Keys Are Identity, Not Index](https://frontendcasebook.com/key-prop-identity/), [Why useEffect Ran Twice (Strict Mode)](https://frontendcasebook.com/use-effect-runs-twice/).
+<!-- casebook:end -->
+
 ## The problem
 
 A list of rows with local state, such as a draft input in each row, breaks when the list reorders and rows are keyed by index: the draft stays in its position while the data moves, so one row shows another row's text. Effects have a similar lifecycle trap, because subscribing without returning a cleanup leaves a listener behind on every run. Both bugs are invisible in a happy-path demo and appear in production as odd state and slow leaks.

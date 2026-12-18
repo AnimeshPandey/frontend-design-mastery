@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 24 · Builds on: 24, 74
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/123-payment-pages-and-script-integrity/). Bug cases on this topic: [SRI for Third-Party Scripts](https://frontendcasebook.com/subresource-integrity/).
+<!-- casebook:end -->
+
 ## The problem
 
 An online retailer's checkout page loads twenty scripts: its own bundle, a tag manager, two analytics tools, an A/B testing library, a chat widget, a reviews widget, a fraud check and the payment provider's library. One morning a vendor that the tag manager loads is compromised, and its script starts reading the card number field and sending each keystroke to a look-alike analytics domain. The retailer finds out three weeks later, from its bank, after a pattern of fraud on cards used at its store.

@@ -4,6 +4,10 @@
 
 > Server HTML vs client render; mismatch counters.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/26-ssr-hydration/). Bug cases on this topic: [Edge SSR and the Cold Start Users Feel](https://frontendcasebook.com/edge-ssr-cold-start/), [Islands vs Full Hydration on Marketing Pages](https://frontendcasebook.com/partial-hydration-islands/), [Two Trees: Hydration Explained](https://frontendcasebook.com/hydration-two-trees/).
+<!-- casebook:end -->
+
 ## The problem
 
 A server-rendered page ships HTML that the browser paints before any JavaScript runs. Hydration then attaches handlers by re-rendering on the client and expecting the same output. If the client render reads `Date.now()` or `Math.random()`, or touches `window` on first render, it produces different HTML, and the framework must discard or patch the server markup: wasted work, flicker and sometimes broken interactivity.

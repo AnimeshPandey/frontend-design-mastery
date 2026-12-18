@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 16 · Builds on: 40, 41, 68
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/69-web-components-and-shadow-dom/). Bug cases on this topic: [Custom Elements Lifecycle](https://frontendcasebook.com/custom-elements-lifecycle/), [Shadow DOM for Widget Isolation](https://frontendcasebook.com/shadow-dom-encapsulation/).
+<!-- casebook:end -->
+
 ## The problem
 
 A platform team ships a `<date-picker>` custom element so that apps built with different frameworks can share it. In the first app it looks fine. In the second, its navigation buttons pick up the page's padded button style, its title is upper-cased by a `.title` rule, and the day cells get the page's table padding: 14 of the page's 26 rules match elements inside the component, because a plain custom element renders into the page's DOM like any other markup. The team moves the internals into a shadow root, which fixes the leaks, and then a reporting page renders 500 date pickers, each with its own `<style>` element holding the same 1,000 bytes of CSS.

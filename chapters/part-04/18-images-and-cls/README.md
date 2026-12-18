@@ -4,6 +4,10 @@
 
 > Reserve width/height so image load contributes CLS 0.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/18-images-and-cls/). Bug cases on this topic: [aspect-ratio for Media Layout](https://frontendcasebook.com/aspect-ratio-media/), [Lazy Loading the Wrong Image](https://frontendcasebook.com/image-lazy-above-fold/), [LCP Is Often Text, Not Your Hero Image](https://frontendcasebook.com/lcp-not-hero-image/).
+<!-- casebook:end -->
+
 ## The problem
 
 An unsized hero loads and shoves the page down, which counts as Cumulative Layout Shift. Reserving the **aspect box** (`width`/`height` or CSS aspect-ratio) means the load paints pixels without moving neighbors.

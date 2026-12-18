@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 24 · Builds on: 14, 21, 54, 55
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/126-accessibility-compliance-at-scale/). Bug cases on this topic: [sr-only Without Hiding Focus](https://frontendcasebook.com/screen-reader-only-class/).
+<!-- casebook:end -->
+
 ## The problem
 
 A SaaS company with 400 screens and 30 product teams starts selling to European retailers and US city governments. Procurement asks for an Accessibility Conformance Report, the document that states, criterion by criterion, how the product meets WCAG. The company has one, written by a consultant two years ago. A buyer's tester opens the product with a screen reader, finds that the new date picker cannot be used from the keyboard and that the report says it can, and the deal stalls. Meanwhile the accessibility backlog holds 1,000 issues, and the team that owns it fixes whichever ones are cheapest.

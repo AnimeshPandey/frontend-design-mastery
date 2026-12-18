@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 18 · Builds on: 06, 26
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/81-cdn-and-edge-architecture/). Bug cases on this topic: [stale-while-revalidate for Shells](https://frontendcasebook.com/stale-while-revalidate/).
+<!-- casebook:end -->
+
 ## The problem
 
 A shop puts a CDN in front of its server-rendered pages, and the origin still serves two thirds of all requests. Newsletter links carry `utm_source` and a unique `fbclid`, and some links write `view=grid&lang=en` where others write `lang=en&view=grid`, so the same page is cached under thousands of keys. Signed-in pages send `Vary: Cookie`, which gives every user their own copy. And when one product's price changes, someone purges the whole CDN, and the origin takes 2.4 times its normal load for the next ten seconds.

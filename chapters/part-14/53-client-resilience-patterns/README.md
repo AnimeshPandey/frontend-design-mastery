@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 07, 08, 28
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/53-client-resilience-patterns/). Bug cases on this topic: [Rate Limit UX: Cooldowns Beat Error Toasts](https://frontendcasebook.com/rate-limit-ui-cooldown/), [Idempotent Retries on POST](https://frontendcasebook.com/idempotency-retry/), [Error Boundaries That Actually Recover](https://frontendcasebook.com/error-boundary-recovery/).
+<!-- casebook:end -->
+
 ## The problem
 
 When a dependency starts failing, the client's reaction decides whether the incident stays small. Retrying every failed call three times feels safe, but during the demo's 60-second incident, where the dependency fails 90% of calls, it sends 3.43 calls for every request to a service that is already struggling, which is how a partial outage becomes a full one. A retry budget that allows retries for at most 10% of requests holds the load at 1.10×, and adding a circuit breaker, which stops calling after repeated failures, drops it to 0.09× and lets the service recover. The same idea applies to rendering: one error boundary around the whole page blanks 21.9% of page loads when each of 12 widgets throws on 2% of renders, while a boundary around each widget region loses only the 2.0% of widgets that actually failed.

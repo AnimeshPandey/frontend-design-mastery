@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 16 · Builds on: 14, 40
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/68-component-api-design/). Bug cases on this topic: [useImperativeHandle Escape Hatches](https://frontendcasebook.com/ref-imperative-escape/).
+<!-- casebook:end -->
+
 ## The problem
 
 A design-system Button starts with a `primary` prop. A year later it has ten booleans: `primary`, `secondary`, `danger`, `ghost`, `small`, `large`, `loading`, `disabled`, `iconOnly` and `fullWidth`. The type now accepts 1,024 combinations, and only 240 of them mean anything; `<Button primary danger small large>` compiles and renders something nobody designed. Its sibling, the Card, grew a prop for every part a team wanted to change, so with 10 optional parts it has 1,024 layouts to handle internally. Then the team releases a change that removes nothing, a size union that drops `"xs"`, as a minor version, and every app that used `"xs"` fails to build after a routine upgrade.

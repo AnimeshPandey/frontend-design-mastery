@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 15 · Builds on: 15, 22, 57
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/58-rich-text-document-model/).
+<!-- casebook:end -->
+
 ## The problem
 
 A rich-text editor is a document model plus a view, not a `contenteditable` div whose HTML you save. Two things go wrong when the model is loose. First, the same text gets many shapes: splitting and marking text leaves empty runs and neighbouring runs with identical marks, so two documents that look the same compare unequal, undo diffs (chapter 15) and collaboration (chapter 57) see changes that are not there, and the document keeps growing. In the demo, a model that splits runs but never normalizes breaks a schema invariant in 1000 of 1000 states and ends with 1094 runs for text the normalized model holds in 278. Second, anything that points into the document, such as a selection, a comment anchor or a remote cursor, breaks when someone else edits before it: a selection kept as raw offsets still covers the word it was on in only 15 of 1,000 seeds.

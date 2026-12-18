@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 17 · Builds on: 20, 24
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/74-supply-chain-and-third-party-scripts/). Bug cases on this topic: [Third-Party AI Widgets and Data Boundaries](https://frontendcasebook.com/ai-widget-third-party-dpa/), [Third-Party Scripts and Main Thread](https://frontendcasebook.com/defer-third-party/), [Third-Party AI Widgets and Data Leak](https://frontendcasebook.com/ai-widget-third-party/), [SRI for Third-Party Scripts](https://frontendcasebook.com/subresource-integrity/).
+<!-- casebook:end -->
+
 ## The problem
 
 Most of the code a front end ships was written by someone else. Each of the demo's 200 apps declares 25 dependencies and installs 138 packages, and the most depended-on package sits in all 200. When a malicious version of it is published and stays up for 6 hours, 178 apps install it on their next build because they resolve version ranges without a lockfile. On the page, six third-party scripts load from other people's servers: when one of those servers is compromised, as the polyfill.io domain was in 2024, the modified file runs with the page's full authority on every visit. And the same six scripts take 572 ms of blocking time on each page load.

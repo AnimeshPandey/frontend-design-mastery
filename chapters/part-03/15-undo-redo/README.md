@@ -4,6 +4,10 @@
 
 > Command history with coalesce so a typed word is one undo step.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/15-undo-redo/). Bug cases on this topic: [Undo Instead of "Are You Sure?"](https://frontendcasebook.com/undo-destructive-action/).
+<!-- casebook:end -->
+
 ## The problem
 
 Storing a full document snapshot per keystroke burns memory and makes Undo painful (one letter at a time). A **command** stack with **coalesce** merges adjacent typing in a time window; undo/redo must remain inverses.

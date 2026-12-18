@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 45, 49, 90
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/98-metadata-driven-applications/).
+<!-- casebook:end -->
+
 ## The problem
 
 A CRM lets each customer's admins shape the product without a release. They add custom fields to a Deal, choose which fields each team sees, and write rules such as "show Discount reason when Discount is over 20%" or "Total is Quantity times Price". The client no longer knows its screens at build time: it renders whatever metadata the server sends. Two things break.

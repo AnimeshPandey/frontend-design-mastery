@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 16 · Builds on: 05, 36, 53
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/71-plugin-and-extension-architecture/). Bug cases on this topic: [INP and the 200ms Long Task](https://frontendcasebook.com/inp-long-tasks/).
+<!-- casebook:end -->
+
 ## The problem
 
 A document editor opens itself to third-party plugins, and the first version passes every plugin the editor's own API object. That is simple and it works until two things happen. A popular plugin is compromised and starts reading the clipboard and posting documents to a server, which it can do because the object it was given can do everything: all 20 plugins in the demo can call clipboard, storage and network, whatever they said they needed. And typing starts to stutter: every keystroke runs 20 plugins' hooks in one task, 62 of 1,000 events become long tasks, and the performance trace blames "plugins" without saying which one.

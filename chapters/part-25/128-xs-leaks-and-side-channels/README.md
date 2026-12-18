@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 25 · Builds on: 77, 72, 36
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/128-xs-leaks-and-side-channels/). Bug cases on this topic: [sideEffects: false and Tree Shaking](https://frontendcasebook.com/tree-shaking-side-effects/).
+<!-- casebook:end -->
+
 ## The problem
 
 A web mail app has no XSS, a strict CSP and CORS locked down (chapters 22, 24 and 72). A victim opens a link to an attacker's page in another tab. That page adds `<script src="https://mail.example/api/search?q=from:bank code: 4">` and listens for `load` or `error`. The browser sends the victim's cookies, the search answers 200 when a message matches and 404 when nothing does, and the event tells the attacker which. Searching digit by digit, the attacker reads a six-digit code out of the mailbox in under a second, without ever reading a response.

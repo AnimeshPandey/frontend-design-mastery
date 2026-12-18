@@ -4,6 +4,10 @@
 
 > SPA navigations without teardown retain listeners; cleanup keeps growth flat.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/19-memory-leaks/). Bug cases on this topic: [WeakMap for DOM Metadata (Safely)](https://frontendcasebook.com/weakmap-dom-metadata/).
+<!-- casebook:end -->
+
 ## The problem
 
 Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown, 50 visits retain ≥ 50 listeners and detached page nodes. Chrome's Memory panel shows a rising sawtooth that never returns to baseline.

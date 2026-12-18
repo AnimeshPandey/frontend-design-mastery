@@ -14,7 +14,9 @@
 ## Key URLs
 
 - Repo: https://github.com/AnimeshPandey/frontend-design-mastery
-- Site: https://anmshpndy.com/frontend-design-mastery/
+- Read with charts (main copy of every chapter, round, kit page and part): https://frontendcasebook.com/book/
+- Landing page: https://anmshpndy.com/frontend-design-mastery/
+- Browser lab results (Chromium, Firefox, WebKit) at this release: `labs/results.json`
 - Topics: frontend-system-design, interview, typescript, web-performance, virtualization, accessibility, learn-by-doing
 
 ## Chapters (v3.0)

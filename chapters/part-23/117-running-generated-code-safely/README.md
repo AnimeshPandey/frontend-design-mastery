@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 23 · Builds on: 36, 90, 77, 24
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/117-running-generated-code-safely/). Bug cases on this topic: [CSP Without Breaking Your Static Site](https://frontendcasebook.com/csp-inline-script/).
+<!-- casebook:end -->
+
 ## The problem
 
 An analytics product added a feature its users loved: ask the assistant for a chart, a calculator or a small form, and it writes the code and runs it on the spot. A catalog of approved components (chapter 90) could not cover "a waterfall chart of refunds by region with a slider for the threshold", so the generated code ran as code. The first version ran it the simplest way, as a script in the app's own page.

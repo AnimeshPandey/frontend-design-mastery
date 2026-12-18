@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 23 · Builds on: 108, 111, 81
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/115-recognizing-agent-traffic/).
+<!-- casebook:end -->
+
 ## The problem
 
 A retailer wants shopping agents to use its site and API (chapter 114), and wants scrapers and credential stuffers kept out. Both kinds of traffic arrive as HTTP requests, and the first version told them apart the way most sites do: by the `User-Agent` header, with a list of agent names allowed through bot defenses and given a higher rate limit.

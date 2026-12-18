@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 24 · Builds on: 52, 76, 81, 97
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/127-data-residency-in-the-frontend/). Bug cases on this topic: [Cache-Control on Static Assets](https://frontendcasebook.com/cache-control-static/).
+<!-- casebook:end -->
+
 ## The problem
 
 A SaaS company sells EU data residency to its European customers. The backend team moves every EU tenant's database, files and backups to Frankfurt, and the contract says personal data stays in the EU. Then a customer's security team opens the browser's network panel on a normal workday. Error reports go to a US ingestion host with users' email addresses in their messages. Session replay sends recordings of typed text to a vendor with no EU region. The sign-in page on `app.example.com` posts every email to a US lookup service. Employees working from New York get their pages decrypted and cached at a New York edge location.

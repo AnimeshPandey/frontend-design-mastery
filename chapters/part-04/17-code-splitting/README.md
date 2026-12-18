@@ -4,6 +4,10 @@
 
 > Lazy route bytes stay out of the entry download; preload shrinks wait.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/17-code-splitting/). Bug cases on this topic: [Bundle Budgets as CI Gates (Not Slide Decks)](https://frontendcasebook.com/bundle-budget-ci-gate/), [Shared Chunks Across 12 Packages in a Monorepo](https://frontendcasebook.com/monorepo-shared-chunk/).
+<!-- casebook:end -->
+
 ## The problem
 
 A single 2 MB entry JS pays for admin settings on the home page. **Route-level splitting** keeps lazy modules out of the initial set. Navigating cold waits for the chunk; **preload** overlaps download with idle time.

@@ -4,6 +4,10 @@
 
 > A worker pool: main-thread blocked milliseconds with and without a worker.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/27-web-workers/). Bug cases on this topic: [structuredClone vs JSON in Workers](https://frontendcasebook.com/structured-clone-postmessage/).
+<!-- casebook:end -->
+
 ## The problem
 
 Parsing a 5 MB JSON payload, decoding images or sorting a large table on the main thread blocks input and rendering for hundreds of milliseconds. A Web Worker runs script on another thread, so the page stays responsive, but it talks to the main thread only by messages. Each message copies its payload by structured clone unless the data is transferred, so a worker is not free.

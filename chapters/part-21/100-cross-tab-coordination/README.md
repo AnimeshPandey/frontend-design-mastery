@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 28, 73, 80
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/100-cross-tab-coordination/).
+<!-- casebook:end -->
+
 ## The problem
 
 People who live in a product keep it open in many tabs: an inbox, three issues, a dashboard, a document. Each tab is a full copy of the app, and by default each acts as if it were alone. In the model, one person keeps 8 tabs open:

@@ -4,6 +4,10 @@
 
 > Latest-wins fetching: abort the old query; never paint a stale response.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/08-abort-races-and-stale/). Bug cases on this topic: [Ghost Updates and Race Conditions](https://frontendcasebook.com/abort-controller-ghost-updates/), [fetch + AbortController: Cancel Ghost Requests](https://frontendcasebook.com/fetch-race-abort/).
+<!-- casebook:end -->
+
 ## The problem
 
 Typeahead fires `/search?q=a` then `/search?q=ab`. The slow "a" response returns last and overwrites the UI. Ignoring `AbortSignal` also leaves `inFlight` counters and spinners wrong. Under real latency, races are the normal case.

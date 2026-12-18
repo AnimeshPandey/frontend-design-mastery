@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 24, 128, 132
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/141-security-headers-as-code/).
+<!-- casebook:end -->
+
 ## The problem
 
 Part 25 asked for a long list of response headers: a Content Security Policy (CSP), HSTS, `X-Content-Type-Options`, `frame-ancestors`, cross-origin isolation headers (COOP, CORP), `Referrer-Policy` and `Permissions-Policy`. In most products those headers live in three places at once: CDN rules, server configuration and a few route handlers. Each layer covers some kinds of response and misses others, and every change risks dropping one.

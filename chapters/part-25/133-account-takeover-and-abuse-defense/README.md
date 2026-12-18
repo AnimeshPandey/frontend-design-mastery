@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 25 · Builds on: 75, 115, 131
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/133-account-takeover-and-abuse-defense/).
+<!-- casebook:end -->
+
 ## The problem
 
 A business app's support queue fills with "I didn't change my payroll details" tickets. Someone had bought a list of a million email and password pairs from other sites' breaches and tried each one once, from residential proxy addresses that each sent about ten attempts a day. The rate limits per IP address and the five-strike lockout never fired, and about 1% of the pairs worked, because people reuse passwords. The same week, a bot farm opened 50,000 free accounts to send spam invites, and the sign-in form's "No account with that email" message had already told the attackers which addresses to try.

@@ -7,7 +7,10 @@ npm install
 npx playwright install chromium firefox webkit
 npm run labs
 npm run labs -- --project=webkit
+npm run labs:results   # run all labs and write labs/results.json
 ```
+
+Each release commits `labs/results.json`: the date, the Playwright version, and each check's result per engine. [The Casebook](https://frontendcasebook.com/book/labs/) shows it as a table.
 
 | Chapter | What the lab checks | Engines |
 |---|---|---|

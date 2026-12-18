@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 20 · Builds on: 88, 42, 57
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/91-shared-agent-state/).
+<!-- casebook:end -->
+
 ## The problem
 
 A planning assistant and its user share one document: a list of tasks with budgets. While the agent works through a run, marking tasks done and moving budget between them, the user keeps editing the same list: adding a task at the top, deleting one, changing a budget. The agent's changes arrive as JSON Patch deltas written against the state the run started from, with paths like `/tasks/3/done`. In this chapter's 300 runs, applying those deltas as they come puts 441 of the agent's writes on the wrong task, because the user's insert shifted every index, and silently overwrites 27 budget edits the user had just made. Taking the agent's final snapshot instead loses 418 of the user's 429 edits. And a patch that moves budget from one task to another, applied op by op, creates or destroys $540 when the second half fails.

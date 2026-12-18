@@ -16,6 +16,17 @@ function markdownFiles(dir: string): string[] {
   });
 }
 
+const BOOK = "https://frontendcasebook.com/book/";
+const BOOK_PAGES: Record<string, string> = { "interviews/index.html": "rounds/", "quiz.html": "quiz/", "flashcards.html": "cards/" };
+
+// frontendcasebook.com/book/ is the main copy; only pages that exist there get a canonical link.
+function canonical(at: string): string {
+  const m = /^(interviews\/)?(\d{2,3}-[^/]+?)(?:\/index)?\.html$/.exec(at);
+  const part = /^(part-\d{2})\/index\.html$/.exec(at)?.[1];
+  const path = BOOK_PAGES[at] ?? (part ? `${part}/` : m && `${m[1] ? "rounds/" : ""}${m[2]}/`);
+  return path == null ? "" : `<link rel="canonical" href="${BOOK}${path}">`;
+}
+
 const siteOf = (p: string) => p.replace(/^chapters\/part-\d{2}\/(?=\d{2,3}-)/, "").replace(/^chapters\/(?=part-\d{2}\/)/, "").replace(/^docs\//, "");
 const pageOf = (md: string) => siteOf(md).replace(/(^|\/)README\.md$/, "$1index.md").replace(/\.md$/, ".html");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -49,17 +60,22 @@ a{color:#0b57d0}pre{background:#f5f5f5;padding:.75rem;overflow-x:auto;border-rad
 table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #ddd;padding:.3rem .5rem;vertical-align:top}
 img{max-width:100%}blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;color:#555}
 button{font:inherit;padding:.4rem .8rem;margin:.2rem .4rem .2rem 0}.card{border:1px solid #ddd;border-radius:6px;padding:1rem;margin:1rem 0}
-@media (prefers-color-scheme:dark){body{background:#111;color:#e6e6e6}a{color:#8ab4f8}pre{background:#1e1e1e}th,td,nav,.card{border-color:#333}}`;
+footer{border-top:1px solid #ddd;margin-top:2rem;padding:1rem 0;font-size:.9em}.parts li{margin:.35rem 0}.nw{white-space:nowrap}
+@media (prefers-color-scheme:dark){body{background:#111;color:#e6e6e6}a{color:#8ab4f8}pre{background:#1e1e1e}th,td,nav,.card,footer{border-color:#333}}`;
 
-function page(title: string, at: string, body: string): string {
+const HOME = "https://anmshpndy.com/frontend-design-mastery/";
+const FOOTER = `<footer><a href="https://anmshpndy.com/">Animesh Pandey</a> · <a href="https://frontendcasebook.com/">The Frontend Casebook</a> · <a href="${HOME}">The design book</a> · <a href="https://github.com/AnimeshPandey/frontend-design-mastery">Code (GitHub)</a></footer>`;
+
+function page(title: string, at: string, body: string, head = canonical(at)): string {
   const up = posix.relative(posix.dirname(at), ".") || ".";
   const nav = NAV.map(([href, label]) => `<a href="${up}/${href}">${label}</a>`).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Frontend Design Mastery</title><style>${CSS}</style></head><body><nav aria-label="Site">${nav}</nav><main>${body}</main></body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Frontend Design Mastery</title>${head}<style>${CSS}</style></head><body><nav aria-label="Site">${nav}</nav><main>${body}</main>${FOOTER}</body></html>\n`;
 }
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
+cpSync(join(ROOT, "llms.txt"), join(OUT, "llms.txt"));
 for (const c of listChapters()) cpSync(join(c.dir, "diagram.svg"), join(OUT, "assets", `${c.name}.svg`));
 
 const files = markdownFiles(ROOT);
@@ -104,6 +120,29 @@ let list=[],i=0;function show(){const box=$("c");box.replaceChildren();if(!list.
 card.append(el("p","Chapter "+x.ch+" · "+x.level+" · card "+(i%list.length+1)+" of "+list.length),el("h2",x.q));const back=el("div");back.hidden=true;back.append(el("p",x.a),el("p","Follow-up: "+x.f));
 const flip=el("button","Show answer");flip.onclick=()=>{back.hidden=!back.hidden;flip.textContent=back.hidden?"Show answer":"Hide answer"};const next=el("button","Next card");next.onclick=()=>{i++;show();$("c").querySelector("button").focus()};card.append(flip,next,back);box.append(card)}
 $("go").onclick=()=>{seed=Date.now()%2147483648;list=pool(CARDS);i=0;$("count").textContent=list.length+" cards";show()};list=pool(CARDS);show();</script>`));
+
+const parts = [...readFileSync(join(ROOT, "chapters/README.md"), "utf8").matchAll(/^\| \[(\d+)\]\(part-\d+\/\) \| \[([^\]]+)\]\(part-\d+\/\) \| ([\d-]+) \| (\d+) \|$/gm)];
+const nn = (n: string) => n.padStart(2, "0");
+const count = (dir: string) => readdirSync(join(ROOT, dir)).filter((f) => /^\d{2}-/.test(f)).length;
+const chapters = listChapters().length;
+const blurb = `${chapters} runnable chapters on frontend system design, in TypeScript: each demo prints the numbers behind a trade-off, with tests, two challenges and a diagram. For engineers preparing for senior, staff and principal frontend interviews, and for teams making architecture decisions.`;
+const ld = { "@context": "https://schema.org", "@type": "Book", "@id": `${HOME}#book`, name: "Frontend Design Mastery", url: HOME, description: blurb, inLanguage: "en", isAccessibleForFree: true, license: "https://opensource.org/licenses/MIT", author: { "@id": "https://anmshpndy.com/#person" }, sameAs: ["https://github.com/AnimeshPandey/frontend-design-mastery", BOOK], workExample: { "@type": "Book", url: BOOK, name: "Frontend Design Mastery, with charts, on The Frontend Casebook" } };
+const landing = `<h1>Frontend Design Mastery</h1>
+<p>${esc(blurb)}</p>
+<p><a href="${BOOK}"><strong>Read it with charts on the Casebook</strong></a> · <a href="https://github.com/AnimeshPandey/frontend-design-mastery">Code on GitHub</a> (MIT) · <a href="START_HERE.html">Start here</a></p>
+<h2>What is in it</h2>
+<ul>
+<li>${chapters} chapters in ${parts.length} parts, from the event loop to agent interfaces and security architecture</li>
+<li>${count("interviews")} mock interview rounds and ${count("designs")} worked designs (<a href="${BOOK}rounds/">rounds</a>, <a href="${BOOK}designs/">designs</a>)</li>
+<li>An architecture kit of templates and worked decision records (<a href="${BOOK}kit/">kit</a>)</li>
+<li>A <a href="STUDY_PLAN.html">study plan</a>, a <a href="CHEATSHEET.html">cheat sheet</a>, a <a href="quiz.html">quiz</a> of ${QUESTIONS.length} questions and <a href="flashcards.html">${cards.length} flashcards</a></li>
+<li>Browser labs that check the book's browser claims in Chromium, Firefox and WebKit</li>
+</ul>
+<h2>The ${parts.length} parts</h2>
+<ul class="parts">
+${parts.map(([, n, name, range]) => `<li><strong>${n}. ${esc(name!)}</strong> (<span class="nw">chapters ${range}</span>): <a href="${BOOK}part-${nn(n!)}/">with charts</a> · <a href="part-${nn(n!)}/index.html">here</a></li>`).join("\n")}
+</ul>`;
+writeFileSync(join(OUT, "index.html"), page("Frontend Design Mastery", "index.html", landing, `<link rel="canonical" href="${HOME}"><meta name="description" content="${esc(blurb)}"><script type="application/ld+json">${JSON.stringify(ld)}</script>`));
 
 const broken: string[] = [];
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f.endsWith(".html") ? [join(d, f)] : []));

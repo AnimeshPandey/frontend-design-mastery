@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 16 · Builds on: 50, 65
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/67-migration-strategies/). Bug cases on this topic: [Shipping a Design System v3 Without Breaking 40 Apps](https://frontendcasebook.com/design-system-major-version/), [strict: true Gradually](https://frontendcasebook.com/typescript-strict-gradual/).
+<!-- casebook:end -->
+
 ## The problem
 
 A team must move a 200-route front end from an old framework to a new one over 12 sprints. The obvious plan is a rewrite on a long-lived branch, released when it is finished. Users see nothing for 12 sprints, the business pays for two front ends with no return, and on release day every regression the rewrite introduced reaches users at once: in the demo, 11 regressed routes carrying 4.2% of traffic, and in 5% of simulated migrations more than 22.5% of traffic. The only rollback is reverting all 200 routes, which also throws away everything that worked. Most rewrites that fail do so here, after the budget is spent.

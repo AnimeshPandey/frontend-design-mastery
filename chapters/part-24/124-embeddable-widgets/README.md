@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 24 · Builds on: 36, 49, 69, 76
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/124-embeddable-widgets/).
+<!-- casebook:end -->
+
 ## The problem
 
 A company sells a support chat and an analytics panel that its customers put inside their own products. Each customer pastes one snippet into a page the vendor has never seen. On one site, a global `button { width: 100% }` rule turns the chat's send button into a bar across the window. On another, the widget's own `.header` class restyles the host's navigation. A third site runs an old library that replaces `Array.prototype.find`, and the widget throws on load. Customers on Safari see the widget signed out on every site, though they signed in yesterday. Then the vendor renames one event the hosts listen for, and every integration that used it stops working the same morning.

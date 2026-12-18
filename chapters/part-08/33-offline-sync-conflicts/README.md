@@ -4,6 +4,10 @@
 
 > Outbox queue, idempotent replay, conflict count.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/33-offline-sync-conflicts/). Bug cases on this topic: [SPA OAuth: PKCE, Silent Refresh, and Tab Sync](https://frontendcasebook.com/oauth-pkce-spa-session/), [Offline Queue When Tab Returns](https://frontendcasebook.com/offline-queue-sync/), [Version Fields for Optimistic Lock](https://frontendcasebook.com/optimistic-lock-version/).
+<!-- casebook:end -->
+
 ## The problem
 
 Users edit data on trains, in lifts and on weak connections. Writes made offline must not be lost, must not be applied twice when the connection returns, and must not silently overwrite someone else's newer change. That takes an outbox of pending mutations, identifiers the server can deduplicate, and a way to surface conflicts instead of guessing.

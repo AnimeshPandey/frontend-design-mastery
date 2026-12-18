@@ -4,6 +4,10 @@
 
 > Transition vs urgent ordering; Suspense fallback timing. (No react package.)
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/31-react-concurrent-model/). Bug cases on this topic: [Suspense Boundary Granularity](https://frontendcasebook.com/suspense-boundary-granularity/).
+<!-- casebook:end -->
+
 ## The problem
 
 Some updates must feel instant, such as a click or a keystroke, while others, such as filtering a long list, can lag a little. A renderer that treats them equally makes the click wait behind the list. Concurrent rendering assigns priorities, lets urgent work run first and lets slow data show a fallback. The price is a new class of bug: renders can be interrupted, and external state can be read inconsistently.

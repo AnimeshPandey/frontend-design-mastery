@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 50
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/51-experimentation-and-metrics/). Bug cases on this topic: [Peeking at an A/B Test Invents Winners](https://frontendcasebook.com/ab-test-peeking/).
+<!-- casebook:end -->
+
 ## The problem
 
 An experiment compares two groups and asks whether the difference is bigger than chance. Two common habits make that answer wrong without anyone noticing. The first is peeking: checking the dashboard every day and stopping as soon as the result looks significant. In the demo, 10,000 A/A tests, where both arms get exactly the same experience, report a significant difference 4.9% of the time with one look at the end, which is what α = 0.05 promises, and 19.5% of the time when the test is checked 10 times and stopped at the first significant look. The second is a broken split: if 10,000 users meant to split 50/50 arrive as 52/48, something in assignment or logging is dropping users from one arm, and any result from that experiment is suspect. That split is z = 4.00, far past chance.

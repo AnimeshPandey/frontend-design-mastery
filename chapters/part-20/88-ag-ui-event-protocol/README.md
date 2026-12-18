@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 20 · Builds on: 87, 28, 49
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/88-ag-ui-event-protocol/).
+<!-- casebook:end -->
+
 ## The problem
 
 An agent does more than stream text. In one run it plans, updates shared state, starts a tool call while its sentence is still arriving, gets the tool's result, and answers. A team that invents its own stream format usually writes a reducer like the one in this chapter: text goes into the newest bubble, a tool call becomes a new bubble, and the run is "done" when a done event arrives. On a real run of 105 events, that reducer puts 41 characters of the assistant's sentence into the tool call's bubble, because the tool call opened halfway through the sentence. When the run fails with an error, or the connection drops, the spinner spins forever: nothing in the stream says the run is over. A malformed id is rendered anyway, so the bug surfaces later somewhere harder to find. And when the user reloads the thread, the server streams the old messages again and the transcript shows every message twice.

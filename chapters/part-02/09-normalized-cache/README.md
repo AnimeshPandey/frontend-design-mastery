@@ -4,6 +4,10 @@
 
 > Lists hold ids and each entity is stored once, so one `updateEntity` updates every list view.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/09-normalized-cache/). Bug cases on this topic: [Normalized State for Lists](https://frontendcasebook.com/redux-normalized-entities/).
+<!-- casebook:end -->
+
 ## The problem
 
 API responses are nested trees. The UI clones the same user into a feed, a leaderboard, and a DM list. Updating a display name means three patches (and easy desync). A **normalized** store keeps entities by id and lists as id arrays so writes fan out automatically.

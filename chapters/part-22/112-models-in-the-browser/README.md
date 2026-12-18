@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 22 · Builds on: 39, 83, 27
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/112-models-in-the-browser/). Bug cases on this topic: [Client-Side vs Server-Side Embedding Search](https://frontendcasebook.com/embedding-search-sidebar/).
+<!-- casebook:end -->
+
 ## The problem
 
 A writing app wants an AI feature that summarises and rewrites drafts. Legal would prefer drafts never leave the device; finance would like the cloud bill to shrink. Browsers now ship small models, and WebGPU can run open models in a page, so the team tried running everything on the device:

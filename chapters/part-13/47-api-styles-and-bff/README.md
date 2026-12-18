@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 13 · Builds on: 06, 07
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/47-api-styles-and-bff/). Bug cases on this topic: [GraphQL Overfetch in the Browser](https://frontendcasebook.com/graphql-overfetch/).
+<!-- casebook:end -->
+
 ## The problem
 
 An order page needs five kinds of data: the order, its customer, its line items, its shipment and the product behind each line. With resource-shaped REST endpoints the client asks for the order, then for the customer, items and shipment it points to, then for each product the items point to: 7 requests over 3 round trips, 300 ms of latency at a 100 ms round trip before anything else, and 11,486 bytes because every endpoint returns every field. A GraphQL query asks for exactly the fields in one request, 1,395 bytes. A backend-for-frontend (BFF) endpoint built for this screen returns a ready-to-render view model, 835 bytes. Behind either of the last two, a server that fetches each order's customer one at a time makes 51 backend calls for 50 orders, the N+1 problem; a batched loader makes 2.

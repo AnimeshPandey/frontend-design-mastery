@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 16 · Builds on: 64, 65
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/66-dependency-graph-health/). Bug cases on this topic: [TDZ Bugs That Only Show in Production](https://frontendcasebook.com/temporal-dead-zone-hooks/).
+<!-- casebook:end -->
+
 ## The problem
 
 A front-end codebase starts with clean layers: shared utilities at the bottom, then data access, then UI components, then features, then app shells, each importing only from below. A year later a change to one feature breaks a screen in another, builds slow down, and nobody can extract a feature into its own package. Nothing dramatic happened; people added imports. In the demo, 6 new imports a week with 15% of them shortcuts (an import that reaches up a layer or into another feature, because it was the quickest fix) leave 11 layer violations and 57 of 104 modules inside dependency cycles after 52 weeks. A change to a feature module, which at the start reached 0.1 other modules on average, now reaches 10.9.

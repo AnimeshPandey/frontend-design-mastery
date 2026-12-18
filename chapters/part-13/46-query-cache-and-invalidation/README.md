@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 13 · Builds on: 06, 08, 09, 10
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/46-query-cache-and-invalidation/).
+<!-- casebook:end -->
+
 ## The problem
 
 A query cache keeps server data so twelve screens can read it without twelve requests. The trouble starts with the first write. After a mutation, every cached query that included the changed data is now wrong, and the cache cannot know which ones unless something tells it. In the demo, 20 seeded mutations against a todo API with 12 mounted screens and no invalidation leave 8 of the 12 screens showing stale data, and 123 stale reads along the way. Invalidating everything after every write fixes staleness with 240 refetches, a refetch storm. Tag invalidation refetches only what each mutation touched: 0 stale reads with 58 refetches. Separately, eight components that mount the same query at the same moment should cost 1 request, not 8.

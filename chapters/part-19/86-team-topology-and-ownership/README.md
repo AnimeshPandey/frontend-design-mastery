@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 19 · Builds on: 66, 65
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/86-team-topology-and-ownership/).
+<!-- casebook:end -->
+
 ## The problem
 
 A front-end group of four teams is organised by layer: a UI components team, a state and data team, a pages and routing team and an API clients team. It looked tidy on the org chart. In practice a typical change, such as adding a field to checkout, touches a component, a store, a page and an API client, so 78% of pull requests need reviews from two or more teams, every team is involved in about half of all changes, and lead times stretch while people wait for each other. Nobody can say which team owns checkout.

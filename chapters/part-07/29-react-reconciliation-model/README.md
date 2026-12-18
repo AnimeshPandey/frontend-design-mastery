@@ -4,6 +4,10 @@
 
 > VDOM diff counters: the same props mean 0 child work. (No react package.)
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/29-react-reconciliation-model/). Bug cases on this topic: [Context Without a Re-render Storm](https://frontendcasebook.com/context-rerender-storm/), [When React.memo Makes Things Worse](https://frontendcasebook.com/memo-when-it-lies/).
+<!-- casebook:end -->
+
 ## The problem
 
 A parent re-render calls every child by default, and in a tree of hundreds of components most of that work produces output identical to the last render. Reconciliation decides what actually changes: React renders (calls components, which must be pure), diffs the result against the previous tree, then commits only the differences to the DOM. Knowing where it can bail out is the basis of every re-render question in an interview.

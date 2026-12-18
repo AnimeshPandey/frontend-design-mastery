@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 16, 59, 88
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/103-node-graph-editors-and-workflow-builders/).
+<!-- casebook:end -->
+
 ## The problem
 
 An automation product lets customers build workflows on a canvas: a trigger, then steps that fetch, transform, branch and send, joined by edges from output ports to input ports. Most workflows have a few dozen nodes, but the largest customers have 2,000 nodes and 2,547 edges.

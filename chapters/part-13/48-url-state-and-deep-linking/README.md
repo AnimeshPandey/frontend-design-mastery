@@ -2,6 +2,10 @@
 
 > Level: L3 · Part 13 · Builds on: 13, 25
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/48-url-state-and-deep-linking/). Bug cases on this topic: [URL as Source of Truth for Filters](https://frontendcasebook.com/url-as-source-of-truth/).
+<!-- casebook:end -->
+
 ## The problem
 
 A product search has eight facets: a text query, a category, brands, a price range, a minimum rating, an in-stock toggle and a sort order. If those live only in component memory, the address bar never changes: a user who copies the link to share a filtered view sends the plain search page. In the demo, 100 seeded filter states shared as links reproduce 0 of 100 when the state lives in memory and 100 of 100 when it lives in the URL. Moving state into the URL brings its own trap: calling `pushState` on every keystroke turns a 40-character query into 40 history entries, and the user must press Back 40 times to leave the page. Replacing the entry while typing leaves 1.

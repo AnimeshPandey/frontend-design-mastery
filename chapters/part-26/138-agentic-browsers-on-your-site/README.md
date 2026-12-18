@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 92, 108, 109, 130
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/138-agentic-browsers-on-your-site/).
+<!-- casebook:end -->
+
 ## The problem
 
 Agentic browsers read your pages and click your buttons for the people who use them. The agent runs inside the user's own browser with the user's cookies, so to your server it looks like the user. Chapter 92 secured an agent you build; this chapter is about the agents other companies build, arriving at a site you run.

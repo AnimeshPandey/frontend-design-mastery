@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 22 · Builds on: 73, 89, 93
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/109-delegated-authority-for-agents/).
+<!-- casebook:end -->
+
 ## The problem
 
 An enterprise assistant acts for its users across four APIs: mail, CRM, files and payments. A user asks it to update a deal in the CRM; it reads the deal, drafts an email, and hands part of the work to a CRM agent, which calls the CRM API. Every one of those calls needs authority, and the first version took the shortest path to it:

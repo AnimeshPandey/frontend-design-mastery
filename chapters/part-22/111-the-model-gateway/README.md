@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 22 · Builds on: 47, 53, 94, 87
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/111-the-model-gateway/). Bug cases on this topic: [Degraded Mode When the Model Is Down](https://frontendcasebook.com/fallback-model-degraded/).
+<!-- casebook:end -->
+
 ## The problem
 
 A B2B product calls model providers from a dozen features: chat, search answers, summaries, agents. At first each feature called the provider directly with a shared key. Then three things happened in one month:

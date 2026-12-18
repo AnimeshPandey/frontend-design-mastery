@@ -4,6 +4,10 @@
 
 > CPU vs fake GPU dispatch; adapter fallback.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/39-webgpu-hello-compute/). Bug cases on this topic: [transform/opacity vs layout properties](https://frontendcasebook.com/css-transition-gpu/).
+<!-- casebook:end -->
+
 ## The problem
 
 Some UI work, such as processing large numeric arrays, can run faster on the GPU than the CPU, and WebGPU exposes that to the web. It is not a free speed-up: the page must feature-detect an adapter, copy data into GPU buffers, and cope with devices that have no adapter at all. For most interface work the DOM and 2D canvas remain the right tools.

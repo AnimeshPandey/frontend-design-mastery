@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 20, 28, 33
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/52-frontend-observability/). Bug cases on this topic: [Source Maps in Production (Safely)](https://frontendcasebook.com/source-maps-production/).
+<!-- casebook:end -->
+
 ## The problem
 
 Telemetry from browsers is noisy, lossy and expensive, and each of those breaks a different decision. Error messages carry ids, URLs and values, and minified stack frames carry line and column numbers that change every build, so grouping by message turns 1,000 errors from 3 bugs into 999 "issues" and nobody can tell which bug is biggest. The last events of a visit are sent as the page is hidden, and a plain `fetch` started then is cancelled when the page is torn down: in the demo it loses 88.0% of final batches, while `sendBeacon` or `fetch` with `keepalive` loses 0. Keeping every event is costly, so events are sampled; weighting each kept event by the inverse of the rate recovers frequent counts within 4.2% over 20 seeds, but a rare event such as a checkout error is off by up to 40.3%.

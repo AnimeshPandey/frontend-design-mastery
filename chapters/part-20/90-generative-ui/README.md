@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 20 · Builds on: 89, 68, 22
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/90-generative-ui/). Bug cases on this topic: [Streaming Agent UI Panels (Generative UI)](https://frontendcasebook.com/a2ui-streaming-panels/), [Tool Schemas the UI Can Render](https://frontendcasebook.com/tool-schema-validation-zod/), [Structured Output for UI Generation](https://frontendcasebook.com/structured-output-json/), [JSON Schema → Form Fields (Structured Output)](https://frontendcasebook.com/structured-output-form-fill/).
+<!-- casebook:end -->
+
 ## The problem
 
 A support agent answers with a card instead of a paragraph: the order, how late it is, a chart, a tracking link, a photo, and a Refund button. That is generative UI: the model decides what interface to show. The first version asks the model for HTML and sets it as `innerHTML`. It looks great until the model, or a web page the model read, puts an `onerror` attribute or a `javascript:` link in the output: in this chapter's 400 replies, 16 run attacker code. The second version asks for a JSON tree and maps each node to a component, copying its props onto the element. Now an unknown component or a number sent as `"3 days"` crashes the whole reply (46 of 400 go blank), and an `onclick` prop still runs code in 11. Whatever the model writes, the app still owns what renders: its components, its styles, its security model.

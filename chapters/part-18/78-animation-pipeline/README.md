@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 18 · Builds on: 04, 05
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/78-animation-pipeline/). Bug cases on this topic: [FLIP Technique for List Reorder](https://frontendcasebook.com/layout-animation-flip/), [Spring vs ease for UI Feedback](https://frontendcasebook.com/spring-vs-ease-ui/), [View Transitions API on Static Nav](https://frontendcasebook.com/view-transitions-spa/), [will-change: Use Sparingly](https://frontendcasebook.com/will-change-sparingly/).
+<!-- casebook:end -->
+
 ## The problem
 
 A board view slides 500 cards into place when the user changes the grouping. The first version moves each card by setting `left` and `top` from `requestAnimationFrame`. Every frame then recalculates styles, lays out all 500 cards, repaints them and composites: about 17 ms of main-thread work against a 16.7 ms budget at 60 Hz, so 50 of 120 frames are dropped and the animation stutters at roughly 30 frames a second. Moving to `transform` from the same loop helps until something else blocks the main thread: two 80 ms long tasks still cost 10 frames. And the springy easing someone added explodes when the tab is throttled and frames arrive 250 ms apart.

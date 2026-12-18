@@ -4,6 +4,10 @@
 
 > Shared dep byte cost vs isolation.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/37-module-federation-tradeoffs/). Bug cases on this topic: [When Micro-Frontends Stop Sharing a Design System](https://frontendcasebook.com/micro-frontend-boundary-drift/), [Module Federation Boundaries](https://frontendcasebook.com/module-federation-boundary/).
+<!-- casebook:end -->
+
 ## The problem
 
 Module federation lets separately built and deployed applications load each other's code at runtime. Teams can ship independently, but the host and its remotes now share a runtime contract: the same React instance, compatible versions of shared libraries, and a way to fail without taking the page down. Without discipline you get duplicated framework bytes, version skew, and a single broken remote that blanks the page.
