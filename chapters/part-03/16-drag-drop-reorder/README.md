@@ -4,6 +4,10 @@
 
 > Pointer and keyboard reorder that always yields a permutation of ids.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/16-drag-drop-reorder/).
+<!-- casebook:end -->
+
 ## The problem
 
 Reorderable lists often ship mouse-only HTML5 DnD, drop focus on release, and occasionally **lose or duplicate** ids under racey index math. The invariant: every reorder is a **permutation** of the same id set. Keyboard parity is required for a11y.

@@ -4,6 +4,10 @@
 
 > Sandbox + postMessage origin check.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/36-iframe-isolation/). Bug cases on this topic: [Sandboxing Untrusted Tool Output](https://frontendcasebook.com/sandboxed-tool-iframe/), [postMessage: Always Check origin](https://frontendcasebook.com/postmessage-origin-check/).
+<!-- casebook:end -->
+
 ## The problem
 
 Embedding third-party or separately owned UI in an iframe isolates its DOM, styles and JavaScript from the host, which is why payment forms, ads and widgets live there. Isolation only holds if you configure it. An iframe without the sandbox attribute runs with full script powers, and a page that trusts any postMessage it receives can be steered by any other window that knows how to send one.

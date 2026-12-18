@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 22 · Builds on: 96, 92, 13
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/106-permission-aware-retrieval-and-citations/). Bug cases on this topic: [RAG on Your Design System Docs](https://frontendcasebook.com/rag-on-your-design-system/).
+<!-- casebook:end -->
+
 ## The problem
 
 A company assistant answers questions from 20,000 internal documents. Each document is shared with one or two of 39 teams, or with all staff; each of 2,000 people is in one to three teams. The assistant retrieves the 10 most relevant documents, writes an answer from them and cites a quote for each sentence. Three things went wrong in the first version:

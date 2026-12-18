@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 16 · Builds on: 07, 64
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/65-monorepo-and-build-caching/). Bug cases on this topic: [Remote Cache in Monorepos](https://frontendcasebook.com/monorepo-turborepo-cache/), [One E2E Smoke per Critical Path](https://frontendcasebook.com/e2e-smoke-critical-path/).
+<!-- casebook:end -->
+
 ## The problem
 
 A front-end monorepo with 60 packages builds everything on every pull request. A full build is 2,127 seconds of work; on 8 CI workers it still takes 308 seconds, and most of that rebuilds packages nobody touched. Engineers respond by batching changes into larger pull requests, which makes reviews worse and failures harder to bisect. Adding workers does not fix it either: the workspace's longest dependency chain takes 202 seconds, so no amount of parallelism gets a full build under that. The fix is to build less, which needs two things the repository already knows: which packages depend on which, and what actually changed.

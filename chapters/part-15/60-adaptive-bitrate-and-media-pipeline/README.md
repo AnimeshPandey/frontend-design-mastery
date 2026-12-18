@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 15 · Builds on: 17, 28
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/60-adaptive-bitrate-and-media-pipeline/).
+<!-- casebook:end -->
+
 ## The problem
 
 A video player streams a video as short segments, each encoded at several bitrates, and picks a bitrate for every segment while the network changes underneath it. Pick too high and the buffer runs dry and the video stalls; pick too low and people watch a blurry picture on a fast link; switch too often and the picture visibly jumps. A fixed top bitrate is unwatchable on a varying link: across the demo's 100 seeded traces it stalls 7304 times. A rule that trusts the last segment's measured throughput looks reasonable and still stalls 18 times on a 60 s buffer, because a throughput measurement describes the past, and a large segment started just before the link drops takes longer to arrive than the buffer lasts.

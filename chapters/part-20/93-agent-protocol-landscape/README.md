@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 20 · Builds on: 88, 36, 71
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/93-agent-protocol-landscape/). Bug cases on this topic: [Agent Cards and Discovery (A2A)](https://frontendcasebook.com/a2a-agent-card-discovery/), [Local MCP over stdio: Env and Secrets](https://frontendcasebook.com/local-mcp-stdio-security/), [MCP: Host, Client, and Server Roles](https://frontendcasebook.com/mcp-host-client-server/), [MCP Tools vs Giant Prompts](https://frontendcasebook.com/mcp-tools-vs-prompt/).
+<!-- casebook:end -->
+
 ## The problem
 
 One support product now speaks five protocols. The chat app talks to its agent over AG-UI. The agent reaches its tools over MCP, hands refunds to a partner's agent over A2A, and gets a refunds view back from a tool as an MCP App, an HTML page in a sandboxed iframe. Some agents describe UI as A2UI data instead. Every pair of parties runs its own version of each spec, and each spec changes every few months. A client that sends the newest version and assumes the other side supports everything works fully for only 424 of 1,000 client and server pairs in this chapter's model; the other 576 fail silently or show an empty panel. Then the iframe starts sending messages to the host page, and not all of them come from the view the host loaded.

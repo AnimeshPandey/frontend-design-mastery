@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 16 · Builds on: 04, 40, 41
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/70-css-architecture-at-scale/). Bug cases on this topic: [@layer Ends the !important Arms Race](https://frontendcasebook.com/cascade-layers-important/).
+<!-- casebook:end -->
+
 ## The problem
 
 An app uses a third-party component library and restyles its buttons, inputs and dialogs to match the brand. Each override is written the natural way, a selector with one or two classes, and most of them lose: the library's own selectors are more specific, so 155 of 200 overrides in the demo do nothing until someone adds `!important` or repeats a class to raise specificity. Another 15 win only because the app's CSS happens to load after the library's; when code splitting changes the order on one route, they lose there too. Separately, the app's data table uses a runtime CSS-in-JS library for bar widths, and every render with new data inserts hundreds of new rules into the document: 436 on the first render and 1,842 after ten, none ever removed.

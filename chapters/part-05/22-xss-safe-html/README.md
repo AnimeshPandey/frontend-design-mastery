@@ -4,6 +4,10 @@
 
 > textContent against innerHTML: count sink executions for attacker strings.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/22-xss-safe-html/). Bug cases on this topic: [Prompt Injection Meets XSS](https://frontendcasebook.com/prompt-injection-xss/), [Rendering Model Markdown Safely in React](https://frontendcasebook.com/markdown-render-sanitize/), [innerHTML and the XSS Trap](https://frontendcasebook.com/xss-innerhtml-trap/).
+<!-- casebook:end -->
+
 ## The problem
 
 Untrusted strings assigned to `innerHTML` (or framework equivalents) become DOM XSS. A **text** sink stores data; an HTML sink parses markup and can run handlers/scripts. Measure with sink counters.

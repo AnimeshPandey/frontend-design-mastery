@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 19 · Builds on: 50, 67
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/84-decision-frameworks-and-adrs/).
+<!-- casebook:end -->
+
 ## The problem
 
 A team must choose a rendering strategy for a new product area. Someone builds a weighted decision matrix, "static pages + islands" comes out on top with 3.80 against 3.70 for SSR, and the matrix goes into the slide deck as the reason. Nobody notices that moving the weight on team familiarity from 0.25 to 0.286 would have picked SSR instead. In the same quarter the team runs the same heavyweight review, an RFC and a review board, for the import-order lint rule as for the auth session model, so small decisions wait a week and people start making big ones in pull-request comments to avoid the process.

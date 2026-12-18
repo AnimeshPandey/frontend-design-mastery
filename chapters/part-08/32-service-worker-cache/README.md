@@ -4,6 +4,10 @@
 
 > Cache-first hit ratio; skipWaiting lifecycle.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/32-service-worker-cache/). Bug cases on this topic: [Service Worker Stale Shell](https://frontendcasebook.com/service-worker-stale/).
+<!-- casebook:end -->
+
 ## The problem
 
 A site that must open offline or on a flaky network cannot rely on the HTTP cache alone. A service worker sits between the page and the network, so it can answer from its own cache, but it has a lifecycle of its own: a new version installs, waits until old clients close, then activates. Get the strategy or the update flow wrong and users are stranded on stale code, or served stale API data.

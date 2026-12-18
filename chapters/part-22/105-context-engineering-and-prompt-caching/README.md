@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 22 · Builds on: 91, 94, 06
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/105-context-engineering-and-prompt-caching/). Bug cases on this topic: [Per-Session Cost Caps in the UI](https://frontendcasebook.com/cost-cap-token-budget/), [Sliding Memory vs Summarize-and-Compact](https://frontendcasebook.com/memory-window-summarize/), [Context Window Budget for FE Tasks](https://frontendcasebook.com/context-window-budget/), [Showing Context Budget Without Anxiety](https://frontendcasebook.com/token-budget-ui-meter/).
+<!-- casebook:end -->
+
 ## The problem
 
 A support copilot sends the model 6,000 tokens of tool definitions and a 3,500-token system prompt on every turn, then the whole conversation so far. Providers cache prompts by prefix: if a request starts with exactly the same tokens as a recent one, the model skips most of the work for that part, and those tokens cost a tenth of the price. A prompt that changes near the top gets none of that.

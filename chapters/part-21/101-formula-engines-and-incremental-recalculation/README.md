@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 27, 43, 38
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/101-formula-engines-and-incremental-recalculation/).
+<!-- casebook:end -->
+
 ## The problem
 
 A planning tool embeds a spreadsheet of 2,000 rows by 50 columns, 100,000 cells. Ten columns hold inputs and forty hold formulas: calculations along each row, subtotals every 50 rows, summary rows that sum long ranges, and 20 assumption cells (an exchange rate, a growth rate) that thousands of formulas read.

@@ -4,6 +4,10 @@
 
 > Freshness (`max-age`) against validation (`ETag`): HIT, STALE, MISS and REVALIDATE.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/06-http-cache-headers/). Bug cases on this topic: [Cache-Control on Static Assets](https://frontendcasebook.com/cache-control-static/), [ETags and 304 Not Modified](https://frontendcasebook.com/etag-conditional/), [stale-while-revalidate for Shells](https://frontendcasebook.com/stale-while-revalidate/).
+<!-- casebook:end -->
+
 ## The problem
 
 APIs return `Cache-Control: no-store` on hashed static assets, or omit validators so every navigation refetches. Without a clear policy model, "why didn't it cache?" becomes folklore. Interviewers expect you to separate **freshness** from **revalidation**.

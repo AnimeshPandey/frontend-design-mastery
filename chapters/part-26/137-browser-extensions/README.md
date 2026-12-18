@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 36, 74, 129
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/137-browser-extensions/).
+<!-- casebook:end -->
+
 ## The problem
 
 Every threat model in Part 25 assumed the browser was on your side. Extensions break that assumption. An extension with host access to every site can run a content script in your pages, read and change their DOM, and with the right permissions export your cookies through an API that never touches your page. Its users installed it for something unrelated, and its next update may come from whoever bought it or stole its developer's account.

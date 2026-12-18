@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 18 · Builds on: 17, 25
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/80-prefetch-prerender-and-bfcache/). Bug cases on this topic: [Prefetch Hints Without Waste](https://frontendcasebook.com/prefetch-vs-preload/).
+<!-- casebook:end -->
+
 ## The problem
 
 Every page on a 40-page site takes 450 ms to load after a click. One proposal prefetches every link in the viewport, which makes most navigations fast but downloads 850 KB per navigation that nobody uses: on a metered phone plan that is the user's money. Another proposal prerenders the next page, which is nearly instant when the guess is right and wasted work when it is wrong. And the back button, which should be the fastest navigation of all, reloads the page every time, because an analytics script listens for `unload`.

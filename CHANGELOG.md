@@ -7,6 +7,7 @@ Links and results for readers outside the repo. No chapter content changes.
 - `labs/results.json` records each browser lab's result on Chromium, Firefox and WebKit at this release. `npm run labs:results` runs the labs and writes it.
 - The docs site's home page is a landing page: what the book is, who it is for, the formats, and the 26 parts, each linked to its charted copy on frontendcasebook.com. Every page has a footer to the author's site, the Casebook, the landing page and the repo. The site also serves `llms.txt`.
 - `llms.txt` names the Casebook copy as the main place to read the book.
+- Each chapter README links its charted copy on frontendcasebook.com and up to four Casebook cases on the same topic, between `<!-- casebook:start -->` and `<!-- casebook:end -->`. The Casebook's `scripts/content/fdm-readme-headers.mjs` writes that block, so rerunning it keeps the links current.
 
 ## v3.0.0
 

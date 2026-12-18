@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 26, 49
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/50-feature-flags-and-rollouts/). Bug cases on this topic: [Feature Flags and UI Flicker on First Paint](https://frontendcasebook.com/feature-flag-ui-flicker/).
+<!-- casebook:end -->
+
 ## The problem
 
 Feature flags separate deploying code from releasing it, but only if two things hold. A user must see the same variant every time, on the server and in the browser, or an experiment measures noise and server-rendered HTML disagrees with the client (chapter 26). Choosing a variant with a random number per evaluation changes 616,122 of 999,000 re-checks in the demo. And a release must reach a small share of users first, with a gate that stops it when errors rise. Shipping a build with a 5% error rate to all 100,000 users at once exposes all of them; a 1, 10, 50, 100% ramp with an error gate stops at the first stage with 992 users exposed.

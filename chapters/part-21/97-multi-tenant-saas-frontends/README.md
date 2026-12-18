@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 41, 46, 50, 81
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/97-multi-tenant-saas-frontends/). Bug cases on this topic: [Feature Flags and UI Flicker on First Paint](https://frontendcasebook.com/feature-flag-ui-flicker/).
+<!-- casebook:end -->
+
 ## The problem
 
 A project tracker sells to companies, and each company is a tenant: a workspace with its own data, plan and brand. Many people belong to several. An agency designer works in three client workspaces, and a consultant keeps two tabs open on two of them. The app started single-tenant and added a workspace switcher later. The switcher writes the chosen workspace into a cookie and re-renders. Query cache keys still read `["issues", { status: "open" }]`, so after a switch the list shows the previous workspace's issues until the refetch lands. Across 1,000 sessions that happened in 9231 of 28062 renders. With two tabs, the cookie belongs to whichever tab switched last, and 384 of 3926 writes went to the wrong workspace, even after the cache keys were fixed.

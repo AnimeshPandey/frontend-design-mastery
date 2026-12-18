@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 16 · Builds on: 17, 37
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/64-module-graph-and-tree-shaking/). Bug cases on this topic: [Bundle Analyzer: Find the Chunk](https://frontendcasebook.com/bundle-analyzer-chunk/), [sideEffects: false and Tree Shaking](https://frontendcasebook.com/tree-shaking-side-effects/).
+<!-- casebook:end -->
+
 ## The problem
 
 A product page imports one `Button` from the team's design-system package and the bundle grows by almost half a megabyte. The package exposes its 40 components through one index file that re-exports everything, a barrel, and the bundler cannot prove that evaluating the other 39 files has no effect, so it keeps them: 480.3 KB of library code for a 12.0 KB component. The same graph causes two quieter failures. A package that ships separate ESM and CommonJS builds gets loaded twice when the app imports it and an older dependency requires it, so the app's theme is invisible to the dependency. And a package that declares `sideEffects: false` to fix the first problem silently drops the file that defines its custom element.

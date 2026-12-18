@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 25 · Builds on: 23, 73, 75, 120
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/131-session-theft-and-device-bound-sessions/).
+<!-- casebook:end -->
+
 ## The problem
 
 A finance team signs in to a business app with passkeys, so phishing for passwords stopped working. Then one employee runs a cracked PDF tool that carries infostealer malware. It copies every cookie and every `localStorage` entry from the browser profile and uploads them. A day later the session cookie is replayed from a proxy in the employee's own city, and the attacker exports the customer list. Multi-factor sign-in never ran, because the attacker continued a session that had already passed it.

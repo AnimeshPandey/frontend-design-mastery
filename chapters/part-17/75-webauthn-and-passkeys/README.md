@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 17 · Builds on: 73
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/75-webauthn-and-passkeys/).
+<!-- casebook:end -->
+
 ## The problem
 
 A phishing email sends 10,000 users to `https://example-login.com`, a copy of the real sign-in page. 1,180 of them open it and 727 type what it asks for. With passwords, all 727 accounts are lost. Adding a one-time code from an app or SMS barely helps: the fake page forwards each code to the real site within seconds, so 661 are still taken over. The weakness is the same in both cases: the user decides whether the site is genuine, and a good copy fools them. Passkeys move that decision into the browser, but only if the server checks what the browser reports: a server that does not tie each sign-in to a fresh, single-use challenge accepts 200 of 200 replayed sign-ins.

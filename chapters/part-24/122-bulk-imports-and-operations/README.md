@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 24 · Builds on: 10, 45, 53, 110
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/122-bulk-imports-and-operations/).
+<!-- casebook:end -->
+
 ## The problem
 
 A CRM's support queue has a recurring ticket: "I imported my contacts and now everyone is there twice." The importer sent rows one at a time from the browser. A sales operations manager started a 50,000-row file, watched the progress bar for two minutes, closed the laptop to catch a train, and ran the file again that evening because the product showed no record of where it had stopped. Another ticket in the same week: "I reassigned all 12,000 open leads and only 50 moved." The select-all checkbox had selected the rows on the current page.

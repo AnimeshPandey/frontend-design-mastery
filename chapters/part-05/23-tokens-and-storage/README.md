@@ -4,6 +4,10 @@
 
 > XSS reads localStorage tokens; httpOnly cookies are invisible to JS.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/23-tokens-and-storage/). Bug cases on this topic: [Prompt Injection Meets XSS](https://frontendcasebook.com/prompt-injection-xss/), [Rendering Model Markdown Safely in React](https://frontendcasebook.com/markdown-render-sanitize/), [SameSite Cookies and CSRF](https://frontendcasebook.com/csrf-cookie-samesite/), [innerHTML and the XSS Trap](https://frontendcasebook.com/xss-innerhtml-trap/).
+<!-- casebook:end -->
+
 ## The problem
 
 Bearer tokens in `localStorage` are trivial to exfiltrate under XSS. **httpOnly** cookies cannot be read via `document.cookie`, so the same XSS does not steal the session through the JS API (CSRF becomes the complementary threat).

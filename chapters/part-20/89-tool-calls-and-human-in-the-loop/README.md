@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 20 · Builds on: 88, 44, 53
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/89-tool-calls-and-human-in-the-loop/). Bug cases on this topic: [Approval Gates Before Production Actions](https://frontendcasebook.com/human-approval-gate-deploy/), [Human-in-the-Loop Before Deploy](https://frontendcasebook.com/human-in-the-loop-deploy/), [Confidence Thresholds Before Auto-Apply](https://frontendcasebook.com/confidence-threshold-ui/), [Tool-Call Panels Users Trust](https://frontendcasebook.com/tool-call-panel-transparency/).
+<!-- casebook:end -->
+
 ## The problem
 
 A support agent can search orders, show a chart, fill in a form, change a delivery address, issue a refund and email the customer. Some of those tools run on the server, some run in the browser, and two of them cannot be undone. Three things go wrong in a first version. The client acts on a tool call as soon as its arguments look complete, while they are still streaming: in this chapter's working day of 376 calls, an executor that acts once every required field parses runs 331 of them with truncated arguments, including 73 of the 91 irreversible ones; one refund for 764.10 would have been issued for 7. The client waits for the result of a browser-side tool, which never arrives in the stream, so the spinner never stops on 89 of 200 runs. And it asks the user to approve every call, 376 prompts in a day, until nobody reads them.

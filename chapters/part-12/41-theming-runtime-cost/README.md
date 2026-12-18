@@ -4,6 +4,10 @@
 
 > FOUC frames without pre-hydration theme vs blocker.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/41-theming-runtime-cost/). Bug cases on this topic: [Dark Mode via Design Tokens](https://frontendcasebook.com/dark-mode-tokens/).
+<!-- casebook:end -->
+
 ## The problem
 
 Dark mode needs the right theme applied before the first paint. If the page paints with the default theme and a script switches it after hydration, users see a flash of the wrong theme and the repaint costs work. The preference also has two sources, the operating system and an explicit user choice, and colours must stay legible whichever theme wins.

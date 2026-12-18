@@ -4,6 +4,10 @@
 
 > CSS var theme switch vs inline style layouts.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/40-design-tokens-perf/).
+<!-- casebook:end -->
+
 ## The problem
 
 A design system exposes colours, spacing and type as tokens, and runtime theming changes them without a rebuild. How you apply a theme decides its cost. Writing every token as an inline style on every component touches every node and forces layout for each, while changing a few CSS custom properties on the root lets the cascade update everything in a single pass.

@@ -4,6 +4,10 @@
 
 > Render tens of thousands of rows without mounting tens of thousands of DOM nodes.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/11-virtualized-list/). Bug cases on this topic: [Dense Tables: Virtualize or Paginate](https://frontendcasebook.com/data-table-virtual-scroll/), [Virtualize vs Paginate Dense Tables](https://frontendcasebook.com/virtualize-or-paginate/).
+<!-- casebook:end -->
+
 ## The problem
 
 A feed, log viewer, or spreadsheet has 50,000 rows. Mounting one DOM node per row freezes low-end phones, blows memory, and makes style/layout work scale with dataset size. **Windowing** (virtualization) mounts only the rows that intersect the viewport, plus a small **overscan** buffer.

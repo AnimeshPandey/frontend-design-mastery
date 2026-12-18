@@ -4,6 +4,10 @@
 
 > Bytes → DOM/CSSOM → render tree → first paint; measure what actually blocks FCP.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/03-critical-rendering-path/). Bug cases on this topic: [Critical CSS on Static Sites](https://frontendcasebook.com/critical-css-myth/), [Third-Party Scripts and Main Thread](https://frontendcasebook.com/defer-third-party/).
+<!-- casebook:end -->
+
 ## The problem
 
 A page "feels slow" even though the HTML arrived quickly. Often render-blocking CSS (or blocking scripts in `<head>`) postpones first paint. Without a model of the **critical rendering path**, teams ship giant CSS bundles and guess at LCP/FCP fixes.

@@ -4,6 +4,10 @@
 
 > Collapse or sample high-frequency events so a search box does not hit your API once per keystroke.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/01-debounce-throttle/). Bug cases on this topic: [rAF Throttle for Scroll Handlers](https://frontendcasebook.com/raf-throttle-scroll/), [Debounce vs Throttle in Search](https://frontendcasebook.com/debounce-vs-throttle-search/).
+<!-- casebook:end -->
+
 ## The problem
 
 A global search box fires `input` on every key. A fast typist produces ~10 events per second. Without control, each event becomes a network request: noisy, expensive, and racy. You need a gate that either **waits for a pause** (debounce) or **samples at most once per interval** (throttle).

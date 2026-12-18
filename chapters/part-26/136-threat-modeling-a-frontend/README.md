@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 23, 24, 84
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/136-threat-modeling-a-frontend/).
+<!-- casebook:end -->
+
 ## The problem
 
 A SaaS product's frontend is a single-page app behind a backend for frontend, served from a CDN, with six third-party scripts, file uploads and an embeddable widget. The annual penetration test comes back with 60 findings. In the demo they carry $569k of expected loss a year between them, and the security budget for fixes this year is 120 engineer-days. Fixing them in the order the report lists them leaves $488k of that loss in place this year. Meanwhile 300 changes ship over the year, and 13 of them add a threat nobody has written down.

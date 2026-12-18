@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 07, 46, 61, 82
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/102-dashboard-query-orchestration/).
+<!-- casebook:end -->
+
 ## The problem
 
 A marketing analytics product has a dashboard of 24 widgets over three datasets: orders, sessions and ad spend. There are four totals, charts by day, channel and region, two top-10 lists, and two charts filtered to one region. The widgets were added one at a time, and each one fetches its own data when it mounts.

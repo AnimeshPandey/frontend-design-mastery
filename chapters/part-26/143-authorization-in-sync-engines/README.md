@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 96, 99, 120
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/143-authorization-in-sync-engines/).
+<!-- casebook:end -->
+
 ## The problem
 
 A sync engine (chapter 99) copies server rows into a database on every device, so the app reads locally and works offline. That moves the read boundary. With a normal API, the server decides on every request what a user may see. With sync, whatever reached the device stays readable by anyone holding the device, until something deletes it. Hiding rows in the UI (chapter 96) does nothing for data already on the disk.

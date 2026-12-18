@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 18 · Builds on: 03, 06
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/82-http-transport-and-prioritization/). Bug cases on this topic: [preconnect vs preload for Fonts](https://frontendcasebook.com/preconnect-fonts/).
+<!-- casebook:end -->
+
 ## The problem
 
 A team moves its product page from HTTP/1.1 to HTTP/2 and the largest contentful paint gets worse: 1832 ms before, 3569 ms after. Nothing else changed. On HTTP/1.1 the browser could only have six requests in flight, so the hero image, early in the document, was one of them. On HTTP/2 all 31 requests go out at once over one connection, and a server that ignores priorities splits the bandwidth equally between the hero and 20 product images below the fold. Later the team turns on HTTP/3 and hears that it "fixes head-of-line blocking", without knowing what that means for their page.

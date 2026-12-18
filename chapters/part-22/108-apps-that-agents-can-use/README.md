@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 22 · Builds on: 21, 93, 89
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/108-apps-that-agents-can-use/).
+<!-- casebook:end -->
+
 ## The problem
 
 A project-management app has 80 actions: create, assign, move, label, search, delete. Customers now send agents to use it: a browser agent that clicks through the UI for them, an assistant that files issues from a chat, a vendor's bot that syncs boards overnight. The app was built for people, and it showed:

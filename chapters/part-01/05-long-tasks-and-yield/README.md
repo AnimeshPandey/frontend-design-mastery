@@ -4,6 +4,10 @@
 
 > One 10k-item sync loop blocks input; chunking with a budget creates yield opportunities.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/05-long-tasks-and-yield/). Bug cases on this topic: [INP and the 200ms Long Task](https://frontendcasebook.com/inp-long-tasks/).
+<!-- casebook:end -->
+
 ## The problem
 
 A main-thread task longer than ~50 ms is a **long task**. During it, clicks and keypresses wait, and Interaction to Next Paint (INP) gets worse. Teams often `JSON.parse` multi‑MB payloads or sort huge arrays in one shot, then wonder why the UI feels frozen after fetch resolves.

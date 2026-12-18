@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 15 · Builds on: 11, 34
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/62-calendar-layout-and-time/). Bug cases on this topic: [The 09:00 Meeting That Moved in March](https://frontendcasebook.com/recurring-event-dst-drift/).
+<!-- casebook:end -->
+
 ## The problem
 
 A calendar has two hard problems that look easy. The first is layout: a busy day view must place overlapping events side by side, and giving every event in an overlapping group its own column makes them unreadably thin. In the demo's day of 200 events, one column per event in a cluster makes the widest cluster 200 columns and the mean event 0.5% of the day's width, though at most 33 events ever overlap at one moment. The second is time: a meeting is "every weekday at 9:00 in New York", not "every 24 hours from an instant". Stored as one UTC instant plus 24 hours, a daily 9:00 meeting is at 10:00 on 238 of 365 days of 2026, from the first morning after the March clock change.

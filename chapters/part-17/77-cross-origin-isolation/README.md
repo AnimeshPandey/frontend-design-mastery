@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 17 · Builds on: 36
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/77-cross-origin-isolation/).
+<!-- casebook:end -->
+
 ## The problem
 
 A photo editor wants its WebAssembly image filter to use 8 threads, which needs `SharedArrayBuffer`, which browsers only expose to cross-origin isolated pages. Since Spectre, a page that shares a process with other sites' data cannot have shared memory and precise timers, because together they let a script read memory it should not. Isolation takes two response headers. Turn them on as documented and the filter drops from 800 ms to 115 ms, but 4 of the page's 9 subresources and embeds stop loading (the image CDN, the analytics script, user avatars and the video player) and both the sign-in and payment popups stop reporting back. Turning on one header without the other breaks the embeds and still leaves the page not isolated.

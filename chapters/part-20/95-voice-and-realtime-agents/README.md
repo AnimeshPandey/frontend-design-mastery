@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 20 · Builds on: 28, 60, 27
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/95-voice-and-realtime-agents/). Bug cases on this topic: [Million-Row Export Without Freezing Chrome](https://frontendcasebook.com/csv-export-main-thread/), [Push-to-Talk vs Always-On Mic UX](https://frontendcasebook.com/voice-ui-push-to-talk/).
+<!-- casebook:end -->
+
 ## The problem
 
 The support agent gets a voice. Its answers now arrive as 20 ms packets of audio, and the network delivers them unevenly: most within 15 ms of each other, some 60 ms apart, and during congestion anything up to 150 ms. A client that plays each packet as it arrives stutters 65 times a minute. Meanwhile the user is talking too. They cough, they say "mm-hmm", the speaker's sound leaks back into the microphone, and sometimes they really do interrupt. A client that ignores the mic while the agent speaks makes an interrupting user wait more than 6 seconds; one that stops on any sound stops the agent 649 times when nobody meant it to. And after a real interruption, the agent's history still holds everything it meant to say, so it believes the user heard 15 more words than they did.

@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 13 · Builds on: 08, 10
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/44-state-machines-and-statecharts/). Bug cases on this topic: [Multi-Step Wizard State Machine](https://frontendcasebook.com/form-multi-step-wizard/), [State Machines for Wizards](https://frontendcasebook.com/finite-state-machines-ui/).
+<!-- casebook:end -->
+
 ## The problem
 
 A fetch button usually starts with three booleans: `loading`, `error` and `success`. Three booleans can represent 8 combinations, but the button has only 4 valid ones: idle, loading, success and failure. Each handler sets its own flag and clears the obvious one, and the other 4 combinations become reachable: a retry after an error shows a spinner and the old error together, and a response that arrives after a cancel shows an error next to a success. In the demo's 10,000 seeded events, with double clicks, cancels and late responses, the flags reach all 4 impossible combinations and spend 6,461 steps in one. A state machine for the same button reaches 0.

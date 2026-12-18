@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 06, 17, 32
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/49-deployment-skew-and-versioning/). Bug cases on this topic: [The Deploy That Broke Every Open Tab](https://frontendcasebook.com/deploy-skew-chunk-404/).
+<!-- casebook:end -->
+
 ## The problem
 
 A deploy replaces the code on the server, not the code in open tabs. A user who loaded the app an hour ago is still running the old JavaScript, which asks for old lazy chunks by their hashed names and calls the API with the old request shape. If the deploy deletes the old chunks and changes the API in place, those tabs break on their next navigation. In the demo, 10,000 sessions open at deploy time, up to 8 hours long and navigating every 1 to 10 minutes, make 111,153 navigations after the deploy; deleting old assets and breaking the API fails 44.2% of them and hits 6,407 sessions. Keeping old assets and an N-1 compatible API for 1 hour still fails 23.7%. Adding a version poll every 5 minutes, which reloads the tab at its next navigation, fails 0, and so does a compatibility window as long as the longest open session.

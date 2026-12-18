@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 18 · Builds on: 17, 20
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/83-adaptive-loading-and-device-tiers/).
+<!-- casebook:end -->
+
 ## The problem
 
 A product page has an image carousel, a 3D viewer and a chat widget: 2520 KB, 1320 KB of it JavaScript. On the team's laptops and flagship phones it is fine. Real visitors are different: 40% have phones with 2 GB of memory or less and a fifth to a tenth of a laptop's CPU speed, and 30% are on 3G or worse. For them the page takes 16.8 s at the 75th percentile, and on 1 GB phones the 3D viewer runs out of memory and the browser kills the tab. Shipping a lite page to everyone fixes that and takes the full experience away from the people who could have had it.

@@ -4,6 +4,10 @@
 
 > History, match, params, scroll restore, blockers.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/25-client-routing/).
+<!-- casebook:end -->
+
 ## The problem
 
 A single-page app owns the back button. If it reuses one document for every view, it must rebuild what the browser gives a multi-page site for free: deep links that open the right screen, scroll position restored on Back, and a prompt before an unsaved form is thrown away. Get it wrong and users land at the top of a long list after pressing Back, or lose a half-filled form.

@@ -4,6 +4,10 @@
 
 > Interleaved DOM writes and geometry reads force layout N times; batching forces it once.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/04-layout-thrashing/). Bug cases on this topic: [ResizeObserver Loop Limit](https://frontendcasebook.com/resize-observer-loop/), [content-visibility for Long Pages](https://frontendcasebook.com/content-visibility-sections/).
+<!-- casebook:end -->
+
 ## The problem
 
 A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHeight)` inside a loop over hundreds of nodes. Each geometry read after a write forces the browser to **recompute layout synchronously**. That is layout thrashing: main-thread time grows with N instead of staying flat.

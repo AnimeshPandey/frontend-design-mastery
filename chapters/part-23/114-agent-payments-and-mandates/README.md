@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 23 · Builds on: 89, 109, 53
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/114-agent-payments-and-mandates/).
+<!-- casebook:end -->
+
 ## The problem
 
 A retailer's assistant can now buy things for people: "running shoes, size 10, under $120, by Friday." The first version did what a browser extension would do. It stored the person's card, drove the merchant's checkout pages like a person, and paid when it reached the last page. Three things went wrong at once.

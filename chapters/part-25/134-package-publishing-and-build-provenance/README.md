@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 25 · Builds on: 74, 65, 131
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/134-package-publishing-and-build-provenance/).
+<!-- casebook:end -->
+
 ## The problem
 
 A design system team publishes `@acme/ui` to npm from a laptop with a token in `~/.npmrc`. One morning a developer on the team runs `npm install` in another project, and a dependency several levels down has a new patch version whose `postinstall` script searches the machine for credentials. It finds the npm token, lists every package the token can publish, and publishes each with the same script added. By lunch, every customer whose CI installs `@acme/ui` runs it, and their tokens start publishing too.

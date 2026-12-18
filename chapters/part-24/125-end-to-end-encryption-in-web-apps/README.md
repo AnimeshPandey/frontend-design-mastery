@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 24 · Builds on: 23, 75, 99
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/125-end-to-end-encryption-in-web-apps/).
+<!-- casebook:end -->
+
 ## The problem
 
 A legal team asks its workspace vendor for end-to-end encryption: notes, files and chat that the vendor's servers store but cannot read. The first version keeps each person's key in the browser and nowhere else. Within two years, about one person in eight loses or replaces every device at once and loses everything they wrote. The second version adds a password-protected backup on the server. Then a breach copies the backups, and offline guessing opens the 30% protected by weak passwords. Meanwhile, removing someone from a 5,000-person channel means encrypting a new key 4,999 times. Search stops working on new laptops, because the server can no longer index anything.

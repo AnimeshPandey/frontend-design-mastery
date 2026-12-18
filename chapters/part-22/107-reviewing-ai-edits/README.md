@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 22 · Builds on: 15, 57, 58
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/107-reviewing-ai-edits/). Bug cases on this topic: [Diff Review Before Merge (Copilot Pattern)](https://frontendcasebook.com/ai-suggestion-diff-review/).
+<!-- casebook:end -->
+
 ## The problem
 
 An editor lets a model change the open file: the person asks for a change, the model writes it, and the editor shows it as a diff to accept or reject. Each edit touches 1-6 places in a file of 120-600 lines and takes 4-40 seconds to generate, and people do not stop typing while they wait. Over 1,000 edits they made 2,635 changes of their own while the model was writing.

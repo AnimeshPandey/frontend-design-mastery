@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 13 · Builds on: 29, 31
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/43-reactivity-models/). Bug cases on this topic: [Stale Closures in useEffect](https://frontendcasebook.com/stale-closure-use-effect/).
+<!-- casebook:end -->
+
 ## The problem
 
 A dashboard binds 1,000 values to the screen and one of them changes. How much work the framework does next depends on its reactivity model, not on the size of the change. Re-rendering from the root visits all 1,000 components. Dirty checking re-evaluates every watcher at least twice, 2,000 evaluations, and each listener that writes a value an earlier watcher reads adds another full pass, so three such listeners make it 5,000. A dependency graph runs 1 effect. Graphs have their own trap: in a diamond (`b` and `c` both read `a`, `d` reads both) an eager push graph recomputes `d` twice and lets an effect see a half-updated value, a glitch.

@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 19 · Builds on: 65, 55
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/85-tech-debt-and-roi/).
+<!-- casebook:end -->
+
 ## The problem
 
 A front-end group has 20 points of capacity for the quarter and eight candidates: three product features and five pieces of technical debt. The planning spreadsheet ranks them by value per point and fills the quarter from the top: the checkout redesign, then three small items, worth 129. The two debt items that would have been worth 149 together, a remote build cache and fixing flaky tests, never make it because each is just too big to fit after the checkout redesign. Then the build-cache proposal is rejected anyway, because nobody can say when it pays for itself.

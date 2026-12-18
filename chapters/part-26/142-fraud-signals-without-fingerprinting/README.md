@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 76, 115, 133
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/142-fraud-signals-without-fingerprinting/).
+<!-- casebook:end -->
+
 ## The problem
 
 Fraud teams like device fingerprints: dozens of browser and device properties hashed into an ID that survives cleared cookies and private windows. W3C guidance on fingerprinting treats that as a privacy harm, because it re-identifies people who cleared their cookies precisely to avoid being recognised. In the EU, the EDPB's 2024 guidelines on Article 5(3) of the ePrivacy Directive build on an earlier opinion that already placed fingerprinting in scope: reading information from a user's device needs consent unless it is strictly necessary for a service the user asked for.

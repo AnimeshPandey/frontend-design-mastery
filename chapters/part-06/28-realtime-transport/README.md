@@ -4,6 +4,10 @@
 
 > SSE/WS reconnect backoff+jitter; Last-Event-ID.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/28-realtime-transport/). Bug cases on this topic: [WebSocket Dashboards and Backpressure](https://frontendcasebook.com/real-time-dashboard-backpressure/), [SSE vs WebSocket for Live UI](https://frontendcasebook.com/sse-vs-websocket/), [WebSocket Reconnect with Backoff](https://frontendcasebook.com/websocket-reconnect/).
+<!-- casebook:end -->
+
 ## The problem
 
 Live dashboards, chat and notifications need the server to push updates. Connections drop on flaky networks, and a client that reconnects instantly on every drop creates a reconnect storm that hammers the server. Events can be lost during a drop or delivered twice after one, so the client must reconnect politely, catch up from where it stopped and apply each event once.

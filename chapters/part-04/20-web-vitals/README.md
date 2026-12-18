@@ -4,6 +4,10 @@
 
 > LCP, INP and CLS models on synthetic traces, with numbers you can rerun.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/20-web-vitals/). Bug cases on this topic: [RUM Dashboards Devs Actually Open During Incidents](https://frontendcasebook.com/observability-rum-dashboard/), [The Layout Shift You Forgot (Fonts)](https://frontendcasebook.com/font-loading-cls/), [Lazy Loading the Wrong Image](https://frontendcasebook.com/image-lazy-above-fold/), [INP and the 200ms Long Task](https://frontendcasebook.com/inp-long-tasks/).
+<!-- casebook:end -->
+
 ## The problem
 
 Teams optimize FPS while users feel bad **INP**, or celebrate Lighthouse while CrUX is red. This chapter runs textbook formulas on a **synthetic trace**: identify the LCP element, inject a long task, add shifts.

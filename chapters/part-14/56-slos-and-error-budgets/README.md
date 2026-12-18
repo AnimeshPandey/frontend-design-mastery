@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 20, 52
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/56-slos-and-error-budgets/).
+<!-- casebook:end -->
+
 ## The problem
 
 "Pages should feel fast" is not something a team can alert on or trade against features. A service level objective (SLO) makes it precise: 99% of page views over 28 days have an Interaction to Next Paint (INP) of 200 ms or less. The 1% that may be slow is the error budget, and alerting on it is where teams go wrong. Paging whenever the last 5 minutes have more than 1% slow views raises 87 alerts in a completely healthy month in the demo, because small windows are noisy, and on-call engineers learn to ignore it. Alerting on how fast the budget is being spent, over a long and a short window together, raises 0 alerts on the same healthy month, pages 41 minutes into a release that makes 20% of views slow, after 2.2% of the month's budget is gone, and files a ticket 29.3 hours into a slow drift to 2%, which no paging alert would catch.

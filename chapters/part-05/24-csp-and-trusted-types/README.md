@@ -4,6 +4,10 @@
 
 > Strict CSP blocks inline scripts; Trusted Types reject string HTML sinks.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/24-csp-and-trusted-types/). Bug cases on this topic: [CSP Without Breaking Your Static Site](https://frontendcasebook.com/csp-inline-script/).
+<!-- casebook:end -->
+
 ## The problem
 
 XSS mitigations stack: escaping, sanitization, **CSP**, and **Trusted Types**. A strict `script-src` without `'unsafe-inline'` blocks inline scripts unless nonced. TT makes assigning a raw string to an HTML sink throw.

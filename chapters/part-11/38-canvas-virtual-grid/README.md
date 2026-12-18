@@ -4,6 +4,10 @@
 
 > 100k cells windowed draw/hit-test.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/38-canvas-virtual-grid/). Bug cases on this topic: [Focus Traps That Don't Trap Keyboard Users](https://frontendcasebook.com/focus-trap-modal/), [axe in CI Without Noise](https://frontendcasebook.com/accessibility-axe-ci/).
+<!-- casebook:end -->
+
 ## The problem
 
 A spreadsheet or data grid with 100,000 cells cannot mount one DOM node per cell, because memory, style and layout cost grow with the dataset. A canvas draws pixels instead of elements, so cost follows the viewport, but you lose what the DOM provides for free: hit testing, focus, text selection and screen reader access. You have to rebuild those yourself.

@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 17 · Builds on: 23, 28
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/73-oauth-oidc-pkce-for-spas/). Bug cases on this topic: [PKCE for SPA OAuth](https://frontendcasebook.com/oauth-pkce-spa/).
+<!-- casebook:end -->
+
 ## The problem
 
 A single-page app signs users in with OAuth's authorization code flow. It is a public client: anything shipped to the browser is readable, so it has no client secret. If a code is intercepted on its way back (a malicious app claiming the same redirect, a code in a log or a `Referer` header), the attacker can redeem it: 97 of 97 intercepted codes in the demo. If the app does not tie the callback to the sign-in it started, an attacker can send a user a callback carrying the attacker's own code and sign them into the attacker's account, where anything they enter is visible to the attacker: 98 of 98. And once the tokens are in `localStorage`, one cross-site scripting bug hands over a refresh token that works for 30 days.

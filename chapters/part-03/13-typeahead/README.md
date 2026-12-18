@@ -4,6 +4,10 @@
 
 > Debounce + abort + cache so keystrokes do not become a request storm.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/13-typeahead/).
+<!-- casebook:end -->
+
 ## The problem
 
 Global search fires on every key. Without control you hammer the API, race responses, and paint **stale** results when a slow older query finishes last. You need debounce (ch 01), AbortSignal cancellation, and a query cache.

@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 15 · Builds on: 38, 59
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/63-map-tiles-and-spatial-rendering/).
+<!-- casebook:end -->
+
 ## The problem
 
 A web map cannot download the world: at zoom 18 the world is 68,719,476,736 tiles of 256 × 256 pixels. It downloads only the tiles the viewport covers, about 16 to 20 for a 1024 × 768 view at any zoom past 3, and fetches new ones as people drag. Fetched on demand, every tile that scrolls into view is blank until its request returns. In the demo's seeded 1,800-frame pan, a map that requests tiles only when they become visible shows 3785 blank tile-frames, with at least one blank tile on 806 of 1800 frames, even with a 256-tile cache that answers 89.5% of lookups.

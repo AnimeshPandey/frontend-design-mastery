@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 73, 75, 124
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/139-fedcm-and-federated-sign-in/).
+<!-- casebook:end -->
+
 ## The problem
 
 "Sign in with" buttons were built on third-party cookies. The identity provider's iframe sat on your page, read its own cookie, and showed the user's name before they clicked. Browsers that block or partition third-party cookies break that button. The same cookie also told the identity provider (IdP) about every page view on every site that embedded the button, whether or not anyone signed in.

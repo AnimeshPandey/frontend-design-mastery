@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 26 · Builds on: 82, 125
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/140-post-quantum-cryptography-for-web-apps/).
+<!-- casebook:end -->
+
 ## The problem
 
 The key agreement that protects today's HTTPS traffic, X25519 or another elliptic curve, can be broken by a large enough quantum computer. Nobody can say when one will exist, but an adversary does not need to wait for it: they can record encrypted traffic now and decrypt it later. Michele Mosca's inequality puts the risk in one line: if the years your data must stay secret plus the years your migration takes exceed the years until such a computer arrives, some of today's data will be read while it still matters.

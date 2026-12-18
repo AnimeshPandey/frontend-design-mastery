@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 15 · Builds on: 15, 28, 33
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/57-crdt-and-ot-basics/).
+<!-- casebook:end -->
+
 ## The problem
 
 When several people edit the same text at once, each copy receives the others' edits in a different order, and every copy must end up with the same text that keeps everyone's work. The obvious encodings fail. Sending edits as "insert at position 3" and applying them as they arrive, which is operational transformation (OT) without the transform step, leaves the three replicas in the demo disagreeing in all 1,000 delivery orders, because a position means something different once someone else's edit has landed first. Keeping the last writer's whole document makes the replicas agree in 1,000 of 1,000 orders but throws away the other two replicas' edits every time. A sequence CRDT, a conflict-free replicated data type, gives every character a unique id and says which character it was typed after, and it agrees and keeps every edit in 1,000 of 1,000 orders.

@@ -4,6 +4,10 @@
 
 > Paint the success state at t=0; confirm on RTT or rollback to the exact snapshot.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/10-optimistic-ui/). Bug cases on this topic: [Optimistic UI and Perceived Speed](https://frontendcasebook.com/optimistic-ui-feels-instant/), [Optimistic UI When the Server Says No](https://frontendcasebook.com/optimistic-ui-rollback/).
+<!-- casebook:end -->
+
 ## The problem
 
 A like button that waits 200 ms RTT feels broken. Optimistic UI updates local state immediately, sends the request, then **confirms** or **rolls back**. Without snapshots, a failure leaves the UI showing state that is not true, or applies the change twice on retry.

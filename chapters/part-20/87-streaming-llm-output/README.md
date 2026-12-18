@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 20 · Builds on: 28, 05, 02
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/87-streaming-llm-output/). Bug cases on this topic: [Million-Row Export Without Freezing Chrome](https://frontendcasebook.com/csv-export-main-thread/), [Streaming Tokens Without Layout Thrash](https://frontendcasebook.com/streaming-tokens-ui-buffer/).
+<!-- casebook:end -->
+
 ## The problem
 
 A chat panel streams a model's answer as Server-Sent Events, one small event per token. The first version calls `JSON.parse` on whatever each network read contains, appends the token to a string, re-parses the whole markdown answer and sets `innerHTML`, once per token. Three things go wrong. Network reads end at arbitrary byte offsets, so events arrive cut in half: in this chapter's run, splitting each read on blank lines loses 180 of 817 events. Re-parsing the whole answer for every token is quadratic: 1,682,157 characters parsed for a 4,150-character answer, which keeps a low-end phone's main thread busy for 81% of the 9.4-second stream, so typing the next question feels stuck. And the user sees `**`, stray backticks and half-written links flash on screen until the closing marker arrives. Pressing Stop hides the output but keeps downloading.

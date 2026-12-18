@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 18 · Builds on: 17, 26, 31
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/79-rsc-and-islands/). Bug cases on this topic: [Million-Row Export Without Freezing Chrome](https://frontendcasebook.com/csv-export-main-thread/), [Third-Party Scripts and Main Thread](https://frontendcasebook.com/defer-third-party/), [Server vs Client Component Boundary](https://frontendcasebook.com/server-components-boundary/).
+<!-- casebook:end -->
+
 ## The problem
 
 A product page is server-rendered, so the HTML arrives quickly, and then the browser downloads the code for every component on the page, plus the data they were rendered from, and hydrates all 1,220 nodes. Only five things on the page respond to input: the search box, the gallery, the add-to-cart button, the review filter and a carousel. Full hydration ships 327 KB and keeps a mid-range phone's main thread busy for 445 ms to make 160 nodes interactive. Meanwhile the server waits 900 ms for the slowest data source (reviews) before it sends anything, so the shell, which was ready at 40 ms, also arrives at 900 ms.

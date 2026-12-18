@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 25 · Builds on: 36, 128, 21
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/130-clickjacking-and-ui-redressing/). Bug cases on this topic: [autocomplete for Password Managers](https://frontendcasebook.com/autocomplete-attributes/), [sr-only Without Hiding Focus](https://frontendcasebook.com/screen-reader-only-class/), [frame-ancestors and Clickjacking](https://frontendcasebook.com/clickjacking-frame-ancestors/).
+<!-- casebook:end -->
+
 ## The problem
 
 An identity provider's OAuth consent page asks "Allow Acme Notes to read your files?" with an Authorize button. An attacker's page shows a "double-click to prove you are human" prompt in a new window and, behind it, points the original tab at the consent page for the attacker's own app. The first click closes the prompt on `mousedown`; the second lands on Authorize. The page sent `frame-ancestors 'none'` and its cookies are `SameSite=Lax`, and neither mattered, because nothing was framed and the consent page was a normal top-level window.

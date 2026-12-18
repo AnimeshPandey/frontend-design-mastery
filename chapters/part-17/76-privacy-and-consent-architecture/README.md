@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 17 · Builds on: 74
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/76-privacy-and-consent-architecture/).
+<!-- casebook:end -->
+
 ## The problem
 
 A shop page loads ten scripts: three it needs to work and seven optional ones for analytics, personalization and marketing. A consent banner asks visitors what they allow, but the page loads every script in the document head as before, so all 7 optional scripts run and set 8 cookies before anyone has answered. Across 10,000 first visits, a script the visitor refused runs on 5,460 of them. Fixing the page is not enough either: embedded video, map, reviews and share frames come from other origins, cannot read the top page's consent cookie, and track 21,840 times for the visitors who said no.

@@ -4,6 +4,10 @@
 
 > Roving tabindex: one tab stop, arrow keys move the active option.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/14-selection-and-focus/). Bug cases on this topic: [Command Palette for Power Users](https://frontendcasebook.com/command-palette-keyboard/).
+<!-- casebook:end -->
+
 ## The problem
 
 A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. Assistive tech and keyboard users need **one** tab entry, then arrows to move the active descendant: the WAI-ARIA **roving tabindex** pattern.

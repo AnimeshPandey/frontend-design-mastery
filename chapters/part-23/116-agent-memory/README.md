@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 23 · Builds on: 92, 105, 106
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/116-agent-memory/).
+<!-- casebook:end -->
+
 ## The problem
 
 A consulting firm gives its staff an assistant that remembers across conversations. People asked for it: they were tired of repeating that they want answers in bullet points, that a client's fiscal year starts in April, or who owns an account. The first version kept one memory per person. The model decided what was worth saving, every memory was recalled in every conversation, and a memory stayed until someone edited it.

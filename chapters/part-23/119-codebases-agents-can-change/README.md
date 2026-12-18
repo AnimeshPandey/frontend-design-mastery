@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 23 · Builds on: 54, 65, 66, 86
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/119-codebases-agents-can-change/). Bug cases on this topic: [Skills vs Rules in Cursor](https://frontendcasebook.com/skills-vs-rules-cursor/).
+<!-- casebook:end -->
+
 ## The problem
 
 A frontend platform team runs a monorepo of about two million lines. Within a year, coding agents were opening a third of its pull requests: dependency bumps, copy changes, small features, test fixes. Reviewers started to dread them. The agents' PRs failed CI more often than people's, broke import rules that only the senior engineers knew, used a pattern the team had been migrating away from for a year, and sometimes "fixed" a test that had failed for no reason by weakening its assertion.

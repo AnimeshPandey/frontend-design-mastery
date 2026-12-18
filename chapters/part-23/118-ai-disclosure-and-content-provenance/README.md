@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 23 · Builds on: 90, 18, 81
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/118-ai-disclosure-and-content-provenance/).
+<!-- casebook:end -->
+
 ## The problem
 
 A brand studio product generates campaign images and drafts marketing copy, and its customers publish both. From 2 August 2026 the EU AI Act's transparency rules apply. Article 50(2) says providers of systems that generate images, audio, video or text must mark the output in a machine-readable way so it can be detected as artificially generated. Article 50(4) says deployers must disclose deep fakes, and must disclose AI-generated text published to inform the public on matters of public interest, unless a person reviewed it and someone holds editorial responsibility. Customers started asking two questions: how do our images carry that mark once they leave your product, and which parts of this document did the assistant write?

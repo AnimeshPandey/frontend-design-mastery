@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 22 · Builds on: 88, 53, 33
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/110-background-agents-and-durable-runs/).
+<!-- casebook:end -->
+
 ## The problem
 
 A sales assistant runs in the background: it finds leads, reads their history, drafts emails, waits for a manager to approve them, sends them and logs each one in the CRM. A run is 10-80 steps and takes about 12 minutes; some wait days for the approval. The first version ran each agent as a long request on a web server, and the servers were restarted, scaled down or redeployed about once an hour:

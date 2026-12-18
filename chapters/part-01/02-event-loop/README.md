@@ -4,6 +4,10 @@
 
 > Tasks, microtasks, and why `setTimeout(0)` loses to `Promise.then`.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/02-event-loop/). Bug cases on this topic: [The Event Loop: One Thread, Many Queues](https://frontendcasebook.com/event-loop-one-thread/), [Why microtasks run before paint](https://frontendcasebook.com/microtasks-before-render/).
+<!-- casebook:end -->
+
 ## The problem
 
 Interviewers ask in what order sync code, `Promise.then` and `setTimeout(fn, 0)` run. Many engineers guess timeout-before-promise or "async means parallel." Getting this wrong leads to jank explanations that do not match Chrome's event loop, and to bugs when you assume a `setTimeout(0)` yields before microtasks drain.

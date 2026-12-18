@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 25 · Builds on: 36, 122, 129
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/132-hosting-untrusted-content/).
+<!-- casebook:end -->
+
 ## The problem
 
 A project tool lets people attach files to tasks and paste images into comments. Someone uploads `invoice.svg`, which contains a `<script>`, and posts the link in a shared task. Everyone who opens it runs that script on `app.example.com`, signed in. The team switches attachments to a new `files.example.com` subdomain and the script can no longer read the session cookie, but it can still send requests that carry the app's `SameSite=Lax` cookies, because a subdomain is the same site. It can also read every other attachment on `files.example.com`, because they all share one origin.

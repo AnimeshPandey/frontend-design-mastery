@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 13 · Builds on: 09, 25
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/42-state-taxonomy-and-ownership/). Bug cases on this topic: [When Lifting State Creates Cascades](https://frontendcasebook.com/lifting-state-too-high/), [Derived State Anti-Pattern](https://frontendcasebook.com/derived-state-anti-pattern/), [Prop Drilling vs Composition](https://frontendcasebook.com/lifted-state-prop-drill/), [Single Writer for Shared State](https://frontendcasebook.com/single-writer-principle/).
+<!-- casebook:end -->
+
 ## The problem
 
 A todo feature shows a header with an open count, a filtered list and a details panel. The quick way to build it gives each part its own copy: the header stores `openCount`, the list stores `visible`, the panel stores the `selected` item. Every write must now update every copy. In the demo's 40 seeded actions, the copied version's handlers forget 4 times, and those 4 desyncs leave the screen disagreeing with the data after 39 of the 40 actions, because nothing ever repairs the open count. The same 40 actions against one owner plus derived values produce 0 desyncs. The underlying list is identical in both runs; only the copies drift.

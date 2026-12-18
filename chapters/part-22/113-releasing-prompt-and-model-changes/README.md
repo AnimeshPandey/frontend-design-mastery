@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 22 · Builds on: 49, 50, 51, 92
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/113-releasing-prompt-and-model-changes/).
+<!-- casebook:end -->
+
 ## The problem
 
 A support assistant's prompt changes every week: a new rule from legal, a fix for a complaint, a tweak to tone. The prompt lived in an admin screen, the app called whatever model the provider's alias pointed to, and changes were checked by trying a few questions. Over a year it went like this:

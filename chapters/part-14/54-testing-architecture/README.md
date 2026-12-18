@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 14 · Builds on: 15
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/54-testing-architecture/). Bug cases on this topic: [Fake Timers vs Real Timers](https://frontendcasebook.com/flaky-test-timers/).
+<!-- casebook:end -->
+
 ## The problem
 
 A test suite is only useful if a red run means something is broken. Flaky tests, which pass or fail without any code change, destroy that: 500 tests with an average flake rate of 0.2% sound reliable, but in the demo 63.9% of clean runs go red, so engineers learn to press "re-run" and stop reading failures. Retrying a failing test once brings false reds down to 2.0% and still catches every real bug, because a real bug fails every attempt. Quarantining the tests seen flaking, so they run but no longer block, takes false reds to 0.3% together with a retry, at a cost: a real bug in a quarantined test goes unnoticed, and only 92.2% of real bugs are caught. Suites are also slow, and splitting them across 8 machines in file order leaves the slowest machine 51.4% over a perfect split, while sending each test to the least-loaded machine cuts that to 12.1%.

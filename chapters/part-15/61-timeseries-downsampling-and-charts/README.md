@@ -2,6 +2,10 @@
 
 > Level: L4 · Part 15 · Builds on: 11, 27, 38
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/61-timeseries-downsampling-and-charts/).
+<!-- casebook:end -->
+
 ## The problem
 
 A monitoring dashboard or trading chart asks for a day of per-second data and gets a million points, but the chart is about 2,000 pixels wide. Drawing every point costs a million path segments per frame and buries the main thread, so the chart must drop points first. Dropping them naively hides exactly what people look at a chart to find: taking every 500th point of the demo's 1,000,000-point series keeps 1 of its 20 one-point spikes and shows only 59.3% of the data's value range. Across 20 more series, stride sampling keeps 5 of 400 spikes. The chart looks calm while the incident it was meant to show is gone.

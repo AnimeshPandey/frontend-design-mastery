@@ -2,6 +2,10 @@
 
 > Level: L6 · Part 25 · Builds on: 32, 49, 50, 131
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/135-browser-incident-response/).
+<!-- casebook:end -->
+
 ## The problem
 
 On Tuesday a team learns that Monday's release included a compromised dependency that read access tokens from the page and sent them to another server. They revert and deploy the fixed build in twenty minutes. On Thursday the attacker's server is still receiving tokens: people left tabs open since Monday, and the app's service worker serves its cached shell first, so returning visitors ran Monday's build again. The stolen tokens from Monday still work, and nobody can say which sessions ran the bad build.

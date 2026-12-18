@@ -4,6 +4,10 @@
 
 > Stop awaiting independent fetches in a loop: measure sequential, parallel and DAG time.
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/07-request-waterfalls/). Bug cases on this topic: [Parallel Subagents and Race Conditions](https://frontendcasebook.com/subagent-parallel-race/), [async/await Looks Sequential (It Isn't)](https://frontendcasebook.com/async-await-sequential-trap/).
+<!-- casebook:end -->
+
 ## The problem
 
 A page needs user, config, and feature flags. The code does `await getUser(); await getConfig(); await getFlags();`. Each call takes 200 ms. Users wait ~600 ms even though none of the calls depend on each other. That staircase in the Network panel is a **waterfall**.

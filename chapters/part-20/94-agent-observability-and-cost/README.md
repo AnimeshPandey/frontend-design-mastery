@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 20 · Builds on: 52, 56, 88
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/94-agent-observability-and-cost/). Bug cases on this topic: [Trace Spans in the Agent Debug Panel](https://frontendcasebook.com/observability-trace-span-ui/).
+<!-- casebook:end -->
+
 ## The problem
 
 The support agent from the last few chapters is in production, and three questions arrive in the same week. Finance asks what it costs, and the dashboard's number is 16% too high, because three model providers report token usage three different ways. Support asks why some answers take 11 seconds when most take 5, and the latency panel, which adds up span durations, says the runs spent three times as long as they did. And one user's agent got stuck calling the same failing tool 30 times in a row, spending $5.60 more than that user's daily budget. Every one of these is a frontend problem as much as a backend one: the client sees the event stream, shows the cost and progress, and is often where the budget is enforced.

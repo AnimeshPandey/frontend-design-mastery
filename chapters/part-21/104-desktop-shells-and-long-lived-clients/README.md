@@ -2,6 +2,10 @@
 
 > Level: L5 · Part 21 · Builds on: 36, 49, 71, 19
 
+<!-- casebook:start -->
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/104-desktop-shells-and-long-lived-clients/).
+<!-- casebook:end -->
+
 ## The problem
 
 A team-chat product ships a desktop app built on Electron: the web client inside a native shell that adds notifications, a dock badge, downloads and sign-in. Its main process, the privileged Node.js side, has 12 IPC handlers; the web UI needs 8 of them.
