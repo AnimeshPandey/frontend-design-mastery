@@ -12,3 +12,4 @@ test-results/
 .progress.json
 link-report.md
 _site/
+labs/raw-results.json

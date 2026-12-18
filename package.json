@@ -1,6 +1,6 @@
 {
   "name": "frontend-design-mastery",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "Runnable frontend system design curriculum: TypeScript demos, challenges, and interview mocks for web performance, data fetching, virtualization, accessibility, and browser fundamentals.",
   "type": "module",
@@ -53,7 +53,8 @@
     "check:links": "tsx scripts/check-external-links.ts",
     "mutate": "tsx scripts/mutate.ts",
     "site": "tsx scripts/build-site.ts",
-    "progress": "tsx scripts/progress.ts"
+    "progress": "tsx scripts/progress.ts",
+    "labs:results": "PLAYWRIGHT_JSON_OUTPUT_NAME=labs/raw-results.json playwright test --reporter=json; tsx scripts/labs-results.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.0",

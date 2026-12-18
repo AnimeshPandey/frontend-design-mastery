@@ -1,0 +1,222 @@
+{
+  "run": "2026-12-18",
+  "playwright": "1.65.2",
+  "labs": [
+    {
+      "chapter": "04",
+      "file": "chapters/part-01/04-layout-thrashing/layout-thrashing.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 04 layout thrash fixture mounts nodes",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "18",
+      "file": "chapters/part-04/18-images-and-cls/images-and-cls.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 18 reserved image box has height",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "20",
+      "file": "chapters/part-04/20-web-vitals/web-vitals.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 20 performance marks and click handler",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "24",
+      "file": "chapters/part-05/24-csp-and-trusted-types/csp-and-trusted-types.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 24 CSP meta present and blocks inline without nonce",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "32",
+      "file": "chapters/part-08/32-service-worker-cache/service-worker-cache.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 32 reports serviceWorker capability",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "69",
+      "file": "chapters/part-16/69-web-components-and-shadow-dom/web-components-and-shadow-dom.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 69 shadow roots scope styles and queries, and retarget composed events",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "72",
+      "file": "chapters/part-17/72-cors-and-preflight/cors-and-preflight.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 72 CORS: the allowlist, preflights and credentials",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "77",
+      "file": "chapters/part-17/77-cross-origin-isolation/cross-origin-isolation.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 77 COOP and COEP isolate the page and require CORP on cross-origin embeds",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "82",
+      "file": "chapters/part-18/82-http-transport-and-prioritization/http-transport-and-prioritization.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 82 fetchpriority is reflected on images, scripts and links",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "83",
+      "file": "chapters/part-18/83-adaptive-loading-and-device-tiers/adaptive-loading-and-device-tiers.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 83 device memory and network information exist only in Chromium",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "87",
+      "file": "chapters/part-20/87-streaming-llm-output/streaming-llm-output.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 87 EventSource: comments, multi-line data, named events, and reconnect with Last-Event-ID",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        },
+        {
+          "title": "lab 87 fetch streaming: lines split across chunks are buffered, and events arrive before the response ends",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        },
+        {
+          "title": "lab 87 AbortController: aborting a streamed fetch rejects the reader and closes the connection",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "93",
+      "file": "chapters/part-20/93-agent-protocol-landscape/agent-protocol-landscape.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 93 postMessage: shared sandbox origins, source-window checks, the contract, and null origins",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "99",
+      "file": "chapters/part-21/99-sync-engines-and-client-databases/sync-engines-and-client-databases.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 99 IndexedDB: a read waits for a large write, batches let reads in between, and an aborted batch writes nothing",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "100",
+      "file": "chapters/part-21/100-cross-tab-coordination/cross-tab-coordination.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 100 Web Locks: one holder across tabs, a queue, steal rejects the old holder, closing a tab releases",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        },
+        {
+          "title": "lab 100 BroadcastChannel: other tabs and other channel objects hear a message, the sending object does not",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "108",
+      "file": "chapters/part-22/108-apps-that-agents-can-use/apps-that-agents-can-use.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 108 an icon button without a label has no accessible name, so an agent reading the tree cannot tell what it does",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        },
+        {
+          "title": "lab 108 reports which agent and built-in AI APIs this engine exposes (report only)",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    },
+    {
+      "chapter": "111",
+      "file": "chapters/part-22/111-the-model-gateway/the-model-gateway.lab.spec.ts",
+      "checks": [
+        {
+          "title": "lab 111 a compressing proxy holds back a stream until it ends unless it flushes each event or honours no-transform",
+          "chromium": "passed",
+          "firefox": "passed",
+          "webkit": "passed"
+        }
+      ]
+    }
+  ]
+}
