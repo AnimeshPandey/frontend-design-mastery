@@ -69,7 +69,7 @@ const FOOTER = `<footer><a href="https://anmshpndy.com/">Animesh Pandey</a> · <
 function page(title: string, at: string, body: string, head = canonical(at)): string {
   const up = posix.relative(posix.dirname(at), ".") || ".";
   const nav = NAV.map(([href, label]) => `<a href="${up}/${href}">${label}</a>`).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Frontend Design Mastery</title>${head}<style>${CSS}</style></head><body><nav aria-label="Site">${nav}</nav><main>${body}</main>${FOOTER}</body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title.startsWith("Frontend Design Mastery") ? title : `${title} · Frontend Design Mastery`)}</title>${head}<style>${CSS}</style></head><body><nav aria-label="Site">${nav}</nav><main>${body}</main>${FOOTER}</body></html>\n`;
 }
 
 rmSync(OUT, { recursive: true, force: true });
@@ -142,7 +142,7 @@ const landing = `<h1>Frontend Design Mastery</h1>
 <ul class="parts">
 ${parts.map(([, n, name, range]) => `<li><strong>${n}. ${esc(name!)}</strong> (<span class="nw">chapters ${range}</span>): <a href="${BOOK}part-${nn(n!)}/">with charts</a> · <a href="part-${nn(n!)}/index.html">here</a></li>`).join("\n")}
 </ul>`;
-writeFileSync(join(OUT, "index.html"), page("Frontend Design Mastery", "index.html", landing, `<link rel="canonical" href="${HOME}"><meta name="description" content="${esc(blurb)}"><script type="application/ld+json">${JSON.stringify(ld)}</script>`));
+writeFileSync(join(OUT, "index.html"), page("Frontend Design Mastery: runnable frontend system design in TypeScript", "index.html", landing, `<link rel="canonical" href="${HOME}"><meta name="description" content="${esc(blurb)}"><script type="application/ld+json">${JSON.stringify(ld)}</script>`));
 
 const broken: string[] = [];
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f.endsWith(".html") ? [join(d, f)] : []));
