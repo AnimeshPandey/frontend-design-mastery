@@ -140,7 +140,7 @@ const landing = `<h1>Frontend Design Mastery</h1>
 </ul>
 <h2>The ${parts.length} parts</h2>
 <ul class="parts">
-${parts.map(([, n, name, range]) => `<li><strong>${n}. ${esc(name!)}</strong> (<span class="nw">chapters ${range}</span>): <a href="${BOOK}part-${nn(n!)}/">with charts</a> · <a href="part-${nn(n!)}/index.html">here</a></li>`).join("\n")}
+${parts.map(([, n, name, range]) => `<li><strong>${n}. ${esc(name!)}</strong> (<span class="nw">chapters ${range}</span>): <a href="${BOOK}part-${nn(n!)}/">with charts</a> · <a href="part-${nn(n!)}/index.html">plain version</a></li>`).join("\n")}
 </ul>`;
 writeFileSync(join(OUT, "index.html"), page("Frontend Design Mastery: runnable frontend system design in TypeScript", "index.html", landing, `<link rel="canonical" href="${HOME}"><meta name="description" content="${esc(blurb)}"><script type="application/ld+json">${JSON.stringify(ld)}</script>`));
 
