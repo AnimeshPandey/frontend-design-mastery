@@ -14,4 +14,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 8: Offline and service workers](part-08.md) | 93 | 47 | 6 | 7 | 0 | 33 |
 | [Part 9: Internationalization](part-09.md) | 104 | 60 | 6 | 14 | 0 | 24 |
 | [Part 10: Isolation and microfrontends](part-10.md) | 82 | 40 | 6 | 13 | 0 | 23 |
-| **All parts so far** | **1693** | **815** | **81** | **206** | **16** | **575** |
+| [Part 11: Canvas and GPU](part-11.md) | 93 | 41 | 1 | 19 | 1 | 31 |
+| **All parts so far** | **1786** | **856** | **82** | **225** | **17** | **606** |

@@ -33,11 +33,11 @@ const scroll = flings(mulberry32(38), 3600);
 section(`[3/3] One minute of flings at 60 fps over ${VIEW.rows} rows: draws per scrolling frame and memory at DPR ${DPR}`);
 const paints = SCROLL_PAINTS.map((p) => ({ how: p.how, ...scrollRun(scroll, p) }));
 table(
-  ["on scroll", "mean draws", "p95 draws", "worst frame", "canvas or tile memory MB"],
+  ["on scroll", "mean draws", "p95 draws", "worst frame", "canvas or tile memory MiB"],
   paints.map((r) => [r.how, String(r.meanDraws), String(r.p95Draws), String(r.maxDraws), String(r.memMB)]),
 );
 result([
   `DOM ${w.domNodesIfMounted} vs canvas draws ${w.drawCalls}; hit ${hit?.id}.`,
   "100k cells stay interactive without 100k DOM nodes.",
-  `${paints[0]!.frames} scrolling frames: full redraw ${paints[0]!.meanDraws} draws each; copy and strip ${paints[1]!.meanDraws} mean, ${paints[1]!.maxDraws} worst; tiles ${paints[2]!.meanDraws} mean but ${paints[2]!.maxDraws} worst and ${paints[2]!.memMB} MB against ${paints[1]!.memMB}.`,
+  `${paints[0]!.frames} scrolling frames: full redraw ${paints[0]!.meanDraws} mean, ${paints[0]!.maxDraws} worst; copy and strip ${paints[1]!.meanDraws} mean, ${paints[1]!.maxDraws} worst; tiles ${paints[2]!.meanDraws} mean but ${paints[2]!.maxDraws} worst and ${paints[2]!.memMB} MiB against ${paints[1]!.memMB}.`,
 ]);

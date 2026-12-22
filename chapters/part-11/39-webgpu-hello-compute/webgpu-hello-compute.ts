@@ -101,7 +101,7 @@ export const SUMS: { how: string; total: (cents: number[]) => number }[] = [
     total: (c) => c.reduce((s, x) => f(s + f(x / 100)), 0),
   },
   {
-    how: "f32, pairwise reduction as a GPU workgroup does",
+    how: "f32, pairwise tree, as a reduction shader sums",
     total: (c) => {
       let a = c.map((x) => f(x / 100));
       while (a.length > 1) a = Array.from({ length: Math.ceil(a.length / 2) }, (_, i) => f(a[2 * i]! + (a[2 * i + 1] ?? 0)));
