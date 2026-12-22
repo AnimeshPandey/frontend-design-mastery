@@ -162,7 +162,7 @@ export function classifyState(t: StateTraits): StateKind {
 
 export const OWNER: Record<StateKind, string> = {
   derived: "nobody: compute it in a selector",
-  "server cache": "query cache (chapter 09)",
+  "server cache": "query cache (chapter 46)",
   URL: "router (chapter 25)",
   "form draft": "the form until submit",
   "global client": "one app store",

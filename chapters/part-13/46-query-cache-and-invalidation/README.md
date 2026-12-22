@@ -38,15 +38,15 @@ MODEL: 12 mounted screens over one todo API, 20 seeded mutations
 [1/3] Invalidation strategies
 strategy               refetches  stale reads  stale screens at end
 ---------------------  ---------  -----------  --------------------
-no invalidation        0          123          8 of 12             
-tag invalidation       58         0            0 of 12             
-invalidate everything  240        0            0 of 12             
+no invalidation        0          123          8 of 12
+tag invalidation       58         0            0 of 12
+invalidate everything  240        0            0 of 12
   Still wrong without invalidation: list:p1, list:p2, list:p3, todo:t1, todo:t5, stats, search:all, count.
 [2/3] Eight components mount the same query at once
 client           requests
 ---------------  --------
-no dedup         8       
-in-flight dedup  1       
+no dedup         8
+in-flight dedup  1
 [3/3] What the numbers mean
   Tags refetch what a mutation touched; everything else is either stale or a refetch storm.
 
@@ -57,9 +57,9 @@ RESULT: no invalidation: stale on 8 of 12 screens; tags: 0 stale with 58 refetch
 
 ## Trade-offs
 
-Tag invalidation is precise only if the tags are: every query must provide tags for everything it contains, and every mutation must name what it changes, so a forgotten tag is a stale screen that no test of the happy path catches. Invalidating everything, or a broad key prefix, cannot miss anything but multiplies server load with the number of mounted queries. Writing the mutation's response straight into the cache (a manual update) saves the refetch but duplicates server logic on the client, and it is wrong for derived results like counts and sorted lists. Optimistic updates (chapter 10) show the change before the server confirms it and need a rollback path. Normalized caches (chapter 09) update an entity once everywhere it appears, at the cost of a schema and of lists that still need invalidation when membership changes.
+Tag invalidation is precise only if the tags are: every query must provide tags for everything it contains, and every mutation must name what it changes, so a forgotten tag is a stale screen that no test of the happy path catches. Invalidating everything, or a broad key prefix, cannot miss anything but multiplies server load with the number of mounted queries. Writing the mutation's response straight into the cache (a manual update) saves the refetch but duplicates server logic on the client, and it is hard to get right for derived results like counts and sorted lists. Optimistic updates (chapter 10) show the change before the server confirms it and need a rollback path. Normalized caches (chapter 09) update an entity once everywhere it appears, at the cost of a schema and of lists that still need a refetch or a manual update when membership changes.
 
-**Model limits:** refetches are synchronous and free, there is no stale time, no garbage collection of unmounted queries and no network failure, and every screen is mounted for the whole run. Real libraries refetch only active queries and mark the rest stale for their next mount. The comparison still holds: staleness comes from missing invalidation and load comes from broad invalidation, and tags trade a little bookkeeping for both.
+**Model limits:** refetches are synchronous and free, there is no stale time, no garbage collection of unmounted queries and no network failure, and every screen is mounted for the whole run. Real libraries refetch only active queries: TanStack Query marks the rest stale for their next mount, and RTK Query drops them. The comparison still holds: staleness comes from missing invalidation and load comes from broad invalidation, and tags trade a little bookkeeping for both.
 
 ## How it's done in production
 
@@ -67,7 +67,7 @@ Tag invalidation is precise only if the tags are: every query must provide tags 
 - Redux Toolkit, [RTK Query automated re-fetching](https://redux-toolkit.js.org/rtk-query/usage/automated-refetching): `providesTags` and `invalidatesTags`, including per-item and LIST tags
 - TanStack Query, [Render optimizations](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations): structural sharing and reference stability
 - TanStack Query, [Infinite queries](https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries): how loaded pages are refetched in sequence
-- SWR, [Understanding SWR](https://swr.vercel.app/docs/advanced/understanding): stale-while-revalidate states and deduplication
+- SWR, [Understanding SWR](https://swr.vercel.app/docs/advanced/understanding) and [Performance](https://swr.vercel.app/docs/advanced/performance#deduplication): stale-while-revalidate states and deduplication
 - Apollo Client, [Caching overview](https://www.apollographql.com/docs/react/caching/overview): a normalized cache that updates entities in place
 
 ## Interview angle
@@ -78,8 +78,8 @@ Tag invalidation is precise only if the tags are: every query must provide tags 
 4. Why deduplicate in-flight requests, and what must you not cache? *Hint:* Eight components mounting together should share one promise; remove the entry when it settles so a failed request is retried rather than shared forever. *Follow-up:* How does dedup interact with abort when one of the eight unmounts (chapter 08)?
 5. When would you update the cache from the mutation response instead of refetching? *Hint:* When the response contains the full updated entity and no derived data depends on it; counts, sorts and filters still need a refetch. *Follow-up:* How do you keep that from drifting from server logic?
 6. What is structural sharing and why does it matter for rendering? *Hint:* After a refetch, reuse old references for subtrees that are deeply equal, so memoized components and selectors see no change where nothing changed. *Follow-up:* What does it cost on a 5 MB response?
-7. How should an infinite list refetch after invalidation? *Hint:* Refetch the loaded pages in order from the first, using the cursor each fresh page returns, because stored cursors shift when rows are inserted or removed. *Follow-up:* When would you refetch only the first page and drop the rest?
-8. How does a query cache differ from a normalized cache? *Hint:* A query cache stores results by request key and invalidates them; a normalized cache stores entities by id and patches every view of them, but list membership still needs invalidation (chapter 09). *Follow-up:* Which would you pick for a dashboard of independent widgets?
+7. How should an infinite list refetch after invalidation? *Hint:* Refetch the loaded pages in order from the first, using the cursor each fresh page returns, because stored cursors go stale when rows are inserted or removed, duplicating or skipping rows. *Follow-up:* When would you refetch only the first page and drop the rest?
+8. How does a query cache differ from a normalized cache? *Hint:* A query cache stores results by request key and invalidates them; a normalized cache stores entities by id and patches every view of them, but list membership changes still need a refetch or a manual update (chapter 09). *Follow-up:* Which would you pick for a dashboard of independent widgets?
 
 ## Red flags
 
