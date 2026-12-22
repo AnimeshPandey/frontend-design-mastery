@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { INSTALLS, PUBLISHING, badVersions, canPublish, ecosystem, install, spread } from "./package-publishing-and-build-provenance.js";
+import { INSTALLS, PUBLISHING, VERIFY, badVersions, canPublish, ecosystem, install, spread, updates, verify } from "./package-publishing-and-build-provenance.js";
 
 describe("package publishing and build provenance", () => {
   it("lets a stolen credential publish only where the publishing setup allows it", () => {
@@ -43,5 +43,35 @@ describe("package publishing and build provenance", () => {
       expect(ins[4]!.shipped).toBeLessThanOrEqual(ins[3]!.shipped);
       expect(ins[5]!.shipped).toBeLessThanOrEqual(ins[4]!.shipped);
     }
+  });
+});
+
+describe("provenance checks at install time", () => {
+  it("counts the malicious versions each check installs and the legitimate updates it refuses", () => {
+    const us = [
+      { kind: "legitimate", hadProvenance: false, built: "none" },
+      { kind: "legitimate", hadProvenance: true, built: "same" },
+      { kind: "legitimate", hadProvenance: true, built: "other" },
+      { kind: "token", hadProvenance: false, built: "none" },
+      { kind: "token", hadProvenance: true, built: "none" },
+      { kind: "attacker-ci", hadProvenance: false, built: "other" },
+      { kind: "attacker-ci", hadProvenance: true, built: "other" },
+      { kind: "own-workflow", hadProvenance: true, built: "same" },
+    ] as const;
+    expect(VERIFY.map((v) => verify([...us], v))).toEqual([
+      { token: 2, attackerCi: 2, ownWorkflow: 1, refused: 0 },
+      { token: 0, attackerCi: 2, ownWorkflow: 1, refused: 1 },
+      { token: 1, attackerCi: 1, ownWorkflow: 1, refused: 1 },
+      { token: 0, attackerCi: 1, ownWorkflow: 1, refused: 2 },
+    ]);
+  });
+
+  it("builds attacks with the evidence their kind implies", () => {
+    const us = updates(mulberry32(5), 200, 20);
+    expect(us).toHaveLength(260);
+    expect(us.filter((u) => u.kind === "token").every((u) => u.built === "none")).toBe(true);
+    expect(us.filter((u) => u.kind === "attacker-ci").every((u) => u.built === "other")).toBe(true);
+    expect(us.filter((u) => u.kind === "own-workflow").every((u) => u.hadProvenance && u.built === "same")).toBe(true);
+    expect(us.filter((u) => u.kind === "legitimate" && !u.hadProvenance).every((u) => u.built === "none")).toBe(true);
   });
 });

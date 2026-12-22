@@ -29,7 +29,7 @@ table(
 );
 
 result([
-  `serving uploads from the app origin with their own Content-Type ran ${se[0]!.app} as the app; extension types and nosniff left ${se[1]!.app} SVGs; CSP sandbox left ${se[2]!.app} on routes that missed the header, and both broke ${se[1]!.brokenPreviews} previews; a subdomain allowed ${se[3]!.sameSite} same-site forgeries and ${se[3]!.files} file reads; a shared separate origin still allowed ${se[4]!.files}; one origin per file allowed ${se[5]!.app + se[5]!.sameSite + se[5]!.files}`,
+  `serving uploads from the app origin with their own Content-Type ran ${se[0]!.app} as the app; extension types and nosniff left ${se[1]!.app}, mostly SVGs; CSP sandbox left ${se[2]!.app} on routes that missed the header, and both broke ${se[1]!.brokenPreviews} previews; a subdomain allowed ${se[3]!.sameSite} same-site forgeries and ${se[3]!.files} file reads; a shared separate origin still allowed ${se[4]!.files}; one origin per file allowed ${se[5]!.app + se[5]!.sameSite + se[5]!.files}`,
   `trusting extensions accepted ${ch[0]!.accepted} disguised files and served ${ch[0]!.gps} photos with a location; signature checks accepted ${ch[1]!.accepted} polyglots and rejected ${ch[1]!.rejected} HEIC photos; re-encoding accepted ${ch[2]!.accepted} and stripped every location but turned ${ch[2]!.sideways} photos sideways until the orientation was applied first`,
   `loading remote images directly sent ${re[0]!.ips} viewer IP addresses to image hosts; a proxy sent none but still reported ${re[1]!.opens} opens; storing images at post time reported none and left ${re[2]!.stale} changing images stale; click to load reported ${re[3]!.opens} and hid ${re[3]!.stale}`,
 ]);

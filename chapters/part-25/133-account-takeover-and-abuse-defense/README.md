@@ -34,9 +34,9 @@ Account takeover and sign-up abuse are fought at the forms the frontend owns: wh
 **Bot sign-ups and challenges.** `challenge` follows a day with 50,000 bot sign-ups and 20,000 from people, 4% of them using assistive technology. A risk score flags 80% of bots and 5% of people; solving services and models pass 40% of visual puzzles; 8% of people and 40% of assistive technology users fail them.
 
 - **No challenge**: 50,000 bot accounts able to send invites.
-- **A visual puzzle with an audio fallback for everyone**: 19,992 bots still got through and 1,814 people were blocked, 303 of them using assistive technology. The W3C's note on CAPTCHA describes visual puzzles as a barrier for blind users, audio ones as poorly supported, and both as largely defeated by software and paid human solvers.
-- **A risk score, and the puzzle for risky sign-ups**: 26,105 bots and 118 people blocked, because unflagged bots skip the puzzle.
-- **A risk score, and limited new accounts instead of a puzzle**: 14,238 bots able to send invites, only those that waited out the limits, and nobody blocked. Limited new accounts cannot send invites or messages until they have aged and been used normally.
+- **A visual puzzle with an audio fallback for everyone**: 19,992 bots still got through and 1,814 people were blocked, 303 of them using assistive technology. The W3C's note on CAPTCHA describes visual puzzles as a barrier for blind users, audio ones as no equivalent alternative, and both as largely cracked by software; OWASP adds that puzzles can be outsourced to solving services.
+- **A risk score, and the puzzle for risky sign-ups**: 26,105 bots got through and 118 people were blocked, because unflagged bots skip the puzzle.
+- **A risk score, and limited new accounts instead of a puzzle**: 14,238 bots able to send invites, those the score missed plus those that waited out the limits, and nobody blocked. Limited new accounts cannot send invites or messages until they have aged and been used normally.
 - **Plus skip the score for browsers presenting a trust token**: people limited fell from 1,048 to 601, and 703 more bots got through with farmed tokens. Privacy Pass (RFC 9576) lets an issuer vouch for a client with tokens that cannot be linked back to the issuance, and Chrome's Private State Tokens, which Google kept when it retired most of Privacy Sandbox in October 2025, do the same in the browser. A token conveys trust that an issuer already established; it does not establish trust itself.
 
 ## The code
@@ -109,7 +109,7 @@ Per-account lockout stops guessing one account's password and does nothing again
 5. Your sign-in form says "Incorrect email or password." Can attackers still tell who has an account? *Hint:* Yes, by timing if the hash only runs for real accounts (19,218 identified), or through sign-up. *Follow-up:* How would you test for timing leaks?
 6. Should sign-up show "this email is already registered"? *Hint:* It identified all 20,002 customers; email the address instead. *Follow-up:* What does that cost people?
 7. Why not put a CAPTCHA on every sign-up? *Hint:* 19,992 bots got through anyway, and 1,814 people were blocked, 303 using assistive technology. *Follow-up:* What would you do instead?
-8. What do Privacy Pass and Private State Tokens add? *Hint:* An issuer vouches for a client without linking the token to them; people limited fell from 1,048 to 601, and 703 bots used farmed tokens. *Follow-up:* Which issuers would you trust?
+8. What do Privacy Pass and Private State Tokens add? *Hint:* An issuer vouches for a client without linking the token to them; people limited fell from 1,048 to 601, and 703 more bots got through on farmed tokens. *Follow-up:* Which issuers would you trust?
 
 ## Red flags
 

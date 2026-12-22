@@ -28,4 +28,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 22: AI product engineering](part-22.md) | 481 | 210 | 23 | 50 | 1 | 197 |
 | [Part 23: Agents in the enterprise](part-23.md) | 336 | 154 | 11 | 41 | 3 | 127 |
 | [Part 24: Regulated enterprise frontends](part-24.md) | 434 | 186 | 13 | 60 | 9 | 166 |
-| **All parts so far** | **6085** | **2830** | **235** | **742** | **53** | **2225** |
+| [Part 25: Frontend cybersecurity](part-25.md) | 425 | 231 | 19 | 46 | 3 | 126 |
+| **All parts so far** | **6510** | **3061** | **254** | **788** | **56** | **2351** |
