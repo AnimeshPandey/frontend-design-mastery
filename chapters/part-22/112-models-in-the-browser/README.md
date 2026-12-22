@@ -12,7 +12,7 @@ A writing app wants an AI feature that summarises and rewrites drafts. Legal wou
 
 - **The built-in model only reached 29.9% of people.** Chrome's built-in model needs a desktop with more than 4 GB of GPU memory (or 16 GB of RAM and 4 cores) and 22 GB of free disk; most sessions did not qualify, and those that did often had to download it first: a median of 71.4 s before the first answer.
 - **A WebGPU model reached 57.3%,** after a 1.5 GB download: a median of 115.1 s to the first answer.
-- **Downloading the model when the page loaded** spent 780.1 GB per 1,000 sessions on people who never used the feature, 161.7 GB of it over metered connections.
+- **Downloading the model when the page loaded** spent 780.1 GB per 1,000 sessions on people who never used the feature, and 161.7 GB over metered connections.
 - **The small model was worse at reasoning.** Running every request on it passed 80.1% of the evaluation, against 93.4% in the cloud.
 
 On-device models are a capability to detect and use where it exists, the way chapter 83 adapts to device tiers, not a replacement for the server.
@@ -23,7 +23,7 @@ On-device models are a capability to detect and use where it exists, the way cha
 
 **Detect the path per device, and keep the cloud as the floor.** `path` runs 10,000 sessions four ways. Using the built-in model where it exists and the cloud elsewhere, including while the built-in model downloads, reaches 100.0% of people with a 1.5 s first answer and cuts the cloud bill from $27.01 to $22.20. The privacy gain is real but partial: 82.2% of requests still leave the device, because most devices cannot run the model. For text that must not leave, the feature is off where the device cannot run it.
 
-Chrome's built-in APIs share one pattern. Each has `availability()`, which returns `unavailable`, `downloadable`, `downloading` or `available`, and `create()`, which needs a click or key press (user activation) if the model still has to download, and takes a `monitor` whose `downloadprogress` events report progress. The Summarizer, Translator and Language Detector APIs are stable on desktop from Chrome 138; Chrome's status table lists the Prompt API for the web from Chrome 148 and for extensions from 138, while the Writer, Rewriter and Proofreader APIs are still in trials. The Prompt API reports `contextUsage` and `contextWindow` per session and throws a `QuotaExceededError` when input does not fit. In this repository's lab for chapter 108, Playwright's Chromium exposed `LanguageModel`, `Summarizer`, `Translator` and `LanguageDetector`, and Firefox and WebKit exposed none of them: detect every time.
+Chrome's built-in APIs share one pattern. Each has `availability()`, which returns `unavailable`, `downloadable`, `downloading` or `available`, and `create()`, which needs a click or key press (user activation) if the model still has to download, and takes a `monitor` whose `downloadprogress` events report progress. The Summarizer, Translator and Language Detector APIs are stable on desktop from Chrome 138; Chrome's status table lists the Prompt API for the web from Chrome 148 and for extensions from 138, while the Writer, Rewriter and Proofreader APIs are still in trials. The Prompt API reports `contextUsage` and `contextWindow` per session; when a prompt overflows the window it drops the oldest turns, and throws a `QuotaExceededError` if that cannot make room. In this repository's lab for chapter 108, Playwright's Chromium exposed `LanguageModel`, `Summarizer`, `Translator` and `LanguageDetector`, and Firefox and WebKit exposed none of them: detect every time.
 
 **Download on first use, let the cloud answer meanwhile, and resume.** `download` tries four policies for the WebGPU model:
 
@@ -32,7 +32,7 @@ Chrome's built-in APIs share one pattern. Each has `availability()`, which retur
 - **On first use, with the cloud answering meanwhile,** answers in 1.5 s.
 - **Only on unmetered connections, resuming partial downloads** with HTTP Range requests, spends 0.0 GB on metered connections and loses 0.0 GB to cut-off downloads.
 
-Weights live in the Cache API, IndexedDB or the origin private file system (WebLLM can use all three). Storage is best-effort by default and the browser may evict it under pressure, least recently used first; `navigator.storage.persist()` asks to keep it, and `navigator.storage.estimate()` reports room. Chromium lets an origin use up to about 60% of the disk; Firefox's best-effort limit is the smaller of 10% of the disk or 10 GiB. Inference runs in a Web Worker (chapter 27) so the page stays responsive.
+Weights live in the Cache API, IndexedDB or the origin private file system (WebLLM can use all three). Storage is best-effort by default and the browser may evict it under pressure, least recently used first; `navigator.storage.persist()` asks to keep it, and `navigator.storage.estimate()` reports room. Chromium lets an origin use up to about 60% of the disk; Firefox's best-effort limit is the smaller of 10% of the disk or 10 GiB. A WebGPU model's inference runs in a Web Worker (chapter 27) so the page stays responsive; Chrome's built-in APIs are not available in workers.
 
 **Route by task, and check what the small model returns.** `routeTasks` sends 1,000 requests four ways. Summaries, translation and labels suit a small model; reasoning does not. Routing reasoning to the cloud passes 89.4% with 234 cloud calls. Adding a cheap local check (the output parses, has the right length, is in the right language) and sending failures to the cloud passes 94.9% with 304, slightly above sending everything to the cloud, because a request that fails the check gets a second attempt.
 
@@ -81,7 +81,7 @@ RESULT: the built-in model alone reached 29.9% of people and a WebGPU model 57.3
 <!-- demo-output:end -->
 ## Trade-offs
 
-On-device models save cloud cost and keep text on the device, but only on devices that can run them, and the app still needs the cloud path, its evaluation, and a second set of prompts tuned for a smaller model. A WebGPU model gives you control of the model and its version, at the cost of gigabytes per origin, cache eviction you do not control, and GPU memory the rest of the page also wants. The built-in model costs you nothing to ship but its version and behaviour change with the browser, so its evaluations have to run against each Chrome release. Escalating on a failed local check is only as good as the check.
+On-device models save cloud cost and keep text on the device, but only on devices that can run them, and the app still needs the cloud path, its evaluation, and a second set of prompts tuned for a smaller model. A WebGPU model gives you control of the model and its version, at the cost of gigabytes per origin, cache eviction you do not control, and GPU memory the rest of the page also wants. The built-in model costs you nothing to ship but Chrome swaps in new versions on its own schedule, so its evaluations have to run against each one. Escalating on a failed local check is only as good as the check.
 
 **Model limits:** device shares, model sizes, bandwidths and pass rates are illustrative; the built-in model's download time is modelled like the WebGPU model's; a cut-off download is lost unless resumable; the cloud answers in a fixed 1.5 s; the local check catches 70% of failed on-device answers.
 
@@ -89,7 +89,7 @@ On-device models save cloud cost and keep text on the device, but only on device
 
 - [Chrome: built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis) and [getting started](https://developer.chrome.com/docs/ai/get-started): which APIs are stable, hardware requirements, `availability()` and user activation
 - [Chrome: Prompt API](https://developer.chrome.com/docs/ai/prompt-api), [Summarizer API](https://developer.chrome.com/docs/ai/summarizer-api) and [Translator API](https://developer.chrome.com/docs/ai/translator-api): sessions, context windows, download progress and streaming
-- [The Prompt API explainer](https://webmachinelearning.github.io/prompt-api/) and [MDN: Translator](https://developer.mozilla.org/en-US/docs/Web/API/Translator): the API as specified and documented outside Chrome
+- [The Prompt API draft spec](https://webmachinelearning.github.io/prompt-api/) and [MDN: Translator](https://developer.mozilla.org/en-US/docs/Web/API/Translator): the API as specified and documented outside Chrome
 - [WebLLM](https://github.com/mlc-ai/web-llm), [Transformers.js](https://huggingface.co/docs/transformers.js/index) and [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/): running open models with WebGPU or WebAssembly
 - [WebNN](https://www.w3.org/TR/webnn/) and [MDN: WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API): the lower-level APIs underneath
 - [MDN: storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) and [Range requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests): where weights live, and resuming their download
@@ -102,8 +102,8 @@ On-device models save cloud cost and keep text on the device, but only on device
 4. Where do you store a 1.5 GB model, and will it still be there tomorrow? *Hint:* Cache API, IndexedDB or OPFS, best-effort unless `persist()` is granted. *Follow-up:* How do you show the space it uses?
 5. Which tasks suit a small on-device model? *Hint:* Summaries, translation, labels; reasoning passed 45% here against 90% in the cloud. *Follow-up:* How would you find that out for your own tasks?
 6. How do you combine a small model and a large one? *Hint:* Route by task and escalate on a failed local check: 94.9% with 304 cloud calls per 1,000. *Follow-up:* What makes a good local check?
-7. What changes in your evaluations when the model ships with the browser? *Hint:* The model changes with each release, without a deploy of yours. *Follow-up:* How would you catch a regression?
-8. How do you keep inference from freezing the page? *Hint:* Run it in a Web Worker, stream results, and cancel when the input changes. *Follow-up:* What can you not do from a worker?
+7. What changes in your evaluations when the model ships with the browser? *Hint:* Chrome updates the model on its own schedule, without a deploy of yours. *Follow-up:* How would you catch a regression?
+8. How do you keep inference from freezing the page? *Hint:* Run a WebGPU model in a Web Worker, stream results, and cancel when the input changes. *Follow-up:* What can you not do from a worker?
 
 ## Red flags
 
@@ -113,7 +113,7 @@ On-device models save cloud cost and keep text on the device, but only on device
 - Restarting a cut-off download from zero
 - A feature that only works on high-end desktops, with no fallback
 - Inference on the main thread
-- Assuming the built-in model's behaviour stays the same across browser releases
+- Assuming the built-in model's behaviour stays the same across model updates
 
 ## Challenges
 

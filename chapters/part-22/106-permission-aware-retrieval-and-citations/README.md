@@ -25,9 +25,9 @@ A company assistant answers questions from 20,000 internal documents. Each docum
 - **No permission check** cites a document the asker cannot open in 100.0% of answers.
 - **Post-filtering the top 10** (take the 10 best, drop what the asker cannot open) is safe but keeps 20.0% of what they may open. Most of the top 10 were other teams' documents.
 - **Post-filtering the top 50** recovers 87.9%, for 50 permission checks per question. OpenFGA calls this "search, then check", and suggests it when searches return few results or users can open most of what matches.
-- **Pre-filtering inside the index**, with each document's groups stored beside it and the asker's groups as a query filter, keeps 100.0% with no checks at query time. Vector databases and search engines support this as metadata filters or document-level security. It is the right choice when users can open only a small share of the corpus, which is the usual case in a company.
+- **Pre-filtering inside the index**, with each document's groups stored beside it and the asker's groups as a query filter, keeps 100.0% with no checks at query time. Vector databases and search engines support this as metadata filters or document-level security. It is the right choice when users can open only a small share of the corpus, as in OpenFGA's Google Drive example.
 
-**Keep the index's copy of permissions fresh, and check what you cite.** Pre-filtering moves permissions into the index, so they can be stale: chapter 96's new-enemy problem again. `stale` replays a day of 10,000 questions while 150 people leave a team:
+**Keep the index's copy of permissions fresh, and check what you cite.** Pre-filtering moves permissions into the index, so they can be stale, the cause of chapter 96's new-enemy problem. `stale` replays a day of 10,000 questions while 150 people leave a team:
 
 - **Syncing every 6 hours** cited a document the asker had just lost access to in 85 of 10,000 answers.
 - **A change feed** that updates the index within 60 seconds cut that to 1.
@@ -37,10 +37,10 @@ A company assistant answers questions from 20,000 internal documents. Each docum
 
 - **Trusting every citation** shows 246.5 unsupported sentences per 1,000 as cited.
 - **Checking that the cited source was in the context** catches only citations to documents the model never saw: 197.4.
-- **Requiring the quote to appear exactly** misses 60.0, the sentences whose numbers differ from their quote, and flags 143.8 supported sentences because the model changed case or spacing.
+- **Requiring the quote to appear exactly** misses 60.0, the sentences whose numbers differ from their quote, and flags 143.8 supported sentences because the model changed case or spacing or paraphrased the quote.
 - **Normalising the quote** (case, whitespace, curly quotes) **and requiring the sentence's numbers to appear in it** misses 0.0 and flags 39.5, the paraphrased quotes.
 
-Model APIs with built-in citations return the quoted text and its location in the document, and guarantee the location is valid. That removes invented quotes and wrong sources, but not the number check: a real quote can still sit beside a sentence that misstates it.
+Anthropic's citations API returns the quoted text and its location in the document, and guarantees the location is valid. That removes invented quotes and quotes credited to the wrong document, but not the number check: a real quote can still sit beside a sentence that misstates it.
 
 ## The code
 
@@ -94,7 +94,7 @@ Permission-aware retrieval only enforces the permissions that exist. Documents s
 
 ## How it's done in production
 
-- [Microsoft: get ready for Copilot with SharePoint Advanced Management](https://learn.microsoft.com/en-us/sharepoint/sharepoint-copilot-best-practices): oversharing, access reviews and data access governance reports
+- [Microsoft: get ready for Copilot with SharePoint Advanced Management](https://learn.microsoft.com/en-us/sharepoint/get-ready-copilot-sharepoint-advanced-management): oversharing, site attestation and data access governance reports
 - [Microsoft: restricted content discovery](https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery): hiding a site from Copilot and company-wide search without changing who can open it
 - [OpenFGA: search with permissions](https://openfga.dev/docs/interacting/search-with-permissions): search then check, a local index fed by a change feed, or listing allowed objects first
 - [Elastic: document and field level security](https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level): restricting which documents a role's searches return
@@ -107,7 +107,7 @@ Permission-aware retrieval only enforces the permissions that exist. Documents s
 
 1. Why is filtering the top 10 by permission not enough? *Hint:* It is safe but kept 20.0% of the relevant documents the asker may open, and 67.3% of answers had fewer than 3. *Follow-up:* When is post-filtering the right choice?
 2. Where would you put permissions in a retrieval pipeline? *Hint:* Inside the index as a filter when users can open a small share of the corpus; it kept 100.0% with no checks per question. *Follow-up:* What has to be true of the index's copy of permissions?
-3. What is the new-enemy problem in retrieval? *Hint:* An index synced every 6 hours cited a document the asker had just lost access to in 85 of 10,000 answers. *Follow-up:* How does a change feed help, and what does it not fix?
+3. What does a stale copy of permissions in the index leak? *Hint:* An index synced every 6 hours cited a document the asker had just lost access to in 85 of 10,000 answers. *Follow-up:* How does a change feed help, and what does it not fix?
 4. Why check cited documents live if the index already filters? *Hint:* One batch check per answer cut leaks to 0 for 15 ms. *Follow-up:* What do you show if a check removes a cited document?
 5. How would you verify a citation? *Hint:* The normalised quote must be in the source and contain the sentence's numbers: 0.0 missed against 246.5 trusting the model. *Follow-up:* What does an exact match get wrong?
 6. Do built-in API citations remove the need for checks? *Hint:* They guarantee a valid location, not that the sentence says what the quote says. *Follow-up:* Which check still matters?
@@ -138,5 +138,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 - [Chapter 96](../../part-21/96-authorization-in-the-ui/) (authorization in the UI): relationship-based permissions, batch checks and consistency tokens
 - [Chapter 92](../../part-20/92-agent-ui-security-and-evals/) (agent UI security and evals): what a model can leak through what the interface renders
-- [Chapter 13](../../part-03/13-typeahead/) (typeahead): ranking, latency budgets and racing requests in search
+- [Chapter 13](../../part-03/13-typeahead/) (typeahead): debounce, abort and a cache so racing search requests never paint stale results
 - [OpenFGA: ListObjects](https://openfga.dev/docs/getting-started/perform-list-objects): listing what a user may open before searching

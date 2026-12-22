@@ -11,7 +11,7 @@
 A B2B product calls model providers from a dozen features: chat, search answers, summaries, agents. At first each feature called the provider directly with a shared key. Then three things happened in one month:
 
 - **One tenant's agent flooded the provider.** From minute 3 to minute 6 it sent three 80,000-token requests a second, the shared rate limit ran dry, and 286 of 4679 requests from the other 39 tenants were refused.
-- **The provider had a bad day.** Three incidents of 10-40 minutes failed 80% of calls, and the product passed 529 errors straight to users.
+- **The provider had a bad day.** Three incidents of 10-40 minutes failed 80% of calls, and the product passed all 529 failed requests straight to users.
 - **A new proxy in front of the API buffered responses.** Streaming answers showed their first word after 5.47 s instead of under a second, and people left before reading anything.
 
 The fix was one service between the product and its providers: a model gateway. It is chapter 47's backend for frontend, specialised for model calls, and it is where chapter 94's cost and observability numbers come from.
@@ -20,14 +20,14 @@ The fix was one service between the product and its providers: a model gateway. 
 
 ![Diagram](diagram.svg)
 
-**Limit each tenant by tokens, not requests.** Providers limit by tokens: Anthropic uses a token bucket for requests, input tokens and output tokens per minute, refilled continuously, and OpenAI counts the larger of `max_tokens` and an estimate from the request's length. `limit` replays 10 minutes of traffic four ways:
+**Limit each tenant by tokens, not requests.** Providers limit by tokens: Anthropic uses a token bucket for requests, input tokens and output tokens per minute, refilled continuously, and OpenAI warns that an output limit set too high can cause rate-limit errors. `limit` replays 10 minutes of traffic four ways:
 
 - **No limit in the gateway** lets the busy tenant drain the provider: 286 requests from other tenants refused, and 705 429s from the provider.
 - **One shared bucket** at the provider's limit moves those refusals into the gateway (0 429s) but refuses the same 286: it is not fair, only earlier.
 - **60 requests a minute per tenant** still refuses 286, because one request can carry 80,000 tokens.
 - **A token bucket per tenant**, each refilled at twice its fair share, refuses 0 of the other tenants' requests and 532 of the busy tenant's 621.
 
-The gateway charges an estimate when a request starts (input tokens plus `max_tokens`) and settles on the actual usage when it ends, returning what was not used. Its 429s carry `retry-after`, like the provider's.
+The gateway charges an estimate when a request starts (input tokens plus `max_tokens`) and settles on the actual usage when it ends, returning what was not used. Its 429s carry `retry-after`, like the provider's rate-limit 429s.
 
 **Fall back on failure, and stop calling a provider that keeps failing.** `fallback` sends 10,000 requests through a day with three incidents:
 
@@ -36,9 +36,9 @@ The gateway charges an estimate when a request starts (input tokens plus `max_to
 - **Falling back to a second provider after one failure** fails 4, and 549 answers come from the second provider.
 - **Adding a circuit breaker**, which skips the primary for 60 s after 5 failures in 60 s, fails 2 and cuts wasted calls from 549 to 334.
 
-A 429 and a 529 mean different things: a 429 is your limit, so wait for `retry-after` or move the request to other capacity; a 529 is the provider overloaded for everyone, so go elsewhere. The second provider's model gives different answers, so fallbacks are configured per feature, with evaluations (chapter 113) for each pair. LiteLLM, OpenRouter, Cloudflare AI Gateway and Envoy AI Gateway all do ordered fallbacks; LiteLLM also cools down a deployment after repeated failures.
+A 429 and Anthropic's 529 mean different things: a 429 is your limit, so wait for `retry-after` or move the request to other capacity; a 529 (a 503 at OpenAI) is the provider overloaded for everyone, so go elsewhere. The second provider's model gives different answers, so fallbacks are configured per feature, with evaluations (chapter 113) for each pair. LiteLLM, OpenRouter, Cloudflare AI Gateway and Agent Router (formerly Envoy AI Gateway) all do ordered fallbacks; LiteLLM also cools down a deployment after repeated failures.
 
-**Stream through every hop without buffering.** `stream` sends 1,000 answers to people who leave if nothing appears for 5 s:
+**Stream through every hop without buffering.** `stream` sends 1,000 answers to people who may leave if nothing appears for 5 s:
 
 - **Waiting for the whole answer** shows the first token after 15.06 s, and 309 per 1,000 people leave first.
 - **A proxy that buffers 8 KB at a time** shows it after 5.47 s; 298 leave.
@@ -103,11 +103,11 @@ A gateway is one more hop and one more service on the critical path of every AI 
 ## How it's done in production
 
 - [Anthropic: rate limits](https://platform.claude.com/docs/en/api/rate-limits) and [errors](https://platform.claude.com/docs/en/api/errors): token buckets, rate-limit headers, and 429 versus 529
-- [OpenAI: rate limits](https://platform.openai.com/docs/guides/rate-limits): request and token limits, and how tokens are estimated
+- [OpenAI: rate limits](https://platform.openai.com/docs/guides/rate-limits): request and token limits, and why too high an output limit can trigger them
 - [LiteLLM: reliability](https://docs.litellm.ai/docs/proxy/reliability) and [proxy](https://docs.litellm.ai/docs/simple_proxy): fallbacks, retries and cooldowns in an open-source gateway
 - [OpenRouter: provider routing](https://openrouter.ai/docs/features/provider-routing): ordering, fallbacks and sorting by price, throughput or latency
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), its [fallbacks](https://developers.cloudflare.com/ai-gateway/configuration/fallbacks/) and [caching](https://developers.cloudflare.com/ai-gateway/features/caching/): a managed gateway
-- [Envoy AI Gateway](https://aigateway.envoyproxy.io/docs/): a gateway built on Envoy
+- [Agent Router](https://theagentrouter.ai/docs/), formerly Envoy AI Gateway, and its [provider fallback](https://theagentrouter.ai/docs/capabilities/traffic/provider-fallback): a gateway built on Envoy
 - [nginx: proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111): `proxy_buffering`, `X-Accel-Buffering` and `no-transform`
 
 ## Interview angle

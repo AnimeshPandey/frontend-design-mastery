@@ -25,4 +25,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 19: Architecture leadership](part-19.md) | 127 | 42 | 3 | 7 | 2 | 73 |
 | [Part 20: Agentic AI interfaces](part-20.md) | 437 | 188 | 14 | 55 | 4 | 176 |
 | [Part 21: Enterprise application architecture](part-21.md) | 464 | 169 | 23 | 50 | 3 | 219 |
-| **All parts so far** | **4834** | **2280** | **188** | **591** | **40** | **1735** |
+| [Part 22: AI product engineering](part-22.md) | 481 | 210 | 23 | 50 | 1 | 197 |
+| **All parts so far** | **5315** | **2490** | **211** | **641** | **41** | **1932** |

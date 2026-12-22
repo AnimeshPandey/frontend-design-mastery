@@ -20,12 +20,12 @@ An agent acts for one user on one task, and its tokens should say exactly that. 
 
 ![Diagram](diagram.svg)
 
-**Exchange for a token that fits the task.** `token` runs 10,000 tasks that each need 1-2 of 6 scopes. OAuth 2.0 Token Exchange (RFC 8693) lets the assistant trade the user's token for a new one at the authorization server, with `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`, the user's token as `subject_token`, and its own credentials as the actor. The new token carries:
+**Exchange for a token that fits the task.** `token` runs 10,000 tasks that each need 1-2 of 6 scopes. OAuth 2.0 Token Exchange (RFC 8693) lets the assistant trade the user's token for a new one at the authorization server, with `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`, the user's token as `subject_token`, and a token of its own as `actor_token`. The new token carries:
 
 - **only the scopes the task needs**, at **only the API it calls** (the `resource` parameter of RFC 8707, which becomes the token's audience), for **5 minutes**;
 - **an `act` claim naming the agent**, so the API and the audit log see both the user and the agent.
 
-With it, 81 of 788 injected actions ran: those that asked for a scope the task already had. A token that leaks into a log works for 6 API-minutes instead of 1,920. Binding the token to a key the agent holds (DPoP, RFC 9449) makes a leaked copy worth 0: whoever holds the token also has to sign each request with the agent's key.
+With it, 81 of 788 injected actions ran: those that asked for a scope the task already had, on the user's own data. A token that leaks into a log works for 6 API-minutes instead of 1,920. Binding the token to a key the agent holds (DPoP, RFC 9449) makes a leaked copy worth 0: whoever holds the token also has to sign each request with the agent's key.
 
 **Ask before consequential actions, and say what will happen.** Narrow tokens still let the agent do the wrong thing within the task. `ask` puts 1,000 tasks of 2-15 actions in front of a person who notices a bad action less often the more prompts a task shows:
 
@@ -39,13 +39,13 @@ The standards for this are Rich Authorization Requests (RFC 9396), which describ
 **Exchange at every hop, and never widen.** `chain` passes authority down 1,000 chains of 2-5 agents and services:
 
 - **Passing the user's token along** leaves 2,534 tokens that work at another service. The MCP specification forbids this token passthrough: a server must accept only tokens issued for it and must not forward them.
-- **Exchanging at every hop** costs 53.0 ms a chain. If the server issues whatever is asked, 89 chains end with more scope than the hop before.
+- **Exchanging at every hop** costs 53.0 ms a chain. If the server issues whatever is asked, in 89 chains a hop gets more scope than the hop before.
 - **A server that only narrows scope and lifetime** stops those, but 68 chains still bring in an agent the user never allowed.
-- **Checking `may_act`**, the claim listing who may act next, stops all of them.
+- **Checking `may_act`**, the claim naming who may act next, stops all of them.
 
 Each new token nests the previous `act` inside its own, so the last token records the whole chain. Access control uses only the token's own claims and the current actor; the nested actors are history for the audit log.
 
-**Let agents discover where to get tokens.** An API that returns `401` with a `WWW-Authenticate` header carrying `resource_metadata` points to its Protected Resource Metadata (RFC 9728) at `/.well-known/oauth-protected-resource`, which names its authorization servers and scopes. MCP servers must publish it, and MCP clients must send `resource` on every authorization and token request. Across companies, the OAuth identity chaining draft combines token exchange with a JWT bearer grant at the other side's server; it is in the RFC Editor queue, so treat it as the direction rather than a standard yet.
+**Let agents discover where to get tokens.** An API that returns `401` with a `WWW-Authenticate` header carrying `resource_metadata` points to its Protected Resource Metadata (RFC 9728) at `/.well-known/oauth-protected-resource`, which names its authorization servers and scopes. MCP servers must publish it, and MCP clients must send `resource` on every authorization and token request. Across companies, OAuth identity chaining (RFC 10092, published December 2026) combines token exchange with a JWT bearer grant at the other side's server.
 
 ## The code
 
@@ -94,7 +94,7 @@ RESULT: with the user's own token 380 of 788 injected actions ran and the log na
 
 Exchanging tokens adds a call to the authorization server for every task and every hop, 53.0 ms a chain here; caching an exchanged token for the rest of a task keeps that down without widening it. Short lifetimes need agents that can get a new token mid-task, and sender-constrained tokens need agents that keep a private key safe. Per-action approval protects irreversible actions but makes the agent wait for a person, so long-running agents need to park the task and resume (chapter 110). The line between a write and a consequential action is a product decision, and someone has to own it. Checking `may_act` means someone has to decide, per user or per tenant, which agents may act for whom.
 
-**Model limits:** a prompt injection asks for one random scope, for another user's data half the time; scopes map one-to-one to APIs; a leaked token is used for its whole lifetime at every API it reaches; the chance a person notices a bad action is fixed per prompt style and falls with the number of prompts in one task, not across days; chains fail independently at each hop; exchange latency is a fixed 15 ms.
+**Model limits:** a prompt injection asks for one random scope, for another user's data half the time; each scope belongs to one API; a leaked token is used for its whole lifetime at every API it reaches; the chance a person notices a bad action is fixed per prompt style and falls with the number of prompts in one task, not across days; chains fail independently at each hop; exchange latency is a fixed 15 ms.
 
 ## How it's done in production
 
@@ -102,9 +102,9 @@ Exchanging tokens adds a call to the authorization server for every task and eve
 - [RFC 8707: Resource Indicators](https://www.rfc-editor.org/rfc/rfc8707) and [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449): audience-bound and sender-constrained tokens
 - [RFC 9396: Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396) and [OpenID CIBA](https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html): asking the user to approve one described action on another device
 - [RFC 9728: Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728): how an agent finds the authorization server for an API
-- [MCP: authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices): resource indicators, audience checks and the ban on token passthrough
-- [RFC 9700: OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700): restricted audiences and sender-constrained tokens
-- [OAuth identity chaining](https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/): delegation across trust domains, still a draft
+- [MCP: authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices): resource indicators, audience checks and the ban on token passthrough
+- [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700): restricted audiences and sender-constrained tokens
+- [RFC 10092: OAuth Identity and Authorization Chaining Across Domains](https://www.rfc-editor.org/rfc/rfc10092): delegation across trust domains
 - [OWASP: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): the risk this chapter limits
 
 ## Interview angle
@@ -130,7 +130,7 @@ Exchanging tokens adds a call to the authorization server for every task and eve
 
 ## Challenges
 
-1. **`exchange`**: exchange a subject token for a narrower one, as an authorization server would. Refuse, in this order: `invalid_grant` if the subject token has expired or the actor is not in its audience; `unauthorized_client` if the actor is not in its `may_act` (none means nobody may act); `invalid_target` for a resource the policy does not know; `invalid_request` if the new chain of actors would be deeper than `maxDepth`; `invalid_scope` if a requested scope is not in the subject token or not accepted by the resource, or no scope is left. Without requested scopes, take the subject's scopes the resource accepts, in the subject's order. The new token keeps the subject, has the resource as its only audience, expires at the earliest of the subject's expiry and now plus the requested lifetime capped at `maxLifetime`, nests the previous `act` inside a new one for the actor, and carries `may_act` only when the request names who may act next. Return it with `issued_token_type`.
+1. **`exchange`**: exchange a subject token for a narrower one, as an authorization server would. RFC 8693 asks for `invalid_request` when the subject or actor token is unacceptable; this challenge uses other OAuth codes to tell the cases apart. Refuse, in this order: `invalid_grant` if the subject token has expired or the actor is not in its audience; `unauthorized_client` if the actor is not in its `may_act` (none means nobody may act); `invalid_target` for a resource the policy does not know; `invalid_request` if the new chain of actors would be deeper than `maxDepth`; `invalid_scope` if a requested scope is not in the subject token or not accepted by the resource, or no scope is left. Without requested scopes, take the subject's scopes the resource accepts, in the subject's order. The new token keeps the subject, has the resource as its only audience, expires at the earliest of the subject's expiry and now plus the requested lifetime capped at `maxLifetime`, nests the previous `act` inside a new one for the actor, and carries `may_act` only when the request names who may act next. Return it with `issued_token_type`.
 2. **`chainValid`**: check a chain of tokens from the user's token to the last exchanged one. The first token must have no `act`. For each later token, fail at that hop, in this order, with `subject changed`, `act chain broken` (its `act` does not nest the previous token's `act` exactly), `not the audience` (its actor is not in the previous token's audience), `actor not allowed` (not in the previous token's `may_act`), `scope widened` or `lifetime extended`; then `expired` at the last hop if it has expired. On success return the actors from the first delegate to the current one; throw a `RangeError` for an empty chain.
 
 ```bash
