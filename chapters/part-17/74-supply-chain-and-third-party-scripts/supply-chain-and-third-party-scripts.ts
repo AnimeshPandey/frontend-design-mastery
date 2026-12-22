@@ -33,7 +33,11 @@ export function closure(deps: number[][], roots: number[]): Set<number> {
 }
 
 export function makeApps(rng: Rng, deps: number[][], apps: number, direct: number) {
-  return Array.from({ length: apps }, () => closure(deps, Array.from({ length: direct }, () => rng.int(0, deps.length - 1))));
+  return Array.from({ length: apps }, () => {
+    const roots = new Set<number>();
+    while (roots.size < direct) roots.add(rng.int(0, deps.length - 1));
+    return closure(deps, [...roots]);
+  });
 }
 
 export type InstallPolicy = "version ranges, no lockfile" | "lockfile, update bot merges daily" | "lockfile, 3-day minimum release age";

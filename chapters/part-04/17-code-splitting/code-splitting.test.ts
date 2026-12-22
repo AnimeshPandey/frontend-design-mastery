@@ -56,6 +56,7 @@ describe("property: bytes are downloaded once and preloads remove waiting", () =
       expect(first.downloadedBytes + first.fromCacheBytes).toBe(routeBytes);
       expect(g.navigate("a", { nowMs: 10, networkBytesPerMs: 2 })).toEqual({ waitMs: 0, downloadedBytes: 0, fromCacheBytes: routeBytes });
       expect(g.navigate("b", { nowMs: 1_000, networkBytesPerMs: 2 }).waitMs).toBe(0);
+      expect(g.initialBytes()).toBe(eager.reduce((s, id) => s + modules[id]!.bytes, 0));
     }
   });
 });

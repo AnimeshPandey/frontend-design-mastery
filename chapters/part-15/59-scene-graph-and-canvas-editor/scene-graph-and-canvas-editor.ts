@@ -221,3 +221,37 @@ export function snap(moving: Box, others: Box[], threshold: number) {
   const y = pick(ys(moving), others.map(ys));
   return { dx: x?.d ?? 0, dy: y?.d ?? 0, xGuide: x?.at ?? null, yGuide: y?.at ?? null };
 }
+
+
+export const DRAG_REDRAWS = [
+  { how: "full canvas", kind: "full" },
+  { how: "one dirty rectangle around the selection", kind: "one" },
+  { how: "a dirty rectangle per moved shape", kind: "each" },
+  { how: "selection lifted onto an overlay canvas", kind: "overlay" },
+] as const;
+export type DragRedraw = (typeof DRAG_REDRAWS)[number];
+
+/** Drags the selection by (dx, dy) in world space each frame; returns shapes repainted per frame. */
+export function dragSelection(scene: Scene, grid: Grid, selection: number[], frames: number, dx: number, dy: number) {
+  const boxes = () => selection.map((id) => scene.bounds(id));
+  const under = (dirty: Box[]) => new Set(dirty.flatMap((b) => grid.inBox(b))).size;
+  // The overlay repaints the base under the selection once at pick-up and once at drop.
+  const total: Record<DragRedraw["kind"], number> = { full: 0, one: 0, each: 0, overlay: under(boxes()) };
+  for (let f = 0; f < frames; f++) {
+    const dirty = selection.map((id) => {
+      const before = scene.bounds(id);
+      const w = scene.world(id);
+      scene.setLocal(id, compose(scene.local(id), invert(w), translate(dx, dy), w));
+      grid.remove(id);
+      grid.insert(id, scene.bounds(id));
+      return union(before, scene.bounds(id));
+    });
+    total.full += scene.shapes.length;
+    total.one += grid.inBox(dirty.reduce(union)).length;
+    total.each += under(dirty);
+    total.overlay += selection.length;
+  }
+  total.overlay += under(boxes());
+  const perFrame = (k: DragRedraw["kind"]) => Math.round((total[k] / frames) * 10) / 10;
+  return { full: perFrame("full"), one: perFrame("one"), each: perFrame("each"), overlay: perFrame("overlay") };
+}

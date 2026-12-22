@@ -10,9 +10,9 @@
 
 People who live in a product keep it open in many tabs: an inbox, three issues, a dashboard, a document. Each tab is a full copy of the app, and by default each acts as if it were alone. In the model, one person keeps 8 tabs open:
 
-- **Eight live streams.** Each tab opens its own server-sent event stream. Without HTTP/2, a browser allows only six connections per origin, a limit MDN's EventSource page warns about. So 2 tabs never receive updates, and the other tabs' fetches get none of the 6 connections.
+- **Eight live streams.** Each tab opens its own server-sent event stream. Without HTTP/2, a browser allows only six connections per origin, a limit MDN's EventSource page warns about. So 2 tabs never receive updates, and every tab's fetches get none of the 6 connections.
 - **Eight sounds.** Each tab plays the notification sound, 8 per message.
-- **Sign-outs.** Each tab refreshes the access token when it expires, every 15 minutes. With refresh-token rotation each refresh token works once. When two tabs refresh within 150 ms of each other, the second presents a spent token, the server treats that as theft and revokes the session. That signed the person out 1291 times in 30 days, out of 2,880 refreshes.
+- **Sign-outs.** Each tab refreshes the access token when it expires, every 15 minutes. With refresh-token rotation each refresh token works once. When two tabs refresh within 150 ms of each other, the second presents a spent token, the server treats that as theft and revokes the session. That signed the person out 1291 times in 30 days, out of 2,880 token expiries.
 
 ## How it works
 
@@ -21,18 +21,18 @@ People who live in a product keep it open in many tabs: an inbox, three issues, 
 **Let one tab, or one worker, talk to the server.** `connections`, `sounds` and `signOuts` compare four strategies:
 
 - **No coordination:** 8 streams, 8 sounds per message, 1291 sign-outs.
-- **BroadcastChannel between tabs:** tabs tell each other what they did ("I played m1", "I am refreshing"). Messages take 1-30 ms to reach a busy tab, so tabs that act within that window still collide: 3.34 sounds per message and 182 sign-outs. Every tab still holds its own stream.
+- **BroadcastChannel between tabs:** tabs tell each other what they did ("I played m1", "I am refreshing"). In the model, messages take 1-30 ms to reach a busy tab, so tabs that act within that window still collide: 3.34 sounds per message and 182 sign-outs. Every tab still holds its own stream.
 - **Web Locks leader election:** every tab calls `navigator.locks.request("leader", ...)` and keeps the callback's promise pending. The browser grants the lock to one tab and queues the rest. The leader alone opens the stream and relays events over a BroadcastChannel. Token refreshes run under a second lock, so a tab that wants to refresh waits, then reads the new token. The result is one stream, 5 connections left for fetches, one sound per message and no sign-outs.
-- **A SharedWorker:** one worker shared by every tab of the origin holds the stream and the token. Same numbers, no election, but check support on the mobile browsers you target.
+- **A SharedWorker:** one worker shared by every tab of the origin holds the stream and the token. Same numbers, no election, but Chrome for Android only turned SharedWorker on in version 148 (May 2026), so older Chrome-based Android browsers lack it.
 
 **Plan for the leader going away.** `gap` replays 500 departures of the leader tab over a month:
 
 - **Closing.** When a tab closes, the browser releases its lock at once. The next tab in the queue takes over and reconnects in 0.3 s.
-- **Freezing.** Browsers freeze or discard background tabs to save power and memory (Chrome's Page Lifecycle API), and a frozen tab keeps its lock while running no code. Waiting for the lock left the other tabs without updates for 27.9 minutes on average, and 60 minutes at worst.
+- **Freezing.** Browsers freeze or discard background tabs to save power and memory (Chrome's Page Lifecycle API). Chrome's own freezing policy skips a tab that holds a Web Lock, but a tab that is frozen anyway keeps its lock while running no code. Waiting for the lock left the other tabs without updates for 27.9 minutes on average, and 60 minutes at worst.
 - **Stealing.** Followers can watch a heartbeat, a message every 2 s on the BroadcastChannel, and after 3 missed beats request the lock with `steal: true`. That failed over in 6.3 s. The old leader's code is not interrupted. The specification rejects its lock's released promise with an `AbortError`, and when it thaws it must take that as the signal to close its stream and step down.
 - **A SharedWorker** does not depend on any one tab, so a tab closing or freezing never interrupts it.
 
-**More tabs, more trouble.** Section 3 grows the uncoordinated app one tab at a time. Sign-outs rise from 0 with one tab to 400 with two and 1291 with eight, and from the seventh tab on, streams stall. HTTP/2 lifts the six-connection limit for server-sent events, but not the duplicated work.
+**More tabs, more trouble.** Section 3 grows the uncoordinated app from 1 tab to 12. Sign-outs rise from 0 with one tab to 400 with two and 1291 with eight, and from the seventh tab on, streams stall. HTTP/2 lifts the six-connection limit for server-sent events, but not the duplicated work.
 
 ## The code
 
@@ -80,7 +80,7 @@ RESULT: 8 uncoordinated tabs open 8 streams, so on HTTP/1.1 2 tabs get none and 
 <!-- demo-output:end -->
 ## Trade-offs
 
-A leader tab is plain code that works wherever Web Locks do, but it adds a hop: events reach other tabs through a BroadcastChannel, and the browser can slow or freeze the leader's tab. A SharedWorker is the cleaner owner for a connection and a token. It is also a separate script to build, debug and version, and an old worker can outlive a deploy while new tabs expect a new protocol (chapter 49). Heartbeats trade failover time against false alarms: a short timeout steals from a leader that is only busy. The Notification API's `tag` collapses duplicates at the operating-system level, but sounds, badges and in-app toasts still need one place that decides.
+A leader tab is plain code that works wherever Web Locks do, but it adds a hop: events reach other tabs through a BroadcastChannel, and the browser can slow or freeze the leader's tab. A SharedWorker is the cleaner owner for a connection and a token. It is also a separate script to build, debug and version, and an old worker can outlive a deploy while new tabs expect a new protocol (chapter 49). Heartbeats trade failover time against false alarms: a short timeout steals from a leader that is only busy or throttled, and once a tab has been hidden for 5 minutes Chrome may run its repeating timers only once a minute. The Notification API's `tag` collapses duplicates at the operating-system level, but sounds, badges and in-app toasts still need one place that decides.
 
 **Model limits:** messages that reach every tab within 50 ms, BroadcastChannel delivery of 1-30 ms, token timers that fire within 2 s of each other, a refresh token that is never accepted twice (no grace period), a fixed 0.3 s reconnect, freezes of 1-60 minutes, and no HTTP/2.
 
@@ -131,4 +131,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 28](../../part-06/28-realtime-transport/) (realtime transport): the stream the leader holds
 - [Chapter 73](../../part-17/73-oauth-oidc-pkce-for-spas/) (OAuth, OIDC and PKCE for SPAs): access tokens, refresh tokens and rotation
 - [Chapter 80](../../part-18/80-prefetch-prerender-and-bfcache/) (prefetch, prerender and bfcache): page lifecycle, including pages frozen in the back/forward cache
-- [Chapter 99](../99-sync-engines-and-client-databases/) (sync engines and client databases): one sync connection and one local database for every tab
+- [Chapter 99](../99-sync-engines-and-client-databases/) (sync engines and client databases): a sync connection and a local database, which one tab or worker can run for every tab

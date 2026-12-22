@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { applyIndexOp, createRga, interleave, runSeed } from "./crdt-and-ot-basics.js";
+import { DELIVERY, applyIndexOp, createRga, deliver, interleave, runSeed } from "./crdt-and-ot-basics.js";
 
 describe("sequence CRDT", () => {
   it("inserts and deletes locally like a string", () => {
@@ -44,5 +44,26 @@ describe("baselines", () => {
       expect(r.lww.converged).toBe(true);
       expect(r.lww.intentKept).toBe(false);
     }
+  });
+});
+
+describe("deliver", () => {
+  it("skips, holds or relays an edit that overtakes the one it was typed after", () => {
+    const keys = [
+      { at: 0, r: 0, u: 0.99, del: false },
+      { at: 50, r: 0, u: 0.99, del: false },
+      { at: 100, r: 1, u: 0.99, del: false },
+    ];
+    const lat = [
+      [0, 10, 300, 5],
+      [0, 10, 100, 5],
+      [10, 0, 10, 5],
+    ];
+    expect(DELIVERY.map((d) => deliver(keys, lat, d))).toEqual([
+      { agree: false, lost: 2, held: 0, ms: 82.5 },
+      { agree: false, lost: 1, held: 1, ms: 116 },
+      { agree: true, lost: 0, held: 2, ms: 130 },
+      { agree: true, lost: 0, held: 0, ms: 135 },
+    ]);
   });
 });

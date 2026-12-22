@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { type Node, agentReply, executable, renderCatalog, renderInnerHtml, renderSpread, validate } from "./generative-ui.js";
+import { type Node, RETRIES, agentReply, executable, renderCatalog, renderInnerHtml, renderSpread, retryRun, validate } from "./generative-ui.js";
 
 describe("generative UI", () => {
   it("validates components and props against the catalog", () => {
@@ -37,5 +37,23 @@ describe("generative UI", () => {
         if (faults.includes("javascript: link") || faults.includes("markup in text")) expect(executable(renderInnerHtml(tree))).toBe(true);
       }
     }
+  });
+});
+
+describe("retryRun", () => {
+  it("trades model calls and waiting against fallbacks, and never fixes an injected link", () => {
+    const errors = [[], ["wrong prop type"], ["javascript: link"], ["unknown component", "missing alt text"]];
+    const alternating = () => {
+      let i = 0;
+      return { next: () => (i++ % 2 ? 0.1 : 0.9), int: () => 0 };
+    };
+    expect(RETRIES.map((r) => retryRun(errors, r, alternating()))).toEqual([
+      { calls: 4, lost: 3, fallback: 0, waited: 0, worstS: 2, redrawn: 0 },
+      { calls: 4, lost: 0, fallback: 4, waited: 0, worstS: 2, redrawn: 0 },
+      { calls: 7, lost: 3, fallback: 0, waited: 3, worstS: 4, redrawn: 0 },
+      { calls: 7, lost: 0, fallback: 3, waited: 3, worstS: 4, redrawn: 0 },
+      { calls: 12, lost: 0, fallback: 1, waited: 3, worstS: 8, redrawn: 0 },
+      { calls: 12, lost: 0, fallback: 1, waited: 0, worstS: 2, redrawn: 2 },
+    ]);
   });
 });

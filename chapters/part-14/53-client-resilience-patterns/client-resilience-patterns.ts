@@ -137,3 +137,87 @@ export function hedge<T>(o: { clock: Clock; hedgeAfterMs: number; attempt: (sign
     start();
   });
 }
+
+
+export const TICK_MS = 100;
+export const BACKOFF_BASE_MS = 1_000;
+
+export type Overload = { durationMs: number; perSecond: number; capacity: number; slowCapacity: number; slowdown: [number, number]; timeoutMs: number };
+export const SLOWDOWN: Overload = { durationMs: 120_000, perSecond: 50, capacity: 70, slowCapacity: 20, slowdown: [30_000, 40_000], timeoutMs: 1_000 };
+
+export const OVERLOAD_POLICIES = [
+  { how: "no retries", maxRetries: 0, backoff: false, budgetRatio: null, breaker: null },
+  { how: "3 retries each", maxRetries: 3, backoff: false, budgetRatio: null, breaker: null },
+  { how: "3 retries, exponential backoff with jitter", maxRetries: 3, backoff: true, budgetRatio: null, breaker: null },
+  { how: "3 retries, 10% retry budget", maxRetries: 3, backoff: false, budgetRatio: 0.1, breaker: null },
+  { how: "budget + circuit breaker", maxRetries: 3, backoff: false, budgetRatio: 0.1, breaker: { failures: 20, windowMs: 2_000, openMs: 5_000 } },
+] as const;
+export type OverloadPolicy = (typeof OVERLOAD_POLICIES)[number];
+
+type Call = { req: number; attempt: number; sentAt: number };
+
+// The server still serves calls whose client already gave up.
+export function overload(rng: Rng, p: OverloadPolicy, s: Overload) {
+  const queue: Call[] = [];
+  const due = new Map<number, Omit<Call, "sentAt">[]>();
+  const issuedAt: number[] = [];
+  const ok: boolean[] = [];
+  let head = 0;
+  let dead = 0;
+  let tokens = 10;
+  let openUntil = -1;
+  let fails: number[] = [];
+  let wasted = 0;
+  let sentAfter = 0;
+  for (let k = 0; k * TICK_MS < s.durationMs; k++) {
+    const t = k * TICK_MS;
+    const send = due.get(k) ?? [];
+    for (let i = 0; i < (s.perSecond * TICK_MS) / 1_000; i++) {
+      if (p.budgetRatio !== null) tokens = Math.min(10, tokens + p.budgetRatio);
+      send.push({ req: ok.push(false) - 1, attempt: 0 });
+      issuedAt.push(t);
+    }
+    for (const c of send) {
+      if (k < openUntil) continue;
+      if (c.attempt > 0 && p.budgetRatio !== null) {
+        if (tokens < 1) continue;
+        tokens--;
+      }
+      queue.push({ ...c, sentAt: k });
+      if (t >= s.slowdown[1]) sentAfter++;
+    }
+    const slow = t >= s.slowdown[0] && t < s.slowdown[1];
+    for (let n = ((slow ? s.slowCapacity : s.capacity) * TICK_MS) / 1_000; n > 0 && head < queue.length; n--, head++) {
+      if (head < dead) wasted++;
+      else ok[queue[head]!.req] = true;
+    }
+    for (dead = Math.max(dead, head); dead < queue.length && queue[dead]!.sentAt <= k + 1 - s.timeoutMs / TICK_MS; dead++) {
+      const c = queue[dead]!;
+      if (p.breaker) {
+        const b = p.breaker;
+        fails = fails.filter((f) => f > t - b.windowMs);
+        fails.push(t);
+        if (fails.length >= b.failures) {
+          openUntil = k + b.openMs / TICK_MS;
+          fails = [];
+        }
+      }
+      if (c.attempt >= p.maxRetries) continue;
+      const at = k + 1 + (p.backoff ? Math.floor((rng.next() * BACKOFF_BASE_MS * 2 ** c.attempt) / TICK_MS) : 0);
+      due.set(at, [...(due.get(at) ?? []), { req: c.req, attempt: c.attempt + 1 }]);
+    }
+  }
+  const good = Array.from({ length: s.durationMs / 1_000 }, () => 0);
+  for (let r = 0; r < ok.length; r++) if (ok[r]) good[Math.floor(issuedAt[r]! / 1_000)]!++;
+  const back = s.slowdown[1] / 1_000;
+  let lastBad = -1;
+  good.forEach((n, i) => {
+    if (i >= back && n < 0.9 * s.perSecond) lastBad = i;
+  });
+  return {
+    callsPerSecondAfter: sentAfter / (s.durationMs / 1_000 - back),
+    success: ok.filter(Boolean).length / ok.length,
+    wasted: wasted / head,
+    downAfterS: lastBad < 0 ? 0 : lastBad === good.length - 1 ? null : lastBad + 1 - back,
+  };
+}

@@ -45,7 +45,7 @@ async function main() {
   section("[2/3] What changed");
   section("  The early response was aborted/ignored; the UI kept the latest query.");
   section("  abort() dropped local inFlight to 0 without applying stale data.");
-  section("[3/3] 500 search sessions with real typing gaps and a slow tail of responses");
+  section("[3/3] 500 search sessions with random typing gaps and a slow tail of responses");
   const ts = typingSessions(mulberry32(8), 500);
   const runs = SEARCHES.map((x) => ({ how: x.how, ...searchRun(ts, x) }));
   table(

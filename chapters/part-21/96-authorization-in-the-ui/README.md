@@ -8,9 +8,9 @@
 
 ## The problem
 
-A document workspace lets people share folders and files with other people and with groups, like most enterprise products. Its single-page app decides which buttons to show the way many apps start out: the sign-in token says the user is an `admin`, `member` or `guest`, and the bundle maps roles to actions. On a folder of 50 documents, that guessed 80.2 of the 200 View, Edit, Share and Delete buttons wrong, because sharing here is per folder and per document, not per role. Members saw Edit on documents nobody had shared with them, clicked it, and got an error. The obvious fix, asking the server about every button, was correct but took 2789 ms and 200 requests per screen.
+A document workspace lets people share folders and files with other people and with groups, like many enterprise products. Its single-page app decides which buttons to show the way many apps start out: the sign-in token says the user is an `admin`, `member` or `guest`, and the bundle maps roles to actions. On a folder of 50 documents, that guessed 80.2 of the 200 View, Edit, Share and Delete buttons wrong, because sharing here is per folder and per document, not per role. Members saw Edit on documents nobody had shared with them, clicked it, and got an error. The obvious fix, asking the server about every button, was correct but took 2789 ms and 200 requests per screen.
 
-Then come the quieter failures. A manager removes a contractor from a project, then uploads a sensitive plan to the same document a few seconds later. The contractor's tab still shows the document as editable for minutes, and in 37 of 400 such cases the server, reading a replica that had not yet seen the removal, sent them the new content. This is what the Zanzibar paper calls the "new enemy" problem. The UI cannot enforce access, but it decides what people believe they can do, how often it asks, and what it caches.
+Then come the quieter failures. A manager removes a contractor from a project, then uploads a sensitive plan to the same document a few seconds later. The contractor's tab can still show the document as editable for minutes, and in 37 of 400 such cases the server, reading a replica that had not yet seen the removal, sent them the new content. This is what the Zanzibar paper calls the "new enemy" problem. The UI cannot enforce access, but it decides what people believe they can do, how often it asks, and what it caches.
 
 ## How it works
 
@@ -18,17 +18,17 @@ Then come the quieter failures. A manager removes a contractor from a project, t
 
 **Relationships, not roles.** `workspace` builds a workspace whose access is a set of relationship tuples, as in Google's Zanzibar and its open-source descendants such as SpiceDB and OpenFGA: `doc:d1#parent@folder:f3`, `folder:f3#editor@group:eng#member`, `group:eng#member@user:u7`. `check` answers "can this user view, edit or own this object?" by following three kinds of edge: direct tuples and group usersets (`group:eng#member`), implied relations (an owner is an editor, an editor is a viewer), and parent folders, so sharing a folder shares everything inside it. Role-based access control (RBAC) cannot say "this document is shared with Ana" without inventing a role per document. Attribute-based rules (ABAC) handle conditions such as time or labels, but a sharing graph is relationships. Real systems combine them.
 
-**Ask once per screen.** `screen` compares four ways to decide 200 buttons. Shipping roles in the bundle costs nothing and is wrong. One check per button is right, but six requests at a time over an 80 ms round trip makes 2789 ms. One batched check is one request (86 ms), and because it shares results across the batch, the server reads 322 tuples instead of 3433. Returning permissions with the list response, as many APIs do with a `permissions` or `_actions` field, removes even that request (6 ms of server work), but the answer is now as old as the response.
+**Ask once per screen.** `screen` compares four ways to decide 200 buttons. Shipping roles in the bundle costs nothing and is wrong. One check per button is right, but six requests at a time over an 80 ms round trip makes 2789 ms. One batched check is one request (86 ms), and because it shares results across the batch, the server reads 322 tuples instead of 3433. Returning permissions with the list response, as GitHub's API does with a `permissions` object on each repository and Google Drive's with `capabilities` on each file, removes even that request (6 ms of server work), but the answer is now as old as the response.
 
 **Revocation is the hard part.** `revoke` replays 400 revocations of someone with a document open, under five policies:
 
 - **A five-minute client decision cache** left the controls up for 73.2 s on average and 276.3 s at the 95th percentile. A 30-second cache cut that to 9.3 s.
 - **Pushing revocations** to the open tab (the realtime channel from chapter 28) flipped the UI to read-only in 0.3 s.
-- **Typing lost:** editors lost 2.6 s of typing with the cache, because autosave got a 403 and flipped the UI, and 0.3 s with push. Readers have no autosave to tell them.
+- **Typing lost:** editors lost 2.6 s of typing with the five-minute cache, because autosave got a 403 and flipped the UI, and 0.3 s with push. Readers have no autosave to tell them.
 
 The client cache changes only what people see. The data is decided on the server. When the owner adds content and the revoked user's tab refetches, a check on any replica leaked the new content in 37 of 400 cases. A Zanzibar-style consistency token, a zookie or a ZedToken, makes the check at least as fresh as the content: it leaked 0, and its average latency over a typical day stayed at 5.1 ms, because most content is old enough for any replica. Reading the leader every time also leaks 0, but costs 45 ms per check.
 
-**Depth costs reads.** `chain` builds a document shared only at the top of a folder chain, through two nested groups. One check read 13 tuples at depth 1 and 55 at depth 8. A batch of 200 that shares results read 349 tuples at depth 8, instead of 6350 for separate checks. Sharing results is why batch APIs exist: SpiceDB's bulk checks, OpenFGA's batch check and list-objects.
+**Depth costs reads.** `chain` builds a document shared only at the top of a folder chain, through two nested groups. One check read 13 tuples at depth 1 and 55 at depth 8. A batch of 200 that shares results read 349 tuples at depth 8, instead of 6350 for separate checks. Batch APIs save round trips and can share this work: SpiceDB's bulk check groups checks with the same permission and subject, and OpenFGA offers batch check and list-objects.
 
 ## The code
 
@@ -78,17 +78,17 @@ RESULT: bundled roles guess 80.2 of 200 buttons wrong per screen; one check per 
 <!-- demo-output:end -->
 ## Trade-offs
 
-Batching and embedding permissions trade freshness for speed, and a decision cache trades freshness for requests. Push a revocation, never a grant. A stale grant hides a button the user can use, which is annoying. A stale revocation shows content or controls the user has lost, which can be a breach. Consistency tokens keep checks on replicas for old content and send only fresh content to the leader. Their cost is plumbing: every write returns a token, the token is stored with the content, and every read passes it on. Hiding a control removes the temptation to click; disabling it with a reason ("Only owners can share") reduces support tickets. Hidden controls suit actions people never have; disabled controls suit ones they could get by asking.
+Batching and embedding permissions trade freshness for speed, and a decision cache trades freshness for requests. Push a revocation, never a grant. A stale grant hides a button the user can use, which is annoying. A stale revocation shows content or controls the user has lost, which can be a breach. Consistency tokens keep checks on replicas for old content and pay for a fresher, slower read only on fresh content (the leader, in this model). Their cost is plumbing: every content write gets a token, the token is stored with the content, and every read passes it on. Hiding a control removes the temptation to click; disabling it with a reason ("Only owners can share") says why, which can save a support ticket. Hidden controls suit actions people never have; disabled controls suit ones they could get by asking.
 
 **Model limits:** one check per action with no conditions (time, labels, IP), no exclusions or deny rules, fixed round-trip and replica latencies, a replica lag drawn from one seeded distribution, revocations that remove all of a user's access to the document at once, and no caching of group membership on the server (Zanzibar's Leopard index is what makes deep groups cheap there).
 
 ## How it's done in production
 
 - [Zanzibar: Google's consistent, global authorization system](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/): relationship tuples, usersets, zookies and the new enemy problem
-- [AuthZed: new enemies](https://authzed.com/blog/new-enemies) and [SpiceDB API consistency](https://authzed.com/docs/reference/api-consistency): ZedTokens and when to ask for full consistency
-- [OpenFGA concepts](https://openfga.dev/docs/fga), [consistency](https://openfga.dev/docs/interacting/consistency) and [relationship queries](https://openfga.dev/docs/interacting/relationship-queries): check, batch check and list-objects
+- [AuthZed: new enemies](https://authzed.com/blog/new-enemies) and [SpiceDB API consistency](https://authzed.com/docs/spicedb/concepts/consistency): ZedTokens and when to ask for full consistency
+- [OpenFGA concepts](https://openfga.dev/docs/concepts), [consistency](https://openfga.dev/docs/interacting/consistency) and [relationship queries](https://openfga.dev/docs/interacting/relationship-queries): check, batch check and list-objects
 - [Cedar policy language](https://www.cedarpolicy.com/): attribute and role policies as code, analysable before deploy
-- [OWASP authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [broken access control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/): deny by default and enforce on the server
+- [OWASP authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [broken access control](https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/): deny by default and enforce on the server
 
 ## Interview angle
 

@@ -9,8 +9,9 @@ on:
 permissions:
   contents: read
 
+# A PR run that starts after its PR merged sees github.ref as main; keep it out of main's group.
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,13 +25,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run site
-      - if: github.ref == 'refs/heads/main'
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -16,7 +16,7 @@ An order page needs five kinds of data: the order, its customer, its line items,
 
 `ORDER_PAGE` lists each `Resource` with its fields and their sizes in bytes, the fields this screen `needed`, the resource it `dependsOn` for its ids, and how many `instances` the page shows. `depthOf` follows `dependsOn` to find how many sequential hops a resource sits from the start; products are 3. Payload sizes are measured by building the JSON and taking its length, plus a fixed `RESPONSE_OVERHEAD` per response for headers.
 
-`restPlan` makes one request per resource instance (line items come as one list), returns all fields, and needs one round trip per dependency level, because the client cannot ask for a product until the items response names it (chapter 07). `graphqlPlan` sends one request for the needed fields plus the `id` and `__typename` that a normalized client cache asks for; the server walks the same dependencies, but over internal calls of `INTERNAL_MS` each. `bffPlan` returns `ORDER_VIEW`, a flat view model shaped for this one screen. `createLoader(batch)` collects every key requested in the same microtask and calls `batch` once; `resolveOrders(n, batching)` resolves n orders and their customers both ways and counts backend calls.
+`restPlan` makes one request per resource instance (line items come as one list), returns all fields, and needs one round trip per dependency level, because the client cannot ask for a product until the items response names it (chapter 07). `graphqlPlan` sends one request for the needed fields plus the `id` and `__typename` that a normalized client cache asks for; the server walks the same dependencies, but over internal calls of `INTERNAL_MS` each. `bffPlan` returns `ORDER_VIEW`, a flat view model shaped for this one screen. `createLoader(batch)` collects every key requested before the microtask it queues runs and calls `batch` once; `resolveOrders(n, batching)` resolves n orders and their customers both ways and counts backend calls.
 
 ## The code
 
@@ -38,13 +38,13 @@ MODEL: an order page needing 5 resource types (order, customer, lineItems, shipm
 style         requests  round trips  latency ms  bytes
 ------------  --------  -----------  ----------  -----
 REST fan-out  7         3            300         11486
-GraphQL       1         1            130         1395 
-BFF endpoint  1         1            130         835  
+GraphQL       1         1            130         1395
+BFF endpoint  1         1            130         835
 [2/3] Resolving 50 orders and each order's customer on the server
 resolver                     backend calls
 ---------------------------  -------------
-one call per customer (N+1)  51           
-batched loader               2            
+one call per customer (N+1)  51
+batched loader               2
 [3/3] What the numbers mean
   REST pays round trips, GraphQL pays generic payload, a BFF pays an endpoint per screen; all three need batching behind them.
 
@@ -55,14 +55,14 @@ RESULT: REST 7 requests over 3 round trips (11486 B); GraphQL 1 request (1395 B)
 
 ## Trade-offs
 
-REST resources are simple to build, cache at every HTTP layer (chapter 06) and evolve per resource, but a screen that spans many resources pays round trips and over-fetching. GraphQL lets each screen pick its fields in one request and works well with normalized client caches, at the cost of a schema, a query layer that defeats plain HTTP caching for POSTed queries, and server work that must be batched and limited, since a client can ask for an expensive query. A BFF returns exactly what one screen needs and keeps view logic on the server, but every screen or client type gets an endpoint that someone has to own and version, and the frontend team now runs a service. Batching fixes N+1 for all of them, but adds a wait window and makes one slow key delay the whole batch.
+REST resources are simple to build, cache at every HTTP layer (chapter 06) and evolve per resource, but a screen that spans many resources pays round trips and over-fetching. GraphQL lets each screen pick its fields in one request and works well with normalized client caches, at the cost of a schema, a query layer that defeats plain HTTP caching for POSTed queries, and server work that must be batched and limited, since a client can ask for an expensive query. A BFF returns exactly what one screen needs and keeps view logic on the server, but every screen or client type gets an endpoint that someone has to own and version, and the frontend team now runs a service. Batching fixes N+1 for all of them, but a timed batch window adds latency and one slow key delays the whole batch.
 
 **Model limits:** latency is round trips times a fixed RTT plus a fixed internal call cost, with no bandwidth, compression, HTTP/2 multiplexing or server processing time; field sizes are invented and the query text sent by GraphQL is not counted. The ranking is the lesson: round trips come from client-side dependency chains, payload comes from how generic the response is, and N+1 comes from resolving per item on the server.
 
 ## How it's done in production
 
 - GraphQL, [Execution](https://graphql.org/learn/execution/) and [Performance](https://graphql.org/learn/performance/): resolvers, the N+1 problem and batching
-- GraphQL spec, [Handling field errors](https://spec.graphql.org/October2021/#sec-Handling-Field-Errors): partial results, error paths and null propagation
+- GraphQL spec, [Handling execution errors](https://spec.graphql.org/September2026/#sec-Handling-Execution-Errors): partial results, error paths and null propagation
 - [DataLoader](https://github.com/graphql/dataloader): batching and caching keys collected in one tick
 - Sam Newman, [Backends for frontends](https://samnewman.io/patterns/architectural/bff/): the BFF pattern and who should own it
 - Microsoft Azure Architecture Center, [Backends for Frontends pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends): when to use it and the issues to consider
@@ -76,7 +76,7 @@ REST resources are simple to build, cache at every HTTP layer (chapter 06) and e
 4. Why is the GraphQL payload larger than the BFF's in the demo? *Hint:* GraphQL returns a nested generic shape with ids and type names for client caches; the BFF returns flat, pre-formatted fields for one screen. *Follow-up:* When is that extra structure worth it?
 5. How does GraphQL report a failure in one field? *Hint:* It returns partial data with that field set to null and an error entry with its path; if the field is non-null, the null propagates to the nearest nullable parent. *Follow-up:* How should the UI render a page with a null customer?
 6. How do you keep REST caching benefits with GraphQL? *Hint:* Send persisted queries by hash over GET so CDNs and browsers can cache them, and set cache hints per type. *Follow-up:* What breaks when every query is unique?
-7. How do you protect a GraphQL server from expensive queries? *Hint:* Limit depth and complexity, allow only persisted queries in production, and batch resolvers so cost grows with distinct keys, not items. *Follow-up:* How would you price a query before running it?
+7. How do you protect a GraphQL server from expensive queries? *Hint:* Limit depth and complexity, allow only persisted queries from first-party apps in production, and batch and deduplicate loads so cost grows with distinct keys, not items. *Follow-up:* How would you price a query before running it?
 8. When is plain REST still the best choice? *Hint:* When resources map to screens, responses are cacheable and public, or clients are third parties who need a stable, simple contract. *Follow-up:* How do you avoid the waterfall then (chapter 07)?
 
 ## Red flags

@@ -8,13 +8,13 @@
 
 ## The problem
 
-Most of the code a front end ships was written by someone else. Each of the demo's 200 apps declares 25 dependencies and installs 138 packages, and the most depended-on package sits in all 200. When a malicious version of it is published and stays up for 6 hours, 178 apps install it on their next build because they resolve version ranges without a lockfile. On the page, six third-party scripts load from other people's servers: when one of those servers is compromised, as the polyfill.io domain was in 2024, the modified file runs with the page's full authority on every visit. And the same six scripts take 572 ms of blocking time on each page load.
+Most of the code a front end ships was written by someone else. Each of the demo's 200 apps declares 25 dependencies and installs 138 packages on average, and the most depended-on package sits in all 200. When a malicious version of it is published and stays up for 6 hours, 178 apps install it on their next build because they resolve version ranges without a lockfile. On the page, six third-party scripts load from other people's servers: when one of those servers is compromised, as polyfill.io was in 2024 after its domain was sold, the modified file runs with the page's full authority for every visitor it is served to. And the same six scripts take 572 ms of blocking time per page load on average.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-`makeEcosystem` builds 3,000 packages where new packages prefer to depend on already-popular ones, as real registries do; `makeApps` gives 200 apps 25 direct dependencies each and `closure` expands them to everything installed. `exposedApps` publishes a malicious version of the most depended-on package for 6 hours. Apps that resolve ranges on every build install it if any build falls in the window: 178. With a lockfile, only an update bot that refreshes the lockfile inside the window brings it in: 45. With a 3-day minimum release age, nothing newer than three days is installed, and a version removed within hours never is: 0.
+`makeEcosystem` builds 3,000 packages where new packages prefer to depend on already-popular ones, so that, as in npm, a few packages reach large parts of the ecosystem; `makeApps` gives 200 apps 25 direct dependencies each and `closure` expands them to everything installed. `exposedApps` publishes a malicious version of the most depended-on package for 6 hours. Apps that resolve ranges on every build install it if any build falls in the window: 178. With a lockfile, only an update bot that refreshes the lockfile inside the window brings it in: 45. With a 3-day minimum release age, nothing newer than three days is installed, and a version removed within hours never is: 0.
 
 `sri` computes Subresource Integrity hashes in the browser's format. `tamperedRuns` compromises each third-party script's server in turn. Without SRI, all 6 modified files run. With an `integrity` attribute on every script whose URL is pinned to a version, the browser refuses 4 of them; the 2 evergreen scripts (a tag manager and a chat widget whose URL always serves the latest code) cannot carry a hash, so their tampered versions still run. `mainThread` runs the six scripts' costs for 1,000 page loads: 861 ms of main-thread time and 572 ms of blocking time when everything loads at once, 480 ms and 258 ms when ads load when scrolled into view and the chat widget loads only when someone clicks its button.
 
@@ -56,24 +56,24 @@ loading                                              main-thread time per load  
 every script on page load                            861 ms                     572 ms
 ads when scrolled into view, chat on click (facade)  480 ms                     258 ms
 
-RESULT: each app installs 138 packages for 25 it declared; package 0 reaches 200 of 200 apps (median package 2), and its malicious version lands in 178 with ranges and no lockfile, 45 with a daily update bot, 0 with a 3-day release age.
+RESULT: each app installs 138 packages on average for 25 it declared; package 0 reaches 200 of 200 apps (median package 2), and its malicious version lands in 178 with ranges and no lockfile, 45 with a daily update bot, 0 with a 3-day release age.
         a compromised CDN file runs for 6 of 6 scripts without SRI and 2 with it (the evergreen ones); lazy loading cuts third-party blocking time from 572 to 258 ms a load.
 ```
 <!-- demo-output:end -->
 
 ## Trade-offs
 
-A lockfile with a minimum release age trades freshness for safety: security fixes also wait three days unless someone overrides the delay for them, which needs a process. SRI turns a compromised CDN into a broken feature instead of a breach, but only for pinned files, and every upgrade needs a new hash. Self-hosting third-party code removes the other server from the trust chain at the cost of keeping it updated yourself. Evergreen scripts that cannot be pinned are the hard case: isolate them in a sandboxed iframe (chapter 36), restrict where scripts may load from and send data to with a Content Security Policy (chapter 24), or drop them. Lazy loading and facades make third parties cheaper for most visitors, but the people who click still pay the full cost, and a facade must look and behave like the real widget.
+A lockfile with a minimum release age trades freshness for safety: security fixes also wait three days unless they are exempted. Dependabot and Renovate skip their own delay for security updates by default, but an age gate in the package manager, such as pnpm's `minimumReleaseAge`, needs the fix added to its exclude list. SRI turns a compromised CDN into a broken feature instead of a breach, but only for pinned files, and every upgrade needs a new hash. Self-hosting third-party code removes the other server from the trust chain at the cost of keeping it updated yourself. Evergreen scripts that cannot be pinned are the hard case: isolate them in a sandboxed iframe (chapter 36), restrict where scripts may load from and send data to with a Content Security Policy (chapter 24), or drop them. Lazy loading and facades make third parties cheaper for most visitors, but the people who click still pay the full cost, and a facade must look like the real widget and swap it in on the first click.
 
 **Model limits:** popularity grows by preferential attachment only, builds and bot updates are uniform over the day, a malicious version is removed after a fixed window, every script is one task with ±30% jitter, and scrolling and clicking are independent per visit. Real attacks also use typosquatting, install scripts and compromised maintainer accounts, which a lockfile does not stop on first install.
 
 ## How it's done in production
 
 - [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) and the [W3C SRI specification](https://www.w3.org/TR/SRI/): the `integrity` attribute, hash format and how browsers choose the strongest algorithm
-- [npm: package-lock.json](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json) and [`npm audit`](https://docs.npmjs.com/cli/v10/commands/npm-audit): pinned trees with integrity hashes and known-vulnerability checks
-- [npm: provenance statements](https://docs.npmjs.com/generating-provenance-statements) and [SLSA levels](https://slsa.dev/spec/v1.1/levels): proving a package was built from a given source by a given pipeline
+- [npm: package-lock.json](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json) and [`npm audit`](https://docs.npmjs.com/cli/v12/commands/npm-audit): pinned trees with integrity hashes and known-vulnerability checks
+- [npm: provenance statements](https://docs.npmjs.com/generating-provenance-statements) and [SLSA levels](https://slsa.dev/spec/v1.2/build-track-basics): proving a package was built from a given source by a given pipeline
 - [OpenSSF Scorecard](https://openssf.org/projects/scorecard/): automated checks of a dependency's maintenance and security practices
-- [web.dev: loading third-party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript) and [Lighthouse: third-party summary](https://developer.chrome.com/docs/lighthouse/performance/third-party-summary): measuring and deferring third-party cost
+- [web.dev: loading third-party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript) and [Lighthouse: third parties insight](https://developer.chrome.com/docs/performance/insights/third-parties): measuring and deferring third-party cost
 
 ## Interview angle
 
@@ -112,5 +112,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 24](../../part-05/24-csp-and-trusted-types/) (CSP and Trusted Types): limiting what a compromised script can load and where it can send data
 - [Chapter 36](../../part-10/36-iframe-isolation/) (iframe isolation): running untrusted third parties outside the page's origin
 - [Chapter 66](../../part-16/66-dependency-graph-health/) (dependency graph health): the same graph thinking inside your own code
-- [SLSA levels](https://slsa.dev/spec/v1.1/levels): what each level of build provenance guarantees
+- [SLSA levels](https://slsa.dev/spec/v1.2/build-track-basics): what each level of build provenance guarantees
 - [Chapter 134](../../part-25/134-package-publishing-and-build-provenance/) (package publishing and build provenance): the same attack from the publisher's side

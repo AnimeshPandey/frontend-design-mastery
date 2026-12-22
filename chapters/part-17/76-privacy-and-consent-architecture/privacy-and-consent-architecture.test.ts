@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { SCRIPTS, campaign, frames, visit, type Category } from "./privacy-and-consent-architecture.js";
+import { CONSENT_STORES, SCRIPTS, campaign, frames, rememberRun, visit, type Category } from "./privacy-and-consent-architecture.js";
 
 const all: Category[] = ["necessary", "analytics", "personalization", "marketing"];
 
@@ -29,5 +29,21 @@ describe("frames", () => {
     expect(frames(new Set(["necessary"]), "click-to-load placeholder until consent").trackingWithoutConsent).toBe(0);
     expect(frames(new Set(all), "consent cookie on the top page only").trackingWithoutConsent).toBe(0);
     expect(frames(new Set(["necessary"]), "consent sent to frames by postMessage")).toEqual({ informed: 2, trackingWithoutConsent: 2 });
+  });
+});
+
+describe("remembering the choice", () => {
+  it("counts banners per visitor and visits that run optional scripts on a choice over 6 months old", () => {
+    const back = [
+      { capped: true, granted: true, days: [0, 5, 13, 200] },
+      { capped: false, granted: true, days: [0, 100, 190, 200] },
+      { capped: false, granted: false, days: [0, 190] },
+    ];
+    expect(CONSENT_STORES.map((s) => rememberRun(back, s))).toEqual([
+      { cappedBanners: 4, otherBanners: 3, stale: 0 },
+      { cappedBanners: 3, otherBanners: 1, stale: 2 },
+      { cappedBanners: 3, otherBanners: 2, stale: 0 },
+      { cappedBanners: 2, otherBanners: 2, stale: 0 },
+    ]);
   });
 });

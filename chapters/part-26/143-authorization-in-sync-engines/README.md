@@ -71,23 +71,23 @@ RESULT: syncing the whole workspace left 55360.7 rows a day on each device that 
 
 Server-side read rules make the sync engine the authorization layer, so they need the same review and tests as an API. Partial sync also changes the product: search, counts and offline views now cover only the rows the user may read, which is correct but surprises teams that built against the whole workspace. Removals must reach every local copy of a row: the database, the search index, cached files and thumbnails, and any state the UI persisted.
 
-Deleting on a refused sync is cheap and catches most leavers, but it depends on the device reaching the server. A key lease is the only control that works on a device that never comes back, and its length is a product decision: short leases protect lost devices and lock out people on long trips. Pair a lease with device-level encryption and remote wipe from device management (chapter 120) rather than replacing them. Writes must be re-checked on the server against current permissions, never against the client's check or its clock, and rejected writes should come back to the person as something they can keep, which needs UI for it (chapter 33).
+Deleting on a refused sync is cheap and catches most leavers, but it depends on the device reaching the server. A key lease is the only one of these controls that works on a device that never comes back, and its length is a product decision: short leases protect lost devices and lock out people on long trips. Pair a lease with device-level encryption and remote wipe from device management rather than replacing them. Writes must be re-checked on the server against current permissions, never against the client's check or its clock, and rejected writes should come back to the person as something they can keep, which needs UI for it (chapter 33).
 
-**Model limits:** project sizes, moves, offline spells, reinstalls, the weekly index rebuild, leaver and finder behavior, wipe times and edit rates are assumptions; access ends at the start of a day and removals apply on the device's next online day; a lease counts from the day access ended; forged writes are all back-dated.
+**Model limits:** project sizes, moves, offline spells, reinstalls, the weekly index rebuild, leaver and finder behavior, wipe times and edit rates are assumptions; access ends at the start of a day and removals apply on the device's next online day; a lease counts from the day access ended and nobody copies the key before it lapses; forged writes are all back-dated.
 
 ## How it's done in production
 
 - [PowerSync: Sync Streams](https://docs.powersync.com/sync/overview): a stream creates one bucket per value of its filter, such as each user ID from `auth.user_id()`, and the buckets a client receives follow its subscriptions and parameters
 - [Electric: auth guide](https://electric.ax/docs/guides/auth): proxy and gatekeeper patterns for authorizing shapes, and the `Vary` header so caches never serve one user's shapes to another
-- [Zero: permissions](https://zero.rocicorp.dev/docs/permissions): read permissions as filters on the server, and the warning that synced data stays on the device after logout unless the app deletes it
+- [Zero: authentication](https://zero.rocicorp.dev/docs/auth): read permissions as filters on the server, and the warning that synced data stays on the device after logout unless the app deletes it
 
 ## Interview angle
 
 1. Why is hiding rows in the UI not enough with a sync engine? *Hint:* The rows are already in the local database; syncing everything left 55360.7 rows a day per device that its user may not read. *Follow-up:* What changes compared with an API that filters per request?
 2. Where should a sync engine's read rules run? *Hint:* On the server, when it decides which rows a client receives, keyed by the authenticated user. *Follow-up:* How would you test those rules?
-3. What happens when a person leaves a project? *Hint:* Filtering only at subscribe time kept the rows until the next reinstall, 891.6 rows a day and up to 359 days; removals cut it to 1.9. *Follow-up:* Which local copies besides the database must the removal reach?
+3. What happens when a person leaves a project? *Hint:* Filtering only at subscribe time kept the rows until the next reinstall, 891.6 rows a day and up to 359 days; removals that purge every copy cut it to 1.9. *Follow-up:* Which local copies besides the database must the removal reach?
 4. How do you revoke data on a device that never comes back online? *Hint:* Encrypt the local store under a key the app must renew; a 7-day lease capped every device at 7 days, 456 device-days in total. *Follow-up:* How long should the lease be?
-5. What does a short lease cost? *Hint:* Honest people offline longer than the lease lose their data: 1010 staff days a year at 7 days, 17575 at 1 day. *Follow-up:* How would you let a person extend it before a trip?
+5. What does a short lease cost? *Hint:* Honest people offline longer than the lease are locked out of their data: 1010 staff days a year at 7 days, 17575 at 1 day. *Follow-up:* How would you let a person extend it before a trip?
 6. Why can't the server check a write against the time the client says it wrote? *Hint:* A client can claim any time: all 400 forged writes were applied. *Follow-up:* What can the client's timestamp still be used for?
 7. A write made offline is rejected when it syncs. What should the person see? *Hint:* Rolling back lost 826 honest edits; keeping them as drafts lost none and left 826 to resolve. *Follow-up:* Who can approve a draft?
 8. Why does a sync proxy need a `Vary` header? *Hint:* So a browser or CDN cache never serves one user's synced data to another after logout or a change of account. *Follow-up:* What else must be cleared on logout?
@@ -114,7 +114,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- [Chapter 33](../../part-08/33-offline-sync-conflicts/) (offline sync conflicts): the drafts and conflict UI rejected writes need
+- [Chapter 33](../../part-08/33-offline-sync-conflicts/) (offline sync conflicts): the outbox and conflict UI rejected writes need
 - [Chapter 96](../../part-21/96-authorization-in-the-ui/) (authorization in the UI): why UI checks are for experience, not security
 - [Chapter 99](../../part-21/99-sync-engines-and-client-databases/) (sync engines and client databases): the engine this chapter secures
 - [Chapter 120](../../part-24/120-sso-scim-and-deprovisioning/) (SSO, SCIM and deprovisioning): the events that end access

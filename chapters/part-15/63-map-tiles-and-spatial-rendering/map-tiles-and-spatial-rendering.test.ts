@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { createLru, simulatePan, tileKey, tilesInView } from "./map-tiles-and-spatial-rendering.js";
+import { mulberry32 } from "../../../lib/rng.js";
+import { QUEUES, createLru, loadTiles, simulatePan, tileKey, tilesInView } from "./map-tiles-and-spatial-rendering.js";
 
 const keys = (ts: ReturnType<typeof tilesInView>) => ts.map(tileKey).sort();
 
 describe("viewport to tiles", () => {
-  it("wraps x across the antimeridian and stops y at the poles", () => {
+  it("wraps x across the antimeridian and stops y at the map edges", () => {
     expect(keys(tilesInView(10, 300, 300, 200, 2))).toEqual(["2/0/0", "2/0/1", "2/3/0", "2/3/1"]);
     expect(keys(tilesInView(512, 10, 256, 256, 2))).toEqual(["2/1/0", "2/2/0"]);
   });
@@ -37,5 +38,19 @@ describe("tile cache and pan", () => {
       const ok = plain.hits + plain.blank === plain.lookups && ringed.blank <= plain.blank && JSON.stringify(again) === JSON.stringify(plain);
       if (!ok) throw new Error(`seed ${seed} broke a pan invariant`);
     }
+  });
+});
+
+describe("download queue", () => {
+  it("with one download at a time, queue order and cancelling decide when the new view loads", () => {
+    const path: [number, number][] = [[384, 384], ...Array<[number, number]>(5).fill([384, 640])];
+    const o = { frames: 6, z: 3, w: 256, h: 256, capacity: 32, latency: 1, jitter: 0, slots: 1 };
+    expect(QUEUES.map((q) => loadTiles(path, { ...o, ring: q.ring, cancel: q.cancel, nearest: q.nearest }, mulberry32(1)))).toEqual([
+      { lookups: 6, hits: 4, blank: 2, requests: 2, framesWithBlank: 2, cancelled: 0 },
+      { lookups: 6, hits: 0, blank: 6, requests: 6, framesWithBlank: 6, cancelled: 0 },
+      { lookups: 6, hits: 4, blank: 2, requests: 6, framesWithBlank: 2, cancelled: 0 },
+      { lookups: 6, hits: 1, blank: 5, requests: 6, framesWithBlank: 5, cancelled: 3 },
+      { lookups: 6, hits: 4, blank: 2, requests: 6, framesWithBlank: 2, cancelled: 3 },
+    ]);
   });
 });

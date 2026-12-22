@@ -10,7 +10,7 @@
 
 ## The problem
 
-Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown, 50 visits retain ≥ 50 listeners and detached page nodes. Chrome's Memory panel shows a rising sawtooth that never returns to baseline.
+Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown, 50 visits retain ≥ 50 listeners and detached page nodes. In a Chrome Performance recording with the Memory checkbox on, the JS heap and listener count climb and never return to baseline.
 
 ## How it works
 
@@ -20,11 +20,11 @@ Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown
 - Listeners registered via `addListener` are removed only if `onUnmount` is provided.
 - dispose is idempotent; counts never go negative.
 
-Each route mount registers its listeners and returns a cleanup, and navigating away runs the previous cleanup before the next mount. The model counts live listeners and retained nodes, so growth shows up as a number instead of a heap chart.
+Each route mount registers its listeners and may supply an `onUnmount`, and navigating away runs the previous page's cleanup before the next mount. The model counts live listeners and retained nodes, so growth shows up as a number instead of a heap chart.
 
-To find a leak in a real app, take a heap snapshot, repeat the suspect navigation several times, take another and compare them. Objects whose count grows by the same amount on each repeat, and detached DOM nodes still held by a listener, timer or closure, are the usual causes; typing `Detached` into a snapshot's class filter lists those nodes. Meta's open-source MemLab automates the repeat-and-compare loop in a headless browser, so a leak can fail CI. A cache keyed by DOM nodes or objects belongs in a `WeakMap`, which lets the key be collected.
+To find a leak in a real app, take a heap snapshot, repeat the suspect navigation several times, take another and compare them. Objects whose count grows with each repeat, and detached DOM nodes still held by a listener, timer or closure, are the usual suspects; typing `Detached` into a snapshot's class filter lists those nodes. Meta's open-source MemLab automates the repeat-and-compare loop in a headless browser, so a leak can fail CI. A cache keyed by DOM nodes or objects belongs in a `WeakMap`, which lets the key be collected.
 
-The third comparison measures a leak with no missing cleanup: a cache with no bound. `zipfKeys` opens 14,400 items over 8 hours from a set of 5,000, with popular items opened far more often, each 10 to 200 KB. An unbounded `Map` hit 78% of the time and held 334.7 MB by the end, growing for as long as the tab stayed open. An LRU of 1,000 entries kept 64% hits in 108 MB, and one of 200 entries 40% in 23.2 MB at peak. An LRU capped by size held exactly 20 MB for 39%, and dropping entries unused for 10 minutes peaked at 24.9 MB for 40%. Past the first few hundred entries, each extra megabyte bought fewer hits.
+The third comparison measures a leak with no missing cleanup: a cache with no bound. `zipfKeys` opens 14,400 items over 8 hours from a set of 5,000, with popular items opened far more often, each 10 to 200 KB. An unbounded `Map` hit 78% of the time and held 334.7 MB by the end and was still growing. An LRU of 1,000 entries kept 64% hits in 108 MB, and one of 200 entries 40% in 23.2 MB at peak. An LRU capped by size hit 39% and never went over 20 MB, and dropping entries unused for 10 minutes peaked at 24.9 MB for 40%. Past the first few hundred entries, each extra megabyte bought fewer hits.
 
 ## The code
 
@@ -79,8 +79,8 @@ Bound every long-lived cache by bytes or by age as well as by entry count, becau
 
 ## How it's done in production
 
-- Chrome DevTools [Fix memory problems](https://developer.chrome.com/docs/devtools/memory-problems): the sawtooth, detached nodes and allocation timelines
-- Chrome DevTools [Heap snapshots](https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots): diffing retained size by constructor
+- Chrome DevTools [Fix memory problems](https://developer.chrome.com/docs/devtools/memory-problems): heap growth in Performance recordings, detached DOM trees and allocation timelines
+- Chrome DevTools [Heap snapshots](https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots): the Comparison view, which diffs two snapshots to find objects an action left behind
 - MDN [Memory management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management): reachability, the only thing the collector cares about
 - MDN [`WeakRef`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakRef): and its explicit warning about collection timing
 
@@ -88,9 +88,9 @@ Bound every long-lived cache by bytes or by age as well as by entry count, becau
 
 1. How would you diagnose a single-page app whose memory grows on navigation? *Hint:* Repeat the navigation between heap snapshots and compare them; after 50 cycles the demo held 100 listeners without cleanup and 2 with it. *Follow-up:* Which DevTools views would you use?
 2. What are the classic effect-cleanup leak patterns? *Hint:* Adding listeners or subscriptions in an effect without returning a cleanup: each of 50 visits left a resize and a scroll listener behind. *Follow-up:* How would you catch it in code review?
-3. Can a cache leak without any bug? *Hint:* An unbounded `Map` held 334.7 MB after 8 hours and kept growing for as long as the tab was open. *Follow-up:* How would you notice this in production?
+3. Can a cache leak without any bug? *Hint:* An unbounded `Map` held 334.7 MB after 8 hours and was still growing. *Follow-up:* How would you notice this in production?
 4. How do you choose a cache bound? *Hint:* 200 entries hit 40% in 23.2 MB, 1,000 entries 64% in 108 MB and no bound 78% in 334.7 MB: pick the point where the curve flattens. *Follow-up:* What would make a miss expensive enough to justify more memory?
-5. Why bound a cache by bytes instead of entries? *Hint:* Entry sizes vary, so a count only loosely bounds memory; a 20 MB cap held exactly 20 MB. *Follow-up:* How do you estimate an entry's size in JavaScript?
+5. Why bound a cache by bytes instead of entries? *Hint:* Entry sizes vary, so a count only loosely bounds memory; a 20 MB cap never went over 20 MB. *Follow-up:* How do you estimate an entry's size in JavaScript?
 6. How can closures keep detached DOM nodes alive? *Hint:* A listener or timer closing over a removed node keeps it and its subtree reachable (challenge 1). *Follow-up:* How do you find the retaining path in a snapshot?
 7. When is `WeakRef` useful, and when is it not? *Hint:* It suits caches of objects you can recompute, but collection timing is unspecified, so it must never carry correctness (challenge 2). *Follow-up:* What breaks if the target is collected mid-use?
 8. What must you clean up for WebSockets and EventSource when leaving a route? *Hint:* Close them and remove their handlers on unmount, or they keep the page's state alive and keep firing. *Follow-up:* How do you avoid a reconnect storm when the route remounts?
@@ -111,5 +111,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- [Chapter 28](../../part-06/28-realtime-transport/) realtime teardown
-- Performance panel allocation instrumentation
+- [Chapter 28](../../part-06/28-realtime-transport/) realtime reconnects and backoff
+- Memory panel allocation timeline

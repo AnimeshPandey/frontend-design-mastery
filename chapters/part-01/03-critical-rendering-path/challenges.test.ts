@@ -19,7 +19,7 @@ describe("Challenge 1 — preload discovery", () => {
 });
 
 describe("Challenge 2 — font-blocking phases", () => {
-  it("reports optional vs block font paint times", async () => {
+  it("reports swap vs block font paint times", async () => {
     // @ts-expect-error challenge export
     const { simulateFontBlocking } = await import("./critical-rendering-path.js");
     const r = simulateFontBlocking({ blockMs: 3000, swapMs: 100, fontReadyMs: 500 });

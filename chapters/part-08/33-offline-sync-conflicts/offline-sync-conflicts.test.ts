@@ -10,6 +10,8 @@ describe("OfflineSync", () => {
     const r = s.replay();
     expect(r.applied).toBe(1);
     expect(s.serverGet("e")?.value).toBe("1");
+    s.enqueue({ idempotencyKey: "a", entityId: "e", baseVersion: 1, value: "1" });
+    expect(s.replay()).toEqual({ applied: 0, conflicts: 0, duplicatesSkipped: 1 });
   });
 
   it("counts version conflicts", () => {

@@ -21,19 +21,19 @@ Making an app usable by agents is chapter 21 (accessible patterns) for a new kin
 
 ![Diagram](diagram.svg)
 
-**Name every control.** `drive` runs 1,000 tasks of 4-25 UI steps, four ways. An agent that reads the accessibility tree, like Playwright MCP, sees roles and names, not pixels. A button with only an icon is `button` with no name, and the agent guesses. Naming every control took completion from 70.1% to 99.6%. A screenshot agent, like the computer-use tool, does not need names but pays for vision: 97.1% at 66.9 s a task. The lab shows the tree an agent gets in all three engines: `button "Delete issue"` for the labelled button and a bare `button` for the other.
+**Name every control.** `drive` runs 1,000 tasks of 4-25 UI steps, four ways. An agent that reads the accessibility tree, for example through Playwright MCP, sees roles and names, not pixels. A button with only an icon is `button` with no name, and the agent guesses. Naming every control took completion from 70.1% to 99.6%. A screenshot agent, for example one using the computer use tool, does not need names but pays for vision: 97.1% at 66.9 s a task. The lab shows the tree an agent gets in all three engines: `button "Delete issue"` for the labelled button and a bare `button` for the other.
 
-**Declare tools for the actions.** When the page declares its actions as tools with typed inputs, the agent calls `issue.assign` instead of finding a menu, clicking, typing and confirming: 100.0% of tasks in 2.5 steps and 6.3 s. The tools run the same code as the buttons, with the user's session and permissions, so nothing new is exposed to the network. WebMCP is the proposal for this in browsers; it is a draft and its names have already changed once, so they are kept in one table:
+**Declare tools for the actions.** When the page declares its actions as tools with typed inputs, the agent calls `issue.assign` instead of finding a menu, clicking, typing and confirming: 100.0% of tasks in 2.5 steps and 6.3 s. The tools run the same code as the buttons, with the user's session and permissions, so nothing new is exposed to the network. WebMCP is the proposal for this in browsers; it is a draft and its names have changed more than once, most recently in December 2026, so they are kept in one table:
 
 | WebMCP draft (W3C Web Machine Learning Community Group, December 2026) | What it does |
 |---|---|
-| `document.modelContext.registerTool({ name, title, description, inputSchema, execute, annotations })` | declares a tool for the page; `execute` runs in the page with the user's session |
+| `window.toolManager.registerTool({ name, execute, naturalLanguageProperties: { title, description, inputSchema, outputSchema, annotations } })` | declares a tool for the page; `execute` runs in the page with the user's session |
 | `registerTool(tool, { signal })` | an `AbortSignal` removes the tool, for example when the view changes |
 | `annotations: { readOnlyHint, consequentialHint, untrustedContentHint }` | tells the agent which tools only read, which have effects that matter, and which return content it should not trust |
-| `getTools()`, `executeTool()` and the `toolchange` event | how an agent in the browser lists and calls tools |
+| `document.modelContext.getTools()`, `tool.execute()` and the `toolchange` event | how script in the page or its frames lists and calls tools; the browser's own agent reads them another way |
 | Permissions Policy `tools`, secure contexts, same origin unless both sides opt in | who can see a page's tools |
 
-Earlier versions of the draft used `navigator.modelContext`, which is why the lab checks both. Outside the browser, the same declarations become an MCP server for the app's API.
+Earlier versions of the draft registered tools on `navigator.modelContext` and then `document.modelContext`, which is why the lab checks both as well as `window.toolManager`. Outside the browser, the same declarations become an MCP server for the app's API.
 
 **Declare only what this user may do here.** `expose` declares four sets of tools for the same tasks:
 
@@ -48,7 +48,7 @@ The server still checks every call; the declaration is for the agent's choices, 
 
 - **The User-Agent string** can be set by anyone: all 2008 spoofed and replayed requests got in.
 - **Published IP ranges** let in 72 and blocked 1242 real agent requests, from agents running in places the list did not cover.
-- **Web Bot Auth** has the agent sign each request with HTTP Message Signatures (RFC 9421). The `Signature-Agent` header points to the agent's key directory at `/.well-known/http-message-signatures-directory`, and the site verifies the signature with the agent's Ed25519 key. A signature over `@authority` alone, valid for 24 hours, let in 469 replays: the draft warns that it can be reused for any method and path until it expires.
+- **Web Bot Auth** has the agent sign each request with HTTP Message Signatures (RFC 9421). The `Signature-Agent` header gives the URL of the agent's key directory, such as `/.well-known/http-message-signatures-directory` on its domain, and the site verifies the signature with a key from it, such as an Ed25519 key. A signature over `@authority` alone, valid for 24 hours, let in 469 replays: the draft warns that it can be reused for any method and path until it expires.
 - **A signature that also covers `@method` and `@path`, valid for 60 s,** let in 0 and blocked only the 826 requests from agents that do not sign yet.
 
 A verified agent is still acting for someone. Which user, and with what authority, is the next chapter.
@@ -100,7 +100,7 @@ RESULT: screenshot agents completed 97.1% of tasks; accessibility-tree agents co
 <!-- demo-output:end -->
 ## Trade-offs
 
-Declared tools are faster and more reliable than driving the UI, but they are a second interface to keep in step with the first; generating both from one action registry keeps them aligned. Naming every control helps screen reader users as much as agents, and costs nothing at runtime. Narrow tool sets need the page to update its tools when the view or the user's permissions change. Signed requests need agents to sign: until most do, a site that requires signatures blocks real agents, so most start by treating signed agents better rather than blocking unsigned ones. Short signature lifetimes need clocks that agree, to within a minute or so.
+Declared tools are faster and more reliable than driving the UI, but they are a second interface to keep in step with the first; generating both from one action registry keeps them aligned. Naming every control helps screen reader users as much as agents, and costs nothing at runtime. Narrow tool sets need the page to update its tools when the view or the user's permissions change. Signed requests need agents to sign: until most do, a site that requires signatures blocks real agents, so the draft has sites keep their existing checks alongside signatures during rollout. Short signature lifetimes need clocks that agree, to within a minute or so.
 
 **Model limits:** each UI step's success rate, tokens and time are fixed per approach and illustrative; a failed step is retried once; wrong-tool rate grows linearly with the number of tools; replays reuse a captured signature after a random delay of up to 6 hours, on the same path 10% of the time; agents that do not sign are blocked by the signature checks rather than handled by a fallback.
 
@@ -109,9 +109,9 @@ Declared tools are faster and more reliable than driving the UI, but they are a 
 - [WebMCP](https://webmachinelearning.github.io/webmcp/) and [its explainer repository](https://github.com/webmachinelearning/webmcp): the draft API for pages to declare tools to agents in the browser
 - [HTTP Message Signatures for automated traffic](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) and [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421): how agents sign requests, and the signature format
 - [Cloudflare: Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/): verifying signed agents in practice, including the older `Signature-Agent` form it expects
-- [Playwright MCP](https://github.com/microsoft/playwright-mcp): an agent that drives pages through the accessibility tree
-- [Anthropic: computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): an agent that drives screens through screenshots and clicks
-- [Chrome: built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis): which on-device model APIs are stable, in trial or extension-only
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp): an MCP server that lets an agent drive pages through the accessibility tree
+- [Anthropic: computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): a tool that lets Claude drive a desktop through screenshots, clicks and typing
+- [Chrome: built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis): which on-device model APIs are stable and which are still in trials
 - [MDN: accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree) and [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/): roles and names, which is what tree-reading agents see
 
 ## Interview angle

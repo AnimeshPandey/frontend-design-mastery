@@ -33,7 +33,7 @@ export function embed(hs: Host[], p: Embed) {
 
 export type Visitor = { blocks: boolean; signedIn: boolean; sites: number };
 
-// 65% use Chrome, where 5% block third-party cookies; 35% use Safari or Firefox, which block them by default.
+// 65% use Chrome, where 5% block third-party cookies; 35% use Safari or Firefox, which block or partition them by default.
 // 70% are already signed in on the widget's own site; each visits 1-6 sites that embed the widget.
 export function visitors(rng: Rng, n: number): Visitor[] {
   return Array.from({ length: n }, () => {

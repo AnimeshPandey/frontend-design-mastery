@@ -12,7 +12,7 @@ A retailer's assistant can now buy things for people: "running shoes, size 10, u
 
 - **Nothing limited what the card could buy.** In 10,000 purchases, 18% of what the agent tried to buy was wrong: the wrong size, a price over the budget, a merchant planted by a prompt injection, or an order placed after the person no longer wanted it. The stored card charged 1751 of them.
 - **The agent saw the total too late.** Driving the web checkout, it completed 91.4% of purchases, and 3,200 people were charged more than the price they had approved, because shipping and tax appeared only on the last page. The page text it read along the way carried injected instructions 171 times.
-- **Retries paid twice.** When a payment call timed out, the agent retried it. The first call had often gone through, and 516 payments were charged twice. Generating a fresh idempotency key for each attempt changed nothing.
+- **Retries paid twice.** When a payment call timed out, the agent retried it. The first call had often gone through, which added 516 duplicate charges. Generating a fresh idempotency key for each attempt changed nothing.
 
 The person did approve something: a budget, a category, a deadline. The fix is to write that approval down in a form the merchant and the payment network can check, and to give the agent a checkout it can read instead of a web page it has to guess at.
 
@@ -20,10 +20,10 @@ The person did approve something: a budget, a category, a deadline. The fix is t
 
 ![Diagram](diagram.svg)
 
-**Write the approval down as a mandate.** The Agent Payments Protocol (AP2, v0.2, now developed in FIDO Alliance working groups) describes the person's approval as signed, verifiable credentials it calls mandates. A mandate is open while it holds constraints (a budget, allowed instruments, merchants, an expiry) and closed once it is bound to one finalized checkout and amount. A checkout mandate goes to the merchant; a payment mandate goes to the credential provider, the network and the merchant's payment processor, so they can see that an agent made the purchase and what the person allowed. `authorize` replays the 10,000 purchases under four policies:
+**Write the approval down as a mandate.** The Agent Payments Protocol (AP2, v0.2, now developed in the FIDO Alliance's Payments Technical Working Group) describes the person's approval as signed, verifiable credentials it calls mandates. A mandate is open while it holds constraints (a budget, allowed instruments, merchants, an expiry) and closed once it is bound to one finalized checkout and amount. A checkout mandate goes to the merchant; a payment mandate goes to the credential provider, the network and the merchant's payment processor, so each can check that the agent is allowed to pay for that checkout. `authorize` replays the 10,000 purchases under four policies:
 
 - **a stored card** charges 1751 wrong purchases per 10,000 and never asks;
-- **an open mandate** (budget, category or merchants, expiry, one use) stops the over-budget and late purchases and most injected merchants, and lets 746 through: the wrong items and the injected merchants that sell the same kind of thing;
+- **an open mandate** (budget, category or merchants, expiry, one use) stops the over-budget and late purchases and most injected merchants, and lets 746 through: the wrong items and, when no merchants are listed, the injected merchants that sell the same kind of thing;
 - **asking the person to approve every closed mandate** takes 1.00 prompts per purchase and still lets 264 through, because people approve a familiar screen without reading it;
 - **an open mandate plus approval only when the items differ from what the person named or the total is over $150** lets 182 through at 0.35 prompts. The rare prompt gets read.
 
@@ -76,7 +76,7 @@ the single-use mandate, checked by the processor  0
 
 RESULT: a stored card charged 1751 wrong purchases per 10,000; an open mandate stopped the over-budget, late and most injected ones (746); approving every checkout took 1.00 prompts and still let 264 through; the open mandate plus approval only when items differ or the total is over $150 let 182 through at 0.35 prompts
         driving the web checkout completed 91.4% and charged 3,200 people more than they saw; a checkout API completed 99.1% with every fee known before payment, and a one-time token cut what a leaked credential can spend from $5,000 anywhere to $149 at one merchant
-        with no key, or a new key per attempt, 516 payments were charged twice; one key per checkout session left the 198 from runs that restarted, and only a single-use mandate checked by the processor reached 0
+        with no key, or a new key per attempt, there were 516 duplicate charges; one key per checkout session left the 198 from runs that restarted, and only a single-use mandate checked by the processor reached 0
 ```
 <!-- demo-output:end -->
 
@@ -90,7 +90,7 @@ Open mandates need a person to state limits up front, and many people do not kno
 
 - [AP2 (Agent Payments Protocol)](https://ap2-protocol.org/) and [its repository](https://github.com/google-agentic-commerce/AP2): open and closed checkout and payment mandates as verifiable credentials
 - [Agentic Commerce Protocol](https://www.agenticcommerce.dev/) and [its specification](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/tree/main/spec): checkout sessions, delegated payment and required idempotency keys
-- [Stripe: agentic commerce](https://docs.stripe.com/agentic-commerce) and [shared payment tokens](https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens): tokens limited by amount, currency and expiry, usable once
+- [Stripe: agentic commerce](https://docs.stripe.com/agentic-commerce) and [shared payment tokens](https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens): tokens granted to one seller and limited by currency, maximum amount and expiry
 - [Universal Commerce Protocol](https://ucp.dev/latest/specification/overview/) and [UCP with AP2](https://ucp.dev/documentation/ucp-and-ap2/): the `/.well-known/ucp` manifest and mandates as an extension
 - [Google: Under the hood of UCP](https://developers.googleblog.com/en/under-the-hood-universal-commerce-protocol-ucp/): how retailers expose checkout to agents
 - [Visa Intelligent Commerce](https://developer.visa.com/capabilities/visa-intelligent-commerce): the network side of agent payments

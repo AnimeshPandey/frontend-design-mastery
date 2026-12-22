@@ -17,6 +17,7 @@ export function greedy(items: Initiative[], capacity: number) {
 }
 
 export function optimum(items: Initiative[], capacity: number) {
+  if (items.length > 30) throw new RangeError("optimum searches every subset; use at most 30 items");
   let best = { mask: 0, value: 0, points: 0 };
   for (let mask = 0; mask < 1 << items.length; mask++) {
     let points = 0;

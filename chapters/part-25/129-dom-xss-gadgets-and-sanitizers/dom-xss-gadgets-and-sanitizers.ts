@@ -15,14 +15,14 @@ export function payloads(rng: Rng, n: number): Payload[] {
   });
 }
 
-// Share of each kind a pipeline stops; a parser mutation slips through a library only while it lags a browser parser change.
+// Share of each kind a pipeline stops; a parser mutation slips through a library only while a bypass is unfixed.
 export const PIPELINES = [
   { how: "a regex allowlist on the server, inserted with innerHTML", stops: [1, 0.85, 0.7, 0, 0, 0, 0], removesIds: false },
   { how: "DOMPurify in the browser, inserted with innerHTML", stops: [1, 1, 1, 0.98, 1, 0, 0], removesIds: false },
   { how: "DOMPurify, then a markdown step edits the string before innerHTML", stops: [1, 1, 1, 0.4, 1, 0, 0], removesIds: false },
   { how: "DOMPurify with SANITIZE_NAMED_PROPS and data- attributes off", stops: [1, 1, 1, 0.98, 1, 1, 1], removesIds: false },
-  { how: "setHTML with the default sanitizer", stops: [1, 1, 1, 1, 0, 0, 1], removesIds: false },
-  { how: "setHTML with a config that also removes id and name", stops: [1, 1, 1, 1, 1, 1, 1], removesIds: true },
+  { how: "setHTML with id and name added to the default config", stops: [1, 1, 1, 1, 0, 0, 1], removesIds: false },
+  { how: "setHTML with the default config, which drops id and name", stops: [1, 1, 1, 1, 1, 1, 1], removesIds: true },
 ] as const;
 export type Pipeline = (typeof PIPELINES)[number];
 

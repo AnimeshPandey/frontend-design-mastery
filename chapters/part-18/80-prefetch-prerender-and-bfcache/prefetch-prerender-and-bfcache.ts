@@ -114,3 +114,46 @@ export function bfcacheBlockers(page: { listeners: string[]; headers: Record<str
   for (const o of page.open) if (names[o]) reasons.push(names[o]!);
   return reasons;
 }
+
+
+export const REFETCH_MS = 150;
+export const REFETCH_KB = 8;
+export const DATA_CHANGE_MS = 300_000;
+
+export type BackTrip = { awayMs: number; changed: boolean };
+
+// Assumed: 70% of trips last 5-60 s, the rest 1-10 min.
+export function backTrips(rng: Rng, count: number): BackTrip[] {
+  return Array.from({ length: count }, () => {
+    const awayMs = rng.next() < 0.7 ? rng.int(5_000, 60_000) : rng.int(60_000, 600_000);
+    return { awayMs, changed: -Math.log(1 - rng.next()) * DATA_CHANGE_MS < awayMs };
+  });
+}
+
+export const RESTORES = [
+  { how: "not cached: every back navigation reloads", kind: "reload", afterMs: 0 },
+  { how: "restored, nothing refreshed", kind: "none", afterMs: 0 },
+  { how: "restored, then location.reload() in pageshow", kind: "restore-reload", afterMs: 0 },
+  { how: "restored, data refetched in pageshow after 60 s away", kind: "refetch", afterMs: 60_000 },
+  { how: "restored, data refetched in every pageshow", kind: "refetch", afterMs: 0 },
+] as const;
+export type Restore = (typeof RESTORES)[number];
+
+export function restoreRun(trips: BackTrip[], r: Restore) {
+  let settled = 0;
+  let outdated = 0;
+  let kb = 0;
+  for (const { awayMs, changed } of trips) {
+    if (r.kind === "reload" || r.kind === "restore-reload") {
+      settled += (r.kind === "reload" ? 0 : LATENCY.bfcache) + LATENCY.miss;
+      kb += KB.prefetch;
+      continue;
+    }
+    const refetch = r.kind === "refetch" && awayMs > r.afterMs;
+    if (refetch) kb += REFETCH_KB;
+    settled += LATENCY.bfcache + (changed && refetch ? REFETCH_MS : 0);
+    if (changed && !refetch) outdated++;
+  }
+  const n = trips.length;
+  return { settledMs: Math.round((settled / n) * 10) / 10, outdatedPct: Math.round((outdated / n) * 1000) / 10, kb: Math.round((kb / n) * 10) / 10 };
+}

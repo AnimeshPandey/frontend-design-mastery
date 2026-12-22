@@ -29,6 +29,14 @@ describe("multi-tenant SaaS front ends", () => {
     expect(decide(t, "workflows", 6_000, ENTITLEMENTS[1])).toBe(true);
   });
 
+  it("a scheduled plan change is always one step up, grandfathered plans included", () => {
+    const names = ["free", "team", "business", "enterprise"];
+    const rank = (p: string) => names.indexOf(p === "team-2023" ? "team" : p);
+    const changing = tenants(mulberry32(97), 2000).filter((t) => t.change);
+    expect(changing.some((t) => t.plan === "team-2023")).toBe(true);
+    for (const t of changing) expect(rank(t.change!.plan)).toBe(Math.min(3, rank(t.plan) + 1));
+  });
+
   it("a build per tenant multiplies builds; an inlined theme never shows the default brand", () => {
     const v = { boot: 900, rtt: 100 };
     expect(theming("a build per tenant", 500, v)).toMatchObject({ builds: 500, cdnObjects: 6000 });

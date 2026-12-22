@@ -39,7 +39,7 @@ export function makeTrace(rng: Rng, seconds: number): number[] {
   return out;
 }
 
-export type Session = { bitrates: number[]; stalls: number; stallS: number; startupS: number; switches: number; qoe: number };
+export type Session = { bitrates: number[]; stalls: number; stallS: number; startupS: number; switches: number; qoe: number; aheadKbits: number[]; stallsAtS: number[] };
 
 /** Plays a video of `segments` segments over the trace in 0.1 s ticks. */
 export function simulate(trace: number[], rule: Rule, segments = 75, maxBufferS = 30, resumeS = SEGMENT_S): Session {
@@ -53,6 +53,10 @@ export function simulate(trace: number[], rule: Rule, segments = 75, maxBufferS 
   let stalls = 0;
   let stallTicks = 0;
   let dl: { left: number; index: number; start: number } | null = null;
+  let fetched = 0;
+  let watched = 0;
+  const aheadKbits: number[] = [];
+  const stallsAtS: number[] = [];
   const total = segments * SEGMENT_S * TICKS_PER_S;
 
   for (let tick = 0; played < total; tick++) {
@@ -66,6 +70,7 @@ export function simulate(trace: number[], rule: Rule, segments = 75, maxBufferS 
         const kbits = LADDER[dl.index]! * SEGMENT_S;
         throughputs.push(kbits / ((tick + 1 - dl.start) / TICKS_PER_S));
         bitrates.push(LADDER[dl.index]!);
+        fetched += kbits;
         buffer += SEGMENT_S * TICKS_PER_S;
         dl = null;
       }
@@ -76,11 +81,14 @@ export function simulate(trace: number[], rule: Rule, segments = 75, maxBufferS 
       if (startup < 0) startup = tick + 1;
     }
     if (playing) {
+      watched += bitrates[Math.floor(played / (SEGMENT_S * TICKS_PER_S))]! / TICKS_PER_S;
       buffer--;
       played++;
+      if (played % TICKS_PER_S === 0) aheadKbits.push(fetched + (dl ? LADDER[dl.index]! * SEGMENT_S - dl.left : 0) - watched);
       if (buffer === 0 && played < total) {
         playing = false;
         stalls++;
+        stallsAtS.push(played / TICKS_PER_S);
       }
     } else if (startup >= 0) stallTicks++;
   }
@@ -88,7 +96,7 @@ export function simulate(trace: number[], rule: Rule, segments = 75, maxBufferS 
   const switches = bitrates.slice(1).filter((b, i) => b !== bitrates[i]).length;
   const stallS = stallTicks / TICKS_PER_S;
   const startupS = startup / TICKS_PER_S;
-  return { bitrates, stalls, stallS, startupS, switches, qoe: qoe(bitrates, stallS, startupS) };
+  return { bitrates, stalls, stallS, startupS, switches, qoe: qoe(bitrates, stallS, startupS), aheadKbits, stallsAtS };
 }
 
 /** Linear QoE per segment, as in the MPC paper: quality minus switch magnitude minus weighted stall and startup seconds. */
@@ -141,5 +149,50 @@ export function createSegmentCache(capacityKbits: number) {
       return true;
     },
     used: () => used,
+  };
+}
+
+
+export const KBITS_PER_MB = 8_000;
+
+export const BUFFER_CAPS = [
+  { how: "buffer up to 10 s", maxBufferS: 10 },
+  { how: "buffer up to 20 s", maxBufferS: 20 },
+  { how: "buffer up to 30 s", maxBufferS: 30 },
+  { how: "buffer up to 60 s", maxBufferS: 60 },
+  { how: "buffer up to 120 s", maxBufferS: 120 },
+] as const;
+export type BufferCap = (typeof BUFFER_CAPS)[number];
+
+// Each whole second before the end is an equally likely stop; data fetched past it is wasted.
+export function bufferCost(traces: number[][], cap: BufferCap, rule: Rule = throughputRule, segments = 75) {
+  let stalls = 0;
+  let kbps = 0;
+  let score = 0;
+  let wasted = 0;
+  let fetched = 0;
+  let stops = 0;
+  let peak = 0;
+  for (const trace of traces) {
+    const s = simulate(trace, rule, segments, cap.maxBufferS);
+    stalls += s.stalls;
+    kbps += s.bitrates.reduce((a, b) => a + b, 0) / segments;
+    score += s.qoe;
+    let watched = 0;
+    s.aheadKbits.slice(0, -1).forEach((ahead, second) => {
+      watched += s.bitrates[Math.floor(second / SEGMENT_S)]!;
+      wasted += ahead;
+      fetched += watched + ahead;
+      stops++;
+    });
+    peak = Math.max(peak, ...s.aheadKbits);
+  }
+  return {
+    stalls,
+    kbps: Math.round(kbps / traces.length),
+    qoe: Math.round((score / traces.length) * 100) / 100,
+    wastedMB: Math.round((wasted / stops / KBITS_PER_MB) * 100) / 100,
+    wastedPct: Math.round((wasted / fetched) * 100),
+    peakMB: Math.round((peak / KBITS_PER_MB) * 10) / 10,
   };
 }

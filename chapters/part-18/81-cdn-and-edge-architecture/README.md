@@ -8,7 +8,7 @@
 
 ## The problem
 
-A shop puts a CDN in front of its server-rendered pages, and the origin still serves two thirds of all requests. Newsletter links carry `utm_source` and a unique `fbclid`, and some links write `view=grid&lang=en` where others write `lang=en&view=grid`, so the same page is cached under thousands of keys. Signed-in pages send `Vary: Cookie`, which gives every user their own copy. And when one product's price changes, someone purges the whole CDN, and the origin takes 2.4 times its normal load for the next ten seconds.
+A shop puts a CDN in front of its server-rendered pages, and the origin still serves two thirds of all requests. Newsletter links carry `utm_source`, Facebook and Instagram ads add a unique `fbclid`, and some links write `view=grid&lang=en` where others write `lang=en&view=grid`, so the same page is cached under thousands of keys. Signed-in pages send `Vary: Cookie`, which gives every user their own copy. And when one product's price changes, someone purges the whole CDN, and the origin takes 2.4 times its normal load for the next ten seconds.
 
 ## How it works
 
@@ -63,7 +63,7 @@ RESULT: edge hit rate 33.8% keyed by the full URL, 60.4% with a normalised key; 
 
 ## Trade-offs
 
-A normalised cache key trades correctness risk for hit rate: dropping a parameter the page actually uses serves the wrong content, so an allowlist of known parameters is safer than a denylist of tracking ones. An origin shield adds a hop to every miss and a single region that can fail, in exchange for far less origin load. Stale-while-revalidate means some users see content up to 300 s old, which is fine for a product description and not for stock levels or prices at checkout. Edge personalisation keeps pages cacheable but moves logic into a runtime with limited CPU time, no direct database and a separate deploy, and the set of variants must stay small or the hit rate collapses again. Surrogate-key purges need every response tagged correctly; a missed tag leaves stale content for the full TTL.
+A normalised cache key trades correctness risk for hit rate: dropping a parameter the page actually uses serves the wrong content, so an allowlist of known parameters is safer than a denylist of tracking ones. An origin shield adds a hop to every miss and a single region that can fail, in exchange for far less origin load. Stale-while-revalidate means some users see content up to 360 s old (60 s fresh plus 300 s stale), which is fine for a product description and not for stock levels or prices at checkout. Edge personalisation keeps pages cacheable but moves logic into a runtime with limited CPU time, a database that is often far from the edge, and a separate deploy, and the set of variants must stay small or the hit rate collapses again. Surrogate-key purges need every response tagged correctly; a missed tag leaves stale content cached until it expires.
 
 **Model limits:** latencies are fixed per hop, every POP gets the same share of traffic, the shield never fails or fills up, a background refresh completes instantly, origin capacity is unlimited, purges reach every POP at the same moment, and popularity does not change over time.
 
@@ -86,7 +86,7 @@ A normalised cache key trades correctness risk for hit rate: dropping a paramete
 5. How would you invalidate a product page and every listing that shows it? *Hint:* Tag responses with surrogate keys and purge by tag: 42 objects instead of 31,377, and no origin spike. *Follow-up:* What happens if a response misses a tag?
 6. How would you protect the origin after a full purge or a cold deploy? *Hint:* Collapse concurrent requests for the same object into one fetch, serve stale while refreshing, and warm the most popular pages first. *Follow-up:* How do you warm a cache without stampeding the origin?
 7. How would you decide what to cache for a server-rendered page with a signed-in header? *Hint:* Cache the shared shell at the edge and load the personal parts separately or fill them in at the edge. *Follow-up:* How does streaming SSR (chapter 26) interact with caching?
-8. How would you debug a page that sometimes shows old content? *Hint:* Read the `Cache-Status` and age headers per layer, check the cache key and Vary, and check which purges ran. *Follow-up:* What would you log at the edge to make this easy next time?
+8. How would you debug a page that sometimes shows old content? *Hint:* Read each layer's `Cache-Status` entry and the `Age` header, check the cache key and Vary, and check which purges ran. *Follow-up:* What would you log at the edge to make this easy next time?
 
 ## Red flags
 

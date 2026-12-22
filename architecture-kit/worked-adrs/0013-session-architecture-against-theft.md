@@ -43,6 +43,6 @@ The browser holds no access or refresh tokens. A backend for frontend on our own
 
 ## Revisit when
 
-- DBSC ships beyond an origin trial in the browsers most customers use, so the unbound fallback can shrink or end.
+- DBSC reaches the browsers and platforms most customers use (it shipped first in Chrome on Windows), so the unbound fallback can shrink or end.
 - Passkey enrollment passes 80%, so step-up can use passkeys only.
-- Infostealers move to driving the browser on the device while the person is active, which DBSC does not prevent.
+- Infostealers move to staying on the device and acting through the browser there, which DBSC does not prevent.

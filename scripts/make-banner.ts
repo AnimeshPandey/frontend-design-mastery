@@ -25,7 +25,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="220" vi
   <text x="342" y="169" text-anchor="middle" fill="${CORAL}" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">11 mocks</text>
   <rect x="640" y="40" width="120" height="140" rx="10" fill="${PANEL}" stroke="${LINE}"/>
   <text x="700" y="90" text-anchor="middle" fill="${MUTED}" font-size="11" font-family="ui-monospace,monospace">RESULT</text>
-  <text x="700" y="120" text-anchor="middle" fill="${TEAL}" font-size="14" font-family="ui-monospace,monospace">23 nodes</text>
+  <text x="700" y="120" text-anchor="middle" fill="${TEAL}" font-size="14" font-family="ui-monospace,monospace">24 nodes</text>
   <text x="700" y="145" text-anchor="middle" fill="${MUTED}" font-size="11" font-family="ui-monospace,monospace">not 50,000</text>
 </svg>
 `;

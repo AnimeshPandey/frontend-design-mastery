@@ -27,7 +27,7 @@ A prompt or a model is code that changes behaviour, and it needs what code relea
 - **400 examples, ship if more pass**: 22 harmful and 499 helpful.
 - **400 examples, ship only if the 95% interval of the paired difference is above zero**: 1 harmful, but only 181 helpful; the rest wait for more evidence.
 
-Pairing matters: both versions answer the same examples, so only the examples whose result flipped carry information, and the interval is much narrower than comparing two separate pass rates. Which gate to use is a product decision: the last row trades throughput for safety, and a margin ("no more than 1 point worse") sits between the two. Evaluation tools such as promptfoo fail a CI build when a threshold is missed; the threshold needs the same statistics.
+Pairing matters: both versions answer the same examples, so only the examples whose result flipped carry information, and the interval is narrower than comparing two separate pass rates (about a third narrower here). Which gate to use is a product decision: the last row trades throughput for safety, and a margin ("no more than 1 point worse") sits between the two. Evaluation tools such as promptfoo fail a CI build when a threshold is missed; the threshold needs the same statistics.
 
 **Check the judge against people, with kappa.** `judge` grades 1,000 answers that people also graded. Raw agreement flatters a judge when most answers pass. Cohen's kappa corrects for the agreement chance alone would give, κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>):
 
@@ -36,13 +36,13 @@ Pairing matters: both versions answer the same examples, so only the examples wh
 - **Criteria plus labelled passes and failures** raise it to 0.74.
 - **One pass/fail criterion per call** raises it to 0.82, and the judge misses 11.3 of every 100 failures.
 
-Landis and Koch's often-quoted bands call 0.61-0.80 substantial and above 0.81 almost perfect, though they are not a standard. Report how many failures the judge catches and how many passes it keeps, separately. Zheng and colleagues found strong models agree with people's preferences over 80% of the time, about as often as people agree with each other, and named position, verbosity and self-enhancement biases. Shankar and colleagues found that people refine their criteria while grading ("criteria drift"), so teams label, write the judge and re-check it again whenever the criteria move.
+Landis and Koch's often-quoted bands call 0.61-0.80 substantial and 0.81-1.00 almost perfect, though the authors called them "clearly arbitrary". Report how many failures the judge catches and how many passes it keeps, separately. Zheng and colleagues found strong models agree with people's preferences over 80% of the time, about as often as people agree with each other, and named position, verbosity and self-enhancement biases. Shankar and colleagues found that people refine their criteria while grading ("criteria drift"), so teams label, write the judge and re-check it again whenever the criteria move.
 
 **Release like code: pinned, staged and watched by slice.** `rollout` replays a year of 50 prompt releases and 4 model updates; evaluation catches 60% of the harmful ones:
 
 - **Editing in production on a model alias that moves** skips evaluation for all 54 changes: 14 harmful changes hit 983,200 sessions.
 - **Evaluating, pinning the model snapshot and switching everyone at once** cuts that to 5 harmful changes and 351,600 sessions. The ones evaluation missed hurt one slice, such as Spanish speakers or one plan, and an overall metric takes a median of 78 hours to notice a drop in 5-20% of traffic.
-- **A 5% canary for 24 hours watching the overall metric** helps little, 221,640 sessions, because the drop is still diluted.
+- **A 5% canary for 24 hours watching the overall metric** cuts that only to 221,640 sessions, because the drop is still diluted.
 - **A canary watching each slice, rolling back on a drop,** catches them in 6 hours: 1,710 sessions.
 
 Each prompt version has an id, ships behind a flag, and is logged with every answer, so an answer can be traced to the prompt and model that produced it. A model upgrade is a release like any other: pin the snapshot, evaluate the new one, and stage it.
@@ -100,15 +100,15 @@ Bigger evaluation sets cost judge calls on every change (800 per change here) an
 
 - [Zheng et al.: judging LLM-as-a-judge](https://arxiv.org/abs/2306.05685): agreement with people, and position, verbosity and self-enhancement biases
 - [Shankar et al.: who validates the validators?](https://arxiv.org/abs/2404.12272): criteria drift, and aligning judges with people
-- [Hamel Husain: creating an LLM judge that drives business results](https://hamel.dev/blog/posts/llm-judge/) and [Eugene Yan: evaluating LLM evaluators](https://eugeneyan.com/writing/llm-evaluators/): binary criteria, expert labels and measuring the judge
+- [Hamel Husain: using LLM-as-a-judge for evaluation](https://hamel.dev/blog/posts/llm-judge/) and [Eugene Yan: evaluating LLM evaluators](https://eugeneyan.com/writing/llm-evaluators/): binary criteria, expert labels and measuring the judge
 - [Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa): the statistic and its interpretation
-- [Anthropic: develop test cases](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [OpenAI: evals](https://platform.openai.com/docs/guides/evals): building evaluation sets
-- [promptfoo: CI/CD](https://www.promptfoo.dev/docs/integrations/ci-cd/), [LangSmith: evaluation](https://docs.smith.langchain.com/evaluation) and [Braintrust](https://www.braintrust.dev/docs/start): running evaluations on every change
+- [Anthropic: define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [OpenAI: evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices): building evaluation sets
+- [promptfoo: CI/CD](https://www.promptfoo.dev/docs/integrations/ci-cd/), [LangSmith: evaluation](https://docs.smith.langchain.com/evaluation) and [Braintrust: run experiments in CI/CD](https://docs.braintrust.dev/evaluate/run-in-ci): running evaluations on every change
 
 ## Interview angle
 
 1. How do you know a prompt change is better? *Hint:* Paired evaluation on enough examples: 10 examples shipped 163 of 280 harmful changes, 400 shipped 22. *Follow-up:* How many examples would you need to see a 1-point change?
-2. Why compare the same examples under both versions? *Hint:* Only flipped examples carry information, so the interval is much narrower. *Follow-up:* What does that require of the evaluation set?
+2. Why compare the same examples under both versions? *Hint:* Only flipped examples carry information, so the interval is narrower, by about a third here. *Follow-up:* What does that require of the evaluation set?
 3. Your LLM judge agrees with people 85% of the time. Is it good? *Hint:* Check kappa: a generic judge at 84.8% had a kappa of 0.37 and passed 60.0 of every 100 failures. *Follow-up:* Which number would you put on a dashboard?
 4. How would you improve a judge? *Hint:* Written criteria, labelled examples, one pass/fail criterion per call: kappa 0.82. *Follow-up:* How often do you re-check it?
 5. Should the app call a model alias that the provider updates? *Hint:* No: pin a snapshot and release upgrades like any change; the alias skipped evaluation for every update. *Follow-up:* What happens when the pinned snapshot is retired?

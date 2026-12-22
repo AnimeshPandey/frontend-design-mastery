@@ -27,7 +27,7 @@ export function record(as: Action[], p: Recording) {
     const logged = p.browser
       ? !a.lost
       : a.kind === "write" || (a.kind === "read" && p.reads) || (a.kind === "export" && (p.serverExports || (p.reads && !a.clientSide)));
-    if (p.browser && a.forged) forged++;
+    if (p.browser && a.forged && !a.lost) forged++;
     if (logged) continue;
     if (a.kind === "read") reads++;
     if (a.kind === "export") exports++;

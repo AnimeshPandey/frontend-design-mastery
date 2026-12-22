@@ -40,6 +40,7 @@ test("lab 108 reports which agent and built-in AI APIs this engine exposes (repo
       secure: isSecureContext,
       "document.modelContext": "modelContext" in document,
       "navigator.modelContext": "modelContext" in navigator,
+      "window.toolManager": "toolManager" in window,
       LanguageModel: "LanguageModel" in g,
       Summarizer: "Summarizer" in g,
       Translator: "Translator" in g,

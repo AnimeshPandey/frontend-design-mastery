@@ -12,7 +12,7 @@ table(
   sc.map((r) => [r.how, r.leaked.toFixed(1), r.rival.toFixed(1), r.missingPreference.toFixed(1)]),
 );
 
-section("[2/3] 10,000 recalls of facts up to 180 days old; 30% changed after they were remembered; 70% came from a system of record");
+section("[2/3] 10,000 recalls of facts up to 180 days old; 30% change within 120 days of being remembered; 70% came from a system of record");
 const rc = recalls(mulberry32(1162), 10_000);
 const fr = FRESH.map((f) => ({ how: f.how, ...fresh(rc, f) }));
 table(

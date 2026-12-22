@@ -85,7 +85,7 @@ describe("deliver", () => {
       { requests: 4, bytes: 3400, delays: [29_100, 29_080, 20_100] },
       { requests: 6, bytes: 4800, delays: [50, 130, 50] },
       { requests: 1, bytes: 1480, delays: [50, 50, 50] },
-      { requests: 1, bytes: 1342, delays: [50, 50, 50] },
+      { requests: 1, bytes: 1336, delays: [50, 50, 50] },
     ]);
   });
 });

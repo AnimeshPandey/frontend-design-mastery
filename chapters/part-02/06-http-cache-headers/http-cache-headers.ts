@@ -80,7 +80,7 @@ export class CachePolicy {
     const ageMs = Math.max(0, now - stored.storedAt);
     const maxAgeMs = cc.maxAgeSec === null ? null : cc.maxAgeSec * 1000;
     const etag = header(stored.headers, "etag");
-    const fresh = maxAgeMs !== null && ageMs <= maxAgeMs;
+    const fresh = maxAgeMs !== null && ageMs < maxAgeMs;
 
     if (cc.noCache) {
       return { outcome: "REVALIDATE", ageMs, maxAgeMs, etag };

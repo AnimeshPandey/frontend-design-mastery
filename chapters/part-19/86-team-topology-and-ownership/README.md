@@ -8,13 +8,13 @@
 
 ## The problem
 
-A front-end group of four teams is organised by layer: a UI components team, a state and data team, a pages and routing team and an API clients team. It looked tidy on the org chart. In practice a typical change, such as adding a field to checkout, touches a component, a store, a page and an API client, so 78% of pull requests need reviews from two or more teams, every team is involved in about half of all changes, and lead times stretch while people wait for each other. Nobody can say which team owns checkout.
+A front-end group of four teams is organised by layer: a UI components team, a state and data team, a pages and routing team and an API clients team. It looked tidy on the org chart. In practice most changes touch more than one layer (adding a field to checkout touches a component, a store, a page and an API client), so 78% of pull requests need reviews from two or more teams, every team is involved in about half of all changes, and lead times stretch while people wait for each other. Nobody can say which team owns checkout.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-`history` generates 2,000 pull requests over 28 modules: 6 product areas (checkout, search, catalog, account, analytics, content) times 4 layers, plus 4 shared modules (design system, HTTP client, router, i18n). Most pull requests touch one to three layers of one product area; 12% also touch another area and 15% touch a shared module. `crossTeam` counts the pull requests that need more than one team and prices lead time at 1 day plus 1.5 days per extra team (illustrative). With `byLayer` ownership, 78% cross teams, at 2.04 teams per pull request and 2.56 days.
+`history` generates 2,000 pull requests over 28 modules: 6 product areas (checkout, search, catalog, account, analytics, content) times 4 layers, plus 4 shared modules (design system, HTTP client, router, i18n). Most pull requests touch one to three layers of one product area; each also has a 12% chance of touching one more random module, usually in another area, and a 15% chance of touching a shared module. `crossTeam` counts the pull requests that need more than one team and prices lead time at 1 day plus 1.5 days per extra team (illustrative). With `byLayer` ownership, 78% cross teams, at 2.04 teams per pull request and 2.56 days.
 
 `coChange` measures how often two modules change in the same pull request (the Jaccard index: changes to both over changes to either), and `cluster` merges modules by average-linkage clustering until no pair of groups is similar enough. It recovers the 6 product areas exactly, and leaves the 4 shared modules alone because they change with everything and with nothing in particular. `ownershipFromClusters` gives each cluster to a stream-aligned team and the shared modules to a platform team: 25% of pull requests cross teams, at 1.40 days. When the platform team ships shared modules as versioned releases that product teams upgrade, instead of product teams editing them in place, `viaReleases` drops those edits from product pull requests and 9% still cross teams, at 1.14 days.
 
@@ -83,7 +83,7 @@ Teams aligned to product areas own a change from end to end, which cuts hand-off
 
 ## Interview angle
 
-1. Why does ownership by layer slow a front-end group down? *Hint:* A typical feature touches components, state, pages and API clients, so 78% of pull requests here needed two or more teams. *Follow-up:* When does a layer team make sense?
+1. Why does ownership by layer slow a front-end group down? *Hint:* Most features touch more than one of components, state, pages and API clients, so 78% of pull requests here needed two or more teams. *Follow-up:* When does a layer team make sense?
 2. How would you find better team boundaries from data? *Hint:* Mine version control for modules that change together and cluster them; here clustering recovered all 6 product areas and cut cross-team changes to 25%. *Follow-up:* What can co-change data not tell you?
 3. What should a platform team own, and how should others consume it? *Hint:* Code that changes with everything, such as the design system or HTTP client, consumed as versioned releases: cross-team changes fell from 25% to 9%. *Follow-up:* What does version skew cost the platform team?
 4. How does Conway's law show up in a front-end codebase? *Hint:* Module boundaries and APIs end up matching team boundaries, so layer teams produce layer-shaped code with chatty interfaces between layers. *Follow-up:* How would you use that deliberately?
@@ -114,6 +114,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - [Chapter 66](../../part-16/66-dependency-graph-health/) (dependency graph health): enforcing boundaries between modules
-- [Chapter 65](../../part-16/65-monorepo-and-build-caching/) (monorepo and build caching): what ownership looks like in a monorepo
-- [Chapter 84](../84-decision-frameworks-and-adrs/) (decision frameworks and ADRs): a reorganisation is a one-way door
+- [Chapter 65](../../part-16/65-monorepo-and-build-caching/) (monorepo and build caching): building only the packages a change can reach in a shared repository
+- [Chapter 84](../84-decision-frameworks-and-adrs/) (decision frameworks and ADRs): a decision that affects more than one team, such as a reorganisation, is a one-way door
 - [Architecture kit](../../../architecture-kit/): the review checklist's questions on ownership

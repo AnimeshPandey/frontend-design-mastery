@@ -8,7 +8,7 @@
 
 ## The problem
 
-A product search has eight facets: a text query, a category, brands, a price range, a minimum rating, an in-stock toggle and a sort order. If those live only in component memory, the address bar never changes: a user who copies the link to share a filtered view sends the plain search page. In the demo, 100 seeded filter states shared as links reproduce 0 of 100 when the state lives in memory and 100 of 100 when it lives in the URL. Moving state into the URL brings its own trap: calling `pushState` on every keystroke turns a 40-character query into 40 history entries, and the user must press Back 40 times to leave the page. Replacing the entry while typing leaves 1.
+A product search has eight facets: a text query, a category, brands, a minimum and a maximum price, a minimum rating, an in-stock toggle and a sort order. If those live only in component memory, the address bar never changes: a user who copies the link to share a filtered view sends the plain search page. In the demo, 100 seeded filter states shared as links reproduce 0 of 100 when the state lives in memory and 100 of 100 when it lives in the URL. Moving state into the URL brings its own trap: calling `pushState` on every keystroke turns a 40-character query into 40 history entries, and the user must press Back 40 times just to get back to the empty search page. Replacing the entry while typing leaves 1.
 
 ## How it works
 
@@ -16,7 +16,7 @@ A product search has eight facets: a text query, a category, brands, a price ran
 
 `Filters` is the state and `DEFAULTS` its starting value. `toSearch(filters)` writes only the values that differ from the defaults, with brands sorted, so the default view has a clean URL and equal filters produce the same string. `fromSearch(search)` is the reverse, and it treats the URL as user input: unknown categories and sort orders fall back to defaults, unknown brands are dropped, numbers are rounded and clamped, `max` cannot go below `min`, and the query is cut to 100 characters. The demo feeds it a hand-edited link with a negative price, a huge maximum, a non-numeric rating, a script tag as the sort and a duplicated brand, and gets back just `brand=acme`.
 
-`shareLinks(rng, n, store)` generates seeded filter states with `randomFilters`, builds the link each store would show, opens it with `fromSearch` and counts how many reproduce the original. `createHistory` models the session history stack with `push`, `replace` and `back`, where pushing after Back drops the forward entries. `typeQuery(text, policy)` types a query and records each keystroke either with a push or, after one push when typing starts, with a replace, then counts entries and the Back presses needed to leave the search page.
+`shareLinks(rng, n, store)` generates seeded filter states with `randomFilters`, builds the link each store would show, opens it with `fromSearch` and counts how many reproduce the original. `createHistory` models the session history stack with `push`, `replace` and `back`, where pushing after Back drops the forward entries. `typeQuery(text, policy)` types a query and records each keystroke either with a push or, after one push when typing starts, with a replace, then counts the entries added and the Back presses needed to get back to the empty search page.
 
 ## The code
 
@@ -37,13 +37,13 @@ MODEL: a product search with 8 facets (q, category, brands, min, max, rating, in
 [1/3] 100 seeded filter states shared as links
 state lives in     links reproduced
 -----------------  ----------------
-component memory   0 of 100        
-URL search params  100 of 100      
+component memory   0 of 100
+URL search params  100 of 100
 [2/3] Typing a 40-character query
 history policy             history entries  Back presses to leave
 -------------------------  ---------------  ---------------------
-pushState per keystroke    40               40                   
-replaceState while typing  1                1                    
+pushState per keystroke    40               40
+replaceState while typing  1                1
 [3/3] A hand-edited link is parsed, not trusted
   min=-50&max=9e9&rating=banana&sort=<script>&brand=acme&brand=acme → brand=acme
 
@@ -54,7 +54,7 @@ RESULT: shared links: memory reproduces 0 of 100, URL state 100 of 100.
 
 ## Trade-offs
 
-The URL is the only state that survives a reload, a new tab, a bookmark and a shared link, and the router already owns it (chapter 25). The cost is a serialization format you now support forever, because old links keep arriving; a parser that must accept anything; a length limit of a few thousand characters in practice; and URLs that end up in logs, analytics and referrer headers, so nothing private belongs there. Not everything should go in: scroll position, an open dropdown or a hover state are tied to one visit and belong in history entry state, which Back and Forward restore without making the link longer. Push or replace is a product decision: push when the user would expect Back to undo the change (a new search, a page of results), replace for refinements in progress (typing, dragging a slider).
+The URL is the only state that survives a reload, a new tab, a bookmark and a shared link, and the router already owns it (chapter 25). The cost is a serialization format you now support forever, because old links keep arriving; a parser that must accept anything; a length limit (Apache and nginx reject request lines over about 8 KB by default); and URLs that end up in logs, analytics and referrer headers, so nothing private belongs there. Not everything should go in: scroll position, an open dropdown or a hover state are tied to one visit and belong in history entry state, which Back and Forward restore without making the link longer. Push or replace is a product decision: push when the user would expect Back to undo the change (a new search, a page of results), replace for refinements in progress (typing, dragging a slider).
 
 **Model limits:** filters change atomically and links are opened by the same version of the app, so there is no migration of old link formats, no server rendering, no length limit and no encoding edge cases beyond what `URLSearchParams` handles. The counts show the principle: state that is not in the URL cannot be shared, and history entries follow how often you push, not how much the user changed.
 

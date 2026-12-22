@@ -107,17 +107,13 @@ export function unsafeConcat(parts: string[]): string {
 export const PLURAL_LOCALES = ["en", "fr", "pl", "ru", "ar"] as const;
 
 const slavicTeensForgotten = (n: number) => (n === 1 ? "one" : n % 10 >= 2 && n % 10 <= 4 ? "few" : "many");
-const pickPluralRule = (n: number, l: string) => {
-  if (!l.startsWith("pl")) return n === 1 ? "one" : "other";
-  if (n === 1) return "one";
-  const t = n % 100;
-  return n % 10 >= 2 && n % 10 <= 4 && !(t >= 12 && t <= 14) ? "few" : "many";
-};
+const everyCategory = (l: string) =>
+  Object.fromEntries(new Intl.PluralRules(l).resolvedOptions().pluralCategories.map((c) => [c, c])) as PluralForms;
 
 export const PLURAL_PICKERS: { how: string; pick: (n: number, locale: string) => string }[] = [
   { how: "n === 1 ? one : other, in every locale", pick: (n) => (n === 1 ? "one" : "other") },
   { how: "hand-written few/many for pl and ru, teens forgotten", pick: (n, l) => (l === "pl" || l === "ru" ? slavicTeensForgotten(n) : n === 1 ? "one" : "other") },
-  { how: "this chapter's pickPlural: Polish rule, English elsewhere", pick: pickPluralRule },
+  { how: "this chapter's pickPlural: Polish rule, English elsewhere", pick: (n, l) => pickPlural(n, everyCategory(l), l) },
   { how: "Intl.PluralRules", pick: (n, l) => new Intl.PluralRules(l).select(n) },
 ];
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { lttb, makeSeries, minMax, rangeKept, spikesKept, stride } from "./timeseries-downsampling-and-charts.js";
+import { lttb, m4, makeSeries, minMax, pixelError, rangeKept, spikesKept, stride } from "./timeseries-downsampling-and-charts.js";
 
 const series = (...ys: number[]) => Float64Array.from(ys);
 
@@ -38,6 +38,31 @@ describe("downsamplers", () => {
     for (let seed = 0; seed < 30; seed++) {
       const { ys } = makeSeries(mulberry32(seed), 20_000, 5);
       if (rangeKept(ys, minMax(ys, 200)) !== 1) throw new Error(`seed ${seed} lost an extreme`);
+    }
+  });
+});
+
+describe("pixelError", () => {
+  it("counts the pixels each method gets wrong on a 3 × 5 chart", () => {
+    const ys = series(1, 2, 4, 3, 1, 2, 1, 2, 0, 2, 2, 3, 2, 2, 4);
+    expect(m4(ys, 12)).toEqual([0, 2, 4, 5, 8, 9, 10, 14]);
+    expect(pixelError(ys, 3, 5)).toEqual({
+      linePixels: 10,
+      methods: [
+        { points: 3, missing: 7, extra: 0, wrongPct: 70 },
+        { points: 3, missing: 4, extra: 0, wrongPct: 40 },
+        { points: 6, missing: 0, extra: 2, wrongPct: 20 },
+        { points: 12, missing: 0, extra: 1, wrongPct: 10 },
+        { points: 8, missing: 0, extra: 0, wrongPct: 0 },
+      ],
+    });
+  });
+
+  it("property: M4 draws exactly the pixels of every point", () => {
+    for (let seed = 0; seed < 10; seed++) {
+      const { ys } = makeSeries(mulberry32(seed), 20_000, 5);
+      const { missing, extra } = pixelError(ys, 200, 100).methods.at(-1)!;
+      if (missing + extra !== 0) throw new Error(`seed ${seed}: M4 got ${missing + extra} pixels wrong`);
     }
   });
 });

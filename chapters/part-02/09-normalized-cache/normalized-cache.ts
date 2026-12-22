@@ -79,7 +79,7 @@ export type Update = (typeof UPDATES)[number];
 
 export function renameCost(lists: number[][], edits: [number, number][], u: Update) {
   const total = lists.reduce((a, l) => a + l.length, 0);
-  let stale = 0;
+  const lastEdit = new Map<number, number>();
   let requests = 0;
   let rows = 0;
   for (const [li, ri] of edits) {
@@ -87,13 +87,16 @@ export function renameCost(lists: number[][], edits: [number, number][], u: Upda
     const shown = lists.map((l) => l.filter((x) => x === user).length);
     const copies = shown.reduce((a, b) => a + b, 0);
     if (u.kind === "patch-one") {
-      stale += copies - shown[li]!;
+      lastEdit.set(user, li);
       rows += shown[li]!;
     } else if (u.kind === "refetch") {
       requests += lists.length;
       rows += total;
     } else rows += u.kind === "store" ? total : copies;
   }
+  // Only the list behind a user's latest rename shows the newest name.
+  let stale = 0;
+  for (const [user, li] of lastEdit) stale += lists.reduce((a, l, i) => (i === li ? a : a + l.filter((x) => x === user).length), 0);
   return { stale, requests, rows };
 }
 

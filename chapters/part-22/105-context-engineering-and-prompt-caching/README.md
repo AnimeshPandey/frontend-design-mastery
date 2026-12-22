@@ -8,7 +8,7 @@
 
 ## The problem
 
-A support copilot sends the model 6,000 tokens of tool definitions and a 3,500-token system prompt on every turn, then the whole conversation so far. Providers cache prompts by prefix: if a request starts with exactly the same tokens as a recent one, the model skips most of the work for that part, and those tokens cost a tenth of the price. A prompt that changes near the top gets none of that.
+A support copilot sends the model 6,000 tokens of tool definitions and a 3,500-token system prompt on every turn, then the whole conversation so far. Providers cache prompts by prefix: if a request starts with exactly the same tokens as a recent one, the model skips most of the work for that part, and those tokens typically cost a tenth of the price or less. A prompt that changes near the top gets none of that.
 
 Three habits made the copilot slower and more expensive than it needed to be:
 
@@ -28,7 +28,7 @@ Context engineering is deciding which tokens go into each request and in what or
 - **The time at the top of the system prompt** reads 0.0% and costs $1038: unstable prompts with caching on cost more than no caching.
 - **Tools listed in a new order on 30% of requests** (a tool list built from an unordered set, or filtered per user each turn) reads 52.9%. A change to tools invalidates everything after them.
 - **A stable prefix, with the time in the latest message**, reads 75.4% at $318 and a median first token of 0.54 s.
-- **A 1-hour cache** costs 2x to write but survives the 15% of gaps that last 6-40 minutes: 88.5% read at $265, and a 95th-percentile first token of 0.99 s instead of 3.66 s.
+- **A 1-hour cache** costs 2x to write but survives the 15% of gaps that last 6-40 minutes: 88.5% read at $265, and a 95th-percentile first token of 0.99 s instead of 3.66 s with no caching.
 
 The general rule is chapter 06's cache key: anything that varies per request (time, user name, a request id, retrieved documents) goes after the stable part, never before it.
 
@@ -44,7 +44,7 @@ This is the knapsack problem from the second challenge: each item can go in full
 **Clear old tool results in batches.** `agentRun` follows 300 agent runs of 60 steps with a breakpoint after the system prompt and one at the end. Long agent runs need **tool result clearing** or **compaction** (replacing the history with a summary), but both change the prefix:
 
 - **Keeping everything** reads 95.5% from the cache, reaches 179,997 tokens and compacts 0.92 times a run, at $2.36.
-- **Clearing results older than 5 steps at every step** keeps the prompt under 75,717 tokens but changes it every step, so only the tools and system prompt are read: 32.1%, $4.99 a run.
+- **Clearing results older than 5 steps at every step** keeps the prompt at or under 75,717 tokens but changes it every step, so after the first few steps only the tools and system prompt are read: 32.1%, $4.99 a run.
 - **Clearing all but the last 5 results once past 100,000 tokens** pays for one rewrite per clear: 92.4% read, $1.99, and no compaction.
 
 Anthropic's context-editing API exists for this: clearing starts past a token threshold, and a minimum amount to clear makes each cache rewrite worth it.
@@ -95,18 +95,18 @@ RESULT: the current time at the top of the system prompt read nothing from the c
 <!-- demo-output:end -->
 ## Trade-offs
 
-A stable prefix means the system prompt cannot greet the user by name or mention the time, and tools cannot be filtered per user without fixing their order; per-user facts move into a later message. A 1-hour cache doubles write cost and pays off only when people come back after more than 5 minutes. Summaries are cheap to send but lose detail, and producing them costs a model call. Relevance ranking needs a retriever that can be wrong. Clearing tool results saves tokens but the agent may need a cleared result again and must fetch it, so it suits results that can be re-read, like files and search results.
+A stable prefix means the system prompt cannot greet the user by name or mention the time, and tools cannot be filtered per user without fixing their order; per-user facts move into a later message. A 1-hour cache writes at 2x the input price instead of 1.25x and pays off only when people come back after more than 5 minutes. Summaries are cheap to send but lose detail, and producing them costs a model call. Relevance ranking needs a retriever that can be wrong. Clearing tool results saves tokens but the agent may need a cleared result again and must fetch it, so it suits results that can be re-read, like files and search results.
 
-**Model limits:** one conversation per cache, so the tools and system prompt are never shared across users as they are in production; prices and multipliers from one provider's list; a linear accuracy penalty for context length that ignores where a fact sits; relevance as a noisy score, not a real retriever; summaries that keep a needed fact at a fixed rate; time to first token as a linear function of uncached tokens; no output tokens except the compaction summary.
+**Model limits:** one conversation per cache, so the tools and system prompt are never shared across users as they are in production; prices and multipliers from one provider's list; a linear accuracy penalty for context length that ignores where a fact sits; relevance as a noisy score, not a real retriever; summaries that keep a needed fact at a fixed rate; time to first token as a linear function of uncached tokens, with cached tokens at a tenth of the weight; no output tokens except the compaction summary.
 
 Provider facts change often. The ones this model relies on, as published in December 2026:
 
 | | Anthropic | OpenAI |
 |---|---|---|
-| How caching starts | `cache_control` on a block, or once on the request for automatic caching | On by default from 1,024 tokens; explicit breakpoints on newer models |
+| How caching starts | `cache_control` on a block, or once on the request for automatic caching | On by default; on GPT-5.6 and later from 1,024 tokens, with optional explicit breakpoints |
 | Prefix order | tools, then system, then messages | the whole rendered prefix, tools and history included, must match |
 | Lifetime | 5 minutes, renewed on each hit; 1 hour optional | 30 minutes or 12 hours on newer models |
-| Price | writes 1.25x (5 minutes) or 2x (1 hour), reads 0.1x for most models | reads 0.1x on most newer models; writes 1.25x or 2.5x |
+| Price | writes 1.25x (5 minutes) or 2x (1 hour), reads 0.1x, or 0.05x on Opus and Sonnet 5.5 and later and 0.025x on Fable and Mythos 5.1 and later | on newer models, reads 0.1x on most and writes 1.25x (30 minutes) or 2.5x (12 hours); no write charge on older ones |
 | Usage fields | `cache_creation_input_tokens`, `cache_read_input_tokens` | `cached_tokens`, `cache_write_tokens` |
 
 ## How it's done in production
@@ -123,11 +123,11 @@ Provider facts change often. The ones this model relies on, as published in Dece
 
 1. Why can turning on prompt caching make an app more expensive? *Hint:* Writes cost 1.25x; with the time at the top of the system prompt nothing was read, so 1,000 conversations cost $1038 instead of $830. *Follow-up:* How would you find which block breaks the prefix?
 2. Where does per-request data go in a prompt? *Hint:* After the stable part: tools, then system, then history, then the latest message with the time and user details. *Follow-up:* What if tools must differ per user?
-3. When is a 1-hour cache worth twice the write price? *Hint:* When people come back after more than 5 minutes; here it raised reads from 75.4% to 88.5% and cut the 95th-percentile first token to 0.99 s. *Follow-up:* What would you measure to decide?
+3. When is a 1-hour cache worth its 2x write price? *Hint:* When people come back after more than 5 minutes; here it raised reads from 75.4% to 88.5% and cut the 95th-percentile first token to 0.99 s. *Follow-up:* What would you measure to decide?
 4. Why not send the whole history if the model's window fits it? *Hint:* Sending 182,682 tokens answered 72.6%, a 30,000-token budget with summaries 86.4%, at $118 instead of $548 per 1,000 questions. *Follow-up:* How would you test whether a needed fact survives summarising?
 5. How does a frontend help keep the prefix stable? *Hint:* It assembles or sends the request: stable ordering of tools and attachments, no timestamps or ids in system text. *Follow-up:* Which test catches a regression?
 6. How would you keep a 60-step agent inside its context window? *Hint:* Clear old tool results or compact, in batches: clearing every step cost $4.99 a run, batches past 100,000 tokens $1.99. *Follow-up:* Which results should never be cleared?
-7. What does a cache breakpoint's lookback limit mean for tool-heavy turns? *Hint:* A turn that adds more than 20 blocks finds no earlier entry unless another breakpoint sits closer. *Follow-up:* Where would you place the four breakpoints?
+7. What does a cache breakpoint's lookback limit mean for tool-heavy turns? *Hint:* A turn that adds 20 or more blocks finds no earlier entry unless another breakpoint sits closer; on the Claude API a run of parallel tool calls, or of their results, counts as one block. *Follow-up:* Where would you place the four breakpoints?
 8. How do you show caching in your cost dashboard? *Hint:* Record read, write and uncached tokens per request from the usage fields, as chapter 94 records token usage. *Follow-up:* What alert would catch a prefix that stopped hitting?
 
 ## Red flags

@@ -31,9 +31,9 @@ export function virtualize(input: VirtualizerInput): VirtualizerWindow {
     Math.max(0, totalHeight - viewportHeight),
   );
   const firstVisible = Math.floor(clampedScroll / rowHeight);
-  const visibleCount = Math.ceil(viewportHeight / rowHeight);
+  const lastVisible = Math.ceil((clampedScroll + viewportHeight) / rowHeight);
   const start = Math.max(0, firstVisible - overscan);
-  const end = Math.min(rowCount, firstVisible + visibleCount + overscan);
+  const end = Math.min(rowCount, lastVisible + overscan);
   const offsetY = start * rowHeight;
 
   return {

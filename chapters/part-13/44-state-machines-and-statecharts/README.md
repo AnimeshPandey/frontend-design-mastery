@@ -8,13 +8,13 @@
 
 ## The problem
 
-A fetch button usually starts with three booleans: `loading`, `error` and `success`. Three booleans can represent 8 combinations, but the button has only 4 valid ones: idle, loading, success and failure. Each handler sets its own flag and clears the obvious one, and the other 4 combinations become reachable: a retry after an error shows a spinner and the old error together, and a response that arrives after a cancel shows an error next to a success. In the demo's 10,000 seeded events, with double clicks, cancels and late responses, the flags reach all 4 impossible combinations and spend 6,461 steps in one. A state machine for the same button reaches 0.
+A fetch button usually starts with three booleans: `loading`, `error` and `success`. Three booleans can represent 8 combinations, but the button has only 4 valid ones: idle, loading, success and failure. Each handler sets its own flag and clears the obvious one, and the other 4 combinations become reachable: a retry after an error shows a spinner and the old error together, and a failed retry, or a rejection that arrives after a cancel, shows an error next to the old success. In the demo's 10,000 seeded events, with double clicks, cancels and late responses, the flags reach all 4 impossible combinations and spend 6,461 steps in one. A state machine for the same button reaches 0.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-`flagReducer(flags, event)` is the boolean version, written the way handlers usually are: `FETCH` sets `loading`, `RESOLVE` sets `success` and clears the other two, `REJECT` sets `error`, and `CANCEL` clears `loading`. `combo` names the current combination and `isImpossible` flags any with more than one flag set.
+`flagReducer(flags, event)` is the boolean version, written the way handlers usually are: `FETCH` sets `loading`, `RESOLVE` sets `success` and clears the other two, `REJECT` sets `error` and clears `loading`, and `CANCEL` clears `loading`. `combo` names the current combination and `isImpossible` flags any with more than one flag set.
 
 `createMachine(config)` takes an `initial` state and, for each state, the events it handles in `on`. `transition(state, event)` returns the target, or the same state when the current state does not handle the event, so a late `RESOLVE` while idle does nothing. `fetchMachine` declares the four states, and `reachable(events)` walks the transitions to confirm only those four exist. `flagsOf(state)` projects a state back onto the three flags for rendering, so every projection is valid by construction.
 
@@ -39,13 +39,13 @@ MODEL: a fetch button, 10,000 seeded events with double clicks, cancels and late
 [1/3] State space
 model                 representable                              valid
 --------------------  -----------------------------------------  -----
-3 boolean flags       2^3 = 8 combinations                       4    
-finite state machine  4 states: idle, loading, success, failure  4    
+3 boolean flags       2^3 = 8 combinations                       4
+finite state machine  4 states: idle, loading, success, failure  4
 [2/3] What the run reached
 model          impossible combos  steps in one  late events applied
 -------------  -----------------  ------------  -------------------
-boolean flags  4                  6461          403                
-state machine  0                  0             0                  
+boolean flags  4                  6461          403
+state machine  0                  0             0
   Flags reached: error+success, loading+error, loading+error+success, loading+success.
   The machine ignored 1618 events its current state does not handle.
 [3/3] What the numbers mean
@@ -72,10 +72,10 @@ A machine makes impossible states unrepresentable and puts every transition in o
 
 ## Interview angle
 
-1. Why do boolean flags for async UI produce bugs? *Hint:* Three flags represent 8 combinations and the UI has 4 valid ones; any handler that forgets to clear a flag reaches an invalid one, as the demo's flags do in 6,461 of 10,000 steps. *Follow-up:* Which invalid combination did your last project actually ship?
+1. Why do boolean flags for async UI produce bugs? *Hint:* Three flags represent 8 combinations and the UI has 4 valid ones; a handler that forgets to clear a flag can reach an invalid one, as the demo's flags do in 6,461 of 10,000 steps. *Follow-up:* Which invalid combination did your last project actually ship?
 2. What does a state machine guarantee, and what does it not? *Hint:* It can only be in a declared state and only moves along declared transitions; it does not stop a stale response for an older request from being accepted while a newer one loads. *Follow-up:* How do you combine a machine with request ids from chapter 08?
 3. What should a machine do with an event its current state does not handle? *Hint:* Ignore it, which is what discards a late response after cancel; in development, log it so a missing transition is noticed. *Follow-up:* When should an unhandled event be an error instead?
-4. How is a statechart different from a flat state machine? *Hint:* It adds hierarchy (a parent handles events for all its children), parallel regions, history and delayed transitions, which keep the state count from exploding. *Follow-up:* How many flat states would an editor with three independent toggles need?
+4. How is a statechart different from a flat state machine? *Hint:* It adds hierarchy (a parent handles events for all its children, so shared transitions are written once), parallel regions (which keep the state count from exploding), history and delayed transitions. *Follow-up:* How many flat states would an editor with three independent toggles need?
 5. What is a history state for? *Hint:* Leaving a compound state and coming back resumes its last child, such as returning to the preview tab after saving. *Follow-up:* Shallow or deep history: which do you need for nested tabs?
 6. Why must delayed transitions be cancelled on exit? *Hint:* A timer started by a toast state that fires after the user closed it would close or open the wrong toast; exiting the state must clear its timers. *Follow-up:* How do you test that without waiting in real time?
 7. When is a discriminated union enough instead of a machine library? *Hint:* When there are few states and transitions live in one reducer; a library pays off with hierarchy, timers, parallel regions and visualisation. *Follow-up:* How would you migrate a union to a machine later?

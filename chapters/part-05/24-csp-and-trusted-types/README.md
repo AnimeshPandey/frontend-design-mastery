@@ -10,7 +10,7 @@
 
 ## The problem
 
-XSS mitigations stack: escaping, sanitization, **CSP**, and **Trusted Types**. A strict `script-src` without `'unsafe-inline'` blocks inline scripts unless nonced. TT makes assigning a raw string to an HTML sink throw.
+XSS mitigations stack: escaping, sanitization, **CSP**, and **Trusted Types**. A strict `script-src` without `'unsafe-inline'` blocks inline scripts unless they carry its nonce or hash. TT makes assigning a raw string to an HTML sink throw.
 
 ## How it works
 
@@ -24,7 +24,7 @@ A policy is parsed into directives, and each script attempt is checked against `
 
 CSP is defense in depth: it limits the damage when an XSS bug slips through, so it complements output encoding and sanitizing rather than replacing them.
 
-Allowlists of script hosts are weak in practice: an allowed host that serves JSONP, an old copy of a framework or user uploads lets an attacker run script inside the policy. Current guidance is a strict policy built on nonces or hashes with `'strict-dynamic'`, which trusts scripts that nonced scripts load and makes supporting browsers ignore the host list. Trusted Types needs `require-trusted-types-for 'script'` in the policy and named policies created at startup; [chapter 129](../../part-25/129-dom-xss-gadgets-and-sanitizers/) shows why a pass-through default policy protects nothing.
+Allowlists of script hosts are weak in practice: an allowed host that serves JSONP, an old copy of a framework or user uploads lets an attacker run script inside the policy. Current guidance is a strict policy built on nonces or hashes with `'strict-dynamic'`, which trusts scripts that nonced scripts load and makes supporting browsers ignore the host list. Trusted Types needs `require-trusted-types-for 'script'` in the policy and named policies, best created once at startup; [chapter 129](../../part-25/129-dom-xss-gadgets-and-sanitizers/) shows why a pass-through default policy protects nothing.
 
 The third comparison runs five `script-src` shapes against 7 attacks and 5 scripts the app needs (an inline bootstrap, `/app.js`, a tag manager loader, a script that loader inserts, and a chart library from a CDN). A host allowlist with `'unsafe-inline'` let 4 attacks run: injected inline script, an injected event handler, a JSONP callback on an allowed host and an old framework build on the allowed CDN, whose script gadgets turn markup into code. Dropping `'unsafe-inline'` left the last 2 and broke the inline bootstrap. A nonce stopped all of those but let 1 through: an injected `<base>` tag moved the nonced `/app.js` to the attacker's host, and the browser loaded it with the nonce attached. Adding `base-uri 'none'` brought attacks to 0, but the script the tag manager inserts has no nonce, so it was blocked. Adding `'strict-dynamic'` let that script load and let 1 attack through: trusted code that loads a URL read from the page now runs whatever the URL points at. Trusted Types closes that gap, because `script.src` then needs a `TrustedScriptURL` from a policy.
 
@@ -79,9 +79,9 @@ RESULT: inline blocked=true; string sink rejected=true; TrustedHTML assigns=1.
 | Breakage | Can brick the app | Safe to deploy first |
 | TT | Hard fails bad sinks | Adopt gradually |
 
-Enforcing CSP can break pages that rely on inline code, so ship report-only first and read the reports. Trusted Types adds a second gate at the sink, but adopting it means every HTML assignment needs a policy.
+Enforcing CSP can break pages that rely on inline code, so ship report-only first and read the reports. Trusted Types adds a second gate at the sink, but adopting it means every string sent to an HTML or script sink needs a policy.
 
-A host allowlist is only as strong as the weakest file on every allowed host, which no one audits. Nonces move trust from hosts to the page's own markup, so they need `base-uri 'none'` beside them, and `'strict-dynamic'` moves part of it again, to whatever code the nonced scripts run.
+A host allowlist is only as strong as the weakest file on every allowed host, including hosts you do not control. Nonces move trust from hosts to the page's own markup, so they need `base-uri 'none'` beside them, and `'strict-dynamic'` moves part of it again, to whatever code the nonced scripts run.
 
 **Model limits:** script-src checks for inline, external and eval cases with nonces; it omits hashes, report-only mode and Trusted Types default policies. The policy comparison matches hosts by prefix, gives every allowlist the same five hosts and models `base-uri` as the only other directive; it leaves out `object-src`, and attacks that need no script at all, such as dangling markup that leaks a token or a form posted to another site.
 
@@ -101,7 +101,7 @@ A host allowlist is only as strong as the weakest file on every allowed host, wh
 5. When do you choose a nonce over a hash? *Hint:* Nonces suit server-rendered pages with a fresh value per response; hashes suit static inline blocks that never change. *Follow-up:* What breaks nonces on a CDN-cached page (challenge 1)?
 6. What problem do Trusted Types solve beyond CSP? *Hint:* They guard the DOM sinks: the demo's string assignment to `innerHTML` was rejected and only a `TrustedHTML` value got through. *Follow-up:* What does a pass-through default policy do to that guarantee?
 7. How do you roll CSP out without breaking production? *Hint:* Ship report-only, fix each violation, then enforce route by route with an easy rollback (challenge 2 compares the two modes). *Follow-up:* How do you tell extension noise from real attacks in the reports?
-8. Why is CSP a second line and not the fix for XSS? *Hint:* It limits what injected code can load and run, but the injection is still there, and attacks that need no script, such as dangling markup, pass straight through. *Follow-up:* What does output encoding catch that CSP cannot?
+8. Why is CSP a second line and not the fix for XSS? *Hint:* It limits what injected code can load and run, but the injection is still there, and attacks that need no script, such as dangling markup, get past `script-src`. *Follow-up:* What does output encoding catch that CSP cannot?
 
 ## Red flags
 
@@ -120,5 +120,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - [Chapter 22](../22-xss-safe-html/) XSS sinks
-- [Chapter 26](../../part-06/26-ssr-hydration/) SSR nonce propagation
+- [Chapter 26](../../part-06/26-ssr-hydration/) (SSR and hydration): the server-rendered pages that nonces suit
 - [Chapter 129](../../part-25/129-dom-xss-gadgets-and-sanitizers/) (DOM XSS, gadgets and sanitizers): Trusted Types policies that hold

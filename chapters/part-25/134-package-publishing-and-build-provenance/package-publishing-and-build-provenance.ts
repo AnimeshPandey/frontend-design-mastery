@@ -147,3 +147,42 @@ export function trustDowngrades(history: { version: string; publishedAt: number;
   }
   return refused;
 }
+
+
+export const PROVENANCE_SHARE = 0.3;
+export const MOVED_REPO_SHARE = 0.02;
+
+export type Update = { kind: "legitimate" | "token" | "attacker-ci" | "own-workflow"; hadProvenance: boolean; built: "none" | "same" | "other" };
+
+const ATTACK_BUILT = { token: "none", "attacker-ci": "other", "own-workflow": "same" } as const;
+
+// A legitimate update built in another repository means the repository moved.
+export function updates(rng: Rng, legitimate: number, perAttack: number): Update[] {
+  const make = (kind: Update["kind"]): Update => {
+    const hadProvenance = kind === "own-workflow" || rng.next() < PROVENANCE_SHARE;
+    const built = kind !== "legitimate" ? ATTACK_BUILT[kind] : !hadProvenance ? "none" : rng.next() < MOVED_REPO_SHARE ? "other" : "same";
+    return { kind, hadProvenance, built };
+  };
+  return [
+    ...Array.from({ length: legitimate }, () => make("legitimate")),
+    ...(["token", "attacker-ci", "own-workflow"] as const).flatMap((k) => Array.from({ length: perAttack }, () => make(k))),
+  ];
+}
+
+export const VERIFY = [
+  { how: "signatures and attestations verified (npm audit signatures)", require: false, pin: false },
+  { how: "provenance required on every package", require: true, pin: false },
+  { how: "repository pinned once a package has provenance", require: false, pin: true },
+  { how: "both: provenance required and the repository pinned", require: true, pin: true },
+] as const;
+export type Verify = (typeof VERIFY)[number];
+
+export function accepts(u: Update, v: Verify) {
+  if (v.require && u.built === "none") return false;
+  return !(v.pin && u.hadProvenance && u.built !== "same");
+}
+
+export function verify(us: Update[], v: Verify) {
+  const installed = (kind: Update["kind"]) => us.filter((u) => u.kind === kind && accepts(u, v)).length;
+  return { token: installed("token"), attackerCi: installed("attacker-ci"), ownWorkflow: installed("own-workflow"), refused: us.filter((u) => u.kind === "legitimate" && !accepts(u, v)).length };
+}

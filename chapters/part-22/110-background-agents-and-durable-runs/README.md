@@ -10,7 +10,7 @@
 
 A sales assistant runs in the background: it finds leads, reads their history, drafts emails, waits for a manager to approve them, sends them and logs each one in the CRM. A run is 10-80 steps and takes about 12 minutes; some wait days for the approval. The first version ran each agent as a long request on a web server, and the servers were restarted, scaled down or redeployed about once an hour:
 
-- **A crash ended the run.** 82.3% of runs finished, and 150 per 1,000 stopped after sending some emails but before logging them.
+- **A crash ended the run.** 82.3% of runs finished, and 150 per 1,000 stopped half done, with some emails or CRM writes already made.
 - **The fix was to retry the whole run.** Every run finished, but each crash redid the steps before it: 1,467 minutes of model calls and tools per 1,000 runs, and 835 emails and CRM writes done twice.
 - **Runs waiting for an approval held a worker.** 156.7 worker-hours per 1,000 runs were spent waiting, and 162 of 290 waits were lost to a restart before the manager answered.
 - **Deploys changed the steps under running runs.** Runs that resumed on the new code skipped the new step without anyone noticing.
@@ -26,11 +26,11 @@ Chapter 53 made one request survive a flaky network; this chapter makes a run of
 - **Saving a checkpoint after each step** lets a run continue where it stopped: 31 minutes redone per 1,000 runs instead of 1,467. But a crash after an email is sent and before the checkpoint is saved sends it again: 17 per 1,000 runs.
 - **A journal plus idempotency keys** closes that gap: each effect carries a key built from the run and the step, such as `run-7:send`, and the service that performs it does it once per key and returns the saved result for a retry. Duplicates fell to 0.
 
-This is durable execution. Temporal, Restate, Inngest, Cloudflare Workflows and Vercel's Workflow DevKit all record each step's result; when a run resumes, the code runs again from the top and each finished step returns its recorded result instead of running. Two rules follow, and every engine's documentation repeats them: the code between steps must make the same calls in the same order every time (no clocks, random numbers or unordered maps deciding which step comes next), and anything with an effect belongs inside a step, with a key. Stripe's idempotency keys are the model for the receiving side: kept for 24 hours, rejected if reused with different parameters, and answered with the first response, even an error.
+This is durable execution. Temporal, Restate, Inngest, Cloudflare Workflows and Vercel's Workflow SDK all record each step's result; when a run resumes, the code runs again from the top and each finished step returns its recorded result instead of running. Two rules follow, and every engine's documentation repeats them in some form. First, the code between steps must make the same calls every time: no clocks, random numbers or unordered maps deciding which step comes next, unless the engine makes them replay-safe, as Temporal's TypeScript SDK and the Workflow SDK do. Temporal also needs the same order, because it matches steps by position; Inngest and Cloudflare Workflows match them by name. Second, anything with an effect belongs inside a step, with a key. Stripe's v1 API idempotency keys are the model for the receiving side: kept for at least 24 hours, rejected if reused with different parameters, and answered with the first response, even a 500 error.
 
 **Park runs that wait for people.** `wait` gives 290 runs an approval that comes within minutes, hours or days:
 
-- **Holding the worker with a 1-hour timeout** spends 112.7 worker-hours per 1,000 runs and loses 167 of 290 waits, mostly to the timeout.
+- **Holding the worker with a 1-hour timeout** spends 112.7 worker-hours per 1,000 runs and loses 167 of 290 waits, most of them answers that came after the hour.
 - **Holding it without a timeout** spends 156.7 and loses 162 to restarts.
 - **Parking the run** writes a "waiting for approval" entry, frees the worker, and resumes the run when the answer arrives as a signal or event: 0.0 worker-hours, 0 of 290 lost. The median run resumes 1.63 hours after it parks, because people take that long to answer.
 - **Parking and notifying the person** brings the median down to 0.41 hours.
@@ -41,10 +41,10 @@ Cloudflare Workflows' `step.waitForEvent`, Temporal's signals and Step Functions
 
 - **Resuming from saved state on the new code** silently skips the new step in 829 runs: nothing compares the code with what the run has already done.
 - **Replaying the journal on the new code** catches it and fails the same 829 runs with a non-determinism error: safe, but still 829 failed runs.
-- **Branching on a version marker** (Temporal's `patched()`) keeps both paths in the code until the oldest run drains, 3 days here; then `deprecatePatch()`, then delete the old path.
+- **Branching on a version marker** (Temporal's `patched()`) keeps both paths in the code until the oldest run drains, 3 days here; then delete the old path and swap `patched()` for `deprecatePatch()`, and later remove that too.
 - **Pinning each run to the version it started on** keeps old workers running for those 3 days instead.
 
-**Let the UI follow a run it did not start.** A background run outlives the tab that started it. The UI lists runs from the server, and subscribes to one with a stream whose events have ids, so a reconnect sends `Last-Event-ID` and catches up from there (chapter 87). The AI SDK's resumable streams store the stream in Redis and resume it from a `GET` endpoint; its docs warn that stopping the stream in the browser is only a disconnect, so cancelling the run needs its own endpoint. The events themselves are chapter 88's: steps started and finished, state snapshots and deltas, and an interrupt when the run parks for a person.
+**Let the UI follow a run it did not start.** A background run outlives the tab that started it. The UI lists runs from the server, and subscribes to one with a stream whose events have ids, so a reconnect sends `Last-Event-ID` and catches up from there (chapter 28). The AI SDK's resumable streams store the stream in Redis and resume it from a `GET` endpoint; its docs warn that stopping the stream in the browser is only a disconnect, so cancelling the run needs its own endpoint. The events themselves are chapter 88's: steps started and finished, state snapshots and deltas, and an interrupt when the run parks for a person.
 
 ## The code
 
@@ -100,7 +100,7 @@ A durable engine is another service to run, and its rules (deterministic code be
 - [Temporal: workflow definitions](https://docs.temporal.io/workflow-definition) and [versioning in TypeScript](https://docs.temporal.io/develop/typescript/versioning): determinism, replay, and `patched()` for changing running code
 - [Inngest: how functions are executed](https://www.inngest.com/docs/learn/how-functions-are-executed): memoized steps and re-running from the top
 - [Cloudflare Workflows: rules of workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/): idempotent steps, state only from step results, deterministic step names
-- [Restate: durable execution](https://docs.restate.dev/concepts/durable_execution), [DBOS architecture](https://docs.dbos.dev/architecture) and [Workflow DevKit: workflows and steps](https://useworkflow.dev/docs/foundations/workflows-and-steps): the same idea in other engines
+- [Restate: durable execution](https://docs.restate.dev/concepts/durable_execution), [DBOS architecture](https://docs.dbos.dev/architecture) and [Workflow SDK: workflows and steps](https://workflow-sdk.dev/docs/foundations/workflows-and-steps): the same idea in other engines
 - [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests): what the receiving side of an idempotency key does
 - [AWS Step Functions: callback tasks](https://docs.aws.amazon.com/step-functions/latest/dg/callback-task-sample-sqs.html): parking a run until something answers
 - [AI SDK: resuming streams](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams) and [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html): following a run from the browser after a reconnect

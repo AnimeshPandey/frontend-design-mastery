@@ -16,7 +16,7 @@ Some updates must feel instant, such as a click or a keystroke, while others, su
 
 ![Diagram](diagram.svg)
 
-`createScheduler(clock)` accepts `Update`s marked `urgent` or `transition`, each with a fake `workMs`, and `flush()` returns the commit order: an urgent update commits before a transition that was scheduled earlier. `createSuspense(clock)` models a resource with `read(key, delayMs)` that stays `pending` until it resolves, while `showingFallback` and `fallbackVisibleMs` report how long the fallback was on screen. In the demo an urgent click commits before the earlier transition list, and a 100 ms resource shows its fallback for 100 ms.
+`createScheduler(clock)` accepts `Update`s marked `urgent` or `transition`, each with a fake `workMs`, and `flush()` returns the commit order: an urgent update commits before a transition that was scheduled earlier. `createSuspense(clock)` models a resource with `read(key, delayMs)` that stays `pending` until it resolves, while `showingFallback` and `fallbackVisibleMs` report whether the fallback is on screen and for how long. In the demo an urgent click commits before the earlier transition list, and a 100 ms resource shows its fallback for 100 ms.
 
 The third comparison adds interruption. `typing` produces 200 words, 1187 keys about 180 ms apart with a pause after each word, typed into a filter whose list takes 120 ms to render. With a plain `setState` on every key the input and the list render together, so each character waited for the list: 144 ms p75, and the slow keys queued behind each other. Debouncing for 300 ms kept typing at 2 ms but showed results 420 ms after the last key, and a render that started during a slow gap still blocked the next key. Updating the list in `startTransition` let React render it in 5 ms slices and drop the render whenever a key arrived: input stayed at 2 ms p75 and results came 123 ms after the last key. The price was 106.5 s of render work for queries that were already replaced, close to the 118.4 s the synchronous version spent. Memoizing the rows so the render took 30 ms brought results to 32 ms and the thrown-away work to 29.6 s.
 
@@ -61,11 +61,11 @@ RESULT: commit order: urgent-click → transition-list; fallback visible 100ms.
 
 ## Trade-offs
 
-Transitions keep input responsive by deferring non-urgent renders, but they add latency to the deferred result and do nothing when the time goes to a slow event handler or a network wait. Suspense lets you declare loading boundaries instead of threading flags, yet nested boundaries that fetch in sequence recreate the waterfall from chapter 07. External stores read during an interruptible render can tear, so they need a subscription API that reads a consistent snapshot.
+Transitions keep input responsive by deferring non-urgent renders, but they add latency to the deferred result and do not shorten a slow event handler or a network wait. Suspense lets you declare loading boundaries instead of threading flags, yet nested boundaries that fetch in sequence recreate the waterfall from chapter 07. External stores read during an interruptible render can tear, so they need a subscription API that reads a consistent snapshot.
 
 A transition keeps input responsive; it does not make the render cheaper, and it spends CPU on work it throws away. Make the render cheaper first, then let the transition keep what remains out of the way of the keyboard.
 
-**Model limits:** two priorities and a resource that resolves after a fixed delay; it omits lanes, entangled transitions and streaming server rendering. The typing comparison gives every render the same cost, slices render work in fixed 5 ms steps and leaves out the commit and paint that follow each render.
+**Model limits:** two priorities and a resource that resolves after a fixed delay; it omits lanes, entangled transitions, streaming server rendering and React's 300 ms throttle on revealing suspended content, which would keep this 100 ms fallback up for about 300 ms. The typing comparison gives every render the same cost, slices render work in fixed 5 ms steps and leaves out the commit and paint that follow each render.
 
 ## How it's done in production
 
@@ -73,7 +73,7 @@ A transition keeps input responsive; it does not make the render cheaper, and it
 - React [`Suspense`](https://react.dev/reference/react/Suspense): loading boundaries and what they reveal together
 - React [`startTransition`](https://react.dev/reference/react/startTransition): the same priority split outside a component
 - React [`useSyncExternalStore`](https://react.dev/reference/react/useSyncExternalStore): consistent reads from stores, the tearing fix
-- React [v18 release notes](https://react.dev/blog/2022/03/29/react-v18): the original explanation of concurrent features
+- React [v18 release notes](https://react.dev/blog/2022/03/29/react-v18): the release post that introduced concurrent features
 
 ## Interview angle
 
@@ -84,7 +84,7 @@ A transition keeps input responsive; it does not make the render cheaper, and it
 5. Why make the render cheaper before reaching for a transition? *Hint:* Memoized rows cut the render to 30 ms: results in 32 ms and thrown-away work down to 29.6 s. *Follow-up:* Which profiler view shows the render cost per row?
 6. What does `useDeferredValue` do, and how does it differ from a transition? *Hint:* It lets a value lag behind the urgent one without a separate state update; a transition wraps an update you control. *Follow-up:* Which would you use for a value that comes from props?
 7. What is tearing, and how do you avoid it? *Hint:* Parts of the UI show different values of the same external state during an interrupted render; read stores through `useSyncExternalStore` (challenge 1 detects it). *Follow-up:* Why can a plain module variable tear?
-8. How do Suspense waterfalls relate to chapter 07? *Hint:* A Suspense boundary that starts fetching only when it renders delays the ones below it; start the fetches early and in parallel (challenge 2 compares both). *Follow-up:* Where do you start the fetch?
+8. How do Suspense waterfalls relate to chapter 07? *Hint:* A component that fetches only when it renders delays every Suspense boundary below it; start the fetches early and in parallel (challenge 2 compares both). *Follow-up:* Where do you start the fetch?
 
 ## Red flags
 

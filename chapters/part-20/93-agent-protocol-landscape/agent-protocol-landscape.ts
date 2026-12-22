@@ -4,7 +4,7 @@ export const PROTOCOLS = [
   { name: "AG-UI", edge: "agent and user-facing app", carries: "runs, messages, tool calls, state and interrupts as events", transport: "HTTP and SSE, or a binary encoding", negotiation: "unknown events dropped, agent capabilities" },
   { name: "MCP", edge: "agent and its tools and data", carries: "tools, resources and prompts", transport: "JSON-RPC 2.0 over stdio or streamable HTTP", negotiation: "protocol version per request, extensions in capabilities" },
   { name: "MCP Apps", edge: "a tool and the user, as a view", carries: "an HTML view in a sandboxed iframe", transport: "JSON-RPC 2.0 over postMessage", negotiation: "the io.modelcontextprotocol/ui extension, then ui/initialize" },
-  { name: "A2A", edge: "agent and another agent", carries: "tasks and messages", transport: "JSON-RPC 2.0 over HTTP, SSE for streaming", negotiation: "an Agent Card at /.well-known/agent-card.json" },
+  { name: "A2A", edge: "agent and another agent", carries: "tasks and messages", transport: "JSON-RPC 2.0, gRPC or HTTP+JSON/REST", negotiation: "an Agent Card at /.well-known/agent-card.json" },
   { name: "A2UI", edge: "agent and UI, as data", carries: "declarative components from the host's catalog", transport: "streamed JSON", negotiation: "the components the host registered" },
 ];
 

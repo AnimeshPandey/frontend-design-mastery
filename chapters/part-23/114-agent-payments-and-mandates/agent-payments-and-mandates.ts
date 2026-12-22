@@ -106,7 +106,7 @@ export type Retry = (typeof RETRY)[number];
 
 export type Payment = { timeouts: { landed: boolean }[]; restarted: boolean };
 
-// 5% of calls time out (up to 3 attempts), and the first attempt had landed 60% of the time; 2% of runs restart after paying.
+// 5% of calls time out (up to 3 attempts), and a timed-out call had landed 60% of the time; 2% of runs restart after paying.
 export function payments(rng: Rng, n: number): Payment[] {
   return Array.from({ length: n }, () => {
     const timeouts: { landed: boolean }[] = [];

@@ -28,3 +28,10 @@ describe("payback", () => {
     expect(payback({ ...build, minutesAfter: 23 }).week).toBeNull();
   });
 });
+
+describe("optimum", () => {
+  it("refuses more than 30 items instead of overflowing its 32-bit subset mask", () => {
+    const items = Array.from({ length: 31 }, (_, k) => ({ name: `i${k}`, kind: "debt" as const, points: 1, value: 1 }));
+    expect(() => optimum(items, 5)).toThrow(RangeError);
+  });
+});

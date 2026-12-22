@@ -81,7 +81,7 @@ Storage decides what injected script can copy; lifetime and revocation decide ho
 
 - OWASP [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html): cookie attributes and rotation
 - MDN [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies): `Secure`, `HttpOnly` and `SameSite` in practice
-- IETF [RFC 6265bis draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis): the current cookie spec, including `SameSite` and prefixes
+- IETF [RFC 6265bis draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis): the update that replaces RFC 6265, approved and awaiting publication, including `SameSite` and prefixes
 - OWASP [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html): double-submit and header checks
 
 ## Interview angle
@@ -90,9 +90,9 @@ Storage decides what injected script can copy; lifetime and revocation decide ho
 2. Why do localStorage tokens fail under XSS? *Hint:* Script copies them, and with no revocation a stolen 24 h JWT stayed usable for 12 h on average. *Follow-up:* Would a shorter lifetime change the answer?
 3. Does keeping the access token in memory help? *Hint:* A 15-minute in-memory token gave an attacker 0.1 h after an XSS copy, but injected script can still read it while the tab is open. *Follow-up:* Where does the refresh token live, and why?
 4. What protects against malware that copies the browser profile? *Hint:* Not storage: the 30-day cookie still gave 11.9 h until detection, and only the 8 h session cut it to 3.2 h, at 22 sign-ins a month. *Follow-up:* How do device-bound sessions change this?
-5. How do SameSite Lax, Strict and None differ? *Hint:* Strict never sends the cookie cross-site, Lax sends it on top-level GET navigations, and None sends it everywhere but requires Secure. *Follow-up:* Why does a state-changing GET stay open to CSRF under Lax?
+5. How do SameSite Lax, Strict and None differ? *Hint:* Strict never sends the cookie cross-site, Lax sends it on top-level GET navigations, and None also sends it cross-site where third-party cookies are allowed, but requires Secure. *Follow-up:* Why does a state-changing GET stay open to CSRF under Lax?
 6. How do you defend a cookie session against CSRF? *Hint:* SameSite plus an anti-CSRF token or a custom header check, and verify the Origin (challenge 2 compares double-submit with SameSite). *Follow-up:* Why is a CORS policy not a CSRF defence?
-7. How should refresh token rotation behave? *Hint:* Issue a new refresh token on each use, invalidate the old one and treat reuse as theft (challenge 1). *Follow-up:* What does the user see when reuse is detected?
+7. How should refresh token rotation behave? *Hint:* Issue a new refresh token on each use and invalidate the old one; reuse of an old one means theft, so revoke the active one too (challenge 1 builds both). *Follow-up:* What does the user see when reuse is detected?
 8. What must be cleared on logout? *Hint:* The server session, cookies, local and session storage, caches and in-memory tokens, plus a server-side revoke. *Follow-up:* How do you log out other devices?
 
 ## Red flags
@@ -104,7 +104,7 @@ Storage decides what injected script can copy; lifetime and revocation decide ho
 
 ## Challenges
 
-1. **`createRefreshRotator`**: rotate refresh tokens and invalidate the previous one.
+1. **`createRefreshRotator`**: rotate refresh tokens, reject the previous one, and revoke the family when an old one is replayed.
 2. **`createCsrfGuard`**: compare double-submit tokens against cross-site requests.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-05/23-tokens-and-storage).

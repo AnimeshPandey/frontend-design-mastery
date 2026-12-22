@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mulberry32 } from "../../../lib/rng.js";
-import { createAuthServer, randomString, s256, signIns, xssAftermath } from "./oauth-oidc-pkce-for-spas.js";
+import { mulberry32, type Rng } from "../../../lib/rng.js";
+import { SILENT_SIGN_IN, createAuthServer, randomString, s256, signIns, silentSignIn, xssAftermath, type SilentSignIn } from "./oauth-oidc-pkce-for-spas.js";
 
 describe("authorization server", () => {
   it("hashes the RFC 7636 Appendix B verifier to its challenge", () => {
@@ -43,5 +43,32 @@ describe("attacks", () => {
     const rotating = xssAftermath(rng(), "memory, rotating refresh token, 24 h limit", 200);
     expect(rotating.exfiltrated).toBe(200);
     expect(rotating.meanHours).toBeLessThan(24);
+  });
+});
+
+describe("silentSignIn", () => {
+  const scripted = (ints: number[]): Rng => ({ next: () => 0, int: () => ints.shift()! });
+
+  it("outlasts rotation and DPoP with the script's own tokens, but not a confidential backend", () => {
+    const draws: Record<SilentSignIn["kind"], number[]> = {
+      localStorage: [10, 0],
+      rotating: [10, 340, 5, 0, 340, 12],
+      dpop: [10, 0],
+      mediating: [10, 10, 0, 5],
+      bff: [10, 0],
+    };
+    expect(SILENT_SIGN_IN.map((c) => silentSignIn(scripted(draws[c.kind]), c, 2))).toEqual([
+      { ownTokens: 2, copiedHours: 720, signInHours: 720 },
+      { ownTokens: 2, copiedHours: 3, signInHours: 24 },
+      { ownTokens: 2, copiedHours: 0, signInHours: 24 },
+      { ownTokens: 0, copiedHours: 0.125, signInHours: 0.125 },
+      { ownTokens: 0, copiedHours: 0, signInHours: 0 },
+    ]);
+  });
+
+  it("copying only matches xssAftermath for the storages both compare", () => {
+    for (const [i, storage] of [[0, "localStorage, refresh token lasts 30 days"], [1, "memory, rotating refresh token, 24 h limit"], [4, "backend-for-frontend, HttpOnly session cookie"]] as const) {
+      expect(silentSignIn(mulberry32(5), SILENT_SIGN_IN[i], 300).copiedHours).toBe(xssAftermath(mulberry32(5), storage, 300).meanHours);
+    }
   });
 });

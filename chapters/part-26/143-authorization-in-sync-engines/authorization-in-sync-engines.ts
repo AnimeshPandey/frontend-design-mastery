@@ -65,7 +65,7 @@ const firstFrom = (from: number, ok: (d: number) => boolean) => {
   return DAYS;
 };
 
-// The weekly search-index rebuild runs on the first online day of each week.
+// The search index rebuilds on the first day of each week, skipped if offline.
 export function removedAt(u: User, leave: number, s: Sync) {
   if (s.id === "all") return DAYS;
   if (s.id === "subscribe") return u.resets.find((r) => r >= leave) ?? DAYS;

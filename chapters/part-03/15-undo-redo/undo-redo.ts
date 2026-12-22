@@ -119,8 +119,8 @@ export function createHistoryStack<S>(
       const entry = undoStack.pop();
       if (!entry) return;
       const after = state;
-      state = entry.before;
       const inverse = entry.command.invert(entry.before);
+      state = inverse.apply(after);
       // Store redo as re-apply of original command from restored state.
       redoStack.push({
         command: {

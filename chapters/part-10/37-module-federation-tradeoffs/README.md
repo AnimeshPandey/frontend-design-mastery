@@ -16,9 +16,9 @@ Module federation lets separately built and deployed applications load each othe
 
 ![Diagram](diagram.svg)
 
-`createFederationModel()` registers a host and remotes with their dependencies as `Package`s, each with a name, size and version. `bundleBytes('shared')` counts a dependency once when versions match, while `'isolated'` counts it per remote and lists the duplicates. `loadRemote(name)` reports whether the host stayed up and whether the remote loaded, returning an error such as `remote-unavailable` when a remote is down. In the demo, sharing React gives 290,000 bytes against 390,000 isolated, and a down checkout remote leaves the host up with the admin remote still loading.
+`createFederationModel()` registers a host and remotes with their dependencies as `Package`s, each with a name, size and version. `bundleBytes('shared')` counts a dependency once when versions match, while `'isolated'` counts it per remote and lists the duplicates. `loadRemote(name)` reports whether the host stayed up and whether the remote loaded, returning an error such as `remote-unavailable` when a remote is down. In the demo, shared mode gives 290,000 bytes against 390,000 isolated; the admin remote's React 18.3.0 still counts as a second copy, because the model shares only exact version matches. A down checkout remote leaves the host up with the admin remote still loading.
 
-The third comparison prices loading the remotes. A page shows two remotes of 60 KB and 80 KB beside a 150 KB host that carries React, and `links` draws 10,000 loads with round trips from 50 ms up and between 2 and 12 ms per KB. Built as one app with route chunks, the page needed 4 requests and 290 KB and loaded in 3064 ms p75. With federation the host finds its remotes at runtime: it loads, then fetches each 10 KB remote entry, then each module, two more round trips in a chain, for 3551 ms p75. Writing the entries and modules into the HTML as preloads, which needs the server to know the page's remotes, removed the chain and gave 3258 ms; the 20 KB of entries remain. When one remote shipped its own copy of React because its version did not match the host's, the page grew to 410 KB and 4503 ms, and two Reacts on one page also break shared hooks and context.
+The third comparison prices loading the remotes. A page shows two remotes of 60 KB and 80 KB beside a 150 KB host that carries React, and `links` draws 10,000 loads with round trips from 50 ms up and between 2 and 12 ms per KB. Built as one app with route chunks, the page needed 4 requests and 290 KB and loaded in 3064 ms p75. With federation the host finds its remotes at runtime: it loads, then fetches each 10 KB remote entry, then each module, two more round trips in a chain, for 3551 ms p75. Writing the entries and modules into the HTML as preloads, which needs the server to know the page's remotes, removed the chain and gave 3258 ms; the 20 KB of entries remain. When one remote shipped its own copy of React because the host's React did not satisfy the remote's required version, the page grew to 410 KB and 4503 ms, and two Reacts on one page also break shared hooks and context.
 
 ## The code
 
@@ -70,8 +70,8 @@ Runtime composition costs round trips that a single build does not pay, so make 
 
 - webpack [Module Federation](https://webpack.js.org/concepts/module-federation/): hosts, remotes and the `shared` configuration
 - [Module Federation](https://module-federation.io/): the bundler-independent project and its runtime
-- Martin Fowler [Micro Frontends](https://martinfowler.com/articles/micro-frontends.html): integration approaches and their trade-offs
-- [micro-frontends.org](https://micro-frontends.org/): the original case for independently deployed front ends
+- Cam Jackson (martinfowler.com), [Micro Frontends](https://martinfowler.com/articles/micro-frontends.html): integration approaches and their trade-offs
+- Michael Geers, [micro-frontends.org](https://micro-frontends.org/): techniques for one web app built by teams that ship features independently
 - MDN [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap): a native way to share one copy of a module
 
 ## Interview angle

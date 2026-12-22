@@ -50,13 +50,14 @@ export function randomPage(rng: Rng, depth = 3): Component {
 export function findUnserializable(value: unknown, path = "props"): string[] {
   if (value === null || ["string", "number", "boolean", "undefined", "bigint"].includes(typeof value)) return [];
   if (typeof value === "function") return [`${path}: function`];
-  if (typeof value === "symbol") return [`${path}: symbol`];
+  if (typeof value === "symbol") return Symbol.keyFor(value) === undefined ? [`${path}: symbol`] : [];
   if (value instanceof Date) return [];
   if (Array.isArray(value)) return value.flatMap((v, i) => findUnserializable(v, `${path}[${i}]`));
   if (value instanceof Map) return [...value.entries()].flatMap(([k, v]) => [...findUnserializable(k, `${path}.key`), ...findUnserializable(v, `${path}.get(${String(k)})`)]);
   if (value instanceof Set) return [...value].flatMap((v, i) => findUnserializable(v, `${path}.set[${i}]`));
   const proto = Object.getPrototypeOf(value);
-  if (proto !== Object.prototype && proto !== null) return [`${path}: ${proto?.constructor?.name ?? "class"} instance`];
+  if (proto === null) return [`${path}: null-prototype object`];
+  if (proto !== Object.prototype) return [`${path}: ${proto.constructor?.name ?? "class"} instance`];
   return Object.entries(value as Record<string, unknown>).flatMap(([k, v]) => findUnserializable(v, `${path}.${k}`));
 }
 

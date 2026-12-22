@@ -28,6 +28,7 @@ const leak = createLeakyEffectModel();
 for (let i = 0; i < 5; i++) leak.run([i]);
 const clean = createEffectModel();
 for (let i = 0; i < 5; i++) clean.run([i]);
+const cleanAfterRuns = clean.listenerCount();
 clean.unmount();
 
 section("SIMULATION: index keys swap state; effect cleanup vs leak");
@@ -44,7 +45,7 @@ table(
   ["effect", "listeners after 5 runs", "after unmount"],
   [
     ["leaky (no cleanup)", leak.listenerCount(), leak.listenerCount()],
-    ["cleanup model", 5, clean.listenerCount()],
+    ["cleanup model", cleanAfterRuns, clean.listenerCount()],
   ],
 );
 const chat = chatSession(mulberry32(30), 2000);

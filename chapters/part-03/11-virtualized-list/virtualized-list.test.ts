@@ -26,14 +26,12 @@ describe("virtualize", () => {
         rowCount,
         rowHeight,
         viewportHeight,
-        overscan: 2,
+        overscan: 0,
         scrollTop,
       });
-      const firstVisible = Math.floor(
-        Math.min(scrollTop, Math.max(0, rowCount * rowHeight - viewportHeight)) /
-          rowHeight,
-      );
-      const lastVisible = firstVisible + Math.ceil(viewportHeight / rowHeight);
+      const top = Math.min(scrollTop, Math.max(0, rowCount * rowHeight - viewportHeight));
+      const firstVisible = Math.floor(top / rowHeight);
+      const lastVisible = Math.ceil((top + viewportHeight) / rowHeight);
       expect(w.start).toBeLessThanOrEqual(firstVisible);
       expect(w.end).toBeGreaterThanOrEqual(Math.min(rowCount, lastVisible));
     }

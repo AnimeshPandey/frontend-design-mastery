@@ -117,3 +117,54 @@ export function auditStorage(input: {
   }
   return findings.sort((a, b) => a.name.localeCompare(b.name) || a.problem.localeCompare(b.problem));
 }
+
+
+export const SCRIPT_STORAGE_CAP_DAYS = 7;
+export const REASK_DAYS = 180;
+export const CAPPED_SHARE = 0.3;
+export const YEAR_DAYS = 365;
+
+export type Returner = { capped: boolean; granted: boolean; days: number[] };
+
+// A third each come back every 3, 10 or 30 days on average.
+export function returners(rng: Rng, count: number): Returner[] {
+  return Array.from({ length: count }, () => {
+    const capped = rng.next() < CAPPED_SHARE;
+    const granted = choose(rng).size > 1;
+    const mean = [3, 10, 30][Math.floor(rng.next() * 3)]!;
+    const days: number[] = [];
+    for (let d = 0; d < YEAR_DAYS; d += Math.max(1, Math.round(-Math.log(1 - rng.next()) * mean))) days.push(d);
+    return { capped, granted, days };
+  });
+}
+
+export const CONSENT_STORES = [
+  { how: "nothing stored: ask on every visit", kind: "none" },
+  { how: "localStorage, no expiry", kind: "local" },
+  { how: "cookie set by script, 6-month Max-Age", kind: "script" },
+  { how: "cookie set by the server, 6-month Max-Age", kind: "server" },
+] as const;
+export type ConsentStore = (typeof CONSENT_STORES)[number];
+
+// Every visit has a click or tap, so a capped browser keeps script storage while gaps stay under 7 days.
+export function remember(r: Returner, s: ConsentStore) {
+  let answered = -1;
+  let last = -1;
+  let banners = 0;
+  let stale = 0;
+  for (const d of r.days) {
+    const wiped = r.capped && s.kind !== "server" && d - last >= SCRIPT_STORAGE_CAP_DAYS;
+    const expired = s.kind !== "local" && d - answered >= REASK_DAYS;
+    if (s.kind === "none" || answered < 0 || wiped || expired) {
+      banners++;
+      answered = d;
+    } else if (r.granted && d - answered >= REASK_DAYS) stale++;
+    last = d;
+  }
+  return { banners, stale };
+}
+
+export function rememberRun(rs: Returner[], s: ConsentStore) {
+  const mean = (xs: Returner[]) => (xs.length ? Math.round((xs.reduce((a, r) => a + remember(r, s).banners, 0) / xs.length) * 10) / 10 : 0);
+  return { cappedBanners: mean(rs.filter((r) => r.capped)), otherBanners: mean(rs.filter((r) => !r.capped)), stale: rs.reduce((a, r) => a + remember(r, s).stale, 0) };
+}

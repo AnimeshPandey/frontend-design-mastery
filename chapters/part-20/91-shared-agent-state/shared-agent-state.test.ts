@@ -47,3 +47,12 @@ describe("shared agent state", () => {
     }
   });
 });
+
+describe("applyPatch test op", () => {
+  it("compares objects regardless of key order, arrays in order (RFC 6902 §4.6)", () => {
+    const doc = { a: { x: 1, y: [1, { z: 2, w: 3 }] } };
+    expect(applyPatch(doc, [{ op: "test", path: "/a", value: { y: [1, { w: 3, z: 2 }], x: 1 } }]).error).toBeUndefined();
+    expect(applyPatch(doc, [{ op: "test", path: "/a", value: { x: 1, y: [{ z: 2, w: 3 }, 1] } }]).error).toBe("test failed at /a");
+    expect(applyPatch(doc, [{ op: "test", path: "/a", value: { x: 1 } }]).error).toBe("test failed at /a");
+  });
+});

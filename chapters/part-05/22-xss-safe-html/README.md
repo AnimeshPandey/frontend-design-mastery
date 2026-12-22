@@ -10,9 +10,9 @@
 
 ## The problem
 
-Untrusted strings assigned to `innerHTML` (or framework equivalents) become DOM XSS. A **text** sink stores data; an HTML sink parses markup and can run handlers/scripts. Measure with sink counters.
+Untrusted strings assigned to `innerHTML` (or framework equivalents) can become DOM XSS. A **text** sink stores data; an HTML sink parses markup and can run handlers/scripts. Measure with sink counters.
 
-Frameworks escape by default, but escape hatches such as dangerouslySetInnerHTML and URL attributes still reach the same sinks.
+Frameworks escape by default, but escape hatches such as dangerouslySetInnerHTML still reach the same sinks, and URL attributes still need a scheme check: React 19 blocks `javascript:` URLs and no other scheme, and Vue leaves the check to you.
 
 ## How it works
 
@@ -22,11 +22,11 @@ Frameworks escape by default, but escape hatches such as dangerouslySetInnerHTML
 - `renderUnsafeHtml` → increments `executedScripts` for script/on*/javascript: payloads.
 - Trusted HTML is a separate, explicit path.
 
-The unsafe path models what the browser would do with markup: a script tag, an inline handler or a javascript: URL counts as an execution. The text path never builds markup, so its execution count stays at zero by construction.
+The unsafe path counts a script tag, an inline handler or a javascript: URL as an execution. A browser is narrower: a `<script>` inserted through `innerHTML` never runs and a `javascript:` link runs when clicked, but an `onerror` handler like the demo's fires as soon as the image fails to load. The text path never builds markup, so its execution count stays at zero by construction.
 
 Markup that passes a sanitizer can still change what code does: an `id` or `name` attribute can shadow a global the app reads (DOM clobbering), and a library that reads `data-` attributes can turn harmless markup into script (a script gadget). Order matters too. Sanitize last, after markdown rendering or any other transformation, because a later step can rebuild what the sanitizer removed. [Chapter 129](../../part-25/129-dom-xss-gadgets-and-sanitizers/) measures these attacks against real sanitizer settings.
 
-The third comparison shows why escaping depends on where the value lands. `breakouts` places 6 attack strings in 5 contexts (element text, a quoted attribute, an unquoted attribute, an `href` and a string inside a script) and counts those that start markup, leave their attribute or string, or run as a URL. With no escaping, 15 of 30 placements broke out. Escaping only `<`, `>` and `&` stopped text injection but still let 11 through, because quotes and spaces were left alone. Full HTML escaping, quotes included, brought it to 5: spaces still end an unquoted attribute, and `javascript:alert(1)` contains nothing to escape. It is also wrong inside a script, where `&quot;` is not decoded and shows up as literal text. An encoder chosen for each context (HTML entities for text and attributes, every symbol encoded in an unquoted attribute, a scheme allowlist for URLs, JSON with `<` written as `\u003c` for script strings) let none through.
+The third comparison shows why escaping depends on where the value lands. `breakouts` places 6 attack strings in 5 contexts (element text, a quoted attribute, an unquoted attribute, an `href` and a string inside a script) and counts those that start markup, leave their attribute or string, or run as a URL. With no escaping, 15 of 30 placements broke out. Escaping only `<`, `>` and `&` stopped text injection but still let 11 through: 10 through the quotes and spaces it left alone, 1 as a `javascript:` URL. Full HTML escaping, quotes included, brought it to 5: spaces still end an unquoted attribute, and `javascript:alert(1)` contains nothing to escape. It is also wrong inside a script, where `&quot;` is not decoded and shows up as literal text. An encoder chosen for each context (HTML entities for text and attributes, every symbol encoded in an unquoted attribute, a scheme allowlist for URLs, JSON with `<` written as `\u003c` for script strings) let none through.
 
 ## The code
 
@@ -83,16 +83,16 @@ Escaping is only safe for the context it was written for. Templating engines tha
 - OWASP [Cross Site Scripting](https://owasp.org/www-community/attacks/xss/): stored, reflected and DOM variants
 - OWASP [XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html): output encoding rules by context
 - [DOMPurify](https://github.com/cure53/DOMPurify): the maintained sanitizer to use instead of a regex
-- MDN [`innerHTML` security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML): why `textContent` is the safe default
+- MDN [`innerHTML` security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations): why `textContent` is the safe default
 
 ## Interview angle
 
 1. Show a DOM XSS and fix it. *Hint:* An image tag with an onerror handler ran once through `innerHTML` and never through `textContent`. *Follow-up:* Where does framework escaping stop protecting you?
 2. When, if ever, is `innerHTML` acceptable? *Hint:* Only for trusted, static or sanitized strings through an explicit, reviewed path, never for raw user input. *Follow-up:* Who reviews that path?
-3. Why is escaping `<` and `>` not enough? *Hint:* It stopped markup in text but 11 of 30 placements still broke out, through quotes in attributes and script strings. *Follow-up:* Which characters does an attribute value need escaped?
+3. Why is escaping `<` and `>` not enough? *Hint:* It stopped markup in text but 11 of 30 placements still broke out, through quotes, spaces in unquoted attributes and a `javascript:` URL. *Follow-up:* Which characters does an attribute value need escaped?
 4. Is full HTML escaping safe everywhere? *Hint:* No: 5 placements still broke out, because spaces end an unquoted attribute and `javascript:` has nothing to escape. *Follow-up:* What does HTML escaping do to a value inside a script tag?
 5. How do you put user data into an inline script safely? *Hint:* Serialize it as JSON and write `<` as `\u003c`, or `</script>` ends the script block whatever the JavaScript escaping. *Follow-up:* Why is a separate JSON script element or a data attribute often better?
-6. Why are `javascript:` and `data:` URLs dangerous in `href`? *Hint:* They run script or load attacker content when followed, so allow only listed schemes such as http, https and mailto (challenge 1). *Follow-up:* What else can appear in a URL attribute?
+6. Why are `javascript:` and `data:` URLs dangerous in `href`? *Hint:* A `javascript:` URL runs script in the page when followed, and `data:` can carry attacker HTML that browsers block only as a top-level page, so allow only listed schemes such as http, https and mailto (challenge 1). *Follow-up:* What else can appear in a URL attribute?
 7. What are the risks in a markdown-to-HTML pipeline? *Hint:* Markdown can embed raw HTML and link URLs, so render a safe subset and sanitize last, after every transformation (challenge 2). *Follow-up:* Where would you put the sanitizer?
 8. Why is CSP a mitigation and not a fix? *Hint:* It limits what injected script can do but leaves the injection in place, and misconfigured policies are common. *Follow-up:* What does a nonce add?
 

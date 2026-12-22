@@ -90,3 +90,42 @@ export function planIsolation(page: Resource[]) {
   }));
   return plans[1]!.blockers.length < plans[0]!.blockers.length ? plans[1]! : plans[0]!;
 }
+
+
+export const ENGINES = [
+  { name: "Chromium", coepCredentialless: true, iframeCredentialless: true },
+  { name: "Firefox", coepCredentialless: true, iframeCredentialless: false },
+  { name: "Safari", coepCredentialless: false, iframeCredentialless: false },
+] as const;
+export type Engine = (typeof ENGINES)[number];
+
+export const PORTABLE_FIXES: typeof FIXES = {
+  ...FIXES,
+  "video player iframe": { fix: "the vendor serves the player with COEP require-corp and CORP cross-origin", apply: (r) => ({ ...r, frameCoep: true, corp: "cross-origin" }) },
+};
+
+const FIX_SETS: Record<"none" | "chapter" | "portable", typeof FIXES> = { none: {}, chapter: FIXES, portable: PORTABLE_FIXES };
+
+export const ENGINE_PLANS = [
+  { how: "require-corp, no fixes", coep: "require-corp", fixes: "none" },
+  { how: "credentialless, no fixes", coep: "credentialless", fixes: "none" },
+  { how: "require-corp, the fixes above", coep: "require-corp", fixes: "chapter" },
+  { how: "credentialless, the fixes above", coep: "credentialless", fixes: "chapter" },
+  { how: "require-corp, the fixes above, video vendor sends COEP and CORP", coep: "require-corp", fixes: "portable" },
+] as const;
+export type EnginePlan = (typeof ENGINE_PLANS)[number];
+
+// An engine without credentialless keeps COEP unsafe-none and ignores the attribute.
+export function inEngine(page: Resource[], coep: Coep, e: Engine) {
+  const enforced: Coep = coep === "credentialless" && !e.coepCredentialless ? "unsafe-none" : coep;
+  const iso = isolated("same-origin", enforced);
+  const blocked = page.filter((r) => load({ ...r, credentiallessFrame: !!r.credentiallessFrame && e.iframeCredentialless }, enforced) === "blocked").length;
+  return { isolated: iso, blocked, ms: filterTime(iso) };
+}
+
+export function acrossEngines(page: Resource[], p: EnginePlan) {
+  const fixes = FIX_SETS[p.fixes];
+  const applied = page.map((r) => fixes[r.name]?.apply(r) ?? r);
+  const engines = ENGINES.map((e) => ({ engine: e.name, ...inEngine(applied, p.coep, e) }));
+  return { engines, ready: engines.filter((x) => x.isolated && x.blocked === 0).length };
+}

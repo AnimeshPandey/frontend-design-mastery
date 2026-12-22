@@ -25,6 +25,7 @@ describe("end-to-end encryption in web apps", () => {
     expect(r[0]!.afterRemoval).toBeCloseTo(0.8 * 10);
     expect(r.slice(1).every((x) => x.afterRemoval === 0)).toBe(true);
     expect(r.map((x) => x.afterTheft)).toEqual([80, 80, 80, 1.6].map((v) => expect.closeTo(v)));
+    expect(membership([g, { ...g, theft: null }], MEMBERSHIP[2]).afterTheft).toBeCloseTo(80);
   });
 
   it("builds search on a new device at the rates of each approach", () => {

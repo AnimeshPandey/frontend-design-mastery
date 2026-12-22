@@ -167,3 +167,50 @@ export function unusedCss(g: UsageGraph): { deadClasses: string[]; unusedBytes: 
   }
   return { deadClasses: Object.keys(g.classes).filter((c) => !everUsed.has(c)).sort(), unusedBytes };
 }
+
+
+export const PROPERTIES = 20;
+export const SCALE_STEPS = 10;
+export const OFF_SCALE_VALUES = 1_000;
+export const DECL_BYTES = 18;
+export const NAME_BYTES = { component: 14, utility: 6, arbitrary: 12 } as const;
+
+export type Part = Array<[prop: number, value: number]>;
+
+// Values from SCALE_STEPS up are off the token scale, like top-[117px].
+export function makeApp(rng: Rng, components: number, offScale: number): Part[][] {
+  return Array.from({ length: components }, () =>
+    Array.from({ length: rng.int(3, 8) }, () => {
+      const part = new Map<number, number>();
+      for (let d = rng.int(4, 9); d > 0; d--) {
+        const prop = Math.floor(rng.next() ** 2 * PROPERTIES);
+        const off = rng.next() < offScale;
+        const step = rng.int(0, SCALE_STEPS - 1);
+        const odd = SCALE_STEPS + rng.int(0, OFF_SCALE_VALUES - 1);
+        part.set(prop, off ? odd : step);
+      }
+      return [...part];
+    }),
+  );
+}
+
+export const STYLESHEETS = [
+  { how: "component classes (BEM, CSS modules)", kind: "component", offScale: 0 },
+  { how: "utility classes, every value on the token scale", kind: "utility", offScale: 0 },
+  { how: "utility classes, 1 in 20 values off the scale", kind: "utility", offScale: 0.05 },
+  { how: "utility classes, 1 in 3 values off the scale", kind: "utility", offScale: 1 / 3 },
+] as const;
+export type Stylesheet = (typeof STYLESHEETS)[number];
+
+export function stylesheetSize(app: Part[][], s: Stylesheet) {
+  const parts = app.flat();
+  if (s.kind === "component") {
+    const decls = parts.reduce((n, p) => n + p.length, 0);
+    return { rules: parts.length, cssBytes: parts.length * NAME_BYTES.component + decls * DECL_BYTES, classBytes: NAME_BYTES.component };
+  }
+  const name = (v: number) => (v < SCALE_STEPS ? NAME_BYTES.utility : NAME_BYTES.arbitrary);
+  const used = new Map(parts.flat().map(([p, v]) => [`${p}:${v}`, v]));
+  const cssBytes = [...used.values()].reduce((n, v) => n + name(v) + DECL_BYTES, 0);
+  const classBytes = parts.reduce((n, p) => n + p.reduce((m, [, v]) => m + name(v), 0), 0) / parts.length;
+  return { rules: used.size, cssBytes, classBytes: Math.round(classBytes * 10) / 10 };
+}

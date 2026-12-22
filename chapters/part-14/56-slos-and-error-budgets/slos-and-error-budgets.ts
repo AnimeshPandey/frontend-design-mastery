@@ -89,3 +89,25 @@ export function sliFromEvents(
   const good = [...worst.values()].filter((v) => v <= o.goodAtMost).length;
   return { good, total, ratio: total === 0 ? 1 : good / total };
 }
+
+
+export const WINDOW_CHOICES = [
+  { how: "1 h window only, burn over 14.4", long: 60, short: 60, burn: 14.4 },
+  { how: "1 h and 5 min windows (fast burn)", long: 60, short: 5, burn: 14.4 },
+  { how: "6 h window only, burn over 6", long: 360, short: 360, burn: 6 },
+  { how: "6 h and 30 min windows (medium burn)", long: 360, short: 30, burn: 6 },
+  { how: "3-day window only, burn over 1", long: 3 * 1440, short: 3 * 1440, burn: 1 },
+  { how: "3 days and 6 h windows (slow burn)", long: 3 * 1440, short: 360, burn: 1 },
+] as const;
+export type WindowChoice = (typeof WINDOW_CHOICES)[number];
+
+/** Minutes from `start` to the first alert, and from `fixedAt` until the alert clears; null if it never fires. */
+export function alertSpan(t: Traffic, c: WindowChoice, budget: number, start: number, fixedAt: number) {
+  const rule = { ...c, name: c.how };
+  let m = start;
+  while (m < MINUTES_28_DAYS && !fires(t, m, rule, budget)) m++;
+  if (m === MINUTES_28_DAYS) return null;
+  const first = m;
+  for (m = Math.max(m, fixedAt); m < MINUTES_28_DAYS && fires(t, m, rule, budget); m++);
+  return { toAlert: first - start, afterFix: m - fixedAt };
+}

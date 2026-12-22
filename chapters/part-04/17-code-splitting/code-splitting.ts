@@ -43,17 +43,16 @@ export function createBundleGraph(opts: BundleGraphOptions): BundleGraph {
   for (const id of entryMods) {
     if (!lazySet.has(id)) downloaded.add(id);
   }
+  const initial = [...downloaded].sort();
 
   const bytesOf = (id: string) => opts.modules[id]?.bytes ?? 0;
 
   return {
     initialBytes() {
-      let sum = 0;
-      for (const id of downloaded) sum += bytesOf(id);
-      return sum;
+      return initial.reduce((sum, id) => sum + bytesOf(id), 0);
     },
     initialModuleIds() {
-      return [...downloaded].sort();
+      return [...initial];
     },
     preload(moduleId: string, atMs: number) {
       if (!preloaded.has(moduleId)) preloaded.set(moduleId, { atMs });
@@ -100,7 +99,7 @@ const fetchMs = (r: number) => RTT_MS + ROUTE_KB[r]! / KB_PER_MS;
 
 export type Visit = { route: number; dwellMs: number; leadMs: number; strayHover: number | null };
 
-// Half of all navigations go to the next route in order, the pattern analytics would reveal.
+// 5 in 9 navigations go to the next route in order, the pattern analytics would reveal.
 export function sessions(rng: Rng, count: number, navs: number): Visit[][] {
   const exp = (mean: number) => -Math.log(1 - rng.next()) * mean;
   return Array.from({ length: count }, () => {

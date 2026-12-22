@@ -25,6 +25,7 @@ describe("Challenge 1 — shared chunk attribution", () => {
     g.navigate("a", { nowMs: 0, networkBytesPerMs: 1000 });
     const second = g.navigate("b", { nowMs: 0, networkBytesPerMs: 1000 });
     expect(second.downloadedBytes).toBe(5); // only b; shared already cached
+    expect([g.attributedTo("shared"), g.attributedTo("b")]).toEqual(["a", "b"]);
   });
 });
 

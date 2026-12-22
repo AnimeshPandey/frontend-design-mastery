@@ -22,26 +22,26 @@ Applying and reviewing an AI edit is the collaborative-editing problem from chap
 
 ![Diagram](diagram.svg)
 
-**Apply from the version the model read.** `apply` takes 1,000 edits from `aiEdits` and applies them while the person types, four ways:
+**Apply from the version the model read.** `applying` runs `apply` on 1,000 edits from `aiEdits` while the person types, four ways:
 
 - **Replacing the whole file** loses all 2,635 of the person's edits.
-- **Patching by line number** puts 1,146 hunks on the wrong lines after any insert or delete above them, and overwrites 236 edits the person made inside a hunk.
-- **Searching for each hunk's text and replacing it**, the way search and replace blocks and editor tools that replace an exact, unique string work, never lands in the wrong place and loses nothing. It fails 627 times: when the person touched the hunk or a line next to it, or the text is not unique in the file.
+- **Patching by line number** puts 1,146 hunks on the wrong lines when inserts and deletes above them shift their lines, and overwrites 236 edits the person made inside a hunk.
+- **Searching for each hunk's text and replacing it**, the way editor tools that replace an exact, unique string work, never lands in the wrong place and loses nothing. It fails 627 times: when the person touched the hunk or a line next to it, or the text is not unique in the file. Aider's search and replace blocks take the first match instead of failing.
 - **A three-way merge from the version the model read** applies every hunk the person did not touch, loses nothing and shows 351 conflicts, one for each hunk the person edited inside. This is `git merge-file`: the base is the file the model read, one side is the model's version, the other is the file now.
 
 The editor has to keep the version the model read. Without it, "what changed since" cannot be answered.
 
 **Ask for a format the model gets right.** `format` writes the same 1,000 edits four ways, at 60 tokens a second:
 
-- **Rewriting the whole file** is the most reliable for a model, which has seen far more files than diffs, but takes 3,587 tokens and 59.8 s, and 3.4% of rewrites silently drop code ("rest of file unchanged").
-- **Speculative edits** use the original file as the draft and let the model confirm unchanged text 13x faster than it writes: 7.4 s. Cursor reported about 1,000 tokens a second this way. A check that the rewrite did not drop lines catches the elisions.
+- **Rewriting the whole file** is the most reliable for a model, which has likely seen more whole files than diffs, but takes 3,587 tokens and 59.8 s, and 3.4% of rewrites silently drop code ("rest of file unchanged").
+- **Speculative edits** use the original file as the draft and let the model confirm unchanged text faster than it writes; the model assumes 13x, which gives 7.4 s. Cursor reported about 1,000 tokens a second this way, about 13x faster than plain inference with Llama-3-70b. A check that the rewrite did not drop lines catches the elisions.
 - **Search and replace blocks** take 461 tokens and 7.7 s; 13.6% of edits have a block whose text does not match exactly and needs a retry, fewer with whitespace-tolerant matching.
 - **Unified diffs with line numbers** need a retry for 58.8% of edits. Aider and Cursor both dropped line numbers for this reason.
 
 **Let people accept hunk by hunk.** `review` gives 1,000 changes of 1-12 hunks to a person who notices an unwanted hunk 60% of the time when skimming a whole change and 90% when reading hunk by hunk:
 
 - **Accepting or rejecting the whole change** keeps 115.2 unwanted hunks per 1,000 and throws away 43.8 wanted ones, in 21.1 s a change.
-- **Accepting or rejecting each hunk** keeps 12.7 and throws away 0.0, in 32.7 s. The extra 11.6 s buys correct code; keyboard shortcuts for next hunk, accept and reject keep it fast.
+- **Accepting or rejecting each hunk** keeps 12.7 and throws away 0.0, in 32.7 s. The extra 11.6 s buys 102.5 fewer unwanted hunks per 1,000; keyboard shortcuts for next hunk, accept and reject keep it fast.
 
 ## The code
 
@@ -86,7 +86,7 @@ RESULT: replacing the whole file lost all 2635 edits the person made while the m
 <!-- demo-output:end -->
 ## Trade-offs
 
-A three-way merge needs the editor to keep the version each request started from, and it shows conflicts people must resolve; locking the file while the model writes avoids them but stops people working. Search-and-replace edits fail rather than guess, so the app must retry with more context or fall back to a merge. Whole-file rewrites are what models do best, but cost tokens and time unless the provider supports speculative decoding, and they need a check for dropped code. Hunk-by-hunk review is slower; for large changes, grouping hunks by function or file keeps it manageable.
+A three-way merge needs the editor to keep the version each request started from, and it shows conflicts people must resolve; locking the file while the model writes avoids them but stops people working. Search-and-replace edits that need a unique match fail rather than guess, so the app must retry with more context or fall back to a merge. Whole-file rewrites are what models do best, but they cost tokens, take time unless the provider supports speculative decoding, and need a check for dropped code. Hunk-by-hunk review is slower; for large changes, grouping hunks by function or file keeps it manageable.
 
 **Model limits:** the person's edits are single-line inserts, deletes or changes; a hunk conflicts only when the person edited inside it; failure and elision rates are fixed per format and illustrative; 10 tokens a line; one speed for every model; review accuracy fixed at 60% for skimming and 90% for reading hunk by hunk.
 
@@ -96,9 +96,9 @@ A three-way merge needs the editor to keep the version each request started from
 - [Aider: edit formats](https://aider.chat/docs/more/edit-formats.html): whole files, search and replace blocks, unified diffs, and an architect model that plans while an editor model writes
 - [Aider: unified diffs](https://aider.chat/docs/unified-diffs.html): fewer lazy edits, and hunks applied without line numbers
 - [Anthropic: text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool): replacing an exact string that must appear exactly once
-- [VS Code: review AI-generated code edits](https://code.visualstudio.com/docs/copilot/chat/review-code-edits): keeping or undoing each change
+- [VS Code: review and revert agent changes](https://code.visualstudio.com/docs/agents/run/review-code-edits): keeping or undoing each change
 - [git merge-file](https://git-scm.com/docs/git-merge-file) and [a formal investigation of diff3](https://www.cis.upenn.edu/~bcpierce/papers/diff3-short.pdf): three-way merge, and where it surprises
-- [Myers: an O(ND) difference algorithm](http://www.xmailserver.org/diff2.pdf): the diff behind most tools
+- [Myers: an O(ND) difference algorithm](http://www.xmailserver.org/diff2.pdf): the algorithm behind GNU diff and git's default diff
 
 ## Interview angle
 
@@ -134,6 +134,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - [Chapter 57](../../part-15/57-crdt-and-ot-basics/) (CRDT and OT basics): merging edits without a central merge step
-- [Chapter 58](../../part-15/58-rich-text-document-model/) (the rich text document model): positions, transactions and steps in an editor
+- [Chapter 58](../../part-15/58-rich-text-document-model/) (the rich text document model): positions, steps and step maps in an editor
 - [Chapter 15](../../part-03/15-undo-redo/) (undo and redo): making an accepted edit one step
 - [Neil Fraser: diff strategies](https://neil.fraser.name/writing/diff/): speedups and clean-ups that make diffs readable

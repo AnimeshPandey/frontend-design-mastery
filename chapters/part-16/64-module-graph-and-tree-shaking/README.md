@@ -8,7 +8,7 @@
 
 ## The problem
 
-A product page imports one `Button` from the team's design-system package and the bundle grows by almost half a megabyte. The package exposes its 40 components through one index file that re-exports everything, a barrel, and the bundler cannot prove that evaluating the other 39 files has no effect, so it keeps them: 480.3 KB of library code for a 12.0 KB component. The same graph causes two quieter failures. A package that ships separate ESM and CommonJS builds gets loaded twice when the app imports it and an older dependency requires it, so the app's theme is invisible to the dependency. And a package that declares `sideEffects: false` to fix the first problem silently drops the file that defines its custom element.
+A product page imports one `Button` from the team's design-system package and the bundle grows by almost half a megabyte. The package exposes its 40 components through one index file that re-exports everything, a barrel, and the bundler cannot prove that evaluating the other 39 files has no effect, so it keeps them: 480.3 KB of library code for a 12.0 KB component. The same graph causes two quieter failures. A package that ships separate ESM and CommonJS builds gets loaded twice when the app imports it and an older dependency requires it, so the app's theme is invisible to the dependency. And a package that declares `sideEffects: false` to fix the first problem can silently drop the file that defines its custom element.
 
 ## How it works
 
@@ -60,7 +60,7 @@ RESULT: a barrel import of one component bundles 480.3 KB; sideEffects: false gi
 
 ## Trade-offs
 
-Direct imports (`ui/button`) are the most reliable: no bundler setting is needed and nothing extra is parsed, but they couple callers to the package's file layout, so the package must treat those paths as public API. A barrel with `sideEffects: false` keeps one import path and a small bundle, but the claim is a promise the package author must keep: any file that registers a custom element, patches a global or imports CSS has to be listed, or production silently loses it while development still works. Bundler-side rewrites such as Next.js `optimizePackageImports` turn barrel imports into direct ones for listed packages without changing the library. For the dual-package hazard, an ESM wrapper over the CommonJS build keeps one copy of state at the cost of CommonJS-shaped exports; going ESM-only is simplest now that `require(esm)` is stable in current Node, but older consumers break.
+Direct imports (`ui/button`) are the most reliable: no bundler setting is needed and nothing extra is parsed, but they couple callers to the package's file layout, so the package must treat those paths as public API. A barrel with `sideEffects: false` keeps one import path and a small bundle, but the claim is a promise the package author must keep: any file that registers a custom element, patches a global or imports CSS has to be listed, or production can silently lose it, often while development still works. Bundler-side rewrites such as Next.js `optimizePackageImports` turn barrel imports into direct ones for listed packages without changing the library. For the dual-package hazard, an ESM wrapper over the CommonJS build keeps one copy of state at the cost of CommonJS-shaped exports; going ESM-only is simplest now that `require(esm)` is stable in current Node, but older consumers break.
 
 **Model limits:** whole modules are kept or dropped, with no statement-level shaking inside a kept file (the second challenge adds it); sizes are fixed bytes before minification and compression; one entry point and no dynamic `import()`. Real bundlers also analyse property access and `/*#__PURE__*/` call annotations, so their results vary between bundlers and versions.
 
@@ -75,13 +75,13 @@ Direct imports (`ui/button`) are the most reliable: no bundler setting is needed
 
 ## Interview angle
 
-1. Why does importing one component from a design-system package add hundreds of kilobytes? *Hint:* The barrel re-exports every file and, without a sideEffects declaration, the bundler must keep each one: 480.3 KB for a 12.0 KB component in the demo. *Follow-up:* How would you find which package is responsible?
+1. Why does importing one component from a design-system package add hundreds of kilobytes? *Hint:* The barrel re-exports every file and, without a sideEffects declaration, the bundler keeps each one it cannot prove side-effect free: 480.3 KB for a 12.0 KB component in the demo. *Follow-up:* How would you find which package is responsible?
 2. What does `"sideEffects": false` in package.json actually promise? *Hint:* That evaluating any file in the package has no observable effect, so files whose exports are unused can be dropped entirely. *Follow-up:* Who is responsible when that promise is wrong?
-3. What breaks when a package declares sideEffects false but has a registration file? *Hint:* A bare `import "ui/register"` is dropped, so the custom element is never defined; list that file in the sideEffects array instead. *Follow-up:* Why does it usually work in development?
+3. What breaks when a package declares sideEffects false but has a registration file? *Hint:* A bare `import "ui/register"` is dropped, so the custom element is never defined; list that file in the sideEffects array instead. *Follow-up:* Why can it still work in development?
 4. If tree shaking makes the bundle small, why are barrel files still a problem? *Hint:* The bundler, test runner and unbundled dev server still reach every re-exported module: 41 against 1 in the demo. *Follow-up:* How would you measure that cost in CI?
 5. What is the dual-package hazard? *Hint:* A package with separate ESM and CommonJS entries is loaded twice when one consumer imports it and another requires it, so singletons and instanceof checks split. *Follow-up:* How do you detect it in a running app?
 6. How would you publish a library so it has neither problem? *Hint:* Use an exports map with one stateful build, an accurate sideEffects list, and direct subpath exports for each component. *Follow-up:* Which of those changes is a breaking change for consumers?
-7. What do `/*#__PURE__*/` annotations do? *Hint:* They tell the minifier a call has no side effects, so its result can be dropped when unused, which a bundler cannot otherwise prove. *Follow-up:* What happens if an annotated call does have an effect?
+7. What do `/*#__PURE__*/` annotations do? *Hint:* They tell the bundler and minifier a call has no side effects, so it can be dropped when its result is unused, which they often cannot prove on their own. *Follow-up:* What happens if an annotated call does have an effect?
 8. How should a large codebase enforce good import hygiene? *Hint:* Lint rules banning barrel imports of heavy packages, bundle-size budgets per route, and a CI check on module counts per entry. *Follow-up:* When is a barrel acceptable?
 
 ## Red flags

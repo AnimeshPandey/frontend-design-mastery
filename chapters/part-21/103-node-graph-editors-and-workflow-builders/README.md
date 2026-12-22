@@ -19,8 +19,8 @@ The first editor kept the whole graph in one piece of state and rendered every n
 **Render less while dragging.** `frame` prices one drag frame under four renderers, at 40 µs per node, 15 µs per edge and 1 µs to skip a memoized component:
 
 - **Memoizing nodes and edges** means a drag re-renders only the dragged node and its edges, and checks the rest: 4.63 ms. React Flow's performance guide names unnecessary re-renders as a main cause of slow editors, and warns against node components that read the whole nodes array.
-- **Mounting only visible elements**, which React Flow offers as `onlyRenderVisibleElements`, keeps 126 elements on screen at 100% zoom instead of 4,547: 0.21 ms a drag frame.
-- **Simple shapes when zoomed out.** Culling does nothing when the whole graph fits on screen: zooming out to fit still mounted everything in 118.2 ms. Drawing nodes as plain boxes below 50% zoom, without ports or labels, brought that to 15.6 ms. Chapter 59 covers the same idea on a canvas.
+- **Mounting only visible elements**, which React Flow offers as `onlyRenderVisibleElements`, keeps 126 elements on screen at 100% zoom on average, instead of 4,547: 0.21 ms a drag frame.
+- **Simple shapes when zoomed out.** Culling does nothing when the whole graph fits on screen: zooming out to fit still mounted everything in 118.2 ms. Drawing nodes as plain boxes below 50% zoom, without ports or labels, brought that to 15.6 ms.
 
 **Check connections when they are made.** `caughtWhenConnecting` compares four checks on 10,000 connections, 30% of them to ports typed `any`:
 
@@ -83,7 +83,7 @@ RESULT: re-rendering every node and edge cost 118.2 ms per drag frame; memoized 
 <!-- demo-output:end -->
 ## Trade-offs
 
-Memoization only works if the data is shaped for it: each node needs its own stable props, so moving one node must not create a new array that every component reads. Culling moves the cost to panning, since nodes mount as they enter the view. Strict port types make the editor safer and the product harder to use: some steps really do accept anything, and an error on every half-finished connection annoys builders. So many editors allow the connection and mark it as invalid. The column shortcut in the cycle check needs a column number for every node kept up to date as edges change. A layout that never moves nodes drifts into a tall, tangled drawing; one that always moves them destroys people's sense of where things are.
+Memoization only works if the data is shaped for it: each node needs its own stable props, so moving one node must not create a new array that every component reads. Culling moves the cost to panning, since nodes mount as they enter the view. Strict port types make the editor safer and the product harder to use: some steps really do accept anything, and an error on every half-finished connection annoys builders. So some editors allow the connection and mark it as invalid; Blender's geometry nodes draw it as a red line. The column shortcut in the cycle check needs a column number for every node kept up to date as edges change. A layout that never moves nodes drifts into a tall, tangled drawing; one that always moves them destroys people's sense of where things are.
 
 **Model limits:** fixed costs per node, per edge and per memo check; a workflow whose edges only join neighbouring columns; mistakes drawn at fixed rates; layout scored by crossings and height only, ignoring edge length and edges drawn through nodes; a median heuristic with one sweep, where production engines run several passes and swap neighbours.
 
@@ -93,7 +93,7 @@ Memoization only works if the data is shaped for it: each node needs its own sta
 - [React Flow: the ReactFlow component](https://reactflow.dev/api-reference/react-flow): `onlyRenderVisibleElements`, which renders only the nodes and edges in the viewport
 - [React Flow: layouting](https://reactflow.dev/learn/layouting/layouting): dagre, d3-hierarchy, d3-force and elkjs compared
 - [Eclipse Layout Kernel: ELK Layered](https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html): nodes in layers, reordered to minimise edge crossings
-- [Graphviz: a technique for drawing directed graphs](https://graphviz.org/documentation/TSE93.pdf): the paper behind dot: ranking, ordering within ranks, then coordinates
+- [Graphviz: a technique for drawing directed graphs](https://graphviz.org/documentation/TSE93.pdf): the paper behind dot: ranking, ordering within ranks, coordinates, then splines for the edges
 - [n8n: pin and mock data](https://docs.n8n.io/build/work-with-data/pin-and-mock-data): building later steps against data from an earlier run
 
 ## Interview angle
@@ -103,7 +103,7 @@ Memoization only works if the data is shaped for it: each node needs its own sta
 3. Where should port types be checked? *Hint:* When connecting, plus a whole-graph check before a run; declared types alone caught 879 of 1,567 mistakes. *Follow-up:* What do you do about ports typed any?
 4. How do you stop a user creating a loop? *Hint:* Before adding an edge from A to B, search downstream of B for A. *Follow-up:* How does a column number per node shorten the search?
 5. Should the editor block an invalid connection or allow it and flag it? *Hint:* Blocking is safer; flagging keeps half-finished work. *Follow-up:* Which errors must block a run?
-6. Auto-layout after every change or only on request? *Hint:* Every change moved other nodes in 62 of 80 edits; a tidy up button moves them once, when asked. *Follow-up:* How would you lay out only the new part?
+6. Auto-layout after every change or only on request? *Hint:* Laying out after every change moved other nodes in 62 of 80 edits; a tidy up button moves them once, when asked. *Follow-up:* How would you lay out only the new part?
 7. How do layered layouts reduce edge crossings? *Hint:* Assign columns, then reorder each column by the median or barycenter of its neighbours, sweeping both ways. *Follow-up:* Why is the exact minimum impractical?
 8. An agent edits the workflow while a person is looking at it. What changes? *Hint:* Its edits arrive as a stream of operations (chapter 88) that must be validated like a person's. *Follow-up:* How do you show which nodes the agent changed?
 

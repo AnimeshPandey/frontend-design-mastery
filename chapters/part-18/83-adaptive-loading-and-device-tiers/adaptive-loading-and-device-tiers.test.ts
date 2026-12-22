@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { NETS, TIERS, decide, evaluate, killed, loadMs, visitors } from "./adaptive-loading-and-device-tiers.js";
+import { NETS, REVISITS, TIERS, decide, evaluate, killed, laterNets, loadMs, revisitRun, visitors } from "./adaptive-loading-and-device-tiers.js";
 
 describe("visitors and pages", () => {
   it("sends Save-Data only with client hints and kills the full page only on 1 GB devices", () => {
@@ -31,5 +31,22 @@ describe("visitors and pages", () => {
       expect(measured.richShare).toBeGreaterThan(0);
       expect(full.p75Ms).toBeGreaterThan(lite.p75Ms);
     }
+  });
+});
+
+describe("revisitRun", () => {
+  it("goes wrong both ways when the first visit's network verdict is kept", () => {
+    const [g4, g3] = [NETS[0]!, NETS[1]!];
+    const vs = [
+      { tier: TIERS[0]!, net: g4, hints: true, saveData: false },
+      { tier: TIERS[1]!, net: g3, hints: false, saveData: false },
+    ];
+    expect(laterNets(mulberry32(1), vs, 3).map((n) => n[0])).toEqual([g4, g3]);
+    const nets = [[g4, g3, g4], [g3, g4]];
+    expect(REVISITS.map((r) => revisitRun(vs, nets, r))).toEqual([
+      { richShare: 0.6, fullOnSlow: 0, missed: 0, p75FastMs: 543, p75SlowMs: 2691, meanKB: 1760 },
+      { richShare: 0.6, fullOnSlow: 1, missed: 1, p75FastMs: 2724, p75SlowMs: 14691, meanKB: 1680 },
+      { richShare: 0.6, fullOnSlow: 0, missed: 0, p75FastMs: 2724, p75SlowMs: 2691, meanKB: 1720 },
+    ]);
   });
 });

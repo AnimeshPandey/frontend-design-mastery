@@ -3,6 +3,7 @@ import { mulberry32 } from "../../../lib/rng.js";
 import {
   LONDON,
   NEW_YORK,
+  STORAGE,
   civilFromDays,
   daysFromCivil,
   fmt,
@@ -11,6 +12,8 @@ import {
   layoutNaive,
   maxOverlap,
   randomDay,
+  ruleChange,
+  stopDst,
   toLocal,
   type Ev,
   type Zone,
@@ -64,5 +67,27 @@ describe("civil time and zones", () => {
   it("moves times skipped in spring forward and picks the earlier of repeated autumn times", () => {
     expect(fmt(toLocal(fromLocal({ y: 2026, m: 3, d: 8, hh: 2, mm: 30 }, NEW_YORK), NEW_YORK))).toBe("2026-03-08 03:30");
     expect(fromLocal({ y: 2026, m: 11, d: 1, hh: 1, mm: 30 }, NEW_YORK)).toBe(Date.UTC(2026, 10, 1, 5, 30));
+  });
+});
+
+describe("ruleChange", () => {
+  it("counts occurrences an hour early and rows rewritten when New York stops summer time", () => {
+    const start = { y: 2027, m: 3, d: 1, hh: 9, mm: 0 };
+    const after = stopDst(NEW_YORK, 2027);
+    const run = (update: number) => STORAGE.map((s) => ruleChange(start, 150, NEW_YORK, after, update, s));
+    expect(run(daysFromCivil(2027, 3, 9))).toEqual([
+      { rewritten: 0, wrong: 137 },
+      { rewritten: 0, wrong: 85 },
+      { rewritten: 137, wrong: 0 },
+      { rewritten: 0, wrong: 0 },
+      { rewritten: 0, wrong: 25 },
+    ]);
+    expect(run(daysFromCivil(2027, 3, 20))).toEqual([
+      { rewritten: 0, wrong: 137 },
+      { rewritten: 0, wrong: 96 },
+      { rewritten: 131, wrong: 6 },
+      { rewritten: 0, wrong: 6 },
+      { rewritten: 0, wrong: 36 },
+    ]);
   });
 });

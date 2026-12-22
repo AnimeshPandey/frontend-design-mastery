@@ -10,7 +10,7 @@
 
 ## The problem
 
-A main-thread task longer than ~50 ms is a **long task**. During it, clicks and keypresses wait, and Interaction to Next Paint (INP) gets worse. Teams often `JSON.parse` multi‑MB payloads or sort huge arrays in one shot, then wonder why the UI feels frozen after fetch resolves.
+A main-thread task longer than 50 ms is a **long task**. During it, clicks and keypresses wait, and Interaction to Next Paint (INP) gets worse. Teams often `JSON.parse` multi‑MB payloads or sort huge arrays in one shot, then wonder why the UI feels frozen after fetch resolves.
 
 ## How it works
 
@@ -21,7 +21,7 @@ A main-thread task longer than ~50 ms is a **long task**. During it, clicks and 
 
 Demos use `fakeClock` so spans are exact milliseconds of simulated work, not wall noise.
 
-The third comparison asks how big each chunk should be. `budgetTradeoff` runs 10 s of work and charges 0.5 ms at every yield for the browser's own tasks. A 2 ms budget kept every click under 2 ms but yielded 4999 times and stretched the work to 12499.5 ms. An 8 ms budget yielded 1249 times for 10624.5 ms, with clicks waiting 8 ms at worst and 3.8 on average. A 50 ms budget, the long-task threshold, cost almost nothing extra (10099.5 ms) but let a click wait 50 ms, a quarter of the 200 ms "good" INP threshold before any handler or paint runs. A 500 ms budget is barely chunking at all.
+The third comparison asks how big each chunk should be. `budgetTradeoff` runs 10 s of work and charges 0.5 ms at every yield for the browser's own tasks. A 2 ms budget kept every click within 2 ms but yielded 4999 times and stretched the work to 12499.5 ms. An 8 ms budget yielded 1249 times for 10624.5 ms, with clicks waiting 8 ms at worst and 3.8 on average. A 50 ms budget, the long-task threshold, cost almost nothing extra (10099.5 ms) but let a click wait 50 ms, a quarter of the 200 ms "good" INP threshold before any handler or paint runs. A 500 ms budget is barely chunking at all.
 
 Visual updates belong in `requestAnimationFrame`, which runs just before the next paint; yielding between chunks is for splitting work that does not need to land in a specific frame.
 
@@ -72,7 +72,7 @@ RESULT: processAll max span 10000 ms (0 yields); chunked max span 8 ms (1249 yie
 | Input during work | Blocked | Can run between chunks | Main thread free |
 | Fit | Tiny sync work | Medium CPU on UI thread | Heavy CPU / large parse |
 
-A budget between one and two frames (8 to 16 ms) keeps input responsive for a few percent of extra time; shorter budgets mostly pay yield overhead, longer ones spend the INP budget before the handler starts. Prefer `scheduler.yield()` where available, which resumes ahead of other queued tasks (challenge 1).
+A budget of half to one 60 Hz frame (8 to 16 ms) keeps input responsive for a few percent of extra time; shorter budgets mostly pay yield overhead, longer ones spend the INP budget before the handler starts. Prefer `scheduler.yield()` where available, which resumes ahead of other tasks of the same priority (challenge 1).
 
 **Model limits:** simulated work on a fake clock in fixed units; it omits the browser's own tasks between chunks, when input actually arrives, scheduler priorities; the budget comparison charges a flat 0.5 ms per yield and spreads clicks evenly over the run.
 
@@ -89,11 +89,11 @@ A budget between one and two frames (8 to 16 ms) keeps input responsive for a fe
 
 1. What is a long task, and why does 50 ms matter? *Hint:* A task over 50 ms; processing 10000 items in one task held the thread for 10000 ms, so every click in that time waited. *Follow-up:* How does that relate to INP's 200 ms target?
 2. How do you break a long loop without a Web Worker? *Hint:* Process under a time budget and yield between chunks: an 8 ms budget gave 1249 yields and a longest span of 8 ms. *Follow-up:* What must stay true about each item while you chunk?
-3. How do you choose the chunk budget? *Hint:* 2 ms kept clicks under 2 ms but stretched 10 s of work to 12499.5 ms; 8 ms cost 10624.5 ms; 50 ms let clicks wait 50 ms. *Follow-up:* How would the answer change on a low-end phone?
+3. How do you choose the chunk budget? *Hint:* 2 ms kept clicks within 2 ms but stretched 10 s of work to 12499.5 ms; 8 ms cost 10624.5 ms; 50 ms let clicks wait 50 ms. *Follow-up:* How would the answer change on a low-end phone?
 4. Why is yielding not free? *Hint:* Each yield lets other tasks run and pays a task switch; at 0.5 ms each, 4999 yields added 2499.5 ms. *Follow-up:* How would you measure yield overhead on a real device?
-5. How does `scheduler.yield()` differ from `setTimeout(0)`? *Hint:* Its continuation resumes ahead of other queued tasks, so chunked work is not pushed behind unrelated timers; setTimeout goes to the back of the queue. *Follow-up:* What do you do in browsers without it?
+5. How does `scheduler.yield()` differ from `setTimeout(0)`? *Hint:* Its continuation runs ahead of queued tasks of the same priority, so chunked work is not pushed behind unrelated timers; setTimeout goes to the back of the queue. *Follow-up:* What do you do in browsers without it?
 6. When should work move to a Web Worker instead? *Hint:* When it is long, pure CPU and needs no DOM, so even an 8 ms budget would still cost 10 s of main-thread time. *Follow-up:* What does postMessage cost for a large result?
-7. How would you schedule optional work around input? *Hint:* Run input handlers at user-blocking priority and optional work at background priority so it can wait. *Follow-up:* How does `scheduler.postTask` express those priorities?
+7. How would you schedule optional work around input? *Hint:* Schedule input-response work at user-blocking priority and optional work at background priority so it can wait. *Follow-up:* How does `scheduler.postTask` express those priorities?
 8. How do you test that chunking keeps input responsive? *Hint:* Run the model on a fake clock and assert the longest span between yields stays under budget and every item runs once. *Follow-up:* Which demo number proves it: max span or yield count?
 
 ## Red flags

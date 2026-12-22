@@ -125,6 +125,11 @@ for (const dir of chapters) {
   const challenges = numbered(sec.get("Challenges") ?? "");
   if (!md.includes("](diagram.svg)") || !existsSync(join(ROOT, dir, "diagram.svg"))) {
     fail("diagram", dir, "How it works must embed diagram.svg from the chapter folder");
+  } else {
+    const heading = md.split("\n")[0]!.replace(/^# /, "").replace(/&/g, "&amp;");
+    if (!readFileSync(join(ROOT, dir, "diagram.svg"), "utf8").includes(`aria-label="${heading}"`)) {
+      fail("diagram", dir, "diagram.svg aria-label must match the README heading");
+    }
   }
   const levelPart = Number(LEVEL_LINE.exec(md)?.[1]);
   if (levelPart && `part-${String(levelPart).padStart(2, "0")}` !== dir.split("/")[1]) {

@@ -37,6 +37,6 @@ table(
 );
 
 result([
-  `each app installs ${meanInstalled.toFixed(0)} packages for ${DIRECT} it declared; package ${popular} reaches ${reach[popular]} of ${APPS} apps (median package ${median}), and its malicious version lands in ${exposure[0]!.n} with ranges and no lockfile, ${exposure[1]!.n} with a daily update bot, ${exposure[2]!.n} with a 3-day release age.`,
+  `each app installs ${meanInstalled.toFixed(0)} packages on average for ${DIRECT} it declared; package ${popular} reaches ${reach[popular]} of ${APPS} apps (median package ${median}), and its malicious version lands in ${exposure[0]!.n} with ranges and no lockfile, ${exposure[1]!.n} with a daily update bot, ${exposure[2]!.n} with a 3-day release age.`,
   `a compromised CDN file runs for ${runsWithout} of ${THIRD_PARTIES.length} scripts without SRI and ${runsWith} with it (the evergreen ones); lazy loading cuts third-party blocking time from ${eager.blocking.toFixed(0)} to ${lazy.blocking.toFixed(0)} ms a load.`,
 ]);

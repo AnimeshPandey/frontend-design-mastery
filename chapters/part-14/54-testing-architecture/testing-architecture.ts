@@ -98,3 +98,22 @@ export function createQuarantine(o: { clock: Clock; threshold: number; windowMs:
     expired: () => [...until].filter(([, t]) => t <= o.clock.now()).map(([n]) => n).sort(),
   };
 }
+
+
+export const RACE_FAIL_RATE = 0.2;
+
+export const RACE_GATES = [
+  { how: "every failure blocks", retries: 0, report: false },
+  { how: "retry a failing test once", retries: 1, report: false },
+  { how: "retry a failing test up to twice", retries: 2, report: false },
+  { how: "retry once, report pass-on-retry as a flake", retries: 1, report: true },
+  { how: "retry up to twice, report pass-on-retry", retries: 2, report: true },
+] as const;
+export type RaceGate = (typeof RACE_GATES)[number];
+
+/** Each attempt fails independently; a pass on retry is silent unless reported. */
+export function intermittentBug(gate: RaceGate, failRate = RACE_FAIL_RATE) {
+  const blocked = failRate ** (gate.retries + 1);
+  const reported = gate.report ? failRate - blocked : 0;
+  return { blocked, reported, runsUntilHeard: 1 / (blocked + reported) };
+}

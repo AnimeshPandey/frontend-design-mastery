@@ -16,6 +16,16 @@ describe("Challenge 1 — out-of-order confirm", () => {
     q.confirm("b");
     expect(q.getState()).toEqual({ n: 2 });
   });
+
+  it("keeps a newer confirmed op when an older one fails", async () => {
+    // @ts-expect-error challenge export
+    const { OrderedOptimisticQueue } = await import("./optimistic-ui.js");
+    const q = new OrderedOptimisticQueue({ n: 0 });
+    q.apply("a", { n: 1 });
+    q.apply("b", { n: 2 });
+    q.confirm("b");
+    expect(q.rollback("a")).toEqual({ n: 2 });
+  });
 });
 
 describe("Challenge 2 — conflict merge hook", () => {

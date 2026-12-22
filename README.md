@@ -26,7 +26,7 @@ Want to see one pattern break and get fixed, step by step? [The Frontend Caseboo
 |---|---|
 | Blog posts and PDFs | `npx tsx demo.ts` prints falsifiable RESULT lines |
 | Framework tutorials that age | Core chapters are framework-free TypeScript |
-| "Use a virtual list" advice | 50,000 rows → **23 DOM nodes** in the demo |
+| "Use a virtual list" advice | 50,000 rows → **24 DOM nodes** in the demo |
 | Hand-wavy interview answers | Cite a number you actually ran |
 
 **Keywords:** frontend system design, frontend interview, web performance, TypeScript, virtualization, debounce, request waterfall, accessibility, browser event loop, learn by doing.
@@ -66,7 +66,7 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 08 | [08 · Abort, Races & Stale](chapters/part-02/08-abort-races-and-stale/) | view="ab"; aborted 1; inFlight after abort=0. |
 | 09 | [09 · Normalized Cache](chapters/part-02/09-normalized-cache/) | 1 updateEntity → feed/leaderboard/dms all show "Ada Lovelace". |
 | 10 | [10 · Optimistic UI](chapters/part-02/10-optimistic-ui/) | optimistic paint 0 ms / confirm 200 ms; pessimistic paint 200 ms. |
-| 11 | [11 · Virtualized List](chapters/part-03/11-virtualized-list/) | naive 50000 nodes; virtualized 23 nodes at mid-list (overscan 3). |
+| 11 | [11 · Virtualized List](chapters/part-03/11-virtualized-list/) | naive 50000 nodes; virtualized 24 nodes at mid-list (overscan 3). |
 | 12 | [12 · Infinite Scroll](chapters/part-03/12-infinite-scroll/) | fetches 3; pages [p0,p1,p2]; items 6; done=true. |
 | 13 | [13 · Typeahead](chapters/part-03/13-typeahead/) | keystrokes 6; requests 1; cacheHits 1; painted 2. |
 | 14 | [14 · Selection & Focus](chapters/part-03/14-selection-and-focus/) | activeIndex=0; tabIndex=0 count=1; aria-activedescendant=option-0. |
@@ -83,7 +83,7 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 25 | [25 · Client Routing](chapters/part-06/25-client-routing/) | params 50/50; scroll restores 50; blocked 1. |
 | 26 | [26 · SSR & Hydration](chapters/part-06/26-ssr-hydration/) | Date.now → 1 mismatch(es); stable → 0; random×10 → 10. |
 | 27 | [27 · Web Workers](chapters/part-06/27-web-workers/) | main blocked 220ms; worker main blocked 2ms. |
-| 28 | [28 · Realtime Transport](chapters/part-06/28-realtime-transport/) | naive opens 20; backoff opens 4; SSE replay 2. |
+| 28 | [28 · Realtime Transport](chapters/part-06/28-realtime-transport/) | naive opens 21; backoff opens 4; SSE replay 2. |
 | 29 | [29 · React Reconciliation Model](chapters/part-07/29-react-reconciliation-model/) | same props → 0 child work; prop change → 3 child work. |
 | 30 | [30 · React Keys, Lists & Effects](chapters/part-07/30-react-keys-lists-effects/) | index swaps 2; stable swaps 0; leak listeners 5; clean after unmount 0. |
 | 31 | [31 · React Concurrent Model](chapters/part-07/31-react-concurrent-model/) | commit order: urgent-click → transition-list; fallback visible 100ms. |
@@ -123,11 +123,11 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 65 | [65 · Monorepo & Build Caching](chapters/part-16/65-monorepo-and-build-caching/) | one change: affected-only builds 8 of 60, API-keyed cache 1; 300 commits average 2.8 builds; critical path 202 s. |
 | 66 | [66 · Dependency Graph Health](chapters/part-16/66-dependency-graph-health/) | a year unchecked: 11 layer violations, 57 of 104 modules in cycles; layer rule + cycle check 0 and 0. |
 | 67 | [67 · Migration Strategies](chapters/part-16/67-migration-strategies/) | big bang goes live at sprint 12 with all 11 regressions at once; strangler at sprint 1, 5% canary worst exposure 0.1%. |
-| 68 | [68 · Component API Design](chapters/part-16/68-component-api-design/) | 10 booleans accept 1024 states, 240 meaningful; 326 of 550 breaking prop changes remove nothing. |
+| 68 | [68 · Component API Design](chapters/part-16/68-component-api-design/) | 10 booleans accept 1024 states, 240 meaningful; 326 of 550 breaking prop changes remove no prop. |
 | 69 | [69 · Web Components & Shadow DOM](chapters/part-16/69-web-components-and-shadow-dom/) | 14 of 26 page rules leak into light DOM, 0 into a shadow root; 500 instances: 500 sheets vs 1 adopted. |
 | 70 | [70 · CSS Architecture at Scale](chapters/part-16/70-css-architecture-at-scale/) | 155 of 200 overrides need !important without layers, 0 with @layer; runtime CSS-in-JS holds 1842 rules after 10 renders. |
 | 71 | [71 · Plugin & Extension Architecture](chapters/part-16/71-plugin-and-extension-architecture/) | shared host object: 20 of 20 plugins reach privileged APIs, facades 10 and 0 ungranted calls; per-plugin timing blames plugin 13. |
-| 72 | [72 · CORS & Preflight](chapters/part-17/72-cors-and-preflight/) | 1000 calls cost 1839 requests with no preflight cache, 1000 same-origin; reflecting Origin admits 6 of 6 attacker origins. |
+| 72 | [72 · CORS & Preflight](chapters/part-17/72-cors-and-preflight/) | 1000 calls cost 1839 requests with no max-age, 1000 same-origin; reflecting Origin admits 6 of 6 attacker origins. |
 | 73 | [73 · OAuth, OIDC & PKCE for SPAs](chapters/part-17/73-oauth-oidc-pkce-for-spas/) | 97 of 97 intercepted codes redeemed without PKCE, 0 with it; XSS keeps tokens 720.0 h from localStorage, 0.0 h behind a BFF. |
 | 74 | [74 · Supply Chain & Third-Party Scripts](chapters/part-17/74-supply-chain-and-third-party-scripts/) | a malicious version lands in 178 of 200 apps without a lockfile, 0 with a release-age delay; a compromised CDN file runs in 6 of 6 scripts without SRI and 2 with it. |
 | 75 | [75 · WebAuthn & Passkeys](chapters/part-17/75-webauthn-and-passkeys/) | a look-alike page takes 727 accounts with passwords, 661 with one-time codes, 0 with passkeys; 0 of 200 replays accepted. |
@@ -135,11 +135,11 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 77 | [77 · Cross-Origin Isolation](chapters/part-17/77-cross-origin-isolation/) | COOP + COEP require-corp blocks 4 of 9 embeds and breaks 2 of 2 popup flows, 0 and 0 after fixes; filter 800 ms → 115 ms. |
 | 78 | [78 · Animation Pipeline](chapters/part-18/78-animation-pipeline/) | animating left/top drops 50 of 120 frames, a compositor transform 0; explicit Euler springs reach 6.51e+3 with 250 ms frames, substeps stay at 1.000. |
 | 79 | [79 · Server Components & Islands](chapters/part-18/79-rsc-and-islands/) | full hydration ships 327 KB and hydrates 1220 nodes, islands 106 KB and 160; 3 of 8 props cannot cross a client boundary. |
-| 80 | [80 · Prefetch, Prerender & bfcache](chapters/part-18/80-prefetch-prerender-and-bfcache/) | prefetching every link: 147 ms but 850 KB wasted a navigation, hover 273 ms for 120 KB; an unload listener turns 10 ms back navigations into 453 ms. |
+| 80 | [80 · Prefetch, Prerender & bfcache](chapters/part-18/80-prefetch-prerender-and-bfcache/) | prefetching every link: 147 ms but 850 KB wasted a navigation, hover 273 ms for 120 KB; an unload listener (still a blocker in desktop Firefox) turns 10 ms back navigations into 453 ms. |
 | 81 | [81 · CDN & Edge Architecture](chapters/part-18/81-cdn-and-edge-architecture/) | a normalised key lifts the edge hit rate from 33.8% to 60.4%, a shield cuts origin requests to 24542; Vary: Cookie hits 0.3%. |
 | 82 | [82 · HTTP Transport & Prioritization](chapters/part-18/82-http-transport-and-prioritization/) | HTTP/2 without priorities paints the hero at 3569 ms against 1832 ms on HTTP/1.1, 880 ms with fetchpriority; loss holds back 19 of 31 resources on TCP, 0 on QUIC. |
 | 83 | [83 · Adaptive Loading & Device Tiers](chapters/part-18/83-adaptive-loading-and-device-tiers/) | the full page loads in 14.7 s at p75 and kills 1009 tabs; lite first with a measured upgrade loads in 2.6 s, kills 0 and gives 40% the full page. |
-| 84 | [84 · Decision Frameworks & ADRs](chapters/part-19/84-decision-frameworks-and-adrs/) | islands win the weighted matrix with 3.80, but +0.036 on one weight hands it to SSR; reviewing by door type costs 102 reviewer hours against 192 for heavy review of everything. |
+| 84 | [84 · Decision Frameworks & ADRs](chapters/part-19/84-decision-frameworks-and-adrs/) | islands win the weighted matrix with 3.80, but +0.036 on one weight hands it to the SPA; reviewing by door type costs 102 reviewer hours against 192 for heavy review of everything. |
 | 85 | [85 · Tech Debt & ROI](chapters/part-19/85-tech-debt-and-roi/) | ranking by value per point fills the quarter with 129 where 149 was possible; a build cache pays back $40,000 in week 5, week 9 at a 20% wait share, never at a one-minute saving. |
 | 86 | [86 · Team Topology & Ownership](chapters/part-19/86-team-topology-and-ownership/) | layer teams put 78% of pull requests across two or more teams; co-change clusters cut it to 25%, and versioned platform releases to 9%. |
 | 87 | [87 · Streaming LLM Output](chapters/part-20/87-streaming-llm-output/) | splitting reads on blank lines loses 180 of 817 events; a render per token keeps a low-end main thread busy for 7,593 ms of a 9.4 s stream, one render per frame and parsing the open block 1,435 ms. |
@@ -152,7 +152,7 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 94 | [94 · Agent Observability and Cost](chapters/part-20/94-agent-observability-and-cost/) | adding provider token counts as reported overstates cost by 15.7%; reserving each call's worst case leaves 0 users over budget against 83. |
 | 95 | [95 · Voice and Realtime Agents](chapters/part-20/95-voice-and-realtime-agents/) | playing on arrival glitches 64.8 times a minute, an adaptive buffer 4.7 at 132 ms; ducking then stopping handles all 316 interruptions with 0 false stops. |
 | 96 | [96 · Authorization in the UI](chapters/part-21/96-authorization-in-the-ui/) | bundled roles guess 80.2 of 200 buttons wrong per screen; one batched check takes 86 ms against 2789 ms, and a consistency token leaks 0 of 400 revocations against 37 on any replica. |
-| 97 | [97 · Multi-Tenant SaaS Front Ends](chapters/part-21/97-multi-tenant-saas-frontends/) | cache keys without the tenant show another tenant's rows in 9231 of 28062 renders; the tenant in the URL and every key shows none, and a theme inlined at the edge removes 1467 ms of the default brand. |
+| 97 | [97 · Multi-Tenant SaaS Front Ends](chapters/part-21/97-multi-tenant-saas-frontends/) | a tenant cookie with cache keys that leave the tenant out shows another tenant's rows in 9231 of 28062 renders; the tenant in the URL and every key shows none, and a theme inlined at the edge removes 1467 ms of the default brand. |
 | 98 | [98 · Metadata-Driven Applications](chapters/part-21/98-metadata-driven-applications/) | failing on an unknown field type breaks 389 of 2000 screens and skipping it wipes 1367 values; negotiating capabilities breaks none, and a dependency graph evaluates 4.7 rules a keystroke instead of 1207. |
 | 99 | [99 · Sync Engines and Client Databases](chapters/part-21/99-sync-engines-and-client-databases/) | downloading the whole workspace first shows the first screen after 8.1 s, the first view first 0.17 s; rebasing pending edits makes none vanish, against 311 renders when rows are replaced. |
 | 100 | [100 · Many Tabs, One User](chapters/part-21/100-cross-tab-coordination/) | 8 uncoordinated tabs open 8 streams and sign the person out 1291 times in 30 days; a leader tab uses 1 and refreshing under a lock never signs out; stealing a frozen leader's lock recovers in 6.3 s instead of 27.9 min. |
@@ -169,14 +169,14 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 111 | [111 · The Model Gateway](chapters/part-22/111-the-model-gateway/) | without per-tenant limits 286 of 4679 requests from other tenants are refused, with token buckets 0; falling back fails 4 requests against 529, and flushing each event shows the first token after 0.94 s against 5.47 s. |
 | 112 | [112 · Models in the Browser](chapters/part-22/112-models-in-the-browser/) | the built-in model alone reaches 29.9% of people; adding a cloud path where it is missing reaches 100.0% at 1.5 s and cuts cloud cost from $27.01 to $22.20, while downloading on page load wastes 780.1 GB per 1,000 sessions. |
 | 113 | [113 · Releasing Prompt and Model Changes](chapters/part-22/113-releasing-prompt-and-model-changes/) | looking at 10 examples ships 163 of 280 harmful changes and 400 ship 22; a generic judge agrees 84.8% with a kappa of 0.37; a canary watching each slice hits 1,710 sessions against 221,640. |
-| 114 | [114 · Agent Payments and Mandates](chapters/part-23/114-agent-payments-and-mandates/) | a stored card charges 1751 wrong purchases per 10,000 and an open mandate 746; approval only on exceptions lets 182 through at 0.35 prompts; only a single-use mandate checked by the processor takes double charges from 516 to 0. |
+| 114 | [114 · Agent Payments and Mandates](chapters/part-23/114-agent-payments-and-mandates/) | a stored card charges 1751 wrong purchases per 10,000 and an open mandate 746; approval only on exceptions lets 182 through at 0.35 prompts; only a single-use mandate checked by the processor takes duplicate charges from 516 to 0. |
 | 115 | [115 · Recognizing Agent Traffic](chapters/part-23/115-recognizing-agent-traffic/) | trusting the User-Agent string treats 8,434 bot requests as agents; signatures let none through, and re-fetching the key directory on an unknown keyid misses 0 agent requests after rotations instead of 242. |
 | 116 | [116 · Agent Memory](chapters/part-23/116-agent-memory/) | one memory per user recalls 211.3 facts from another project per 1,000 conversations, a project memory plus a preferences profile 10.9; letting the model save anything stores 221 planted memories that steer 2,652 later conversations. |
 | 117 | [117 · Running Generated Code Safely](chapters/part-23/117-running-generated-code-safely/) | a frame with allow-scripts and allow-same-origin stops none of 229 malicious apps; a separate site with CSP leaves 30, all by self-navigation; a worker with a 2 s limit stops all 353 runaway apps with no freeze. |
 | 118 | [118 · AI Disclosure and Content Provenance](chapters/part-23/118-ai-disclosure-and-content-provenance/) | a label in the product reaches 39% of where generated images go, a manifest the CDN drops 0%, a kept manifest 57% and a manifest plus watermark 96%; showing missing credentials as unknown stops 898 AI images being called not AI. |
 | 119 | [119 · Codebases Agents Can Change](chapters/part-23/119-codebases-agents-can-change/) | with nothing to run, 300 type errors per 1,000 agent PRs reach review, with 40 second changed-file checks 0; treating every red test as real sends 447 tasks per 1,000 after a flaky failure, and copying nearby code sends 547 convention breaks to review. |
 | 120 | [120 · SSO, SCIM and Deprovisioning](chapters/part-24/120-sso-scim-and-deprovisioning/) | with SSO alone a leaver keeps access a median 609 minutes; SCIM deactivation still leaves 948 per 1,000 active after an hour; revoking sessions and pushing a session-revoked event takes that and open tabs showing data to 0. |
-| 121 | [121 · Audit Logs and Support Access](chapters/part-24/121-audit-logs-and-support-access/) | browser-sent audit events miss 758 reads and accept 50 forged ones; a shared admin login puts 22,763 actions under the wrong name; an hourly signed digest leaves 1 tampering insider in 1,000 undetected. |
+| 121 | [121 · Audit Logs and Support Access](chapters/part-24/121-audit-logs-and-support-access/) | browser-sent audit events miss 758 reads and accept 44 forged ones; a shared admin login puts 22,763 actions under the wrong name; an hourly signed digest leaves 1 tampering insider in 1,000 undetected. |
 | 122 | [122 · Bulk Imports and Operations](chapters/part-24/122-bulk-imports-and-operations/) | row-by-row imports create 2,492 duplicate rows, keyed batches none; select all that sends the page misses 11,909 of 12,000 rows; undo from a change log that skips edited rows loses 0 edits instead of 7,755. |
 | 123 | [123 · Payment Pages and Script Integrity](chapters/part-24/123-payment-pages-and-script-integrity/) | skimming code runs 1,954 days per 1,000 pages with nothing checked, 860 with CSP and 0 with hosted card fields; data-centre scans never notice 598 of 1,000 incidents, browser reports 95. |
 | 124 | [124 · Embeddable Widgets](chapters/part-24/124-embeddable-widgets/) | injected markup looks wrong on 532 of 1,000 hosts and breaks 153; a normal cookie leaves 37.8% of visits signed out; latest-only releases break each host 366.3 days, a host-named API version none. |
@@ -192,8 +192,8 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 134 | [134 · Package Publishing and Build Provenance](chapters/part-25/134-package-publishing-and-build-provenance/) | long-lived tokens let a worm reach 4,595 maintainers in a week, trusted publishing 23, a reviewed release environment none beyond the seeds; blocking install scripts takes malicious CI runs from 496 to 0. |
 | 135 | [135 · Browser Incident Response](chapters/part-25/135-browser-incident-response/) | waiting leaves 43,220 clients on a bad build a day later, a skip-waiting service worker 1,154; revoking by build id and token window stops every stolen session with 150,000 signed out instead of 400,000; CSP reports find 30 of 40 incidents within an hour. |
 | 136 | [136 · Threat Modeling a Frontend](chapters/part-26/136-threat-modeling-a-frontend/) | fixing in the pen test's order costs $488k of expected loss, by loss per engineer-day $263k; a Top 10 checklist finds 19 of 40 threats and abuse cases 29; a yearly review leaves new threats open 1,580 threat-days, boundary-triggered sessions 679. |
-| 137 | [137 · Browser Extensions](chapters/part-26/137-browser-extensions/) | 1,023 of 100,000 users run a malicious extension; HttpOnly cookies still allow 774 takeovers and a passkey step-up 0; access to every site exposes 301 sites per user, own domains 2; a popup confirm stops all 1,966 hostile page triggers. |
-| 138 | [138 · Agentic Browsers on Your Site](chapters/part-26/138-agentic-browsers-on-your-site/) | planted instructions in user content hijack agents 5,813 times, 66 after stripping hidden text and scanning; an in-page dialog leaves all 2,208 harmful actions, risk-based step-up 224 for 1.2 prompts a month; blocking automation loses 17,500 tasks. |
+| 137 | [137 · Browser Extensions](chapters/part-26/137-browser-extensions/) | 1,023 of 100,000 users run a malicious extension; HttpOnly cookies still allow 774 takeovers and a passkey step-up 0; access to every site exposes 301 sites per user, own domains 2; hostile page triggers fall from 1,966 to 465 with externally_connectable and 0 with a popup confirm. |
+| 138 | [138 · Agentic Browsers on Your Site](chapters/part-26/138-agentic-browsers-on-your-site/) | planted instructions in user content hijack agents 5,813 times, 66 after stripping hidden text, reader reports and a scanner; an in-page dialog leaves all 2,208 harmful actions, risk-based step-up 224 for 1.2 prompts a month; blocking automation loses 17,500 tasks. |
 | 139 | [139 · FedCM and Federated Sign-In](chapters/part-26/139-fedcm-and-federated-sign-in/) | an iframe button needing third-party cookies breaks 2,376 sign-ins and shows the provider 34,543 page views; FedCM with a redirect fallback none; a decoded token allows 8,521 takeovers and a session-bound nonce 0; linking on matching email 100. |
 | 140 | [140 · Post-Quantum Cryptography for Web Apps](chapters/part-26/140-post-quantum-cryptography-for-web-apps/) | waiting for defaults leaves 123,460 messages open to harvest now, decrypt later; post-quantum TLS to the origin 3,878 and app-layer encryption 0; hybrid key agreement adds 2.3 kB and 6.4 ms; an ML-DSA-44 token is 3,671 bytes against 43 for an opaque ID. |
 | 141 | [141 · Security Headers as Code](chapters/part-26/141-security-headers-as-code/) | hand-written headers leave 37,417 route-days with a gap, one compiled policy 773 and a daily scan 4; only the scan catches cached nonces and stripped headers (15 days live, not 2,677); enforcing CSP at once breaks 320 page views, page by page 1. |
@@ -221,7 +221,7 @@ All 38 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Design an infinite feed | 11, 12, 09, 10, 18 |
 | Design a data grid | 11, 04, 05, 15, 35 |
 | Why is this page slow? | 03, 04, 05, 07, 17, 20 |
-| SSR / hydration bugs | 26, 29, 30 |
+| SSR / hydration bugs | 26, 79 |
 | Realtime / offline | 28, 32, 33 |
 | Where should this state live? | 42, 43, 44, 48 |
 | Design a search or listing page | 48, 46, 13, 12, 18 |
@@ -287,6 +287,7 @@ All 38 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 - TypeScript strict; Node 20+
 - Framework-free core chapters
 - Every chapter has a seeded property test, a diagram and at least 750 words (enforced by `check:contract`)
+- Claims checked one by one against primary sources: [docs/checks/](docs/checks/) records the source, verdict and change for each
 - Scheduled, non-blocking: a weekly external link check (`npm run check:links`, opens an issue on breakage) and nightly mutation testing (`npm run mutate`, ratcheted against `scripts/mutation-baseline.json`)
 
 ```bash

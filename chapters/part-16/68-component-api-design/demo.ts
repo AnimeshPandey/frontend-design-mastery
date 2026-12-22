@@ -44,5 +44,5 @@ section(`${RANDOM} random changes: ${majors} are breaking, and ${silent} of thos
 result([
   `${FLAGS.length} boolean props accept ${bools.possible} states of which ${bools.valid} mean something; unions for variant and size accept exactly ${unions}.`,
   `a Card with 10 optional parts has ${2 ** 10} layouts to handle as props, 10 as compound parts.`,
-  `of ${RANDOM} random prop changes ${majors} are breaking, and ${silent} of them (${((silent / majors) * 100).toFixed(1)}%) remove nothing: they narrow a union, add a required prop or make one required.`,
+  `of ${RANDOM} random prop changes ${majors} are breaking, and ${silent} of them (${((silent / majors) * 100).toFixed(1)}%) remove no prop: they narrow a union, add a required prop or make one required.`,
 ]);

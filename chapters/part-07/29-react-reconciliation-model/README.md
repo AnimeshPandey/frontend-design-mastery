@@ -10,7 +10,7 @@
 
 ## The problem
 
-A parent re-render calls every child by default, and in a tree of hundreds of components most of that work produces output identical to the last render. Reconciliation decides what actually changes: React renders (calls components, which must be pure), diffs the result against the previous tree, then commits only the differences to the DOM. Knowing where it can bail out is the basis of every re-render question in an interview.
+A parent re-render calls every child by default, and in a tree of hundreds of components most of that work can produce output identical to the last render. Reconciliation decides what actually changes: React renders (calls components, which must be pure), diffs the result against the previous tree, then commits only the differences to the DOM. Knowing where it can bail out is the basis of every re-render question in an interview.
 
 ## How it works
 
@@ -18,7 +18,7 @@ A parent re-render calls every child by default, and in a tree of hundreds of co
 
 `h(type, props, children, key)` builds a `VNode`, and `createReconciler().render(tree)` diffs it against the previous tree and returns `DiffStats` with `childWork`, `bailouts` and `commits`. If a node's type, key and shallow props match the last render it bails out and its subtree does no work; if they changed it commits and walks the children. The demo renders a three-child tree three times: the first render does 3 units of child work, an identical re-render does 0 with one bailout, and a changed prop does 3 again.
 
-The third comparison asks where state should live. `formTree` builds a page of 275 components (a header, a sidebar with 20 items, a form with 50 fields and a table with 200 rows) and `renderPass` follows React's rule: a component renders when its own state, a context it reads or a store selection changed, or when its parent rendered and `memo` did not stop it. The model charges 0.1 ms per field, 0.25 ms per table row and 0.002 ms per check. With the form values in App state, one keystroke rendered all 275 components in 57.1 ms, a long task on every key. Wrapping the children in `memo` cut that to 3 renders after 54 prop comparisons (0.608 ms), but only while every prop stays stable. Putting the values in one context that every field reads rendered 51 components, since each consumer re-renders when the context value changes. An external store where each field selects its own value rendered 1 component after 50 selector runs, and state kept inside the field rendered just 1.
+The third comparison asks where state should live. `formTree` builds a page of 275 components (a header, a sidebar with 20 items, a form with 50 fields and a table with 200 rows; the context case adds a provider) and `renderPass` follows React's rule: a component renders when its own state, a context it reads or a store selection changed, or when its parent rendered and `memo` did not stop it. The model charges 0.1 ms per field, 0.25 ms per table row and 0.002 ms per check. With the form values in App state, one keystroke rendered all 275 components in 57.1 ms, a long task on every key. Wrapping the children in `memo` cut that to 3 renders after 54 prop comparisons (0.608 ms), but only while every prop stays stable. Putting the values in one context that every field reads rendered 51 components, the provider and its 50 fields, since each consumer re-renders when the context value changes. An external store where each field selects its own value rendered 1 component after 50 selector runs, and state kept inside the field rendered just 1.
 
 ## The code
 
@@ -64,11 +64,11 @@ Bailouts through memo and stable props skip work but cost a comparison on every 
 
 Moving state down usually beats memo: state that lives next to the component that reads it touches nothing else, and no prop has to stay stable for that to hold. When many components need the value, a store with selectors keeps each re-render local; a single context re-renders every consumer.
 
-**Model limits:** a toy reconciler with shallow prop comparison; it omits fibers, hooks, effects and React's own heuristics, such as a type change remounting a subtree. The state comparison gives every component a fixed render cost, treats a context consumer as re-rendering on any change to the value, and leaves out the DOM work the commit does.
+**Model limits:** a toy reconciler that shallow-compares every node's props, as if each were wrapped in `memo`; it omits fibers, hooks, effects and React's own heuristics, such as a type change remounting a subtree. The state comparison gives every component a fixed render cost, treats a context consumer as re-rendering on any change to the value, and leaves out the DOM work the commit does.
 
 ## How it's done in production
 
-- React [Render and commit](https://react.dev/learn/render-and-commit): the three steps this model counts
+- React [Render and commit](https://react.dev/learn/render-and-commit): trigger, render and commit; the model counts the last two
 - React [`memo`](https://react.dev/reference/react/memo): the bailout, and why inline objects defeat it
 - React [Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state): position, type and key decide identity
 - React [Keeping components pure](https://react.dev/learn/keeping-components-pure): why render must have no side effects
@@ -81,8 +81,8 @@ Moving state down usually beats memo: state that lives next to the component tha
 3. Why can a context make re-renders worse? *Hint:* Every consumer re-renders when the value changes: one context for all form values rendered 51 components per keystroke. *Follow-up:* How would you split that context?
 4. What do store selectors buy over context? *Hint:* Each field re-renders only when its own slice changes: 1 render after 50 selector runs. *Follow-up:* What happens if a selector returns a new object every time?
 5. Why move state down before adding `memo`? *Hint:* State in the field rendered 1 component with no comparisons at all, and nothing has to stay stable. *Follow-up:* How does the form then read all values on submit?
-6. How do keys interact with reconciliation? *Hint:* Keys identify children across renders, so a moved item keeps its state instead of being recreated (challenge 1 moves one). *Follow-up:* Why do index keys break row state?
-7. Why must the render phase be pure? *Hint:* React may call render more than once or discard it, so side effects there are duplicated or lost; only the commit is atomic (chapter 31). *Follow-up:* How does Strict Mode surface violations?
+6. How do keys interact with reconciliation? *Hint:* Keys identify children across renders, so a moved item keeps its state instead of being recreated (challenge 1 swaps two). *Follow-up:* Why do index keys break row state?
+7. Why must the render phase be pure? *Hint:* React may call render more than once or discard it, so side effects there are duplicated or lost; DOM changes wait for the commit, once the whole tree has rendered (chapter 31). *Follow-up:* How does Strict Mode surface violations?
 8. How do you measure unnecessary re-renders? *Hint:* Use the React profiler and render counts to find components that render with unchanged output; one keystroke costing 57.1 ms points at state placed too high. *Follow-up:* What would you fix first if one subtree dominates?
 
 ## Red flags

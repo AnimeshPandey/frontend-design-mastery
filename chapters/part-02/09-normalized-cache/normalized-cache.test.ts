@@ -43,4 +43,8 @@ describe("renameCost", () => {
       { stale: 0, requests: 0, rows: 3 },
     ]);
   });
+
+  it("counts each stale copy once when a user is renamed again from another list", () => {
+    expect(renameCost([[1], [1], [1]], [[0, 0], [1, 0]], UPDATES[0]).stale).toBe(2);
+  });
 });

@@ -10,6 +10,7 @@ describe("Challenge 1: check how a generated-code frame is set up", () => {
     const { checkFrame } = await import("./running-generated-code-safely.js");
     expect(checkFrame(SAFE)).toEqual([]);
     expect(checkFrame({ ...SAFE, sandbox: "  allow-scripts   allow-forms ", csp: "connect-src 'none'; img-src data:" })).toEqual([]);
+    expect(checkFrame({ ...SAFE, sandbox: "allow-scripts allow-top-navigation-to-custom-protocols" })).toEqual([]);
   });
 
   it("lists every problem in a fixed order", async () => {

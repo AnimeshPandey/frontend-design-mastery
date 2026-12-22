@@ -10,7 +10,7 @@
 
 ## The problem
 
-An unsized hero loads and shoves the page down, which counts as Cumulative Layout Shift. Reserving the **aspect box** (`width`/`height` or CSS aspect-ratio) means the load paints pixels without moving neighbors.
+An unsized hero loads and shoves the page down, which counts as Cumulative Layout Shift. Reserving the **aspect box** (`width`/`height` or CSS aspect-ratio) at the image's real ratio means the load paints pixels without moving neighbors.
 
 Late banners, ads and web fonts shift layout in the same way, so image dimensions are the first fix and not the only one.
 
@@ -22,7 +22,7 @@ Late banners, ads and web fonts shift layout in the same way, so image dimension
 - `ImageSlot` with reserved size keeps the box stable on `load`.
 - Unsized 0×0 → natural size produces CLS > 0.
 
-The chapter's score multiplies the fraction of the viewport that moved by the distance it moved, then sums the shifts. A slot with reserved width and height has its final box before the bytes arrive, so the load event moves nothing.
+The chapter's score multiplies the fraction of the viewport that moved by the distance it moved, as a share of the viewport's larger side. A slot with reserved width and height has its final box before the bytes arrive, so the load event moves nothing.
 
 The third comparison scores a whole page the way CLS does. `pageView` generates 500 views of a feed page with a font swap, an unsized hero, a consent banner pushed in at the top, an ad that fills 70% of the time, 6 feed images that load as the reader scrolls, and a Load more button. `cls` groups shifts into bursts less than 1 s apart and at most 5 s long, takes the worst burst, and ignores shifts within 500 ms of a tap or key press, which is why Load more's 0.3 never counts. With nothing reserved, CLS at p75 was 0.376 and every view was over the 0.1 "good" threshold. Width and height on every image brought p75 to 0.15, a min-height on the ad slot to 0.114, and drawing the consent banner as an overlay instead of pushing content down to 0.033, with no view over 0.1. Summing every shift instead would have reported 1.136 at the start and 0.323 at the end, mostly the excluded Load more.
 
@@ -71,11 +71,11 @@ RESULT: unsized CLS 1.0000; reserved CLS 0.0000.
 | Markup | Need dims or aspect-ratio | "Simple" |
 | LCP | Still optimize priority | Heroes hurt both CLS and UX |
 
-Reserving space costs a little markup and a decision about aspect ratio, but it is the cheapest CLS fix there is. LCP is a separate problem: the hero still needs high fetch priority, the right size and no lazy loading.
+Reserving space costs a little markup and a decision about aspect ratio, but it is often the cheapest CLS fix. LCP is a separate problem: the hero still needs high fetch priority, the right size and no lazy loading.
 
 Every source of late content needs a reserved box, not only images: ads, embeds and banners shift the page just as hard. A reserved ad slot that stays empty keeps its space, and collapsing it later shifts the page again.
 
-**Model limits:** the image slot scores one shift as impact times distance. The page comparison uses the real session windows and input exclusion, but gives each source a fixed or random score instead of measuring geometry, and invents how often each source fires.
+**Model limits:** the image slot scores one shift as impact times distance, using the image's own box in place of the content it pushes down. The page comparison uses the real session windows and input exclusion, but gives each source a fixed or random score instead of measuring geometry, and invents how often each source fires.
 
 ## How it's done in production
 
@@ -93,7 +93,7 @@ Every source of late content needs a reserved box, not only images: ads, embeds 
 5. What loading strategy should the LCP image use? *Hint:* Never lazy-load it; give it `fetchpriority="high"`, size it with `srcset`, and preload it if it is discovered late. *Follow-up:* When is a preload hint harmful?
 6. How do `srcset` and `sizes` work together? *Hint:* `srcset` lists candidate widths and `sizes` states the slot's layout width, so the browser picks the smallest adequate file (challenge 1). *Follow-up:* What happens if `sizes` is omitted?
 7. How can a low-quality placeholder avoid layout shift? *Hint:* Render it inside the same reserved box and swap the source, so no dimension changes on load (challenge 2). *Follow-up:* How do you keep the placeholder from costing more than it saves?
-8. How do you verify CLS in field data? *Hint:* Collect it with the web-vitals library or CrUX and attribute shifts to elements; lab runs miss late ads and images loaded while scrolling. *Follow-up:* Which element does the attribution point to?
+8. How do you verify CLS in field data? *Hint:* Collect it with the web-vitals library, whose attribution build names the shifting element, and compare with CrUX's page and origin figures; lab runs miss late ads and images loaded while scrolling. *Follow-up:* Which element does the attribution point to?
 
 ## Red flags
 

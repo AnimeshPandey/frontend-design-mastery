@@ -15,7 +15,7 @@ const found = es.map((e) => discoveryOrder(s, down, e));
 const withVolatile = reached.map((r) => new Set([...r, ...s.volatile, ...volatileReach]).size);
 const all = s.formulas.length;
 
-section(`[1/3] Formula cells evaluated per edit, over 1,000 edits (10% to assumption cells), at ${EVAL_US} µs per evaluation`);
+section(`[1/3] Formula cells evaluated per edit, over 1,000 edits (${es.filter((e) => s.assumptions.includes(e)).length} to assumption cells), at ${EVAL_US} µs per evaluation`);
 const fmt = (n: number) => Math.round(n).toString();
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const zero = es.map(() => 0);
@@ -45,7 +45,7 @@ table(["store", "dependency entries", "range checks per edit, cascade included"]
 
 result([
   `recalculating all ${all} formulas costs ${((all * EVAL_US) / 1000).toFixed(0)} ms per edit; dirty cells in topological order evaluate ${fmt(avg(dirty))} on average and ${fmt(pct(dirty, 0.95))} at the 95th percentile`,
-  `evaluating dirty cells once in the order they were found left ${avg(found.map((f) => f.wrong)).toFixed(1)} cells per edit with a wrong value; 200 volatile cells add ${fmt(avg(withVolatile) - avg(dirty))} evaluations to every edit`,
+  `evaluating dirty cells once in the order they were found left ${avg(found.map((f) => f.wrong)).toFixed(1)} cells per edit with a wrong value; 200 volatile cells add ${fmt(avg(withVolatile) - avg(dirty))} evaluations to the average edit`,
   `on the main thread ${th[1]!.frames} of 1000 edits blocked a frame; a calculation worker kept input free (${th[2]!.blocked.toFixed(1)} ms) with results after ${th[2]!.visible.toFixed(1)} ms at the 95th percentile, ${th[3]!.visible.toFixed(1)} ms when twice as fast`,
   `expanding ranges stores ${st[0]!.entries} dependency entries; range nodes store ${st[1]!.entries} and, indexed by column, check ${Math.round(st[2]!.checks / 100)} ranges per edit instead of ${Math.round(st[1]!.checks / 100)}`,
 ]);

@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { cascadeWinner, compareSpec, createStyler, makeOverrides, overrideOutcome, type Decl } from "./css-architecture-at-scale.js";
+import {
+  SCALE_STEPS,
+  STYLESHEETS,
+  cascadeWinner,
+  compareSpec,
+  createStyler,
+  makeApp,
+  makeOverrides,
+  overrideOutcome,
+  stylesheetSize,
+  type Decl,
+  type Part,
+} from "./css-architecture-at-scale.js";
 
 const d = (spec: [number, number, number], layer: number | null, important = false, order = 0): Decl => ({ spec, layer, important, order });
 
@@ -46,5 +58,26 @@ describe("cascade", () => {
       const out = overrideOutcome(makeOverrides(mulberry32(seed), 50), true);
       if (out.wins !== 50) throw new Error(`seed ${seed}`);
     }
+  });
+});
+
+describe("stylesheet growth", () => {
+  it("ships a rule per element for components and a rule per distinct declaration for utilities", () => {
+    const app: Part[][] = [[[[0, 1], [1, 2]]], [[[0, 1], [1, 12]], [[2, 3]]]];
+    expect(STYLESHEETS.map((s) => stylesheetSize(app, s))).toEqual([
+      { rules: 3, cssBytes: 132, classBytes: 14 },
+      { rules: 4, cssBytes: 102, classBytes: 12 },
+      { rules: 4, cssBytes: 102, classBytes: 12 },
+      { rules: 4, cssBytes: 102, classBytes: 12 },
+    ]);
+  });
+
+  it("draws the same elements and properties at every off-scale share", () => {
+    const props = (app: Part[][]) => app.map((c) => c.map((p) => p.map(([prop]) => prop)));
+    const on = makeApp(mulberry32(1), 20, 0);
+    const off = makeApp(mulberry32(1), 20, 1);
+    expect(props(off)).toEqual(props(on));
+    expect(on.flat(2).every(([, v]) => v < SCALE_STEPS)).toBe(true);
+    expect(off.flat(2).every(([, v]) => v >= SCALE_STEPS)).toBe(true);
   });
 });
