@@ -8,4 +8,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 2: Network and caching](part-02.md) | 220 | 88 | 7 | 30 | 2 | 93 |
 | [Part 3: Lists and interaction](part-03.md) | 266 | 104 | 12 | 34 | 9 | 107 |
 | [Part 4: Performance, metrics and accessibility](part-04.md) | 234 | 107 | 13 | 29 | 3 | 82 |
-| **All parts so far** | **946** | **413** | **43** | **123** | **15** | **352** |
+| [Part 5: Security basics](part-05.md) | 145 | 89 | 5 | 11 | 0 | 40 |
+| **All parts so far** | **1091** | **502** | **48** | **134** | **15** | **392** |
