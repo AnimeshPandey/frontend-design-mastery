@@ -89,7 +89,7 @@ export function evaluate(vs: Visitor[], s: Strategy) {
 
 export function chooseVariant(headers: Record<string, string>) {
   const h = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v.trim().toLowerCase()]));
-  const vary = "Save-Data, Device-Memory, ECT";
+  const vary = "Save-Data, Device-Memory, Sec-CH-Device-Memory, ECT";
   const memory = Number(h["sec-ch-device-memory"] ?? h["device-memory"]);
   if (h["save-data"] === "on") return { variant: "lite" as const, reason: "save-data", vary };
   if (Number.isFinite(memory) && memory <= 2) return { variant: "lite" as const, reason: "device-memory", vary };

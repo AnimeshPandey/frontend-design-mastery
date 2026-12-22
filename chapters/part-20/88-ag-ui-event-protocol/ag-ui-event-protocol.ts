@@ -246,7 +246,7 @@ export function snapshotHistory(c: Client, runId: string): Ev[] {
   ];
 }
 
-const STANDS_ASIDE = new Set(["RAW", "ACTIVITY_SNAPSHOT", "ACTIVITY_DELTA", "REASONING_ENCRYPTED_VALUE", "SUBAGENT_STARTED"]);
+const STANDS_ASIDE = new Set(["RAW", "ACTIVITY_SNAPSHOT", "ACTIVITY_DELTA", "REASONING_ENCRYPTED_VALUE", "SUBAGENT_STARTED", "SUBAGENT_FINISHED", "SUBAGENT_ERROR"]);
 
 // ponytail: one lane; subagent lanes need attribution (spec: Closing a chunk stream).
 export function expandChunks(events: Ev[]): Ev[] {

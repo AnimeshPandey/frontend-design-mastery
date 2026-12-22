@@ -128,7 +128,7 @@ export function checkFrame(f: { appOrigin: string; frameSrc: string; sandbox?: s
   if (f.sandbox === undefined) problems.push("no sandbox");
   if (tokens.includes("allow-scripts") && tokens.includes("allow-same-origin")) problems.push("scripts and same origin together");
   if (domain(f.frameSrc) === domain(f.appOrigin)) problems.push("shares the app's domain");
-  if (tokens.some((t) => t.startsWith("allow-top-navigation"))) problems.push("can navigate the app's page");
+  if (tokens.some((t) => t === "allow-top-navigation" || t === "allow-top-navigation-by-user-activation")) problems.push("can navigate the app's page");
   if (tokens.includes("allow-popups-to-escape-sandbox")) problems.push("popups escape the sandbox");
   for (const t of tokens) if (!TOKENS.has(t)) problems.push(`unknown sandbox token: ${t}`);
   const directives = new Map<string, string[]>();

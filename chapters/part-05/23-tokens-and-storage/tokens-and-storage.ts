@@ -98,17 +98,21 @@ export function theftHours(xs: Incident[], s: Scheme) {
 export function createRefreshRotator(initial: { refresh: string; access: string }) {
   let current = { ...initial };
   let seq = 1;
+  const retired = new Set<string>();
+  let revoked = false;
   return {
     get current() {
       return { ...current };
     },
     rotate() {
+      retired.add(current.refresh);
       seq++;
       current = { refresh: `${initial.refresh}~${seq}`, access: `${initial.access}~${seq}` };
       return { ...current };
     },
     useRefresh(token: string): boolean {
-      return token === current.refresh;
+      if (retired.has(token)) revoked = true;
+      return !revoked && token === current.refresh;
     },
   };
 }
