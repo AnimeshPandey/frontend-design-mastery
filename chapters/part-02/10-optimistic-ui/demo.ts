@@ -19,9 +19,12 @@ const optimisticConfirmAt = clock.now() - t0;
 
 // Failure + rollback
 const failQ = new OptimisticQueue<LikeState>({ liked: false, count: 10 });
+const failT0 = clock.now();
 failQ.apply("like-2", { liked: true, count: 11 });
 const mid = failQ.getState();
+clock.advance(RTT);
 failQ.rollback("like-2");
+const rollbackAt = clock.now() - failT0;
 const afterRollback = failQ.getState();
 
 // Pessimistic path — UI waits full RTT
@@ -35,7 +38,7 @@ table(
     ["optimistic apply", optimisticPaintAt, "true", 11],
     ["optimistic confirm", optimisticConfirmAt, "true", 11],
     ["pessimistic wait", pessimisticPaintAt, "true", 11],
-    ["rollback after fail", 0, String(afterRollback.liked), afterRollback.count],
+    ["rollback after fail", rollbackAt, String(afterRollback.liked), afterRollback.count],
   ],
 );
 section("[2/3] What changed");

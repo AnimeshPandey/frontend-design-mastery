@@ -5,4 +5,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | Part | Claims | Correct | Fixed | Tightened | Softened | Matches demo |
 |---|---|---|---|---|---|---|
 | [Part 1: Scheduling and the main thread](part-01.md) | 226 | 114 | 11 | 30 | 1 | 70 |
-| **All parts so far** | **226** | **114** | **11** | **30** | **1** | **70** |
+| [Part 2: Network and caching](part-02.md) | 220 | 88 | 7 | 30 | 2 | 93 |
+| **All parts so far** | **446** | **202** | **18** | **60** | **3** | **163** |

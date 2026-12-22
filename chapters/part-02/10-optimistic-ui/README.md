@@ -10,7 +10,7 @@
 
 ## The problem
 
-A like button that waits 200 ms RTT feels broken. Optimistic UI updates local state immediately, sends the request, then **confirms** or **rolls back**. Without snapshots, a failure leaves the UI showing state that is not true, or applies the change twice on retry.
+A like button that waits 200 ms RTT no longer feels instant: [web.dev's RAIL model](https://web.dev/articles/rail#focus_on_the_user) says past 100 ms the connection between action and reaction breaks. Optimistic UI updates local state immediately, sends the request, then **confirms** or **rolls back**. Without snapshots, a failure leaves the UI showing state that is not true, or applies the change twice on retry.
 
 ## How it works
 
@@ -26,7 +26,7 @@ Demo contrasts optimistic paint at 0 ms vs pessimistic paint at RTT, plus a fail
 
 The third comparison asks which actions deserve optimism. `trials` draws 10,000 uses of four actions, each with its own failure rate and response time, and assumes people move on about 2 s after they see success. Optimistic likes saved 1992 s of waiting; of 16 failures, 2 arrived after the person had moved on. Renames failed 6% of the time because the name was taken, so 554 people watched a rename snap back, a rollback rate high enough to check the name before showing success. Payments saved the most waiting, 27293 s, because they are slow, and the same slowness hid their failures: 245 of 360 arrived after the person had left believing they had paid.
 
-Server truth wins over client truth: optimistic state is a guess until the response arrives. Optimistic concurrency adds a version or ETag to each write so the server rejects an edit made against stale data (HTTP 412) instead of overwriting a newer one.
+Server truth wins over client truth: optimistic state is a guess until the response arrives. Optimistic concurrency sends the version or ETag the client last read with each write, so the server refuses an edit made against stale data instead of overwriting a newer one. A stale ETag in `If-Match` is usually refused with 412 Precondition Failed ([RFC 9110 §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)); a stale version number may get 409 Conflict ([§15.5.10](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.10)).
 
 ## The code
 
@@ -48,7 +48,7 @@ path                 UI paint at ms  liked after  count
 optimistic apply     0               true         11
 optimistic confirm   200             true         11
 pessimistic wait     200             true         11
-rollback after fail  0               false        10
+rollback after fail  200             false        10
 [2/3] What changed
   Optimistic painted at t=0 and confirmed at RTT; pessimistic waited RTT to paint.
   Failed like rolled back from 11 → 10 (exact snapshot).
@@ -74,7 +74,7 @@ RESULT: optimistic paint 0 ms / confirm 200 ms; pessimistic paint 200 ms.
 |---|---|---|
 | Feel | Instant | Waits for server |
 | Complexity | Snapshots, ordering, conflicts | Simpler |
-| Bad fit | Payments, irreversible deletes without undo | High-trust low-latency LAN apps |
+| Bad fit | Payments, irreversible deletes without undo | Frequent small actions on slow networks |
 
 Optimistic updates trade correctness risk for perceived speed: you now own rollback, ordering and duplicate-submit protection. Watch the rollback rate; if it climbs, the optimism is lying to users and a pessimistic flow is the honest choice.
 
@@ -84,8 +84,8 @@ Optimism suits fast, rarely failing, reversible actions. A slow action turns its
 
 ## How it's done in production
 
-- Relay / Facebook eng blogs on optimistic updates
-- Linear-style UX: assume success, toast on failure
+- Relay [optimistic updates](https://relay.dev/docs/guided-tour/updating-data/graphql-mutations/#optimistic-updates): write the expected response into the store, roll it back when the mutation completes or fails
+- Linear [keeps a local database in each client](https://linear.app/now/rebuilding-delta-sync-read-path), so changing an issue's status needs no network round trip
 - Track rollback rate as a product metric
 - React docs [`useOptimistic`](https://react.dev/reference/react/useOptimistic): the framework primitive for the same idea
 - TanStack Query [optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates): snapshot, mutate, roll back on error

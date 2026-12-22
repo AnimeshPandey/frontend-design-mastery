@@ -10,7 +10,7 @@
 
 ## The problem
 
-API responses are nested trees. The UI clones the same user into a feed, a leaderboard, and a DM list. Updating a display name means three patches (and easy desync). A **normalized** store keeps entities by id and lists as id arrays so writes fan out automatically.
+API responses are often nested trees. The UI clones the same user into a feed, a leaderboard, and a DM list. Updating a display name means three patches (and easy desync). A **normalized** store keeps entities by id and lists as id arrays so writes fan out automatically.
 
 ## How it works
 
@@ -24,7 +24,7 @@ API responses are nested trees. The UI clones the same user into a feed, a leade
 
 Demo: three lists share `u1`; one patch → three reads see the new name.
 
-The third comparison scales that up. `feedLists` builds 20 lists of 50 rows from 200 users, with popular users appearing in many lists, and `renameCost` applies 100 renames. Keeping a copy of each user in each list and patching only the list the edit came from left 922 copies showing the old name. Refetching every list after each edit was always correct but cost 2000 requests and re-rendered 100000 rows. A normalized store needed one write per rename, yet lists subscribed to the whole store still re-rendered all 100000 rows. When each row subscribed to its own entity, the same renames re-rendered 1061 rows, only the ones that showed a renamed user.
+The third comparison scales that up. `feedLists` builds 20 lists of 50 rows from 200 users, with popular users appearing in many lists, and `renameCost` applies 100 renames. Keeping a copy of each user in each list and patching only the list the edit came from left 462 copies showing the old name. Refetching every list after each edit was always correct but cost 2000 requests and re-rendered 100000 rows. A normalized store needed one write per rename, yet lists subscribed to the whole store still re-rendered all 100000 rows. When each row subscribed to its own entity, the same renames re-rendered 1061 rows, only the ones that showed a renamed user.
 
 ## The code
 
@@ -52,14 +52,14 @@ dms          Ada Lovelace
 [3/3] 100 renames across 20 lists of 50 rows drawn from 200 users
 how lists hold users                                  copies left showing the old name  requests  rows re-rendered
 ----------------------------------------------------  --------------------------------  --------  ----------------
-a copy in each list, patch the list that was edited   922                               0         139
+a copy in each list, patch the list that was edited   462                               0         139
 a copy in each list, refetch every list               0                                 2000      100000
 normalized, every list subscribes to the whole store  0                                 0         100000
 normalized, each row subscribes to its entity         0                                 0         1061
 
 RESULT: 1 updateEntity → feed/leaderboard/dms all show "Ada Lovelace".
         Shared entities: one write updates N lists.
-        100 renames: patching only the edited list left 922 copies showing the old name; refetching every list cost 2000 requests; a normalized store re-rendered 100000 rows when lists subscribed to the whole store and 1061 when rows subscribed to their entity.
+        100 renames: patching only the edited list left 462 copies showing the old name; refetching every list cost 2000 requests; a normalized store re-rendered 100000 rows when lists subscribed to the whole store and 1061 when rows subscribed to their entity.
 ```
 <!-- demo-output:end -->
 
@@ -81,23 +81,23 @@ Normalizing fixes consistency; how components subscribe decides the render cost.
 
 ## How it's done in production
 
-- Historical Normalizr / Redux patterns; GraphQL client caches (Apollo, Relay, urql)
+- Normalizr (no longer maintained) and Redux Toolkit's `createEntityAdapter`; GraphQL client caches (Apollo, Relay, urql's opt-in Graphcache)
 - Pagination: page lists of ids, entities elsewhere
 - Tombstones for deletes so lists do not resurrect ghosts
 - Redux docs [Normalizing state shape](https://redux.js.org/usage/structuring-reducers/normalizing-state-shape): the by-id plus id-list pattern
 - Apollo Client [caching overview](https://www.apollographql.com/docs/react/caching/overview): normalization by `__typename` and id
-- Relay [thinking in GraphQL](https://relay.dev/docs/principles-and-architecture/thinking-in-graphql/): fragments reading from a normalized store
+- Relay [thinking in GraphQL](https://relay.dev/docs/principles-and-architecture/thinking-in-graphql/): a normalized map from IDs to records, with each view subscribed to the IDs it reads
 
 ## Interview angle
 
 1. Why normalize API responses in a client store? *Hint:* Each entity lives once under its id, so one `updateEntity` changed the name in the feed, the leaderboard and the DMs at once. *Follow-up:* What does skipping normalization cost?
-2. What goes wrong when each list keeps its own copy of a user? *Hint:* Patching only the edited list left 922 copies showing the old name across 100 renames. *Follow-up:* How would a user notice?
+2. What goes wrong when each list keeps its own copy of a user? *Hint:* Patching only the edited list left 462 copies showing the old name across 100 renames. *Follow-up:* How would a user notice?
 3. Why not refetch every list after an edit? *Hint:* Always correct, but 2000 requests and 100000 re-rendered rows for 100 renames. *Follow-up:* When is refetching still the right call?
 4. Does normalization make updates cheap to render by itself? *Hint:* Lists subscribed to the whole store still re-rendered 100000 rows; rows subscribed to their entity re-rendered 1061. *Follow-up:* How do selectors or per-entity hooks get there?
 5. How do you key entities without stable ids? *Hint:* Build a compound key from the type and natural fields, or assign a client id and map it to the server id when it arrives (challenge 1). *Follow-up:* What happens to lists when a temporary id is replaced?
 6. How do you handle deletes? *Hint:* Mark the entity deleted so list ids still resolve, then collect it once nothing references it (challenge 2). *Follow-up:* How does `listIntegrity` report a missing id?
 7. With pagination, where do page lists live? *Hint:* Lists of ids per query or cursor sit beside the entity map; pages append ids while entities merge into the shared store. *Follow-up:* How do you merge a page that overlaps the previous one?
-8. How do GraphQL clients approach this? *Hint:* Apollo and Relay normalize by type name plus id into a flat cache and rebuild query results from references. *Follow-up:* What do they do with an object that has no id?
+8. How do GraphQL clients approach this? *Hint:* Both normalize into a flat cache and rebuild query results from references; Apollo keys by type name plus id, Relay by a globally unique id. *Follow-up:* What do they do with an object that has no id?
 
 ## Red flags
 

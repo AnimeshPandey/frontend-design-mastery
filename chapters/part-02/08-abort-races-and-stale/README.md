@@ -20,15 +20,15 @@ Typeahead fires `/search?q=a` then `/search?q=ab`. The slow "a" response returns
 
 1. Each `search` bumps a generation and aborts the previous `AbortController`.
 2. When a response arrives, apply it only if `gen === currentGeneration`.
-3. `abort()` cancels the in-flight request and clears local in-flight bookkeeping.
+3. `abort()` cancels the in-flight request; once it rejects, the local in-flight count drops to 0.
 
 Demo uses `lib/fake-network` + `fakeClock` so aborts and latency are deterministic.
 
-The third comparison replays 500 search sessions. `typingSessions` gives each 5 to 15 keystrokes with realistic gaps, and responses that take 60 ms plus a random delay averaging 120 ms, with 5% taking an extra 800 ms. Applying every response showed 2748 stale results, and 183 of the 500 sessions ended on results for a query the user had already replaced. Ignoring older responses fixed both, yet all 4901 requests still downloaded. Aborting the previous request cut downloads to 2153, while the server still ran 4888 queries, because most requests had reached it before the next key arrived. A 150 ms debounce in front cut server queries to 2108: aborting saves bandwidth, debouncing saves server work.
+The third comparison replays 500 search sessions. `typingSessions` gives each 5 to 15 keystrokes spaced 40 ms plus a random gap averaging 110 ms, and responses that take 60 ms plus a random delay averaging 120 ms, with 5% taking an extra 800 ms. Applying every response showed 2748 stale results, and 183 of the 500 sessions ended on results for a query the user had already replaced. Ignoring older responses fixed both, yet all 4901 requests still downloaded. Aborting the previous request cut downloads to 2153, while the server still ran 4888 queries, because most requests had reached it before the next key arrived. A 150 ms debounce in front cut server queries to 2108: aborting saves bandwidth, debouncing saves server work.
 
 Aborting is safe for reads. An aborted write may still have reached the server, so retry only idempotent requests, or send an idempotency key the server uses to drop duplicates.
 
-Two newer APIs replace most hand-written timers. `AbortSignal.timeout(ms)` gives a request a deadline and rejects it with a `TimeoutError`, and `AbortSignal.any([a, b])` combines a user's cancel with that deadline into one signal. Treat an `AbortError` from a cancelled request as expected and keep it out of error reporting, or every fast typist shows up as a failure on the dashboard.
+Two later additions to `AbortSignal`, both Baseline since 2024, replace most hand-written timers. `AbortSignal.timeout(ms)` gives a request a deadline and rejects it with a `TimeoutError`, and `AbortSignal.any([a, b])` combines a user's cancel with that deadline into one signal. Treat an `AbortError` from a cancelled request as expected and keep it out of error reporting, or every fast typist shows up as a failure on the dashboard.
 
 ## The code
 
@@ -55,7 +55,7 @@ inFlight after abort demo  0
 [2/3] What changed
   The early response was aborted/ignored; the UI kept the latest query.
   abort() dropped local inFlight to 0 without applying stale data.
-[3/3] 500 search sessions with real typing gaps and a slow tail of responses
+[3/3] 500 search sessions with random typing gaps and a slow tail of responses
 strategy                                    stale results shown  sessions ending on wrong results  queries run on the server  responses downloaded
 ------------------------------------------  -------------------  --------------------------------  -------------------------  --------------------
 apply every response                        2748                 183                               4901                       4901
@@ -79,14 +79,14 @@ RESULT: view="ab"; aborted 1; inFlight after abort=0.
 | Ignore stale (no abort) | Simple | Wastes bandwidth; harder loading states |
 | Dedupe same key | Fewer identical GETs | Different from latest-wins on changing queries |
 
-Latest-wins is the correctness fix; abort and debounce only reduce cost. An abort rarely reaches the server in time to stop the query, so an expensive search endpoint needs a debounce or a server-side limit as well as `AbortController`.
+Latest-wins is the correctness fix; abort and debounce only reduce cost. In the demo an abort almost never reached the server in time to stop the query, so an expensive search endpoint needs a debounce or a server-side limit as well as `AbortController`.
 
 **Model limits:** fixed latencies on a fake network; it omits partial responses and retries. The session comparison counts a query as run once it has been on the wire for 40 ms and draws typing gaps and latencies from simple random distributions.
 
 ## How it's done in production
 
 - [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) on `fetch`
-- TanStack Query / SWR cancellation patterns
+- TanStack Query aborts an out-of-date query's signal; SWR does not abort, it ignores the older of two requests for the same key ([SWR API: `onDiscarded`](https://swr.vercel.app/docs/api#options))
 - Pair with chapter 01 debounce on the input side
 - MDN [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal): `abort()`, `timeout()` and `any()`
 - TanStack Query [query cancellation](https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation): a production take on latest-wins
@@ -101,7 +101,7 @@ Latest-wins is the correctness fix; abort and debounce only reduce cost. An abor
 5. How do you dedupe identical in-flight GETs? *Hint:* Key by method and URL and share one promise until it settles, then clear the entry (challenge 1). *Follow-up:* What happens to the shared request if one caller aborts?
 6. How should retries interact with aborted signals? *Hint:* Check `signal.aborted` before each retry and never retry after an abort, or you restart work the user cancelled (challenge 2). *Follow-up:* How do you keep the backoff wait itself cancellable?
 7. How do you keep cancelled requests out of error reporting? *Hint:* Treat `AbortError` as expected and use `AbortSignal.timeout` for deadlines, so a `TimeoutError` means something real. *Follow-up:* How do you combine a user's cancel and a deadline into one signal?
-8. How do you test races deterministically? *Hint:* Script latencies on a fake clock so an early request resolves last: the demo's 300 ms query for "a" lost to the 100 ms query for "ab". *Follow-up:* How do you assert that an abort released its in-flight slot?
+8. How do you test races deterministically? *Hint:* Script latencies on a fake clock so an early request would resolve last: the demo's 300 ms query for "a" lost to the 100 ms query for "ab". *Follow-up:* How do you assert that an abort released its in-flight slot?
 
 ## Red flags
 

@@ -17,10 +17,10 @@ A page needs user, config, and feature flags. The code does `await getUser(); aw
 ![Diagram](diagram.svg)
 
 - **Sequential**: each `await` starts after the previous finishes. Elapsed ≈ sum of latencies.
-- **Parallel**: `Promise.all` starts all at once. Elapsed ≈ max latency.
+- **Parallel**: start every call, then `Promise.all` waits for them all. Elapsed ≈ max latency.
 - **DAG**: express dependencies (`c` needs `a` and `b`). Elapsed ≈ longest path, not the sum of every node.
 
-The model uses a fake network and an injectable clock so the numbers are exact and CI-stable.
+The model uses a fake network and an injectable clock so runs are deterministic and CI-stable; the demo prints the time each dependency shape implies.
 
 The third comparison puts the same idea on a real page. A dashboard needs the user, then the org, then 6 widgets, then each widget's details: four levels of dependency. `pageReady` gives each level one round trip plus 30 ms of server time, and the route's code two round trips plus 100 ms. Fetching in component effects waits for the code, then walks the chain: 2020 ms on a 300 ms round trip. A route loader that starts with navigation overlaps the chain with the code: 1320 ms. Taking the org id from the URL removes two false dependencies, so only widgets and their details remain in a row: 700 ms, the time the code takes anyway. One BFF call that runs the whole chain inside the data center needed a single browser round trip and was also ready at 700 ms. On a 40 ms round trip the four plans were ready at 460, 280, 180 and 180 ms: the order is the same, but slow networks multiply every extra level.
 
@@ -64,7 +64,7 @@ RESULT: sequential 600 ms; parallel 200 ms; DAG 400 ms.
 
 ## Trade-offs
 
-Parallelism needs care: thundering herds, browser connection limits, and backends that prefer batched APIs. A BFF can collapse waterfalls server-side. Suspense and route loaders change *where* the waterfall appears; the round trips still happen.
+Parallelism needs care: thundering herds, browser connection limits, and backends that prefer batched APIs. A BFF can collapse waterfalls server-side. Suspense and route loaders change *where* and *when* fetches start; each real dependency still costs a round trip.
 
 Count the round trips in a row, not the requests: fourteen requests in four levels cost four round trips, and on a slow network each level costs more than the server work behind it.
 
@@ -72,13 +72,13 @@ Count the round trips in a row, not the requests: fourteen requests in four leve
 
 ## How it's done in production
 
-- [web.dev: RAIL performance model](https://web.dev/articles/rail)
+- [web.dev: RAIL performance model](https://web.dev/articles/rail), which now points to Core Web Vitals for performance goals
 - HTTP/2 multiplexing helps but does not fix sequential `await`
-- Framework loaders (Remix, Next, TanStack Router) move fetches earlier, but you still have to measure
+- Route loaders (React Router, the successor to Remix v2, and TanStack Router) and Next.js server components move fetches earlier, but you still have to measure
 - MDN [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all): parallel fetch with fail-fast
 - MDN [`Promise.allSettled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled): partial-failure isolation, the second challenge
 - MDN [`rel=preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect): warm a connection before the request exists
-- React docs [`Suspense`](https://react.dev/reference/react/Suspense): how data libraries avoid hiding waterfalls in components
+- React docs [`Suspense`](https://react.dev/reference/react/Suspense): shows a fallback while Suspense-enabled data loads, and does not detect fetches made in Effects
 
 ## Interview angle
 
@@ -88,7 +88,7 @@ Count the round trips in a row, not the requests: fourteen requests in four leve
 4. Why does a route loader help even when the chain is unchanged? *Hint:* It starts the chain with navigation, in parallel with the code: 1320 ms instead of 2020 on a 300 ms round trip. *Follow-up:* What does the component render while the loader runs?
 5. How would you remove a false dependency in practice? *Hint:* Put the id the next request needs into the URL or the session, so the org and widget calls start at once: 700 ms. *Follow-up:* What risk does trusting an id from the URL add?
 6. When is a backend for frontend worth it? *Hint:* One browser round trip and the chain runs over 2 ms data-center hops: 700 ms on the slow network, with room to spare. *Follow-up:* What do you now own that the client used to?
-7. Why would you cap request concurrency? *Hint:* Browsers and servers limit connections per origin, so firing 50 requests just queues them behind each other; challenge 1 builds a pool. *Follow-up:* How would you put critical requests first inside the pool?
+7. Why would you cap request concurrency? *Hint:* Over HTTP/1.1 browsers open about six connections per origin and queue the rest, and HTTP/2 servers can cap concurrent streams; challenge 1 builds a pool. *Follow-up:* How would you put critical requests first inside the pool?
 8. How do waterfalls affect server rendering? *Hint:* A server-side chain adds to time to first byte because HTML waits for data; streaming lets the shell go first. *Follow-up:* Which part of the page would you stream last?
 
 ## Red flags
