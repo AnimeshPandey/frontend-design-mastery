@@ -23,4 +23,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 17: Security, identity and privacy](part-17.md) | 301 | 164 | 10 | 49 | 4 | 74 |
 | [Part 18: Advanced rendering and delivery](part-18.md) | 309 | 172 | 10 | 30 | 0 | 97 |
 | [Part 19: Architecture leadership](part-19.md) | 127 | 42 | 3 | 7 | 2 | 73 |
-| **All parts so far** | **3933** | **1923** | **151** | **486** | **33** | **1340** |
+| [Part 20: Agentic AI interfaces](part-20.md) | 437 | 188 | 14 | 55 | 4 | 176 |
+| **All parts so far** | **4370** | **2111** | **165** | **541** | **37** | **1516** |

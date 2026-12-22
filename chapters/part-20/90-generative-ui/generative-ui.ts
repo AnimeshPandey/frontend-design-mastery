@@ -154,3 +154,43 @@ export function renderCatalog(root: Node, mode: "reject message" | "fallback per
   if (mode === "reject message" && issues.length) return { html: `<p class="error">This answer could not be shown.</p>`, issues, warnings, degraded: count, lost: true };
   return { html, issues, warnings, degraded, lost: false };
 }
+
+export const CALL_MS = 2_000;
+export const REPAIR = 0.8;
+export const INJECTED = ["javascript: link", "markup in text", "event handler prop"];
+
+export const RETRIES = [
+  { how: "reject the message", retries: 0, then: "reject" },
+  { how: "fall back per node", retries: 0, then: "fallback" },
+  { how: "retry once with the errors, then reject", retries: 1, then: "reject" },
+  { how: "retry once with the errors, then fall back", retries: 1, then: "fallback" },
+  { how: "retry up to 3 times, then fall back", retries: 3, then: "fallback" },
+  { how: "fall back at once, retry up to 3 times behind it", retries: 3, then: "background" },
+] as const;
+export type Retry = (typeof RETRIES)[number];
+
+// Injected text stays in the context, so every retry repeats it.
+export function retryRun(errors: string[][], r: Retry, rng: Rng) {
+  let calls = 0;
+  let lost = 0;
+  let fallback = 0;
+  let waited = 0;
+  let worst = 0;
+  let redrawn = 0;
+  for (const first of errors) {
+    let left = first;
+    let n = 1;
+    while (left.length && n <= r.retries) {
+      left = left.filter((f) => INJECTED.includes(f) || rng.next() >= REPAIR);
+      n++;
+    }
+    const wait = r.then === "background" ? CALL_MS : n * CALL_MS;
+    calls += n;
+    if (wait > CALL_MS) waited++;
+    worst = Math.max(worst, wait);
+    if (r.then === "background" && left.length < first.length) redrawn++;
+    if (r.then === "reject" && left.length) lost++;
+    else fallback += left.length;
+  }
+  return { calls, lost, fallback, waited, worstS: worst / 1000, redrawn };
+}

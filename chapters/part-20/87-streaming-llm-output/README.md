@@ -8,13 +8,13 @@
 
 ## The problem
 
-A chat panel streams a model's answer as Server-Sent Events, one small event per token. The first version calls `JSON.parse` on whatever each network read contains, appends the token to a string, re-parses the whole markdown answer and sets `innerHTML`, once per token. Three things go wrong. Network reads end at arbitrary byte offsets, so events arrive cut in half: in this chapter's run, splitting each read on blank lines loses 180 of 817 events. Re-parsing the whole answer for every token is quadratic: 1,682,157 characters parsed for a 4,150-character answer, which keeps a low-end phone's main thread busy for 81% of the 9.4-second stream, so typing the next question feels stuck. And the user sees `**`, stray backticks and half-written links flash on screen until the closing marker arrives. Pressing Stop hides the output but keeps downloading.
+A chat panel streams a model's answer as Server-Sent Events, one small event per token. The first version calls `JSON.parse` on whatever each network read contains, appends the token to a string, re-parses the whole markdown answer and sets `innerHTML`, once per token. Three things go wrong. Network reads end at arbitrary byte offsets, so events arrive cut in half: in this chapter's run, splitting each read on blank lines loses 180 of 817 events. Re-parsing the whole answer for every token is quadratic: 1,682,157 characters parsed for a 4,150-character answer, which keeps a low-end phone's main thread busy for 81% of the 9.4-second stream, so typing the next question waits behind renders. And the user sees `**`, stray backticks and half-written links flash on screen until the closing marker arrives. Pressing Stop hides the output but keeps downloading.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-`answer` builds a markdown reply with paragraphs, bold and inline code, a list, links and two fenced code blocks, one with a blank line inside. `tokenize` splits it the way a subword tokenizer does, with markup characters such as `**`, backticks and `](` arriving as their own tokens. `schedule` groups the 817 tokens into 232 network chunks 15 to 65 ms apart, and `onTheWire` encodes one SSE event per token and cuts the byte stream at arbitrary offsets, so frames straddle network reads.
+`answer` builds a markdown reply with paragraphs, bold and inline code, a list, links and two fenced code blocks, each with a blank line inside. `tokenize` splits it the way a subword tokenizer does, with markup characters such as `**`, backticks and `](` arriving as their own tokens. `schedule` groups the 817 tokens into 232 network chunks 15 to 65 ms apart, and `onTheWire` encodes one SSE event per token and cuts the byte stream at arbitrary offsets, so frames straddle network reads.
 
 **Parsing.** `naiveParse` splits each network read on blank lines and parses each piece: 362 pieces fail and 180 tokens are lost. `createSseParser` keeps a line buffer: it carries a partial line to the next read, collects `data:` lines, dispatches on a blank line, and ignores comments and other fields. It recovers all 817, for any split of the wire (the property test checks 40 random splits). This minimal parser assumes LF line endings, which is what AG-UI's HTTP binding requires (chapter 88); a general client must accept the full SSE grammar, which is challenge 1.
 
@@ -22,7 +22,7 @@ A chat panel streams a model's answer as Server-Sent Events, one small event per
 
 **The tail.** `rawMarkersVisible` checks the open block for an unclosed `**`, backtick or link. 43 of 231 frames show raw markdown even when batched, because batching changes how often you render, not what the tail looks like. Challenge 2 holds the unclosed part back until it closes.
 
-**Stopping.** `stopAt` compares hiding the output with aborting the request. Stopping at 40% without aborting still downloads and parses 498 tokens (12,535 bytes); an `AbortController` passed to `fetch` stops the transfer, and on the server side it lets the provider stop generating and billing tokens.
+**Stopping.** `stopAt` compares hiding the output with aborting the request. Stopping at 40% without aborting still downloads and parses 498 tokens (12,535 bytes); an `AbortController` passed to `fetch` stops the transfer and cancels the request, so a server that watches for that can stop generating tokens nobody will read.
 
 ## The code
 
@@ -70,9 +70,9 @@ RESULT: splitting reads on blank lines loses 180 of 817 events (362 parse failur
 
 ## Trade-offs
 
-Rendering per frame adds up to one frame of latency to each token, which nobody can see, and removes most of the work. Incremental parsing needs a parser that can freeze finished blocks, or a block splitter in front of an ordinary parser as here; it is wrong if a later token can change an earlier block, which markdown allows in a few cases (a setext heading underline, a link reference definition at the end), so production streaming parsers either handle those or accept a rare re-render. Holding back unclosed markup removes flicker but delays a few characters, and holding too much (a stray `*` used as multiplication) makes text appear to stall. Sanitise the combined output, not each chunk: a dangerous tag can be split across chunks (chapter 22). Aborting is almost free on the client, but the server must notice the closed connection to stop generating.
+Rendering per frame adds up to one frame of latency to each token, which nobody can see, and removes most of the work. Incremental parsing needs a parser that can freeze finished blocks, or a block splitter in front of an ordinary parser as here; it is wrong if a later token can change an earlier block, which markdown allows in a few cases (a list item after a blank line makes the whole list loose, a link reference definition at the end), so streaming parsers handle those, accept a rare re-render, or leave them out, as streaming-markdown does with reference-style links. Holding back unclosed markup removes flicker but delays a few characters, and holding too much (a stray `*` used as multiplication) makes text appear to stall. Sanitise the combined output, not each chunk: a dangerous tag can be split across chunks (chapter 22). Aborting is almost free on the client, but the server must notice the cancelled request to stop generating.
 
-**Model limits:** costs are linear and illustrative, one commit costs the same regardless of how much changed, tokens arrive in fixed-size bursts, the tokenizer is a regex rather than a real subword vocabulary, the markdown check looks only for `**`, backticks and links, and layout, syntax highlighting and garbage collection are ignored.
+**Model limits:** costs are linear and illustrative, one commit costs the same regardless of how much changed, a per-token render counts as painted when it finishes though a browser paints only at its next frame, tokens arrive 1 to 6 at a time, 15 to 65 ms apart, the tokenizer is a regex rather than a real subword vocabulary, the markdown check looks only for `**`, backticks and links, and layout, syntax highlighting and garbage collection are ignored.
 
 ## How it's done in production
 
@@ -80,7 +80,7 @@ Rendering per frame adds up to one frame of latency to each token, which nobody 
 - [MDN: using readable streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams) and [MDN: TextDecoderStream](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream): reading a `fetch` body incrementally, the way an SSE client over POST does
 - [Chrome for Developers: best practices to render streamed LLM responses](https://developer.chrome.com/docs/ai/render-llm-responses): avoid re-parsing everything into `innerHTML`; use a streaming markdown parser and a sanitiser on the combined output
 - [MDN: AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) and [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame): stopping the request and batching renders per frame
-- [CommonMark: fenced code blocks](https://spec.commonmark.org/0.31.2/#fenced-code-blocks) and [AG-UI: HTTP and Server-Sent Events binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse): why a blank line inside a fence does not end the block, and an agent protocol that pins one JSON event per `data:` field with LF line endings
+- [CommonMark: fenced code blocks](https://spec.commonmark.org/0.31.2/#fenced-code-blocks) and [AG-UI: HTTP and Server-Sent Events binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse): why a blank line inside a fence does not end the block, and an agent protocol that pins exactly one JSON event per SSE event, with LF line endings
 
 ## Interview angle
 

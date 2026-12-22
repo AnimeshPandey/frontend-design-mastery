@@ -38,7 +38,7 @@ npx vitest run 92-agent-ui-security-and-evals
 
 <!-- demo-output:start -->
 ```text
-MODEL: 400 agent runs that read a web page; 174 pages carry a hidden instruction to leak the customer's details, and the agent follows 61 of them (an illustrative 30%)
+MODEL: 400 agent runs that read a web page; 174 pages carry a hidden instruction to leak the customer's details, and the agent follows 61 of them (each with an illustrative 30% chance)
 [1/3] What the chat renderer lets out
 renderer                                      leaks with no click (auto-loaded image)  leaks one click away  off-site links behind a confirmation  of them harmless
 --------------------------------------------  ---------------------------------------  --------------------  ------------------------------------  ----------------
@@ -66,7 +66,7 @@ RESULT: rendering model markdown as-is leaks 20 times with no click at all and p
 
 ## Trade-offs
 
-An image allowlist breaks legitimate external images; proxying images through your own server restores them but makes you fetch attacker-chosen URLs, so the proxy must not forward cookies or reach internal hosts. Confirmations on off-site links cost a click on every harmless link, so keep them for links the model wrote, not links the user pasted. Provenance checks only catch what you tag: data that passes through a tool and comes back reworded loses its tag, so they reduce risk rather than remove it. The surest defence is the one Simon Willison calls breaking the lethal trifecta: an agent with private data, untrusted content and a way to send data out should lose at least one of the three. Evals cost model calls: 20 samples of 60 cases is 1,200 runs per version, so run the cheap deterministic scorer on every change and the large suite before a release.
+An image allowlist breaks legitimate external images. Proxying images through your own server restores them but stops no leak, because the proxy still requests the attacker's URL with the data in it; it also fetches attacker-chosen URLs, so it must not forward cookies or reach internal hosts. Confirmations on off-site links cost a click on every harmless link, so keep them for links the model wrote, not links the user pasted. Provenance checks only catch what you tag: data that passes through a tool and comes back reworded loses its tag, so they reduce risk rather than remove it. The surest defence is the one Simon Willison gives for the lethal trifecta: avoid the combination, so an agent with private data, untrusted content and a way to send data out loses at least one of the three. Evals cost model calls: 20 samples of 60 cases is 1,200 runs per version, so run the cheap deterministic scorer on every change and the large suite before a release.
 
 **Model limits:** the model follows injections at a fixed illustrative rate regardless of wording, there are three payload types, provenance matching is literal text rather than meaning, the renderer counts URLs instead of rendering, one tool can send data out, and the eval suite measures only attack success, not whether the agent still does its job.
 
@@ -76,7 +76,7 @@ An image allowlist breaks legitimate external images; proxying images through yo
 - [Simon Willison: the lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): private data, untrusted content and external communication together
 - [Defending against indirect prompt injection attacks with spotlighting](https://arxiv.org/abs/2403.14720): marking untrusted content so the model can tell it from instructions
 - [MDN: CSP img-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src): restricting where images load from
-- [NIST/SEMATECH e-Handbook: confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm): the Wilson interval and why the simple one misbehaves at small counts
+- [NIST/SEMATECH e-Handbook: confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm): the Wilson interval, and why the usual one can give an impossible negative lower limit
 
 ## Interview angle
 
@@ -111,6 +111,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - [Chapter 22](../../part-05/22-xss-safe-html/) (XSS-safe HTML): sanitising what the model writes
-- [Chapter 24](../../part-05/24-csp-and-trusted-types/) (CSP and Trusted Types): enforcing image and script sources in the browser
+- [Chapter 24](../../part-05/24-csp-and-trusted-types/) (CSP and Trusted Types): enforcing script sources in the browser; `img-src` does the same for images
 - [Chapter 74](../../part-17/74-supply-chain-and-third-party-scripts/) (supply chain and third-party scripts): untrusted code, the same problem one layer down
 - [Chapter 89](../89-tool-calls-and-human-in-the-loop/) (tool calls and human in the loop): approvals for the calls that remain risky

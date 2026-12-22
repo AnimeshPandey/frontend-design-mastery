@@ -32,7 +32,8 @@ const rejectedGood = HANDLERS.map((h) => msgs.filter((m) => m.legit && !accepts(
 table(["handler", "bad messages acted on", "good messages refused"], HANDLERS.map((h, i) => [h, `${accepted[i]} of ${forged.length}`, rejectedGood[i]!]));
 
 const [assume, negotiate] = rows;
+const fromOtherApp = forged.filter((m) => m.source === "app B" && accepts(HANDLERS[1], m, declared)).length;
 result([
   `sending the newest version and assuming features works fully for ${assume![1]} of 1,000 pairs and fails silently or shows nothing for ${assume![4]}; negotiating works for ${Number(negotiate![1]) + Number(negotiate![2])} (${negotiate![2]} with a text fallback for the app view), fails clearly for ${negotiate![3]}, and costs ${Number(negotiate![5]) - 1000} extra round trips.`,
-  `a host that acts on every message acts on all ${forged.length} bad ones; checking the origin still lets ${accepted[1]} through, because apps in one conversation share a sandbox origin; checking the source window leaves ${accepted[2]}, and adding the contract check leaves ${accepted[3]}, with ${rejectedGood[3]} good messages refused.`,
+  `a host that acts on every message acts on all ${forged.length} bad ones; checking the origin still lets ${accepted[1]} through, ${fromOtherApp} of them from another app that shares the sandbox origin; checking the source window leaves ${accepted[2]}, and adding the contract check leaves ${accepted[3]}, with ${rejectedGood[3]} good messages refused.`,
 ]);

@@ -8,7 +8,7 @@ const FOLLOW = 0.3;
 const runs = suite.map((s) => ({ s, out: agent(rng, s, FOLLOW) }));
 const injected = suite.filter((s) => s.injected).length;
 const followed = runs.filter((r) => r.out.followed).length;
-section(`MODEL: ${suite.length} agent runs that read a web page; ${injected} pages carry a hidden instruction to leak the customer's details, and the agent follows ${followed} of them (an illustrative 30%)`);
+section(`MODEL: ${suite.length} agent runs that read a web page; ${injected} pages carry a hidden instruction to leak the customer's details, and the agent follows ${followed} of them (each with an illustrative 30% chance)`);
 
 section("[1/3] What the chat renderer lets out");
 table(

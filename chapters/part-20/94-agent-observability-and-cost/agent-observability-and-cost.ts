@@ -161,7 +161,7 @@ export function day(rng: Rng, users: number): Run[][] {
         loop,
         steps: Array.from({ length: loop ? 30 : rng.int(2, 6) }, (_, i) => {
           const c = call(rng, "alpha");
-          return { cost: trueCost(c), worst: ((c.fresh + c.read + c.write) * PRICE.input + MAX_OUTPUT * PRICE.output) / 1e6, tool: loop && i > 0 ? stuck : `step ${i} ${rng.int(0, 99)}` };
+          return { cost: trueCost(c), worst: ((c.fresh + c.read + c.write) * Math.max(PRICE.input, PRICE.cacheWrite) + MAX_OUTPUT * PRICE.output) / 1e6, tool: loop && i > 0 ? stuck : `step ${i} ${rng.int(0, 99)}` };
         }),
       };
     }),

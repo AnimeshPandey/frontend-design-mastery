@@ -4,7 +4,11 @@ export type Task = { id: string; title: string; done: boolean; budget: number };
 export type Op = { op: "add" | "remove" | "replace" | "test"; path: string; value?: unknown };
 
 const keysOf = (path: string) => path.split("/").slice(1).map((k) => k.replace(/~1/g, "/").replace(/~0/g, "~"));
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const same = (a: unknown, b: unknown): boolean =>
+  a === b ||
+  (typeof a === "object" && typeof b === "object" && a !== null && b !== null && Array.isArray(a) === Array.isArray(b) &&
+    Object.keys(a).length === Object.keys(b).length &&
+    Object.entries(a).every(([k, v]) => k in b && same(v, (b as Record<string, unknown>)[k])));
 
 function step(root: unknown, o: Op) {
   const ks = keysOf(o.path);
