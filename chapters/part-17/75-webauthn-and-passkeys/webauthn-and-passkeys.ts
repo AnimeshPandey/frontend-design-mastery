@@ -31,7 +31,9 @@ export function createAuthenticator(secret: string, credentialId: string, rpId: 
 
 export type ChallengePolicy = "signature only" | "challenge checked, reusable, no expiry" | "single-use challenge, 5-minute TTL";
 
-export function createServer(secret: string, policy: ChallengePolicy) {
+export type OriginCheck = { rpId: string; allowed: "any subdomain" | readonly string[] };
+
+export function createServer(secret: string, policy: ChallengePolicy, check: OriginCheck = { rpId: RP_ID, allowed: [ORIGIN] }) {
   const issued = new Map<string, { at: number; used: boolean }>();
   let n = 0;
   return {
@@ -42,7 +44,8 @@ export function createServer(secret: string, policy: ChallengePolicy) {
     },
     verify(a: Assertion, now: number): boolean {
       const data = JSON.parse(a.clientData) as { type: string; challenge: string; origin: string };
-      if (data.type !== "webauthn.get" || data.origin !== ORIGIN || a.rpIdHash !== sha(RP_ID)) return false;
+      const originOk = check.allowed === "any subdomain" ? data.origin.startsWith("https://") && rpIdAllowed(check.rpId, data.origin) : check.allowed.includes(data.origin);
+      if (data.type !== "webauthn.get" || !originOk || a.rpIdHash !== sha(check.rpId)) return false;
       if (signAssertion(secret, a.rpIdHash, a.clientData, a.signCount) !== a.signature) return false;
       if (policy === "signature only") return true;
       const c = issued.get(data.challenge);
@@ -107,4 +110,51 @@ export function replays(rng: Rng, policy: ChallengePolicy, signIns: number, repl
     if (server.verify(a, at + rng.int(1, 86_400))) replayAccepted++;
   }
   return { stale, staleAccepted, replayAccepted };
+}
+
+export const TAKEN_OVER = "https://promo.example.com";
+const [WWW, APP, SHOP] = ["https://www.example.com", "https://app.example.com", "https://shop.example.com"] as const;
+export const SIGN_IN_HOSTS = [
+  { origin: ORIGIN, share: 0.45 },
+  { origin: WWW, share: 0.2 },
+  { origin: APP, share: 0.3 },
+  { origin: SHOP, share: 0.05 },
+] as const;
+
+export function signInOrigins(rng: Rng, n: number): string[] {
+  return Array.from({ length: n }, () => {
+    const r = rng.next();
+    let acc = 0;
+    return SIGN_IN_HOSTS.find((h) => r < (acc += h.share))?.origin ?? SHOP;
+  });
+}
+
+export const ORIGIN_CHECKS = [
+  { how: "example.com; any https subdomain", rpId: RP_ID, allowed: "any subdomain" },
+  { how: "example.com; exactly https://example.com", rpId: RP_ID, allowed: [ORIGIN] },
+  { how: "example.com; list written before shop launched", rpId: RP_ID, allowed: [ORIGIN, WWW, APP] },
+  { how: "example.com; list of every sign-in host", rpId: RP_ID, allowed: [ORIGIN, WWW, APP, SHOP] },
+  { how: "login.example.com; sign-in redirects there", rpId: "login.example.com", allowed: ["https://login.example.com"] },
+] as const satisfies readonly (OriginCheck & { how: string })[];
+
+// The browser lets a taken-over subdomain use the parent RP ID; only the origin check is left.
+export function subdomainPhish(approved: number, origins: readonly string[], check: OriginCheck) {
+  let accepted = 0;
+  for (let i = 0; i < approved; i++) {
+    const server = createServer(`secret-${i}`, "single-use challenge, 5-minute TTL", check);
+    const auth = createAuthenticator(`secret-${i}`, `cred-${i}`, check.rpId);
+    const relayed = server.challenge(0);
+    const a = auth.get(check.rpId, relayed, TAKEN_OVER) ?? auth.get(RP_ID, relayed, TAKEN_OVER);
+    if (a && server.verify(a, 1)) accepted++;
+  }
+  const server = createServer("secret", "single-use challenge, 5-minute TTL", check);
+  const auth = createAuthenticator("secret", "cred", check.rpId);
+  let refused = 0;
+  let redirects = 0;
+  origins.forEach((o, i) => {
+    const page = rpIdAllowed(check.rpId, o) ? o : `https://${check.rpId}`;
+    if (page !== o) redirects++;
+    if (!server.verify(auth.get(check.rpId, server.challenge(i), page)!, i + 1)) refused++;
+  });
+  return { accepted, refused, redirects };
 }

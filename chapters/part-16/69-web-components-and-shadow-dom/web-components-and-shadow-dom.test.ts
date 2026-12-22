@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { el, inheritedFromHost, inShadowTree, matches, pageRulesReaching, styleCost, type El } from "./web-components-and-shadow-dom.js";
+import { TRACKING, el, inheritedFromHost, inShadowTree, matches, pageRulesReaching, seenByDocument, styleCost, track, type El, type Interaction } from "./web-components-and-shadow-dom.js";
 
 describe("selector matching", () => {
   const body = el("body");
@@ -43,5 +43,35 @@ describe("selector matching", () => {
       for (let i = 0; i < 8; i++) internals.push((parent = el(pick(tags.slice(0, 5)), [pick(classes)], rng.next() < 0.5 ? parent : host)));
       if (pageRulesReaching(rules, internals).length) throw new Error(`seed ${seed}`);
     }
+  });
+});
+
+describe("events seen by a document listener", () => {
+  it("retargets to the host, hides closed roots from composedPath and stops change at the shadow root", () => {
+    const tree = (root: "none" | "open" | "closed") => {
+      const host: El = { ...el("x-pick", [], el("body")), shadowRoot: root !== "none", closed: root === "closed" };
+      const button = el("button", [], host);
+      return { nav: button, day: button, input: el("input", [], host) };
+    };
+    const session: Interaction[] = [
+      { type: "click", on: "nav" },
+      { type: "input", on: "input" },
+      { type: "input", on: "input" },
+      { type: "change", on: "input" },
+    ];
+    expect(TRACKING.map((t) => track(tree(t.root), session, t))).toEqual([
+      { seen: 4, named: 4, commits: 1 },
+      { seen: 3, named: 0, commits: 0 },
+      { seen: 3, named: 3, commits: 0 },
+      { seen: 3, named: 0, commits: 0 },
+      { seen: 4, named: 0, commits: 1 },
+    ]);
+  });
+
+  it("reports the outermost host for event.target and the innermost closed host for composedPath", () => {
+    const outer: El = { ...el("x-outer", [], el("body")), shadowRoot: true };
+    const inner: El = { ...el("x-inner", [], outer), shadowRoot: true, closed: true };
+    const p = el("p", [], inner);
+    expect([seenByDocument(p, "click", "target"), seenByDocument(p, "click", "composedPath"), seenByDocument(p, "change", "target")]).toEqual([outer, inner, undefined]);
   });
 });

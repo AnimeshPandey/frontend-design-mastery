@@ -34,6 +34,6 @@ const [none, long, proxy] = modes.map((m) => m.r);
 const reflect = policies[0]!;
 const exact = policies[policies.length - 1]!;
 result([
-  `${CALLS} calls cost ${none!.requests} requests with no preflight cache, ${long!.requests} with max-age 7200 (one preflight per URL) and ${proxy!.requests} through a same-origin proxy.`,
+  `${CALLS} calls cost ${none!.requests} requests with no max-age, ${long!.requests} with max-age 7200 (one preflight per URL) and ${proxy!.requests} through a same-origin proxy.`,
   `reflecting Origin lets ${reflect.attacker} of 6 attacker origins read with credentials, an exact allowlist ${exact.attacker}; without Vary: Origin ${caches[0]!.r.blocked} of ${caches[0]!.r.hits} cache hits are blocked, with it ${caches[1]!.r.blocked}.`,
 ]);

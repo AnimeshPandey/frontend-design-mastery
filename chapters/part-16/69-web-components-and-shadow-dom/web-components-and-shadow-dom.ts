@@ -1,4 +1,6 @@
-export type El = { tag: string; classes: string[]; parent?: El; shadowRoot?: boolean };
+import type { Rng } from "../../../lib/rng.js";
+
+export type El = { tag: string; classes: string[]; parent?: El; shadowRoot?: boolean; closed?: boolean };
 export type Rule = { selector: string; props: string[] };
 
 export function el(tag: string, classes: string[] = [], parent?: El): El {
@@ -45,4 +47,71 @@ export type StyleStrategy = "style element per instance" | "one adopted styleshe
 export function styleCost(strategy: StyleStrategy, instances: number, cssBytes: number): { sheets: number; bytes: number } {
   const sheets = strategy === "one adopted stylesheet" ? Math.min(1, instances) : instances;
   return { sheets, bytes: sheets * cssBytes };
+}
+
+export const COMPOSED = { click: true, input: true, change: false } as const;
+export type EventType = keyof typeof COMPOSED;
+export type Control = "nav" | "day" | "input";
+export type Interaction = { type: EventType; on: Control };
+
+export const NAV_SHARE = 0.3;
+export const DAY_SHARE = 0.5;
+export const TYPED_DATE_KEYS = 10;
+
+// Clicks on the month buttons and days; a typed date is a click, one input per key, then change on blur.
+export function pickerSession(rng: Rng, interactions: number): Interaction[] {
+  const out: Interaction[] = [];
+  for (let i = 0; i < interactions; i++) {
+    const r = rng.next();
+    if (r < NAV_SHARE) out.push({ type: "click", on: "nav" });
+    else if (r < NAV_SHARE + DAY_SHARE) out.push({ type: "click", on: "day" });
+    else {
+      out.push({ type: "click", on: "input" });
+      for (let k = 0; k < TYPED_DATE_KEYS; k++) out.push({ type: "input", on: "input" });
+      out.push({ type: "change", on: "input" });
+    }
+  }
+  return out;
+}
+
+export type Read = "target" | "composedPath";
+
+// What a listener on document reports: nothing if the event stops at a shadow root, else the retargeted node.
+export function seenByDocument(target: El, type: EventType, read: Read): El | undefined {
+  if (!COMPOSED[type] && inShadowTree(target)) return undefined;
+  let seen = target;
+  for (let n = target.parent; n; n = n.parent) if (n.shadowRoot && (read === "target" || n.closed)) seen = n;
+  return seen;
+}
+
+const hostOf = (e: El) => {
+  let n = e.parent;
+  while (n && !n.shadowRoot) n = n.parent;
+  return n;
+};
+
+export const TRACKING = [
+  { how: "light DOM, event.target", root: "none", read: "target", redispatch: false },
+  { how: "open shadow root, event.target", root: "open", read: "target", redispatch: false },
+  { how: "open shadow root, composedPath()[0]", root: "open", read: "composedPath", redispatch: false },
+  { how: "closed shadow root, composedPath()[0]", root: "closed", read: "composedPath", redispatch: false },
+  { how: "open shadow root, host re-dispatches change", root: "open", read: "target", redispatch: true },
+] as const;
+export type Tracking = (typeof TRACKING)[number];
+
+// controls must sit in a tree built with t.root.
+export function track(controls: Record<Control, El>, session: Interaction[], t: Tracking) {
+  let seen = 0;
+  let named = 0;
+  let commits = 0;
+  for (const { type, on } of session) {
+    const target = controls[on];
+    const host = hostOf(target);
+    const who = seenByDocument(target, type, t.read) ?? (t.redispatch && type === "change" && host ? seenByDocument(host, type, t.read) : undefined);
+    if (!who) continue;
+    seen++;
+    if (who === target) named++;
+    if (type === "change") commits++;
+  }
+  return { seen, named, commits };
 }

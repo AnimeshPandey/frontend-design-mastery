@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { attempts, capabilityFacade, createHost, makePlugins, runPlugins, simulateEvents, type Plugin } from "./plugin-and-extension-architecture.js";
+import { ACTIVATION, activationRun, attempts, capabilityFacade, createHost, makePlugins, runPlugins, simulateEvents, type Plugin } from "./plugin-and-extension-architecture.js";
 
 describe("capabilities", () => {
   it("exposes only granted methods, frozen, and still calls through to the host", () => {
@@ -39,5 +39,21 @@ describe("long-task attribution", () => {
       expect(one.top).toBe(-1);
       expect(per.blocking).toBeLessThanOrEqual(one.blocking);
     }
+  });
+});
+
+describe("activationRun", () => {
+  it("moves activation cost between startup, the first command and the time after paint", () => {
+    const plugins = [
+      { cost: 100, event: 0 },
+      { cost: 60, event: 1_000 },
+      { cost: 40, event: null },
+    ];
+    expect(ACTIVATION.map((a) => activationRun(plugins, a))).toEqual([
+      { firstPaint: 500, fileReady: 500, activated: 3, activationMs: 200, longTasks: 0, slowestCommand: 0 },
+      { firstPaint: 400, fileReady: 400, activated: 2, activationMs: 160, longTasks: 1, slowestCommand: 60 },
+      { firstPaint: 300, fileReady: 400, activated: 2, activationMs: 160, longTasks: 2, slowestCommand: 60 },
+      { firstPaint: 300, fileReady: 400, activated: 3, activationMs: 200, longTasks: 2, slowestCommand: 0 },
+    ]);
   });
 });
