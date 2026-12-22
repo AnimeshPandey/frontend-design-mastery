@@ -10,7 +10,7 @@
 
 ## The problem
 
-Embedding third-party or separately owned UI in an iframe isolates its DOM, styles and JavaScript from the host, which is why payment forms, ads and widgets live there. Isolation only holds if you configure it. An iframe without the sandbox attribute runs with full script powers, and a page that trusts any postMessage it receives can be steered by any other window that knows how to send one.
+Embedding third-party or separately owned UI in an iframe gives it a document of its own, which isolates its DOM and styles from the host and, when it comes from another origin, its JavaScript too; that is why payment forms, ads and widgets live there. Isolation only holds if you configure it. An iframe without the sandbox attribute runs with full script powers, and a page that trusts any postMessage it receives can be steered by any other window that knows how to send one.
 
 ## How it works
 
@@ -18,7 +18,7 @@ Embedding third-party or separately owned UI in an iframe isolates its DOM, styl
 
 `createIframeModel()` holds the iframe's `sandbox` tokens and answers `runScript()` with whether a script would run and why: with no tokens scripts are blocked, and `allow-scripts` lets them run. `postMessage(msg, { checkOrigin, allowedOrigin })` accepts or rejects a message by comparing its `origin`, and the model counts `accepted`, `rejected` and `spoofAccepted`. In the demo an empty sandbox blocks scripts, ten messages with no origin check accept 5 spoofs, and the same ten with a check accept 5 genuine messages and reject the 5 spoofs.
 
-The third comparison embeds a third-party chat widget six ways and asks what hostile code inside it could do: run script, navigate the top page, open popups, submit forms, show dialogs, and read or change the app's own page and storage. The widget needs script, its own storage and a popup for signing in. Served from the app's own origin it could do all 6, and adding `sandbox="allow-scripts allow-same-origin"` changed nothing: script that shares the app's origin can reach the parent page and delete its own `sandbox` attribute. Served from a separate origin with no sandbox it could do 5 of 6, everything but reading the app; Chromium also wants a user click before a cross-origin frame navigates the top page. From a separate origin with `allow-scripts allow-same-origin allow-popups` it could only run script and open popups, and the widget still worked. `allow-scripts` alone cut it to 1, but the frame then has an opaque origin with no storage of its own and no popups, so the widget broke; an empty sandbox blocked everything.
+The third comparison embeds a third-party chat widget six ways and asks what hostile code inside it could do: run script, navigate the top page, open popups, submit forms, show dialogs, and read or change the app's own page and storage. The widget needs script, its own storage and a popup for signing in. Served from the app's own origin it could do all 6, and adding `sandbox="allow-scripts allow-same-origin"` changed nothing: script that shares the app's origin can reach the parent page, delete its own `sandbox` attribute and reload itself. Served from a separate origin with no sandbox it could do 5 of 6, everything but reading the app; Chrome, Safari and Firefox also stop a cross-origin frame from navigating the top page until the user has interacted with that frame. From a separate origin with `allow-scripts allow-same-origin allow-popups` it could only run script and open popups, and the widget still worked. `allow-scripts` alone cut it to 1, but the frame then has an opaque origin with no storage of its own and no popups, so the widget broke; an empty sandbox blocked everything.
 
 ## The code
 
@@ -62,18 +62,18 @@ RESULT: scripts blocked=true; spoofAccepted no-check=5 check=0.
 
 ## Trade-offs
 
-Iframes give the strongest isolation available in the browser, including separate origins and optionally separate processes, but each one costs memory and load time, resizing needs a message bridge, and accessibility and focus cross a frame boundary awkwardly. JavaScript-level integration is lighter and shares state, but a bug or compromise in one team's code affects the whole page. Use frames for untrusted or independently deployed UI, and verify every message you receive.
+Iframes give the strongest isolation available in the browser, including separate origins and, in Chrome and Firefox on desktop, a separate process for a cross-site frame, but each one costs memory and load time, resizing needs a message bridge (only Chromium browsers, since Chrome 154, let an embed opt in to CSS `frame-sizing` instead), and accessibility and focus cross a frame boundary awkwardly. JavaScript-level integration is lighter and shares state, but a bug or compromise in one team's code affects the whole page. Use frames for untrusted or independently deployed UI, and verify every message you receive.
 
 The origin does the isolating and the sandbox trims what is left. Serve untrusted content from an origin of its own, ideally a separate site such as a dedicated user-content domain, since a subdomain is another origin but the same site; then grant only the tokens the embed needs, and never `allow-scripts` with `allow-same-origin` on content from the app's origin.
 
-**Model limits:** sandbox tokens that allow or block scripts and an origin check on messages; it omits Permissions Policy, credentialless iframes and validation of message payloads. The embedding comparison treats each capability as on or off, ignores popup blockers and the user activation browsers require for some actions, and does not model `allow-top-navigation-by-user-activation`.
+**Model limits:** sandbox tokens that allow or block scripts and an origin check on messages; it omits Permissions Policy, credentialless iframes and validation of message payloads. The embedding comparison treats each capability as on or off, ignores popup blockers and the user activation browsers require for some actions, and does not model `allow-top-navigation-by-user-activation` or that a popup inherits the frame's sandbox unless `allow-popups-to-escape-sandbox` is set.
 
 ## How it's done in production
 
 - MDN [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe): `sandbox`, `allow`, `loading` and `referrerpolicy`
 - MDN [`Window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage): origin checks and the target-origin argument
-- MDN [State partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning): why embedded cookies and storage behave differently now
-- WHATWG HTML [iframe sandbox](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox): the normative list of sandbox flags
+- MDN [State partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning): how Firefox keys embedded cookies and storage by the top-level site
+- WHATWG HTML [iframe sandbox](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox): the normative list of sandbox keywords and what each lifts
 
 ## Interview angle
 
@@ -84,12 +84,12 @@ The origin does the isolating and the sandbox trims what is left. Serve untruste
 5. How do you establish `postMessage` provenance? *Hint:* Check `event.origin` against an allowlist and validate the message shape: the check rejected all 5 spoofs. *Follow-up:* Why not use a wildcard target origin?
 6. How do CSP `frame-ancestors` and `frame-src` protect you? *Hint:* `frame-ancestors` controls who may embed you and `frame-src` what you may embed, which blocks clickjacking and unwanted embeds. *Follow-up:* How would you report violations?
 7. How do you handle iframe resizing without layout shift? *Hint:* Reserve space, have the frame post its height and verify the sender's origin before applying it (challenge 1 builds the bridge). *Follow-up:* What if the frame posts a height of a million pixels?
-8. What does cookie partitioning change for embedded content? *Hint:* Embedded storage and `Partitioned` cookies are keyed by the top-level site, so an embedded session no longer carries across sites. *Follow-up:* How does the Storage Access API fit in?
+8. What does cookie partitioning change for embedded content? *Hint:* Embedded storage and `Partitioned` cookies are keyed by the top-level site, so a session kept there does not carry across sites; Chrome still sends unpartitioned third-party cookies by default. *Follow-up:* How does the Storage Access API fit in?
 
 ## Red flags
 
 - Embedding third-party content in an iframe with no sandbox attribute
-- Combining allow-scripts and allow-same-origin on content you do not control, which lets it remove its own sandbox
+- Combining allow-scripts and allow-same-origin on untrusted content served from your own origin, which lets it remove its own sandbox
 - Handling postMessage without checking event.origin and the message shape
 - Posting messages to a wildcard target origin when the data is sensitive
 - Ignoring keyboard focus and accessible names for embedded frames
@@ -108,7 +108,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - [Chapter 22](../../part-05/22-xss-safe-html/) (XSS and safe HTML): the sinks isolation is protecting
-- [Chapter 24](../../part-05/24-csp-and-trusted-types/) (CSP and Trusted Types): frame-ancestors and frame-src
+- [Chapter 24](../../part-05/24-csp-and-trusted-types/) (CSP and Trusted Types): building a strict Content Security Policy; chapter 130 covers `frame-ancestors`
 - [Chapter 37](../37-module-federation-tradeoffs/) (module federation tradeoffs): the lighter alternative and its cost
-- [Chapter 23](../../part-05/23-tokens-and-storage/) (tokens and storage): what cookie partitioning does to embedded sessions
+- [Chapter 23](../../part-05/23-tokens-and-storage/) (tokens and storage): where a session token lives and what injected script can read; [chapter 124](../../part-24/124-embeddable-widgets/) (embeddable widgets): what cookie partitioning does to embedded sessions
 - [Chapter 130](../../part-25/130-clickjacking-and-ui-redressing/) (clickjacking and UI redressing) and [chapter 132](../../part-25/132-hosting-untrusted-content/) (hosting untrusted content): the attacks frames still allow
