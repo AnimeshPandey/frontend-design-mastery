@@ -8,15 +8,15 @@
 
 ## The problem
 
-A team must move a 200-route front end from an old framework to a new one over 12 sprints. The obvious plan is a rewrite on a long-lived branch, released when it is finished. Users see nothing for 12 sprints, the business pays for two front ends with no return, and on release day every regression the rewrite introduced reaches users at once: in the demo, 11 regressed routes carrying 4.2% of traffic, and in 5% of simulated migrations more than 22.5% of traffic. The only rollback is reverting all 200 routes, which also throws away everything that worked. Most rewrites that fail do so here, after the budget is spent.
+A team must move a 200-route front end from an old framework to a new one over 12 sprints. The obvious plan is a rewrite on a long-lived branch, released when it is finished. Users see nothing for 12 sprints, the business pays for two front ends with no return, and on release day every regression the rewrite introduced reaches users at once: in the demo, 11 regressed routes carrying 4.2% of traffic, and in 5% of simulated migrations more than 22.5% of traffic. The only rollback is reverting all 200 routes, which also throws away everything that worked. A rewrite that fails here fails after the whole budget is spent.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-The strangler fig pattern puts a routing layer (a reverse proxy, an edge rule or the old app's router) in front of both apps and moves routes one at a time, each behind a flag. `makeRoutes` builds 200 routes with Zipf-shaped traffic, where a few routes carry most of the visits, and marks about 8% as regressed once migrated. `sprintOf` decides when each route goes live for a `Strategy`: big bang, routes in listed order, or busiest routes first. `simulate` reports when the first route goes live, the traffic share on the new app after each sprint, how many routes are in flight, the largest share of traffic that hits regressions in one release, and how many routes a rollback reverts.
+The strangler fig pattern puts a routing layer (a reverse proxy, an edge rule or the old app's router) in front of both apps and moves routes one at a time, each behind a flag. `makeRoutes` builds 200 routes with Zipf-shaped traffic, where a few routes carry most of the visits, and gives each an 8% chance of a regression once migrated (11 of 200 in the demo). `sprintOf` decides when each route goes live for a `Strategy`: big bang, routes in listed order, or busiest routes first. `simulate` reports when the first route goes live, the traffic share on the new app after each sprint, how many routes are in flight, the largest share of traffic that hits regressions in one release, and how many routes a rollback reverts.
 
-The strangler puts its first route live at sprint 1 with 17 routes in flight instead of 200, and a rollback is one route's flag. Order matters: busiest-first moves 76.9% of traffic by sprint 3 against 15.8% in listed order, so the migration pays for itself early, but it also puts the riskiest routes first. A canary covers that: each route starts at 5% of its traffic (`canary`), which cuts the worst simultaneous exposure from 1.7% to 0.1%, and to 1.0% at the 95th percentile across 500 migrations.
+The strangler puts its first route live at sprint 1 with 17 routes in flight instead of 200, and a rollback is one route's flag. Order matters: busiest-first moves 76.9% of traffic by sprint 3 against 15.8% in listed order, so most of the value arrives early, but it also puts the riskiest routes first. A canary covers that: each route starts at 5% of its traffic (`canary`), which cuts the worst simultaneous exposure from 1.7% to 0.1%, and to 1.0% at the 95th percentile across 500 migrations.
 
 ## The code
 
@@ -56,16 +56,16 @@ RESULT: 200 routes over 12 sprints: big bang puts its first route live at sprint
 
 ## Trade-offs
 
-A strangler migration delivers value from the first sprint and keeps each failure small, but it runs two apps side by side for the whole migration: shared login, navigation, styles and analytics must work across both, and a full page load at every boundary between old and new routes costs users time. Those seams are real work and are the main reason to keep the migration short. Busiest-first returns value soonest and retires the most old code per sprint, but it starts with the routes where a regression hurts most, so it needs canaries and good error tracking from day one; easiest-first builds confidence and tooling on routes nobody notices. Big bang is still right when the old and new apps cannot share a session or a URL space, or when the app is small enough to finish in a couple of sprints. Branch by abstraction does the same thing inside one codebase: put an interface in front of the old implementation and switch callers over one at a time.
+A strangler migration delivers value from the first sprint and keeps each failure small, but it runs two apps side by side for the whole migration: shared login, navigation, styles and analytics must work across both, and a full page load at every boundary between old and new routes costs users time. Those seams are real work and are the main reason to keep the migration short. Busiest-first returns value soonest and takes the most traffic off the old app per sprint, but it starts with the routes where a regression hurts most, so it needs canaries and good error tracking from day one; easiest-first builds confidence and tooling on routes nobody notices. Big bang is still right when the old and new apps cannot share a session or a URL space, or when the app is small enough to finish in a couple of sprints. Branch by abstraction does the same thing inside one codebase: put an interface in front of the old implementation and switch callers over one at a time.
 
 **Model limits:** every route costs the same effort, regressions are independent and found as soon as they ship, and the canary share is fixed rather than ramped. Shared pieces that must move before the routes that need them (layouts, sign-in) are left to the first challenge, and the cost of running two apps is not counted.
 
 ## How it's done in production
 
-- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html) and [Branch by abstraction](https://martinfowler.com/bliki/BranchByAbstraction.html): the two incremental patterns, from the person who named them
+- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html) and [Branch by abstraction](https://martinfowler.com/bliki/BranchByAbstraction.html): the two incremental patterns; Fowler named the first, Paul Hammant the second
 - Ian Cartwright, Rob Horn and James Lewis, [Patterns of legacy displacement](https://martinfowler.com/articles/patterns-legacy-displacement/): transitional architecture, event interception and how to choose slices
 - [Microsoft Azure Architecture Center: strangler fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig): the routing facade and when the pattern does not fit
-- [Next.js: multi-zones](https://nextjs.org/docs/app/guides/multi-zones): serving one domain from several apps by path, a common front-end strangler setup
+- [Next.js: multi-zones](https://nextjs.org/docs/app/guides/multi-zones): serving one domain from several apps by path, and routing a path by feature flag during a migration
 - [Google SRE workbook: canarying releases](https://sre.google/workbook/canarying-releases/): canary size, duration and the metrics that decide promotion or rollback
 - Joel Spolsky, [Things you should never do, part I](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/): the classic case against the full rewrite
 
@@ -105,4 +105,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 65](../65-monorepo-and-build-caching/) (monorepo and build caching): building and testing two apps side by side without doubling CI time
 - [Chapter 66](../66-dependency-graph-health/) (dependency graph health): the boundaries that make slicing by route possible
 - [Chapter 49](../../part-14/49-deployment-skew-and-versioning/) (deployment skew and versioning): what happens when old and new code meet in one session
-- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html): the original description and later notes
+- Martin Fowler, [Strangler fig application](https://martinfowler.com/bliki/StranglerFigApplication.html): his 2024 rewrite of the 2004 post that named the pattern, with a link to the original

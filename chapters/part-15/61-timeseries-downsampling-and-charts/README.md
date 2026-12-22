@@ -18,10 +18,13 @@ Every `Downsampler` takes the values (a `Float64Array`, indexed by time) and a t
 
 `makeSeries` builds a noisy random walk with spikes spread so that no two share a bucket; `spikesKept` and `rangeKept` score a result. All three downsamplers take time linear in the number of points, so they can run in a worker (chapter 27) before the points reach the main thread.
 
+**Pixels.** The third comparison asks what the reader actually sees. `pixelError` draws the same 1,000,000-point series as a one-pixel line on a 2,000 × 400 chart (`rasterize`: points snap to whole pixels, segments are Bresenham lines, no anti-aliasing) and counts the pixels that differ from drawing every point; the full line lights 20,618 pixels. At one point per pixel column, stride got 74.6% of them wrong and LTTB 44.3%. Min and max per column, 4,000 points, got 5.6% wrong, nearly all of it extra pixels, because it joins one column's extreme to the next column's instead of the last point of one column to the first of the next. LTTB with 8,000 points still got 12.6% wrong, because it picks points by triangle area, not by each column's extremes. `m4` keeps each column's first, minimum, maximum and last point, 7,928 points here, and got 0 pixels wrong: the [M4 paper](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf) proves those four points per column give an error-free two-colour line chart.
+
 ## The code
 
 - [`Downsampler`, `stride`, `minMax`, `lttb`](timeseries-downsampling-and-charts.ts)
 - [`makeSeries`, `spikesKept`, `rangeKept`](timeseries-downsampling-and-charts.ts)
+- [`m4`, `rasterize`, `pixelError`](timeseries-downsampling-and-charts.ts)
 
 ## Run it
 
@@ -33,21 +36,30 @@ npx vitest run 61-timeseries-downsampling-and-charts
 <!-- demo-output:start -->
 ```text
 MODEL: a 1,000,000-point random walk with 20 one-point spikes, drawn as 2,000 points
-[1/2] One series
+[1/3] One series
 method                                 points drawn  spikes kept  value range kept
 -------------------------------------  ------------  -----------  ----------------
 every k-th point (stride)              2,000         1 of 20      59.3%
 min and max per bucket                 2,000         20 of 20     100.0%
 largest triangle three buckets (LTTB)  2,000         20 of 20     100.0%
-[2/2] 20 more series of 200,000 points: spikes kept out of 400
+[2/3] 20 more series of 200,000 points: spikes kept out of 400
 method                                 spikes kept
 -------------------------------------  -----------
 every k-th point (stride)              5 of 400
 min and max per bucket                 400 of 400
 largest triangle three buckets (LTTB)  400 of 400
+[3/3] The same series as a one-pixel line on a 2,000 × 400 chart: pixels that differ from drawing every point (20,618 line pixels)
+method                                          points drawn  line pixels missing  extra pixels  pixels wrong
+----------------------------------------------  ------------  -------------------  ------------  ------------
+stride, 1 point per column                      2,000         15,270               121           74.6%
+LTTB, 1 point per column                        2,000         7,728                1,407         44.3%
+min and max, 2 per column                       4,000         2                    1,152         5.6%
+LTTB, 4 per column                              8,000         2,041                550           12.6%
+M4 (first, min, max, last), up to 4 per column  7,928         0                    0             0.0%
 
 RESULT: 1,000,000 points to 2,000: LTTB keeps 20 of 20 spikes, stride sampling 1.
         the chart draws 2,000 points instead of 1,000,000; across 20 more series stride keeps 5 of 400 spikes, LTTB 400.
+        on a 2,000 × 400 chart: stride gets 74.6% of the line's pixels wrong, LTTB 44.3%, min/max 5.6%, LTTB with 8,000 points 12.6%, M4 with 7,928 points 0%.
 ```
 <!-- demo-output:end -->
 
@@ -55,7 +67,9 @@ RESULT: 1,000,000 points to 2,000: LTTB keeps 20 of 20 spikes, stride sampling 1
 
 Stride sampling is the cheapest and keeps points evenly spaced in time, which is fine for smooth data and wrong for anything with spikes. Min/max per bucket never loses an extreme and is easy to compute incrementally or in a database query, but it draws two points per bucket and can make noisy data look like a solid band. LTTB keeps the visual shape with one point per bucket and is built into charting libraries such as ECharts and Chart.js (Chart.js defaults to min/max), but it is a heuristic: it can miss a second spike in the same bucket, and it cannot be computed bucket by bucket from pre-aggregated data, because each choice depends on the previous one. Downsampling in the browser still means shipping all the raw points; for large ranges, aggregate on the server or keep precomputed levels (the second challenge) and send only what the current zoom needs. Whatever the method, a chart that has dropped data should never be the source for exported numbers.
 
-**Model limits:** evenly spaced timestamps with no gaps, one series, spikes that are single points far apart, and point counts rather than real rendering time. Real data has missing intervals that must break the line rather than be joined, and several series sharing an axis.
+When the chart's pixel width is known, the pixel numbers point to M4: at most four points per column, about 8,000 for a 2,000-pixel chart however long the series, and the same line as the raw data. Min/max halves the payload for a few percent of stray pixels. LTTB suits a budget below one point per column, or points that feed markers and tooltips rather than an exact line; more points did not make it exact. Every column-based result belongs to one width, so a resize or a zoom needs a new set.
+
+**Model limits:** evenly spaced timestamps with no gaps, one series, spikes that are single points far apart, and point counts rather than real rendering time. Real data has missing intervals that must break the line rather than be joined, and several series sharing an axis. The pixel comparison snaps points to whole pixels, draws an aliased one-pixel line and keeps the full data's y-axis; real canvases anti-alias and draw wider lines at fractional positions, and the chart size is the model's choice.
 
 ## How it's done in production
 
@@ -68,10 +82,10 @@ Stride sampling is the cheapest and keeps points evenly spaced in time, which is
 
 ## Interview angle
 
-1. A chart must show a million points in a 2,000-pixel-wide panel. What do you do? *Hint:* Downsample to about one or two points per pixel before drawing; the demo draws 2,000 points instead of 1,000,000. *Follow-up:* Where should that happen: database, server, worker or main thread?
+1. A chart must show a million points in a 2,000-pixel-wide panel. How many points should reach the browser? *Hint:* At most four per pixel column: M4 sent 7,928 points and drew the same pixels as all 1,000,000, while stride's 2,000 got 74.6% of the line wrong. *Follow-up:* Where should that happen: database, server, worker or main thread?
 2. Why is taking every k-th point dangerous? *Hint:* It drops short spikes: stride sampling kept 1 of 20 spikes in the demo and 5 of 400 across 20 more series. *Follow-up:* When is it acceptable?
 3. How does LTTB decide which point to keep? *Hint:* For each bucket, the point forming the largest triangle with the previously kept point and the next bucket's average, so the shape is kept with one point per bucket. *Follow-up:* What can it still miss?
-4. Why keep both the minimum and the maximum of each bucket? *Hint:* No extreme is lost and it can be computed in one pass, incrementally or in SQL; it is the core of M4. *Follow-up:* What does it look like on very noisy data?
+4. Why does M4 keep each column's first and last point as well as its min and max? *Hint:* Min/max alone joins one column's extreme to the next one's and drew 1,152 extra pixels (5.6% wrong); M4's first and last points made it 0 of 20,618. *Follow-up:* What does that guarantee depend on?
 5. How would you make zooming into a week of per-second data fast? *Hint:* Precompute min/max at several resolutions and read the coarsest level that still gives one value per pixel. *Follow-up:* How much extra storage does that cost?
 6. How do you handle gaps in the data? *Hint:* Break the line at gaps rather than joining across them, and never let a downsampler bridge a gap. *Follow-up:* How do you tell a gap from a slow sensor?
 7. How do you keep a live chart smooth while data streams in? *Hint:* Decimate incrementally as values arrive (the first challenge) and redraw only the newest part of the path. *Follow-up:* How do you rescale the y-axis without jumpiness?

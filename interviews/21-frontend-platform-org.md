@@ -68,7 +68,7 @@ Governance
 - [66 dependency graph health](../chapters/part-16/66-dependency-graph-health/): with no check 57 of 104 modules ended up in cycles after a year, with a layer rule plus a cycle check 0, so boundaries are rules in CI with a baseline that only shrinks.
 - [67 migration strategies](../chapters/part-16/67-migration-strategies/): busiest-first moved 76.9% of traffic by sprint 3, and a 5% canary cut the worst exposure to 0.1%, so the old framework is replaced route by route without a feature freeze.
 - [56 SLOs and error budgets](../chapters/part-14/56-slos-and-error-budgets/): a naive threshold raised 87 alerts in a healthy month and multi-window burn-rate alerts none, so each team gets SLOs on its routes and burn-rate alerts routed through the ownership file.
-- [68 component API design](../chapters/part-16/68-component-api-design/): 326 of 550 breaking prop changes removed nothing, so the design system's public API is a reviewed report and breaking changes ship only in planned majors with codemods.
+- [68 component API design](../chapters/part-16/68-component-api-design/): 326 of 550 breaking prop changes removed no prop, so the design system's public API is a reviewed report and breaking changes ship only in planned majors with codemods.
 
 ## Accessibility and security
 

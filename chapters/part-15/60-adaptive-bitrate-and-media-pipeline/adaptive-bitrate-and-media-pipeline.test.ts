@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { LADDER, bufferRule, fixedRule, makeTrace, qoe, simulate, throughputRule } from "./adaptive-bitrate-and-media-pipeline.js";
+import { BUFFER_CAPS, LADDER, bufferCost, bufferRule, fixedRule, makeTrace, qoe, simulate, throughputRule } from "./adaptive-bitrate-and-media-pipeline.js";
 
 describe("rules", () => {
   it("the throughput rule picks the highest rung under 90% of the last measurement", () => {
@@ -38,5 +38,25 @@ describe("player simulation", () => {
       }
       if (simulate(trace, bufferRule(8, 54), 40, 60).stalls) throw new Error(`seed ${seed} stalled with a 60 s buffer`);
     }
+  });
+});
+
+describe("bufferCost", () => {
+  it("a link that fetches a segment in one tick holds the buffer between the cap and the cap plus one segment", () => {
+    expect(BUFFER_CAPS.map((cap) => bufferCost([[32_000]], cap, fixedRule(1), 20))).toEqual([
+      { stalls: 0, kbps: 800, qoe: 0.77, wastedMB: 1.07, wastedPct: 21, peakMB: 1.3 },
+      { stalls: 0, kbps: 800, qoe: 0.77, wastedMB: 1.87, wastedPct: 32, peakMB: 2.3 },
+      { stalls: 0, kbps: 800, qoe: 0.77, wastedMB: 2.54, wastedPct: 39, peakMB: 3.3 },
+      { stalls: 0, kbps: 800, qoe: 0.77, wastedMB: 3.77, wastedPct: 49, peakMB: 6.3 },
+      { stalls: 0, kbps: 800, qoe: 0.77, wastedMB: 3.95, wastedPct: 50, peakMB: 7.8 },
+    ]);
+  });
+
+  it("from 30 s up, the throughput rule's stalls all come in the first 48 s, at the same moments whatever the cap", () => {
+    const at = (cap: number) => Array.from({ length: 100 }, (_, seed) => simulate(makeTrace(mulberry32(seed), 600), throughputRule, 75, cap).stallsAtS);
+    const base = at(30);
+    expect(base.flat()).toHaveLength(18);
+    expect(base.flat().every((s) => s <= 48)).toBe(true);
+    expect([at(60), at(120)]).toEqual([base, base]);
   });
 });

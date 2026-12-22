@@ -141,3 +141,38 @@ export function dailyInZone(start: Local, zone: Zone, count: number): number[] {
     return fromLocal({ y, m, d, hh: start.hh, mm: start.mm }, zone);
   });
 }
+
+/** The same zone on standard time all year from `year` on. */
+export function stopDst(zone: Zone, year: number): Zone {
+  return { ...zone, dstStart: (y) => (y >= year ? 0 : zone.dstStart(y)), dstEnd: (y) => (y >= year ? 0 : zone.dstEnd(y)) };
+}
+
+// tzdata 2026f shipped 5 days before Cuba's 1 November 2026 change.
+export const NOTICE_DAYS = 5;
+
+// ahead: days of UTC rows written in advance; 0 means expanded on the day.
+export const STORAGE = [
+  { how: "UTC instants for two years, written at creation", ahead: 730, rewrite: false, lagDays: 0 },
+  { how: "UTC instants 90 days ahead, extended nightly", ahead: 90, rewrite: false, lagDays: 0 },
+  { how: "UTC instants for two years, rewritten on the update", ahead: 730, rewrite: true, lagDays: 0 },
+  { how: "rule + zone, expanded on read", ahead: 0, rewrite: false, lagDays: 0 },
+  { how: "rule + zone, tzdata deployed 30 days late", ahead: 0, rewrite: false, lagDays: 30 },
+] as const;
+export type Storage = (typeof STORAGE)[number];
+
+/** A daily series whose zone rules change; servers get the new tzdata on day `update`. */
+export function ruleChange(start: Local, count: number, before: Zone, after: Zone, update: number, s: Storage) {
+  const day0 = daysFromCivil(start.y, start.m, start.d);
+  const known = update + s.lagDays;
+  let rewritten = 0;
+  let wrong = 0;
+  for (let day = day0; day < day0 + count; day++) {
+    const [y, m, d] = civilFromDays(day);
+    const wall = { y, m, d, hh: start.hh, mm: start.mm };
+    const moved = fromLocal(wall, before) !== fromLocal(wall, after);
+    if (!moved || Math.max(day0, day - s.ahead) >= known) continue;
+    if (s.rewrite && day >= known) rewritten++;
+    else wrong++;
+  }
+  return { rewritten, wrong };
+}

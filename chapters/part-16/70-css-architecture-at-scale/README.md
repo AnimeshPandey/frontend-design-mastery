@@ -8,7 +8,7 @@
 
 ## The problem
 
-An app uses a third-party component library and restyles its buttons, inputs and dialogs to match the brand. Each override is written the natural way, a selector with one or two classes, and most of them lose: the library's own selectors are more specific, so 155 of 200 overrides in the demo do nothing until someone adds `!important` or repeats a class to raise specificity. Another 15 win only because the app's CSS happens to load after the library's; when code splitting changes the order on one route, they lose there too. Separately, the app's data table uses a runtime CSS-in-JS library for bar widths, and every render with new data inserts hundreds of new rules into the document: 436 on the first render and 1,842 after ten, none ever removed.
+An app uses a third-party component library and restyles its buttons, inputs and dialogs to match the brand. Each override is written the natural way, a selector with one or two classes, and most of them lose: the library's own selectors are more specific, so 155 of 200 overrides in the demo do nothing until someone adds `!important` or repeats a class to raise specificity. Another 15 win only because the app's CSS happens to load after the library's; when code splitting changes the order on one route, they lose there too. Separately, the app's data table uses a runtime CSS-in-JS library for bar widths, and every render with new data inserts more rules into the document: 436 on the first render, still 46 on the tenth, 1,842 in all, none ever removed.
 
 ## How it works
 
@@ -54,25 +54,25 @@ RESULT: 155 of 200 natural overrides lose to the library without layers and 15 m
 
 ## Trade-offs
 
-Cascade layers fix the override problem at its root, but only for code you can place in a layer: a library that ships unlayered CSS has to be imported into a layer (`@import url(lib.css) layer(library)`), and a library's own `!important` rules become harder, not easier, to override, because important declarations in earlier layers win. The layer order must be declared once, before any other CSS, or the first file to mention a layer decides it. Utility-first CSS avoids most overrides by not writing component selectors at all, at the price of long class lists in markup. Runtime CSS-in-JS is convenient for props-driven styles but pays at render time and cannot be streamed well with server rendering; compile-time systems (vanilla-extract, StyleX) and CSS modules keep the authoring model and produce static files, with dynamic values through custom properties. Dead CSS removal is only as good as its knowledge of which classes are used: class names built from strings at runtime defeat it.
+Cascade layers fix the override problem at its root, but only for code you can place in a layer: a library that ships unlayered CSS has to be imported into a layer (`@import url(lib.css) layer(library)`), and a library's own `!important` rules become harder, not easier, to override, because important declarations in earlier layers win. The layer order must be declared once, before any other CSS, or the first file to mention a layer decides it. Utility-first CSS avoids most overrides by not writing component selectors at all, at the price of long class lists in markup. Runtime CSS-in-JS is convenient for props-driven styles but pays at render time, and streaming server rendering needs extra work to send each chunk's rules ahead of its HTML; compile-time systems (vanilla-extract, StyleX) keep the authoring model and, like CSS modules, produce static files, with dynamic values through custom properties. Dead CSS removal is only as good as its knowledge of which classes are used: class names built from strings at runtime defeat it.
 
-**Model limits:** a single author origin, specificity drawn uniformly from 1-4 classes for library rules and 1-2 for app rules, two load orders, and no inline styles, scoping or `:where()`. Rule-insertion counts ignore the style-recalculation cost each insertion triggers, which is what users actually feel.
+**Model limits:** a single author origin, specificity drawn uniformly from 1-4 classes and 0-2 type selectors for library rules and 1-2 classes and 0-1 type selectors for app rules, two load orders, and no inline styles, scoping or `:where()`. Rule-insertion counts ignore the style-recalculation cost each insertion triggers, which is what users actually feel.
 
 ## How it's done in production
 
 - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [CSS Cascading and Inheritance Level 5: cascade layers](https://www.w3.org/TR/css-cascade-5/#layering): layer order, unlayered styles and the reversal for `!important`
 - [Selectors Level 4: calculating specificity](https://www.w3.org/TR/selectors-4/#specificity-rules) and [MDN: `:where()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:where): the rules the first challenge implements, and the zero-specificity escape hatch
 - [React 18 working group: library upgrade guide for `<style>`](https://github.com/reactwg/react-18/discussions/110): why runtime style injection during render is slow and what `useInsertionEffect` changes
-- [vanilla-extract](https://vanilla-extract.style/) and [StyleX](https://github.com/facebook/stylex): styles written in TypeScript, compiled to static CSS
+- [vanilla-extract](https://vanilla-extract.style/) and [StyleX](https://stylexjs.com/docs/learn/): styles written in TypeScript or JavaScript, compiled to static CSS
 - [Chrome DevTools: coverage](https://developer.chrome.com/docs/devtools/coverage): measuring how much shipped CSS a page actually uses
 - [CSS-Tricks: a complete guide to cascade layers](https://css-tricks.com/css-cascade-layers/): worked examples of adopting layers with third-party CSS
 
 ## Interview angle
 
 1. How do you stop an app's style overrides from turning into a war of `!important`? *Hint:* Put reset, library, components and app styles in cascade layers declared in that order: all 200 overrides then win as written, against 30 without layers. *Follow-up:* How do you layer a library that ships plain CSS?
-2. Why can an override work on one page and fail on another? *Hint:* With equal specificity, source order decides, and code splitting changes which file loads last: 15 overrides in the demo depend on it. *Follow-up:* How do layers remove that dependency?
+2. Why can an override work on one page and fail on another? *Hint:* With equal specificity, source order decides, and code splitting can change which file loads last: 15 overrides in the demo depend on it. *Follow-up:* How do layers remove that dependency?
 3. What happens to `!important` inside cascade layers? *Hint:* The order reverses: an important declaration in an earlier layer beats one in a later layer, and layered important beats unlayered important. *Follow-up:* Why was it designed that way?
-4. What does runtime CSS-in-JS cost on a data-heavy screen? *Hint:* A new rule for each new value, inserted during rendering: 436 rules on the first render and 1,842 held after ten in the demo. *Follow-up:* How would you keep its authoring model without the cost?
+4. What does runtime CSS-in-JS cost on a data-heavy screen? *Hint:* A new rule for each new value, inserted at render time: 436 rules on the first render and 1,842 held after ten in the demo. *Follow-up:* How would you keep its authoring model without the cost?
 5. How should dynamic values such as widths reach CSS? *Hint:* A static rule that reads a custom property, with the value written per element: no rule insertions at all. *Follow-up:* When is an inline style fine?
 6. How is specificity calculated for `:is()`, `:not()` and `:where()`? *Hint:* `:is()` and `:not()` take their most specific argument, `:where()` always counts zero. *Follow-up:* How would you use `:where()` in a component library?
 7. How do you find and remove CSS nobody uses? *Hint:* Walk each route's component graph, collect the classes those components reference, and compare with the classes their stylesheets define. *Follow-up:* What breaks that analysis?
@@ -99,8 +99,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- [Chapter 04](../../part-01/04-layout-thrashing/) (layout thrashing): what a style recalculation costs once it is triggered
+- [Chapter 04](../../part-01/04-layout-thrashing/) (layout thrashing): what forced layouts cost when style writes and geometry reads interleave
 - [Chapter 40](../../part-12/40-design-tokens-perf/) (design tokens and performance): custom properties as the bridge between data and CSS
-- [Chapter 41](../../part-12/41-theming-runtime-cost/) (theming runtime cost): the same runtime-versus-static trade-off for themes
+- [Chapter 41](../../part-12/41-theming-runtime-cost/) (theming runtime cost): what applying and switching a theme costs at runtime
 - [Chapter 69](../69-web-components-and-shadow-dom/) (web components and shadow DOM): encapsulation as the other answer to leaking styles
 - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer): syntax and examples

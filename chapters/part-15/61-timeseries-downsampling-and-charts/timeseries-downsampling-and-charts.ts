@@ -91,3 +91,77 @@ export function rangeKept(ys: Float64Array, kept: number[]): number {
   const drawn = kept.map((i) => ys[i]!);
   return (Math.max(...drawn) - Math.min(...drawn)) / (hi - lo);
 }
+
+/** M4 (Jugel et al., 2014): each column's first, min, max and last point. */
+export const m4: Downsampler = (ys, target) => {
+  const columns = Math.max(1, Math.floor(target / 4));
+  const size = ys.length / columns;
+  const out: number[] = [];
+  for (let c = 0; c < columns; c++) {
+    const [from, to] = [Math.floor(c * size), Math.floor((c + 1) * size)];
+    let lo = from;
+    let hi = from;
+    for (let i = from + 1; i < to; i++) {
+      if (ys[i]! < ys[lo]!) lo = i;
+      if (ys[i]! > ys[hi]!) hi = i;
+    }
+    out.push(...new Set([from, lo, hi, to - 1].sort((a, b) => a - b)));
+  }
+  return out;
+};
+
+export const CHART_WIDTH = 2_000;
+export const CHART_HEIGHT = 400;
+
+export const PIXEL_METHODS = [
+  { how: "stride, 1 point per column", f: stride, perColumn: 1 },
+  { how: "LTTB, 1 point per column", f: lttb, perColumn: 1 },
+  { how: "min and max, 2 per column", f: minMax, perColumn: 2 },
+  { how: "LTTB, 4 per column", f: lttb, perColumn: 4 },
+  { how: "M4 (first, min, max, last), up to 4 per column", f: m4, perColumn: 4 },
+] as const;
+
+function line(px: Uint8Array, width: number, x0: number, y0: number, x1: number, y1: number) {
+  const [dx, dy] = [Math.abs(x1 - x0), -Math.abs(y1 - y0)];
+  const [sx, sy] = [x0 < x1 ? 1 : -1, y0 < y1 ? 1 : -1];
+  let err = dx + dy;
+  for (;;) {
+    px[y0 * width + x0] = 1;
+    if (x0 === x1 && y0 === y1) return;
+    const e2 = 2 * err;
+    if (e2 >= dy) [err, x0] = [err + dy, x0 + sx];
+    if (e2 <= dx) [err, y0] = [err + dx, y0 + sy];
+  }
+}
+
+/** One-pixel line through the kept points, on the full data's y-axis. */
+export function rasterize(ys: Float64Array, kept: number[], width: number, height: number): Uint8Array {
+  let [lo, hi] = [Infinity, -Infinity];
+  for (const y of ys) [lo, hi] = [Math.min(lo, y), Math.max(hi, y)];
+  const at = (i: number) => [Math.floor((i * width) / ys.length), Math.round(((ys[i]! - lo) / (hi - lo || 1)) * (height - 1))] as const;
+  const px = new Uint8Array(width * height);
+  let [x0, y0] = at(kept[0]!);
+  for (const i of kept) {
+    const [x1, y1] = at(i);
+    line(px, width, x0, y0, x1, y1);
+    [x0, y0] = [x1, y1];
+  }
+  return px;
+}
+
+/** Pixels each method gets wrong against drawing every point. */
+export function pixelError(ys: Float64Array, width: number, height: number) {
+  const truth = rasterize(ys, Array.from(ys.keys()), width, height);
+  const linePixels = truth.reduce((a, b) => a + b, 0);
+  const methods = PIXEL_METHODS.map((m) => {
+    const kept = m.f(ys, m.perColumn * width);
+    const drawn = rasterize(ys, kept, width, height);
+    let [missing, extra] = [0, 0];
+    for (let p = 0; p < truth.length; p++) {
+      if (truth[p]! > drawn[p]!) missing++;
+      else if (drawn[p]! > truth[p]!) extra++;
+    }
+    return { points: kept.length, missing, extra, wrongPct: Math.round(((missing + extra) / linePixels) * 1000) / 10 };
+  });
+  return { linePixels, methods };
+}

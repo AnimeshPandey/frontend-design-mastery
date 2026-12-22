@@ -66,7 +66,7 @@ export function violations(g: Graph): number {
   return g.imports.reduce((s, out, i) => s + out.filter((t) => !allowed(g.modules[i]!, g.modules[t]!)).length, 0);
 }
 
-// ponytail: one DFS per module, O(n·e); challenge 1 is the linear-time version
+// ponytail: one DFS per import, O(e·(n+e)); challenge 1 is the linear-time version
 export function modulesInCycles(g: Graph): number {
   return g.modules.filter((m) => g.imports[m.id]!.some((t) => reaches(g, t, m.id))).length;
 }

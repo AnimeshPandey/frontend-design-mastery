@@ -62,7 +62,7 @@ Shell (owned by the platform team)
 - [66 dependency graph health](../chapters/part-16/66-dependency-graph-health/): without a boundary check 57 of 104 modules fell into cycles in a year, with a layer rule plus cycle check 0, so cross-area imports are banned in CI and areas communicate only through the contract and the event bus.
 - [65 monorepo and build caching](../chapters/part-16/65-monorepo-and-build-caching/): affected-only builds built 8 of 60 packages for one change and an API-keyed cache averaged 2.8, which removes the main reason teams ask for separate repositories; the split is by deploy, not necessarily by repository.
 - [67 migration strategies](../chapters/part-16/67-migration-strategies/): the strangler put its first route live at sprint 1 with 17 routes in flight, and big bang shipped all 11 regressions at once, so the Angular area moves route by route behind the shell's router with per-route flags.
-- [68 component API design](../chapters/part-16/68-component-api-design/): 326 of 550 breaking prop changes removed nothing, so the design system and the mount contract get API reports diffed in CI and versioned strictly.
+- [68 component API design](../chapters/part-16/68-component-api-design/): 326 of 550 breaking prop changes removed no prop, so the design system and the mount contract get API reports diffed in CI and versioned strictly.
 
 ## Accessibility and security
 
