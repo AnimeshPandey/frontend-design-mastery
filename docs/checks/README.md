@@ -29,4 +29,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 23: Agents in the enterprise](part-23.md) | 336 | 154 | 11 | 41 | 3 | 127 |
 | [Part 24: Regulated enterprise frontends](part-24.md) | 434 | 186 | 13 | 60 | 9 | 166 |
 | [Part 25: Frontend cybersecurity](part-25.md) | 425 | 231 | 19 | 46 | 3 | 126 |
-| **All parts so far** | **6510** | **3061** | **254** | **788** | **56** | **2351** |
+| [Part 26: Security architecture and trust](part-26.md) | 409 | 177 | 16 | 45 | 5 | 166 |
+| **All 26 parts** | **6919** | **3238** | **270** | **833** | **61** | **2517** |

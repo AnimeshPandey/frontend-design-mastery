@@ -16,7 +16,7 @@ In the demo, 100,000 page views carry the button and 5% start a sign-in. With an
 
 ![Diagram](diagram.svg)
 
-`visits` draws a browser mix in which 65% of page views support FedCM and 52% still send third-party cookies to the IdP; both shares are assumptions. `signIn` scores five methods. The iframe button completed 2584 sign-ins and left 2376 unable to work. A popup or a full-page redirect worked everywhere, completing 4960, but the redirect cost 9920 full-page navigations, each one leaving your single-page app and rebuilding it on return. FedCM alone broke 1743 sign-ins in browsers without it. FedCM with a redirect fallback completed all 4960 with 3486 navigations, and the IdP saw 0 page views without a sign-in. In FedCM the browser fetches the IdP's account list with the IdP's cookies but without your client ID, Origin or Referer, so the IdP learns which site asked only when the user picks an account and the browser requests a token.
+`visits` draws a browser mix in which 65% of page views support FedCM and 52% still send third-party cookies to the IdP; both shares are assumptions. `signIn` scores five methods. The iframe button completed 2584 sign-ins and left 2376 unable to work. A popup or a full-page redirect worked everywhere, completing 4960, but the redirect cost 9920 full-page navigations, each one leaving your single-page app and rebuilding it on return. FedCM alone broke 1743 sign-ins in browsers without it. FedCM with a redirect fallback completed all 4960 with 3486 navigations, and the IdP saw 0 page views without a sign-in. In FedCM the browser fetches the IdP's account list with the IdP's cookies but without your client ID, Origin or Referer, so the IdP can tie the user to your site only after the user has picked an account there, when the browser requests a token.
 
 `check` takes 10,000 sign-in attempts with tokens that should fail: forged, issued to another site, replayed, expired, and login CSRF, where an attacker's own valid token is pushed into the victim's browser. Decoding the token in the browser and trusting it let 8521 accounts be taken over. Verifying the signature and expiry on the server cut that to 4535. Requiring an exact `iss` and an `aud` that names your client cut it to 2005, the replays, and still signed 1479 victims into the attacker's account. A one-time nonce tied to the browser session that started the sign-in stopped both: 0 and 0.
 
@@ -69,9 +69,9 @@ RESULT: an iframe button that needs third-party cookies left 2376 sign-ins unabl
 
 ## Trade-offs
 
-FedCM gives a browser-drawn account chooser with no third-party cookies and no full-page navigation, but it is not available everywhere: MDN lists it as limited availability, and Chrome's own guide tells relying parties to keep their existing federated sign-in. So ship it as an upgrade on top of a flow that works everywhere. A popup keeps the page alive but fights popup blockers and switches tabs awkwardly on phones; a redirect always works and loses in-memory state unless you save it first. FedCM's passive mode can show the chooser on page load, while active mode waits for a click on your button; passive mode raises sign-ins and also interrupts people who came to read.
+FedCM gives a browser-drawn account chooser with no third-party cookies and no full-page navigation, but it is not available everywhere: MDN lists it as limited availability, and Chrome's own guide tells relying parties to keep their existing federated sign-in. So ship it as an upgrade on top of a flow that works everywhere. A popup keeps the page alive but fights popup blockers and is less smooth on phones; a redirect always works and loses in-memory state unless you save it first. FedCM's passive mode can show the chooser on page load, while active mode waits for a click on your button; passive mode raises sign-ins and also interrupts people who came to read.
 
-The token checks cost almost nothing and are not optional; the one that teams skip is the session-bound nonce, because the happy path works without it. Account linking is a real trade: every rule that avoids prompting owners hands some accounts to attackers, and every prompt loses some owners to duplicate accounts. Keep an allowlist of IdPs trusted for specific email domains, link silently only for those, and offer a merge flow for duplicates.
+The token checks cost almost nothing and are not optional; the easiest one to skip is the session-bound nonce, because the happy path works without it. Account linking is a real trade: every rule that avoids prompting owners hands some accounts to attackers, and every prompt loses some owners to duplicate accounts. Keep an allowlist of IdPs trusted for specific email domains, link silently only for those, and offer a merge flow for duplicates.
 
 **Model limits:** browser shares, third-party cookie availability, FedCM support and the share of owners who give up are assumptions; every attack reaches the server; the signature check is perfect; attackers hold verified emails at fixed rates. Real IdPs differ in how they verify email and whether they reuse addresses.
 
@@ -82,12 +82,12 @@ The token checks cost almost nothing and are not optional; the one that teams sk
 - [Chrome: implement FedCM as an identity provider](https://developer.chrome.com/docs/identity/fedcm/implement/identity-provider): the `/.well-known/web-identity` file, an accounts endpoint fetched without client ID, Origin or Referer, `Sec-Fetch-Dest: webidentity`, and the ID assertion endpoint
 - [W3C FedCM specification](https://w3c-fedid.github.io/FedCM/): the browser's role between relying party and IdP
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html): ID token validation (`iss`, `aud`, `azp`, `exp`, `iat`, `nonce`) and why only `iss` plus `sub` is a stable identifier
-- [RFC 9700, OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html): CSRF and injection defenses for authorization flows
+- [RFC 9700, Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700.html): CSRF and injection defenses for authorization flows
 
 ## Interview angle
 
 1. Why did third-party cookie blocking break "Sign in with" buttons? *Hint:* The IdP's iframe needed its own cookie to know the user; 2376 sign-ins could not work in browsers that block or partition it. *Follow-up:* What did the same cookie let the IdP learn?
-2. How does FedCM keep the IdP from learning which sites a user visits? *Hint:* The browser fetches the account list without client ID, Origin or Referer, and only the token request after the user picks an account names the site; 0 page views seen without a sign-in. *Follow-up:* What does the IdP still learn?
+2. How does FedCM keep the IdP from learning which sites a user visits? *Hint:* The browser fetches the account list without client ID, Origin or Referer, and only the token request, sent after the user picks an account, ties the user to the site; 0 page views seen without a sign-in. *Follow-up:* What does the IdP still learn?
 3. Would you ship FedCM alone? *Hint:* No: it broke 1743 sign-ins in browsers without it; with a redirect fallback all 4960 completed and navigations fell from 9920 to 3486. *Follow-up:* How do you detect support before showing the button?
 4. A teammate decodes the ID token in the browser to get the user's email. What is wrong? *Hint:* Nothing checked the signature, issuer or audience; trusting a decoded token let 8521 of 10,000 bad tokens take over accounts. *Follow-up:* Where should the check run?
 5. Why does `aud` matter if the signature is valid? *Hint:* A token issued to another site is validly signed; checking `iss` and `aud` cut takeovers from 4535 to 2005. *Follow-up:* When does `azp` matter?
@@ -106,7 +106,7 @@ The token checks cost almost nothing and are not optional; the one that teams sk
 
 ## Challenges
 
-1. **`checkIdToken`**: after the signature check, report problems in this order: issuer (exact match), audience (must include your client ID, and any other audience must be trusted), authorized party (`azp`, if present, must be your client ID, and is required with several audiences), expired (now at or past `exp` plus skew), issued in the future (`iat` more than skew ahead), too old (`iat` more than `maxAge` ago) and nonce (must equal the one you sent).
+1. **`checkIdToken`**: after the signature check, report problems in this order: issuer (exact match), audience (must include your client ID, and any other audience must be trusted), authorized party (`azp`, if present, must be your client ID; this exercise also requires it with several audiences), expired (now at or past `exp` plus skew), issued in the future (`iat` more than skew ahead), too old (`iat` more than `maxAge` ago) and nonce (must equal the one you sent).
 2. **`linkAction`**: sign in when an account already holds the token's `iss` and `sub`; otherwise compare the email trimmed and lowercased with existing accounts; link when `email_verified` is true and the issuer is trusted, ask the person to prove ownership when not, and create an account when no email matches.
 
 ```bash
@@ -121,4 +121,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 75](../../part-17/75-webauthn-and-passkeys/) (WebAuthn and passkeys): proving ownership of the existing account before linking
 - [Chapter 120](../../part-24/120-sso-scim-and-deprovisioning/) (SSO, SCIM and deprovisioning): federation for workforce accounts
 - [Chapter 124](../../part-24/124-embeddable-widgets/) (embeddable widgets): other iframes that lost third-party cookies
-- [Chapter 133](../../part-25/133-account-takeover-and-abuse-defense/) (account takeover and abuse defense): pre-hijacking and the merge flow for duplicates
+- [Chapter 133](../../part-25/133-account-takeover-and-abuse-defense/) (account takeover and abuse defense): credential stuffing and step-up on a new device
