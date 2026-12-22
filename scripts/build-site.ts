@@ -78,9 +78,24 @@ cpSync(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
 cpSync(join(ROOT, "llms.txt"), join(OUT, "llms.txt"));
 for (const c of listChapters()) cpSync(join(c.dir, "diagram.svg"), join(OUT, "assets", `${c.name}.svg`));
 
+// Same ids GitHub gives headings, so README anchors work on the site too.
+const seen = new Map<string, number>();
+marked.use({
+  renderer: {
+    heading({ tokens, depth }) {
+      const html = this.parser.parseInline(tokens);
+      const base = html.replace(/<[^>]+>|&[a-z0-9#]+;/gi, "").toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+      const n = seen.get(base) ?? 0;
+      seen.set(base, n + 1);
+      return `<h${depth} id="${n ? `${base}-${n}` : base}">${html}</h${depth}>\n`;
+    },
+  },
+});
+
 const files = markdownFiles(ROOT);
 for (const md of files) {
   const src = readFileSync(join(ROOT, md), "utf8");
+  seen.clear();
   const html = marked.parse(src, {
     async: false,
     gfm: true,
