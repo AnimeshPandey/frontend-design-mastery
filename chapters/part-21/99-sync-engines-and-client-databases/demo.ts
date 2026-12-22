@@ -5,7 +5,7 @@ import { BOOTSTRAPS, ISSUES, SYNCS, boot, session, sync, views, writeRows } from
 section("MODEL: an issue tracker that keeps a local copy of the workspace, applies edits at once and syncs with the server");
 
 const mb = (b: number) => `${(b / 1_000_000).toFixed(1)} MB`;
-section("[1/3] Bootstrap: a 50,000-issue workspace, then 50 navigations 8 s apart, averaged over 200 people on 20 Mbit/s");
+section("[1/3] Bootstrap: a 50,000-issue workspace, then 49 navigations 8 s apart, averaged over 200 people on 20 Mbit/s");
 const vs = views(mulberry32(99));
 const navs = Array.from({ length: 200 }, (_, i) => session(mulberry32(990 + i), vs));
 const boots = BOOTSTRAPS.map((how) => {

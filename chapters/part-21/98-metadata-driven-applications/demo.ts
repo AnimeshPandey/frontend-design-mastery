@@ -36,7 +36,7 @@ table(["approach", "layouts to maintain", "admin edits to add 60 fields", "visib
 
 const big = (h: number) => at[`1000|${UPDATES[h]}`]!;
 result([
-  `failing on an unknown field type broke ${opened[0]!.broken} of 2000 screens (${mobile} were on mobile, up to 60 days behind); skipping it and saving the whole record wiped ${opened[1]!.wiped} values`,
+  `failing on an unknown field type broke ${opened[0]!.broken} of 2000 screens (${mobile} of the 2000 ran on mobile, up to 60 days behind); skipping it and saving the whole record wiped ${opened[1]!.wiped} values`,
   `negotiating capabilities broke nothing, wiped nothing and showed ${opened[3]!.fallback} fields read-only in a widget the client knows`,
   `on a 1000-field form re-evaluating all ${big(0).rules} rules costs ${(big(0).evals * RULE_MS).toFixed(1)} ms a keystroke; the dependency graph evaluates ${big(2).evals.toFixed(1)} (${(big(2).evals * RULE_MS).toFixed(2)} ms); re-evaluating only direct readers left a value stale after ${big(1).stale} of 1000 keystrokes`,
   `a layout per record type and profile means ${lay[0]!.layouts} layouts and ${lay[0]!.edits} edits for 60 fields; a layout per record type with visibility rules, ${lay[1]!.layouts} layouts and ${lay[1]!.edits} edits, at ${lay[1]!.rulesPerRender.toFixed(1)} rules per render`,

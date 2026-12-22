@@ -10,7 +10,7 @@
 
 A marketing analytics product has a dashboard of 24 widgets over three datasets: orders, sessions and ad spend. There are four totals, charts by day, channel and region, two top-10 lists, and two charts filtered to one region. The widgets were added one at a time, and each one fetches its own data when it mounts.
 
-So opening the dashboard sends 24 queries to a warehouse that runs 4 at a time. The 8 widgets above the fold were ready after 4.01 s, because their queries waited behind widgets nobody had scrolled to. Clicking a channel to filter the rest of the dashboard sends every query again, and each click took 3.45 s.
+So opening the dashboard sends 24 queries to a warehouse that runs 4 at a time. The 8 widgets above the fold were ready after 4.01 s, because their queries waited behind widgets nobody had scrolled to. Clicking a channel to filter the rest of the dashboard sends every query again: even after merging them, each click took 3.45 s.
 
 ## How it works
 
@@ -20,7 +20,7 @@ So opening the dashboard sends 24 queries to a warehouse that runs 4 at a time. 
 
 **Run what is visible first.** `load` sends the merged queries to 4 warehouse slots. In page order, the widgets above the fold were ready after 2.91 s; with their queries sent first, after 1.52 s. The whole dashboard still took about 3.5 s, but people look at the top first. This is the request waterfall of chapter 07 in another place: the order of the queue decides what people wait for.
 
-**Columnar results.** `decode` compares a million rows as JSON objects with the same rows as Apache Arrow record batches. Compressed, they are a similar size on the wire (13.1 MB and 11.0 MB). JSON took 350 ms to parse on the main thread and 265.0 MB of memory, one object per row. Arrow keeps each column in one contiguous buffer, so after decompression a chart reads it directly: 22 ms and 22.0 MB. At 1,000 rows the difference does not matter; at 100,000 it is 35 ms against 2.5 ms.
+**Columnar results.** `decode` compares a million rows as JSON objects with the same rows as Apache Arrow record batches. Compressed, they are a similar size on the wire (13.1 MB and 11.0 MB). JSON took 350 ms to parse on the main thread and 265.0 MB of memory, one object per row. Arrow keeps each column's values in contiguous buffers, so after decompression a chart reads them directly: 22 ms and 22.0 MB. At 1,000 rows the difference does not matter; at 100,000 it is 35 ms against 2.5 ms.
 
 **Cross-filtering.** Clicking a channel in one chart filters every other widget. `crossFilters` compares three approaches over 30 clicks, one every 5 s:
 
@@ -85,7 +85,7 @@ A query planner moves the decision of what to fetch from each widget to one plac
 
 - [Mosaic: what is Mosaic?](https://idl.uw.edu/mosaic/what-is-mosaic/): clients publish queries to a coordinator that optimizes them, caches results and resolves cross-filters
 - [Mosaic: why Mosaic?](https://idl.uw.edu/mosaic/why-mosaic/): pre-aggregated materialized views for interaction, and the limits of DuckDB-Wasm
-- [Cube: matching queries with pre-aggregations](https://cube.dev/docs/product/caching/matching-pre-aggregations): a rollup can serve a query only if its leaf measures are additive
+- [Cube: matching queries with pre-aggregations](https://docs.cube.dev/docs/pre-aggregations/matching-pre-aggregations#matching-algorithm): a rollup can serve a coarser query only if its leaf measures are additive
 - [Grafana: data sources](https://grafana.com/docs/grafana/latest/datasources/): the Dashboard data source, which reuses another panel's result set
 - [DuckDB-Wasm: analytical SQL in the browser](https://duckdb.org/2021/10/29/duckdb-wasm.html): an in-process database compiled to WebAssembly that speaks Arrow
 - [Apache Arrow: columnar format](https://arrow.apache.org/docs/format/Columnar.html): contiguous buffers per column and zero-copy access
@@ -98,7 +98,7 @@ A query planner moves the decision of what to fetch from each widget to one plac
 4. Why does query order matter if the total time barely changes? *Hint:* Visible widgets went from 2.91 s to 1.52 s when their queries went first. *Follow-up:* How does the planner know what is visible?
 5. JSON or Arrow for a million rows? *Hint:* Similar on the wire compressed, but 350 ms against 22 ms to decode and 265 MB against 22 MB in memory. *Follow-up:* At what size would you not bother?
 6. What does a cross-filter click refresh? *Hint:* Every other widget that has the clicked dimension, never the widget clicked, which keeps all its values and shows the selection. *Follow-up:* How do you combine two selections on the same dimension?
-7. When is a local extract worth it? *Hint:* Many clicks on the same data: 0.6 s a click after a 29 MB download that took 12.1 s. *Follow-up:* What must happen to row-level security before the extract leaves the server?
+7. When is a local extract worth it? *Hint:* Many clicks on the same data: 0.6 s a click once a 29 MB download is ready, after 12.1 s. *Follow-up:* What must happen to row-level security before the extract leaves the server?
 8. Where does the query planner live: in each widget, the page or the server? *Hint:* Somewhere that sees every widget's needs at once, like Mosaic's coordinator. *Follow-up:* How do widgets added by customers register their needs?
 
 ## Red flags

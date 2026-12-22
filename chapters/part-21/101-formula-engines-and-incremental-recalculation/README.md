@@ -10,7 +10,7 @@
 
 A planning tool embeds a spreadsheet of 2,000 rows by 50 columns, 100,000 cells. Ten columns hold inputs and forty hold formulas: calculations along each row, subtotals every 50 rows, summary rows that sum long ranges, and 20 assumption cells (an exchange rate, a growth rate) that thousands of formulas read.
 
-The first version recalculated every formula after every edit: 80,000 evaluations, 400 ms at 5 µs each, so typing a number froze the page. The second version re-evaluated only the cells downstream of the edit, in the order it found them, and the totals came out wrong. On average 1179.6 cells per edit were computed before one of their own inputs had been updated.
+The first version recalculated every formula after every edit: 80,000 evaluations, 400 ms at 5 µs each, so typing a number froze the page. The second version re-evaluated only the cells downstream of the edit, in the order it found them, and the totals came out wrong. On average 1179.6 cells per edit ended with a wrong value: computed before one of their inputs had been updated, or from an input that was itself wrong.
 
 ## How it works
 
@@ -18,9 +18,9 @@ The first version recalculated every formula after every edit: 80,000 evaluation
 
 **Dirty cells in topological order.** `sheet` builds the grid, and `dependents` turns the formulas' references around into a graph from each cell to the formulas that read it. An edit marks everything reachable from the edited cell as dirty (`reach`), then evaluates the dirty cells so that each comes after all of its inputs. Excel calls that order the calculation chain. In this sheet every reference points to an earlier row or column, so sorting dirty cells by position is a valid order.
 
-Over 1,000 edits this evaluated 1690 cells on average and 14409 at the 95th percentile (the edits to assumption cells), instead of 80,000, and left no wrong values. `discoveryOrder` shows why the order matters. It evaluates the same 1690 cells once each, but in the order a breadth-first search finds them, and 1179.6 of them read an input that had not been recomputed yet. Reactive libraries call this a glitch (chapter 43).
+Over 1,000 edits this evaluated 1690 cells on average and 14409 at the 95th percentile (the edits to assumption cells), instead of 80,000, and left no wrong values. `discoveryOrder` shows why the order matters. It evaluates the same 1690 cells once each, but in the order a breadth-first search finds them, and 1179.6 of them end up wrong: they read an input that had not been recomputed yet, or one that was itself wrong. Reactive libraries call this a glitch (chapter 43).
 
-Volatile functions such as NOW, RAND, OFFSET and INDIRECT break the graph: an engine cannot know their inputs until they run. So they, and everything downstream of them, recalculate after every edit. 200 volatile cells added 7761 evaluations to every edit.
+Volatile functions such as NOW, RAND, OFFSET and INDIRECT break the graph: NOW and RAND change with no input changing, and an engine cannot know which cells OFFSET and INDIRECT read until they run. So they, and everything downstream of them, recalculate after every edit. 200 volatile cells added 7761 evaluations to the average edit.
 
 **A calculation worker.** `timing` compares where the work runs:
 
@@ -51,7 +51,7 @@ npx vitest run 101-formula-engines-and-incremental-recalculation
 <!-- demo-output:start -->
 ```text
 MODEL: a 2,000 x 50 sheet (100,000 cells): 10 input columns, 40 formula columns, subtotals every 50 rows, 20 assumption cells, summary rows over long ranges
-[1/3] Formula cells evaluated per edit, over 1,000 edits (10% to assumption cells), at 5 µs per evaluation
+[1/3] Formula cells evaluated per edit, over 1,000 edits (113 to assumption cells), at 5 µs per evaluation
 strategy                                       evaluations, average  95th percentile  time, 95th percentile  cells left with a wrong value, average
 ---------------------------------------------  --------------------  ---------------  ---------------------  --------------------------------------
 recalculate every formula                      80000                 80000            400.0 ms               0.0
@@ -73,14 +73,14 @@ one node per range, scan all ranges    149826              4071547
 one node per range, indexed by column  149826              97428
 
 RESULT: recalculating all 80000 formulas costs 400 ms per edit; dirty cells in topological order evaluate 1690 on average and 14409 at the 95th percentile
-        evaluating dirty cells once in the order they were found left 1179.6 cells per edit with a wrong value; 200 volatile cells add 7761 evaluations to every edit
+        evaluating dirty cells once in the order they were found left 1179.6 cells per edit with a wrong value; 200 volatile cells add 7761 evaluations to the average edit
         on the main thread 113 of 1000 edits blocked a frame; a calculation worker kept input free (0.1 ms) with results after 75.1 ms at the 95th percentile, 39.1 ms when twice as fast
         expanding ranges stores 464937 dependency entries; range nodes store 149826 and, indexed by column, check 97428 ranges per edit instead of 4071547
 ```
 <!-- demo-output:end -->
 ## Trade-offs
 
-Incremental recalculation needs the dependency graph in memory and up to date as people type formulas, insert rows and paste ranges; that bookkeeping is most of a real engine's complexity. A worker keeps typing smooth, but it adds a hop to every result and needs a rule for edits that arrive while a calculation is running: cancel and restart, or finish and recalculate the new dirty cells. The grid (chapter 38) must show cells as pending while results are in flight. Volatile functions are convenient for users and expensive for everyone, so spreadsheet guides suggest non-volatile alternatives, such as INDEX in place of OFFSET.
+Incremental recalculation needs the dependency graph in memory and up to date as people type formulas, insert rows and paste ranges. A worker keeps typing smooth, but it adds a hop to every result and needs a rule for edits that arrive while a calculation is running: cancel and restart, or finish and recalculate the new dirty cells. The grid (chapter 38) must show cells as pending while results are in flight. Volatile functions are convenient for users and expensive for everyone, so spreadsheet guides suggest non-volatile alternatives, such as INDEX in place of OFFSET.
 
 **Model limits:** a fixed 5 µs per evaluation whatever the formula, references only to earlier rows or columns (so position order is topological), edits to values but never to formulas, no array formulas, no calculation cancelled part-way, and a flat 0.1 ms per message and 0.2 µs per changed value.
 
@@ -94,7 +94,7 @@ Incremental recalculation needs the dependency graph in memory and up to date as
 
 1. Why not recalculate every formula on each edit? *Hint:* 80,000 evaluations is 400 ms at 5 µs each; dirty cells averaged 1690. *Follow-up:* When is a full recalculation still the right call?
 2. What is a glitch in incremental recalculation? *Hint:* A cell computed before one of its inputs; discovery order left 1179.6 wrong cells per edit. *Follow-up:* How does a topological order prevent it?
-3. Why are volatile functions expensive? *Hint:* Their inputs are unknown until they run, so they and their dependents recalculate on every edit, 7761 cells here. *Follow-up:* How would you show a user what they cost?
+3. Why are volatile functions expensive? *Hint:* The graph cannot see what changes them (the clock, chance, a reference built at run time), so they and their dependents recalculate on every edit, 7761 more cells on average here. *Follow-up:* How would you show a user what they cost?
 4. Main thread or worker for the calculation? *Hint:* In a worker input stays free; on the main thread 113 of 1,000 edits blocked a frame. *Follow-up:* What happens to an edit that arrives during a calculation?
 5. How would you detect a circular reference? *Hint:* A topological sort of the affected cells that cannot finish; walk back through the cells left over to name the loop. *Follow-up:* Should the cycle reject the edit or show an error in the cells?
 6. How do you store a reference to `A1:A100000`? *Hint:* As one range node, not 100,000 edges, with an index to find the ranges that contain a changed cell. *Follow-up:* What happens to ranges when a row is inserted?

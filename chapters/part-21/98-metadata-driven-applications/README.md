@@ -33,7 +33,7 @@ This is the version-skew problem of chapter 49, except that admins, not engineer
 
 The graph is built once, when an admin publishes. That is also the moment to refuse a cycle, rather than discovering it in a user's browser.
 
-**Fewer layouts, more rules.** `layoutCost` adds 60 fields over a year to an organisation with 8 record types and 12 profiles (groups of users who share permissions):
+**Fewer layouts, more rules.** `layoutCost` adds 60 fields over a year to an organisation with 8 record types and 12 profiles (each defines what the users assigned to it may do):
 
 - **A layout per record type and profile** is 96 layouts and 2385 admin edits, because a field visible to five profiles on four record types must be placed 20 times.
 - **A layout per record type with visibility rules** is 8 layouts and 344 edits, at 27.0 rule evaluations per render.
@@ -83,7 +83,7 @@ a layout per record type and profile        96                   2385           
 a layout per record type, visibility rules  8                    344                           27.0
 one layout, visibility rules                1                    117                           57.0
 
-RESULT: failing on an unknown field type broke 389 of 2000 screens (578 were on mobile, up to 60 days behind); skipping it and saving the whole record wiped 1367 values
+RESULT: failing on an unknown field type broke 389 of 2000 screens (578 of the 2000 ran on mobile, up to 60 days behind); skipping it and saving the whole record wiped 1367 values
         negotiating capabilities broke nothing, wiped nothing and showed 2610 fields read-only in a widget the client knows
         on a 1000-field form re-evaluating all 1207 rules costs 24.1 ms a keystroke; the dependency graph evaluates 4.7 (0.09 ms); re-evaluating only direct readers left a value stale after 280 of 1000 keystrokes
         a layout per record type and profile means 96 layouts and 2385 edits for 60 fields; a layout per record type with visibility rules, 8 layouts and 344 edits, at 27.0 rules per render
@@ -98,10 +98,10 @@ Metadata-driven screens let customers change the product without a release, but 
 ## How it's done in production
 
 - [Notion: the data model behind Notion's flexibility](https://www.notion.com/blog/data-model-behind-notion): blocks with a type, properties and content, rendered by type
-- [JSON Schema](https://json-schema.org/understanding-json-schema): describing record shapes as data
+- [JSON Schema](https://json-schema.org/understanding-json-schema/about): describing record shapes as data
 - [JSON Forms: rules](https://jsonforms.io/docs/uischema/rules/): showing, hiding, enabling and disabling controls from conditions in a UI schema
 - [react-jsonschema-form](https://rjsf-team.github.io/react-jsonschema-form/docs/): forms rendered from a schema and a UI schema, with custom widgets
-- [Microsoft Dataverse: business rules](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-create-business-rule): admin-authored rules for visibility, requirement and default values
+- [Microsoft Dataverse: business rules](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-create-business-rule): no-code rules for visibility, requirement and default values
 
 ## Interview angle
 
@@ -139,4 +139,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 45](../../part-13/45-forms-and-validation/) (forms and validation): the form state the rules feed
 - [Chapter 49](../../part-14/49-deployment-skew-and-versioning/) (deployment skew and versioning): old clients against new servers
 - [Chapter 90](../../part-20/90-generative-ui/) (generative UI): a model producing the metadata instead of an admin
-- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): which fields a user may see at all, before layouts decide where
+- [Chapter 96](../96-authorization-in-the-ui/) (authorization in the UI): what a user may see and do at all, before layouts decide where

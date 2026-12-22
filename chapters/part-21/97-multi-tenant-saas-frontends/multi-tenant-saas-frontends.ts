@@ -77,7 +77,7 @@ export function tenants(rng: Rng, n: number): Tenant[] {
     if (rng.next() < 0.15) t.overrides.push({ feature: FEATURES[rng.int(9, 19)]!, allow: true });
     if (rng.next() < 0.05) t.overrides.push({ feature: FEATURES[rng.int(4, 8)]!, allow: false });
     if (rng.next() < 0.08 && t.plan !== "enterprise") t.trial = { plan: "business", until: rng.int(1, 8) * 3_600_000 };
-    if (rng.next() < 0.1) t.change = { at: rng.int(1, 8) * 3_600_000, plan: names[Math.min(3, names.indexOf(t.plan) + 1)] ?? "business" };
+    if (rng.next() < 0.1) t.change = { at: rng.int(1, 8) * 3_600_000, plan: names[Math.min(3, names.indexOf(LEGACY[t.plan]?.base ?? t.plan) + 1)]! };
     return t;
   });
 }

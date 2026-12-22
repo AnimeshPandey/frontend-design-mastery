@@ -13,8 +13,8 @@ A team-chat product ships a desktop app built on Electron: the web client inside
 Three things go wrong that a website never faces:
 
 - **A script injected into a message becomes a desktop attacker.** The first build exposed `ipcRenderer` to the page, so it could call every handler, and an injected script reached every goal in 200 attempts: running programs, reading files, stealing the session token.
-- **Old versions stay open for weeks.** Updates install on restart, and some laptops are never restarted. At times, installs were 12 releases behind, so the API had to keep 13 versions working.
-- **One renderer runs for days.** Small leaks across four workspaces crashed the app 327.9 times per 1,000 installs a month, losing unsent drafts each time.
+- **Old versions stay open for weeks.** Updates install on restart, and some laptops go weeks without one. At times, installs were 12 releases behind, so the API had to keep 13 versions working.
+- **One renderer runs for days.** Small leaks across up to four workspaces crashed the app 327.9 times per 1,000 installs a month, losing unsent drafts each time.
 
 ## How it works
 
@@ -24,7 +24,7 @@ Three things go wrong that a website never faces:
 
 - **Node.js in the page** (`nodeIntegration`) gives a script everything: 200 of 200.
 - **Context isolation with `ipcRenderer` exposed** keeps Node.js out of the page, but a script can send any message on any channel, so it still reaches all 12 handlers and 200 of 200 goals. Electron's documentation warns about exactly this.
-- **One function per channel the UI needs**, exposed through `contextBridge`, cuts the surface to 8 channels, 3 of them dangerous, and 126 of 200 goals. Three handlers still trust their arguments: `open-external` opens any URL, including ones that launch programs; `save-download` accepts a file name like `../../.bashrc`; `fetch-proxy` fetches internal addresses without CORS.
+- **One function per channel the UI needs**, exposed through `contextBridge`, cuts the surface to 8 channels, 3 of them dangerous, and 126 of 200 goals. Three handlers still trust their arguments: `open-external` opens any URL, including ones that launch programs; `save-download` accepts a file name like `../.bashrc`; `fetch-proxy` fetches internal addresses without CORS.
 - **Handlers that validate arguments and the sender** stopped all 200. They allow only `https:` links, file names inside the downloads folder, and listed hosts, and they check which frame sent each message.
 
 This is chapter 36's iframe isolation and chapter 71's plugin permissions applied to the app itself. VS Code spent years moving its renderers into Chromium's sandbox, so that a compromised page holds no Node.js at all.
@@ -39,7 +39,7 @@ This is chapter 36's iframe isolation and chapter 71's plugin permissions applie
 
 - **Never reloading** let memory reach 3.94 GB at the 95th percentile, and the renderer crashed 327.9 times per 1,000 installs a month.
 - **Reloading while idle overnight above 1.5 GB**, restoring the same view, removed the crashes for 2.6 invisible reloads a month.
-- **Discarding hidden workspaces after an hour** cut that to 0.4 reloads and peak memory to 1.55 GB. Slack's desktop rebuild moved from one process per workspace to one process for all of them, to use less memory. Browsers do the same to tabs: the Page Lifecycle API lets a page know it may be frozen or discarded.
+- **Discarding hidden workspaces after an hour** cut that to 0.4 reloads and peak memory to 1.55 GB. Slack's desktop rebuild moved from one process per workspace to one process for all of them, to use less memory. Browsers do the same to hidden tabs: in Chrome and Edge, the Page Lifecycle API tells a page when it is frozen and, after a reload, that it was discarded.
 
 ## The code
 
@@ -92,8 +92,8 @@ Narrow preload functions mean every new native feature needs a new channel, a ha
 
 - [Electron: security](https://www.electronjs.org/docs/latest/tutorial/security): the checklist, including `openExternal` with untrusted content and validating the sender of every IPC message
 - [Electron: context isolation](https://www.electronjs.org/docs/latest/tutorial/context-isolation): `contextBridge`, and why exposing `ipcRenderer.send` lets any website send arbitrary messages
-- [Electron: process model](https://www.electronjs.org/docs/latest/tutorial/process-model): main, renderer and preload processes
-- [Electron: autoUpdater](https://www.electronjs.org/docs/latest/api/auto-updater): Squirrel-based updates that install when the app restarts
+- [Electron: process model](https://www.electronjs.org/docs/latest/tutorial/process-model): main and renderer processes, and preload scripts
+- [Electron: autoUpdater](https://www.electronjs.org/docs/latest/api/auto-updater): updates through Squirrel, or MSIX on Windows, applied the next time the app starts
 - [VS Code: migrating to process sandboxing](https://code.visualstudio.com/blogs/2022/11/28/vscode-sandbox): moving Node.js out of every renderer
 - [Slack: rebuilding Slack on the desktop](https://slack.engineering/rebuilding-slack-on-the-desktop/): from one Electron process per workspace to one for all
 - [Chrome: Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api): pages frozen or discarded when resources are short
@@ -103,7 +103,7 @@ Narrow preload functions mean every new native feature needs a new channel, a ha
 1. Why is an XSS worse in a desktop app than on a website? *Hint:* The page can reach the main process; with `ipcRenderer` exposed, an injected script reached 200 of 200 goals. *Follow-up:* Which Electron settings change that?
 2. What should a preload script expose? *Hint:* One function per operation the UI needs, never `ipcRenderer` itself. *Follow-up:* How do you review a new channel?
 3. Why validate in the main process if the preload is narrow? *Hint:* The narrow surface still reached 126 of 200 goals through three trusting handlers. *Follow-up:* What would you allow `openExternal` to open?
-4. Why check the sender of an IPC message? *Hint:* An embedded frame or a navigation to another origin can call the same preload functions. *Follow-up:* How do you know which frame sent a message?
+4. Why check the sender of an IPC message? *Hint:* A page the window navigates to gets the same preload functions, and iframes can send IPC messages in some setups. *Follow-up:* How do you know which frame sent a message?
 5. How many old versions must your API support? *Hint:* Measure what installs actually run; installing on restart left them 12 releases behind. *Follow-up:* How would you report that in a dashboard?
 6. When would you force an update? *Hint:* A minimum version 2 releases back cut the window to 3 versions for 24.5 forced updates per 1,000 installs a month. *Follow-up:* What must the forced-update screen never lose?
 7. How do you handle leaks in a renderer that runs for weeks? *Hint:* Fix them, and also reload while idle above a threshold: crashes fell from 327.9 to 0 per 1,000 installs a month. *Follow-up:* What state must a reload restore?
@@ -120,7 +120,7 @@ Narrow preload functions mean every new native feature needs a new channel, a ha
 
 ## Challenges
 
-1. **`ipcAudit`**: audit an app's settings, preload exposures and handlers. Report `node-integration`, `no-context-isolation` and `raw-ipc` (critical), `no-sandbox` (high), and `unknown-channel` (low) for an exposed function with no handler. The script can reach every handler if Node.js is in the page, isolation is off or raw IPC is exposed; otherwise only the exposed channels. For each reachable handler that is not `ui`, report `unvalidated-args` (high) and `unchecked-sender` (medium). The risk is the worst severity found, or `none`.
+1. **`ipcAudit`**: audit an app's settings, preload exposures and handlers. Report `node-integration`, `no-context-isolation` and `raw-ipc` (critical), `no-sandbox` (high), and `unknown-channel` (low) for an exposed function with no handler. The script can reach every handler if Node.js is in the page, isolation is off or raw IPC is exposed; otherwise only the exposed channels. For each reachable handler that is not `ui`, report `unvalidated-args` (high) and `unchecked-sender` (medium) where it lacks that check. The risk is the worst severity found, or `none`.
 2. **`supportWindow`**: given how many installs run each version, return the newest versions that together cover at least the target share, the oldest of them, and the share covered. Sort by semantic version: a pre-release such as `2.0.0-rc.1` comes before `2.0.0`, and numeric parts compare as numbers. Ignore versions with no installs.
 
 ```bash
