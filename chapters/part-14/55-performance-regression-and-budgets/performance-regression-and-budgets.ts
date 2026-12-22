@@ -24,10 +24,10 @@ export const mad = (xs: number[]) => {
 
 export type Detector = { name: string; runs: number; alarm: (candidate: number[], history: number[]) => boolean };
 
-/** Median of n runs against the history median plus 3 robust standard errors (MAD × 1.4826 / √n). */
+/** Median of n runs against the history median plus 3 × MAD × 1.4826 / √n. */
 export function robust(runs: number): Detector {
   return {
-    name: `median of ${runs}, alarm above 3 MADs`,
+    name: `median of ${runs}, MAD-based threshold`,
     runs,
     alarm: (c, h) => median(c) > median(h) + (3 * 1.4826 * mad(h)) / Math.sqrt(runs),
   };
@@ -46,6 +46,58 @@ export function evaluate(rng: Rng, detector: Detector, trials: number, regressio
     const history = Array.from({ length: 30 }, () => measure(rng, baseMs));
     const candidate = Array.from({ length: detector.runs }, () => measure(rng, baseMs * (1 + regression)));
     if (detector.alarm(candidate, history)) alarms++;
+  }
+  return alarms / trials;
+}
+
+export const MACHINE_SPREAD = 0.05;
+export const DRIFT_PER_RUN = 0.001;
+
+export type Machine = { speed: number; drift: number };
+
+export const machine = (rng: Rng): Machine => ({
+  speed: 1 + MACHINE_SPREAD * gaussian(rng),
+  drift: DRIFT_PER_RUN * (2 * rng.next() - 1),
+});
+
+export const BASELINES = [
+  { how: "stored from earlier jobs, 15 candidate runs", order: "stored", base: 30, runs: 15 },
+  { how: "stored from earlier jobs, 45 candidate runs", order: "stored", base: 30, runs: 45 },
+  { how: "same machine: 30 baseline runs, then 15 candidate", order: "after", base: 30, runs: 15 },
+  { how: "same machine: 30 baseline and 15 candidate, interleaved", order: "interleaved", base: 30, runs: 15 },
+  { how: "same machine: 10 baseline and 5 candidate, interleaved", order: "interleaved", base: 10, runs: 5 },
+] as const;
+export type Baseline = (typeof BASELINES)[number];
+
+export const runsPerCheck = (b: Baseline) => (b.order === "stored" ? b.runs : b.base + b.runs);
+
+/** Stored history is the first run of each earlier job; the candidate runs on `jobs[base]`. */
+export function trueTimes(b: Baseline, jobs: Machine[], regression: number, baseMs = 1_000) {
+  const at = (m: Machine, slot: number, slower: number) => baseMs * slower * m.speed * (1 + m.drift * slot);
+  if (b.order === "stored") {
+    return {
+      history: jobs.slice(0, b.base).map((m) => at(m, 0, 1)),
+      candidate: Array.from({ length: b.runs }, (_, k) => at(jobs[b.base]!, k, 1 + regression)),
+    };
+  }
+  const n = b.base + b.runs;
+  const picks = new Set(Array.from({ length: b.runs }, (_, k) => (b.order === "after" ? b.base + k : Math.floor(((k + 0.5) * n) / b.runs))));
+  const history: number[] = [];
+  const candidate: number[] = [];
+  for (let slot = 0; slot < n; slot++) {
+    if (picks.has(slot)) candidate.push(at(jobs[0]!, slot, 1 + regression));
+    else history.push(at(jobs[0]!, slot, 1));
+  }
+  return { history, candidate };
+}
+
+export function evaluateBaseline(rng: Rng, b: Baseline, trials: number, regression: number) {
+  const { alarm } = robust(b.runs);
+  let alarms = 0;
+  for (let t = 0; t < trials; t++) {
+    const jobs = Array.from({ length: b.base + 1 }, () => machine(rng));
+    const { history, candidate } = trueTimes(b, jobs, regression);
+    if (alarm(candidate.map((ms) => measure(rng, ms)), history.map((ms) => measure(rng, ms)))) alarms++;
   }
   return alarms / trials;
 }

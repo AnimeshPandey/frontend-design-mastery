@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { budgetSpent, burnRate, firstFire, MINUTES_28_DAYS, naiveAlerts, RULES, traffic } from "./slos-and-error-budgets.js";
+import { alertSpan, budgetSpent, burnRate, firstFire, MINUTES_28_DAYS, naiveAlerts, RULES, traffic, WINDOW_CHOICES } from "./slos-and-error-budgets.js";
 
 const DAY = 1_440;
 
@@ -35,5 +35,25 @@ describe("alerts", () => {
       expect(firstFire(drift, RULES[0]!, 0.01)).toBeNull();
       expect(firstFire(drift, RULES[2]!, 0.01, 10 * DAY)! - 10 * DAY).toBeLessThan(2 * DAY);
     }
+  });
+});
+
+describe("alertSpan", () => {
+  it("fires at the same minute with or without the short window, and clears far sooner with it", () => {
+    const start = 5_000;
+    const t = traffic(mulberry32(1), 1, (m) => (m >= start && m < start + 60 ? 1 : 0));
+    expect(WINDOW_CHOICES.map((c) => alertSpan(t, c, 0.01, start, start + 60))).toEqual([
+      { toAlert: 8, afterFix: 51 },
+      { toAlert: 8, afterFix: 4 },
+      { toAlert: 21, afterFix: 338 },
+      { toAlert: 21, afterFix: 28 },
+      { toAlert: 43, afterFix: 4276 },
+      { toAlert: 43, afterFix: 356 },
+    ]);
+  });
+
+  it("is null when the rule never fires", () => {
+    const t = traffic(mulberry32(2), 10, () => 0);
+    expect(alertSpan(t, WINDOW_CHOICES[1], 0.01, 0, 0)).toBeNull();
   });
 });

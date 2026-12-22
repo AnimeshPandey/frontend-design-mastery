@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { detectFlaky, evaluateGate, greedy, makeSuite, roundRobin, runIsRed, testDurations } from "./testing-architecture.js";
+import {
+  RACE_GATES,
+  detectFlaky,
+  evaluateGate,
+  greedy,
+  intermittentBug,
+  makeSuite,
+  roundRobin,
+  runIsRed,
+  testDurations,
+} from "./testing-architecture.js";
 
 describe("flaky suites", () => {
   it("builds 50 flaky tests out of 500", () => {
@@ -40,5 +50,17 @@ describe("sharding", () => {
       expect(g.reduce((a, b) => a + b, 0)).toBe(total);
       expect(Math.max(...g)).toBeLessThanOrEqual(Math.max(...rr));
     }
+  });
+});
+
+describe("intermittentBug", () => {
+  it("retries hide a race that fails half its attempts unless a pass on retry is reported", () => {
+    expect(RACE_GATES.map((g) => intermittentBug(g, 0.5))).toEqual([
+      { blocked: 0.5, reported: 0, runsUntilHeard: 2 },
+      { blocked: 0.25, reported: 0, runsUntilHeard: 4 },
+      { blocked: 0.125, reported: 0, runsUntilHeard: 8 },
+      { blocked: 0.25, reported: 0.25, runsUntilHeard: 2 },
+      { blocked: 0.125, reported: 0.375, runsUntilHeard: 2 },
+    ]);
   });
 });
