@@ -24,7 +24,7 @@ The model follows simplified, deterministic rules:
 
 `simulateCrp(resources)` returns a paint timeline with `fcpMs` and parse milestones.
 
-The third comparison adds a network. `firstPaint` charges a new origin four round trips (DNS, TCP, TLS and the request) and then the transfer time, and paints when the HTML and every blocking resource have arrived. On slow 4G (150 ms round trips, 1.6 Mbps), one 180 KB stylesheet for the whole site painted at 1650 ms; a 40 KB stylesheet per route at 950 ms; 14 KB of critical CSS inlined into the HTML at 820 ms, with no second request at all. A synchronous 90 KB third-party script in the head, such as a tag manager, took it back to 1800 ms: its own origin's handshakes, the download and 150 ms of running all sit in front of first paint. On fast 4G the same plans painted at 344, 232, 195 and 542 ms, so the order holds but only slow networks make it visible.
+The third comparison adds a network. `firstPaint` charges a new origin four round trips (DNS, TCP, TLS and the request) and then the transfer time, and paints when the HTML and every blocking resource have arrived. On slow 4G (150 ms round trips, 1.6 Mbps), one 180 KB stylesheet for the whole site painted at 1650 ms; a 40 KB stylesheet per route at 950 ms; 14 KB of critical CSS inlined into the HTML at 820 ms, with no second request at all. A synchronous 90 KB third-party script in the head, such as a tag manager, took it back to 1800 ms: its own origin's handshakes, the download and 150 ms of running all sit in front of first paint. On fast 4G (40 ms round trips, 10 Mbps) the same plans painted at 344, 232, 195 and 542 ms, so the order holds but the gaps are roughly three to six times smaller.
 
 ## The code
 
@@ -69,11 +69,11 @@ RESULT: blocking CSS → FCP 210 ms; without CSS → FCP 100 ms.
 
 | | Blocking CSS | Inline critical CSS | async JS |
 |---|---|---|---|
-| First paint | Delayed until CSSOM | Faster FCP if small | Does not block FCP |
+| First paint | Delayed until CSSOM | Faster FCP if small | Not render-blocking |
 | Risk | Huge shared bundles | Duplication / cache miss | FOUC if CSS missing |
 | Fit | Shared design system | Above-the-fold only | Analytics, non-critical |
 
-A synchronous script from another origin in the head costs more than any stylesheet decision: it adds a connection and blocks the parser. Load third-party tags `async`, after first paint, or from your own origin.
+In the demo, a synchronous script from another origin in the head cost more than any stylesheet choice: it adds a connection and blocks the parser. Load third-party tags `async`, after first paint, or from your own origin.
 
 **Model limits:** a fixed timeline in which all CSS blocks rendering and a blocking script pauses the parser; it omits the preload scanner, network contention, fetch priorities, web fonts and the cost of building the render tree; the network comparison uses fixed round trips and bandwidth with no TCP slow start, no connection reuse across origins and no bandwidth sharing between parallel requests.
 
@@ -82,7 +82,7 @@ A synchronous script from another origin in the head costs more than any stylesh
 - [web.dev: Critical rendering path](https://web.dev/articles/critical-rendering-path)
 - Chrome DevTools Performance / Coverage for unused CSS
 - HTTP/2+ multiplexing helps download, not "CSS stopped being render-blocking"
-- MDN [Critical rendering path](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path): the browser's own description of the pipeline
+- MDN [Critical rendering path](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path): the pipeline step by step, from DOM and CSSOM to layout and paint
 - web.dev [Preload critical assets](https://web.dev/articles/preload-critical-assets): when preload helps and when it steals bandwidth
 - web.dev [Defer non-critical CSS](https://web.dev/articles/defer-non-critical-css): the inline-critical-CSS pattern
 
@@ -93,9 +93,9 @@ A synchronous script from another origin in the head costs more than any stylesh
 3. Why can a single shared stylesheet hurt a slow network more than a fast one? *Hint:* On slow 4G one 180 KB stylesheet painted at 1650 ms against 950 ms for a 40 KB per-route file; on fast 4G the gap was 344 against 232. *Follow-up:* What does splitting CSS by route cost on navigation?
 4. When is inlining critical CSS worth it? *Hint:* It removes a blocking request: 14 KB inlined painted at 820 ms on slow 4G. *Follow-up:* What do you lose on repeat visits compared with a cached stylesheet?
 5. Why can a tag manager in the head undo your CSS work? *Hint:* A synchronous third-party script needs its own connection and blocks the parser: first paint went from 820 back to 1800 ms. *Follow-up:* How would you load it instead?
-6. How do preload and prefetch differ? *Hint:* Preload fetches something this page needs at high priority; prefetch fetches for a likely next navigation at low priority. *Follow-up:* Which one can steal bandwidth from the LCP image?
-7. How do you find the critical path in DevTools? *Hint:* In the Performance panel, find when each blocking stylesheet and script finished and when the first-paint marker fired. *Follow-up:* How would you test it on a slow network profile?
-8. How do web fonts delay text, and what does `font-display` change? *Hint:* With `block`, text stays invisible until the font arrives; `swap` paints a fallback first and `optional` keeps the fallback if the font is late (challenge 2 compares them). *Follow-up:* When is `font-display: optional` the right choice?
+6. How do preload and prefetch differ? *Hint:* Preload fetches something this page needs early, at its type's default priority; prefetch fetches for a likely next navigation at low priority. *Follow-up:* Which one can steal bandwidth from the LCP image?
+7. How do you find the critical path in DevTools? *Hint:* In the Performance panel, find when each blocking stylesheet and script finished and when the FCP marker fired. *Follow-up:* How would you test it on a slow network profile?
+8. How do web fonts delay text, and what does `font-display` change? *Hint:* With `block`, text stays invisible until the font arrives or about 3 s pass; `swap` paints a fallback first and `optional` keeps the fallback if the font is late (challenge 2 compares block with swap). *Follow-up:* When is `font-display: optional` the right choice?
 
 ## Red flags
 
@@ -107,7 +107,7 @@ A synchronous script from another origin in the head costs more than any stylesh
 ## Challenges
 
 1. **`simulateCrpWithPreload`**: preload discovery starts CSS earlier.
-2. **`simulateFontBlocking`**: optional vs block font paint times.
+2. **`simulateFontBlocking`**: swap vs block font paint times.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 03-critical-rendering-path

@@ -287,6 +287,7 @@ All 38 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 - TypeScript strict; Node 20+
 - Framework-free core chapters
 - Every chapter has a seeded property test, a diagram and at least 750 words (enforced by `check:contract`)
+- Claims checked one by one against primary sources: [docs/checks/](docs/checks/) records the source, verdict and change for each
 - Scheduled, non-blocking: a weekly external link check (`npm run check:links`, opens an issue on breakage) and nightly mutation testing (`npm run mutate`, ratcheted against `scripts/mutation-baseline.json`)
 
 ```bash

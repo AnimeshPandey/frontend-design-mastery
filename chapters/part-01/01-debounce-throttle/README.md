@@ -10,7 +10,7 @@
 
 ## The problem
 
-A global search box fires `input` on every key. A fast typist produces ~10 events per second. Without control, each event becomes a network request: noisy, expensive, and racy. You need a gate that either **waits for a pause** (debounce) or **samples at most once per interval** (throttle).
+A global search box fires `input` on every keystroke that changes its value. A fast typist at 120 words a minute, counting five characters a word, makes about 10 of those a second. Without control, each event becomes a network request: noisy, expensive, and racy. You need a gate that either **waits for a pause** (debounce) or **samples at most once per interval** (throttle).
 
 ## How it works
 
@@ -18,7 +18,7 @@ A global search box fires `input` on every key. A fast typist produces ~10 event
 
 **Debounce.** Restart a timer on every call. When the timer finally fires after `waitMs` of quiet, invoke with the **last** arguments. Perfect for search-as-you-type.
 
-**Throttle.** Guarantee a maximum call rate. With `leading: true`, the first call in a window runs immediately; `trailing: true` catches the last call near the end of the window. Perfect for scroll/resize handlers.
+**Throttle.** Guarantee a maximum call rate. With `leading: true`, the first call in a window runs immediately; `trailing: true` catches the last call and runs it at the end of the window. Perfect for scroll/resize handlers.
 
 Both take an injectable `clock` so demos and tests are deterministic.
 
@@ -79,10 +79,11 @@ For autosave, debounce alone has no upper bound on unsaved work: someone who typ
 ## How it's done in production
 
 - Lodash [`debounce` / `throttle`](https://lodash.com/docs/): same leading/trailing ideas
-- MDN [Retrieving and buffering](https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event) patterns for `input`
-- Chrome teams often throttle scroll handlers to rAF; search boxes debounce 150-300 ms
-- MDN [`scroll` event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event): fires faster than frames, the classic throttle target
-- MDN [`setTimeout`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout): the timer both helpers are built on, and why it needs a clock you can fake
+- MDN [`input` event](https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event): fires as the user edits a text field, unlike `change`, which waits until the value is committed
+- web.dev [Debounce your input handlers](https://web.dev/articles/debounce-your-input-handlers): store the scroll value in the handler and make visual changes in the next `requestAnimationFrame` callback
+- Algolia [Select a debounce delay](https://www.algolia.com/doc/ui-libraries/autocomplete/guides/debouncing-sources#select-a-debounce-delay): prefers 200 ms for search-as-you-type and says delays over 300 ms start to hurt
+- MDN [`scroll` event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event): can fire at a high rate, the classic throttle target; it already fires at most once per frame, so throttle it with `setTimeout`, not `requestAnimationFrame`
+- MDN [`setTimeout`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout): the timer both helpers are built on, and why it can fire later than asked
 
 ## Interview angle
 

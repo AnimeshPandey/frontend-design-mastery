@@ -23,9 +23,9 @@ A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHe
 - **batched**: all writes, then all reads → one layout on the first read
 - **interleaved**: write→read each iteration → N layouts
 
-The third comparison asks what each layout costs. `frameLayout` resizes 50 rows a frame on a 5,000-node page at 2 microseconds per node. Reading and writing each row in turn forced 50 layouts of the whole page: 500 ms of layout in one frame, thirty times the 16.7 ms budget. Batching the writes before the reads forced 1 layout, 10 ms. Keeping the interleaved code but giving each fixed-size row `contain: strict` made each row its own layout root, so the 50 forced layouts touched 25 nodes each: 2.5 ms. Taking sizes from `ResizeObserver`, which reports after the frame's normal layout, forced none at all, at the cost of acting on sizes one frame later.
+The third comparison asks what each layout costs. `frameLayout` resizes 50 rows a frame on a 5,000-node page at 2 microseconds per node. Reading and writing each row in turn forced 50 layouts of the whole page: 500 ms of layout in one frame, thirty times the 16.7 ms budget of a 60 Hz frame. Batching the writes before the reads forced 1 layout, 10 ms. Keeping the interleaved code but giving each fixed-size row `contain: strict` made each row its own layout root, so the 50 forced layouts touched 25 nodes each: 2.5 ms. Taking sizes from `ResizeObserver`, which reports after the frame's normal layout and before paint, forced none at all; any writes its callback makes cost another layout pass before that frame paints.
 
-On long pages, CSS containment (`contain: layout paint`) and `content-visibility: auto` stop a change from spreading past its container and skip rendering work for off-screen sections.
+On long pages, CSS containment and `content-visibility: auto` limit how far a change spreads and skip rendering work for off-screen sections. `contain: layout paint` isolates a box's inner layout, but only size containment, as in `contain: strict`, stops a change inside from resizing the box.
 
 ## The code
 
@@ -76,7 +76,7 @@ RESULT: interleaved 500 layouts; batched 1 layout.
 
 Batching fixes the count of layouts; containment fixes the size of each one. On a large page you usually need both, and code you cannot reorder, such as a third-party widget, is safest inside a contained box.
 
-**Model limits:** one dirty flag for the whole page and a count of forced layouts; the frame comparison charges a fixed 2 microseconds per node, treats every contained fixed-size row as a layout root, and ignores style recalculation, paint and the one-frame delay of ResizeObserver.
+**Model limits:** one dirty flag for the whole page and a count of forced layouts; the frame comparison charges a fixed 2 microseconds per node, treats every contained fixed-size row as a layout root, and ignores style recalculation, paint and the extra layout pass that writes in a ResizeObserver callback cause.
 
 ## How it's done in production
 
@@ -93,7 +93,7 @@ Batching fixes the count of layouts; containment fixes the size of each one. On 
 2. Why does reading `offsetHeight` after a write force layout? *Hint:* The browser must return current geometry, so it lays out immediately instead of at the next frame. *Follow-up:* Which other properties and methods force the same flush?
 3. Why does thrashing get worse as the page grows? *Hint:* Each forced layout covers the dirty page: 50 rows on a 5,000-node page cost 500 ms of layout in one frame. *Follow-up:* How would you find the page's node count in production?
 4. When does CSS containment help even if the code still interleaves? *Hint:* A fixed-size row with `contain: strict` is its own layout root: the same 50 forced layouts cost 2.5 ms. *Follow-up:* What goes wrong with size containment on content whose height changes?
-5. When would you use ResizeObserver instead of reading sizes yourself? *Hint:* It reports after the frame's normal layout, so it forced 0 layouts, but the code acts on sizes one frame late. *Follow-up:* What visual glitch can that one-frame delay cause?
+5. When would you use ResizeObserver instead of reading sizes yourself? *Hint:* It reports after the frame's normal layout and before paint, so it forced 0 layouts, and writes in its callback are laid out again in the same frame. *Follow-up:* What happens if the callback resizes the element it observes?
 6. How would you structure a scroll-linked animation to avoid thrashing? *Hint:* Read scroll position once per frame in requestAnimationFrame, then write with transform. *Follow-up:* Why not read inside the scroll event itself?
 7. Does React prevent thrashing for you? *Hint:* No: React batches its own DOM writes, but effects and refs can still interleave reads and writes. *Follow-up:* Where would you put measurement code in a component?
 8. How do you find thrashing in the Performance panel? *Hint:* Look for repeated Layout blocks with a forced reflow warning inside one task, and the stack frame that read geometry. *Follow-up:* How would you catch it in CI before users do?
@@ -102,7 +102,7 @@ Batching fixes the count of layouts; containment fixes the size of each one. On 
 
 - Reading `offsetHeight` in a scroll handler per item
 - Measuring in the same loop that mutates styles
-- Ignoring forced-layout yellow flags in Performance
+- Ignoring forced-reflow warnings (red triangles on Layout events) in the Performance panel
 - Animating top/left or width instead of transform and opacity
 
 ## Challenges
@@ -118,6 +118,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- Firefox / Chrome layout logging
+- Firefox Profiler reflow markers / Chrome Performance panel Layout events
 - [Chapter 11](../../part-03/11-virtualized-list/) virtualization reduces DOM size (less layout work)
 - [Chapter 05](../05-long-tasks-and-yield/) long tasks: thrashing often shows up as long tasks
