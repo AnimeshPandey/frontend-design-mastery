@@ -77,7 +77,7 @@ export function membership(gs: Group[], p: Membership) {
     if (p.mode === "never") for (const d of g.removals) afterRemoval += perDay(g) * (YEAR - d);
     if (g.theft !== null) afterTheft += perDay(g) * (p.mode === "weekly" ? Math.min(g.update, YEAR - g.theft) : YEAR - g.theft);
   }
-  return { largest: perRemoval(5_000, p.mode), encryptions: encryptions / gs.length, afterRemoval: afterRemoval / removed, afterTheft: afterTheft / gs.length };
+  return { largest: perRemoval(5_000, p.mode), encryptions: encryptions / gs.length, afterRemoval: afterRemoval / removed, afterTheft: afterTheft / Math.max(1, gs.filter((g) => g.theft !== null).length) };
 }
 
 export type Library = { docs: number };

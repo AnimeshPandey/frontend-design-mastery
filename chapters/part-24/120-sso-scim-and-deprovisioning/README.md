@@ -18,14 +18,14 @@ Single sign-on decides who may start a session. SCIM (System for Cross-domain Id
 
 **Ending access when someone leaves.** `offboard` follows 1,000 leavers. The IdP disables each one 0 to 40 minutes after HR does; their app session has up to 12 hours left; 40% have a 30 day remember-me token; half leave a tab open for up to 8 hours.
 
-- **SSO only, 12 hour sessions and remember-me**: a median of 609 minutes of access after termination. 957 per 1,000 can still act after an hour and 385 after a day, almost all through remember-me tokens that renew sessions without asking the IdP.
+- **SSO only, 12 hour sessions and remember-me**: a median of 609 minutes of access after termination. 957 per 1,000 can still act after an hour and 385 after a day, all through remember-me tokens that renew sessions without asking the IdP.
 - **SCIM sets `active` to false on a 40 minute cycle, and the app refuses new sign-ins and renewals**: nobody has access after a day, but 948 per 1,000 still do after an hour, because a session that already started keeps working until it expires.
 - **Deactivation also revokes the user's sessions and refresh tokens**: 595 per 1,000 after an hour. What is left is the SCIM delay plus access tokens of up to 60 minutes that the API checks only for signature and expiry.
 - **The IdP also sends a session-revoked event, access tokens last 5 minutes, and open tabs are signed out**: a median of 23 minutes and nobody after an hour.
 
-Microsoft Entra deprovisions a SCIM app by sending a request that sets `active` to false when a user is disabled or unassigned, and sends a `DELETE` only after a hard delete or when the app does not support soft delete. The session-revoked event comes from the OpenID Continuous Access Evaluation Profile (CAEP 1.0), which runs on the Shared Signals Framework: the IdP pushes or the app polls Security Event Tokens (RFC 8417), each naming a subject and an event type. OpenID Connect Back-Channel Logout does the same job for a single session: the IdP posts a signed logout token naming a `sid` or `sub`, and the app ends that session.
+Microsoft Entra deprovisions a SCIM app by sending a request that sets `active` to false when a user is disabled or unassigned, and sends a `DELETE` only after a hard delete or when the app does not support soft delete. The session-revoked event comes from the OpenID Continuous Access Evaluation Profile (CAEP 1.0), which runs on the Shared Signals Framework: the IdP pushes or the app polls Security Event Tokens (RFC 8417), each naming a subject and an event type. OpenID Connect Back-Channel Logout does a similar job: the IdP posts a signed logout token naming a `sid`, a `sub` or both, and the app ends that session, or every session of that user when there is no `sid`.
 
-The browser half matters as much. An open tab keeps showing what it loaded: in the first three rows 431 tabs per 1,000 still show data after an hour, whatever the server has revoked, because most single-page apps show an error toast on a 401 and leave the page as it was. The last row pushes a sign-out over the app's existing event stream, tells the other tabs through a `BroadcastChannel` (chapter 100), and clears in-memory caches and IndexedDB before showing the sign-in screen.
+The browser half matters as much. An open tab keeps showing what it loaded: in the first three rows 431 tabs per 1,000 still show data after an hour, whatever the server has revoked, because an app that only shows an error toast on a 401 leaves the page as it was. The last row pushes a sign-out over the app's existing event stream, tells the other tabs through a `BroadcastChannel` (chapter 100), and clears in-memory caches and IndexedDB before showing the sign-in screen.
 
 **Credentials SSO does not cover.** `credentials` looks at the same leavers 30 days later. 15% kept a password from before the tenant turned SSO on, 20% made API tokens (half of them used by a team integration), and 10% granted a third-party OAuth app access to their account.
 
@@ -87,9 +87,9 @@ RESULT: with SSO alone a leaver kept access for a median 609 minutes and 385 per
 
 ## Trade-offs
 
-Revoking on deactivation needs a session store the app can search by user, which a stateless cookie or a long-lived JWT does not give you. Short access tokens move load to the refresh endpoint and make the app depend on the IdP being up, so the refresh path needs its own limits and a fallback. A revocation check on every request is a lookup, but it stays small: an entry can be dropped once every token it could block has expired. Accepting CAEP events means running a receiver endpoint, verifying each token's signature and issuer, and handling duplicates and events that arrive out of order, and only some IdPs send them. Revoking personal tokens breaks integrations, so service accounts need named owners and their own review. A reconcile that deletes hand-added grants will remove some legitimate ones; flag first, then delete after an owner has had a chance to answer. Just-in-time provisioning is still the right start for small customers who have no SCIM, as long as the admin console shows last sign-in dates and lets an admin remove people.
+Revoking on deactivation needs a session store the app can search by user, which a stateless cookie or a long-lived JWT does not give you. Short access tokens move load to the refresh endpoint and make the app depend on the server that issues them being up, so the refresh path needs its own limits and a fallback. A revocation check on every request is a lookup, but it stays small: an entry can be dropped once every token it could block has expired. Accepting CAEP events means running a receiver endpoint or a poller, verifying each token's signature and issuer, and handling duplicates and events that arrive out of order, and only some IdPs send them. Revoking personal tokens breaks integrations, so service accounts need named owners and their own review. A reconcile that deletes hand-added grants will remove some legitimate ones; flag first, then delete after an owner has had a chance to answer. Just-in-time provisioning is still the right start for small customers who have no SCIM, as long as the admin console shows last sign-in dates and lets an admin remove people.
 
-**Model limits:** every leaver keeps using the app until access ends; the IdP lag and the 40 minute SCIM cycle are assumptions, and Entra's documentation does not name a single interval; revocation and tab sign-out take effect at once; CAEP events arrive within a minute; credential kinds and team moves are independent; every integration runs on exactly one person's token; a reconcile removes a hand-added grant at a random point within its week.
+**Model limits:** every leaver keeps using the app until access ends; the IdP lag is an assumption, and the 40 minute SCIM cycle is the approximate interval Entra documents for SCIM apps; revocation and tab sign-out take effect at once; CAEP events arrive within a minute; credential kinds and team moves are independent; every integration runs on exactly one person's token; a reconcile removes a hand-added grant at a random point within its week.
 
 ## How it's done in production
 
@@ -99,7 +99,7 @@ Revoking on deactivation needs a session store the app can search by user, which
 - [Okta: understanding SCIM](https://developer.okta.com/docs/concepts/scim/): provisioning from another major IdP
 - [OpenID CAEP 1.0](https://openid.net/specs/openid-caep-1_0-final.html) and [the Shared Signals Framework 1.0](https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html): session-revoked and other events, and how they are delivered
 - [RFC 8417](https://www.rfc-editor.org/rfc/rfc8417) and [RFC 8935](https://www.rfc-editor.org/rfc/rfc8935): Security Event Tokens and their push delivery
-- [OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html): ending one session from the IdP
+- [OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html): ending a session, or all of a user's sessions, from the IdP
 - [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009): revoking OAuth tokens
 
 ## Interview angle
@@ -139,6 +139,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 23](../../part-05/23-tokens-and-storage/) (tokens and storage): where session and refresh tokens live in the browser
 - [Chapter 73](../../part-17/73-oauth-oidc-pkce-for-spas/) (OAuth, OIDC and PKCE for SPAs): token lifetimes and silent refresh
 - [Chapter 96](../../part-21/96-authorization-in-the-ui/) (authorization in the UI): what a group grant does on screen
-- [Chapter 97](../../part-21/97-multi-tenant-saas-frontends/) (multi-tenant SaaS front ends): one IdP configuration per tenant
-- [Chapter 100](../../part-21/100-cross-tab-coordination/) (many tabs, one user): signing every tab out at once
-- [Chapter 109](../../part-22/109-delegated-authority-for-agents/) (delegated authority for agents): tokens an agent still holds for someone who left
+- [Chapter 97](../../part-21/97-multi-tenant-saas-frontends/) (multi-tenant SaaS front ends): keeping each tenant's data, plan and brand apart
+- [Chapter 100](../../part-21/100-cross-tab-coordination/) (many tabs, one user): one tab relaying events to the rest over a BroadcastChannel
+- [Chapter 109](../../part-22/109-delegated-authority-for-agents/) (delegated authority for agents): task-scoped 5 minute tokens an agent holds for a user

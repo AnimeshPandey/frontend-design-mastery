@@ -17,6 +17,14 @@ describe("audit logs and support access", () => {
     ]);
   });
 
+  it("accepts a forged browser event only if it arrives", () => {
+    const as: Action[] = [
+      { kind: "read", clientSide: false, lost: false, forged: true },
+      { kind: "read", clientSide: false, lost: true, forged: true },
+    ];
+    expect(record(as, RECORD[0]).forged).toBe(5_000);
+  });
+
   it("names the engineer, limits what they read, and lets urgent tickets skip the wait", () => {
     const ts = [ticket({ curious: true }), ticket({ urgent: true, approval: 90 }), ticket({ approval: 10 })];
     const r = SUPPORT.map((p) => support(ts, p));

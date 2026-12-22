@@ -20,26 +20,26 @@ An embeddable widget is a frontend that runs inside someone else's frontend. Thr
 
 - **A script adds the widget's markup to the host page**: it looks wrong on 532 hosts and breaks the host page on 153, with 77 script collisions. Every host script can read what the user types into it, and the widget can read the host page.
 - **A script attaches the widget in a shadow root** (chapter 69): host selectors stop at the shadow boundary and the widget's styles stay inside, so it looks wrong on only 185 hosts, where inherited properties such as fonts and colors pass through. It still runs in the host's JavaScript realm: 77 collisions, and a closed shadow root does not stop host scripts that patch `attachShadow` before the widget loads.
-- **An iframe with a fixed height** (chapter 36): no shared styles or scripts and nothing readable across the frame, but it cuts the widget off on the 335 hosts where content grows.
+- **An iframe with a fixed height** (chapter 36): no shared styles or scripts and, because the frame loads from the widget's own origin, nothing readable across it, but it cuts the widget off on the 335 hosts where content grows.
 - **An iframe that reports its height with `postMessage`**: a `ResizeObserver` inside the frame sends its height to a small loader script on the host page, which sets the frame's height. No host in the sample sees it cut off.
 
 The loader script is the part that runs in the host page, so keep it small and boring: create the iframe, pass configuration in, relay size and events out. Messages need a protocol. The sender names the target origin in `postMessage(data, targetOrigin)` and never uses `"*"` for anything private. The receiver checks `event.origin` against an exact list, checks `event.source` is the frame or parent it expects, and checks that the message carries its protocol name and a version it supports before reading anything else.
 
-**Who is signed in.** `signIn` follows 10,000 visitors, 35% on browsers that block third-party cookies, 70% already signed in on the widget's own site, each visiting 1 to 6 sites that embed it.
+**Who is signed in.** `signIn` follows 10,000 visitors, 35% on browsers that block or partition third-party cookies by default, 5% of Chrome visitors who block them by choice, 70% already signed in on the widget's own site, each visiting 1 to 6 sites that embed it.
 
-- **A normal cookie from the widget's own site**: 37.8% of visits are stuck signed out, and nothing the widget does inside the frame can fix that. Safari and Firefox block these cookies by default. Chrome still sends them unless the person chooses otherwise: in October 2025 Google said it would keep offering people that choice, and retired most of its Privacy Sandbox APIs, including Related Website Sets and `requestStorageAccessFor`.
-- **A partitioned cookie** (`Partitioned; Secure`, known as CHIPS): the browser keys it by the top-level site, including its scheme, so it works everywhere but only on the site where it was set. The person signs in again inside each host: 3.48 sign-ins per visitor.
+- **A normal cookie from the widget's own site**: 37.8% of visits are stuck signed out, and the frame cannot reach that cookie unless it asks for storage access. Safari blocks these cookies by default, and Firefox gives each top-level site its own cookie jar, so the frame never sees the cookie set on the widget's own site. Chrome still sends them outside Incognito unless the person chooses otherwise: in April 2025 Google said it would keep offering people that choice, and in October 2025 that it would retire most of its Privacy Sandbox APIs, including Related Website Sets and `requestStorageAccessFor`.
+- **A partitioned cookie** (`Partitioned; Secure`, known as CHIPS): the browser keys it by the top-level site, including its scheme, so it works in every current engine (Safari since 26.2) but only on the site where it was set. The person signs in again inside each host: 3.48 sign-ins per visitor.
 - **Asking for storage access when the person clicks**: `document.requestStorageAccess()` needs a user gesture and may show a browser prompt; once granted, the frame gets its unpartitioned cookies. 1.63 sign-ins and prompts per visitor.
 - **The host's server hands the widget a short-lived token**: when the host is your customer and already knows who its user is, its backend asks yours for a token scoped to that user and passes it into the frame. No visit is stuck and nobody is prompted, but every host has server work to do.
 
-Enterprise embeds (analytics in a customer's admin console, a support panel in a customer's app) usually take the token route, because the host owns the user and the tenant. Public widgets that serve anonymous visitors rely on partitioned state and ask for storage access only where a signed-in experience pays for the prompt.
+Enterprise embeds (analytics in a customer's admin console, a support panel in a customer's app) often take the token route, because the host owns the user and the tenant. Public widgets that serve anonymous visitors rely on partitioned state and ask for storage access only where a signed-in experience pays for the prompt.
 
 **Versions.** `release` follows 1,000 host sites for two years of 24 releases, 4 with breaking changes to the host-facing API and 4 with security fixes. Hosts take 1 to 180 days to change their integration after being asked, and 20% never do.
 
 - **One URL that always serves the latest version**: every host gets every fix at once, and every breaking change: 366.3 days broken per host, most of them on hosts that never update.
 - **Each host pins an exact version**: nothing breaks, but fixes arrive only when a host upgrades: 427.1 days per host without a released fix, and all 24 releases stay served.
 - **The major version in the URL, with fixes for old majors for 12 months**: nothing breaks, 21.3 days per host without a fix (hosts still on a major after its support ended), and up to 4 majors live at once.
-- **One URL, with the host naming the API version it was built against**: the widget keeps old behavior for hosts that ask for it, the way Stripe pins API versions per account. Nothing breaks and no fix is missed, at the cost of 5 behaviors kept in one build.
+- **One URL, with the host naming the API version it was built against**: the widget keeps old behavior for hosts that ask for it, the way Stripe uses an account's default API version unless a request's `Stripe-Version` header names another. Nothing breaks and no fix is missed, at the cost of 5 behaviors kept in one build.
 
 ## The code
 
@@ -87,7 +87,7 @@ RESULT: adding markup to the host page looked wrong on 532 of 1,000 hosts and br
 
 ## Trade-offs
 
-An iframe costs a separate document: more memory, a second load, focus and scroll handling across the frame boundary, and accessibility work so screen readers move into the frame naturally. Modals and popovers that should cover the host page cannot escape the frame without the loader's help. Shadow DOM is lighter and inherits the host's theme for free, which suits widgets meant to look native, but it gives no security boundary. Partitioned cookies protect privacy at the cost of a sign-in per host; storage access prompts cost trust if they appear before the person has done anything. Host tokens are the smoothest path and the most work to sell, because each customer must build an endpoint. Keeping old behaviors behind a version name makes the code carry its history; set a retirement policy before the list grows.
+An iframe costs a separate document: more memory, a second load, focus and scroll handling across the frame boundary, and accessibility work so screen readers move into the frame naturally. Modals and popovers that should cover the host page cannot escape the frame without the loader's help. Shadow DOM is lighter and inherits the host's theme for free, which suits widgets meant to look native, but it gives no security boundary. Partitioned cookies protect privacy at the cost of a sign-in per host; a storage access prompt can only follow a click, and it costs trust when that click was not asking to sign in. Host tokens are the smoothest path and the most work to sell, because each customer must build an endpoint. Keeping old behaviors behind a version name makes the code carry its history; set a retirement policy before the list grows.
 
 **Model limits:** host page traits are independent; a shadow root stops every host selector and leaks every inherited property; an iframe that reports its height is never cut off; every blocked browser blocks the same way and storage access is granted when asked; Chrome visitors who allow third-party cookies stay signed in; hosts take the same time to update for every release; supported majors get every fix; a host-named API version keeps every old behavior exactly.
 
@@ -119,7 +119,7 @@ An iframe costs a separate document: more memory, a second load, focus and scrol
 - `postMessage(data, "*")` with anything private in it
 - An origin check with `endsWith` or `includes`
 - A sign-in that depends on third-party cookies
-- A storage access prompt before the person has clicked anything
+- A storage access prompt on a click that was not asking to sign in
 - One URL that ships breaking changes to every host at once
 - No list of which hosts run which version
 

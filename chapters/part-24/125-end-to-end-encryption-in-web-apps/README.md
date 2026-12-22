@@ -16,30 +16,30 @@ End-to-end encryption in a browser is mostly a key management problem. The ciphe
 
 ![Diagram](diagram.svg)
 
-**Keys on the device.** Each browser generates an X25519 key pair with `extractable: false` and stores the `CryptoKey` object in IndexedDB. Page scripts can use a non-extractable key but cannot export it, so an injected script can decrypt while the page is open but cannot copy the key and leave. Content is encrypted once with a random AES-GCM key, and that key is sealed to each device's public key: an ephemeral X25519 key agreement, HKDF to derive a wrapping key, AES-GCM to wrap. HPKE (RFC 9180) standardizes this construction. Sign each change with a device's Ed25519 key, so a device can check who wrote what as well as whether it was read.
+**Keys on the device.** Each browser generates an X25519 key pair with `extractable: false` and stores the `CryptoKey` object in IndexedDB. Page scripts can use a non-extractable key but cannot export it, so an injected script can decrypt while the page is open but cannot copy the key and leave. Content is encrypted once with a random AES-GCM key, and that key is sealed to each device's public key: an ephemeral X25519 key agreement, HKDF to derive a wrapping key, AES-GCM to wrap. HPKE (RFC 9180) specifies this construction. Sign each change with a device's Ed25519 key, so a device can check who wrote what, not only who can read it.
 
 **Recovery.** `recover` follows 10,000 people for two years. 12% lose every device at once.
 
-- **No backup; keys live only on the person's devices**: 1,241 people lose their data. A second device can approve a new one, but nobody keeps a second device for everything.
+- **No backup; keys live only on the person's devices**: 1,241 people lose their data. A second device can approve a new one, which does not help someone who loses every device at once.
 - **The server keeps a copy of each key**: nobody loses data, and a server breach exposes all 10,000. The server can read everything, so this is no longer end-to-end encryption.
 - **A backup encrypted with a key derived from a password**: 307 people forget the password and lose their data, and a breach exposes 3,013 people whose passwords fall to offline guessing.
 - **A backup wrapped by a passkey's PRF output, with a printed key where PRF is missing**: the WebAuthn `prf` extension returns a secret derived from the credential and an input you choose, so a synced passkey can unwrap the backup on any device the person signs in to (chapter 75). 147 people lose their data, mostly people with no PRF support who could not find the printed key, and a breach exposes nobody.
 
 **Groups.** `membership` follows 1,000 groups of 3 to 5,000 members for a year, in which a quarter of members leave. In 10% of groups, one device's keys are stolen and nobody notices.
 
-- **One shared key, never rotated**: no work, and each removed member can still read 44,917 later messages if they ever see the ciphertext again.
+- **One shared key, never rotated**: no work, and each removed member can still read 44,917 later messages on average if they ever see the ciphertext again.
 - **A new key on each removal, encrypted to every remaining member**: removed members read nothing, at 4,999 encryptions per removal in a 5,000-member group.
-- **A ratchet tree as in MLS**: Messaging Layer Security (RFC 9420) arranges members as leaves of a binary tree, with a key at every node. A removal replaces the keys on one path to the root and encrypts each to one subtree: 13 encryptions instead of 4,999. Stolen keys still read 965 messages on average, because nothing replaces the stolen member's own keys.
-- **The same tree, with every member updating its own keys weekly**: messages readable with stolen keys drop to 22, because an update the thief cannot see locks them out. MLS calls this post-compromise security. The cost is 401,322 encryptions per group a year, about as much as re-encrypting to everyone.
+- **A ratchet tree as in MLS**: Messaging Layer Security (RFC 9420) arranges members as leaves of a binary tree, with a key at every node that is not blank. A removal replaces the keys on one path to the root and encrypts each to one subtree: 13 encryptions instead of 4,999. Stolen keys still read 9,842 messages on average, because nothing replaces the stolen member's own keys.
+- **The same tree, with every member updating its own keys weekly**: messages readable with stolen keys drop to 223, because the owner's next update replaces the stolen keys and locks the thief out. MLS calls this post-compromise security. The cost is 401,322 encryptions per group a year, about as much as re-encrypting to everyone.
 
 **Search.** `search` follows 1,000 people signing in on a new device with 100 to 100,000 documents each.
 
 - **The server indexes plaintext**: search works at once, and the server reads everything.
-- **Search only what this device has opened**: 1.4% of documents are searchable in the first hour, and the rest never are.
+- **Search only what this device has opened**: 1.4% of documents are searchable in the first hour, and the rest only once opened.
 - **A worker downloads, decrypts and indexes everything**: a median 1.29 minutes, 29.20 at the 95th percentile, during which the device works hard and the tab must stay open (chapter 99).
 - **Devices share an encrypted index, synced like a document**: 0.02 minutes median. The index needs merging when two devices change it at once.
 
-The same pattern repeats for previews, notifications, spam checks and legal holds: anything the server did with plaintext moves to the client or goes away. Enterprises that need eDiscovery often choose customer-managed keys, where the server decrypts with a key the customer can revoke, and call it something other than end-to-end.
+The same pattern repeats for previews, notifications, spam checks and legal holds: anything the server did with plaintext moves to the client or goes away. Enterprises that need eDiscovery can choose customer-managed keys instead, such as Slack Enterprise Key Management, where the server decrypts with a key the customer can revoke. That is not end-to-end encryption.
 
 **The code problem.** A web app downloads its code from the same server it is protecting data from. A compromised server can ship a script that sends keys home. Meta's Code Verify extension, released in 2022, checks that WhatsApp Web's scripts match hashes published through a third party. Subresource Integrity, a strict CSP and an installed app with signed updates narrow the gap. None of them close it as fully as a native app does.
 
@@ -69,10 +69,10 @@ a backup wrapped by a passkey's PRF output; a printed key where PRF is missing  
 [2/3] 1,000 groups of 3 to 5,000 members for a year; a quarter of members leave; one device's keys stolen unnoticed in 10% of groups
 how the group key changes                                       encryptions per removal, 5,000 members  encryptions per group a year  messages each removed member can read  messages readable with stolen keys
 --------------------------------------------------------------  --------------------------------------  ----------------------------  -------------------------------------  ----------------------------------
-one shared key, never rotated                                   0                                       0                             44917                                  965
-a new key on each removal, encrypted to every remaining member  4999                                    416640                        0                                      965
-a ratchet tree as in MLS, updated on each removal               13                                      1921                          0                                      965
-the same tree, with every member updating its own keys weekly   13                                      401322                        0                                      22
+one shared key, never rotated                                   0                                       0                             44917                                  9842
+a new key on each removal, encrypted to every remaining member  4999                                    416640                        0                                      9842
+a ratchet tree as in MLS, updated on each removal               13                                      1921                          0                                      9842
+the same tree, with every member updating its own keys weekly   13                                      401322                        0                                      223
 [3/3] 1,000 people sign in on a new device with 100 to 100,000 documents each
 how search works                                          server can read content  median minutes to full search  95th percentile  documents searchable in the first hour
 --------------------------------------------------------  -----------------------  -----------------------------  ---------------  --------------------------------------
@@ -82,7 +82,7 @@ a worker downloads, decrypts and indexes everything       no                    
 devices share an encrypted index, synced like a document  no                       0.02                           0.47             100.0%
 
 RESULT: with no backup 1241 of 10,000 people lost their data; a server copy lost none but a breach exposed all 10000; a password-derived backup lost 307 and exposed 3013; a passkey-wrapped backup lost 147 and exposed none
-        never rotating let each removed member read 44917 later messages; re-encrypting to every member cost 4999 encryptions per removal in a 5,000-member group against 13 for a ratchet tree; only weekly self-updates cut messages readable with stolen keys from 965 to 22
+        never rotating let each removed member read 44917 later messages; re-encrypting to every member cost 4999 encryptions per removal in a 5,000-member group against 13 for a ratchet tree; only weekly self-updates cut messages readable with stolen keys from 9842 to 223
         server search over plaintext was ready at once; searching only opened documents covered 1.4% in the first hour; rebuilding the index in a worker took a median 1.29 minutes (29.20 at the 95th percentile); a shared encrypted index took 0.02
 ```
 <!-- demo-output:end -->
@@ -108,10 +108,10 @@ End-to-end encryption moves work and failure modes onto devices. Recovery that n
 2. How would people recover encrypted data after losing every device? *Hint:* A backup wrapped by a passkey's PRF output lost 147 people and exposed none; a password-derived one lost 307 and exposed 3,013. *Follow-up:* What do you do for people whose authenticator has no PRF?
 3. Why is a server-held key copy not end-to-end encryption? *Hint:* The server can read everything, and one breach exposed all 10,000. *Follow-up:* When is that acceptable?
 4. What does it cost to remove someone from a large encrypted group? *Hint:* 4,999 encryptions re-encrypting to everyone, 13 with a ratchet tree. *Follow-up:* How does MLS keep that logarithmic?
-5. What is post-compromise security, and what does it cost? *Hint:* Weekly self-updates cut messages readable with stolen keys from 965 to 22, at 401,322 encryptions per group a year. *Follow-up:* How would you set the update interval?
+5. What is post-compromise security, and what does it cost? *Hint:* Weekly self-updates cut messages readable with stolen keys from 9,842 to 223, at 401,322 encryptions per group a year. *Follow-up:* How would you set the update interval?
 6. How do you keep search working with end-to-end encryption? *Hint:* Index on the device in a worker (1.29 minutes median, 29.20 at the 95th percentile) or sync an encrypted index (0.02 minutes). *Follow-up:* How would you merge two devices' index changes?
 7. Why is end-to-end encryption harder in a web app than in a native app? *Hint:* The server that holds the ciphertext also serves the code, so a compromised server can ship code that leaks keys. *Follow-up:* What do Code Verify, SRI and an installed app each add?
-8. How would you handle legal hold in an encrypted enterprise product? *Hint:* Pure end-to-end blocks it; customer-managed keys or an audited org escrow key make different trust trade-offs. *Follow-up:* What would you tell a security reviewer about each?
+8. How would you handle legal hold in an encrypted enterprise product? *Hint:* Pure end-to-end blocks a server-side hold; customer-managed keys or an audited org escrow key make different trust trade-offs. *Follow-up:* What would you tell a security reviewer about each?
 
 ## Red flags
 
@@ -138,6 +138,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 - [Chapter 23](../../part-05/23-tokens-and-storage/) (tokens and storage): what each browser storage option exposes
 - [Chapter 75](../../part-17/75-webauthn-and-passkeys/) (WebAuthn and passkeys): the credential behind PRF
-- [Chapter 99](../../part-21/99-sync-engines-and-client-databases/) (sync engines and client databases): syncing encrypted documents and indexes
-- [Chapter 121](../121-audit-logs-and-support-access/) (audit logs and support access): what support can still do when it cannot read content
+- [Chapter 99](../../part-21/99-sync-engines-and-client-databases/) (sync engines and client databases): syncing documents into a database on each device
+- [Chapter 121](../121-audit-logs-and-support-access/) (audit logs and support access): how support reaches customer data, and how the log records it
 - [Chapter 127](../127-data-residency-in-the-frontend/) (data residency in the frontend): when the requirement is where data lives, not who can read it

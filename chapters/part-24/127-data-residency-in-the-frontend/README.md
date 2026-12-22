@@ -10,7 +10,7 @@
 
 A SaaS company sells EU data residency to its European customers. The backend team moves every EU tenant's database, files and backups to Frankfurt, and the contract says personal data stays in the EU. Then a customer's security team opens the browser's network panel on a normal workday. Error reports go to a US ingestion host with users' email addresses in their messages. Session replay sends recordings of typed text to a vendor with no EU region. The sign-in page on `app.example.com` posts every email to a US lookup service. Employees working from New York get their pages decrypted and cached at a New York edge location.
 
-Residency promises are usually made by backend teams and broken by frontends, because the browser talks to more services than the backend does. The frontend's job is to know every host it sends personal data to, which region each one is in, and what crosses on the way.
+Residency promises are often made by backend teams and broken by frontends, because the browser sends data straight to third-party services without passing through the backend. The frontend's job is to know every host it sends personal data to, which region each one is in, and what crosses on the way.
 
 ## How it works
 
@@ -19,8 +19,8 @@ Residency promises are usually made by backend teams and broken by frontends, be
 **Browser telemetry.** `telemetry` follows page views from EU tenants, each sending events to six tools: product analytics, error tracking, session replay, performance monitoring, feature flags and support chat. Each event may carry personal data, such as an email in an error message, an id in a URL, typed text or a user id for flag targeting. Session replay and support chat have no EU region in this model.
 
 - **Every tool on its default US region**: 2,450.8 events with personal data leave the EU per 1,000 page views.
-- **The EU region of every tool that has one**: 850.7 per 1,000. Vendors split by region in different ways. Sentry offers US and EU storage, cannot move an existing organization, and keeps account data in the US either way. Datadog runs separate, independent sites such as EU1. Pick the region when the account is created, and read what stays global.
-- **Plus scrubbing and masking in the browser before sending**: 41.9 per 1,000. SDK hooks such as Sentry's `beforeSend` remove emails, tokens and ids, and replay tools mask inputs. Only 70.1% of error events stay debuggable, because the redacted values were what explained the bug.
+- **The EU region of every tool that has one**: 850.7 per 1,000. Vendors split by region in different ways. Sentry offers US and EU storage, cannot move an existing organization, and may keep account data in the US either way. Datadog runs separate, independent sites such as EU1. Pick the region when the account is created, and read what stays global.
+- **Plus scrubbing and masking in the browser before sending**: 41.9 per 1,000. SDK hooks such as Sentry's `beforeSend` let you remove emails, tokens and ids, and replay tools mask inputs. Only 70.1% of error events stay debuggable, because the redacted values were what explained the bug.
 - **Plus a first-party EU collector that replaces personal data with tokens**: 8.5 per 1,000, and every error stays debuggable. The browser sends everything to a collector you run in the EU, such as an OpenTelemetry Collector, which swaps personal values for stable tokens and forwards the rest. The same user produces the same token, so errors still group by user.
 
 **The edge.** `edge` follows 100,000 API requests a day from EU tenants' users, 12% of them from people working outside the EU. A CDN decrypts traffic where it terminates TLS, so caching is only half the question (chapter 81).
@@ -28,7 +28,7 @@ Residency promises are usually made by backend teams and broken by frontends, be
 - **The nearest data centre terminates TLS, caches and runs edge code**: 12,056 personal responses a day are decrypted outside the EU and 4,822 are stored there. API calls from abroad take 94 ms on average.
 - **The nearest data centre, but personal responses never cached**: nothing is stored, and all 12,056 are still decrypted outside the EU.
 - **TLS, cache and edge code only in EU data centres, for every host**: none decrypted outside. Cloudflare's Regional Services, for example, accept traffic anywhere but decrypt and process it only inside the chosen region. API calls and static assets from abroad both take 140 ms.
-- **EU-only processing for API hosts, static assets from the global edge**: the same protection, with assets still at 25 ms. Split hostnames by what they carry; the JavaScript bundle holds no personal data.
+- **EU-only processing for API hosts, static assets from the global edge**: the same protection, with assets still at 25 ms. Split hostnames by what they carry; the JavaScript bundle should hold no personal data.
 
 **Sign-in routing.** `routing` follows 10,000 sign-ins a day, 40% of which start on the generic `app.example.com` page from a shared link or the marketing site.
 
@@ -85,7 +85,7 @@ RESULT: with every browser tool on its default region, 2450.8 events per 1,000 v
 
 ## Trade-offs
 
-Regional accounts at every vendor multiply dashboards, alert routing and costs, and some vendors have no EU region, which forces a choice between dropping the tool and routing it through your own collector. Scrubbing in the browser is cheap but loses the details engineers need, and new fields slip past rules written for old ones. A first-party collector adds a service to run and secure in every region, and its token mapping is itself personal data. Regional processing at the edge costs latency for people working abroad, and DDoS protection still sees their traffic globally. Regional hostnames make links region-specific, so emails, invites and integrations must carry the right host. A tenant that changes region becomes a migration project for every URL it has ever shared.
+Regional accounts at every vendor multiply dashboards, alert routing and costs, and a vendor may have no EU region, which forces a choice between dropping the tool and routing it through your own collector. Scrubbing in the browser is cheap but loses the details engineers need, and new fields slip past rules written for old ones. A first-party collector adds a service to run and secure in every region, and its token mapping is itself personal data. Regional processing at the edge costs latency for people working abroad, and DDoS protection still sees their encrypted traffic globally. Regional hostnames make links region-specific, so emails, invites and integrations must carry the right host. A tenant that changes region becomes a migration project for every URL it has ever shared.
 
 **Model limits:** every page view sends one event to each tool; the chance of personal data per tool is fixed; scrubbing and the collector miss a fixed share; the collector's tokens keep every error debuggable; 40% of personal responses are cacheable; latency is one number for near and one for the EU; people who forget their workspace always find it by email; vendors' EU regions keep everything in the EU.
 
@@ -107,7 +107,7 @@ Regional accounts at every vendor multiply dashboards, alert routing and costs, 
 5. How does a generic sign-in page find a tenant's region? *Hint:* Regional links and a workspace prompt, with an email lookup across regions as a documented exception: 0 failures and 121 emails a day. *Follow-up:* What happens to links when a tenant changes region?
 6. Is sending EU personal data to a US vendor illegal? *Hint:* Not always: the 2023 adequacy decision covers US companies in the Data Privacy Framework, but a residency contract can promise more. *Follow-up:* Who should decide which promise the product makes?
 7. How would you test residency in CI? *Hint:* Record a browser session's requests and check each host against a policy listing its region. *Follow-up:* How would you keep the host list current?
-8. What does a vendor's EU region usually leave outside the EU? *Hint:* Sentry, for example, keeps accounts, keys, audit logs and usage data in the US. *Follow-up:* How would you explain that to a customer?
+8. What does a vendor's EU region usually leave outside the EU? *Hint:* Sentry, for example, may keep accounts, keys, audit logs and usage data in the US. *Follow-up:* How would you explain that to a customer?
 
 ## Red flags
 
@@ -136,4 +136,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 76](../../part-17/76-privacy-and-consent-architecture/) (privacy and consent architecture): consent before collection
 - [Chapter 81](../../part-18/81-cdn-and-edge-architecture/) (CDN and edge architecture): where the edge terminates and caches
 - [Chapter 97](../../part-21/97-multi-tenant-saas-frontends/) (multi-tenant SaaS frontends): tenant routing and hostnames
-- [Chapter 111](../../part-22/111-the-model-gateway/) (the model gateway): the same residency question for AI features
+- [Chapter 111](../../part-22/111-the-model-gateway/) (the model gateway): every model call goes through it, so it is where AI features answer the same residency question

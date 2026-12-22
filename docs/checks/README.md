@@ -27,4 +27,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 21: Enterprise application architecture](part-21.md) | 464 | 169 | 23 | 50 | 3 | 219 |
 | [Part 22: AI product engineering](part-22.md) | 481 | 210 | 23 | 50 | 1 | 197 |
 | [Part 23: Agents in the enterprise](part-23.md) | 336 | 154 | 11 | 41 | 3 | 127 |
-| **All parts so far** | **5651** | **2644** | **222** | **682** | **44** | **2059** |
+| [Part 24: Regulated enterprise frontends](part-24.md) | 434 | 186 | 13 | 60 | 9 | 166 |
+| **All parts so far** | **6085** | **2830** | **235** | **742** | **53** | **2225** |

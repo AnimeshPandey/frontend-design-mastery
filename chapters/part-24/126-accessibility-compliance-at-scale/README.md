@@ -10,13 +10,13 @@
 
 A SaaS company with 400 screens and 30 product teams starts selling to European retailers and US city governments. Procurement asks for an Accessibility Conformance Report, the document that states, criterion by criterion, how the product meets WCAG. The company has one, written by a consultant two years ago. A buyer's tester opens the product with a screen reader, finds that the new date picker cannot be used from the keyboard and that the report says it can, and the deal stalls. Meanwhile the accessibility backlog holds 1,000 issues, and the team that owns it fixes whichever ones are cheapest.
 
-Rules now make this a release requirement. The European Accessibility Act applies to products and services placed on the EU market after 28 June 2025, including e-commerce and banking, with an exemption for service businesses with fewer than 10 employees and under €2 million in turnover. In the US, the ADA Title II rule requires WCAG 2.1 AA from state and local governments, from April 2027 for large ones. WCAG 2.2, a W3C Recommendation since December 2024, is the current version. At this scale accessibility becomes an engineering system: checks in the pipeline, shared components, manual testing and an honest report.
+Rules now make this a release requirement. The European Accessibility Act applies to a listed set of products and services placed on the EU market after 28 June 2025, among them e-commerce and banking, with an exemption for service businesses with fewer than 10 employees and under €2 million in turnover. In the US, the ADA Title II rule requires WCAG 2.1 AA from state and local governments, from April 2027 for large ones. WCAG 2.2, a W3C Recommendation since October 2023 and updated in December 2024, is the current version. At this scale accessibility becomes an engineering system: checks in the pipeline, shared components, manual testing and an honest report.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-**Catching issues.** `detect` follows 1,000 issues introduced over a year. 57% are the kind automated rules find, matching axe-core's own figure for the average share of WCAG issues it detects. Half come from hand-built widgets, and 20% block a task entirely.
+**Catching issues.** `detect` follows 1,000 issues introduced over a year. Each has a 57% chance of being the kind automated rules find, matching axe-core's own figure for the average share of WCAG issues it detects. Half come from hand-built widgets, and 20% block a task entirely.
 
 - **An external audit once a year**: every issue reaches users and stays live for 228.2 days on average; 197 blocking issues stay live over 30 days.
 - **Plus automated rules on every pull request** (chapter 54): 388 issues reach users and the average drops to 87.4 days. The rest need a person: focus order, whether alt text means anything, what a screen reader announces.
@@ -28,7 +28,7 @@ Automated rules are cheap, fast and never tired, and they are the floor. Shared 
 **Choosing what to fix.** `triage` takes a backlog of 1,000 open issues and 120 engineer-days for the quarter. 15% block a task, and the flows they sit on see 10 to 100,000 sessions a day.
 
 - **Oldest first**: 40 issues fixed, 1,192,413 sessions a day still blocked.
-- **Level A criteria before AA**: 44 fixed, 1,237,881 still blocked. WCAG levels say how hard a criterion is to meet, not how much a failure hurts.
+- **Level A criteria before AA**: 44 fixed, 1,237,881 still blocked. WCAG sets levels by factors such as whether a workaround exists and whether every site can meet a criterion, not by how many users a failure blocks.
 - **Cheapest first, to close the most issues**: 120 fixed, 1,119,669 still blocked. The count looks good on a dashboard.
 - **Blocked tasks on the busiest flows first, per day of effort**: 58 fixed, 326,735 still blocked, and less than half of the total impact left.
 
@@ -96,7 +96,7 @@ Automated checks in CI slow pull requests slightly and produce false alarms when
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): the success criteria, conformance levels and the relative luminance definition
 - [Your Europe: accessibility requirements](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm): what the European Accessibility Act covers, from when, and the exemptions
 - [ADA Title II web rule](https://www.ada.gov/resources/2024-03-08-web-rule/) and [Section 508 applicability](https://www.section508.gov/develop/applicability-conformance/): US requirements for public bodies and federal agencies
-- [ETSI EN 301 549](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf): the European standard used in public procurement
+- [ETSI EN 301 549 V4.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf): the European standard used in public procurement, aligned with WCAG 2.2 since this 2026 version
 - [axe-core](https://github.com/dequelabs/axe-core): automated rules and what share of issues they find
 - [W3C ACT Rules](https://www.w3.org/WAI/standards-guidelines/act/rules/) and [WCAG-EM](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/): shared test rules and a method for evaluating a whole site
 - [HTML: sequential focus navigation](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation): how the Tab order is defined
@@ -108,9 +108,9 @@ Automated checks in CI slow pull requests slightly and produce false alarms when
 3. Why do shared components matter more than audits? *Hint:* One fix reaches every team, and most widget issues are never written: 388 shipped issues down to 232. *Follow-up:* How do you find teams still using hand-built widgets?
 4. How would you prioritize an accessibility backlog? *Hint:* By blocked tasks times traffic per day of effort: 326,735 sessions a day still blocked against 1,119,669 when fixing the cheapest first. *Follow-up:* Where does the traffic data come from?
 5. What is an Accessibility Conformance Report, and how do you keep it true? *Hint:* Generate it from per-criterion evidence each release: 14 days of false claims a year against 3,175. *Follow-up:* What do you do with criteria that only a person can test?
-6. What does the European Accessibility Act require of a SaaS product? *Hint:* Products and services placed on the EU market after 28 June 2025 must meet its requirements, with an exemption for very small service businesses. *Follow-up:* How does EN 301 549 relate to WCAG?
-7. How is the order of the Tab key determined? *Hint:* Positive tabindex values first in ascending order, then everything else in document order; inert and hidden content is skipped. *Follow-up:* Why are positive tabindex values a red flag?
-8. How do you check text contrast? *Hint:* The ratio of relative luminances plus 0.05; 4.5:1 for normal text and 3:1 for large text at AA. *Follow-up:* What counts as large text?
+6. What does the European Accessibility Act require of a SaaS product? *Hint:* Listed products and services, such as e-commerce and banking, placed on the EU market after 28 June 2025 must meet its requirements; very small service businesses are exempt. *Follow-up:* How does EN 301 549 relate to WCAG?
+7. How is the order of the Tab key determined? *Hint:* Positive tabindex values first in ascending order, then tabindex 0 and natively focusable elements in document order; inert and hidden content is skipped. *Follow-up:* Why are positive tabindex values a red flag?
+8. How do you check text contrast? *Hint:* The lighter relative luminance plus 0.05 over the darker plus 0.05; 4.5:1 for normal text and 3:1 for large text at AA. *Follow-up:* What counts as large text?
 
 ## Red flags
 

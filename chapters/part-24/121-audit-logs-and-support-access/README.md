@@ -18,12 +18,12 @@ Enterprise customers buy audit logs to answer who did what, when, and on whose b
 
 **Where audit events come from.** `record` follows 100,000 user actions: 70% reads, 20% writes and 10% exports, 60% of the exports built in the browser.
 
-- **The browser sends audit events**, the way it sends analytics: 758 reads and 108 exports per 10,000 actions never arrive, lost to blockers and tabs closed before the request went out, and 50 events a user edited before sending are accepted as true. Anything the browser reports can be forged.
+- **The browser sends audit events**, the way it sends analytics: 758 reads and 108 exports per 10,000 actions never arrive, lost to blockers and tabs closed before the request went out, and 44 events a user edited before sending are accepted as true. Anything the browser reports can be forged.
 - **The server logs writes**: nothing is forged, but every read and every export is missing (7009 and 996).
 - **The server logs every API call, reads included**: reads are complete, and 595 exports are still missing, all built in the browser from data that was already on screen.
 - **The same, with exports built on the server**: the browser asks the server for the file, and nothing is missing. The server can also limit rows, add a watermark and record which filters produced the file.
 
-Record the actor, the person they acted for, the action, the target, the time, and the request's origin, and leave out what OWASP's logging guidance lists as never to record directly: session ids, access tokens, passwords, keys and connection strings. For reads, record which records were returned, not their contents.
+Record the actor, the person they acted for, the action, the target, the time, and the request's origin, and leave out what OWASP's logging guidance says should usually not be recorded directly: session ids, access tokens, passwords, keys and connection strings. For reads, record which records were returned, not their contents.
 
 **How support gets in.** `support` follows 1,000 tickets that need a customer's data. Each takes 5 to 40 actions; 5% are urgent; on 3% the engineer browses records the ticket does not need.
 
@@ -64,7 +64,7 @@ MODEL: the audit log of a B2B app whose enterprise customers ask who did what, i
 [1/3] 100,000 user actions: 70% reads, 20% writes, 10% exports (60% built in the browser); 11% of browser-sent events never arrive
 where audit events come from                    reads missing, per 10,000 actions  exports missing  forged events accepted
 ----------------------------------------------  ---------------------------------  ---------------  ----------------------
-the browser sends audit events                  758                                108              50
+the browser sends audit events                  758                                108              44
 the server logs writes                          7009                               996              0
 the server logs every API call, reads included  0                                  595              0
 the same, with exports built on the server      0                                  0                0
@@ -83,7 +83,7 @@ append-only: the app's role cannot UPDATE or DELETE           488               
 plus a hash chain checked every night                         488               307       205
 plus a signed digest of the chain copied off-site every hour  488               511       1
 
-RESULT: browser-sent audit events missed 758 reads and 108 exports per 10,000 actions and accepted 50 forged ones; logging every API call on the server still missed 595 exports built in the browser, and building exports on the server missed 0
+RESULT: browser-sent audit events missed 758 reads and 108 exports per 10,000 actions and accepted 44 forged ones; logging every API call on the server still missed 595 exports built in the browser, and building exports on the server missed 0
         a shared admin login and logging in as the customer put 22763 actions per 1,000 tickets under the wrong name, and let engineers read 4530 and 1811 records outside the ticket; scoped access the customer approves fixed both but made the median ticket wait 120 minutes and 56 urgent tickets wait over 30, and break-glass brought that to 0
         with plain rows 1000 of 1,000 tampering insiders went unnoticed; append-only storage blocked 488 but left 512 database admins unseen; a hash chain caught the 307 who did not recompute it, and an hourly signed digest kept off-site left 1 undetected
 ```
@@ -91,7 +91,7 @@ RESULT: browser-sent audit events missed 758 reads and 108 exports per 10,000 ac
 
 ## Trade-offs
 
-Server-side read logging is heavy: a grid page that returns 200 rows writes 200 references, so logs are batched, compressed and kept in cheaper storage than the product's database. Building exports on the server takes a job queue and a download step that a browser CSV did not need. Approval for support access slows every ticket, and break-glass undoes the protection unless every use alerts the customer and is reviewed; keep a count of break-glass uses per engineer and treat a rising one as a finding. Impersonation is sometimes the only way to reproduce a bug; if you keep it, the session must carry both identities and block password, payment and export actions while it lasts. Hash chains and signed digests add keys to manage, and they detect tampering only when someone runs the verification; streaming events to the customer's own system as they happen is often the stronger control, since the vendor cannot edit those copies.
+Server-side read logging is heavy: a grid page that returns 200 rows writes 200 references, so logs are batched, compressed and kept in cheaper storage than the product's database. Building exports on the server takes a job queue and a download step that a browser CSV did not need. Approval for support access slows every ticket, and break-glass undoes the protection unless every use alerts the customer and is reviewed; keep a count of break-glass uses per engineer and treat a rising one as a finding. Impersonation is sometimes the only way to reproduce a bug; if you keep it, the session must carry both identities and block password, payment and export actions while it lasts. Signed digests add keys to manage, and chains and digests detect tampering only when someone runs the verification; streaming events to the customer's own system as they happen is often the stronger control, since the vendor cannot edit those copies.
 
 **Model limits:** browser losses and forgeries are independent of the action; curious engineers read everything they can reach; customer approval takes 5 to 240 minutes; insiders either recompute the whole chain or none of it; a digest catches any change made after it was taken, and its signing keys are assumed safe; detection assumes someone verifies the log; the model does not count what break-glass engineers read.
 
@@ -101,15 +101,15 @@ Server-side read logging is heavy: a grid page that returns 200 rows writes 200 
 - [Microsoft Customer Lockbox](https://learn.microsoft.com/en-us/purview/customer-lockbox-requests): customer approval before Microsoft staff reach content, with request and access time limits
 - [Google Access Approval](https://docs.cloud.google.com/assured-workloads/access-approval/docs/overview) and [Access Transparency](https://docs.cloud.google.com/assured-workloads/access-transparency/docs/overview): approving and logging access by the vendor's staff
 - [Microsoft Entra emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access): two or more break-glass accounts, passkeys, and an alert for every use
-- [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html): what to record, what never to record, and tamper detection
+- [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html): what to record, what to leave out, and tamper detection
 - [GitHub organization audit log](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization): an audit log customers search and query
 - [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693): the `act` claim for one party acting for another
 - [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162): Certificate Transparency 2.0, a public tamper-evident log
 
 ## Interview angle
 
-1. Should audit events be recorded in the browser or on the server? *Hint:* On the server: browser-sent events lost 758 reads per 10,000 actions and accepted 50 forged ones. *Follow-up:* Is there anything only the browser can see that belongs in an audit log?
-2. Why did logging every API call still miss exports? *Hint:* 595 per 10,000 exports were built in the browser from rows already loaded. *Follow-up:* How would you make exports a server action without making them slow?
+1. Should audit events be recorded in the browser or on the server? *Hint:* On the server: browser-sent events lost 758 reads per 10,000 actions and accepted 44 forged ones. *Follow-up:* Is there anything only the browser can see that belongs in an audit log?
+2. Why did logging every API call still miss exports? *Hint:* 595 exports per 10,000 actions were built in the browser from rows already loaded. *Follow-up:* How would you make exports a server action without making them slow?
 3. What goes wrong when support can "log in as" a customer? *Hint:* Every action is recorded under the customer's name: 22,763 per 1,000 tickets. *Follow-up:* If you must keep impersonation, what would you block during it?
 4. How would you design support access that the customer approves? *Hint:* A grant scoped to the ticket, time-boxed, approved by a customer admin, recorded as the engineer acting for the customer. *Follow-up:* What does the customer see while the grant is active?
 5. What happens to urgent tickets when access needs approval? *Hint:* 56 per 1,000 waited over 30 minutes; break-glass with an alert and a review brought that to 0. *Follow-up:* How do you stop break-glass from becoming the normal path?
@@ -140,8 +140,8 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- [Chapter 52](../../part-14/52-frontend-observability/) (frontend observability): telemetry the browser may send, and why audit is different
+- [Chapter 52](../../part-14/52-frontend-observability/) (frontend observability): telemetry the browser sends, and why it is lossy
 - [Chapter 96](../../part-21/96-authorization-in-the-ui/) (authorization in the UI): checks the server must repeat
 - [Chapter 109](../../part-22/109-delegated-authority-for-agents/) (delegated authority for agents): the `act` claim and approvals for agents
 - [Chapter 120](../120-sso-scim-and-deprovisioning/) (SSO, SCIM and deprovisioning): ending a person's access when they leave
-- [Chapter 122](../122-bulk-imports-and-operations/) (bulk imports and operations): auditing changes made a thousand rows at a time
+- [Chapter 122](../122-bulk-imports-and-operations/) (bulk imports and operations): logging and undoing changes made a thousand rows at a time
