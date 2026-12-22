@@ -35,15 +35,13 @@ export type OfflineSync = {
 
 export function createOfflineSync(): OfflineSync {
   const outbox: Mutation[] = [];
-  const seenKeys = new Set<string>();
   const appliedKeys = new Set<string>();
   const server = new Map<string, { version: number; value: string }>();
   const conflicts: Conflict[] = [];
 
   return {
     enqueue(m) {
-      if (seenKeys.has(m.idempotencyKey)) return;
-      seenKeys.add(m.idempotencyKey);
+      if (outbox.some((p) => p.idempotencyKey === m.idempotencyKey)) return;
       outbox.push(m);
     },
     setServer(entityId, version, value) {

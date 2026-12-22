@@ -16,7 +16,7 @@ Users edit data on trains, in lifts and on weak connections. Writes made offline
 
 ![Diagram](diagram.svg)
 
-`createOfflineSync()` keeps an outbox of `Mutation`s, each with an `idempotencyKey`, an `entityId`, the `baseVersion` the client edited and the new `value`. `setServer(entityId, version, value)` sets the server state, and `replay()` sends the outbox: a mutation whose `baseVersion` matches the server applies and bumps the version, one that does not is recorded as a `Conflict` holding both values, and a key already seen is counted in `duplicatesSkipped`. In the demo, ten offline writes replay to 9 applied and 1 conflict, a second replay applies nothing, and the outbox ends empty.
+`createOfflineSync()` keeps an outbox of `Mutation`s, each with an `idempotencyKey`, an `entityId`, the `baseVersion` the client edited and the new `value`. `setServer(entityId, version, value)` sets the server state, and `replay()` sends the outbox: a mutation whose `baseVersion` matches the server applies and bumps the version, one that does not is recorded as a `Conflict` holding both values, and one whose key the server already applied is counted in `duplicatesSkipped`; `enqueue()` drops a key already waiting in the outbox. In the demo, ten offline writes replay to 9 applied and 1 conflict, a second replay skips the retried key and applies nothing, and the outbox ends empty.
 
 The third comparison asks how long offline costs and how fine the version check should be. A user makes 30 edits on a table of 200 records with 8 fields each, while teammates make 60 edits an hour; a few records are hot, so edits cluster. Autosaving while the user typed queued 159 writes, and keeping only the latest write per field compacted them to 30. After 15 minutes offline, a version per record flagged 4 of the 30 writes as conflicts and a version per field 1. After 1 hour it was 11 against 1: ten of the record-level conflicts were teammates editing other fields of the same record, which a version per field lets through. After 8 hours, 28 against 11, and after 3 days 30 against 25, when most of the user's fields had been changed by someone else too.
 
@@ -38,7 +38,7 @@ SIMULATION: 10 offline writes — replay, conflict, idempotency
 pass    applied  conflicts  duplicatesSkipped
 ------  -------  ---------  -----------------
 first   9        1          0
-second  0        0          0
+second  0        0          1
 [2/3] Conflicts
   conflict count total: 1
   outbox remaining: 0
@@ -58,15 +58,15 @@ RESULT: applied 9; conflicts 1; dup skipped on enqueue/replay.
 
 ## Trade-offs
 
-Last-write-wins is simple and loses data silently when two people edit the same field. Version checks catch the collision but need a conflict UI or a merge rule, and field-level merges or CRDTs avoid conflicts at a much higher implementation cost. An outbox needs persistent storage, so quotas and eviction matter, and replay must keep dependencies in order so a child is never created before its parent.
+Last-write-wins is simple and loses data silently when two people edit the same field. Version checks catch the collision but need a conflict UI or a merge rule, and field-level merges or CRDTs avoid most conflicts at a much higher implementation cost. An outbox needs persistent storage, so quotas and eviction matter, and replay must keep dependencies in order so a child is never created before its parent.
 
-Version the unit people actually edit: a record version turns every concurrent edit of a busy record into a question for the user, most of them false alarms. Conflicts also grow with time offline, so long offline sessions need a review screen rather than one dialog per write.
+Version the unit people actually edit: a record version turns every concurrent edit of a busy record into a question for the user, many of them false alarms. Conflicts also grow with time offline, so long offline sessions need a review screen rather than one dialog per write.
 
 **Model limits:** an outbox replayed against one server with version checks; it omits automatic merging, several devices replaying at once and ordering problems between them. The duration comparison treats every teammate edit during the offline window as a conflict on that record or field, and ignores edits two people make to the same field with the same value.
 
 ## How it's done in production
 
-- MDN [Background Synchronization API](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API): retrying queued work when connectivity returns
+- MDN [Background Synchronization API](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API): retrying queued work when connectivity returns, in Chromium-based browsers only
 - MDN [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API): where a persistent outbox actually lives
 - MDN [Storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria): why an outbox can disappear
 - web.dev [The Offline Cookbook](https://web.dev/articles/offline-cookbook): background sync and outbox patterns
@@ -86,7 +86,7 @@ Version the unit people actually edit: a record version turns every concurrent e
 
 ## Red flags
 
-- Retrying a write without an idempotency key, which double-applies on a flaky link
+- Retrying a write without an idempotency key, which can double-apply on a flaky link
 - Overwriting server state with last-write-wins on data users care about
 - Keeping the outbox only in memory, so a reload loses queued work
 - Replaying mutations out of dependency order

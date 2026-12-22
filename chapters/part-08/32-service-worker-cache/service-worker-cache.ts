@@ -54,7 +54,7 @@ export function createServiceWorkerModel(opts?: {
     activate(optsAct = {}) {
       if (!waitingVersion) return;
       if (optsAct.skipWaiting) {
-        // Old clients become uncontrolled until claim.
+        // Pages the old worker controlled move to the new one; no claim() needed.
         uncontrolled = clients;
         clients = 0;
       }
@@ -68,8 +68,7 @@ export function createServiceWorkerModel(opts?: {
         clients = uncontrolled;
         uncontrolled = 0;
       } else {
-        // Without skipWaiting, wait for reload — model: still controlled by old until claim.
-        // For simplicity after activate without skipWaiting we still switch cache but mark waiting cleared.
+        // Stands for every old page closing; a reload alone is not enough.
       }
     },
     navigate(url, strategy = "cache-first") {
@@ -112,7 +111,7 @@ export function createServiceWorkerModel(opts?: {
   };
 }
 
-/** Clients still on old SW after skipWaiting before claim — exposed for demos. */
+/** Pages that loaded uncontrolled stay so until clients.claim(), even after skipWaiting. */
 export function skipWaitingUncontrolledCount(
   clientsBefore: number,
   claimed: boolean,
