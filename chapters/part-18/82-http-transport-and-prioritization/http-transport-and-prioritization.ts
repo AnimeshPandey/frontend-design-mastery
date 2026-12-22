@@ -20,8 +20,8 @@ export type Network = { kbPerMs: number; rttMs: number; loss: number };
 
 type Stream = Resource & { remaining: number; discovered: number; firstByte: number; done: number; conn: number; stalledUntil: number };
 
-export function share(active: Stream[], budget: number, prioritize: boolean): Map<Stream, number> {
-  const out = new Map<Stream, number>();
+export function share<S extends Pick<Resource, "urgency" | "incremental">>(active: S[], budget: number, prioritize: boolean): Map<S, number> {
+  const out = new Map<S, number>();
   if (!active.length) return out;
   let group = active;
   if (prioritize) {
@@ -85,4 +85,42 @@ export function load(rng: Rng, resources: Resource[], t: Transport, net: Network
   }
   const at = (name: string) => streams.find((s) => s.name === name)!.done;
   return { firstRender: Math.max(at("css"), at("font regular"), at("font bold")), lcp: Math.max(at("css"), at("hero image")), complete: Math.max(...streams.map((s) => s.done)), heldBack };
+}
+
+export const SETUP_ROUND_TRIPS = 2;
+
+export const ORIGINS = [
+  { how: "everything on one origin", moved: [], preconnect: false },
+  { how: "images on a second origin", moved: ["image"], preconnect: false },
+  { how: "fonts on a font host", moved: ["font"], preconnect: false },
+  { how: "fonts on a font host, preconnect in the HTML", moved: ["font"], preconnect: true },
+  { how: "images and fonts on two other origins", moved: ["image", "font"], preconnect: false },
+] as const;
+export type Origins = (typeof ORIGINS)[number];
+
+// Each origin is its own connection; busy connections split the link equally.
+export function loadOrigins(resources: Resource[], o: Origins, net: Network) {
+  const moved: readonly string[] = o.moved;
+  const origin = (r: Resource) => 1 + moved.findIndex((m) => r.name.includes(m));
+  const streams = resources.map((r) => ({ ...r, origin: origin(r), remaining: r.kb, discovered: r.after ? Infinity : 0, firstByte: Infinity, done: Infinity }));
+  const setup = SETUP_ROUND_TRIPS * net.rttMs;
+  const ready = [setup, ...moved.map(() => Infinity)];
+  const html = streams.find((s) => !s.after)!;
+  for (let now = 0; now < 60_000 && streams.some((s) => s.done > now); now++) {
+    for (const s of streams) if (s.discovered === Infinity && streams.find((p) => p.name === s.after)!.done <= now) s.discovered = now;
+    for (let c = 1; c < ready.length; c++)
+      if (ready[c] === Infinity && (o.preconnect ? html.done <= now : streams.some((s) => s.origin === c && s.discovered <= now))) ready[c] = now + setup;
+    for (const s of streams) if (s.firstByte === Infinity && s.discovered <= now && ready[s.origin]! <= now) s.firstByte = now + net.rttMs;
+    const busy = ready.map((_, c) => streams.filter((s) => s.origin === c && s.firstByte <= now && s.remaining > 0)).filter((g) => g.length);
+    for (const group of busy)
+      for (const [s, kb] of share(group, net.kbPerMs / busy.length, true)) {
+        s.remaining -= kb;
+        if (s.remaining <= 1e-9) {
+          s.remaining = 0;
+          s.done = now + 1;
+        }
+      }
+  }
+  const at = (name: string) => streams.find((s) => s.name === name)!.done;
+  return { connections: ready.length, firstRender: Math.max(at("css"), at("font regular"), at("font bold")), lcp: Math.max(at("css"), at("hero image")), complete: Math.max(...streams.map((s) => s.done)) };
 }

@@ -42,3 +42,66 @@ export function simulate(routes: Route[], perSprint: number, s: Strategy, sprint
     rollbackRoutes: s.bigBang ? routes.length : 1,
   };
 }
+
+export const STAY = 0.8;
+export const PAGE_LOAD_MS = 600;
+
+export function sections(rng: Rng, n: number, count: number): number[] {
+  return Array.from({ length: n }, () => rng.int(0, count - 1));
+}
+
+export const SLICES = [
+  { how: "big bang, everything in the last sprint", kind: "bigBang" },
+  { how: "strangler, routes in listed order", kind: "listed" },
+  { how: "strangler, busiest routes first", kind: "busiest" },
+  { how: "strangler, by section, busiest section first", kind: "busiestSection" },
+  { how: "strangler, by section, quietest section first", kind: "quietestSection" },
+] as const;
+export type Slice = (typeof SLICES)[number];
+
+export function sliceSprints(routes: Route[], area: number[], perSprint: number, s: Slice, sprints: number): number[] {
+  if (s.kind === "bigBang" || s.kind === "listed" || s.kind === "busiest") {
+    return sprintOf(routes, perSprint, { order: s.kind === "busiest" ? "busiest" : "listed", bigBang: s.kind === "bigBang", canary: 1 }, sprints);
+  }
+  const load: number[] = [];
+  for (const r of routes) load[area[r.id]!] = (load[area[r.id]!] ?? 0) + r.traffic;
+  const sign = s.kind === "busiestSection" ? 1 : -1;
+  const ids = routes.map((r) => r.id).sort((a, b) => sign * (load[area[b]!]! - load[area[a]!]!) || area[a]! - area[b]! || routes[b]!.traffic - routes[a]!.traffic);
+  const out: number[] = [];
+  ids.forEach((id, i) => (out[id] = Math.floor(i / perSprint) + 1));
+  return out;
+}
+
+// Next page: same section with chance STAY, else anywhere, by traffic.
+export function pageLoadShare(routes: Route[], area: number[], live: number[], sprint: number): number {
+  const split = new Map<number, { now: number; old: number }>();
+  let now = 0;
+  let old = 0;
+  for (const r of routes) {
+    const s = split.get(area[r.id]!) ?? { now: 0, old: 0 };
+    if (live[r.id]! <= sprint) {
+      s.now += r.traffic;
+      now += r.traffic;
+    } else {
+      s.old += r.traffic;
+      old += r.traffic;
+    }
+    split.set(area[r.id]!, s);
+  }
+  let share = (1 - STAY) * 2 * now * old;
+  for (const s of split.values()) share += (STAY * 2 * s.now * s.old) / (s.now + s.old);
+  return share;
+}
+
+export function seams(routes: Route[], area: number[], perSprint: number, s: Slice, sprints: number) {
+  const live = sliceSprints(routes, area, perSprint, s, sprints);
+  const loads: number[] = [];
+  let moved = 0;
+  for (let k = 1; k <= sprints; k++) {
+    loads.push(pageLoadShare(routes, area, live, k));
+    moved += routes.reduce((sum, r) => sum + (live[r.id]! <= k ? r.traffic : 0), 0);
+  }
+  const mean = loads.reduce((a, b) => a + b, 0) / sprints;
+  const round = (x: number) => Math.round(x * 1000) / 1000;
+  return { meanMoved: round(moved / sprints), meanPageLoads: round(mean), worstPageLoads: round(Math.max(...loads)), waitPer1000: Math.round(mean * PAGE_LOAD_MS) };
+}

@@ -23,9 +23,9 @@ describe("rendering strategies", () => {
 describe("boundary props", () => {
   it("flags functions, symbols and class instances anywhere in the props", () => {
     expect(findUnserializable({ a: [1, { b: () => 1 }], c: Symbol("x") })).toEqual(["props.a[1].b: function", "props.c: symbol"]);
-    expect(findUnserializable({ d: new Date(0), m: new Map([["k", 1]]), s: new Set([1]), n: null, u: undefined })).toEqual([]);
+    expect(findUnserializable({ d: new Date(0), m: new Map([["k", 1]]), s: new Set([1]), n: null, u: undefined, g: Symbol.for("x") })).toEqual([]);
     expect(findUnserializable({ e: new Error("x") })).toEqual(["props.e: Error instance"]);
-    expect(findUnserializable(Object.create(null))).toEqual([]);
+    expect(findUnserializable(Object.create(null))).toEqual(["props: null-prototype object"]);
   });
 });
 

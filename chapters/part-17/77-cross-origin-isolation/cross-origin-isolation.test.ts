@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIXES, FLOWS, PAGE, brokenFlows, fixed, isolated, load, type Coep, type Coop, type Resource } from "./cross-origin-isolation.js";
+import { ENGINE_PLANS, FIXES, FLOWS, PAGE, acrossEngines, brokenFlows, fixed, isolated, load, type Coep, type Coop, type Resource } from "./cross-origin-isolation.js";
 
 describe("isolation", () => {
   it("needs COOP same-origin and a COEP that is not unsafe-none", () => {
@@ -32,5 +32,27 @@ describe("subresources", () => {
       expect(fixed(PAGE).filter((r) => load(r, coep) !== "ok")).toEqual([]);
       for (const r of PAGE) expect(load(r, "unsafe-none")).toBe("ok");
     }
+  });
+});
+
+describe("acrossEngines", () => {
+  it("falls back to unsafe-none and ignores the iframe attribute where credentialless is missing", () => {
+    const page: Resource[] = [
+      { name: "analytics script", kind: "script", site: "cross-site", mode: "no-cors", cors: false },
+      { name: "user avatars (uploads CDN)", kind: "img", site: "cross-site", mode: "no-cors", cors: false },
+      { name: "video player iframe", kind: "iframe", site: "cross-site", mode: "no-cors", cors: false },
+    ];
+    const at = (isolated: boolean, blocked: number, ms: number) => ({ isolated, blocked, ms });
+    const row = (chromium: ReturnType<typeof at>, firefox: ReturnType<typeof at>, safari: ReturnType<typeof at>, ready: number) => ({
+      engines: [{ engine: "Chromium", ...chromium }, { engine: "Firefox", ...firefox }, { engine: "Safari", ...safari }],
+      ready,
+    });
+    expect(ENGINE_PLANS.map((p) => acrossEngines(page, p))).toEqual([
+      row(at(true, 3, 115), at(true, 3, 115), at(true, 3, 115), 0),
+      row(at(true, 1, 115), at(true, 1, 115), at(false, 0, 800), 0),
+      row(at(true, 0, 115), at(true, 1, 115), at(true, 1, 115), 1),
+      row(at(true, 0, 115), at(true, 1, 115), at(false, 0, 800), 1),
+      row(at(true, 0, 115), at(true, 0, 115), at(true, 0, 115), 3),
+    ]);
   });
 });

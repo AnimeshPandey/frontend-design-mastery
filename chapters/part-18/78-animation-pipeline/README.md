@@ -8,7 +8,7 @@
 
 ## The problem
 
-A board view slides 500 cards into place when the user changes the grouping. The first version moves each card by setting `left` and `top` from `requestAnimationFrame`. Every frame then recalculates styles, lays out all 500 cards, repaints them and composites: about 17 ms of main-thread work against a 16.7 ms budget at 60 Hz, so 50 of 120 frames are dropped and the animation stutters at roughly 30 frames a second. Moving to `transform` from the same loop helps until something else blocks the main thread: two 80 ms long tasks still cost 10 frames. And the springy easing someone added explodes when the tab is throttled and frames arrive 250 ms apart.
+A board view slides 500 cards into place when the user changes the grouping. The first version moves each card by setting `left` and `top` from `requestAnimationFrame`. Every frame then recalculates styles, lays out all 500 cards, repaints them and composites: about 17 ms of main-thread work against a 16.7 ms budget at 60 Hz, so 50 of 120 frames are dropped and the animation stutters at about 35 frames a second. Moving to `transform` from the same loop helps until something else blocks the main thread: two 80 ms long tasks still cost 10 frames. And the springy easing someone added explodes when the tab is throttled and frames arrive 250 ms apart.
 
 ## How it works
 
@@ -59,15 +59,15 @@ RESULT: dropped frames: 50 of 120 animating left/top, 10 animating transform fro
 
 ## Trade-offs
 
-Compositor animations are limited to `transform`, `opacity` and a few filters, and each animated element becomes its own layer, which costs GPU memory: promoting thousands of elements with `will-change` can be slower than not animating them at all. FLIP needs one synchronous layout read, so it must read every element first and write afterwards (chapter 04), and scaling an element distorts its content unless children are counter-scaled. Script-driven animation is still needed for physics, gestures and anything that responds to input every frame; it should read the frame timestamp, use a stable integrator and stay cheap per frame. The View Transitions API does FLIP for whole page states, with less control over individual elements.
+Compositor animations are limited to a few properties (`transform`, `opacity`, filters and, in Chromium, `background-color` and `clip-path`), and each animated element becomes its own layer, which costs GPU memory: promoting thousands of elements with `will-change` can be slower than not promoting them at all. FLIP needs one synchronous layout read, so it must read every element first and write afterwards (chapter 04), and scaling an element distorts its content unless children are counter-scaled. Script-driven animation is still needed for physics, gestures and anything that responds to input every frame; it should read the frame timestamp, use a stable integrator and stay cheap per frame. The View Transitions API does FLIP for whole page states, with less control over individual elements.
 
-**Model limits:** costs are linear in element count with ±20% jitter per frame, the compositor never stalls, layers cost nothing to create, long tasks are fixed intervals, and the spring has unit mass. Real browsers also throttle `requestAnimationFrame` in background tabs and can run some animations on the compositor even when they start from script.
+**Model limits:** costs are linear in element count with ±20% jitter per frame, the compositor never stalls, layers cost nothing to create, long tasks are fixed intervals, and the spring has unit mass. Real browsers also throttle or pause `requestAnimationFrame` in background tabs and can run some animations on the compositor even when they start from script.
 
 ## How it's done in production
 
 - [web.dev: rendering performance](https://web.dev/articles/rendering-performance) and [compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count): the pixel pipeline and which properties skip layout and paint
 - [web.dev: high-performance CSS animations](https://web.dev/articles/animations-guide): `transform` and `opacity`, and how to check in DevTools
-- [MDN: Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) and [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change): compositor animations from script and layer hints
+- [MDN: Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) and [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change): animations from script and layer hints
 - [Paul Lewis: FLIP your animations](https://aerotwist.com/blog/flip-your-animations/): the original write-up of the technique
 - [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API): FLIP for whole page states, built into the browser
 - [Glenn Fiedler: fix your timestep](https://gafferongames.com/post/fix_your_timestep/) and [Ryan Juckett: damped springs](https://www.ryanjuckett.com/damped-springs/): stable physics with variable frame times
@@ -76,7 +76,7 @@ Compositor animations are limited to `transform`, `opacity` and a few filters, a
 
 1. Why does animating `left` drop frames when animating `transform` does not? *Hint:* `left` forces style, layout and paint for every element on every frame, about 17 ms for 500 cards; a compositor `transform` animation skips the main thread: 50 against 0 dropped frames. *Follow-up:* Which other properties are compositor-only?
 2. Why can a `transform` animation driven from requestAnimationFrame still stutter? *Hint:* The script still runs on the main thread, so long tasks block it: 10 frames dropped to two 80 ms tasks. *Follow-up:* How would you keep it smooth while the page is busy?
-3. How does FLIP work, and why is it fast? *Hint:* Measure first and last boxes, apply the inverse transform, then animate the transform to zero; only one layout read, then compositor work: error 0.000000 px. *Follow-up:* What goes wrong when you read and write layout in a loop?
+3. How does FLIP work, and why is it fast? *Hint:* Measure first and last boxes, apply the inverse transform, then animate the transform back to none; only one forced layout, then compositor work: error 0.000000 px. *Follow-up:* What goes wrong when you read and write layout in a loop?
 4. When does adding `will-change` make an animation slower? *Hint:* It promotes the element to its own layer, which uses GPU memory and compositing time; applied to many elements it slows the page. *Follow-up:* When would you add and remove it?
 5. Why did the spring explode in a throttled tab? *Hint:* Explicit Euler with a 250 ms step is unstable for a stiff spring and reached 6.51e+3; fixed substeps or an exact solution stay at 1.000. *Follow-up:* Why not just clamp the frame time?
 6. How do you check whether an animation runs on the compositor? *Hint:* Use the browser's performance panel and layer tools to see whether frames include layout and paint, and test with an artificial long task. *Follow-up:* How would you guard this in CI?

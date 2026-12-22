@@ -59,8 +59,11 @@ export function signIns(rng: Rng, client: Client, flows: number, pIntercept: num
 
 export type Storage = "localStorage, refresh token lasts 30 days" | "memory, rotating refresh token, 24 h limit" | "backend-for-frontend, HttpOnly session cookie";
 
+export const ACCESS_MIN = 15;
+export const LOCAL_REFRESH_MIN = 30 * 24 * 60;
+export const FAMILY_LIMIT_MIN = 24 * 60;
+
 export function xssAftermath(rng: Rng, storage: Storage, incidents: number) {
-  const ACCESS_MIN = 15;
   let exfiltrated = 0;
   let attackerMinutes = 0;
   for (let i = 0; i < incidents; i++) {
@@ -68,12 +71,43 @@ export function xssAftermath(rng: Rng, storage: Storage, incidents: number) {
     if (storage === "backend-for-frontend, HttpOnly session cookie") continue;
     exfiltrated++;
     if (storage === "localStorage, refresh token lasts 30 days") {
-      attackerMinutes += 30 * 24 * 60;
+      attackerMinutes += LOCAL_REFRESH_MIN;
       continue;
     }
-    const sessionLeft = rng.int(60, 24 * 60);
+    const sessionLeft = rng.int(60, FAMILY_LIMIT_MIN);
     const nextLegitRefresh = rng.int(1, ACCESS_MIN);
     attackerMinutes += tabOpenAfter >= nextLegitRefresh ? nextLegitRefresh + ACCESS_MIN : sessionLeft;
   }
   return { exfiltrated, meanHours: attackerMinutes / incidents / 60 };
+}
+
+export const SILENT_SIGN_IN = [
+  { how: "localStorage, refresh token lasts 30 days", kind: "localStorage" },
+  { how: "memory, rotating refresh token, 24 h limit", kind: "rotating" },
+  { how: "memory, rotating, DPoP key the script cannot export", kind: "dpop" },
+  { how: "token-mediating backend, access token in the page", kind: "mediating" },
+  { how: "backend-for-frontend, HttpOnly session cookie", kind: "bff" },
+] as const;
+export type SilentSignIn = (typeof SILENT_SIGN_IN)[number];
+
+// The script's own flow starts a new token family, so rotation never sees a reuse.
+export function silentSignIn(rng: Rng, client: SilentSignIn, incidents: number) {
+  const confidential = client.kind === "mediating" || client.kind === "bff";
+  const own = confidential ? 0 : client.kind === "localStorage" ? LOCAL_REFRESH_MIN : FAMILY_LIMIT_MIN;
+  let copiedMinutes = 0;
+  let bestMinutes = 0;
+  for (let i = 0; i < incidents; i++) {
+    const tabOpenAfter = rng.int(0, 240);
+    let copied = 0;
+    if (client.kind === "localStorage") copied = LOCAL_REFRESH_MIN;
+    if (client.kind === "rotating") {
+      const sessionLeft = rng.int(60, FAMILY_LIMIT_MIN);
+      const nextLegitRefresh = rng.int(1, ACCESS_MIN);
+      copied = tabOpenAfter >= nextLegitRefresh ? nextLegitRefresh + ACCESS_MIN : sessionLeft;
+    }
+    if (client.kind === "mediating") copied = rng.int(1, ACCESS_MIN);
+    copiedMinutes += copied;
+    bestMinutes += Math.max(copied, own);
+  }
+  return { ownTokens: confidential ? 0 : incidents, copiedHours: copiedMinutes / incidents / 60, signInHours: bestMinutes / incidents / 60 };
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { load, page, type Network } from "./http-transport-and-prioritization.js";
+import { ORIGINS, load, loadOrigins, page, type Network, type Resource } from "./http-transport-and-prioritization.js";
 
 describe("page", () => {
   it("has 31 resources and discovers fonts only after the CSS", () => {
@@ -34,5 +34,26 @@ describe("transport", () => {
       expect(load(mulberry32(seed), page(true), { protocol: "HTTP/3", prioritize: true }, lossy).heldBack).toBe(0);
       expect(load(mulberry32(seed), page(false), { protocol: "HTTP/2", prioritize: false }, lossy).heldBack).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("loadOrigins", () => {
+  it("pays a setup per extra origin and splits the link between busy connections", () => {
+    const r = (name: string, kb: number, urgency: number, incremental: boolean, after: string | null): Resource => ({ name, kb, urgency, incremental, after });
+    const tiny = [r("html", 10, 0, false, null), r("css", 10, 0, false, "html"), r("hero image", 20, 1, true, "html"), r("font regular", 10, 1, false, "css"), r("font bold", 10, 1, false, "css")];
+    expect(ORIGINS.map((o) => loadOrigins(tiny, o, { kbPerMs: 1, rttMs: 10, loss: 0 }))).toEqual([
+      { connections: 1, firstRender: 90, lcp: 100, complete: 100 },
+      { connections: 2, firstRender: 110, lcp: 110, complete: 110 },
+      { connections: 2, firstRender: 110, lcp: 80, complete: 110 },
+      { connections: 2, firstRender: 100, lcp: 90, complete: 100 },
+      { connections: 3, firstRender: 110, lcp: 90, complete: 110 },
+    ]);
+  });
+
+  it("matches load on one origin", () => {
+    const net: Network = { kbPerMs: 0.625, rttMs: 80, loss: 0 };
+    const { heldBack, ...one } = load(mulberry32(1), page(true), { protocol: "HTTP/2", prioritize: true }, net);
+    expect(heldBack).toBe(0);
+    expect(loadOrigins(page(true), ORIGINS[0], net)).toEqual({ connections: 1, ...one });
   });
 });

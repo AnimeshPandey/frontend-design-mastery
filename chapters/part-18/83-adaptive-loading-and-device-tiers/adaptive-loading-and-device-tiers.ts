@@ -39,6 +39,9 @@ export const loadMs = (v: Visitor, variant: keyof typeof VARIANTS) =>
 
 export const killed = (v: Visitor, variant: keyof typeof VARIANTS) => VARIANTS[variant].memoryMB > v.tier.memoryGB * 512;
 
+export const deviceCanUpgrade = (v: Visitor) => !v.saveData && (VARIANTS.lite.jsKB * JS_MS_PER_KB) / v.tier.speed < 150;
+export const netCanUpgrade = (net: Visitor["net"]) => net.kbPerMs >= 0.5;
+
 export type Strategy =
   | "full page for everyone"
   | "lite page for everyone"
@@ -57,16 +60,15 @@ export function decide(v: Visitor, s: Strategy): { first: "full" | "lite"; upgra
       return { first: v.hints && liteByHints ? "lite" : "full", upgrade: false };
     case "client hints; no hints means lite":
       return { first: v.hints && !liteByHints ? "full" : "lite", upgrade: false };
-    case "lite first, upgrade after measuring": {
-      const coreMs = (VARIANTS.lite.jsKB * JS_MS_PER_KB) / v.tier.speed;
-      const measuredKbPerMs = v.net.kbPerMs;
-      return { first: "lite", upgrade: !v.saveData && coreMs < 150 && measuredKbPerMs >= 0.5 };
-    }
+    case "lite first, upgrade after measuring":
+      return { first: "lite", upgrade: deviceCanUpgrade(v) && netCanUpgrade(v.net) };
   }
 }
 
+const p75 = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length * 0.75)] ?? 0;
+const transferKB = (d: ReturnType<typeof decide>) => (d.upgrade ? VARIANTS.lite.kb + VARIANTS.full.kb - 120 : VARIANTS[d.first].kb);
+
 export function evaluate(vs: Visitor[], s: Strategy) {
-  const p75 = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length * 0.75)] ?? 0;
   const loads: number[] = [];
   const lowLoads: number[] = [];
   let kills = 0;
@@ -80,7 +82,51 @@ export function evaluate(vs: Visitor[], s: Strategy) {
     const final = d.upgrade ? "full" : d.first;
     if (killed(v, final)) kills++;
     if (final === "full") rich++;
-    kb += d.upgrade ? VARIANTS.lite.kb + VARIANTS.full.kb - 120 : VARIANTS[d.first].kb;
+    kb += transferKB(d);
   }
   return { p75Ms: p75(loads), p75LowMs: p75(lowLoads), kills, richShare: rich / vs.length, meanKB: kb / vs.length };
+}
+
+export const VISITS = 5;
+
+export const REVISITS = [
+  { how: "measure on every visit", keep: "nothing" },
+  { how: "keep the first visit's verdict in a cookie", keep: "verdict" },
+  { how: "keep the device verdict, read the network from ECT", keep: "device" },
+] as const;
+export type Revisit = (typeof REVISITS)[number];
+
+export const laterNets = (rng: Rng, vs: Visitor[], visits = VISITS) =>
+  vs.map((v) => [v.net, ...Array.from({ length: visits - 1 }, () => weighted(rng, NETS))]);
+
+function revisit(v: Visitor, nets: Visitor["net"][], i: number, r: Revisit): ReturnType<typeof decide> {
+  const net = nets[i]!;
+  const measure = i === 0 || r.keep === "nothing" || (r.keep === "device" && !v.hints && deviceCanUpgrade(v));
+  if (measure) return { first: "lite", upgrade: deviceCanUpgrade(v) && netCanUpgrade(net) };
+  const fast = netCanUpgrade(r.keep === "verdict" ? nets[0]! : net);
+  return { first: deviceCanUpgrade(v) && fast ? "full" : "lite", upgrade: false };
+}
+
+export function revisitRun(vs: Visitor[], nets: Visitor["net"][][], r: Revisit) {
+  const loads = { fast: [] as number[], slow: [] as number[] };
+  let visits = 0;
+  let rich = 0;
+  let fullOnSlow = 0;
+  let missed = 0;
+  let kb = 0;
+  vs.forEach((v, n) =>
+    nets[n]!.forEach((net, i) => {
+      const d = revisit(v, nets[n]!, i, r);
+      const final = d.upgrade ? "full" : d.first;
+      const fast = netCanUpgrade(net);
+      visits++;
+      if (final === "full") rich++;
+      if (d.first === "full" && !fast) fullOnSlow++;
+      if (final === "lite" && fast && deviceCanUpgrade(v)) missed++;
+      loads[fast ? "fast" : "slow"].push(loadMs({ ...v, net }, d.first));
+      kb += transferKB(d);
+    }),
+  );
+  const ms = (xs: number[]) => Math.round(p75(xs));
+  return { richShare: rich / visits, fullOnSlow, missed, p75FastMs: ms(loads.fast), p75SlowMs: ms(loads.slow), meanKB: kb / visits };
 }

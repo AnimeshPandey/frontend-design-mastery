@@ -21,4 +21,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 15: Collaboration, editors and media](part-15.md) | 325 | 163 | 14 | 31 | 1 | 116 |
 | [Part 16: Platform architecture](part-16.md) | 359 | 178 | 10 | 47 | 4 | 120 |
 | [Part 17: Security, identity and privacy](part-17.md) | 301 | 164 | 10 | 49 | 4 | 74 |
-| **All parts so far** | **3497** | **1709** | **138** | **449** | **31** | **1170** |
+| [Part 18: Advanced rendering and delivery](part-18.md) | 309 | 172 | 10 | 30 | 0 | 97 |
+| **All parts so far** | **3806** | **1881** | **148** | **479** | **31** | **1267** |

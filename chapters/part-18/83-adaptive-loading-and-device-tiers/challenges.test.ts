@@ -4,7 +4,7 @@ describe("Challenge 1 — choosing a variant from client hints", () => {
   it("reads Save-Data, device memory and effective connection type, case-insensitively, in that order", async () => {
     // @ts-expect-error challenge
     const { chooseVariant } = await import("./adaptive-loading-and-device-tiers.js");
-    const vary = "Save-Data, Device-Memory, ECT";
+    const vary = "Save-Data, Device-Memory, Sec-CH-Device-Memory, ECT";
     expect(chooseVariant({})).toEqual({ variant: "full", reason: "default", vary });
     expect(chooseVariant({ "save-data": "on" })).toEqual({ variant: "lite", reason: "save-data", vary });
     expect(chooseVariant({ "Save-Data": "off" })).toEqual({ variant: "full", reason: "default", vary });
