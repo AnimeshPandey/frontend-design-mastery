@@ -218,7 +218,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 
 ## W
 
-- **Web Bot Auth**: An IETF draft for agents and crawlers to sign their HTTP requests with HTTP Message Signatures, naming their operator in a `Signature-Agent` header and publishing keys in a well-known directory. A valid signature proves which operator sent a request, not whether it should be allowed. ([115](../chapters/part-23/115-recognizing-agent-traffic/))
+- **Web Bot Auth**: An IETF draft for agents and crawlers to sign their HTTP requests with HTTP Message Signatures, pointing a `Signature-Agent` header at the URL where they publish their keys. A valid signature proves the request was signed with a key that URL publishes, not who operates the agent or whether it should be allowed. ([115](../chapters/part-23/115-recognizing-agent-traffic/))
 - **Web Locks**: A browser API that grants a named lock to one context at a time across an origin's tabs and workers, queueing other requests. The tab holding it can act as the leader for the others, and `steal` takes it from a frozen holder. ([100](../chapters/part-21/100-cross-tab-coordination/))
 - **Web Worker**: A background thread for JavaScript with no DOM access. Heavy computation moves off the main thread, at the cost of copying or transferring data through messages. ([27](../chapters/part-06/27-web-workers/), [05](../chapters/part-01/05-long-tasks-and-yield/))
 - **WebSocket**: A bidirectional, long-lived connection between browser and server. It needs its own reconnect, backoff and replay logic, which SSE provides built in for one-way streams. ([28](../chapters/part-06/28-realtime-transport/))

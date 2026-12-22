@@ -18,7 +18,7 @@ Memory is data the model writes about people, kept without an end date and read 
 
 ![Diagram](diagram.svg)
 
-The products that ship memory make the same choices this chapter models. Claude keeps a separate memory for each project, lets people view and edit it, has an incognito mode that saves nothing, and lets enterprise admins turn memory off. ChatGPT separates saved memories from references to chat history, and its help page notes that deleting a chat does not necessarily delete a memory saved from it. Microsoft 365 Copilot stores memories in the user's mailbox, lets people delete them, and lets admins turn the feature off.
+The products that ship memory make the same choices this chapter models. Claude keeps a separate memory for each project, lets people view and edit it, has incognito chats that are not saved to memory or chat history, and lets enterprise admins turn memory off. ChatGPT separates saved memories from references to chat history, and its help page notes that deleting a chat does not necessarily delete a memory saved from it. Microsoft Copilot stores memories in the user's Exchange mailbox, lets people delete them, and lets admins turn the feature off.
 
 **Scope.** `scope` gives 2,000 people 3 to 6 projects each and 40 memories a quarter, and a quarter of them work for two rival clients. A memory from another project surfaces when its wording matches the question, 1% of the time per memory per conversation.
 
@@ -28,7 +28,7 @@ The products that ship memory make the same choices this chapter models. Claude 
 
 The split needs a classifier at write time (is this about the person or about the work?), and its errors are the remaining leaks. Show the person which kind a memory was filed under so they can move it.
 
-**Freshness.** `fresh` recalls 10,000 facts up to 180 days old; 30% changed after they were remembered, and 70% came from a system of record such as the CRM.
+**Freshness.** `fresh` recalls 10,000 facts up to 180 days old; 30% change within 120 days of being remembered, and 70% came from a system of record such as the CRM.
 
 - **Keep every memory until someone edits it**: 206 stale facts per 1,000 recalls.
 - **Expire memories after 30 days**: 7 stale, but 839 facts forgotten while still needed.
@@ -40,7 +40,7 @@ A memory of a fact that lives in another system is a cache of that system (chapt
 **Who may write.** `write` runs 10,000 conversations that read 3 documents each. 1% of documents carry an instruction to remember something, the model follows it 70% of the time, and a stored memory is recalled in 12 later conversations.
 
 - **The model saves whatever it decides is worth keeping**: 221 planted memories, steering 2,652 later conversations.
-- **The same, with a "memory updated" notice the person can undo**: 149 planted memories; most people do not read the notice.
+- **The same, with a "memory updated" notice the person can undo**: 149 planted memories, because the model assumes 70% of people ignore the notice.
 - **Save only what the person said, and cite documents instead of remembering them**: none planted, but 200 useful memories per 1,000 conversations are lost.
 - **Save from documents only after the person confirms**: 17 planted and 37 lost, at 0.222 prompts per conversation.
 
@@ -68,7 +68,7 @@ where a memory is visible                              facts from another projec
 one memory per user, recalled in every project         211.3                                                    8.2                          0.0
 a separate memory per project                          0.0                                                      0.0                          381.9
 per project, plus a user profile for preferences only  10.9                                                     0.4                          18.1
-[2/3] 10,000 recalls of facts up to 180 days old; 30% changed after they were remembered; 70% came from a system of record
+[2/3] 10,000 recalls of facts up to 180 days old; 30% change within 120 days of being remembered; 70% came from a system of record
 how memories stay true                                         stale facts used, per 1,000 recalls  facts forgotten that were still needed  source lookups per recall
 -------------------------------------------------------------  -----------------------------------  --------------------------------------  -------------------------
 keep every memory until someone edits it                       206                                  0                                       0.00
@@ -91,15 +91,15 @@ RESULT: one memory per user recalled 211.3 facts from another project per 1,000 
 
 ## Trade-offs
 
-Every scope boundary costs some recall: a project memory is safer and forgets more, and the user profile that fixes that depends on a classifier that will sometimes be wrong. Re-reading a source keeps facts true at the cost of a lookup per recall and of permission checks on that lookup (chapter 106: the person may have lost access since). Expiry is simple and forgets things people expected kept. Confirmation prompts stop most planted memories, and people who confirm without reading let some through. Recording a source for every memory adds storage and a join, and it is what makes deletion honest: a person who deletes a conversation expects what was learned from it to go too, and a right-to-erasure request (GDPR Article 17) covers derived data. Memories also change behavior in ways that are hard to test; an assistant that remembers someone's views can start agreeing with them, which is one of the risks Anthropic says it tested for before shipping memory. Some teams decide the safest memory is none, plus good retrieval over the documents people already have.
+Every scope boundary costs some recall: a project memory is safer and forgets more, and the user profile that fixes that depends on a classifier that will sometimes be wrong. Re-reading a source keeps facts true at the cost of a lookup per recall and of permission checks on that lookup (chapter 106: the person may have lost access since). Expiry is simple and forgets things people expected kept. Confirmation prompts stop most planted memories, and people who confirm without reading let some through. Recording a source for every memory adds storage and a join, and it is what makes deletion honest: a person who deletes a conversation expects what was learned from it to go too, and a right-to-erasure request (GDPR Article 17) covers personal data concerning the person, not just the conversation it came from. Memories also change behavior in ways that are hard to test; an assistant that remembers someone's views can start agreeing with them, the "over-accommodation" Anthropic says it tested for before opening memory to Pro and Max plans. Some teams decide the safest memory is none, plus good retrieval over the documents people already have.
 
 **Model limits:** memories are drawn independently of each other; confusion between projects is a flat 1% per memory; facts change once at most; a source lookup always succeeds and returns the current value; people decline 20% of confirmation prompts for useful memories and 90% for planted ones; a planted memory steers a fixed 12 later conversations.
 
 ## How it's done in production
 
 - [Claude: memory](https://www.anthropic.com/news/memory) and [using chat search and memory](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context): memory per project, incognito chats, admin controls
-- [ChatGPT memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq): saved memories, chat history, and what deleting a chat does
-- [Microsoft 365 Copilot memory](https://learn.microsoft.com/en-us/copilot/microsoft-365/copilot-personalization-memory): where memories are stored, retention and admin controls
+- [Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt): saved memories, chat history, and what deleting a chat does
+- [Microsoft Copilot: manage personalization and memory](https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory): where memories are stored, retention and admin controls
 - [OWASP LLM01: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): injected instructions from documents
 - [GDPR Article 17: right to erasure](https://gdpr-info.eu/art-17-gdpr/): what deletion has to cover
 
@@ -109,7 +109,7 @@ Every scope boundary costs some recall: a project memory is safer and forgets mo
 2. Why not keep a separate memory per project and stop there? *Hint:* 381.9 conversations in 1,000 lacked a preference set elsewhere. *Follow-up:* How would you show people which memories apply where?
 3. How do you keep remembered facts true? *Hint:* Keep the source key and re-read it; expire what has no source. *Follow-up:* What if the person no longer has access to the source?
 4. Why is a planted memory worse than a single prompt injection? *Hint:* It keeps steering conversations that never saw the document: 221 planted memories steered 2,652 conversations. *Follow-up:* Which writes would you allow without asking?
-5. Is a "memory updated" notice enough? *Hint:* It cut planted memories from 221 to 149; most people do not read it. *Follow-up:* What would make people read it?
+5. Is a "memory updated" notice enough? *Hint:* It cut planted memories from 221 to 149, with 70% of people assumed to ignore it. *Follow-up:* What would make people read it?
 6. What must deleting a conversation delete? *Hint:* Every memory derived from it, which needs the source recorded at write time. *Follow-up:* How does that interact with backups and logs?
 7. What controls does an enterprise admin need? *Hint:* Turn memory off, set retention, and see that it exists without reading every person's memories. *Follow-up:* Who may read another person's memories, and when?
 8. When would you ship no memory at all? *Hint:* When retrieval over existing documents covers the need and the data is too sensitive to copy. *Follow-up:* How would you measure whether memory helps?
@@ -138,7 +138,7 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - [Chapter 92](../../part-20/92-agent-ui-security-and-evals/) (agent UI security and evals): prompt injection and how to test for it
-- [Chapter 105](../../part-22/105-context-engineering-and-prompt-caching/) (context engineering and prompt caching): what goes into each prompt, memories included
+- [Chapter 105](../../part-22/105-context-engineering-and-prompt-caching/) (context engineering and prompt caching): what goes into each prompt, and in what order
 - [Chapter 106](../../part-22/106-permission-aware-retrieval-and-citations/) (permission-aware retrieval and citations): checking access when a memory points at a source
 - [Chapter 46](../../part-13/46-query-cache-and-invalidation/) (query cache and invalidation): memory of a fact is a cache with an invalidation problem
-- [Chapter 76](../../part-17/76-privacy-and-consent-architecture/) (privacy and consent architecture): retention, consent and deletion
+- [Chapter 76](../../part-17/76-privacy-and-consent-architecture/) (privacy and consent architecture): consent, and what withdrawing it deletes

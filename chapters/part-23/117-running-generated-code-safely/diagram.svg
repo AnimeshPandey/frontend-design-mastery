@@ -9,7 +9,7 @@
   <text x="24" y="28" fill="#8B919B" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif">117 · Running Generated Code Safely</text>
   <rect x="40" y="60" width="180" height="80" rx="6" fill="#12151A" stroke="#262B33"/><rect x="40" y="60" width="4" height="80" rx="2" fill="#FFB224"/><text x="130.0" y="104.0" text-anchor="middle" fill="#ECE8E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">generated code</text>
   <path d="M230,100 L270,100" stroke="#262B33" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="280" y="60" width="200" height="80" rx="6" fill="#12151A" stroke="#262B33"/><rect x="280" y="60" width="4" height="80" rx="2" fill="#FFB224"/><text x="380.0" y="104.0" text-anchor="middle" fill="#ECE8E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">separate origin</text>
+  <rect x="280" y="60" width="200" height="80" rx="6" fill="#12151A" stroke="#262B33"/><rect x="280" y="60" width="4" height="80" rx="2" fill="#FFB224"/><text x="380.0" y="104.0" text-anchor="middle" fill="#ECE8E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">separate site</text>
   <path d="M490,100 L530,100" stroke="#262B33" stroke-width="1.5" marker-end="url(#arrow)"/>
   <rect x="540" y="60" width="200" height="80" rx="6" fill="#12151A" stroke="#262B33"/><rect x="540" y="60" width="4" height="80" rx="2" fill="#3DD6C3"/><text x="640.0" y="104.0" text-anchor="middle" fill="#ECE8E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">sandboxed frame</text>
 

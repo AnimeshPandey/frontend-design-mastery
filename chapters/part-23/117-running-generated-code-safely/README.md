@@ -24,16 +24,16 @@ Generated code is untrusted code, however friendly the request that produced it.
 
 - **Inline in the app's page**: all 229 malicious apps succeed at all four.
 - **An iframe on the app's origin with `sandbox="allow-scripts allow-same-origin"`**: the same 229. A frame with both tokens on the same origin as its parent can reach into the parent and remove its own sandbox attribute; MDN warns about exactly this combination.
-- **A scripts-only sandbox, on the app's own domain**: the frame gets an opaque origin, so it has no cookies or storage of the app's and cannot navigate the parent page. All 229 still send data out, because nothing stops a `fetch` to another server.
+- **A scripts-only sandbox, on the app's own domain**: the frame gets an opaque origin, so it cannot read the app's cookies or storage and cannot navigate the parent page. All 229 still send data out, because nothing stops a `fetch` to another server.
 - **A scripts-only sandbox on a separate domain, with `Content-Security-Policy: default-src 'none'`**: 30 get data out, all by navigating the frame itself to a URL that carries the data. CSP has no directive that stops that.
 
-The separate domain matters beyond the sandbox. Cookies are scoped to a domain, not an origin, and browsers that isolate sites in separate processes do it by site, so code on `run.example-usercontent.net` shares nothing with `app.example.com`. Products that show user content tend to do this; GitHub serves raw files from `githubusercontent.com`.
+The separate domain matters beyond the sandbox. Cookies are scoped to a domain, not an origin, and browsers that isolate sites in separate processes do it by site, so code on `run.example-usercontent.net` shares neither with `app.example.com`. Products that show user content tend to do this; GitHub serves raw files from `githubusercontent.com`.
 
 **How it runs.** `run` follows the 353 apps that never finish.
 
 - **On the app's main thread**: the app freezes for 7,249 seconds in total, and 353 users reload.
-- **In a sandboxed iframe on the same site**: no better, because the frame shares the app's main thread.
-- **In a frame on a separate site that posts a heartbeat, removed by the host when the heartbeat stops for 2 seconds**: 300 stopped. 85% of users are on a browser that gives a cross-site frame its own process; for the other 53, the frame still froze the app.
+- **In a sandboxed iframe on the same site**: no better in the model, which keeps the frame on the app's main thread.
+- **In a frame on a separate site that posts a heartbeat, removed by the host when the heartbeat stops for 2 seconds**: 300 stopped. The model puts 85% of users on a browser that gives a cross-site frame its own process; for the other 53, the frame still froze the app.
 - **In a dedicated worker inside that frame, terminated by the frame after 2 seconds**: all 353 stopped and the app never froze. The worker has its own thread in every browser. The frame's CSP has to allow the worker script (`worker-src blob:`).
 
 **What it is given.** `access` runs the apps in the best sandbox above, so only a self-navigation gets data out, and varies what the app is handed.
@@ -43,7 +43,7 @@ The separate domain matters beyond the sandbox. Cookies are scoped to a domain, 
 - **No token; the host posts in only the rows the user picked**: 1,200 records out, and still 2,894 failed saves.
 - **The same, plus saves through the host after the user confirms**: 1,200 records out, 32 unwanted writes and no failed saves, at 0.312 prompts per app.
 
-The frame never holds a credential. It asks the host for data and actions over `postMessage`, and the host checks that the message came from its own frame (`event.source`) with the opaque origin `"null"`, that the method is on an allowlist, and that a write has been confirmed by the person. This is the host bridge in the diagram, and the second challenge builds it.
+The frame never holds a credential. It asks the host for data and actions over `postMessage`, and the host checks that the message came from its own frame (`event.source`) with the opaque origin `"null"`, that the method is on an allowlist, and that a write has been confirmed by the person. This is the host bridge, and the second challenge builds it.
 
 ## The code
 
@@ -93,7 +93,7 @@ RESULT: inline code and a frame with allow-scripts and allow-same-origin both le
 
 A separate domain costs a second deployment, its own TLS certificate and a CSP for it, and the frame loses everything the app's origin offers: no shared login, no storage and no access to the design system's runtime unless you ship it into the frame. An opaque origin breaks libraries that touch `localStorage` or cookies, so generated code has to be told about the sandbox in its prompt. Blocking the network blocks honest apps that want an outside map tile or font, so the host has to fetch those for them. Self-navigation remains open, so keep the data in the frame to what the person chose to show, and log what you posted in. Workers cannot touch the DOM, so the generated app has to split into a worker for computation and a frame for drawing, which makes generation harder. Confirmation prompts protect writes only as well as people read them: 32 unwanted writes still got a yes. And none of this reviews what the code does for the honest user; a chart can be wrong without being malicious (chapter 107).
 
-**Model limits:** every malicious app tries every attack; 90% of exfiltration attempts use `fetch` and 10% self-navigation; a same-site frame is assumed to share the app's main thread, though some browsers now give sandboxed frames their own process; users reload a frozen app after 10 to 30 seconds; people approve 15% of malicious save requests and every honest one.
+**Model limits:** every malicious app tries every attack; 90% of exfiltration attempts use `fetch` and 10% self-navigation; the session cookie is `SameSite=Lax` or `Strict`, which Chrome leaves off a sandboxed frame's requests; a malicious app given a write token counts one unwanted write, though in the CSP-locked frame only a self-navigation could carry the token out; a same-site frame is assumed to share the app's main thread, though desktop Chromium has given sandboxed frames their own process since version 127; users reload a frozen app after 10 to 30 seconds; people approve 15% of malicious save requests and every honest one.
 
 ## How it's done in production
 
@@ -129,7 +129,7 @@ A separate domain costs a second deployment, its own TLS certificate and a CSP f
 
 ## Challenges
 
-1. **`checkFrame`**: given `{ appOrigin, frameSrc, sandbox?, csp }`, list the problems in this order: `no sandbox`, `scripts and same origin together`, `shares the app's domain` (compare the last two labels of the host names), `can navigate the app's page` (any `allow-top-navigation` token), `popups escape the sandbox`, `unknown sandbox token: <token>` for each token outside the HTML standard's list, and `network not blocked` unless the effective `connect-src` is exactly `'none'`. Read the CSP the way browsers do: `connect-src` overrides `default-src`, the first copy of a directive wins, and directive names ignore case.
+1. **`checkFrame`**: given `{ appOrigin, frameSrc, sandbox?, csp }`, list the problems in this order: `no sandbox`, `scripts and same origin together`, `shares the app's domain` (compare the last two labels of the host names), `can navigate the app's page` (`allow-top-navigation` or `allow-top-navigation-by-user-activation`; `allow-top-navigation-to-custom-protocols` only hands non-http links to other apps), `popups escape the sandbox`, `unknown sandbox token: <token>` for each token outside the HTML standard's list, and `network not blocked` unless the effective `connect-src` is exactly `'none'`. Read the CSP the way browsers do: `connect-src` overrides `default-src`, the first copy of a directive wins, and directive names ignore case.
 2. **`createBridge`**: the host's handler for messages from the frame. Ignore (return `null`) anything not from the frame or not from origin `"null"`. Answer `bad request` for data without a string `id` and `method`, `unknown method` for anything not an own property of `methods`, `rate limited` past `maxPerMinute` calls in the last 60 seconds, `declined` for a write the person refused, and the thrown error's message if the method throws. Otherwise answer `{ id, ok: true, result }`.
 
 ```bash
@@ -144,4 +144,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 90](../../part-20/90-generative-ui/) (generative UI): the component catalog, for requests that do not need code
 - [Chapter 77](../../part-17/77-cross-origin-isolation/) (cross-origin isolation): process isolation and the headers that control it
 - [Chapter 24](../../part-05/24-csp-and-trusted-types/) (CSP and Trusted Types): writing and testing the policy
-- [Chapter 107](../../part-22/107-reviewing-ai-edits/) (reviewing AI edits): checking what generated code does for an honest user
+- [Chapter 107](../../part-22/107-reviewing-ai-edits/) (reviewing AI edits): reviewing what a model wrote, hunk by hunk

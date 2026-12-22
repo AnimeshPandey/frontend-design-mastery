@@ -25,9 +25,9 @@ A codebase is ready for agents when it can tell an agent, quickly and without a 
 - **Changed-file checks in about 40 seconds**: incremental `tsc -b` with project references (chapter 65), lint on touched files, and only the tests related to the change (`vitest related` or `vitest --changed`, Jest's `--findRelatedTests`). No type errors, 57 logic bugs (the ones no test covers) and 99 boundary breaks reach the PR, for about a minute of checks per task.
 - **The same, plus import boundary rules in lint** (dependency-cruiser, or an ESLint boundaries rule; chapter 66): no boundary breaks.
 
-The checks have to be named somewhere the agent reads. AGENTS.md, an open format its site calls a README for agents, is where tools look for build and test commands, and the site says agents will run the checks listed there and fix failures before finishing. In a monorepo the closest AGENTS.md to the edited file wins, so a package can name its own commands. Claude Code reads CLAUDE.md and GitHub Copilot reads `.github/copilot-instructions.md` for the same purpose.
+The checks have to be named somewhere the agent reads. AGENTS.md, an open format its site calls a README for agents, is where tools look for build and test commands, and the site says agents will run the checks listed there and fix failures before finishing. In a monorepo the closest AGENTS.md to the edited file wins, so a package can name its own commands. Claude Code reads CLAUDE.md and GitHub Copilot reads `.github/copilot-instructions.md` for the same purpose; both also read AGENTS.md, Claude Code by default only when a repo has no CLAUDE.md.
 
-**Flaky tests.** Google has reported that about 1.5% of its test runs give a flaky result (both pass and fail on the same code), and that almost 16% of its tests have some flakiness. A person learns which tests to ignore; an agent sees red and tries to fix it. `flaky` runs 40 related tests per task with those rates; 14% of tasks have a real bug, and 2% have a race that fails half the time.
+**Flaky tests.** Google reported in 2016 that about 1.5% of its test runs give a flaky result (both pass and fail on the same code), and that almost 16% of its tests have some flakiness. A person learns which tests to ignore; an agent sees red and tries to fix it. `flaky` runs 40 related tests per task with those rates; 14% of tasks have a real bug, and 2% have a race that fails half the time.
 
 - **Every red test is real**: 447 tasks per 1,000 chase a flaky failure, editing code or tests that were fine.
 - **Re-run failing tests once**: 55 chase, but a real race that passes on the retry is hidden: 13.8 real failures per 1,000 hidden against 9.5.
@@ -41,7 +41,7 @@ Google's own mitigations are the same family: re-run failing tests, mark tests a
 - **The agent copies nearby code**: 547 convention breaks per 1,000 changes reach review.
 - **Conventions written in AGENTS.md**: 53, assuming the agent follows a written rule 90% of the time.
 - **The same, plus lint rules the agent runs before it finishes**: 23 reach review (the conventions no lint rule can express), and the agent fixes 30 lint errors itself.
-- **The same, plus codemods that finished the migrations**: still 23, and the agent no longer trips on old examples at all.
+- **The same, plus codemods that finished the migrations**: still 23, since the codemods finished only the migrations lint can check, and the agent no longer trips on those old examples.
 
 A written rule competes with every old example in the repo. Finishing a migration removes the examples; a lint rule turns the convention into a check.
 
@@ -91,7 +91,7 @@ RESULT: with nothing to run, PRs carried 300 type errors and 196 logic bugs per 
 
 ## Trade-offs
 
-Fast changed-file checks need an accurate import graph: dynamic imports, code generation and config files that affect everything all escape it, so CI still runs the full suite and a shared config change runs every test. Boundary rules have to be kept in step with the architecture, or they block legitimate changes and people learn to disable them. Quarantine trades flaky noise for hidden failures, so it needs an owner and a deadline per test. An AGENTS.md file is cheap to write and easy to let rot; keep it short, point to commands rather than describing them, and move every rule you can into a check. Codemods to finish migrations cost real engineering time that a roadmap rarely funds; agents are often good at running them, under the same checks. All of this helps people as much as agents, which is the easiest way to get it prioritized.
+Fast changed-file checks need an accurate import graph: dynamic imports, code generation and config files that affect everything all escape it, so CI still runs the full suite and a shared config change runs every test. Boundary rules have to be kept in step with the architecture, or they block legitimate changes and people learn to disable them. Quarantine trades flaky noise for hidden failures, so it needs an owner and a deadline per test. An AGENTS.md file is cheap to write and easy to let rot; keep it short, point to commands rather than describing them, and move every rule you can into a check. Codemods to finish migrations cost real engineering time that a roadmap rarely funds; agents can run them, under the same checks. All of this helps people as much as agents, which is the easiest way to get it prioritized.
 
 **Model limits:** defect kinds in a first draft are independent; a check either catches a kind of defect or does not; related tests are found perfectly; a found defect costs one more round; flaky tests fail independently at a fixed rate; the agent follows written conventions 90% of the time regardless of file length; every convention break that lint misses reaches review.
 

@@ -26,4 +26,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 20: Agentic AI interfaces](part-20.md) | 437 | 188 | 14 | 55 | 4 | 176 |
 | [Part 21: Enterprise application architecture](part-21.md) | 464 | 169 | 23 | 50 | 3 | 219 |
 | [Part 22: AI product engineering](part-22.md) | 481 | 210 | 23 | 50 | 1 | 197 |
-| **All parts so far** | **5315** | **2490** | **211** | **641** | **41** | **1932** |
+| [Part 23: Agents in the enterprise](part-23.md) | 336 | 154 | 11 | 41 | 3 | 127 |
+| **All parts so far** | **5651** | **2644** | **222** | **682** | **44** | **2059** |
