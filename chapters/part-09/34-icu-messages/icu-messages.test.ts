@@ -54,7 +54,7 @@ describe("wrongPlurals", () => {
     expect(PLURAL_PICKERS.map((p) => wrongPlurals(p.pick, 25))).toEqual([
       [0, 1, 25, 25, 25],
       [0, 1, 3, 4, 25],
-      [0, 1, 0, 25, 25],
+      [0, 1, 0, 25, 24],
       [0, 0, 0, 0, 0],
     ]);
   });

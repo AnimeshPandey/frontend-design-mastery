@@ -12,4 +12,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 6: App architecture and realtime](part-06.md) | 193 | 96 | 11 | 26 | 0 | 60 |
 | [Part 7: React internals](part-07.md) | 130 | 70 | 4 | 12 | 1 | 43 |
 | [Part 8: Offline and service workers](part-08.md) | 93 | 47 | 6 | 7 | 0 | 33 |
-| **All parts so far** | **1507** | **715** | **69** | **179** | **16** | **528** |
+| [Part 9: Internationalization](part-09.md) | 104 | 60 | 6 | 14 | 0 | 24 |
+| **All parts so far** | **1611** | **775** | **75** | **193** | **16** | **552** |
