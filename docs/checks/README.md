@@ -10,4 +10,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 4: Performance, metrics and accessibility](part-04.md) | 234 | 107 | 13 | 29 | 3 | 82 |
 | [Part 5: Security basics](part-05.md) | 145 | 89 | 5 | 11 | 0 | 40 |
 | [Part 6: App architecture and realtime](part-06.md) | 193 | 96 | 11 | 26 | 0 | 60 |
-| **All parts so far** | **1284** | **598** | **59** | **160** | **15** | **452** |
+| [Part 7: React internals](part-07.md) | 130 | 70 | 4 | 12 | 1 | 43 |
+| **All parts so far** | **1414** | **668** | **63** | **172** | **16** | **495** |

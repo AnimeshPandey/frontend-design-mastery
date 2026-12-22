@@ -221,7 +221,7 @@ All 38 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 | Design an infinite feed | 11, 12, 09, 10, 18 |
 | Design a data grid | 11, 04, 05, 15, 35 |
 | Why is this page slow? | 03, 04, 05, 07, 17, 20 |
-| SSR / hydration bugs | 26, 29, 30 |
+| SSR / hydration bugs | 26, 79 |
 | Realtime / offline | 28, 32, 33 |
 | Where should this state live? | 42, 43, 44, 48 |
 | Design a search or listing page | 48, 46, 13, 12, 18 |
