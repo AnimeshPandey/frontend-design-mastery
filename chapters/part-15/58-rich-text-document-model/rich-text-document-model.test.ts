@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
 import {
+  NORMALIZE_SCOPES,
   applyStep,
   checkInvariants,
   docText,
   mapPos,
   mapThrough,
+  normalizeScope,
   randomStep,
   runSelection,
   sampleDoc,
@@ -79,5 +81,25 @@ describe("position mapping", () => {
     for (let seed = 0; seed < 200; seed++) {
       if (!runSelection(mulberry32(seed), 60).mapped) throw new Error(`seed ${seed} lost the selection`);
     }
+  });
+});
+
+describe("normalizeScope", () => {
+  it("counts the runs each scope checks and the states it leaves invalid", () => {
+    const start: Doc = [
+      { type: "paragraph", runs: [{ text: "ab", marks: [] }] },
+      { type: "paragraph", runs: [{ text: "cd", marks: ["bold"] }] },
+    ];
+    const steps: Step[] = [
+      { type: "insert", pos: 2, text: "x", marks: [] },
+      { type: "mark", from: 4, to: 5, mark: "bold", on: true },
+      { type: "split", pos: 1 },
+    ];
+    expect(NORMALIZE_SCOPES.map((s) => normalizeScope(start, steps, s, 2))).toEqual([
+      { checkedPerStep: 0, broken: 3, runs: 7 },
+      { checkedPerStep: 3.7, broken: 0, runs: 3 },
+      { checkedPerStep: 2.7, broken: 0, runs: 3 },
+      { checkedPerStep: 2, broken: 1, runs: 3 },
+    ]);
   });
 });

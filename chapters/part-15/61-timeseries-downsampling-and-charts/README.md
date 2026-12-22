@@ -8,15 +8,15 @@
 
 ## The problem
 
-A monitoring dashboard or trading chart asks for a day of per-second data and gets a million points, but the chart is about 2,000 pixels wide. Drawing every point costs a million path segments per frame and buries the main thread, so the chart must drop points first. Dropping them naively hides exactly what people look at a chart to find: taking every 500th point of the demo's 1,000,000-point series keeps 1 of its 20 one-point spikes and shows only 59.3% of the data's value range. Across 20 more series, stride sampling keeps 5 of 400 spikes. The chart looks calm while the incident it was meant to show is gone.
+A monitoring dashboard or trading chart asks for twelve days of per-second data and gets about a million points, but the chart is about 2,000 pixels wide. Drawing every point costs a million path segments per frame and buries the main thread, so the chart must drop points first. Dropping them naively hides exactly what people look at a chart to find: taking every 500th point of the demo's 1,000,000-point series keeps 1 of its 20 one-point spikes and shows only 59.3% of the data's value range. Across 20 more series, stride sampling keeps 5 of 400 spikes. The chart looks calm while the incident it was meant to show is gone.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-Every `Downsampler` takes the values (a `Float64Array`, indexed by time) and a target point count and returns the indexes to draw. `stride` takes evenly spaced indexes. `minMax` splits the series into `target / 2` buckets and keeps each bucket's minimum and maximum in the order they occur, so no extreme is ever lost; it is the idea behind the M4 aggregation used by time-series databases. `lttb`, Largest-Triangle-Three-Buckets, keeps the first and last points and, for each bucket in between, the point that forms the largest triangle with the previously kept point and the average of the next bucket: the point that most changes the line's shape. Both keep 20 of 20 spikes and 100.0% of the value range, and the chart draws 2,000 points instead of 1,000,000.
+Every `Downsampler` takes the values (a `Float64Array`, indexed by time) and a target point count and returns the indexes to draw. `stride` takes evenly spaced indexes. `minMax` splits the series into `target / 2` buckets and keeps each bucket's minimum and maximum in the order they occur, so no extreme is ever lost; it is the idea behind M4 aggregation, which the time-series database Apache IoTDB ships as a built-in function. `lttb`, Largest-Triangle-Three-Buckets, keeps the first and last points and, for each bucket in between, the point that forms the largest triangle with the previously kept point and the average of the next bucket: the point that most changes the line's shape. Both keep 20 of 20 spikes and 100.0% of the value range, and the chart draws 2,000 points instead of 1,000,000.
 
-`makeSeries` builds a noisy random walk with spikes spread so that no two share a bucket; `spikesKept` and `rangeKept` score a result. All three downsamplers are a single pass over the data, so they can run in a worker (chapter 27) before the points reach the main thread.
+`makeSeries` builds a noisy random walk with spikes spread so that no two share a bucket; `spikesKept` and `rangeKept` score a result. All three downsamplers take time linear in the number of points, so they can run in a worker (chapter 27) before the points reach the main thread.
 
 ## The code
 
@@ -36,15 +36,15 @@ MODEL: a 1,000,000-point random walk with 20 one-point spikes, drawn as 2,000 po
 [1/2] One series
 method                                 points drawn  spikes kept  value range kept
 -------------------------------------  ------------  -----------  ----------------
-every k-th point (stride)              2,000         1 of 20      59.3%           
-min and max per bucket                 2,000         20 of 20     100.0%          
-largest triangle three buckets (LTTB)  2,000         20 of 20     100.0%          
+every k-th point (stride)              2,000         1 of 20      59.3%
+min and max per bucket                 2,000         20 of 20     100.0%
+largest triangle three buckets (LTTB)  2,000         20 of 20     100.0%
 [2/2] 20 more series of 200,000 points: spikes kept out of 400
 method                                 spikes kept
 -------------------------------------  -----------
-every k-th point (stride)              5 of 400   
-min and max per bucket                 400 of 400 
-largest triangle three buckets (LTTB)  400 of 400 
+every k-th point (stride)              5 of 400
+min and max per bucket                 400 of 400
+largest triangle three buckets (LTTB)  400 of 400
 
 RESULT: 1,000,000 points to 2,000: LTTB keeps 20 of 20 spikes, stride sampling 1.
         the chart draws 2,000 points instead of 1,000,000; across 20 more series stride keeps 5 of 400 spikes, LTTB 400.
@@ -53,7 +53,7 @@ RESULT: 1,000,000 points to 2,000: LTTB keeps 20 of 20 spikes, stride sampling 1
 
 ## Trade-offs
 
-Stride sampling is the cheapest and keeps points evenly spaced in time, which is fine for smooth data and wrong for anything with spikes. Min/max per bucket never loses an extreme and is easy to compute incrementally or in a database query, but it draws two points per bucket and can make noisy data look like a solid band. LTTB keeps the visual shape with one point per bucket and is the usual choice in charting libraries, but it is a heuristic: it can miss a second spike in the same bucket, and it cannot be computed bucket by bucket from pre-aggregated data, because each choice depends on the previous one. Downsampling in the browser still means shipping all the raw points; for large ranges, aggregate on the server or keep precomputed levels (the second challenge) and send only what the current zoom needs. Whatever the method, a chart that has dropped data should never be the source for exported numbers.
+Stride sampling is the cheapest and keeps points evenly spaced in time, which is fine for smooth data and wrong for anything with spikes. Min/max per bucket never loses an extreme and is easy to compute incrementally or in a database query, but it draws two points per bucket and can make noisy data look like a solid band. LTTB keeps the visual shape with one point per bucket and is built into charting libraries such as ECharts and Chart.js (Chart.js defaults to min/max), but it is a heuristic: it can miss a second spike in the same bucket, and it cannot be computed bucket by bucket from pre-aggregated data, because each choice depends on the previous one. Downsampling in the browser still means shipping all the raw points; for large ranges, aggregate on the server or keep precomputed levels (the second challenge) and send only what the current zoom needs. Whatever the method, a chart that has dropped data should never be the source for exported numbers.
 
 **Model limits:** evenly spaced timestamps with no gaps, one series, spikes that are single points far apart, and point counts rather than real rendering time. Real data has missing intervals that must break the line rather than be joined, and several series sharing an axis.
 
@@ -61,8 +61,8 @@ Stride sampling is the cheapest and keeps points evenly spaced in time, which is
 
 - Sveinn Steinarsson, [flot-downsample](https://github.com/sveinn-steinarsson/flot-downsample): the reference LTTB implementation from the thesis that introduced it
 - Jugel et al., [M4: a visualization-oriented time series data aggregation](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf): min, max, first and last per pixel column, and why it is lossless for line charts
-- [Prometheus HTTP API: range queries](https://prometheus.io/docs/prometheus/latest/querying/api/): the `step` parameter that makes the server return one point per pixel-sized interval
-- [Apache ECharts options](https://echarts.apache.org/en/option.html): the line series `sampling` option offers `lttb`, `min`, `max` and `average`
+- [Prometheus HTTP API: range queries](https://prometheus.io/docs/prometheus/latest/querying/api/#range-queries): the server evaluates the query once per `step`, so a pixel-wide step returns one point per pixel; a plain metric gives its latest sample at each step, so spikes between steps need `max_over_time`
+- [Apache ECharts options](https://echarts.apache.org/en/option.html#series-line.sampling): the line series `sampling` option, off by default, offers `lttb`, `average`, `min`, `max`, `minmax` and `sum`
 - [uPlot](https://github.com/leeoniya/uPlot): a small, fast canvas chart designed for very large time series
 - [MDN: optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) and [MDN: using web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers): drawing fewer, larger paths and moving the downsampling off the main thread
 
@@ -75,7 +75,7 @@ Stride sampling is the cheapest and keeps points evenly spaced in time, which is
 5. How would you make zooming into a week of per-second data fast? *Hint:* Precompute min/max at several resolutions and read the coarsest level that still gives one value per pixel. *Follow-up:* How much extra storage does that cost?
 6. How do you handle gaps in the data? *Hint:* Break the line at gaps rather than joining across them, and never let a downsampler bridge a gap. *Follow-up:* How do you tell a gap from a slow sensor?
 7. How do you keep a live chart smooth while data streams in? *Hint:* Decimate incrementally as values arrive (the first challenge) and redraw only the newest part of the path. *Follow-up:* How do you rescale the y-axis without jumpiness?
-8. Canvas or SVG for a time-series chart? *Hint:* SVG creates DOM nodes per point or a huge path attribute; canvas draws one path, which matters beyond a few thousand points. *Follow-up:* How do you add hover tooltips on canvas?
+8. Canvas or SVG for a time-series chart? *Hint:* SVG creates DOM nodes per point or a huge path attribute; canvas draws one path, and the ECharts handbook recommends canvas beyond about 1,000 data items. *Follow-up:* How do you add hover tooltips on canvas?
 
 ## Red flags
 

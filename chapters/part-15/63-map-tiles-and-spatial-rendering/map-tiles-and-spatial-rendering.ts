@@ -6,7 +6,7 @@ export const tileKey = (t: Tile) => `${t.z}/${t.x}/${t.y}`;
 
 /**
  * Tiles covering a viewport centred on (cx, cy) in world pixels at zoom z, plus `margin` rings.
- * x wraps around the antimeridian; y stops at the poles.
+ * x wraps around the antimeridian; y stops at the map's top and bottom edges.
  */
 export function tilesInView(cx: number, cy: number, w: number, h: number, z: number, margin = 0): Tile[] {
   const n = 2 ** z;

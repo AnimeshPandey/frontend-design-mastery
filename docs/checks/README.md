@@ -18,4 +18,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 12: Design tokens and theming](part-12.md) | 87 | 41 | 3 | 19 | 0 | 24 |
 | [Part 13: Client state and data](part-13.md) | 298 | 138 | 10 | 34 | 0 | 116 |
 | [Part 14: Delivery and reliability](part-14.md) | 341 | 169 | 9 | 44 | 5 | 114 |
-| **All parts so far** | **2512** | **1204** | **104** | **322** | **22** | **860** |
+| [Part 15: Collaboration, editors and media](part-15.md) | 325 | 163 | 14 | 31 | 1 | 116 |
+| **All parts so far** | **2837** | **1367** | **118** | **353** | **23** | **976** |

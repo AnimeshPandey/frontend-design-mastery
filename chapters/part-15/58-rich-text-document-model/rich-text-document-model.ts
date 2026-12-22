@@ -187,3 +187,50 @@ export function runSelection(rng: Rng, steps: number) {
   const text = docText(doc);
   return { mapped: text.slice(from, to) === want, raw: text.slice(start, start + 6) === want, shift: from - start };
 }
+
+export const SAVE_EVERY = 50;
+
+export const NORMALIZE_SCOPES = [
+  { how: "never (the naive model)", kind: "never" },
+  { how: "whole document after every step", kind: "whole" },
+  { how: "only the blocks the step changed", kind: "changed" },
+  { how: `whole document every ${SAVE_EVERY} steps, before a save`, kind: "save" },
+] as const;
+export type NormalizeScope = (typeof NORMALIZE_SCOPES)[number];
+
+export const longDoc = (paragraphs: number): Doc => Array.from({ length: paragraphs }, () => sampleDoc()[1]!);
+
+export function randomSteps(rng: Rng, start: Doc, n: number): Step[] {
+  const steps: Step[] = [];
+  for (let doc = start; steps.length < n; ) {
+    const step = randomStep(rng, doc);
+    steps.push(step);
+    doc = applyStep(doc, step).doc;
+  }
+  return steps;
+}
+
+const runCount = (d: Doc) => d.reduce((n, b) => n + b.runs.length, 0);
+
+// applyStep copies the block list, so a block it did not change is the same object.
+export function normalizeScope(start: Doc, steps: Step[], scope: NormalizeScope, every = SAVE_EVERY) {
+  let doc = start;
+  let checked = 0;
+  let broken = 0;
+  steps.forEach((step, n) => {
+    const next = applyStep(doc, step, false).doc;
+    if (scope.kind === "whole" || (scope.kind === "save" && (n + 1) % every === 0)) {
+      checked += runCount(next);
+      doc = normalize(next);
+    } else if (scope.kind === "changed") {
+      const old = new Set(doc);
+      doc = next.map((b) => {
+        if (old.has(b)) return b;
+        checked += b.runs.length;
+        return normalize([b])[0]!;
+      });
+    } else doc = next;
+    if (checkInvariants(doc).length) broken++;
+  });
+  return { checkedPerStep: Math.round((checked / steps.length) * 10) / 10, broken, runs: runCount(doc) };
+}

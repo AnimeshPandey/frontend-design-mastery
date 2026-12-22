@@ -34,17 +34,17 @@ npx vitest run 62-calendar-layout-and-time
 
 <!-- demo-output:start -->
 ```text
-MODEL: a day view with 200 events from 08:00 to 18:00; a daily 09:00 New York meeting from 2026-01-05 for 365 days
+MODEL: a day view with 200 events starting between 08:00 and 17:45; a daily 09:00 New York meeting from 2026-01-05 for 365 days
 [1/2] Columns in the day view (most events overlapping at one moment: 33)
 layout                                          columns in the widest cluster  mean event width
 ----------------------------------------------  -----------------------------  ----------------
-one column per event in an overlapping cluster  200                            0.5%            
-greedy: first free column                       33                             3.0%            
+one column per event in an overlapping cluster  200                            0.5%
+greedy: first free column                       33                             3.0%
 [2/2] The daily 09:00 meeting across two DST changes
 stored as                                    occurrences not at 09:00 in New York
 -------------------------------------------  ------------------------------------
-one UTC instant + 24 h each day              238 of 365                          
-09:00 in America/New_York, expanded per day  0 of 365                            
+one UTC instant + 24 h each day              238 of 365
+09:00 in America/New_York, expanded per day  0 of 365
   First drift with UTC storage: 2026-03-08 10:00 New York, after the March change.
   Stored with its zone, the meeting still moves for London attendees on 28 days, when only one country is on summer time.
 
@@ -55,20 +55,20 @@ RESULT: 200 events: greedy packing uses 33 columns, exactly the maximum overlap 
 
 ## Trade-offs
 
-Store a recurring event as a rule in local time with an IANA zone name (RFC 5545's `DTSTART;TZID=` plus `RRULE`), and expand it when reading; store single events as UTC instants plus the zone they were created in, so they can be shown correctly and edited in their own terms. Expanding rules on read costs work for every view and needs an upper bound for rules without an end; materializing occurrences on write is cheaper to query but must be redone when the rule or the zone rules change. Time zone rules do change: countries move their clocks with a few weeks' notice, so take them from the platform's IANA database (`Intl`, and `Temporal` where available) rather than hand-written rules like this chapter's. Temporal reached Stage 4 at TC39 in 2026 and is due in ES2027; Firefox 139 and Chrome 144 ship it, and stable Safari does not yet. Until it does, write calendar code against the Temporal API and load a polyfill (`@js-temporal/polyfill` or `temporal-polyfill`) only when `globalThis.Temporal` is missing, so the polyfill disappears from most sessions as browsers catch up. All-day events are dates, not instants: a holiday on 10 March is on 10 March in every zone (the second challenge). Greedy column packing is optimal for column count but can still leave gaps; production calendars also let an event expand into free columns to its right, which makes widths uneven but uses the space.
+Store a recurring event as a rule in local time with an IANA zone name (RFC 5545's `DTSTART;TZID=` plus `RRULE`), and expand it when reading; store single events as UTC instants plus the zone they were created in, so they can be shown correctly and edited in their own terms. Expanding rules on read costs work for every view and needs an upper bound for rules without an end; materializing occurrences on write is cheaper to query but must be redone when the rule or the zone rules change. Time zone rules do change, sometimes with little notice, so take them from the platform's IANA database (`Intl`, and `Temporal` where available) rather than hand-written rules like this chapter's. Temporal reached Stage 4 at TC39 in 2026 and is due in ES2027; Firefox 139, Chrome 144 and Safari 27.3 ship it, so it has been Baseline newly available since December 2026. Older browsers still lack it: write calendar code against the Temporal API and load a polyfill (`@js-temporal/polyfill` or `temporal-polyfill`) only when `globalThis.Temporal` is missing, so only those browsers pay for it. All-day events are dates, not instants: a holiday on 10 March is on 10 March in every zone (the second challenge). Greedy column packing is optimal for column count but can still leave gaps; production calendars also let an event expand into free columns to its right, which makes widths uneven but uses the space.
 
 **Model limits:** two hand-written zones with current rules only, no historical rule changes, no leap seconds, and years before 100 are not handled because `Date.UTC` maps 0-99 to 1900-1999. The layout gives every event in a cluster the same width and ignores minimum heights for short events. Only daily recurrence is in the chapter; the RRULE subset is the first challenge.
 
 ## How it's done in production
 
 - [RFC 5545: iCalendar](https://www.rfc-editor.org/rfc/rfc5545): `DTSTART`, `RRULE`, `EXDATE`, `RECURRENCE-ID`, all-day `DATE` values and the rules for skipped and repeated local times
-- [IANA time zone database](https://www.iana.org/time-zones): the zone rules every platform ships, and how often they change
+- [IANA time zone database](https://www.iana.org/time-zones): the zone rules most platforms ship, and how often they change
 - [MDN: Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat): formatting an instant in any IANA zone
 - [Temporal documentation](https://tc39.es/proposal-temporal/docs/) and [MDN: Temporal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal): `ZonedDateTime`, `PlainDate` and disambiguation of wall times
 - [TC39 finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md): Temporal at Stage 4, with its expected publication year
-- [@js-temporal/polyfill](https://github.com/js-temporal/temporal-polyfill) and [temporal-polyfill](https://github.com/fullcalendar/temporal-polyfill): polyfills for browsers that do not ship Temporal yet
-- [RFC 9557](https://datatracker.ietf.org/doc/html/rfc9557): timestamps that carry their zone name, such as `2026-03-02T10:00-05:00[America/New_York]`
-- Howard Hinnant, [chrono-compatible low-level date algorithms](https://howardhinnant.github.io/date_algorithms.html): the civil date conversion used here
+- [@js-temporal/polyfill](https://github.com/js-temporal/temporal-polyfill) and [temporal-polyfill](https://github.com/fullcalendar/temporal-polyfill): polyfills for older browsers without Temporal
+- [RFC 9557](https://datatracker.ietf.org/doc/html/rfc9557): timestamps that carry their zone name, such as `2026-03-02T10:00:00-05:00[America/New_York]`
+- Howard Hinnant, [chrono-compatible low-level date algorithms](https://howardhinnant.github.io/date_algorithms.html): the `civil_from_days` algorithm behind `civilFromDays`
 - [Google Calendar API: events and calendars](https://developers.google.com/calendar/api/concepts/events-calendars) and [Microsoft Graph: patternedRecurrence](https://learn.microsoft.com/en-us/graph/api/resources/patternedrecurrence): how two large calendar APIs store recurrence and zones
 
 ## Interview angle
@@ -76,7 +76,7 @@ Store a recurring event as a rule in local time with an IANA zone name (RFC 5545
 1. How do you lay out overlapping events in a day view? *Hint:* Group overlapping events into clusters and give each event the first column that is free when it starts; that uses exactly the maximum overlap, 33 columns here instead of 200. *Follow-up:* How would you let events expand into empty columns?
 2. Why not store a daily meeting as a UTC time plus 24 hours? *Hint:* People mean local wall time; across a DST change it drifts an hour, on 238 of 365 days in the demo. *Follow-up:* What exactly would you store instead?
 3. What happens to a 2:30 meeting on the night clocks spring forward? *Hint:* 2:30 does not exist; RFC 5545 moves it forward by the gap, to 3:30. *Follow-up:* And a 1:30 meeting on the night clocks fall back?
-4. Why can a correctly stored meeting still move for some attendees? *Hint:* It is fixed in its organizer's zone; attendees in zones that change clocks on other dates see it move, on 28 days a year for London viewing New York. *Follow-up:* How do you warn them?
+4. Why can a correctly stored meeting still move for some attendees? *Hint:* It is fixed in its organizer's zone; attendees in zones that change clocks on other dates see it move, on 28 days in 2026 for London viewing New York. *Follow-up:* How do you warn them?
 5. How should an all-day event be stored? *Hint:* As a date, not an instant: a holiday is on its date in every zone, while midnight UTC is the previous evening in New York. *Follow-up:* What about a hotel stay that crosses zones?
 6. How do you change one occurrence of a recurring meeting? *Hint:* Keep the rule and add an exception: `EXDATE` removes an occurrence, a `RECURRENCE-ID` override moves or edits it. *Follow-up:* What happens to the exceptions when the rule's time changes?
 7. Expand recurrences on read or on write? *Hint:* On read keeps the rule as the source of truth but needs a bounded window; on write is fast to query but must be redone when rules or zone data change. *Follow-up:* How would you index "what is on next Tuesday" for a million users?
@@ -107,4 +107,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 11](../../part-03/11-virtualized-list/) (virtualized list): rendering long agenda views
 - [Chapter 34](../../part-09/34-icu-messages/) (ICU messages): formatting dates and times for each locale
 - [Chapter 61](../61-timeseries-downsampling-and-charts/) (time-series downsampling): another view where time is the main axis
-- [RFC 5545, section 3.3.10](https://www.rfc-editor.org/rfc/rfc5545): the full recurrence rule grammar
+- [RFC 5545, section 3.3.10](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10): the full recurrence rule grammar

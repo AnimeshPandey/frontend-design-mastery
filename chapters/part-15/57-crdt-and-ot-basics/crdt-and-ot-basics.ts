@@ -155,3 +155,82 @@ export function runSeed(rng: Rng) {
   });
   return { crdt: outcome(crdtTexts), index: outcome(indexTexts), lww: outcome([lwwText, lwwText, lwwText]) };
 }
+
+export const HOP_MS = 20;
+export const JITTER_MS = 60;
+export const KEY_GAP_MS = 200;
+
+export type Key = { at: number; r: number; u: number; del: boolean };
+
+/** Each person presses a key every ~200 ms, anywhere; a fifth are deletes. */
+export function liveEdits(rng: Rng, replicas = 3, keys = 20): Key[] {
+  const out: Key[] = [];
+  for (let r = 0, t = 0; r < replicas; r++, t = 0)
+    for (let k = 0; k < keys; k++) out.push({ at: Math.round((t += -Math.log(1 - rng.next()) * KEY_GAP_MS)), r, u: rng.next(), del: rng.next() < 0.2 });
+  return out.sort((a, b) => a.at - b.at || a.r - b.r);
+}
+
+/** A delay per message and destination; the last column is the server hop. */
+export const hops = (rng: Rng, n: number, replicas = 3) =>
+  Array.from({ length: n }, () => Array.from({ length: replicas + 1 }, () => Math.round(HOP_MS - Math.log(1 - rng.next()) * JITTER_MS)));
+
+export const DELIVERY = [
+  { how: "peer to peer, apply each edit when it arrives", kind: "arrival" },
+  { how: "peer to peer, in each sender's order", kind: "sender" },
+  { how: "peer to peer, hold an edit until its parent or target is here", kind: "ready" },
+  { how: "one server relays edits in the order it got them", kind: "server" },
+] as const;
+export type Delivery = (typeof DELIVERY)[number];
+
+const placeable = (op: Op, have: Set<string>) => (op.type === "del" ? have.has(op.target) : op.parent === null || have.has(op.parent));
+
+// Peer messages can swap; each server connection keeps its order.
+export function deliver(keys: Key[], lat: number[][], d: Delivery, replicas = 3) {
+  const docs = Array.from({ length: replicas }, (_, r) => createRga(r, INITIAL));
+  const have = docs.map(() => new Set([...INITIAL].map((_, i) => idOf(i + 1, -1))));
+  const seq = keys.map((key, k) => keys.slice(0, k).filter((x) => x.r === key.r).length);
+  const next = docs.map(() => Array<number>(replicas).fill(0));
+  const held: number[][] = docs.map(() => []);
+  const fifo = Array<number>(2 * replicas).fill(0);
+  const ops: Op[] = [];
+  const q: { t: number; k: number; to: number }[] = [];
+  const push = (t: number, k: number, to: number) => {
+    let i = q.length;
+    while (i > 0 && q[i - 1]!.t > t) i--;
+    q.splice(i, 0, { t, k, to });
+  };
+  let [lost, peak, wait, applied] = [0, 0, 0, 0];
+  keys.forEach((key, k) => push(key.at, k, -1));
+  for (let e = q.shift(); e; e = q.shift()) {
+    const { t, k, to } = e;
+    const r = keys[k]!.r;
+    if (to === -1) {
+      const len = docs[r]!.text().length;
+      ops[k] = keys[k]!.del && len > 0 ? docs[r]!.delete(Math.floor(keys[k]!.u * len)) : docs[r]!.insert(Math.floor(keys[k]!.u * (len + 1)), String.fromCharCode(65 + (k % 26)));
+      have[r]!.add(idOf(ops[k]!.c, r));
+      if (d.kind === "server") push((fifo[r] = Math.max(fifo[r]!, t + lat[k]![replicas]!)), k, replicas);
+      else for (let o = 0; o < replicas; o++) if (o !== r) push(t + lat[k]![o]!, k, o);
+    } else if (to === replicas) {
+      for (let o = 0; o < replicas; o++) if (o !== r) push((fifo[replicas + o] = Math.max(fifo[replicas + o]!, t + lat[k]![o]!)), k, o);
+    } else {
+      const h = held[to]!;
+      h.push(k);
+      for (let i = 0; i < h.length; i++) {
+        const op = ops[h[i]!]!;
+        if (d.kind === "ready" ? !placeable(op, have[to]!) : d.kind === "sender" && seq[h[i]!] !== next[to]![op.r]) continue;
+        const j = h.splice(i, 1)[0]!;
+        next[to]![op.r]!++;
+        i = -1;
+        if (!placeable(op, have[to]!)) lost++;
+        else {
+          docs[to]!.apply(op);
+          have[to]!.add(idOf(op.c, op.r));
+          [wait, applied] = [wait + t - keys[j]!.at, applied + 1];
+        }
+      }
+      peak = Math.max(peak, h.length);
+    }
+  }
+  const texts = docs.map((x) => x.text());
+  return { agree: texts.every((x) => x === texts[0]), lost, held: peak, ms: Math.round((wait / applied) * 10) / 10 };
+}

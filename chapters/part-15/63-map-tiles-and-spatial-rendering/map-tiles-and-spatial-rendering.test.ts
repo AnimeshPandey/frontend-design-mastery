@@ -4,7 +4,7 @@ import { createLru, simulatePan, tileKey, tilesInView } from "./map-tiles-and-sp
 const keys = (ts: ReturnType<typeof tilesInView>) => ts.map(tileKey).sort();
 
 describe("viewport to tiles", () => {
-  it("wraps x across the antimeridian and stops y at the poles", () => {
+  it("wraps x across the antimeridian and stops y at the map edges", () => {
     expect(keys(tilesInView(10, 300, 300, 200, 2))).toEqual(["2/0/0", "2/0/1", "2/3/0", "2/3/1"]);
     expect(keys(tilesInView(512, 10, 256, 256, 2))).toEqual(["2/1/0", "2/2/0"]);
   });

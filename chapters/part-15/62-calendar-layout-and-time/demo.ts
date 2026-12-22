@@ -17,7 +17,7 @@ const offNine = (xs: number[]) => xs.filter((t) => toLocal(t, NEW_YORK).hh !== 9
 const londonMoves = inZone.filter((t) => toLocal(t, LONDON).hh !== 14).length;
 const firstDrift = asUtc.find((t) => toLocal(t, NEW_YORK).hh !== 9)!;
 
-section(`MODEL: a day view with ${EVENTS} events from 08:00 to 18:00; a daily 09:00 New York meeting from ${fmt(start).slice(0, 10)} for ${DAYS} days`);
+section(`MODEL: a day view with ${EVENTS} events starting between 08:00 and 17:45; a daily 09:00 New York meeting from ${fmt(start).slice(0, 10)} for ${DAYS} days`);
 section(`[1/2] Columns in the day view (most events overlapping at one moment: ${maxOverlap(events)})`);
 table(
   ["layout", "columns in the widest cluster", "mean event width"],
