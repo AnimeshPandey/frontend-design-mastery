@@ -85,7 +85,7 @@ export const FADE_FRAMES = 15;
 
 export const THEME_SWITCHES = [
   { how: "flip the class on html", kind: "flip" },
-  { how: "flip with * { transition: colors 250ms }", kind: "fade" },
+  { how: "flip with 250 ms color transitions on *", kind: "fade" },
   { how: "flip inside a View Transition crossfade", kind: "vt" },
 ] as const;
 export type ThemeSwitch = (typeof THEME_SWITCHES)[number];

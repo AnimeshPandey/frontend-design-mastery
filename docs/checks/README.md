@@ -15,4 +15,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 9: Internationalization](part-09.md) | 104 | 60 | 6 | 14 | 0 | 24 |
 | [Part 10: Isolation and microfrontends](part-10.md) | 82 | 40 | 6 | 13 | 0 | 23 |
 | [Part 11: Canvas and GPU](part-11.md) | 93 | 41 | 1 | 19 | 1 | 31 |
-| **All parts so far** | **1786** | **856** | **82** | **225** | **17** | **606** |
+| [Part 12: Design tokens and theming](part-12.md) | 87 | 41 | 3 | 19 | 0 | 24 |
+| **All parts so far** | **1873** | **897** | **85** | **244** | **17** | **630** |
