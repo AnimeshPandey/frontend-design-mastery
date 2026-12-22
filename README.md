@@ -26,7 +26,7 @@ Want to see one pattern break and get fixed, step by step? [The Frontend Caseboo
 |---|---|
 | Blog posts and PDFs | `npx tsx demo.ts` prints falsifiable RESULT lines |
 | Framework tutorials that age | Core chapters are framework-free TypeScript |
-| "Use a virtual list" advice | 50,000 rows → **23 DOM nodes** in the demo |
+| "Use a virtual list" advice | 50,000 rows → **24 DOM nodes** in the demo |
 | Hand-wavy interview answers | Cite a number you actually ran |
 
 **Keywords:** frontend system design, frontend interview, web performance, TypeScript, virtualization, debounce, request waterfall, accessibility, browser event loop, learn by doing.
@@ -66,7 +66,7 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 08 | [08 · Abort, Races & Stale](chapters/part-02/08-abort-races-and-stale/) | view="ab"; aborted 1; inFlight after abort=0. |
 | 09 | [09 · Normalized Cache](chapters/part-02/09-normalized-cache/) | 1 updateEntity → feed/leaderboard/dms all show "Ada Lovelace". |
 | 10 | [10 · Optimistic UI](chapters/part-02/10-optimistic-ui/) | optimistic paint 0 ms / confirm 200 ms; pessimistic paint 200 ms. |
-| 11 | [11 · Virtualized List](chapters/part-03/11-virtualized-list/) | naive 50000 nodes; virtualized 23 nodes at mid-list (overscan 3). |
+| 11 | [11 · Virtualized List](chapters/part-03/11-virtualized-list/) | naive 50000 nodes; virtualized 24 nodes at mid-list (overscan 3). |
 | 12 | [12 · Infinite Scroll](chapters/part-03/12-infinite-scroll/) | fetches 3; pages [p0,p1,p2]; items 6; done=true. |
 | 13 | [13 · Typeahead](chapters/part-03/13-typeahead/) | keystrokes 6; requests 1; cacheHits 1; painted 2. |
 | 14 | [14 · Selection & Focus](chapters/part-03/14-selection-and-focus/) | activeIndex=0; tabIndex=0 count=1; aria-activedescendant=option-0. |

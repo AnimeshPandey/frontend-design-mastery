@@ -60,7 +60,7 @@ CalendarShell (view, visible range, viewer's zone)
 - [62 calendar layout and time](../chapters/part-15/62-calendar-layout-and-time/): greedy first-free-column packing gives 200 events 33 columns, exactly their maximum overlap, where one column per event gives 200, so day and week views lay out overlapping events per cluster and room calendars stay readable.
 - [46 query cache and invalidation](../chapters/part-13/46-query-cache-and-invalidation/): tag invalidation leaves 0 stale screens with 58 refetches where invalidating everything costs 240, so ranges are cached per calendar and week, and a change to a series invalidates only the ranges it touches.
 - [33 offline sync conflicts](../chapters/part-08/33-offline-sync-conflicts/): the outbox applies 9 offline mutations once and surfaces 1 conflict by version, so edits made offline carry the series version and a conflicting change by the organizer is shown to the user instead of silently overwritten.
-- [11 virtualized list](../chapters/part-03/11-virtualized-list/): 50000 rows mount 23 nodes virtualized, so the agenda view can scroll years of occurrences while mounting only the visible days.
+- [11 virtualized list](../chapters/part-03/11-virtualized-list/): 50000 rows mount 24 nodes virtualized, so the agenda view can scroll years of occurrences while mounting only the visible days.
 
 ## Accessibility and security
 

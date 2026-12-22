@@ -10,7 +10,7 @@
 
 ## The problem
 
-A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. Assistive tech and keyboard users need **one** tab entry, then arrows to move the active descendant: the WAI-ARIA **roving tabindex** pattern.
+A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. Assistive tech and keyboard users need **one** tab entry, then arrows to move the active option: the **roving tabindex** technique from the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_roving_tabindex).
 
 ## How it works
 
@@ -18,12 +18,12 @@ A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. 
 
 - Exactly one item has `tabIndex=0`; others `-1`.
 - Arrow keys change `activeIndex` (optional wrap).
-- `aria-activedescendant` tracks the active option id.
+- Or, instead, `aria-activedescendant` on the focused container names the active option's id. The model computes both; a widget uses one.
 - Tab enters/exits the widget once.
 
-The active option is tracked by id rather than DOM focus, so the container keeps focus while screen readers announce the highlighted option. Home and End jump to the ends, and selection is separate state from the active item.
+With `aria-activedescendant`, the active option is tracked by id rather than DOM focus, so the container keeps focus while screen readers announce the highlighted option. Home and End jump to the ends, and selection is separate state from the active item.
 
-Each option exposes a name, role and value (its text, `role="option"` and `aria-selected`) so assistive technology can announce what it is and whether it is selected.
+Each option exposes a name, role and value, as [WCAG 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) asks: its text as the name, `role="option"`, and its selected state in `aria-selected`, so assistive technology can announce what it is and whether it is selected.
 
 The third comparison counts key presses in a 50-option list, starting from the control before it. Making every option a tab stop meant 51 presses of Tab just to get past the list, which is why a composite widget takes one tab stop; roving tabindex made it 2. Inside the list, arrows alone needed 25.5 presses on average and 50 at worst to reach an option. Home and End brought that to 13.5, and Page Up and Page Down by 10 to 4.9, never more than 8. Jumping by first letter, challenge 1, is the other common shortcut.
 
@@ -80,11 +80,11 @@ RESULT: activeIndex=0; tabIndex=0 count=1; aria-activedescendant=option-0.
 | Implementation | Index + tabIndex sync | Simpler but worse UX |
 | Virtualization | Must sync window ↔ active | Same problem, worse |
 
-Roving tabindex asks you to keep two things in sync, the active index and the tabIndex attributes, and it needs extra care once rows are virtualized. aria-activedescendant keeps real focus on the container, which suits long lists but behaves less consistently across screen readers.
+Roving tabindex asks you to keep two things in sync, the active index and the tabIndex attributes, and it needs extra care once rows are virtualized. aria-activedescendant keeps real focus on the container, so focus survives rows unmounting, but the active option must still be rendered and you scroll it into view yourself; roving tabindex gets that scrolling [from the browser](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_roving_tabindex).
 
 One tab stop serves people passing the widget; Home, End and paging serve people using it. Long lists need both, and a list where paging still feels slow needs filtering or letter jumps.
 
-**Model limits:** focus and selection as ids in one listbox; it omits real screen-reader output, typeahead by letter, multi-select ranges and differences between assistive technologies. The key-count comparison assumes people take the shortest path and start from the first option each time.
+**Model limits:** the active option as an id in one listbox; it omits selection, real screen-reader output, typeahead by letter, multi-select ranges and differences between assistive technologies. The key-count comparison assumes people take the shortest path and start from the first option each time.
 
 ## How it's done in production
 
@@ -100,7 +100,7 @@ One tab stop serves people passing the widget; Home, End and paging serve people
 1. How would you implement a keyboard-navigable list? *Hint:* One tab stop with roving tabindex or `aria-activedescendant`, plus Arrow, Home and End: the demo kept exactly one `tabIndex=0` among 5 options. *Follow-up:* How does multi-select change it?
 2. Why should a list be a single tab stop? *Hint:* With every option focusable, getting past 50 options took 51 Tab presses; with roving tabindex it took 2. *Follow-up:* Which widgets in a typical app follow this pattern?
 3. Which keys make a long list usable? *Hint:* Arrows alone needed 25.5 presses on average for 50 options, Home and End 13.5, and paging by 10 brought it to 4.9 with 8 at worst. *Follow-up:* When is jumping by first letter (challenge 1) worth adding?
-4. When do you use `aria-activedescendant` instead of moving DOM focus? *Hint:* It keeps real focus on the container and suits virtualization; moving focus behaves more consistently across screen readers but needs the row to exist. *Follow-up:* What breaks if the active row unmounts?
+4. When do you use `aria-activedescendant` instead of moving DOM focus? *Hint:* It keeps real focus on the container, so focus is not dropped when rows unmount, but its id must still point at a rendered option; moving focus gets scroll-into-view from the browser. *Follow-up:* What breaks if the active row unmounts?
 5. How do you manage focus when the list is virtualized? *Hint:* Keep the active row mounted or scroll it into the window, and expose `aria-setsize` and `aria-posinset` so the full length is announced. *Follow-up:* How do you move to an item that is not rendered yet?
 6. What are the focus rules for nested widgets, such as a menu inside a dialog? *Hint:* Focus moves into the innermost widget on open, Escape returns it to the opener, and the outer composite keeps its own tab stop (challenge 2). *Follow-up:* Who owns the Escape key?
 7. How do you keep mouse and keyboard selection in step? *Hint:* A click sets the same active and selected state that arrow keys set, so one state machine serves both inputs. *Follow-up:* How do you offer shift-click range selection from the keyboard?
@@ -111,7 +111,7 @@ One tab stop serves people passing the widget; Home, End and paging serve people
 - `tabIndex=0` on every row
 - Mouse-only selection
 - `outline: none` without a focus ring
-- Ignoring wrap/Home/End expectations
+- No Home/End in a list of more than five options
 
 ## Challenges
 

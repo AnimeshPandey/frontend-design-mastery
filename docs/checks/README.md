@@ -6,5 +6,6 @@ One record per part: every checkable claim in each chapter, the primary source i
 |---|---|---|---|---|---|---|
 | [Part 1: Scheduling and the main thread](part-01.md) | 226 | 114 | 11 | 30 | 1 | 70 |
 | [Part 2: Network and caching](part-02.md) | 220 | 88 | 7 | 30 | 2 | 93 |
+| [Part 3: Lists and interaction](part-03.md) | 266 | 104 | 12 | 34 | 9 | 107 |
 | [Part 4: Performance, metrics and accessibility](part-04.md) | 234 | 107 | 13 | 29 | 3 | 82 |
-| **All parts so far** | **680** | **309** | **31** | **89** | **6** | **245** |
+| **All parts so far** | **946** | **413** | **43** | **123** | **15** | **352** |

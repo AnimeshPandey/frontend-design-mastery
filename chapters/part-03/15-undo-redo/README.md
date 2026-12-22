@@ -25,7 +25,7 @@ Storing a full document snapshot per keystroke burns memory and makes Undo painf
 
 Collaborative documents change what undo means. A shared stack would undo another person's edit, so editors keep a stack per user and undo only that user's changes, adjusted past what others did since; Yjs's `UndoManager`, for example, tracks only changes from chosen origins ([chapter 57](../../part-15/57-crdt-and-ot-basics/) covers the merge side). Browsers report the platform's undo command as a `beforeinput` event with `inputType` set to `historyUndo` or `historyRedo`, so an editor can route the shortcut and the Edit menu to its own stack.
 
-The third comparison asks how much one undo should take back. `writing` produces 3003 keystrokes at about 8 a second, with a pause after each sentence and an occasional longer one, and `undoSteps` groups them four ways. Without coalescing, undoing a sentence took one press per character. A 500 ms window made 68 steps averaging 44.2 characters, up to 94: one press could remove most of a sentence. A 2 s window merged across sentence pauses into 32 steps of up to 335 characters, more than most people expect one undo to destroy. Breaking after each space or a 1 s pause gave 515 steps of 5.8 characters on average and never more than 9, roughly one word per undo.
+The third comparison asks how much one undo should take back. `writing` produces 3003 keystrokes at about 8 a second, with a pause after each sentence and an occasional longer one, and `undoSteps` groups them four ways. Without coalescing, undoing a sentence took one press per character. A 500 ms window made 68 steps averaging 44.2 characters, up to 94: one press could remove a whole sentence. A 2 s window merged across sentence pauses into 32 steps of up to 335 characters, the end of one sentence and the four after it in one press. Breaking after each space or a 1 s pause gave 515 steps of 5.8 characters on average and never more than 9, roughly one word per undo.
 
 ## The code
 
@@ -74,9 +74,9 @@ RESULT: coalesced "hello" → undoDepth 1; 100 edits undo/redo match (len 100).
 |---|---|---|
 | Memory | Store diffs/ops | Full snapshots |
 | Invertibility | Must implement invert | Trivial restore |
-| Collab | Needs OT/CRDT story | Same |
+| Collab | Needs OT/CRDT story | Restoring drops others' later edits |
 
-Commands keep memory flat by storing operations instead of copies, but every edit type must implement a correct invert, which is where most undo bugs live. Snapshots are trivial and fine for small documents, and become costly once the document is large or edits are frequent.
+Commands keep memory flat by storing operations instead of copies, but every edit type must implement a correct invert, and a wrong one corrupts the document on undo. Snapshots are trivial and fine for small documents; full copies become costly once the document is large or edits are frequent, unless versions share their unchanged parts as [ProseMirror's documents do](https://prosemirror.net/docs/guide/#doc.identity_and_persistence).
 
 A time window alone ties undo size to typing speed, so fast typists lose whole sentences per press. Break steps on meaning as well, such as words, a change of cursor position or formatting, and keep the window only as an upper bound.
 
@@ -86,15 +86,15 @@ A time window alone ties undo size to typing speed, so fast typists lose whole s
 
 - ProseMirror [history module](https://prosemirror.net/docs/ref/#history): coalescing by time window and grouping into one undo event
 - [prosemirror-history source](https://github.com/ProseMirror/prosemirror-history): a compact reference implementation to read after the chapter
-- Figma Engineering [How Figma's multiplayer technology works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/): why collaborative undo is not a local stack
+- Figma Engineering [How Figma's multiplayer technology works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/#implementing-undo): why each undo rewrites the redo history, so redo does not overwrite what others did since
 
 ## Interview angle
 
 1. How would you design undo for a text editor? *Hint:* Model each edit as a command with apply and invert, coalesce typing and bound the stack: typing "hello" became one undo step. *Follow-up:* What should end a coalesced step?
 2. How long should the coalescing window be? *Hint:* Over 3003 keystrokes, 500 ms gave steps of up to 94 characters and 2 s up to 335, because a time window merges whatever a fast typist writes. *Follow-up:* What would a slow typist experience with the same window?
 3. Why break undo steps at word boundaries? *Hint:* Breaking after each space or a 1 s pause gave 515 steps of about one word, never more than 9 characters. *Follow-up:* Which other events should end a step?
-4. How do commands and snapshots compare on memory? *Hint:* Commands store small operations but each needs a correct invert; snapshots restore trivially but copy the whole document per step. *Follow-up:* At what document size do snapshots stop being viable?
-5. How do you undo a multi-step transaction as one step? *Hint:* Group commands between a begin and a commit so one undo reverts them all, and roll back if one throws (challenge 1). *Follow-up:* What if a command inside the transaction fails halfway?
+4. How do commands and snapshots compare on memory? *Hint:* Commands store small operations but each needs a correct invert; snapshots restore trivially but hold a whole document per step unless versions share unchanged parts. *Follow-up:* At what document size do snapshots stop being viable?
+5. How do you undo a multi-step transaction as one step? *Hint:* Group commands between a begin and a commit so one undo reverts them all (challenge 1), and roll back if one throws. *Follow-up:* What if a command inside the transaction fails halfway?
 6. Why do naive undo stacks fail in collaborative editing? *Hint:* A shared stack would undo other people's edits, so each user keeps their own stack adjusted past remote changes. *Follow-up:* Whose edit should an undo revert?
 7. How should undo interact with optimistic server writes? *Hint:* Undoing an optimistic operation must also cancel or compensate the pending request, or client and server diverge. *Follow-up:* How does the rollback in chapter 10 interact with the undo stack?
 8. How do you test that every command's inverse is correct? *Hint:* Apply then invert must restore the exact prior state; the demo undid 100 edits to empty and redid them to the same 100 characters. *Follow-up:* How would a property test generate the command sequences?

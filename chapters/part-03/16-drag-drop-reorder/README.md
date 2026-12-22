@@ -10,7 +10,7 @@
 
 ## The problem
 
-Reorderable lists often ship mouse-only HTML5 DnD, drop focus on release, and occasionally **lose or duplicate** ids under racey index math. The invariant: every reorder is a **permutation** of the same id set. Keyboard parity is required for a11y.
+Reorderable lists can ship mouse-only HTML5 DnD, drop focus on release, and occasionally **lose or duplicate** ids under racey index math. The invariant: every reorder is a **permutation** of the same id set. Keyboard parity is required for a11y.
 
 ## How it works
 
@@ -23,9 +23,9 @@ Reorderable lists often ship mouse-only HTML5 DnD, drop focus on release, and oc
 
 The controller never touches the DOM: pointer and keyboard handlers both reduce to the same moves on an array of ids, which is what makes the permutation check easy. Hover only previews the target position, and the order commits on drop.
 
-The HTML drag and drop API has no keyboard path and behaves differently with touch, so list libraries usually build on Pointer Events, with `setPointerCapture` and `touch-action: none` on the handle. Keyboard users need a mode of their own: Space or Enter picks an item up, the arrow keys move it, Space drops it and Escape cancels, with each step announced in a live region ("Moved Invoice 4 to position 2 of 7"). dnd-kit, for example, ships pointer and keyboard sensors and screen reader announcements.
+The HTML drag and drop API has no keyboard path and behaves differently with touch, so some list libraries build on Pointer Events instead, with `setPointerCapture` and `touch-action: none` on the handle. Keyboard users need a mode of their own: Space or Enter picks an item up, the arrow keys move it, Space or Enter drops it and Escape cancels, with each step announced in a live region ("Moved Invoice 4 to position 2 of 7"). dnd-kit, for example, ships pointer and keyboard sensors and screen reader announcements.
 
-The third comparison follows the order to the server. `orderingCost` saves 1,000 nearby moves in a list of 500 rows four ways, then 1,000 drops into the same slot. Saving the whole order wrote 500 rows per move, and when two people saved at once from the same starting order, the later save always erased the earlier move. Renumbering integer positions wrote 10873 rows, every row between the old and the new place, and 21 of 500 concurrent pairs scrambled because their ranges overlapped. A fractional index gives the moved row a key between its new neighbours, so each move wrote 1 row and both concurrent moves survived. Dropping 1,000 times into the same slot shows its limit: a float ran out of precision about every 55 drops and renumbered the list 18 times, 9982 rows in all, while a digit-string key never runs out but grew to 336 digits.
+The third comparison follows the order to the server. `orderingCost` saves 1,000 nearby moves in a list of 500 rows four ways, then 1,000 drops into the same slot. Saving the whole order wrote 500 rows per move, and when two people saved at once from the same starting order, the later save always erased the earlier move. Renumbering integer positions wrote 10873 rows, every row between the old and the new place, and 21 of 500 concurrent pairs scrambled because their ranges overlapped. A fractional index gives the moved row a key between its new neighbours, so each move wrote 1 row and both concurrent moves survived. Dropping 1,000 times into the same slot shows its limit: a float ran out of precision every 53 drops and renumbered the list 18 times, 9982 rows in all, while a digit-string key never runs out but grew to 336 digits.
 
 ## The code
 
@@ -76,14 +76,14 @@ RESULT: drag 3→7: abcdefgh → abcefghd; cancel noop; keyboard still a permuta
 
 Pointer-driven reorder feels direct but fights touch scrolling and needs announcements for screen reader users. Explicit move controls and keyboard shortcuts are more discoverable for assistive tech and should ship alongside dragging, not instead of it.
 
-Fractional indexing is the usual choice for shared, frequently reordered lists: one row per move and no lost moves. Keep keys short with an occasional background rebalance, and break ties between equal keys by id, since two people can drop into the same gap at once.
+Fractional indexing is a common choice for shared, frequently reordered lists: one row per move and no lost moves. Keep keys short with an occasional background rebalance, and break ties between equal keys by id, since two people can drop into the same gap at once.
 
 **Model limits:** reordering ids in one flat list; it omits nested and cross-list drops, auto-scroll near edges, touch gestures and announcing the result to screen readers. The persistence comparison treats consecutive moves as simultaneous saves and counts rows written, not bytes or round trips.
 
 ## How it's done in production
 
 - MDN [Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events): one model for mouse, touch and pen
-- MDN [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API): what the native API gives you and where it stops
+- MDN [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API): what the native API covers, from dragging within a page to dragging data out and dropping files in
 - MDN [`setPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture): keep receiving moves when the pointer leaves the item
 - MDN [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action): stop the browser scrolling instead of dragging
 
@@ -93,8 +93,8 @@ Fractional indexing is the usual choice for shared, frequently reordered lists: 
 2. How would you save the new order to the server? *Hint:* Saving the whole order wrote 500 rows per move, renumbering 10873 rows for 1,000 moves, and a fractional index 1 row per move. *Follow-up:* What does each cost on a list of 100,000 rows?
 3. What happens when two people reorder the same list at once? *Hint:* Saving the whole order lost a move in every concurrent pair, renumbering scrambled 21 of 500, and fractional keys kept both moves. *Follow-up:* How do you break a tie when both land in the same gap?
 4. What is the weakness of fractional indexing? *Hint:* 1,000 drops into one slot made a float renumber the list 18 times (9982 rows) and grew a string key to 336 digits. *Follow-up:* When and where would you rebalance?
-5. Why do many teams avoid the HTML drag and drop API? *Hint:* It has no keyboard path, weak touch support and little control over the drag image, so libraries build on Pointer Events with `setPointerCapture`. *Follow-up:* When is it still the right tool, such as dropping files?
-6. What keyboard alternative does accessibility require? *Hint:* Space or Enter picks an item up, arrows move it, Space drops it and Escape cancels, each step announced in a live region. *Follow-up:* Would you announce intermediate positions?
+5. Why do many teams avoid the HTML drag and drop API? *Hint:* It has no keyboard path, weak touch support and little control over the drag image, so libraries such as dnd-kit build on Pointer Events with `setPointerCapture`. *Follow-up:* When is it still the right tool, such as dropping files?
+6. What keyboard alternative does accessibility require? *Hint:* Space or Enter picks an item up, arrows move it, Space or Enter drops it and Escape cancels, each step announced in a live region. *Follow-up:* Would you announce intermediate positions?
 7. How do you auto-scroll when dragging near the edges? *Hint:* Derive the scroll speed from the pointer's distance to the edge and scroll each frame while a drag is active (challenge 2). *Follow-up:* How do you stop when the pointer leaves the container?
 8. How would you support dragging several selected items? *Hint:* Treat the selection as one block: remove it, insert it at the target and keep its internal order (challenge 1). *Follow-up:* What if the target lies inside the selection?
 
@@ -115,4 +115,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 ## Go further
 
 - Pointer Events MDN
-- [Chapter 14](../14-selection-and-focus/) focus after drop
+- [Chapter 14](../14-selection-and-focus/) tracking focus by id, so it stays on the item after a drop
