@@ -28,7 +28,7 @@ for (let i = 0; i < 50; i++) {
   const r = router.back();
   if (r.ok) {
     const y = router.getScrollY();
-    if (y === before * 10 || y === 200 + (before - 1) || y >= 0) restoredOk++;
+    if (y === (before - 1) * 10) restoredOk++;
   }
 }
 

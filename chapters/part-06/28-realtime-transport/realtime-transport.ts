@@ -86,7 +86,6 @@ function createTransport(
   };
 
   const open = () => {
-    clearTimer();
     // At-most-one active socket: close previous conceptually.
     sockets = 1;
     totalOpens++;
@@ -108,6 +107,7 @@ function createTransport(
   const api: WsClient = {
     connect() {
       attempts = 0;
+      clearTimer();
       open();
     },
     disconnect() {
@@ -239,7 +239,7 @@ export function deliver(f: Feed, t: Transport, horizonMs: number) {
     bytes = requests * HEADER_BYTES + f.events.length * EVENT_BYTES;
   } else {
     for (const _ of f.events) delays.push(half);
-    const frame = t.kind === "sse" ? 20 : 6;
+    const frame = t.kind === "sse" ? 20 : 4;
     const keepAlive = t.kind === "sse" ? 20 : 8;
     bytes = HEADER_BYTES + f.events.length * (EVENT_BYTES + frame) + Math.floor(horizonMs / t.everyMs) * keepAlive;
   }

@@ -53,7 +53,7 @@ StreamClient (backoff + jitter, Last-Event-ID) -> EntityStore -> OptimisticQueue
 
 ## Deep dives
 
-- [28 realtime transport](../chapters/part-06/28-realtime-transport/): 20 drops cost 20 opens without backoff against 4 with it, and a replay delivered the 2 missed events, so ordering and gap fill come from event ids.
+- [28 realtime transport](../chapters/part-06/28-realtime-transport/): 20 drops cost 21 opens without backoff against 4 with it, and a replay delivered the 2 missed events, so ordering and gap fill come from event ids.
 - [12 infinite scroll](../chapters/part-03/12-infinite-scroll/): rapid triggers produce 3 fetches and 6 items with no duplicate pages, so loading older history is locked and keyed, with a jump-to-latest control for the other direction.
 - [10 optimistic UI](../chapters/part-02/10-optimistic-ui/): an optimistic send paints at 0 ms against 200 ms pessimistically, so the bubble appears instantly with a sending state and flips to sent or failed.
 - [14 selection and focus](../chapters/part-03/14-selection-and-focus/): one tabIndex of 0 and an active index of 0 give a single tab stop, so the composer and message list are navigable without trapping focus.

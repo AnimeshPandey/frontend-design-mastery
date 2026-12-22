@@ -10,13 +10,13 @@
 
 ## The problem
 
-A single-page app owns the back button. If it reuses one document for every view, it must rebuild what the browser gives a multi-page site for free: deep links that open the right screen, scroll position restored on Back, and a prompt before an unsaved form is thrown away. Get it wrong and users land at the top of a long list after pressing Back, or lose a half-filled form.
+A single-page app owns the back button. If it reuses one document for every view, it must rebuild what the browser gives a multi-page site: deep links that open the right screen, scroll position restored on Back, and, from one `beforeunload` handler, a prompt before an unsaved form is thrown away. Get it wrong and users land at the top of a long list after pressing Back, or lose a half-filled form.
 
 ## How it works
 
 ![Diagram](diagram.svg)
 
-`createRouter(routes)` keeps a history stack of `{ pathname, scrollY, key }` entries and an index. `navigate` matches the path against compiled patterns such as `/users/:id`, saves the current scroll position into the entry you are leaving, then pushes or replaces. `back` and `forward` move the index and return the stored `scrollY` for the destination. `setDirty(true)` makes `navigate` return `blocked` instead of leaving, and an unmatched path returns `not-found`. The demo runs 100 navigations: params parse 50 of 50 times, 50 back steps restore scroll, and one dirty navigation is blocked.
+`createRouter(routes)` keeps a history stack of `{ pathname, scrollY, key }` entries and an index. `setScrollY` records the scroll position in the current entry, so the entry you leave keeps it. `navigate` matches the path against compiled patterns such as `/users/:id`, then pushes or replaces. `back` and `forward` move the index, and `getScrollY` reads the `scrollY` stored in the destination entry. `setDirty(true)` makes `navigate` return `blocked` instead of leaving, and an unmatched path returns `not-found`. The demo runs 50 navigations and 50 back steps: params parse 50 of 50 times, all 50 back steps restore the saved scroll, and one more navigation, made after `setDirty(true)`, is blocked.
 
 Route-level state (filters, scroll position, a selected tab) belongs to the route and its URL; a global store suits data that several routes share, such as the signed-in user.
 
@@ -62,7 +62,7 @@ RESULT: params 50/50; scroll restores 50; blocked 1.
 
 ## Trade-offs
 
-Client routing gives instant transitions and shared layout state, but you now own scroll restoration, focus on route change and a loading state for lazy route chunks. A full page load per route is simpler and cache-friendly, and a hybrid keeps content pages server-rendered while using client routing only inside the app shell. Route loaders start data fetching at navigation time to avoid the waterfalls from chapter 07, at the cost of a pending state on every navigation.
+Client routing gives instant transitions and shared layout state, but you now own scroll restoration, focus on route change and a loading state for lazy route chunks. A full page load per route is simpler and cache-friendly, and a hybrid keeps content pages server-rendered while using client routing only inside the app shell. Route loaders start data fetching at navigation time to avoid the waterfalls from chapter 07, at the cost of a pending state while each navigation's loaders run.
 
 Long-lived tabs make every release a compatibility problem: old code keeps calling the new API until the tab reloads. Keep old chunks for at least as long as tabs stay open, and turn a release into a full load at the next navigation, where the user is leaving the page anyway.
 
@@ -71,10 +71,10 @@ Long-lived tabs make every release a compatibility problem: old code keeps calli
 ## How it's done in production
 
 - MDN [History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API): `pushState`, `popstate` and what a router builds on
-- MDN [`history.scrollRestoration`](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration): turn off the browser's guess and restore scroll yourself
+- MDN [`history.scrollRestoration`](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration): set it to `manual` and the page, not the browser, restores scroll
 - React Router [`useBlocker`](https://reactrouter.com/api/hooks/useBlocker): a production take on the dirty-form blocker
 - MDN [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API): the newer platform primitive for intercepting navigations
-- web.dev [Back/forward cache](https://web.dev/articles/bfcache): why pages restored from bfcache skip your router entirely
+- web.dev [Back/forward cache](https://web.dev/articles/bfcache): Back from another page can restore your whole app from memory without starting it again; in-app navigations never use it
 
 ## Interview angle
 
@@ -110,5 +110,5 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 - [Chapter 17](../../part-04/17-code-splitting/) (code splitting): per-route chunks and preload on hover
 - [Chapter 07](../../part-02/07-request-waterfalls/) (request waterfalls): route loaders versus fetch-on-render
-- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): what the server must know about the route
-- [Chapter 21](../../part-04/21-accessible-patterns/) (accessible patterns): move focus to the new view after navigation
+- [Chapter 26](../26-ssr-hydration/) (SSR and hydration): server HTML for the first view, and what hydrating it costs
+- [Chapter 21](../../part-04/21-accessible-patterns/) (accessible patterns): moving and restoring focus, and live-region announcements

@@ -52,7 +52,7 @@ sse.push({ id: "11", data: "e11" });
 sse.push({ id: "12", data: "e12" });
 const gap = sse.replayFrom("10");
 
-section("SIMULATION: 30% drop-like storm — naive vs backoff+jitter; SSE replay");
+section("SIMULATION: reconnect storm — naive vs backoff+jitter; SSE replay");
 section("[1/3] Reconnect after 20 drops");
 table(
   ["client", "attempts", "totalOpens", "activeSockets"],

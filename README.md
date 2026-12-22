@@ -83,7 +83,7 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 25 | [25 · Client Routing](chapters/part-06/25-client-routing/) | params 50/50; scroll restores 50; blocked 1. |
 | 26 | [26 · SSR & Hydration](chapters/part-06/26-ssr-hydration/) | Date.now → 1 mismatch(es); stable → 0; random×10 → 10. |
 | 27 | [27 · Web Workers](chapters/part-06/27-web-workers/) | main blocked 220ms; worker main blocked 2ms. |
-| 28 | [28 · Realtime Transport](chapters/part-06/28-realtime-transport/) | naive opens 20; backoff opens 4; SSE replay 2. |
+| 28 | [28 · Realtime Transport](chapters/part-06/28-realtime-transport/) | naive opens 21; backoff opens 4; SSE replay 2. |
 | 29 | [29 · React Reconciliation Model](chapters/part-07/29-react-reconciliation-model/) | same props → 0 child work; prop change → 3 child work. |
 | 30 | [30 · React Keys, Lists & Effects](chapters/part-07/30-react-keys-lists-effects/) | index swaps 2; stable swaps 0; leak listeners 5; clean after unmount 0. |
 | 31 | [31 · React Concurrent Model](chapters/part-07/31-react-concurrent-model/) | commit order: urgent-click → transition-list; fallback visible 100ms. |
