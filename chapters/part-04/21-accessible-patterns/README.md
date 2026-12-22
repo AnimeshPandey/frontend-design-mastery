@@ -75,13 +75,13 @@ RESULT: cycle cancel→confirm→close-x→cancel→close-x; restored=open-modal
 
 | | Focus trap | Inert background |
 |---|---|---|
-| Tab | Cycles inside | Also needs inert/aria-modal |
+| Tab | Cycles inside | Skips the page, then goes to browser controls |
 | Restore | Must save opener | Same |
 | Nested | Stack traps carefully | Harder |
 
 A trap alone does not hide the page behind it from assistive tech, so pair it with inert or aria-modal. Nested dialogs need a stack of traps and openers, otherwise closing the inner one drops focus to the page.
 
-The custom select is the pattern teams most often rebuild badly. Since Chrome 135, CSS `appearance: base-select` lets you style a native `<select>`, its options and its `::picker(select)` popup while the browser keeps the keyboard handling, focus and accessibility semantics. Other engines do not support it yet and show the ordinary select instead, which is a working fallback, so treat the styling as progressive enhancement. Build an ARIA listbox or combobox by hand only when you need behavior a select cannot have, such as typing to filter.
+Teams often rebuild the select from scratch just to style it. Since Chrome 135, CSS `appearance: base-select` lets you style a native `<select>`, its options and its `::picker(select)` popup while the browser keeps the keyboard handling, focus and accessibility semantics. Safari added it in version 27; Firefox has not shipped it yet and shows the ordinary select instead, which is a working fallback, so treat the styling as progressive enhancement. Build an ARIA listbox or combobox by hand only when you need behavior a select cannot have, such as typing to filter.
 
 Batch announcements by time, not by event: a screen reader speaks one thing at a time, so every extra utterance delays the next and talks over the person using the page. Count the batch, and keep the details in the panel, where they can be read at the user's pace.
 
@@ -91,15 +91,15 @@ Batch announcements by time, not by event: a screen reader speaks one thing at a
 
 - APG [Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 - MDN [ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions): polite, assertive, and when announcements are dropped
-- MDN [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog): native modal behaviour, focus handling and `inert` backdrop
-- MDN [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion): respecting motion settings in carousels and dialogs
+- MDN [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog): native modal behaviour, focus handling and making the rest of the page `inert`
+- MDN [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion): detecting the user's setting to minimize non-essential motion
 - MDN [Customizable select elements](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) and Chrome's [customizable select](https://developer.chrome.com/blog/a-customizable-select): styling a native select with `appearance: base-select`
 
 ## Interview angle
 
-1. How would you build an accessible modal dialog? *Hint:* Use role dialog with `aria-modal`, move focus in, trap Tab, close on Escape and restore focus to the opener: the demo cycled cancel, confirm, close and back, and restored the open button. *Follow-up:* How do nested popovers change it (challenge 1)?
-2. When do you use polite and when assertive live regions? *Hint:* Polite waits for the screen reader to finish and suits status updates; assertive interrupts and is reserved for urgent errors (challenge 2 queues both). *Follow-up:* Which would you use for a form validation error?
-3. Why does focus restoration after close matter? *Hint:* Without it, keyboard and screen reader users land at the top of the page and lose their place. *Follow-up:* Where does focus go if the opener was removed?
+1. How would you build an accessible modal dialog? *Hint:* Use role dialog with `aria-modal`, move focus in, trap Tab, close on Escape and restore focus to the opener: the demo cycled cancel, confirm, close and back, and restored the open button. *Follow-up:* How do nested dialogs change it (challenge 1)?
+2. When do you use polite and when assertive live regions? *Hint:* Polite waits for a pause in speech or typing and suits status updates; assertive interrupts and is reserved for urgent errors (challenge 2 queues both). *Follow-up:* Which would you use for a form validation error?
+3. Why does focus restoration after close matter? *Hint:* Without it, focus falls back to the document body, so keyboard and screen reader users lose their place. *Follow-up:* Where does focus go if the opener was removed?
 4. How should a notifications panel announce a burst? *Hint:* Announcing every event spoke for 196.2 s over 30 minutes and each message waited 3901 ms on average; a count after 1 s of quiet needed 37.2 s. *Follow-up:* How long should the quiet period be?
 5. What goes wrong if you simply replace the live region's text? *Hint:* Text overwritten before the screen reader reaches it is never spoken: 55 of 109 notifications were dropped silently. *Follow-up:* How would you notice this in testing?
 6. How do you keep the first notification prompt without spamming? *Hint:* Announce the first message at once and count the rest: mean delay 1318 ms against 1665 ms for a count alone. *Follow-up:* When would you announce nothing at all?

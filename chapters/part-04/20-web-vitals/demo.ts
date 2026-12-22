@@ -23,7 +23,7 @@ const base: Trace = {
 const withLongTask: Trace = {
   events: [
     ...base.events,
-    { type: "long-task", atMs: 1480, durationMs: 220 },
+    { type: "long-task", atMs: 1480, durationMs: 240 },
   ],
 };
 

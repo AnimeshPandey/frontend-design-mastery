@@ -47,7 +47,7 @@ export function largestContentfulPaint(trace: Trace): {
   let best: PaintEvent | null = null;
   for (const e of trace.events) {
     if (e.type !== "paint") continue;
-    if (!best || e.size > best.size || (e.size === best.size && e.atMs > best.atMs)) {
+    if (!best || e.size > best.size) {
       best = e;
     }
   }
@@ -66,13 +66,13 @@ export function interactionToNextPaint(trace: Trace): number {
       worst = Math.max(worst, e.durationMs);
     }
   }
-  // Long tasks overlapping interactions inflate INP in this model.
+  // A long task running when the input arrives delays it until the task ends.
   for (const e of trace.events) {
     if (e.type !== "long-task") continue;
     for (const i of trace.events) {
       if (i.type !== "interaction") continue;
       if (e.atMs <= i.atMs && e.atMs + e.durationMs >= i.atMs) {
-        worst = Math.max(worst, i.durationMs + e.durationMs);
+        worst = Math.max(worst, i.durationMs + e.atMs + e.durationMs - i.atMs);
       }
     }
   }
