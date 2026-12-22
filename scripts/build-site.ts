@@ -58,7 +58,7 @@ const CSS = `:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-ser
 nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.5rem 0;border-bottom:1px solid #ddd;margin-bottom:1rem}
 a{color:#0b57d0}pre{background:#f5f5f5;padding:.75rem;overflow-x:auto;border-radius:4px}code{font-size:.9em}
 table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #ddd;padding:.3rem .5rem;vertical-align:top}
-img{max-width:100%}blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;color:#555}
+img{max-width:100%}:not(pre)>code{overflow-wrap:anywhere}blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;color:#555}
 button{font:inherit;padding:.4rem .8rem;margin:.2rem .4rem .2rem 0}.card{border:1px solid #ddd;border-radius:6px;padding:1rem;margin:1rem 0}
 footer{border-top:1px solid #ddd;margin-top:2rem;padding:1rem 0;font-size:.9em}.parts li{margin:.35rem 0}.nw{white-space:nowrap}
 @media (prefers-color-scheme:dark){body{background:#111;color:#e6e6e6}a{color:#8ab4f8}pre{background:#1e1e1e}th,td,nav,.card,footer{border-color:#333}}`;
@@ -117,20 +117,22 @@ const cards = readFileSync(join(ROOT, "flashcards/frontend-design-mastery.tsv"),
   return { ch: /^ch(\d+)/.exec(tags!)![1], level: /level::(L\d)/.exec(tags!)?.[1], q, a, f };
 });
 
+// A card that mentions </script> must not close the tag.
+const embed = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 const PICKER = `<label>Level <select id="level"><option value="">All</option><option>L3</option><option>L4</option><option>L5</option><option>L6</option></select></label> <label>Chapter <input id="ch" size="3" inputmode="numeric" placeholder="any"></label> <button id="go">Shuffle</button><p id="count" aria-live="polite"></p>`;
 const SHARED = `const $=(id)=>document.getElementById(id);let seed=1;const rand=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
 function pool(all){const lv=$("level").value,ch=$("ch").value.padStart(2,"0");const p=all.filter(x=>(!lv||x.level===lv)&&($("ch").value===""||x.ch===ch));for(let i=p.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p}
 function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}`;
 
 writeFileSync(join(OUT, "quiz.html"), page("Quiz", "quiz.html", `<h1>Quiz</h1>${PICKER}<div id="q"></div>
-<script>const QUIZ=${JSON.stringify(quiz)};${SHARED}
+<script>const QUIZ=${embed(quiz)};${SHARED}
 let list=[],i=0,right=0;function show(){const box=$("q");box.replaceChildren();if(i>=list.length){box.append(el("p",list.length?"Done: "+right+" of "+list.length+" right.":"No questions match."));return}
 const x=list[i],card=el("div");card.className="card";card.append(el("p","Chapter "+x.ch+" · "+x.level+" · question "+(i+1)+" of "+list.length),el("h2",x.prompt));
 const why=el("p");why.setAttribute("aria-live","polite");x.options.forEach((o,k)=>{const b=el("button",String.fromCharCode(65+k)+". "+o);b.onclick=()=>{if(why.textContent)return;if(k===x.answer)right++;why.textContent=(k===x.answer?"Right. ":"Not quite: "+String.fromCharCode(65+x.answer)+". ")+x.why;const n=el("button","Next");n.onclick=()=>{i++;show()};card.append(n);n.focus()};card.append(b,el("br"))});card.append(why);box.append(card)}
 $("go").onclick=()=>{seed=Date.now()%2147483648;list=pool(QUIZ).slice(0,10);i=0;right=0;$("count").textContent=list.length+" questions";show()};list=pool(QUIZ).slice(0,10);show();</script>`));
 
 writeFileSync(join(OUT, "flashcards.html"), page("Flashcards", "flashcards.html", `<h1>Flashcards</h1>${PICKER}<div id="c"></div><p>Or import <a href="https://github.com/AnimeshPandey/frontend-design-mastery/blob/main/flashcards/frontend-design-mastery.anki.txt">the Anki file</a>.</p>
-<script>const CARDS=${JSON.stringify(cards)};${SHARED}
+<script>const CARDS=${embed(cards)};${SHARED}
 let list=[],i=0;function show(){const box=$("c");box.replaceChildren();if(!list.length){box.append(el("p","No cards match."));return}const x=list[i%list.length],card=el("div");card.className="card";
 card.append(el("p","Chapter "+x.ch+" · "+x.level+" · card "+(i%list.length+1)+" of "+list.length),el("h2",x.q));const back=el("div");back.hidden=true;back.append(el("p",x.a),el("p","Follow-up: "+x.f));
 const flip=el("button","Show answer");flip.onclick=()=>{back.hidden=!back.hidden;flip.textContent=back.hidden?"Show answer":"Hide answer"};const next=el("button","Next card");next.onclick=()=>{i++;show();$("c").querySelector("button").focus()};card.append(flip,next,back);box.append(card)}
