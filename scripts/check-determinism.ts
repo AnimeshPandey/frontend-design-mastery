@@ -44,19 +44,28 @@ for (const dir of [...demoDirs, join(ROOT, "lib")]) {
 }
 
 const tsxCli = join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
-const run = (demo: string, tz: string) =>
+const TIMEOUT_MS = 180_000;
+const runOnce = (demo: string, tz: string) =>
   spawnSync(process.execPath, [tsxCli, demo], {
     cwd: ROOT,
     encoding: "utf8",
     env: { ...process.env, FORCE_COLOR: "0", TZ: tz, LANG: tz === "UTC" ? "en_US.UTF-8" : "de_DE.UTF-8" },
-    timeout: 60_000,
-  }).stdout ?? "";
+    timeout: TIMEOUT_MS,
+  });
+// A run killed by the timeout on a loaded machine gets one retry before it counts.
+const run = (demo: string, tz: string) => {
+  const r = runOnce(demo, tz);
+  return r.status === 0 ? r : runOnce(demo, tz);
+};
 for (const dir of demoDirs) {
   const demo = join(dir, "demo.ts");
   if (!existsSync(demo)) continue;
   const a = run(demo, "UTC");
   const b = run(demo, "Pacific/Chatham");
-  if (a !== b) problems.push(`${relative(ROOT, dir)}: demo output differs between two runs (TZ and locale changed)`);
+  const failed = [a, b].find((r) => r.status !== 0);
+  const timedOut = (failed?.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT";
+  if (failed) problems.push(`${relative(ROOT, dir)}: demo ${timedOut ? `ran past ${TIMEOUT_MS / 1000} s twice` : `exited ${failed.status}`}`);
+  else if (a.stdout !== b.stdout) problems.push(`${relative(ROOT, dir)}: demo output differs between two runs (TZ and locale changed)`);
 }
 
 if (problems.length) {

@@ -92,7 +92,7 @@ Storage decides what injected script can copy; lifetime and revocation decide ho
 4. What protects against malware that copies the browser profile? *Hint:* Not storage: the 30-day cookie still gave 11.9 h until detection, and only the 8 h session cut it to 3.2 h, at 22 sign-ins a month. *Follow-up:* How do device-bound sessions change this?
 5. How do SameSite Lax, Strict and None differ? *Hint:* Strict never sends the cookie cross-site, Lax sends it on top-level GET navigations, and None also sends it cross-site where third-party cookies are allowed, but requires Secure. *Follow-up:* Why does a state-changing GET stay open to CSRF under Lax?
 6. How do you defend a cookie session against CSRF? *Hint:* SameSite plus an anti-CSRF token or a custom header check, and verify the Origin (challenge 2 compares double-submit with SameSite). *Follow-up:* Why is a CORS policy not a CSRF defence?
-7. How should refresh token rotation behave? *Hint:* Issue a new refresh token on each use and invalidate the old one (challenge 1); reuse of an old one means theft, so revoke the active one too. *Follow-up:* What does the user see when reuse is detected?
+7. How should refresh token rotation behave? *Hint:* Issue a new refresh token on each use and invalidate the old one; reuse of an old one means theft, so revoke the active one too (challenge 1 builds both). *Follow-up:* What does the user see when reuse is detected?
 8. What must be cleared on logout? *Hint:* The server session, cookies, local and session storage, caches and in-memory tokens, plus a server-side revoke. *Follow-up:* How do you log out other devices?
 
 ## Red flags
@@ -104,7 +104,7 @@ Storage decides what injected script can copy; lifetime and revocation decide ho
 
 ## Challenges
 
-1. **`createRefreshRotator`**: rotate refresh tokens and invalidate the previous one.
+1. **`createRefreshRotator`**: rotate refresh tokens, reject the previous one, and revoke the family when an old one is replayed.
 2. **`createCsrfGuard`**: compare double-submit tokens against cross-site requests.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-05/23-tokens-and-storage).

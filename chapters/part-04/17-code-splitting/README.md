@@ -104,7 +104,7 @@ Prefetching trades bytes for waiting. Fetch everything only when the app is smal
 
 ## Challenges
 
-1. **`createBundleGraphWithShared`**: attribute a shared module's bytes once, so the second route downloads only its own chunk.
+1. **`createBundleGraphWithShared`**: attribute a shared module's bytes once, to the first route that loads it, so the second route downloads only its own chunk.
 2. **`createVisibleImport`**: start the download when a sentinel becomes visible, through `onVisible(nowMs)`.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-04/17-code-splitting).

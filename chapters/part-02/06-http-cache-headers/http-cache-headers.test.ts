@@ -16,10 +16,10 @@ describe("evaluate", () => {
     expect(r.ageMs).toBe(30_000);
   });
 
-  it("fresh responses never require network under policy (property)", () => {
-    for (const age of [0, 1, 59_999, 60_000]) {
+  it("property: fresh only while its age is below max-age (RFC 9111 §4.2)", () => {
+    for (const age of [0, 1, 59_999, 60_000, 60_001]) {
       const r = evaluate({ url: "/a" }, base(), age);
-      if (age <= 60_000) {
+      if (age < 60_000) {
         expect(r.outcome).toBe("HIT");
       } else {
         expect(r.outcome).not.toBe("HIT");

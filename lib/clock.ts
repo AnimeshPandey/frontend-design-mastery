@@ -61,18 +61,20 @@ export function fakeClock(startMs = 0): FakeClock {
   return api;
 }
 
+// A macrotask turn runs every queued microtask, however long the await chain.
+const drain = () => new Promise<void>((r) => setImmediate(r));
+
 /**
  * Advance time while draining microtasks so `await` chains can schedule the next timer.
  * Needed when fake timeouts resolve Promises that then start more work.
  */
 export async function advanceAsync(clock: FakeClock, ms: number): Promise<void> {
   const target = clock.now() + Math.max(0, ms);
+  await drain();
   while (clock.now() < target) {
-    const step = Math.min(10, target - clock.now());
-    clock.advance(step);
-    await Promise.resolve();
+    clock.advance(1);
+    await drain();
   }
-  await Promise.resolve();
 }
 
 /** Keep advancing until `work` settles, or `maxMs` elapses on the fake clock. */
@@ -95,13 +97,10 @@ export async function settle<T>(
     },
   );
   const start = clock.now();
+  await drain();
   while (!done && clock.now() - start <= maxMs) {
-    // 1ms steps so Promise continuations can schedule the next timeout on the true "now".
     clock.advance(1);
-    await Promise.resolve();
-  }
-  if (!done) {
-    await new Promise<void>((r) => setImmediate(r));
+    await drain();
   }
   if (!done) throw new Error(`settle timed out after ${maxMs}ms on fake clock`);
   if (error !== undefined) throw error;
