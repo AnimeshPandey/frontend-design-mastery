@@ -16,6 +16,8 @@ describe("Challenge 1 — selection with prerequisites", () => {
     expect(selectWithPrerequisites(items, 20, { "server components": ["framework major upgrade"] })).toEqual({ chosen: ["framework major upgrade", "server components", "flaky tests"], value: 70 });
     expect(selectWithPrerequisites(items, 13, { "server components": ["framework major upgrade"] })).toEqual({ chosen: ["checkout redesign", "error monitoring"], value: 47 });
     expect(selectWithPrerequisites(items, 20, { "server components": ["framework major upgrade"], "framework major upgrade": ["error monitoring"] })).toEqual({ chosen: ["checkout redesign", "flaky tests", "error monitoring"], value: 67 });
+    const mutual = { "server components": ["framework major upgrade"], "framework major upgrade": ["server components"] };
+    expect(selectWithPrerequisites(items, 20, mutual)).toEqual({ chosen: ["framework major upgrade", "server components", "flaky tests"], value: 70 });
     expect(selectWithPrerequisites(items, 0, {})).toEqual({ chosen: [], value: 0 });
   });
 });

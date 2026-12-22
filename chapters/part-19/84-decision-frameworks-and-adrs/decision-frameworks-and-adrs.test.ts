@@ -29,6 +29,20 @@ describe("weighted matrix", () => {
     }
     expect(checked).toBeGreaterThan(200);
   });
+
+  it("names the option that wins just past a three-way tie", () => {
+    const m = {
+      options: ["SPA", "SSR", "islands", "RSC"],
+      criteria: ["performance", "familiarity", "SEO", "interactivity", "cost"],
+      scores: [[2, 5, 2, 5, 5], [3, 4, 5, 4, 3], [5, 2, 5, 3, 4], [4, 2, 5, 4, 3]],
+    };
+    const w = [0.3, 0.25, 0.15, 0.15, 0.15];
+    for (const j of [0, 1]) {
+      const f = flipPoint(m, w, j)!;
+      expect(f.to).toBe("SPA");
+      expect(winner(m, reweight(w, j, f.delta * 1.001))).toBe("SPA");
+    }
+  });
 });
 
 describe("doors", () => {

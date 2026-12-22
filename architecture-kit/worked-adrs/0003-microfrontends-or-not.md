@@ -16,7 +16,7 @@ Six product-area teams ship one SPA from one repository with one deploy. The tea
 | Option | Cost to adopt | Effect on the key metric | Risk | Reversibility |
 |--------|---------------|--------------------------|------|---------------|
 | Keep current (one SPA, layer teams, one deploy) | none | 78% of pull requests cross teams | medium: lead time keeps growing | two-way |
-| Modular monolith: stream-aligned teams, enforced boundaries, platform releases | medium: re-slice ownership, boundary checks | 25% cross teams after re-slicing, 9% with versioned platform releases (chapter 86) | low | two-way |
+| Modular monolith: stream-aligned teams, enforced boundaries, platform releases | medium: re-slice ownership, boundary checks | 25% cross teams after re-slicing, 9% with versioned platform releases (chapter 86) | low | one-way: re-slicing ownership affects every team (chapter 84) |
 | Module federation microfrontends | high: runtime contracts, shared-dependency policy | independent deploys; 100 KB saved only if versions stay aligned | high: version skew, failures at runtime instead of build time | one-way once teams depend on it |
 | Iframe composition | medium | strong isolation (chapter 36) | high: duplicated runtime, focus, routing and accessibility across frames | two-way |
 

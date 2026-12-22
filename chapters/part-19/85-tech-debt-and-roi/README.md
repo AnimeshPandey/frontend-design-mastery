@@ -75,16 +75,16 @@ RESULT: ranking by value per point picks 4 initiatives worth 129; the best combi
 
 ## Trade-offs
 
-Putting debt and features on one scale, cost of delay, is what lets debt compete at all; the price is that every value is an estimate, often off by a factor of two, so the ranking matters more than the numbers. Exhaustive search is fine for a quarter's worth of candidates and pointless precision if the values are guesses; its real use is showing that a big item was dropped only because of packing. A payback estimate is only as good as its weakest assumption, so show the range rather than one week, and measure the assumption (how long engineers actually wait for CI) before and after. Some debt never pays back in engineering time and is still worth doing for reliability, security or hiring; say so instead of inventing savings.
+Putting debt and features on one scale, cost of delay, is what lets debt compete at all; the price is that every value is a rough estimate, so the ranking matters more than the numbers. Exhaustive search is fine for a quarter's worth of candidates and pointless precision if the values are guesses; its real use is showing that a big item was dropped only because of packing. A payback estimate is only as good as its weakest assumption, so show the range rather than one week, and measure the assumption (how long engineers actually wait for CI) before and after. Some debt never pays back in engineering time and is still worth doing for reliability, security or hiring; say so instead of inventing savings.
 
-**Model limits:** values and sizes are fixed point estimates, items are independent with no prerequisites, capacity is a single number, savings are linear in minutes saved, adoption ramps linearly, there is no discounting, and blocked time is the only cost of slow CI (no context switching or batching of changes).
+**Model limits:** values and sizes are fixed point estimates, items are independent with no prerequisites, capacity is a single number, `optimum` searches every subset, so it refuses more than 30 items, savings are linear in minutes saved, adoption ramps linearly, there is no discounting, and blocked time is the only cost of slow CI (no context switching or batching of changes).
 
 ## How it's done in production
 
 - [Black Swan Farming: cost of delay](https://blackswanfarming.com/cost-of-delay/): pricing delay so debt and features compete on one scale
 - [Martin Fowler: technical debt](https://martinfowler.com/bliki/TechnicalDebt.html) and [the debt quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html): what counts as debt and how it was taken on
 - [Martin Fowler: is high quality software worth the cost?](https://martinfowler.com/articles/is-quality-worth-cost.html): why internal quality speeds teams up within weeks
-- [DORA](https://dora.dev/): delivery metrics to measure before and after a platform investment
+- [DORA: software delivery metrics](https://dora.dev/guides/dora-metrics/): what to measure before and after a platform investment
 - [Bazel: remote caching](https://bazel.build/remote/caching): the kind of build investment priced here (chapter 65)
 - [Knapsack problem](https://en.wikipedia.org/wiki/Knapsack_problem), [payback period](https://en.wikipedia.org/wiki/Payback_period) and [net present value](https://en.wikipedia.org/wiki/Net_present_value): the methods behind the selection and the payback
 
