@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.1.0
+
+Fact-checked: every checkable claim in the 143 chapters is checked against a primary source or by running the code, and 24 more chapters gain a third comparison. Counts are unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.
+
+- `docs/checks/` holds one record per part, also on the docs site: each claim, the source it was checked against, the verdict and what changed. Of 6919 claims, 3238 were correct, 270 fixed, 833 tightened, 61 softened for want of a primary source, and 2517 match the demo output.
+- Each fix changes the README, demo, tests, quiz and flashcard source together. Where a chapter's figure or claim changed, the summary rows in the README and part READMEs, the cheat sheet, glossary, mock interviews, worked ADRs 0003 and 0013, the labs README and `concepts.json` follow it.
+- Model fixes: `lib/clock`'s `settle` and `advanceAsync` no longer resume await chains 1 ms late per hop; 06 treats an age equal to max-age as stale everywhere; 85's `optimum` refuses more than 30 items instead of overflowing its subset mask; 91's `applyPatch` test op compares objects structurally; 97's scheduled plan changes are always one step up; 121 no longer counts forged audit events that were lost (50 → 44 per 10,000); 125 averages messages readable with stolen keys over the groups with a theft (965 → 9842, 22 → 223). 85, 91, 97, 121 and 125 each come with a test that failed before the fix.
+- Challenge fixes: 10 and 17 test the behaviour they name; 23 requires refresh-token reuse detection (RFC 9700 §4.14.2); 83's expected `Vary` list names every header the hints set; 85 adds a mutual-prerequisite case; 117 no longer counts `allow-top-navigation-to-custom-protocols` as top-page navigation. The solutions branch answers all of them.
+- Chapters 53-63, 67, 69-71, 73, 75-77, 80, 82, 83, 90 and 134 each add a third comparison, as 01-41 did in v2.8.0: a `[3/3]` table in the demo with a third RESULT line, a hand-computed unit test, README paragraphs and a Model limits line on the new numbers, and interview questions rewritten around them. A few examples: 53 runs five retry policies against a slowdown caused by load, 61 counts the pixels each downsampler draws wrong (M4 none), 62 replays a time-zone rule change with five days' notice, 77 runs the isolation plans in three engines, and 134 asks what install-time provenance checks stop.
+- CI and site: `test:challenges-should-fail` retries a file that crashed before collecting tests; `check:determinism` allows 180 s with one retry and reports a timeout as one; `check:contract` requires each diagram's title to match its README heading; a pull request's Pages run no longer cancels the deploy from `main`. The unit suite has 687 tests in 148 files.
+
 ## v3.0.1
 
 Links and results for readers outside the repo. No chapter content changes.
