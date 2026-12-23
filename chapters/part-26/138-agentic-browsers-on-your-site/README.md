@@ -77,7 +77,7 @@ The browser vendors are adding their own defenses. Google describes a separate m
 ## How it's done in production
 
 - [Google: architecting security for agentic capabilities in Chrome](https://blog.google/security/architecting-security-for-agentic/): indirect prompt injection as the main threat, a user alignment critic that sees only metadata about each action, agent origin sets, and confirmations before consequential actions
-- [Anthropic: piloting Claude in Chrome](https://claude.com/blog/claude-for-chrome): 123 test cases across 29 attack scenarios, attack success cut from 23.6% to 11.2%, high-risk site categories blocked, and confirmation before publishing, purchasing or sharing personal data
+- [Anthropic: piloting Claude in Chrome](https://claude.com/resources/articles/claude-for-chrome): 123 test cases across 29 attack scenarios, attack success cut from 23.6% to 11.2%, high-risk site categories blocked, and confirmation before publishing, purchasing or sharing personal data
 - [Anthropic: mitigating prompt injection in browser use](https://www.anthropic.com/research/prompt-injection-defenses): attack success against an adaptive attacker, with improved safeguards, of 1.4% for Claude Opus 4.5, 1.9% for Sonnet 4.5 and 2.4% for Haiku 4.5
 - [Brave: indirect prompt injection in Perplexity Comet](https://brave.com/blog/comet-prompt-injection/): instructions hidden in a Reddit comment that led an agent to send the user's email address and one-time code to the attacker
 - [OWASP LLM01: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): direct and indirect injection, and mitigations such as input and output filtering, least privilege, human approval for high-risk actions and separating untrusted content

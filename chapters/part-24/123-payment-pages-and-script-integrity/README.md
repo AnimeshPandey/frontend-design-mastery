@@ -98,7 +98,7 @@ Hosted fields give up some control over the card form's look and behavior, and i
 - [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/): PCI DSS v4.0.1, including requirements 6.4.3 and 11.6.1
 - [PCI SSC: updates for SAQ A merchants](https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a): the January 2025 change to SAQ A eligibility
 - [MDN: Integrity-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Integrity-Policy): requiring integrity metadata for scripts (styles only behind a flag in Firefox), with reporting
-- [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) and [the SRI specification](https://w3c.github.io/webappsec-subresource-integrity/): hashes, the strongest algorithm rule, and CORS
+- [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity) and [the SRI specification](https://w3c.github.io/webappsec-subresource-integrity/): hashes, the strongest algorithm rule, and CORS
 - [Content Security Policy Level 3](https://www.w3.org/TR/CSP3/): allowlists, nonces, hashes and reporting
 - [Stripe integration security guide](https://docs.stripe.com/security/guide): the CSP directives Stripe.js and Checkout need
 - [Adyen: API only with encrypted card data](https://docs.adyen.com/payment-methods/cards/custom-card-integration/): the Custom Card Component renders card fields in iframes served by Adyen

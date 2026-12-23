@@ -98,13 +98,13 @@ Exchanging tokens adds a call to the authorization server for every task and eve
 
 ## How it's done in production
 
-- [RFC 8693: OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693): subject and actor tokens, the `act` and `may_act` claims
-- [RFC 8707: Resource Indicators](https://www.rfc-editor.org/rfc/rfc8707) and [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449): audience-bound and sender-constrained tokens
-- [RFC 9396: Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396) and [OpenID CIBA](https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html): asking the user to approve one described action on another device
-- [RFC 9728: Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728): how an agent finds the authorization server for an API
+- [RFC 8693: OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html): subject and actor tokens, the `act` and `may_act` claims
+- [RFC 8707: Resource Indicators](https://www.rfc-editor.org/rfc/rfc8707.html) and [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449.html): audience-bound and sender-constrained tokens
+- [RFC 9396: Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396.html) and [OpenID CIBA](https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html): asking the user to approve one described action on another device
+- [RFC 9728: Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728.html): how an agent finds the authorization server for an API
 - [MCP: authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices): resource indicators, audience checks and the ban on token passthrough
-- [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700): restricted audiences and sender-constrained tokens
-- [RFC 10092: OAuth Identity and Authorization Chaining Across Domains](https://www.rfc-editor.org/rfc/rfc10092): delegation across trust domains
+- [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700.html): restricted audiences and sender-constrained tokens
+- [RFC 10092: OAuth Identity and Authorization Chaining Across Domains](https://www.rfc-editor.org/rfc/rfc10092.html): delegation across trust domains
 - [OWASP: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): the risk this chapter limits
 
 ## Interview angle

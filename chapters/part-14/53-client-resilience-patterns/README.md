@@ -74,7 +74,7 @@ When failures come from load, the question changes from how many requests a retr
 
 ## How it's done in production
 
-- Marc Brooker (Amazon Builders' Library), [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/): retry budgets and why retries amplify load
+- Marc Brooker (Amazon Builders' Library), [Timeouts, retries and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter): retry budgets and why retries amplify load
 - Google SRE book, [Handling overload](https://sre.google/sre-book/handling-overload/) and [Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/): client-side throttling and retry limits
 - Martin Fowler, [Circuit breaker](https://martinfowler.com/bliki/CircuitBreaker.html) and Microsoft Azure Architecture Center, [Circuit breaker pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker): closed, open and half-open states
 - React, [Catching rendering errors with an error boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary): where boundaries go and what they catch

@@ -78,7 +78,7 @@ Step-up costs friction and some fraud: a fraction of fraudsters pass a passkey o
 
 ## How it's done in production
 
-- [EDPB Guidelines 2/2023 on the technical scope of Article 5(3) of the ePrivacy Directive](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy-directive_en): which techniques count as gaining access to a device, building on the 2014 opinion that covered fingerprinting
+- [EDPB Guidelines 2/2023 on the technical scope of Article 5(3) of the ePrivacy Directive](https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en): which techniques count as gaining access to a device, building on the 2014 opinion that covered fingerprinting
 - [W3C: Mitigating browser fingerprinting in web specifications](https://www.w3.org/TR/fingerprinting-guidance/): kinds of fingerprinting, including cookie-like re-identification that survives clearing cookies
 - [Chrome: Private State Tokens](https://developer.chrome.com/docs/privacy-security/private-state-tokens): issuers vouch for a browser after account use, a transaction or a challenge, and redeemers check the token without passive tracking
 - [OWASP Credential Stuffing Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html): multi-factor checks, and why IP blocking should never be the sole or primary defense

@@ -103,7 +103,7 @@ A separate domain costs a second deployment, its own TLS certificate and a CSP f
 - [MDN: CSP sandbox](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox) and [connect-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src): sandboxing by header and blocking the network
 - [Chromium: site isolation](https://www.chromium.org/Home/chromium-security/site-isolation/): which frames get their own process
 - [MDN: Worker.terminate()](https://developer.mozilla.org/en-US/docs/Web/API/Worker/terminate) and [Window.postMessage()](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage): stopping runaway code and checking who sent a message
-- [MDN: credentialless iframes](https://developer.mozilla.org/en-US/docs/Web/Security/IFrame_credentialless): loading a frame without the user's cookies
+- [MDN: credentialless iframes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/IFrame_credentialless): loading a frame without the user's cookies
 - [Figma: how we built the plugin system](https://www.figma.com/blog/how-we-built-the-figma-plugin-system/): a production design for running third-party code next to user data
 
 ## Interview angle

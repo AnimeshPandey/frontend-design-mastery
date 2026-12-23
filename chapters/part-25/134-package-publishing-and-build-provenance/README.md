@@ -95,8 +95,8 @@ Provenance is only worth checking against something. Requiring it everywhere ref
 ## How it's done in production
 
 - [CISA: widespread supply chain compromise impacting npm](https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem): how Shai-Hulud spread and what to rotate
-- [GitHub: our plan for a more secure npm supply chain](https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/): 7-day granular tokens, FIDO 2FA and trusted publishing
-- [GitHub changelog: npm trusted publishing is generally available](https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/) and [npm: trusted publishers](https://docs.npmjs.com/trusted-publishers): OIDC publishing, supported CI providers and disallowing tokens
+- [GitHub: our plan for a more secure npm supply chain](https://blog.github.com/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/): 7-day granular tokens, FIDO 2FA and trusted publishing
+- [GitHub changelog: npm trusted publishing is generally available](https://blog.github.com/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/) and [npm: trusted publishers](https://docs.npmjs.com/trusted-publishers): OIDC publishing, supported CI providers and disallowing tokens
 - [npm: generating provenance statements](https://docs.npmjs.com/generating-provenance-statements): what provenance links, the token-based example workflow, and what it does not guarantee
 - [npm: about registry signatures](https://docs.npmjs.com/about-registry-signatures) and [`npm audit signatures`](https://docs.npmjs.com/cli/v12/commands/npm-audit): what the registry signs, the mirror tampering it detects, and verifying signatures and attestations
 - [pnpm: supply chain security](https://pnpm.io/supply-chain-security), [build settings](https://pnpm.io/settings/build) and [resolution settings](https://pnpm.io/settings/dependency-resolution): `allowBuilds`, `minimumReleaseAge`, `trustPolicy` and `blockExoticSubdeps`

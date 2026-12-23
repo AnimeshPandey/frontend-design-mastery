@@ -69,13 +69,13 @@ A normalised cache key trades correctness risk for hit rate: dropping a paramete
 
 ## How it's done in production
 
-- [RFC 9111: HTTP caching](https://www.rfc-editor.org/rfc/rfc9111) and [MDN: `Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control): what shared caches may store and for how long
-- [RFC 5861: `stale-while-revalidate`](https://www.rfc-editor.org/rfc/rfc5861) and [web.dev: keeping things fresh](https://web.dev/articles/stale-while-revalidate): serving stale content while refreshing
-- [Cloudflare: cache keys](https://developers.cloudflare.com/cache/how-to/cache-keys/) and [MDN: `Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Vary): what decides whether two requests share an entry
-- [Fastly: shielding](https://developer.fastly.com/learning/concepts/shielding/): an origin shield in front of the origin
-- [Fastly: purging with surrogate keys](https://docs.fastly.com/en/guides/purging-api-cache-with-surrogate-keys): targeted invalidation by tag
+- [RFC 9111: HTTP caching](https://www.rfc-editor.org/rfc/rfc9111.html) and [MDN: `Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control): what shared caches may store and for how long
+- [RFC 5861: `stale-while-revalidate`](https://www.rfc-editor.org/rfc/rfc5861.html) and [web.dev: keeping things fresh](https://web.dev/articles/stale-while-revalidate): serving stale content while refreshing
+- [Cloudflare: cache keys](https://developers.cloudflare.com/cache/how-to/cache-keys/) and [MDN: `Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary): what decides whether two requests share an entry
+- [Fastly: shielding](https://www.fastly.com/documentation/guides/concepts/shielding/): an origin shield in front of the origin
+- [Fastly: purging with surrogate keys](https://www.fastly.com/documentation/guides/full-site-delivery/purging/working-with-surrogate-keys/): targeted invalidation by tag
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/): code at the edge that can rewrite cache keys and assemble variants
-- [RFC 9211: the `Cache-Status` header](https://www.rfc-editor.org/rfc/rfc9211): reporting hits, misses and stale responses per cache layer
+- [RFC 9211: the `Cache-Status` header](https://www.rfc-editor.org/rfc/rfc9211.html): reporting hits, misses and stale responses per cache layer
 
 ## Interview angle
 

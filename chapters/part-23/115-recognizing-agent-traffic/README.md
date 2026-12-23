@@ -100,10 +100,10 @@ Signatures move the cost to the operators: each one has to keep a private key sa
 
 - [IETF draft: HTTP Message Signatures for automated traffic](https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol) and [the Web Bot Auth working group](https://datatracker.ietf.org/wg/webbotauth/about/): signed agent requests and the key directory
 - [Registry and Signature Agent card draft](https://datatracker.ietf.org/doc/draft-meunier-webbotauth-registry/): an individual draft for a card describing an agent's identity, purpose, rate expectations and keys
-- [RFC 9421: HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421): components, parameters and verification
-- [RFC 7638: JWK Thumbprint](https://www.rfc-editor.org/rfc/rfc7638) and [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037): how `keyid` is computed, including Ed25519
+- [RFC 9421: HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421.html): components, parameters and verification
+- [RFC 7638: JWK Thumbprint](https://www.rfc-editor.org/rfc/rfc7638.html) and [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html): how `keyid` is computed, including Ed25519
 - [Cloudflare: Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/): verifying signed agents at a CDN
-- [Google: verifying Googlebot](https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot) and [OpenAI: crawlers and user agents](https://platform.openai.com/docs/bots): the reverse DNS and published address approach
+- [Google: verifying Googlebot](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) and [OpenAI: crawlers and user agents](https://developers.openai.com/api/docs/bots): the reverse DNS and published address approach
 - [MDN: 429 Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429): telling a client when to come back
 
 ## Interview angle

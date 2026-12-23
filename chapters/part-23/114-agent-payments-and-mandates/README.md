@@ -93,7 +93,7 @@ Open mandates need a person to state limits up front, and many people do not kno
 - [Stripe: agentic commerce](https://docs.stripe.com/agentic-commerce) and [shared payment tokens](https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens): tokens granted to one seller and limited by currency, maximum amount and expiry
 - [Universal Commerce Protocol](https://ucp.dev/latest/specification/overview/) and [UCP with AP2](https://ucp.dev/documentation/ucp-and-ap2/): the `/.well-known/ucp` manifest and mandates as an extension
 - [Google: Under the hood of UCP](https://developers.googleblog.com/en/under-the-hood-universal-commerce-protocol-ucp/): how retailers expose checkout to agents
-- [Visa Intelligent Commerce](https://developer.visa.com/capabilities/visa-intelligent-commerce): the network side of agent payments
+- [Visa Intelligent Commerce](https://developer.visa.com/docs/visa-intelligent-commerce): the network side of agent payments
 - [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests): what a processor does with a repeated key
 
 ## Interview angle

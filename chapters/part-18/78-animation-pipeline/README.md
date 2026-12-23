@@ -67,7 +67,7 @@ Compositor animations are limited to a few properties (`transform`, `opacity`, f
 
 - [web.dev: rendering performance](https://web.dev/articles/rendering-performance) and [compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count): the pixel pipeline and which properties skip layout and paint
 - [web.dev: high-performance CSS animations](https://web.dev/articles/animations-guide): `transform` and `opacity`, and how to check in DevTools
-- [MDN: Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) and [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change): animations from script and layer hints
+- [MDN: Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) and [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change): animations from script and layer hints
 - [Paul Lewis: FLIP your animations](https://aerotwist.com/blog/flip-your-animations/): the original write-up of the technique
 - [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API): FLIP for whole page states, built into the browser
 - [Glenn Fiedler: fix your timestep](https://gafferongames.com/post/fix_your_timestep/) and [Ryan Juckett: damped springs](https://www.ryanjuckett.com/damped-springs/): stable physics with variable frame times

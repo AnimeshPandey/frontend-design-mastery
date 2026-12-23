@@ -69,7 +69,7 @@ A lockfile with a minimum release age trades freshness for safety: security fixe
 
 ## How it's done in production
 
-- [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) and the [W3C SRI specification](https://www.w3.org/TR/SRI/): the `integrity` attribute, hash format and how browsers choose the strongest algorithm
+- [MDN: Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity) and the [W3C SRI specification](https://www.w3.org/TR/SRI/): the `integrity` attribute, hash format and how browsers choose the strongest algorithm
 - [npm: package-lock.json](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json) and [`npm audit`](https://docs.npmjs.com/cli/v12/commands/npm-audit): pinned trees with integrity hashes and known-vulnerability checks
 - [npm: provenance statements](https://docs.npmjs.com/generating-provenance-statements) and [SLSA levels](https://slsa.dev/spec/v1.2/build-track-basics): proving a package was built from a given source by a given pipeline
 - [OpenSSF Scorecard](https://openssf.org/projects/scorecard/): automated checks of a dependency's maintenance and security practices

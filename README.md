@@ -288,7 +288,7 @@ All 38 mocks, each with Senior, Staff and Principal expectations ([LEVELS.md](in
 - Framework-free core chapters
 - Every chapter has a seeded property test, a diagram and at least 750 words (enforced by `check:contract`)
 - Claims checked one by one against primary sources: [docs/checks/](docs/checks/) records the source, verdict and change for each
-- Scheduled, non-blocking: a weekly external link check (`npm run check:links`, opens an issue on breakage) and nightly mutation testing (`npm run mutate`, ratcheted against `scripts/mutation-baseline.json`)
+- Scheduled, non-blocking: a weekly source-link check (`npm run check:links`: status, pages that moved and dead anchors, with retries; it keeps one issue open, listed by chapter, until the links pass) and nightly mutation testing (`npm run mutate`, ratcheted against `scripts/mutation-baseline.json`)
 
 ```bash
 npm run ci

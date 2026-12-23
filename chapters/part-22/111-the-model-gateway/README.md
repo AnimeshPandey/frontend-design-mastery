@@ -103,12 +103,12 @@ A gateway is one more hop and one more service on the critical path of every AI 
 ## How it's done in production
 
 - [Anthropic: rate limits](https://platform.claude.com/docs/en/api/rate-limits) and [errors](https://platform.claude.com/docs/en/api/errors): token buckets, rate-limit headers, and 429 versus 529
-- [OpenAI: rate limits](https://platform.openai.com/docs/guides/rate-limits): request and token limits, and why too high an output limit can trigger them
+- [OpenAI: rate limits](https://developers.openai.com/api/docs/guides/rate-limits): request and token limits, and why too high an output limit can trigger them
 - [LiteLLM: reliability](https://docs.litellm.ai/docs/proxy/reliability) and [proxy](https://docs.litellm.ai/docs/simple_proxy): fallbacks, retries and cooldowns in an open-source gateway
-- [OpenRouter: provider routing](https://openrouter.ai/docs/features/provider-routing): ordering, fallbacks and sorting by price, throughput or latency
+- [OpenRouter: provider routing](https://openrouter.ai/docs/guides/routing/provider-selection): ordering, fallbacks and sorting by price, throughput or latency
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), its [fallbacks](https://developers.cloudflare.com/ai-gateway/configuration/fallbacks/) and [caching](https://developers.cloudflare.com/ai-gateway/features/caching/): a managed gateway
 - [Agent Router](https://theagentrouter.ai/docs/), formerly Envoy AI Gateway, and its [provider fallback](https://theagentrouter.ai/docs/capabilities/traffic/provider-fallback): a gateway built on Envoy
-- [nginx: proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111): `proxy_buffering`, `X-Accel-Buffering` and `no-transform`
+- [nginx: proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html): `proxy_buffering`, `X-Accel-Buffering` and `no-transform`
 
 ## Interview angle
 

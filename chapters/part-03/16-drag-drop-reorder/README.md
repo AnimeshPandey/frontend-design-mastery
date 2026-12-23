@@ -85,7 +85,7 @@ Fractional indexing is a common choice for shared, frequently reordered lists: o
 - MDN [Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events): one model for mouse, touch and pen
 - MDN [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API): what the native API covers, from dragging within a page to dragging data out and dropping files in
 - MDN [`setPointerCapture`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture): keep receiving moves when the pointer leaves the item
-- MDN [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action): stop the browser scrolling instead of dragging
+- MDN [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action): stop the browser scrolling instead of dragging
 
 ## Interview angle
 

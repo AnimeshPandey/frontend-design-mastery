@@ -95,7 +95,7 @@ Headers on the app origin cost nothing to add and fail silently on the one route
 
 - [Google: Content hosting for the modern web](https://security.googleblog.com/2012/08/content-hosting-for-modern-web.html): why sanitizing was not enough, `googleusercontent.com`, per-user subdomains and URL tokens for private files
 - [Google: Securely hosting user data in modern web applications](https://security.googleblog.com/2023/04/securely-hosting-user-data-in-modern.html): the 2023 follow-up, with headers for serving inactive files and sandbox domains on the Public Suffix List
-- [GitHub: Yummy cookies across domains](https://github.blog/news-insights/the-library/yummy-cookies-across-domains/): cookie tossing from subdomains and the move to `github.io`
+- [GitHub: Yummy cookies across domains](https://blog.github.com/engineering/infrastructure/yummy-cookies-across-domains/): cookie tossing from subdomains and the move to `github.io`
 - [web.dev: Understanding same-site and same-origin](https://web.dev/articles/same-site-same-origin): why `files.example.com` and `app.example.com` are the same site
 - [MDN: CSP sandbox](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox), [X-Content-Type-Options](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options) and [Content-Disposition](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition): the headers on every file response
 - [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html): extension allowlists, signatures, rewriting images, generated names and storing files on another host

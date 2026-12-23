@@ -96,7 +96,7 @@ A protocol costs a little: more event types than a bespoke stream, explicit ids 
 - [AG-UI 1.0: the streaming pattern](https://docs.ag-ui.com/spec/1.0/basic/patterns/streaming): open, content and close, interleaving, and the chunked form with its first-chunk and conflicting-repeat rules
 - [AG-UI 1.0: processing model](https://docs.ag-ui.com/spec/1.0/basic/processing): unrecognised material is dropped or stripped; a malformed known value is fatal
 - [AG-UI 1.0: snapshots and deltas](https://docs.ag-ui.com/spec/1.0/basic/patterns/snapshots), [state events](https://docs.ag-ui.com/spec/1.0/events/state) and [the HTTP and SSE binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse): replacing, amending, reconciling messages by id, and that there is no `Last-Event-ID` resumption
-- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902) and [RFC 6901: JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901): the patch operations, atomicity, and `~0` and `~1` escaping
+- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902.html) and [RFC 6901: JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901.html): the patch operations, atomicity, and `~0` and `~1` escaping
 
 ## Interview angle
 

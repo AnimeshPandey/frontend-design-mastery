@@ -59,7 +59,7 @@ Keeping old assets is cheap with content-hashed file names and long cache lifeti
 ## How it's done in production
 
 - Vercel, [Skew protection](https://vercel.com/docs/skew-protection): routing each client to the deployment it was loaded from
-- Cloudflare Workers, [Versions and deployments](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/): several versions live at once and gradual deployments between them
+- Cloudflare Workers, [Versions and deployments](https://developers.cloudflare.com/workers/versions-and-deployments/): several versions live at once and gradual deployments between them
 - Chrome for Developers, [Handling service worker updates](https://developer.chrome.com/docs/workbox/handling-service-worker-updates): telling the page a new version is waiting and reloading at the right time
 - MDN [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control): immutable, long-lived caching for content-hashed assets
 - Protocol Buffers, [Updating a message type](https://protobuf.dev/programming-guides/proto3/#updating): rules for changing a schema without breaking older readers

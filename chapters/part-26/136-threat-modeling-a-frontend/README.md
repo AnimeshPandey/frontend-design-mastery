@@ -77,9 +77,9 @@ Ranking by expected loss per engineer-day needs two estimates people dislike mak
 - [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/): the four questions, and values such as a culture of finding and fixing design issues over checkbox compliance
 - [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html): data-flow diagrams as arguably the most common first step, trust boundaries, and keeping the model somewhere the team can update it
 - [Microsoft: Threat Modeling Tool threats](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats): STRIDE (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) with examples for each category
-- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/): version 5.0.0 of the verification requirements, a source of "did we do a good enough job" checks per level
+- [OWASP ASVS](https://asvs.owasp.org/): version 5.0.0 of the verification requirements, a source of "did we do a good enough job" checks per level
 - [NIST SP 800-218, the Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final): where design review and risk-based prioritization sit in a secure development process
-- [OWASP Top 10:2025](https://owasp.org/Top10/2025/): an awareness document of the most critical web application risks, a starting place rather than a complete list, and the demo's reminder of what a generic list misses
+- [OWASP Top 10:2025](https://top10.owasp.org/2025/): an awareness document of the most critical web application risks, a starting place rather than a complete list, and the demo's reminder of what a generic list misses
 
 ## Interview angle
 

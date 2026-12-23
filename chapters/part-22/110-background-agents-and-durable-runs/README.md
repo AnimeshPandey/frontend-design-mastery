@@ -97,10 +97,10 @@ A durable engine is another service to run, and its rules (deterministic code be
 
 ## How it's done in production
 
-- [Temporal: workflow definitions](https://docs.temporal.io/workflow-definition) and [versioning in TypeScript](https://docs.temporal.io/develop/typescript/versioning): determinism, replay, and `patched()` for changing running code
-- [Inngest: how functions are executed](https://www.inngest.com/docs/learn/how-functions-are-executed): memoized steps and re-running from the top
+- [Temporal: workflow definitions](https://docs.temporal.io/workflow-definition) and [versioning in TypeScript](https://docs.temporal.io/develop/typescript/workflows/versioning): determinism, replay, and `patched()` for changing running code
+- [Inngest: how functions are executed](https://www.inngest.com/docs/durable-execution/durable-workflows): memoized steps and re-running from the top
 - [Cloudflare Workflows: rules of workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/): idempotent steps, state only from step results, deterministic step names
-- [Restate: durable execution](https://docs.restate.dev/concepts/durable_execution), [DBOS architecture](https://docs.dbos.dev/architecture) and [Workflow SDK: workflows and steps](https://workflow-sdk.dev/docs/foundations/workflows-and-steps): the same idea in other engines
+- [Restate: durable execution](https://docs.restate.dev/foundations/key-concepts), [DBOS architecture](https://docs.dbos.dev/architecture) and [Workflow SDK: workflows and steps](https://workflow-sdk.dev/docs/foundations/workflows-and-steps): the same idea in other engines
 - [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests): what the receiving side of an idempotency key does
 - [AWS Step Functions: callback tasks](https://docs.aws.amazon.com/step-functions/latest/dg/callback-task-sample-sqs.html): parking a run until something answers
 - [AI SDK: resuming streams](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams) and [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html): following a run from the browser after a reconnect

@@ -77,7 +77,7 @@ Count the round trips in a row, not the requests: fourteen requests in four leve
 - Route loaders (React Router, the successor to Remix v2, and TanStack Router) and Next.js server components move fetches earlier, but you still have to measure
 - MDN [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all): parallel fetch with fail-fast
 - MDN [`Promise.allSettled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled): partial-failure isolation, the second challenge
-- MDN [`rel=preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect): warm a connection before the request exists
+- MDN [`rel=preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preconnect): warm a connection before the request exists
 - React docs [`Suspense`](https://react.dev/reference/react/Suspense): shows a fallback while Suspense-enabled data loads, and does not detect fetches made in Effects
 
 ## Interview angle

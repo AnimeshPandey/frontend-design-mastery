@@ -103,8 +103,8 @@ Server-side read logging is heavy: a grid page that returns 200 rows writes 200 
 - [Microsoft Entra emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access): two or more break-glass accounts, passkeys, and an alert for every use
 - [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html): what to record, what to leave out, and tamper detection
 - [GitHub organization audit log](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization): an audit log customers search and query
-- [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693): the `act` claim for one party acting for another
-- [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162): Certificate Transparency 2.0, a public tamper-evident log
+- [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html): the `act` claim for one party acting for another
+- [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162.html): Certificate Transparency 2.0, a public tamper-evident log
 
 ## Interview angle
 

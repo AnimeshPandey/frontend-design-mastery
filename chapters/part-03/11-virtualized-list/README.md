@@ -79,11 +79,11 @@ Overscan should cover how far the list moves in one frame, and mostly ahead of t
 
 ## How it's done in production
 
-- [TanStack Virtual](https://tanstack.com/virtual) / react-window ideas
+- [TanStack Virtual](https://tanstack.com/virtual/latest) / react-window ideas
 - ARIA grid/list patterns still need a keyboard model (chapter 14)
 - Prefer pagination when SEO or shareable row URLs matter more than infinite canvas
 - [react-window](https://github.com/bvaughn/react-window): `List` and `Grid` components that window rows of fixed, per-row or measured height
-- MDN [`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility): browser-native skipping of offscreen rendering work
+- MDN [`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility): browser-native skipping of offscreen rendering work
 - web.dev [Virtualize large lists with react-window](https://web.dev/articles/virtualize-long-lists-react-window): windowing and overscan explained, written in 2019 for react-window's older v1 API
 
 ## Interview angle

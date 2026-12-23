@@ -94,11 +94,11 @@ A BFF moves tokens off the browser but adds a server on every request path and m
 
 ## How it's done in production
 
-- [Chromium blog: fighting cookie theft using device bound sessions](https://blog.chromium.org/2024/04/fighting-cookie-theft-using-device.html): why cookie theft bypasses multi-factor sign-in
+- [Chromium blog: fighting cookie theft using device bound sessions](https://blog.google/chromium/fighting-cookie-theft-using-device/): why cookie theft bypasses multi-factor sign-in
 - [Chrome: Device Bound Session Credentials](https://developer.chrome.com/docs/web-platform/device-bound-session-credentials), [the origin trial](https://developer.chrome.com/blog/dbsc-origin-trial) and [the W3C draft](https://w3c.github.io/webappsec-dbsc/): registration, short-lived cookies, signed refresh, and what it does not protect against
-- [RFC 10017: OAuth 2.0 for Browser-Based Applications](https://www.rfc-editor.org/rfc/rfc10017): the BFF pattern and why malicious JavaScript has the same privileges as the app
-- [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449): proofs, `ath`, `jti`, binding refresh tokens for public clients, server nonces and pre-generated proofs
-- [RFC 9700: OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700): refresh tokens for public clients must be sender-constrained or rotated
+- [RFC 10017: OAuth 2.0 for Browser-Based Applications](https://www.rfc-editor.org/rfc/rfc10017.html): the BFF pattern and why malicious JavaScript has the same privileges as the app
+- [RFC 9449: DPoP](https://www.rfc-editor.org/rfc/rfc9449.html): proofs, `ath`, `jti`, binding refresh tokens for public clients, server nonces and pre-generated proofs
+- [RFC 9700: OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html): refresh tokens for public clients must be sender-constrained or rotated
 - [MDN: Clear-Site-Data](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data): clearing cookies and storage at sign-out
 
 ## Interview angle

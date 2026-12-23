@@ -77,8 +77,8 @@ Deleting on a refused sync is cheap and catches most leavers, but it depends on 
 
 ## How it's done in production
 
-- [PowerSync: Sync Streams](https://docs.powersync.com/sync/overview): a stream creates one bucket per value of its filter, such as each user ID from `auth.user_id()`, and the buckets a client receives follow its subscriptions and parameters
-- [Electric: auth guide](https://electric.ax/docs/guides/auth): proxy and gatekeeper patterns for authorizing shapes, and the `Vary` header so caches never serve one user's shapes to another
+- [PowerSync: Sync Streams](https://docs.powersync.com/sync/streams/overview): a stream creates one bucket per value of its filter, such as each user ID from `auth.user_id()`, and the buckets a client receives follow its subscriptions and parameters
+- [Electric: auth guide](https://electric.ax/docs/sync/guides/auth): proxy and gatekeeper patterns for authorizing shapes, and the `Vary` header so caches never serve one user's shapes to another
 - [Zero: authentication](https://zero.rocicorp.dev/docs/auth): read permissions as filters on the server, and the warning that synced data stays on the device after logout unless the app deletes it
 
 ## Interview angle

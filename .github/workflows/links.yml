@@ -9,9 +9,13 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: links
+
 jobs:
   links:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,13 +26,15 @@ jobs:
       - id: check
         run: npx tsx scripts/check-external-links.ts || echo "broken=true" >> "$GITHUB_OUTPUT"
       - name: Summary
-        run: |
-          if [ "${{ steps.check.outputs.broken }}" = "true" ]; then echo "## Sources need attention ($(date -u +%F))" ; else echo "## Sources verified $(date -u +%F)"; fi >> "$GITHUB_STEP_SUMMARY"
-          cat link-report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Open or update the broken-links issue
-        if: steps.check.outputs.broken == 'true'
+        run: cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the issue
         env:
           GH_TOKEN: ${{ github.token }}
+          TITLE: Source links need attention
         run: |
-          n=$(gh issue list --state open --search 'in:title "Broken external links"' --json number -q '.[0].number')
-          if [ -n "$n" ]; then gh issue edit "$n" --body-file link-report.md; else gh issue create --title "Broken external links" --body-file link-report.md; fi
+          n=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number -q '.[0].number')
+          if [ "${{ steps.check.outputs.broken }}" = "true" ]; then
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file link-report.md; else gh issue create --title "$TITLE" --body-file link-report.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --comment "$(head -1 link-report.md)"
+          fi

@@ -78,7 +78,7 @@ When a restored page can be out of date, refresh the data rather than give up th
 ## How it's done in production
 
 - [MDN: Speculation Rules API](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API) and [Chrome: prerender pages](https://developer.chrome.com/docs/web-platform/prerender-pages): declarative prefetch and prerender with eagerness levels
-- [MDN: `rel="prefetch"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/prefetch): the older resource hint for low-priority fetches
+- [MDN: `rel="prefetch"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/prefetch): the older resource hint for low-priority fetches
 - [instant.page](https://instant.page/) and [quicklink](https://github.com/GoogleChromeLabs/quicklink): prefetch on hover, and prefetch links in the viewport during idle time
 - [web.dev: back/forward cache](https://web.dev/articles/bfcache) and [Chrome DevTools: test the back/forward cache](https://developer.chrome.com/docs/devtools/application/back-forward-cache): what blocks it and how to check
 - [Chrome: deprecating the unload event](https://developer.chrome.com/docs/web-platform/deprecating-unload) and [MDN: `pagehide`](https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event): the replacement for unload handlers

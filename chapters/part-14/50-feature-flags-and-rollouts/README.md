@@ -65,8 +65,8 @@ Evaluating flags locally from a downloaded rule set is fast and works offline, b
 
 - Martin Fowler (Pete Hodgson), [Feature toggles](https://martinfowler.com/articles/feature-toggles.html): release, experiment, ops and permission toggles, and their lifetimes
 - [OpenFeature specification](https://openfeature.dev/specification/): a vendor-neutral flag evaluation API, context and hooks
-- Unleash, [Stickiness](https://docs.getunleash.io/reference/stickiness): hashing a user or session id so variants stay stable
-- LaunchDarkly, [Prerequisite flags](https://docs.launchdarkly.com/home/flags/prereqs): flags that depend on other flags
+- Unleash, [Stickiness](https://docs.getunleash.io/concepts/stickiness): hashing a user or session id so variants stay stable
+- LaunchDarkly, [Prerequisite flags](https://launchdarkly.com/docs/home/flags/prereqs): flags that depend on other flags
 - GrowthBook, [JavaScript SDK](https://docs.growthbook.io/lib/js): local evaluation with hashing in the browser
 - Google SRE workbook, [Canarying releases](https://sre.google/workbook/canarying-releases/): staged exposure and the evaluation that decides whether to roll back
 

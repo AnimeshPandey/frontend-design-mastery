@@ -66,7 +66,7 @@ REST resources are simple to build, cache at every HTTP layer (chapter 06) and e
 - [DataLoader](https://github.com/graphql/dataloader): batching and caching keys collected in one tick
 - Sam Newman, [Backends for frontends](https://samnewman.io/patterns/architectural/bff/): the BFF pattern and who should own it
 - Microsoft Azure Architecture Center, [Backends for Frontends pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends): when to use it and the issues to consider
-- IETF [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110): methods and caching semantics that REST endpoints get for free
+- IETF [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html): methods and caching semantics that REST endpoints get for free
 
 ## Interview angle
 

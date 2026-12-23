@@ -75,7 +75,7 @@ Materialized occurrences are a cache of the rule under one version of the tz dat
 
 ## How it's done in production
 
-- [RFC 5545: iCalendar](https://www.rfc-editor.org/rfc/rfc5545): `DTSTART`, `RRULE`, `EXDATE`, `RECURRENCE-ID`, all-day `DATE` values and the rules for skipped and repeated local times
+- [RFC 5545: iCalendar](https://www.rfc-editor.org/rfc/rfc5545.html): `DTSTART`, `RRULE`, `EXDATE`, `RECURRENCE-ID`, all-day `DATE` values and the rules for skipped and repeated local times
 - [IANA time zone database](https://www.iana.org/time-zones): the zone rules most platforms ship, and how often they change
 - [MDN: Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat): formatting an instant in any IANA zone
 - [Temporal documentation](https://tc39.es/proposal-temporal/docs/) and [MDN: Temporal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal): `ZonedDateTime`, `PlainDate` and disambiguation of wall times
@@ -83,7 +83,7 @@ Materialized occurrences are a cache of the rule under one version of the tz dat
 - [@js-temporal/polyfill](https://github.com/js-temporal/temporal-polyfill) and [temporal-polyfill](https://github.com/fullcalendar/temporal-polyfill): polyfills for older browsers without Temporal
 - [RFC 9557](https://datatracker.ietf.org/doc/html/rfc9557): timestamps that carry their zone name, such as `2026-03-02T10:00:00-05:00[America/New_York]`
 - Howard Hinnant, [chrono-compatible low-level date algorithms](https://howardhinnant.github.io/date_algorithms.html): the `civil_from_days` algorithm behind `civilFromDays`
-- [Google Calendar API: events and calendars](https://developers.google.com/calendar/api/concepts/events-calendars) and [Microsoft Graph: patternedRecurrence](https://learn.microsoft.com/en-us/graph/api/resources/patternedrecurrence): how two large calendar APIs store recurrence and zones
+- [Google Calendar API: events and calendars](https://developers.google.com/workspace/calendar/api/concepts/events-calendars) and [Microsoft Graph: patternedRecurrence](https://learn.microsoft.com/en-us/graph/api/resources/patternedrecurrence): how two large calendar APIs store recurrence and zones
 
 ## Interview angle
 

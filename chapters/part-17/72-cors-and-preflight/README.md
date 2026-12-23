@@ -71,7 +71,7 @@ Serving the API from the app's own origin (a `/api` path routed by the CDN or a 
 - [MDN: CORS-safelisted request headers](https://developer.mozilla.org/en-US/docs/Glossary/CORS-safelisted_request_header): which headers keep a request simple
 - [PortSwigger Web Security Academy: CORS](https://portswigger.net/web-security/cors): origin reflection, `null` origin and parsing mistakes as real vulnerabilities
 - [MDN: `Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary): how shared caches key responses on request headers
-- [RFC 6454: The Web Origin Concept](https://www.rfc-editor.org/rfc/rfc6454): what an origin is and how it is serialized
+- [RFC 6454: The Web Origin Concept](https://www.rfc-editor.org/rfc/rfc6454.html): what an origin is and how it is serialized
 
 ## Interview angle
 

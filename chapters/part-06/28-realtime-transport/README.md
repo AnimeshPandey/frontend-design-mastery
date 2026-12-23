@@ -71,7 +71,7 @@ Polling pays for latency in requests: halving the delay doubles the traffic, and
 - MDN [Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events): `EventSource`, event ids and automatic retry
 - WHATWG [Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html): the `Last-Event-ID` reconnection rules
 - IETF [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455.html): the WebSocket protocol, including ping and pong frames
-- Amazon Builders' Library [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/): why jitter matters
+- Amazon Builders' Library [Timeouts, retries and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter): why jitter matters
 
 ## Interview angle
 

@@ -83,7 +83,7 @@ Revalidation mostly costs round trips: `no-cache` everywhere moved only 3% more 
 
 ## How it's done in production
 
-- [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) HTTP Caching
+- [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html) HTTP Caching
 - Chrome DevTools Network: Size = "(disk cache)" or "(memory cache)", or Status 304
 - CDNs and browsers both cache, and HTML needs different rules from hashed assets
 - MDN [HTTP caching guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching): freshness, validation and heuristics

@@ -81,7 +81,7 @@ Keying state by id is the cheapest fix, but it changes the state's shape, and ev
 - [AG-UI 1.0: state events](https://docs.ag-ui.com/spec/1.0/events/state) and [AG-UI: state management](https://docs.ag-ui.com/concepts/state): `STATE_SNAPSHOT`, `STATE_DELTA`, and state the agent and the application share
 - [AG-UI 1.0: snapshots and deltas](https://docs.ag-ui.com/spec/1.0/basic/patterns/snapshots): atomic patches, failed `test` operations, warn and keep, and adopting the next snapshot
 - [AG-UI 1.0: run input](https://docs.ag-ui.com/spec/1.0/basic/run-input): a run starts from the consumer's last agreed `state`, and deltas are computed against it
-- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902): the operations, `test`, and why application is all or nothing
+- [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902.html): the operations, `test`, and why application is all or nothing
 
 ## Interview angle
 

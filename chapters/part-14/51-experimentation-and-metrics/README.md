@@ -63,7 +63,7 @@ A fixed-horizon test, analysed once at a sample size chosen in advance, keeps th
 
 - Evan Miller, [How not to run an A/B test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html): how repeated significance testing inflates false positives
 - Dmitriev, Gupta, Kim and Vaz (Microsoft), [A dirty dozen: twelve common metric interpretation pitfalls in online controlled experiments](https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf): sample ratio mismatch and other traps, from a large experimentation platform
-- Statsig, [Sequential testing](https://docs.statsig.com/experiments-plus/sequential-testing): adjusting significance so results can be checked early
+- Statsig, [Sequential testing](https://docs.statsig.com/experiments/advanced-setup/sequential-testing): adjusting significance so results can be checked early
 - NIST/SEMATECH e-Handbook, [Chi-square goodness-of-fit test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm): the test behind a multi-arm sample ratio check
 
 ## Interview angle
