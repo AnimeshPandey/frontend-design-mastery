@@ -3,7 +3,7 @@
 > Level: L6 · Part 25 · Builds on: 77, 72, 36
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/128-xs-leaks-and-side-channels/). Bug cases on this topic: [sideEffects: false and Tree Shaking](https://frontendcasebook.com/tree-shaking-side-effects/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/128-xs-leaks-and-side-channels/).
 <!-- casebook:end -->
 
 ## The problem

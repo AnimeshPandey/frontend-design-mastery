@@ -3,7 +3,7 @@
 > Level: L6 · Part 22 · Builds on: 88, 53, 33
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/110-background-agents-and-durable-runs/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/110-background-agents-and-durable-runs/). Bug cases on this topic: [When to Graduate to Hosted Mastery (L2)](https://frontendcasebook.com/fe-mastery-agent-l2/), [How Long Waits Feel (Chronoception)](https://frontendcasebook.com/chronoception-wait-modal/).
 <!-- casebook:end -->
 
 ## The problem

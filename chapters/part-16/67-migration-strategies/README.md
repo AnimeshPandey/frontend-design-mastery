@@ -3,7 +3,7 @@
 > Level: L6 · Part 16 · Builds on: 50, 65
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/67-migration-strategies/). Bug cases on this topic: [Shipping a Design System v3 Without Breaking 40 Apps](https://frontendcasebook.com/design-system-major-version/), [strict: true Gradually](https://frontendcasebook.com/typescript-strict-gradual/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/67-migration-strategies/). Bug cases on this topic: [ESLint Flat Config Migration](https://frontendcasebook.com/eslint-flat-config/), [strict: true Gradually](https://frontendcasebook.com/typescript-strict-gradual/).
 <!-- casebook:end -->
 
 ## The problem

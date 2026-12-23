@@ -5,7 +5,7 @@
 > Lazy route bytes stay out of the entry download; preload shrinks wait.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/17-code-splitting/). Bug cases on this topic: [Bundle Budgets as CI Gates (Not Slide Decks)](https://frontendcasebook.com/bundle-budget-ci-gate/), [Shared Chunks Across 12 Packages in a Monorepo](https://frontendcasebook.com/monorepo-shared-chunk/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/17-code-splitting/). Bug cases on this topic: [Bundle Budgets as CI Gates (Not Slide Decks)](https://frontendcasebook.com/bundle-budget-ci-gate/), [Shared Chunks Across 12 Packages in a Monorepo](https://frontendcasebook.com/monorepo-shared-chunk/), [Bundle Analyzer: Find the Chunk](https://frontendcasebook.com/bundle-analyzer-chunk/).
 <!-- casebook:end -->
 
 ## The problem

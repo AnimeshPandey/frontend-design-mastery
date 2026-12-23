@@ -3,7 +3,7 @@
 > Level: L5 · Part 17 · Builds on: 20, 24
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/74-supply-chain-and-third-party-scripts/). Bug cases on this topic: [Third-Party AI Widgets and Data Boundaries](https://frontendcasebook.com/ai-widget-third-party-dpa/), [Third-Party Scripts and Main Thread](https://frontendcasebook.com/defer-third-party/), [Third-Party AI Widgets and Data Leak](https://frontendcasebook.com/ai-widget-third-party/), [SRI for Third-Party Scripts](https://frontendcasebook.com/subresource-integrity/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/74-supply-chain-and-third-party-scripts/). Bug cases on this topic: [Third-Party Scripts and Main Thread](https://frontendcasebook.com/defer-third-party/), [Third-Party AI Widgets and Data Leak](https://frontendcasebook.com/ai-widget-third-party/), [SRI for Third-Party Scripts](https://frontendcasebook.com/subresource-integrity/), [Dependency Trust and lockfiles](https://frontendcasebook.com/supply-chain-dependency/).
 <!-- casebook:end -->
 
 ## The problem

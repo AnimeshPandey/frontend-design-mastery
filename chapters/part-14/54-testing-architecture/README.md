@@ -3,7 +3,7 @@
 > Level: L5 · Part 14 · Builds on: 15
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/54-testing-architecture/). Bug cases on this topic: [Fake Timers vs Real Timers](https://frontendcasebook.com/flaky-test-timers/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/54-testing-architecture/). Bug cases on this topic: [MSW for Contract-First FE](https://frontendcasebook.com/contract-tests-msw/), [Line Coverage vs Risk Coverage](https://frontendcasebook.com/coverage-myth-lines/), [One E2E Smoke per Critical Path](https://frontendcasebook.com/e2e-smoke-critical-path/), [Fake Timers vs Real Timers](https://frontendcasebook.com/flaky-test-timers/).
 <!-- casebook:end -->
 
 ## The problem

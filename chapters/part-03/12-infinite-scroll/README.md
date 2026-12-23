@@ -5,7 +5,7 @@
 > Cursor pages, a loading lock, and no duplicate page keys under rapid sentinel fires.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/12-infinite-scroll/). Bug cases on this topic: [IntersectionObserver for Lazy UI](https://frontendcasebook.com/intersection-observer-lazy/), [Cursor Pagination vs Offset](https://frontendcasebook.com/pagination-cursor/), [Infinite Scroll vs Paginated Footer](https://frontendcasebook.com/infinite-scroll-footer/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/12-infinite-scroll/). Bug cases on this topic: [Infinite Scroll vs Paginated Footer](https://frontendcasebook.com/infinite-scroll-footer/).
 <!-- casebook:end -->
 
 ## The problem

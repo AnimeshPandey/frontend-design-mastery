@@ -3,7 +3,7 @@
 > Level: L5 · Part 16 · Builds on: 07, 64
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/65-monorepo-and-build-caching/). Bug cases on this topic: [Remote Cache in Monorepos](https://frontendcasebook.com/monorepo-turborepo-cache/), [One E2E Smoke per Critical Path](https://frontendcasebook.com/e2e-smoke-critical-path/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/65-monorepo-and-build-caching/). Bug cases on this topic: [esbuild vs webpack for Dev Speed](https://frontendcasebook.com/esbuild-vs-webpack-dev/), [Pre-commit Hooks Without Rage](https://frontendcasebook.com/husky-pre-commit-scope/), [Remote Cache in Monorepos](https://frontendcasebook.com/monorepo-turborepo-cache/), [One E2E Smoke per Critical Path](https://frontendcasebook.com/e2e-smoke-critical-path/).
 <!-- casebook:end -->
 
 ## The problem

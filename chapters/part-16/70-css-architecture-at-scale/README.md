@@ -3,7 +3,7 @@
 > Level: L5 · Part 16 · Builds on: 04, 40, 41
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/70-css-architecture-at-scale/). Bug cases on this topic: [@layer Ends the !important Arms Race](https://frontendcasebook.com/cascade-layers-important/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/70-css-architecture-at-scale/). Bug cases on this topic: [Container Queries for Real Components](https://frontendcasebook.com/container-queries-component/), [Dropdown Under the Modal](https://frontendcasebook.com/dropdown-z-index-war/), [CSS Grid fr Unit Traps](https://frontendcasebook.com/grid-auto-fr-trap/), [Margin Collapse Surprises](https://frontendcasebook.com/margin-collapse-surprise/).
 <!-- casebook:end -->
 
 ## The problem

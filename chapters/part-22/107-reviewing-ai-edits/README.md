@@ -3,7 +3,7 @@
 > Level: L5 · Part 22 · Builds on: 15, 57, 58
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/107-reviewing-ai-edits/). Bug cases on this topic: [Diff Review Before Merge (Copilot Pattern)](https://frontendcasebook.com/ai-suggestion-diff-review/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/107-reviewing-ai-edits/). Bug cases on this topic: [Socratic Debug Coach (Don't Paste Yet)](https://frontendcasebook.com/debug-coach-socratic/), [Paste Error, Zero Learning (Anti-pattern)](https://frontendcasebook.com/paste-error-without-learning/).
 <!-- casebook:end -->
 
 ## The problem

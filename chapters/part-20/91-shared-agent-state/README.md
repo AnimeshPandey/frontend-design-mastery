@@ -3,7 +3,7 @@
 > Level: L5 · Part 20 · Builds on: 88, 42, 57
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/91-shared-agent-state/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/91-shared-agent-state/). Bug cases on this topic: [Multi-Agent Handoffs Users Can Follow](https://frontendcasebook.com/multi-agent-handoff-ui/).
 <!-- casebook:end -->
 
 ## The problem

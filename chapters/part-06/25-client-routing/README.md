@@ -5,7 +5,7 @@
 > History, match, params, scroll restore, blockers.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/25-client-routing/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/25-client-routing/). Bug cases on this topic: [Back Button Lands at the Top Again](https://frontendcasebook.com/scroll-restoration-client-routing/).
 <!-- casebook:end -->
 
 ## The problem

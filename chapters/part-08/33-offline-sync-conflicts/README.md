@@ -5,7 +5,7 @@
 > Outbox queue, idempotent replay, conflict count.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/33-offline-sync-conflicts/). Bug cases on this topic: [SPA OAuth: PKCE, Silent Refresh, and Tab Sync](https://frontendcasebook.com/oauth-pkce-spa-session/), [Offline Queue When Tab Returns](https://frontendcasebook.com/offline-queue-sync/), [Version Fields for Optimistic Lock](https://frontendcasebook.com/optimistic-lock-version/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/33-offline-sync-conflicts/). Bug cases on this topic: [SPA OAuth: PKCE, Silent Refresh, and Tab Sync](https://frontendcasebook.com/oauth-pkce-spa-session/), [Offline Queue When Tab Returns](https://frontendcasebook.com/offline-queue-sync/), [IndexedDB for Offline Read Models](https://frontendcasebook.com/indexeddb-offline-cache/), [Version Fields for Optimistic Lock](https://frontendcasebook.com/optimistic-lock-version/).
 <!-- casebook:end -->
 
 ## The problem

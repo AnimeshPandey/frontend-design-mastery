@@ -5,7 +5,7 @@
 > Server HTML vs client render; mismatch counters.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/26-ssr-hydration/). Bug cases on this topic: [Edge SSR and the Cold Start Users Feel](https://frontendcasebook.com/edge-ssr-cold-start/), [Islands vs Full Hydration on Marketing Pages](https://frontendcasebook.com/partial-hydration-islands/), [Two Trees: Hydration Explained](https://frontendcasebook.com/hydration-two-trees/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/26-ssr-hydration/). Bug cases on this topic: [Edge SSR and the Cold Start Users Feel](https://frontendcasebook.com/edge-ssr-cold-start/), [Islands vs Full Hydration on Marketing Pages](https://frontendcasebook.com/partial-hydration-islands/), [Two Trees: Hydration Explained](https://frontendcasebook.com/hydration-two-trees/), [Server vs Client Component Boundary](https://frontendcasebook.com/server-components-boundary/).
 <!-- casebook:end -->
 
 ## The problem

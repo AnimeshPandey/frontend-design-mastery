@@ -3,7 +3,7 @@
 > Level: L6 · Part 16 · Builds on: 64, 65
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/66-dependency-graph-health/). Bug cases on this topic: [TDZ Bugs That Only Show in Production](https://frontendcasebook.com/temporal-dead-zone-hooks/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/66-dependency-graph-health/). Bug cases on this topic: [TDZ Bugs That Only Show in Production](https://frontendcasebook.com/temporal-dead-zone-hooks/), [Feature-Sliced Folders (Static Site Scale)](https://frontendcasebook.com/feature-sliced-folders/).
 <!-- casebook:end -->
 
 ## The problem

@@ -3,7 +3,7 @@
 > Level: L5 · Part 20 · Builds on: 89, 68, 22
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/90-generative-ui/). Bug cases on this topic: [Streaming Agent UI Panels (Generative UI)](https://frontendcasebook.com/a2ui-streaming-panels/), [Tool Schemas the UI Can Render](https://frontendcasebook.com/tool-schema-validation-zod/), [Structured Output for UI Generation](https://frontendcasebook.com/structured-output-json/), [JSON Schema → Form Fields (Structured Output)](https://frontendcasebook.com/structured-output-form-fill/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/90-generative-ui/). Bug cases on this topic: [Streaming Agent UI Panels (Generative UI)](https://frontendcasebook.com/a2ui-streaming-panels/), [Tool Schemas the UI Can Render](https://frontendcasebook.com/tool-schema-validation-zod/), [Structured Output for UI Generation](https://frontendcasebook.com/structured-output-json/), [Diff Review Before Merge (Copilot Pattern)](https://frontendcasebook.com/ai-suggestion-diff-review/).
 <!-- casebook:end -->
 
 ## The problem

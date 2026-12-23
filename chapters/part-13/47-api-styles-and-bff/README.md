@@ -3,7 +3,7 @@
 > Level: L5 · Part 13 · Builds on: 06, 07
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/47-api-styles-and-bff/). Bug cases on this topic: [GraphQL Overfetch in the Browser](https://frontendcasebook.com/graphql-overfetch/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/47-api-styles-and-bff/).
 <!-- casebook:end -->
 
 ## The problem

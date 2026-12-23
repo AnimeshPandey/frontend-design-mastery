@@ -3,7 +3,7 @@
 > Level: L6 · Part 23 · Builds on: 54, 65, 66, 86
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/119-codebases-agents-can-change/). Bug cases on this topic: [Skills vs Rules in Cursor](https://frontendcasebook.com/skills-vs-rules-cursor/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/119-codebases-agents-can-change/). Bug cases on this topic: [Skills vs Rules in Cursor](https://frontendcasebook.com/skills-vs-rules-cursor/), [Prettier vs ESLint Boundaries](https://frontendcasebook.com/prettier-vs-linter/).
 <!-- casebook:end -->
 
 ## The problem

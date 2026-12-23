@@ -3,7 +3,7 @@
 > Level: L5 · Part 14 · Builds on: 06, 17, 32
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/49-deployment-skew-and-versioning/). Bug cases on this topic: [The Deploy That Broke Every Open Tab](https://frontendcasebook.com/deploy-skew-chunk-404/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/49-deployment-skew-and-versioning/). Bug cases on this topic: [Build-Time Env vs Runtime Config](https://frontendcasebook.com/env-vars-build-time/), [GitHub Actions for Static Pages](https://frontendcasebook.com/github-actions-static-pages/), [The Deploy That Broke Every Open Tab](https://frontendcasebook.com/deploy-skew-chunk-404/).
 <!-- casebook:end -->
 
 ## The problem

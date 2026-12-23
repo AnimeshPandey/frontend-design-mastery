@@ -5,7 +5,7 @@
 > Sandbox + postMessage origin check.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/36-iframe-isolation/). Bug cases on this topic: [Sandboxing Untrusted Tool Output](https://frontendcasebook.com/sandboxed-tool-iframe/), [postMessage: Always Check origin](https://frontendcasebook.com/postmessage-origin-check/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/36-iframe-isolation/). Bug cases on this topic: [Sandboxing Untrusted Tool Output](https://frontendcasebook.com/sandboxed-tool-iframe/), [Third-Party AI Widgets and Data Boundaries](https://frontendcasebook.com/ai-widget-third-party-dpa/), [postMessage: Always Check origin](https://frontendcasebook.com/postmessage-origin-check/).
 <!-- casebook:end -->
 
 ## The problem

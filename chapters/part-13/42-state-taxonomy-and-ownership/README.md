@@ -3,7 +3,7 @@
 > Level: L4 · Part 13 · Builds on: 09, 25
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/42-state-taxonomy-and-ownership/). Bug cases on this topic: [When Lifting State Creates Cascades](https://frontendcasebook.com/lifting-state-too-high/), [Derived State Anti-Pattern](https://frontendcasebook.com/derived-state-anti-pattern/), [Prop Drilling vs Composition](https://frontendcasebook.com/lifted-state-prop-drill/), [Single Writer for Shared State](https://frontendcasebook.com/single-writer-principle/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/42-state-taxonomy-and-ownership/). Bug cases on this topic: [When Lifting State Creates Cascades](https://frontendcasebook.com/lifting-state-too-high/), [Optimistic UI When the Server Says No](https://frontendcasebook.com/optimistic-ui-rollback/), [Derived State Anti-Pattern](https://frontendcasebook.com/derived-state-anti-pattern/), [Event Bus vs Props (When to Stop)](https://frontendcasebook.com/event-bus-vs-props/).
 <!-- casebook:end -->
 
 ## The problem

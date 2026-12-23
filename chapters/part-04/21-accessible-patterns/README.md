@@ -5,7 +5,7 @@
 > FocusTrap cycles Tab inside a modal; LiveRegion records announcements.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/21-accessible-patterns/). Bug cases on this topic: [aria-live for Form Errors](https://frontendcasebook.com/aria-live-polite-errors/), [Escape Closes, Tab Cycles](https://frontendcasebook.com/keyboard-trap-escape/), [prefers-reduced-motion Contracts](https://frontendcasebook.com/reduced-motion-respect/), [sr-only Without Hiding Focus](https://frontendcasebook.com/screen-reader-only-class/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/21-accessible-patterns/). Bug cases on this topic: [Alt Text vs Decorative Images](https://frontendcasebook.com/alt-text-decorative/), [aria-live for Form Errors](https://frontendcasebook.com/aria-live-polite-errors/), [Contrast Is Not Enough](https://frontendcasebook.com/color-contrast-not-alone/), [:focus-visible vs outline: none](https://frontendcasebook.com/focus-visible-not-outline-none/).
 <!-- casebook:end -->
 
 ## The problem

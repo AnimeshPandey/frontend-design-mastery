@@ -5,7 +5,7 @@
 > Roving tabindex: one tab stop, arrow keys move the active option.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/14-selection-and-focus/). Bug cases on this topic: [Command Palette for Power Users](https://frontendcasebook.com/command-palette-keyboard/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/14-selection-and-focus/).
 <!-- casebook:end -->
 
 ## The problem

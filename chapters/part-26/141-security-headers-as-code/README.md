@@ -3,7 +3,7 @@
 > Level: L6 · Part 26 · Builds on: 24, 128, 132
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/141-security-headers-as-code/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/141-security-headers-as-code/). Bug cases on this topic: [frame-ancestors and Clickjacking](https://frontendcasebook.com/clickjacking-frame-ancestors/).
 <!-- casebook:end -->
 
 ## The problem

@@ -3,7 +3,7 @@
 > Level: L5 · Part 17 · Builds on: 23, 28
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/73-oauth-oidc-pkce-for-spas/). Bug cases on this topic: [PKCE for SPA OAuth](https://frontendcasebook.com/oauth-pkce-spa/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/73-oauth-oidc-pkce-for-spas/). Bug cases on this topic: [SPA OAuth: PKCE, Silent Refresh, and Tab Sync](https://frontendcasebook.com/oauth-pkce-spa-session/), [PKCE for SPA OAuth](https://frontendcasebook.com/oauth-pkce-spa/), [Secrets in the Client Bundle (Never)](https://frontendcasebook.com/secrets-in-client-bundle/).
 <!-- casebook:end -->
 
 ## The problem
