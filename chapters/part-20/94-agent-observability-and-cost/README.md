@@ -3,7 +3,7 @@
 > Level: L5 · Part 20 · Builds on: 52, 56, 88
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/94-agent-observability-and-cost/). Bug cases on this topic: [Trace Spans in the Agent Debug Panel](https://frontendcasebook.com/observability-trace-span-ui/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/94-agent-observability-and-cost/). Bug cases on this topic: [Plan → Act → Observe Loops](https://frontendcasebook.com/agent-loop-plan-act-observe/), [Trace Spans in the Agent Debug Panel](https://frontendcasebook.com/observability-trace-span-ui/), [Subagents for Parallel FE Tasks](https://frontendcasebook.com/subagent-parallel-tasks/).
 <!-- casebook:end -->
 
 ## The problem

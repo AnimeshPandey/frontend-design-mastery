@@ -5,7 +5,7 @@
 > SSE/WS reconnect backoff+jitter; Last-Event-ID.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/28-realtime-transport/). Bug cases on this topic: [WebSocket Dashboards and Backpressure](https://frontendcasebook.com/real-time-dashboard-backpressure/), [SSE vs WebSocket for Live UI](https://frontendcasebook.com/sse-vs-websocket/), [WebSocket Reconnect with Backoff](https://frontendcasebook.com/websocket-reconnect/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/28-realtime-transport/). Bug cases on this topic: [WebSocket Dashboards and Backpressure](https://frontendcasebook.com/real-time-dashboard-backpressure/), [SSE vs WebSocket for Live UI](https://frontendcasebook.com/sse-vs-websocket/), [WebSocket Reconnect with Backoff](https://frontendcasebook.com/websocket-reconnect/), [Fake Progress Bars and Trust](https://frontendcasebook.com/fake-loading-progress/).
 <!-- casebook:end -->
 
 ## The problem

@@ -3,7 +3,7 @@
 > Level: L5 · Part 16 · Builds on: 17, 37
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/64-module-graph-and-tree-shaking/). Bug cases on this topic: [Bundle Analyzer: Find the Chunk](https://frontendcasebook.com/bundle-analyzer-chunk/), [sideEffects: false and Tree Shaking](https://frontendcasebook.com/tree-shaking-side-effects/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/64-module-graph-and-tree-shaking/). Bug cases on this topic: [sideEffects: false and Tree Shaking](https://frontendcasebook.com/tree-shaking-side-effects/).
 <!-- casebook:end -->
 
 ## The problem

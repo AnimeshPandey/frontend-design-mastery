@@ -3,7 +3,7 @@
 > Level: L5 · Part 16 · Builds on: 14, 40
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/68-component-api-design/). Bug cases on this topic: [useImperativeHandle Escape Hatches](https://frontendcasebook.com/ref-imperative-escape/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/68-component-api-design/). Bug cases on this topic: [Shipping a Design System v3 Without Breaking 40 Apps](https://frontendcasebook.com/design-system-major-version/), [Subgrid for Design System Rows](https://frontendcasebook.com/subgrid-alignment/), [useImperativeHandle Escape Hatches](https://frontendcasebook.com/ref-imperative-escape/), [Storybook as Living Docs](https://frontendcasebook.com/component-storybook-docs/).
 <!-- casebook:end -->
 
 ## The problem

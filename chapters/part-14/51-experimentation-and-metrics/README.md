@@ -3,7 +3,7 @@
 > Level: L5 · Part 14 · Builds on: 50
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/51-experimentation-and-metrics/). Bug cases on this topic: [Peeking at an A/B Test Invents Winners](https://frontendcasebook.com/ab-test-peeking/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/51-experimentation-and-metrics/). Bug cases on this topic: [Checklist Onboarding With Progress](https://frontendcasebook.com/onboarding-checklist-progress/), [Pretty UI Feels More Usable](https://frontendcasebook.com/aesthetic-usability-effect/), [Anchoring in Pricing UIs](https://frontendcasebook.com/anchoring-first-number/), [Peeking at an A/B Test Invents Winners](https://frontendcasebook.com/ab-test-peeking/).
 <!-- casebook:end -->
 
 ## The problem

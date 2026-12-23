@@ -5,7 +5,7 @@
 > Tasks, microtasks, and why `setTimeout(0)` loses to `Promise.then`.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/02-event-loop/). Bug cases on this topic: [The Event Loop: One Thread, Many Queues](https://frontendcasebook.com/event-loop-one-thread/), [Why microtasks run before paint](https://frontendcasebook.com/microtasks-before-render/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/02-event-loop/). Bug cases on this topic: [MutationObserver vs Polling](https://frontendcasebook.com/mutation-observer-vs-polling/), [passive: true and Scroll Jank](https://frontendcasebook.com/passive-scroll-listener/), [The Event Loop: One Thread, Many Queues](https://frontendcasebook.com/event-loop-one-thread/), [Why microtasks run before paint](https://frontendcasebook.com/microtasks-before-render/).
 <!-- casebook:end -->
 
 ## The problem

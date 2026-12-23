@@ -3,7 +3,7 @@
 > Level: L5 · Part 14 · Builds on: 20, 28, 33
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/52-frontend-observability/). Bug cases on this topic: [Source Maps in Production (Safely)](https://frontendcasebook.com/source-maps-production/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/52-frontend-observability/). Bug cases on this topic: [RUM Dashboards Devs Actually Open During Incidents](https://frontendcasebook.com/observability-rum-dashboard/), [Source Maps in Production (Safely)](https://frontendcasebook.com/source-maps-production/).
 <!-- casebook:end -->
 
 ## The problem

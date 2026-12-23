@@ -5,7 +5,7 @@
 > Index keys swap state; effect cleanup. (No react package.)
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/30-react-keys-lists-effects/). Bug cases on this topic: [Keys Are Identity, Not Index](https://frontendcasebook.com/key-prop-identity/), [Why useEffect Ran Twice (Strict Mode)](https://frontendcasebook.com/use-effect-runs-twice/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/30-react-keys-lists-effects/). Bug cases on this topic: [Closures and Stale State in Handlers](https://frontendcasebook.com/closure-stale-state/), [Keys Are Identity, Not Index](https://frontendcasebook.com/key-prop-identity/), [Portals and the Missing Layer](https://frontendcasebook.com/portal-modal-layer/), [Why useEffect Ran Twice (Strict Mode)](https://frontendcasebook.com/use-effect-runs-twice/).
 <!-- casebook:end -->
 
 ## The problem

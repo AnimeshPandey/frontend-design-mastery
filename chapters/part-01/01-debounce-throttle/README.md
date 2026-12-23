@@ -5,7 +5,7 @@
 > Collapse or sample high-frequency events so a search box does not hit your API once per keystroke.
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/01-debounce-throttle/). Bug cases on this topic: [rAF Throttle for Scroll Handlers](https://frontendcasebook.com/raf-throttle-scroll/), [Debounce vs Throttle in Search](https://frontendcasebook.com/debounce-vs-throttle-search/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/01-debounce-throttle/). Bug cases on this topic: [rAF Throttle for Scroll Handlers](https://frontendcasebook.com/raf-throttle-scroll/), [Debounce vs Throttle in Search](https://frontendcasebook.com/debounce-vs-throttle-search/), [The 400ms Rule: Doherty Threshold](https://frontendcasebook.com/doherty-threshold-input-latency/).
 <!-- casebook:end -->
 
 ## The problem

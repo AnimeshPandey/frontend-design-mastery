@@ -3,7 +3,7 @@
 > Level: L5 · Part 22 · Builds on: 47, 53, 94, 87
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/111-the-model-gateway/). Bug cases on this topic: [Degraded Mode When the Model Is Down](https://frontendcasebook.com/fallback-model-degraded/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/111-the-model-gateway/).
 <!-- casebook:end -->
 
 ## The problem

@@ -3,7 +3,7 @@
 > Level: L5 · Part 14 · Builds on: 07, 08, 28
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/53-client-resilience-patterns/). Bug cases on this topic: [Rate Limit UX: Cooldowns Beat Error Toasts](https://frontendcasebook.com/rate-limit-ui-cooldown/), [Idempotent Retries on POST](https://frontendcasebook.com/idempotency-retry/), [Error Boundaries That Actually Recover](https://frontendcasebook.com/error-boundary-recovery/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/53-client-resilience-patterns/). Bug cases on this topic: [Degraded Mode When the Model Is Down](https://frontendcasebook.com/fallback-model-degraded/), [Rate Limit UX: Cooldowns Beat Error Toasts](https://frontendcasebook.com/rate-limit-ui-cooldown/), [Promise Chains That Swallow Errors](https://frontendcasebook.com/promise-chain-errors/), [Idempotent Retries on POST](https://frontendcasebook.com/idempotency-retry/).
 <!-- casebook:end -->
 
 ## The problem

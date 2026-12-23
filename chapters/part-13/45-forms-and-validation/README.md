@@ -3,7 +3,7 @@
 > Level: L4 · Part 13 · Builds on: 01, 08, 21
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/45-forms-and-validation/). Bug cases on this topic: [Controlled vs Uncontrolled Forms](https://frontendcasebook.com/controlled-uncontrolled-inputs/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/45-forms-and-validation/). Bug cases on this topic: [aria-live for Form Errors](https://frontendcasebook.com/aria-live-polite-errors/), [autocomplete for Password Managers](https://frontendcasebook.com/autocomplete-attributes/), [Von Restorff: Make Errors Visible](https://frontendcasebook.com/von-restorff-error-state/), [Controlled vs Uncontrolled Forms](https://frontendcasebook.com/controlled-uncontrolled-inputs/).
 <!-- casebook:end -->
 
 ## The problem

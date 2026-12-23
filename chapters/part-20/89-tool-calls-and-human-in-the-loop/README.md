@@ -3,7 +3,7 @@
 > Level: L5 · Part 20 · Builds on: 88, 44, 53
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/89-tool-calls-and-human-in-the-loop/). Bug cases on this topic: [Approval Gates Before Production Actions](https://frontendcasebook.com/human-approval-gate-deploy/), [Human-in-the-Loop Before Deploy](https://frontendcasebook.com/human-in-the-loop-deploy/), [Confidence Thresholds Before Auto-Apply](https://frontendcasebook.com/confidence-threshold-ui/), [Tool-Call Panels Users Trust](https://frontendcasebook.com/tool-call-panel-transparency/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/89-tool-calls-and-human-in-the-loop/). Bug cases on this topic: [Approval Gates Before Production Actions](https://frontendcasebook.com/human-approval-gate-deploy/), [Plan-Act-Observe Agent Loop](https://frontendcasebook.com/agent-loop-plan-act/), [Human-in-the-Loop Before Deploy](https://frontendcasebook.com/human-in-the-loop-deploy/), [MCP Tools vs Giant Prompts](https://frontendcasebook.com/mcp-tools-vs-prompt/).
 <!-- casebook:end -->
 
 ## The problem

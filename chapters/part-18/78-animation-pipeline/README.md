@@ -3,7 +3,7 @@
 > Level: L4 · Part 18 · Builds on: 04, 05
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/78-animation-pipeline/). Bug cases on this topic: [FLIP Technique for List Reorder](https://frontendcasebook.com/layout-animation-flip/), [Spring vs ease for UI Feedback](https://frontendcasebook.com/spring-vs-ease-ui/), [View Transitions API on Static Nav](https://frontendcasebook.com/view-transitions-spa/), [will-change: Use Sparingly](https://frontendcasebook.com/will-change-sparingly/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/78-animation-pipeline/). Bug cases on this topic: [transform/opacity vs layout properties](https://frontendcasebook.com/css-transition-gpu/), [When to Reach for GSAP](https://frontendcasebook.com/gsap-when-necessary/), [FLIP Technique for List Reorder](https://frontendcasebook.com/layout-animation-flip/), [Lottie vs CSS: Weight Budget](https://frontendcasebook.com/lottie-weight-budget/).
 <!-- casebook:end -->
 
 ## The problem

@@ -3,7 +3,7 @@
 > Level: L5 · Part 18 · Builds on: 06, 26
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/81-cdn-and-edge-architecture/). Bug cases on this topic: [stale-while-revalidate for Shells](https://frontendcasebook.com/stale-while-revalidate/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/81-cdn-and-edge-architecture/). Bug cases on this topic: [Edge SSR and the Cold Start Users Feel](https://frontendcasebook.com/edge-ssr-cold-start/), [Static Site, Zero Backend (L0)](https://frontendcasebook.com/static-site-zero-backend/), [stale-while-revalidate for Shells](https://frontendcasebook.com/stale-while-revalidate/).
 <!-- casebook:end -->
 
 ## The problem

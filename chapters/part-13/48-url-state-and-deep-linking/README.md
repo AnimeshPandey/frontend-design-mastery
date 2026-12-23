@@ -3,7 +3,7 @@
 > Level: L3 · Part 13 · Builds on: 13, 25
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/48-url-state-and-deep-linking/). Bug cases on this topic: [URL as Source of Truth for Filters](https://frontendcasebook.com/url-as-source-of-truth/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/48-url-state-and-deep-linking/). Bug cases on this topic: [When Filters Paralyze Dashboards](https://frontendcasebook.com/choice-paralysis-filters/), [URL as Source of Truth for Filters](https://frontendcasebook.com/url-as-source-of-truth/).
 <!-- casebook:end -->
 
 ## The problem

@@ -3,7 +3,7 @@
 > Level: L5 · Part 13 · Builds on: 06, 08, 09, 10
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/46-query-cache-and-invalidation/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/46-query-cache-and-invalidation/). Bug cases on this topic: [GraphQL Overfetch in the Browser](https://frontendcasebook.com/graphql-overfetch/), [Cursor Pagination vs Offset](https://frontendcasebook.com/pagination-cursor/).
 <!-- casebook:end -->
 
 ## The problem

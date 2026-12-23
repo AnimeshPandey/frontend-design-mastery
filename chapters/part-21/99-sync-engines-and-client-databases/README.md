@@ -3,7 +3,7 @@
 > Level: L6 · Part 21 · Builds on: 33, 46, 57
 
 <!-- casebook:start -->
-**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/99-sync-engines-and-client-databases/). Bug cases on this topic: [IndexedDB for Offline Read Models](https://frontendcasebook.com/indexeddb-offline-cache/).
+**On the Casebook:** [this chapter with its demo drawn as charts](https://frontendcasebook.com/book/99-sync-engines-and-client-databases/).
 <!-- casebook:end -->
 
 ## The problem
