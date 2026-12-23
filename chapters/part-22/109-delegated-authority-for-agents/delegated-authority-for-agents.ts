@@ -135,8 +135,7 @@ const depth = (a?: Actor): number => (a ? 1 + depth(a.act) : 0);
 const sameActor = (a?: Actor, b?: Actor): boolean => (!a || !b ? a === b : a.sub === b.sub && sameActor(a.act, b.act));
 
 export function exchange(subject: AccessToken, req: ExchangeRequest, policy: ExchangePolicy, now: number): { token: AccessToken; issued_token_type: string; error?: undefined } | { error: string; token?: undefined } {
-  if (now >= subject.exp || !subject.aud.includes(req.actor)) return { error: "invalid_grant" };
-  if (!(subject.may_act ?? []).includes(req.actor)) return { error: "unauthorized_client" };
+  if (now >= subject.exp || !subject.aud.includes(req.actor) || !(subject.may_act ?? []).includes(req.actor)) return { error: "invalid_request" };
   const accepted = Object.hasOwn(policy.resources, req.resource) ? policy.resources[req.resource]! : undefined;
   if (!accepted) return { error: "invalid_target" };
   if (depth(subject.act) + 1 > policy.maxDepth) return { error: "invalid_request" };
