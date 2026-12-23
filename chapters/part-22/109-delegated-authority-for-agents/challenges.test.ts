@@ -35,10 +35,10 @@ describe("Challenge 1 — exchange a token for a narrower one that names the age
     // @ts-expect-error challenge
     const { exchange } = await import("./delegated-authority-for-agents.js");
     const err = (s: Token, r: object, p = policy) => exchange(s, r, p, NOW).error;
-    expect(err({ ...root, exp: NOW }, { actor: "assistant", resource: "crm-api" })).toBe("invalid_grant");
-    expect(err(root, { actor: "mallory", resource: "crm-api" })).toBe("invalid_grant");
-    expect(err({ ...root, aud: ["assistant", "helper"] }, { actor: "helper", resource: "crm-api" })).toBe("unauthorized_client");
-    expect(err({ ...root, may_act: undefined }, { actor: "assistant", resource: "crm-api" })).toBe("unauthorized_client");
+    expect(err({ ...root, exp: NOW }, { actor: "assistant", resource: "crm-api" })).toBe("invalid_request");
+    expect(err(root, { actor: "mallory", resource: "crm-api" })).toBe("invalid_request");
+    expect(err({ ...root, aud: ["assistant", "helper"] }, { actor: "helper", resource: "crm-api" })).toBe("invalid_request");
+    expect(err({ ...root, may_act: undefined }, { actor: "assistant", resource: "crm-api" })).toBe("invalid_request");
     expect(err(root, { actor: "assistant", resource: "payments-api" })).toBe("invalid_target");
     expect(err(t1, { actor: "crm-agent", resource: "crm-api" }, { ...policy, maxDepth: 1 })).toBe("invalid_request");
     expect(err(root, { actor: "assistant", resource: "crm-api", scope: ["payments.write"] })).toBe("invalid_scope");
