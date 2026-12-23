@@ -65,7 +65,7 @@ A machine makes impossible states unrepresentable and puts every transition in o
 ## How it's done in production
 
 - Stately, [State machines and statecharts](https://stately.ai/docs/state-machines-and-statecharts): the XState model of states, events and transitions
-- Stately, [History states](https://stately.ai/docs/history-states) and [Delayed transitions](https://stately.ai/docs/delayed-transitions): the two statechart features the challenges build
+- Stately, [History states](https://stately.ai/docs/xstate/v5/history-states) and [Delayed transitions](https://stately.ai/docs/xstate/v5/delayed-transitions): the two statechart features the challenges build
 - W3C [SCXML](https://www.w3.org/TR/scxml/): the standard statechart semantics: compound states, history and transition selection
 - [statecharts.dev](https://statecharts.dev/): why statecharts, with worked examples and the vocabulary
 - Kent C. Dodds, [Stop using isLoading booleans](https://kentcdodds.com/blog/stop-using-isloading-booleans): the boolean problem in React components

@@ -71,11 +71,11 @@ A decision matrix makes the criteria and their weights explicit, which is its re
 ## How it's done in production
 
 - [Michael Nygard: documenting architecture decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) and [adr.github.io](https://adr.github.io/): the 2011 post that popularised ADRs, and the templates and tools around them
-- [Joel Parker Henderson: ADR examples and templates](https://github.com/joelparkerhenderson/architecture-decision-record): many worked templates
+- [Joel Parker Henderson: ADR examples and templates](https://github.com/architecture-decision-record/architecture-decision-record): many worked templates
 - [Thoughtworks Radar: lightweight ADRs](https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records): ADRs kept in source control with the code; [Microsoft: architecture decision records](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record): an append-only log where a new ADR supersedes an accepted one
 - [Andrew Harmel-Law: scaling the practice of architecture, conversationally](https://martinfowler.com/articles/scaling-architecture-conversationally.html): the advice process as an alternative to a review board
 - [Amazon 2016 shareholder letter](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders): reversible two-way-door decisions and a lightweight process for them
-- [RFC 7282: on consensus and humming in the IETF](https://www.rfc-editor.org/rfc/rfc7282): rough consensus, and addressing objections rather than counting votes
+- [RFC 7282: on consensus and humming in the IETF](https://www.rfc-editor.org/rfc/rfc7282.html): rough consensus, and addressing objections rather than counting votes
 - [Multiple-criteria decision analysis](https://en.wikipedia.org/wiki/Multiple-criteria_decision_analysis) and [sensitivity analysis](https://en.wikipedia.org/wiki/Sensitivity_analysis): the methods behind the matrix and the flip point
 
 ## Interview angle

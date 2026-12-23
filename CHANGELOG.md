@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.1.2
+
+Source links. Counts are unchanged.
+
+- The weekly link check (`npm run check:links`, every Monday) now retries timeouts, rate limits and server errors, reports a link that redirects to a different page, and checks that a `#fragment` exists on the page. It lists what needs fixing by chapter in one "Source links need attention" issue, which it opens, updates, and closes once the links pass. Sites that refuse automated requests appear in a collapsed "could not verify" list and do not keep the issue open.
+- 112 links in 64 chapter READMEs point at the pages they had moved to: 38 RFC links use the `.html` document, since `rfc-editor.org/rfc/rfcNNNN` now redirects to the RFC's info page and drops the section anchor; 26 MDN links follow MDN's move of its CSS pages under `Reference/` and `Guides/`; 48 others follow their sites' moves (OWASP Top 10, OpenAI's API docs, the AWS Builders' Library and more).
+
 ## v3.1.1
 
 Two fixes after v3.1.0. Counts are unchanged.

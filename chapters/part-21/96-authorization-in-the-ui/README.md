@@ -88,7 +88,7 @@ Batching and embedding permissions trade freshness for speed, and a decision cac
 - [AuthZed: new enemies](https://authzed.com/blog/new-enemies) and [SpiceDB API consistency](https://authzed.com/docs/spicedb/concepts/consistency): ZedTokens and when to ask for full consistency
 - [OpenFGA concepts](https://openfga.dev/docs/concepts), [consistency](https://openfga.dev/docs/interacting/consistency) and [relationship queries](https://openfga.dev/docs/interacting/relationship-queries): check, batch check and list-objects
 - [Cedar policy language](https://www.cedarpolicy.com/): attribute and role policies as code, analysable before deploy
-- [OWASP authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [broken access control](https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/): deny by default and enforce on the server
+- [OWASP authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [broken access control](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/): deny by default and enforce on the server
 
 ## Interview angle
 

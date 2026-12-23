@@ -93,10 +93,10 @@ Checking a file in the browser duplicates rules the server also enforces, so sha
 
 ## How it's done in production
 
-- [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180): CSV, including quoted fields with commas, quotes and line breaks
+- [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.html): CSV, including quoted fields with commas, quotes and line breaks
 - [The Idempotency-Key HTTP header draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/): what a server does with repeated and conflicting keys
 - [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests): keys, how long they are kept, and saved responses
-- [Shopify bulk mutation imports](https://shopify.dev/docs/api/usage/bulk-operations/imports): staged JSONL uploads, `bulkOperationRunMutation` and per-line results
+- [Shopify bulk mutation imports](https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/imports): staged JSONL uploads, `bulkOperationRunMutation` and per-line results
 - [HubSpot: import records](https://knowledge.hubspot.com/import-and-export/import-objects): mapping columns to properties in an importer
 - [MDN Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and [`Blob.stream()`](https://developer.mozilla.org/en-US/docs/Web/API/Blob/stream): parsing a large file off the main thread
 

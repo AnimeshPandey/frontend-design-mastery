@@ -93,14 +93,14 @@ Revoking on deactivation needs a session store the app can search by user, which
 
 ## How it's done in production
 
-- [RFC 7643](https://www.rfc-editor.org/rfc/rfc7643) and [RFC 7644](https://www.rfc-editor.org/rfc/rfc7644): the SCIM schema, including the `active` attribute, and the protocol, including `PATCH` and `DELETE`
+- [RFC 7643](https://www.rfc-editor.org/rfc/rfc7643.html) and [RFC 7644](https://www.rfc-editor.org/rfc/rfc7644.html): the SCIM schema, including the `active` attribute, and the protocol, including `PATCH` and `DELETE`
 - [Microsoft Entra: how provisioning works](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works): when Entra disables a user and when it deletes one
 - [Microsoft Entra: SCIM compliance known issues](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility): capitalized PATCH operations, booleans sent as strings, and the `aadOptscim062020` flag for the compliant behavior
 - [Okta: understanding SCIM](https://developer.okta.com/docs/concepts/scim/): provisioning from another major IdP
 - [OpenID CAEP 1.0](https://openid.net/specs/openid-caep-1_0-final.html) and [the Shared Signals Framework 1.0](https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html): session-revoked and other events, and how they are delivered
-- [RFC 8417](https://www.rfc-editor.org/rfc/rfc8417) and [RFC 8935](https://www.rfc-editor.org/rfc/rfc8935): Security Event Tokens and their push delivery
+- [RFC 8417](https://www.rfc-editor.org/rfc/rfc8417.html) and [RFC 8935](https://www.rfc-editor.org/rfc/rfc8935.html): Security Event Tokens and their push delivery
 - [OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html): ending a session, or all of a user's sessions, from the IdP
-- [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009): revoking OAuth tokens
+- [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009.html): revoking OAuth tokens
 
 ## Interview angle
 

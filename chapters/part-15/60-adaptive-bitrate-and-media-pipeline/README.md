@@ -76,10 +76,10 @@ Size an on-demand buffer from where the stalls happen, not from the most memory 
 
 - [MDN: Media Source Extensions API](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API) and [W3C Media Source Extensions](https://www.w3.org/TR/media-source-2/): how a web player appends segments to a media element
 - [web.dev: Media Source Extensions basics](https://web.dev/articles/media-mse-basics): a walkthrough of appending and managing buffers
-- [RFC 8216: HTTP Live Streaming](https://www.rfc-editor.org/rfc/rfc8216) and [Apple's HLS authoring specification](https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices): playlists, segments and bitrate ladders
+- [RFC 8216: HTTP Live Streaming](https://www.rfc-editor.org/rfc/rfc8216.html) and [Apple's HLS authoring specification](https://developer.apple.com/streaming/hls-authoring-specification-for-apple-devices.html): playlists, segments and bitrate ladders
 - Huang et al., [A buffer-based approach to rate adaptation](https://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf): the BBA paper, measured on Netflix traffic
 - Yin et al., [A control-theoretic approach for dynamic adaptive video streaming over HTTP](https://www.cs.cmu.edu/~xia/resources/Documents/Yin_sigcomm15.pdf): the MPC paper and its linear QoE metric
-- [dash.js: ABR settings](https://dashif.org/dash.js/pages/usage/abr/settings.html) and [Shaka Player: network and buffering configuration](https://shaka-player-demo.appspot.com/docs/api/tutorial-network-and-buffering-config.html): production ABR rules and buffer settings
+- [dash.js: ABR settings](https://dashif.org/dash.js/pages/usage/abr/settings.html) and [Shaka Player: network and buffering configuration](https://shaka-project.github.io/shaka-player/docs/api/tutorial-network-and-buffering-config.html): production ABR rules and buffer settings
 
 ## Interview angle
 

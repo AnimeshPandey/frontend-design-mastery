@@ -94,7 +94,7 @@ A local-first client makes every interaction instant and keeps working offline. 
 - [Linear: rebuilding the delta sync read path](https://linear.app/now/rebuilding-delta-sync-read-path): a local database on every client, and catching up from a checkpoint as workspaces grow
 - [Replicache: how it works](https://doc.replicache.dev/concepts/how-it-works): pending mutations, server pokes and rebasing on confirmed state
 - [Zero: introduction](https://zero.rocicorp.dev/docs/introduction): query-driven sync into a client cache
-- [ElectricSQL: shapes](https://electric-sql.com/docs/guides/shapes): syncing defined subsets of a Postgres database
+- [ElectricSQL: shapes](https://electric.ax/docs/sync/guides/shapes): syncing defined subsets of a Postgres database
 - [Figma: how multiplayer works](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/): a server-authoritative model with optimistic local edits
 - [SQLite Wasm: persistent storage](https://sqlite.org/wasm/doc/trunk/persistence.md): SQLite on the origin private file system
 - [MDN: IDBTransaction.durability](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/durability): trading commit cost against crash safety

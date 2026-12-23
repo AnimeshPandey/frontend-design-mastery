@@ -88,7 +88,7 @@ Incremental recalculation needs the dependency graph in memory and up to date as
 
 - [web.dev: why Google Sheets ported its calculation worker from JavaScript to WasmGC](https://web.dev/case-studies/google-sheets-wasmgc): the calculation engine in a Web Worker, and about twice the speed
 - [Microsoft: Excel recalculation](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation): the dependency tree, the calculation chain, dirty cells and volatile functions
-- [HyperFormula: dependency graph](https://hyperformula.handsontable.com/guide/dependency-graph.html): cells and ranges in the graph, and optimizations for large ranges
+- [HyperFormula: dependency graph](https://handsontable.com/docs/hyperformula/guide/dependency-graph.html): cells and ranges in the graph, and optimizations for large ranges
 
 ## Interview angle
 

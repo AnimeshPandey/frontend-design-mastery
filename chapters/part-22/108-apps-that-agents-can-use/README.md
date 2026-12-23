@@ -107,7 +107,7 @@ Declared tools are faster and more reliable than driving the UI, but they are a 
 ## How it's done in production
 
 - [WebMCP](https://webmachinelearning.github.io/webmcp/) and [its explainer repository](https://github.com/webmachinelearning/webmcp): the draft API for pages to declare tools to agents in the browser
-- [HTTP Message Signatures for automated traffic](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) and [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421): how agents sign requests, and the signature format
+- [HTTP Message Signatures for automated traffic](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) and [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html): how agents sign requests, and the signature format
 - [Cloudflare: Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/): verifying signed agents in practice, including the older `Signature-Agent` form it expects
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp): an MCP server that lets an agent drive pages through the accessibility tree
 - [Anthropic: computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): a tool that lets Claude drive a desktop through screenshots, clicks and typing

@@ -103,7 +103,7 @@ Bigger evaluation sets cost judge calls on every change (800 per change here) an
 - [Hamel Husain: using LLM-as-a-judge for evaluation](https://hamel.dev/blog/posts/llm-judge/) and [Eugene Yan: evaluating LLM evaluators](https://eugeneyan.com/writing/llm-evaluators/): binary criteria, expert labels and measuring the judge
 - [Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa): the statistic and its interpretation
 - [Anthropic: define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [OpenAI: evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices): building evaluation sets
-- [promptfoo: CI/CD](https://www.promptfoo.dev/docs/integrations/ci-cd/), [LangSmith: evaluation](https://docs.smith.langchain.com/evaluation) and [Braintrust: run experiments in CI/CD](https://docs.braintrust.dev/evaluate/run-in-ci): running evaluations on every change
+- [promptfoo: CI/CD](https://www.promptfoo.dev/docs/integrations/ci-cd/), [LangSmith: evaluation](https://docs.langchain.com/langsmith/evaluation-concepts) and [Braintrust: run experiments in CI/CD](https://docs.braintrust.dev/evaluate/run-in-ci): running evaluations on every change
 
 ## Interview angle
 

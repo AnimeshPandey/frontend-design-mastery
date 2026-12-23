@@ -64,11 +64,11 @@ If the switch should animate, animate snapshots, not colors: wrap the flip in `d
 
 ## How it's done in production
 
-- MDN [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme): reading and reacting to the system setting
+- MDN [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme): reading and reacting to the system setting
 - web.dev [`prefers-color-scheme`: hello darkness, my old friend](https://web.dev/articles/prefers-color-scheme): building dark mode without a flash
-- MDN [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme): telling the browser which themes the page supports
+- MDN [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme): telling the browser which themes the page supports
 - W3C [WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): the thresholds a real contrast check applies
-- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/contain): limiting how much a theme repaint touches
+- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain): limiting how much a theme repaint touches
 
 ## Interview angle
 

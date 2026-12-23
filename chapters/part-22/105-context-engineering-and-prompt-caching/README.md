@@ -113,7 +113,7 @@ Provider facts change often. The ones this model relies on, as published in Dece
 
 - [Anthropic: prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): breakpoints, the 20-block lookback, lifetimes, prices and what invalidates each level
 - [OpenAI: prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching): automatic caching, `prompt_cache_key` and cached-token usage
-- [Anthropic: effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): compaction, note-taking, sub-agents and just-in-time retrieval
+- [Anthropic: effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents): compaction, note-taking, sub-agents and just-in-time retrieval
 - [Anthropic: context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing): clearing tool results past a threshold, and why it invalidates the cache
 - [vLLM: automatic prefix caching](https://docs.vllm.ai/en/latest/design/prefix_caching.html): KV blocks identified by a hash of the parent block and the block's tokens
 - [Chroma: context rot](https://www.trychroma.com/research/context-rot): 18 models degrading with input length, even on simple tasks

@@ -92,7 +92,7 @@ On-device models save cloud cost and keep text on the device, but only on device
 - [The Prompt API draft spec](https://webmachinelearning.github.io/prompt-api/) and [MDN: Translator](https://developer.mozilla.org/en-US/docs/Web/API/Translator): the API as specified and documented outside Chrome
 - [WebLLM](https://github.com/mlc-ai/web-llm), [Transformers.js](https://huggingface.co/docs/transformers.js/index) and [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/): running open models with WebGPU or WebAssembly
 - [WebNN](https://www.w3.org/TR/webnn/) and [MDN: WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API): the lower-level APIs underneath
-- [MDN: storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) and [Range requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests): where weights live, and resuming their download
+- [MDN: storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) and [Range requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests): where weights live, and resuming their download
 
 ## Interview angle
 

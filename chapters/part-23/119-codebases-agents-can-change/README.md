@@ -98,7 +98,7 @@ Fast changed-file checks need an accurate import graph: dynamic imports, code ge
 ## How it's done in production
 
 - [AGENTS.md](https://agents.md/): the open format for instructions to coding agents, including nested files in monorepos
-- [Claude Code memory](https://code.claude.com/docs/en/memory) and [GitHub Copilot repository instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions): how two agents read repository guidance
+- [Claude Code memory](https://code.claude.com/docs/en/memory) and [GitHub Copilot repository instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions): how two agents read repository guidance
 - [Vitest CLI](https://vitest.dev/guide/cli.html) and [Jest CLI](https://jestjs.io/docs/cli): `related`, `--changed` and `--findRelatedTests`
 - [TypeScript project references](https://www.typescriptlang.org/docs/handbook/project-references.html): incremental builds with `tsc -b`
 - [dependency-cruiser](https://github.com/sverweij/dependency-cruiser): import rules between layers and packages

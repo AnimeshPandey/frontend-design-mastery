@@ -80,7 +80,7 @@ Escaping is only safe for the context it was written for. Templating engines tha
 
 ## How it's done in production
 
-- OWASP [Cross Site Scripting](https://owasp.org/www-community/attacks/xss/): stored, reflected and DOM variants
+- OWASP [Cross Site Scripting](https://community.owasp.org/attacks/xss/): stored, reflected and DOM variants
 - OWASP [XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html): output encoding rules by context
 - [DOMPurify](https://github.com/cure53/DOMPurify): the maintained sanitizer to use instead of a regex
 - MDN [`innerHTML` security considerations](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations): why `textContent` is the safe default

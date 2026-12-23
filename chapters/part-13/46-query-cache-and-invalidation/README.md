@@ -64,7 +64,7 @@ Tag invalidation is precise only if the tags are: every query must provide tags 
 ## How it's done in production
 
 - TanStack Query, [Query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation) and [Important defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults): invalidating by key prefix, stale time and refetch triggers
-- Redux Toolkit, [RTK Query automated re-fetching](https://redux-toolkit.js.org/rtk-query/usage/automated-refetching): `providesTags` and `invalidatesTags`, including per-item and LIST tags
+- Redux Toolkit, [RTK Query automated re-fetching](https://redux.js.org/toolkit/rtk-query/usage/automated-refetching): `providesTags` and `invalidatesTags`, including per-item and LIST tags
 - TanStack Query, [Render optimizations](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations): structural sharing and reference stability
 - TanStack Query, [Infinite queries](https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries): how loaded pages are refetched in sequence
 - SWR, [Understanding SWR](https://swr.vercel.app/docs/advanced/understanding) and [Performance](https://swr.vercel.app/docs/advanced/performance#deduplication): stale-while-revalidate states and deduplication

@@ -69,11 +69,11 @@ Size controls to their content and decide up front what happens when a row runs 
 
 ## How it's done in production
 
-- MDN [CSS logical properties and values](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values): start, end, inline and block instead of left and right
+- MDN [CSS logical properties and values](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values): start, end, inline and block instead of left and right
 - MDN [`dir` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir): where direction is declared
 - W3C [Inline bidi markup](https://www.w3.org/International/articles/inline-bidi-markup/): isolating embedded runs of the other direction
-- MDN [`unicode-bidi`](https://developer.mozilla.org/en-US/docs/Web/CSS/unicode-bidi): the embedding and isolation behind `dir` and `bdi`, which authors should not set directly
-- MDN [`font-display`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display): controlling the swap that shifts text
+- MDN [`unicode-bidi`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/unicode-bidi): the embedding and isolation behind `dir` and `bdi`, which authors should not set directly
+- MDN [`font-display`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display): controlling the swap that shifts text
 
 ## Interview angle
 

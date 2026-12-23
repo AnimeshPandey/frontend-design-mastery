@@ -69,7 +69,7 @@ Set a token as low in the tree as the change reaches: a page-wide theme belongs 
 
 ## How it's done in production
 
-- MDN [Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties): inheritance, scope and fallbacks
+- MDN [Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties): inheritance, scope and fallbacks
 - Design Tokens Community Group [Format module 2025.10](https://www.designtokens.org/tr/2025.10/format/): the JSON format for exchanging tokens between tools, stable since October 2025
 - MDN [CSS cascading and inheritance](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade): how cascading and inheritance give a variable its value
 - [Style Dictionary](https://styledictionary.com/): generating CSS, JavaScript and native outputs from one token source

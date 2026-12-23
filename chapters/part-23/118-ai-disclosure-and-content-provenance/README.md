@@ -102,7 +102,7 @@ Signing every image needs a signing certificate, key management and a service in
 - [C2PA technical specification](https://spec.c2pa.org/specifications/specifications/2.5/index.html): manifests, hard and soft bindings, ingredients and validation
 - [IPTC digital source type vocabulary](https://cv.iptc.org/newscodes/digitalsourcetype/): `trainedAlgorithmicMedia` and related terms
 - [Content Authenticity Initiative open-source SDK](https://opensource.contentauthenticity.org/docs/introduction): reading, signing and verifying manifests
-- [Cloudflare Images: preserve Content Credentials](https://developers.cloudflare.com/images/transform-images/preserve-content-credentials/): keeping credentials through CDN transforms
+- [Cloudflare Images: preserve Content Credentials](https://developers.cloudflare.com/images/optimization/preserve-content-credentials/): keeping credentials through CDN transforms
 - [Google DeepMind SynthID](https://deepmind.google/models/synthid/): an invisible watermark for generated media
 
 ## Interview angle

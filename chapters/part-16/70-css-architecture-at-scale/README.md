@@ -73,8 +73,8 @@ For stylesheet size, utility classes win only with a closed scale. Component cla
 
 ## How it's done in production
 
-- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [CSS Cascading and Inheritance Level 5: cascade layers](https://www.w3.org/TR/css-cascade-5/#layering): layer order, unlayered styles and the reversal for `!important`
-- [Selectors Level 4: calculating specificity](https://www.w3.org/TR/selectors-4/#specificity-rules) and [MDN: `:where()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:where): the rules the first challenge implements, and the zero-specificity escape hatch
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer) and [CSS Cascading and Inheritance Level 5: cascade layers](https://www.w3.org/TR/css-cascade-5/#layering): layer order, unlayered styles and the reversal for `!important`
+- [Selectors Level 4: calculating specificity](https://www.w3.org/TR/selectors-4/#specificity-rules) and [MDN: `:where()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where): the rules the first challenge implements, and the zero-specificity escape hatch
 - [React 18 working group: library upgrade guide for `<style>`](https://github.com/reactwg/react-18/discussions/110): why runtime style injection during render is slow and what `useInsertionEffect` changes
 - [vanilla-extract](https://vanilla-extract.style/) and [StyleX](https://stylexjs.com/docs/learn/): styles written in TypeScript or JavaScript, compiled to static CSS
 - [Tailwind CSS: detecting classes in source files](https://tailwindcss.com/docs/detecting-classes-in-source-files) and [using arbitrary values](https://tailwindcss.com/docs/adding-custom-styles#using-arbitrary-values): utility CSS generated only for the classes the source uses, and the escape hatch that makes a class for any value
@@ -117,4 +117,4 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 - [Chapter 40](../../part-12/40-design-tokens-perf/) (design tokens and performance): custom properties as the bridge between data and CSS
 - [Chapter 41](../../part-12/41-theming-runtime-cost/) (theming runtime cost): what applying and switching a theme costs at runtime
 - [Chapter 69](../69-web-components-and-shadow-dom/) (web components and shadow DOM): encapsulation as the other answer to leaking styles
-- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer): syntax and examples
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer): syntax and examples

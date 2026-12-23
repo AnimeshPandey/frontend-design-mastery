@@ -85,7 +85,7 @@ Batching fixes the count of layouts; containment fixes the size of each one. On 
 - React does **not** automatically prevent thrashing in your effects
 - web.dev [Avoid large, complex layouts and layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing): the canonical write-up
 - MDN [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver): measure without polling geometry
-- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/contain): fence a subtree so layout stays local
+- MDN [CSS `contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain): fence a subtree so layout stays local
 
 ## Interview angle
 

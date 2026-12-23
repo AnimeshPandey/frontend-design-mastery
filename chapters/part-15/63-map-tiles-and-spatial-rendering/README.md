@@ -81,7 +81,7 @@ When downloads are capped, the order of the queue matters more than the size of 
 - [OpenStreetMap wiki: slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames): the z/x/y scheme and the longitude/latitude conversion
 - [EPSG:3857](https://epsg.io/3857): the Web Mercator projection definition
 - [Google Maps: map and tile coordinates](https://developers.google.com/maps/documentation/javascript/coordinates): world, pixel and tile coordinates explained
-- [OGC Two Dimensional Tile Matrix Set](https://www.ogc.org/standard/tms/): the standard for tile grids beyond Web Mercator
+- [OGC Two Dimensional Tile Matrix Set](https://www.ogc.org/standards/tms/): the standard for tile grids beyond Web Mercator
 - [Mapbox vector tile specification](https://github.com/mapbox/vector-tile-spec) and [vector tile standards](https://docs.mapbox.com/data/tilesets/guides/vector-tiles-standards/): how vector tiles encode geometry
 - [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) and [Leaflet reference](https://leafletjs.com/reference.html): open-source renderers for vector and raster tiles
 - [PMTiles](https://docs.protomaps.com/pmtiles/): a single-file tile archive served with HTTP range requests

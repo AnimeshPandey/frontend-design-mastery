@@ -62,7 +62,7 @@ The URL is the only state that survives a reload, a new tab, a bookmark and a sh
 
 - MDN [`History.pushState()`](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState) and [`History.replaceState()`](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState): adding and replacing session history entries, with per-entry state
 - MDN [`URLSearchParams`](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) and the WHATWG [URL standard](https://url.spec.whatwg.org/#interface-urlsearchparams): parsing and serialising query strings
-- TanStack Router, [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params): validated, typed search params as first-class route state
+- TanStack Router, [Search params](https://tanstack.com/router/latest/docs/guide/search-params): validated, typed search params as first-class route state
 - React Router, [`useSearchParams`](https://reactrouter.com/api/hooks/useSearchParams): reading and writing search params, with a `replace` option
 - MDN [`History.scrollRestoration`](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration) and [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API): restoring transient state on Back and Forward
 

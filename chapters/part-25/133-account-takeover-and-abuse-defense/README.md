@@ -98,7 +98,7 @@ Per-account lockout stops guessing one account's password and does nothing again
 - [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html): password blocklists, no forced periodic changes, and a cap of 100 consecutive failures
 - [Have I Been Pwned: Pwned Passwords API](https://haveibeenpwned.com/API/v3): the 5-character range query and response padding
 - [W3C: Inaccessibility of CAPTCHA](https://www.w3.org/TR/turingtest/): who puzzles exclude and the alternatives
-- [RFC 9576: Privacy Pass architecture](https://www.rfc-editor.org/rfc/rfc9576), [Chrome: Private State Tokens](https://developer.chrome.com/docs/privacy-security/private-state-tokens) and [Google's October 2025 Privacy Sandbox update](https://privacysandbox.com/news/update-on-plans-for-privacy-sandbox-technologies/): unlinkable trust tokens and which browser APIs remain
+- [RFC 9576: Privacy Pass architecture](https://www.rfc-editor.org/rfc/rfc9576.html), [Chrome: Private State Tokens](https://developer.chrome.com/docs/privacy-security/private-state-tokens) and [Google's October 2025 Privacy Sandbox update](https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies): unlinkable trust tokens and which browser APIs remain
 
 ## Interview angle
 

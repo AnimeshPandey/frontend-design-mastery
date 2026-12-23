@@ -92,7 +92,7 @@ A leader tab is plain code that works wherever Web Locks do, but it adds a hop: 
 - [MDN: SharedWorker](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker): one worker shared by every tab of an origin
 - [MDN: EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource): server-sent events, and the six-connection limit without HTTP/2
 - [Chrome: Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api): when tabs are frozen and discarded
-- [RFC 9700: OAuth 2.0 security best current practice](https://www.rfc-editor.org/rfc/rfc9700): refresh token rotation and reuse detection
+- [RFC 9700: OAuth 2.0 security best current practice](https://www.rfc-editor.org/rfc/rfc9700.html): refresh token rotation and reuse detection
 - [MDN: Notification.tag](https://developer.mozilla.org/en-US/docs/Web/API/Notification/tag): replacing a notification instead of stacking a duplicate
 
 ## Interview angle

@@ -71,11 +71,11 @@ Every millisecond of buffer is a millisecond of conversational delay, paid on ev
 
 ## How it's done in production
 
-- [RFC 3550, section 6.4.1: interarrival jitter](https://www.rfc-editor.org/rfc/rfc3550#section-6.4.1): the running jitter estimate RTP receivers keep
+- [RFC 3550, section 6.4.1: interarrival jitter](https://www.rfc-editor.org/rfc/rfc3550.html#section-6.4.1): the running jitter estimate RTP receivers keep
 - [WebRTC NetEq](https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_coding/neteq/g3doc/index.md): the adaptive jitter buffer inside browsers' WebRTC audio
 - [MDN: Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) and [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet): scheduling and processing audio off the main thread
 - [MDN: echoCancellation](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation): asking the browser to remove the speaker's sound from the mic
-- [OpenAI Realtime API: conversation.item.truncate](https://platform.openai.com/docs/api-reference/realtime-client-events/conversation/item/truncate): telling the server how much of an answer's audio was played
+- [OpenAI Realtime API: conversation.item.truncate](https://developers.openai.com/api/reference/resources/realtime/client-events): telling the server how much of an answer's audio was played
 
 ## Interview angle
 
