@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.1.1
+
+Two fixes after v3.1.0. Counts are unchanged.
+
+- Chapter 109's challenge 1 refuses an expired subject token, an actor outside its audience and an actor outside its `may_act` with `invalid_request`, as RFC 8693 §2.2.2 requires for an unacceptable subject or actor token. It asked for `invalid_grant` and `unauthorized_client` before. The challenge tests, the README and the check record change, and the solutions branch answers the new tests.
+- The Casebook line in 46 chapter READMEs is regenerated from the Casebook's current case mapping. Chapter 128 no longer lists the tree-shaking case, which matched only on the words "side effects".
+
 ## v3.1.0
 
 Fact-checked: every checkable claim in the 143 chapters is checked against a primary source or by running the code, and 24 more chapters gain a third comparison. Counts are unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.
