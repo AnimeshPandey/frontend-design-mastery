@@ -14,7 +14,7 @@ Every route mount adds `resize`/`scroll` listeners. Without `onUnmount` teardown
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: listen, then cleanup, then leak=0](diagram.svg)
 
 - `SpaNavigator.navigate` runs previous cleanup when present.
 - Listeners registered via `addListener` are removed only if `onUnmount` is provided.

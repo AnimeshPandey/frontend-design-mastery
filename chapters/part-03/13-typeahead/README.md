@@ -14,7 +14,7 @@ Global search fires on every key. Without control you hammer the API, race respo
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: keys, then debounce, then results](diagram.svg)
 
 - **Debounce**: wait for a quiet period before searching.
 - **Abort**: cancel the in-flight request when a newer query runs.

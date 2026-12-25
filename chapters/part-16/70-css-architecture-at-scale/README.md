@@ -12,7 +12,7 @@ An app uses a third-party component library and restyles its buttons, inputs and
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: reset + library, then @layer order, then app overrides](diagram.svg)
 
 `cascadeWinner` applies the author-origin part of the cascade: importance first, then cascade layers, then specificity, then source order. For normal declarations a later layer beats an earlier one and unlayered styles beat every layer; for `!important` declarations the order reverses. `makeOverrides` pairs each override's natural specificity with the library rule it targets, and `overrideOutcome` checks whether the override wins with the app's CSS loaded both after and before the library's. Without layers, 30 win as written, 155 need `!important` or a specificity hack and 15 depend on load order. With `@layer reset, library, components, app;` declared once at the top, all 200 win as written, because the app layer beats the library layer whatever the specificity and whatever order the files arrive in.
 

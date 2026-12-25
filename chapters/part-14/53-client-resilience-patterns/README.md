@@ -12,7 +12,7 @@ When a dependency starts failing, the client's reaction decides whether the inci
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: retry budget, then circuit breaker, then region error boundaries](diagram.svg)
 
 `simulate(rng, policy, scenario)` sends 50 requests a second for three minutes. Each call fails with the scenario's base rate, or with the incident rate between 60 and 120 seconds. A `Policy` sets `maxRetries`, an optional `budgetRatio` and an optional `breaker`. The retry budget is a token bucket: every request adds `budgetRatio` tokens, up to 10, and every retry spends one, so retries can never exceed about 10% of traffic. The breaker counts failures in a sliding window and, once `failures` is reached, opens for `openMs`, during which requests fail immediately without calling the dependency. The result is the number of calls per request during the incident and the success rates.
 

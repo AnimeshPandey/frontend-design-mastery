@@ -14,7 +14,7 @@ A single 2 MB entry JS pays for admin settings on the home page. **Route-level s
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: route, then lazy chunk, then preload](diagram.svg)
 
 - `BundleGraph` tracks module bytes, routes, and lazy edges.
 - `initialBytes` sums only non-lazy entry modules.

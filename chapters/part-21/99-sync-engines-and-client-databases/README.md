@@ -16,7 +16,7 @@ An issue tracker wants to feel instant: open any issue, filter any list, change 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: bootstrap, then local store, then pending mutations](diagram.svg)
 
 **Bootstrap what the first screen needs.** `boot` compares three strategies for 200 people who open the app, then make 49 navigations 8 s apart:
 

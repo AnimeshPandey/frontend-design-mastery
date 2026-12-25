@@ -14,7 +14,7 @@ Building a sentence by concatenating strings, such as the count plus the word it
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: ICU, then plural, then escape](diagram.svg)
 
 A `Catalog` maps message keys to a string, a `PluralForms` object (`zero`, `one`, `two`, `few`, `many`, `other`) or a `SelectForms` object. The formatter picks the plural category for the locale and count, fills `{name}` placeholders such as `{count}` from the values passed in, and escapes interpolated values with `escapeHtml`, which reports how many characters it escaped. The demo prints English one and other forms and Polish one, few and many forms such as `3 elementy` and `5 elementów`, and shows that formatting `<img src=x onerror=alert(1)>` as a name is escaped instead of opening a sink.
 

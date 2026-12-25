@@ -14,7 +14,7 @@ Most enterprise products have a CSV importer, a select-all, and a bulk action me
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: file preview, then idempotent batches, then undo log](diagram.svg)
 
 **Getting the file in.** `imports` runs 100 imports of 50,000 rows. 2% of rows are bad (a malformed email, a missing required field), 0.1% of requests fail after the server has saved the row, and 10% of people close the tab partway and run the whole file again.
 

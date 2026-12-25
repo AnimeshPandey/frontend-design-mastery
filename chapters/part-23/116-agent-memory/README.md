@@ -16,7 +16,7 @@ Memory is data the model writes about people, kept without an end date and read 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: conversation, then write policy, then memory store](diagram.svg)
 
 The products that ship memory make the same choices this chapter models. Claude keeps a separate memory for each project, lets people view and edit it, has incognito chats that are not saved to memory or chat history, and lets enterprise admins turn memory off. ChatGPT separates saved memories from references to chat history, and its help page notes that deleting a chat does not necessarily delete a memory saved from it. Microsoft Copilot stores memories in the user's Exchange mailbox, lets people delete them, and lets admins turn the feature off.
 

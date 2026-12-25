@@ -18,7 +18,7 @@ Three things go wrong that a website never faces:
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: renderer, then preload bridge, then main process](diagram.svg)
 
 **Shrink what a page can call.** `exposure` compares four renderer setups against 200 injected payloads, each after one of five goals:
 

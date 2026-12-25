@@ -14,7 +14,7 @@ In the demo, a project tool with 200 people, 40 projects and 60,000 rows syncs t
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: server-side filters, then removals, then device lease](diagram.svg)
 
 `workspace` builds 200 people, each starting in 3 of 40 projects and moving to a new one about twice a year. Devices go offline for a few days now and then, and the app is reinstalled about twice a year. `exposure` asks what reaches the device. Syncing the whole workspace put 59933 rows on every device. Filtering on the server when a client subscribes cut that to 5464, but rows from projects a person left stayed until the next reinstall: 891.6 rows a day the user may not read, for up to 359 days. Sending removals when access changes cut it to 30.3, except that the local search index only rebuilt weekly and kept the removed rows' text. Removals that also purge the search index and file cache left 1.9, from devices that were offline when access ended; the longest stayed 23 days.
 

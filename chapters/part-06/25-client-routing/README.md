@@ -14,7 +14,7 @@ A single-page app owns the back button. If it reuses one document for every view
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: route, then scroll, then blocker](diagram.svg)
 
 `createRouter(routes)` keeps a history stack of `{ pathname, scrollY, key }` entries and an index. `setScrollY` records the scroll position in the current entry, so the entry you leave keeps it. `navigate` matches the path against compiled patterns such as `/users/:id`, then pushes or replaces. `back` and `forward` move the index, and `getScrollY` reads the `scrollY` stored in the destination entry. `setDirty(true)` makes `navigate` return `blocked` instead of leaving, and an unmatched path returns `not-found`. The demo runs 50 navigations and 50 back steps: params parse 50 of 50 times, all 50 back steps restore the saved scroll, and one more navigation, made after `setDirty(true)`, is blocked.
 

@@ -14,7 +14,7 @@ A scroll or resize handler does `el.style.height = …; heights.push(el.offsetHe
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: write, then read, then layout×N](diagram.svg)
 
 `LayoutModel` tracks dirty state:
 

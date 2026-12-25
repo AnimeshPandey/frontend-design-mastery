@@ -12,7 +12,7 @@ A team moves its product page from HTTP/1.1 to HTTP/2 and the largest contentful
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: connections and streams, then priority scheduler, then packet loss](diagram.svg)
 
 `page` lists the 31 resources: HTML, CSS, a 180 KB hero image, 6 async scripts, 20 product images and 2 fonts that are discovered only once the CSS arrives. Each has an RFC 9218 urgency (0 is most urgent) and an incremental flag: images can be shown as they arrive, so they share bandwidth; scripts and fonts are useless until complete, so they go one at a time. `load` simulates the page over 5 Mbps with an 80 ms round trip, millisecond by millisecond. HTTP/1.1 opens 6 connections, each carrying one request at a time; HTTP/2 multiplexes every request over one connection after a 2-round-trip TCP and TLS 1.3 setup; HTTP/3 does the same over QUIC with a 1-round-trip setup. `share` gives each millisecond's bandwidth to the most urgent streams, or equally to all of them when the server ignores priorities.
 

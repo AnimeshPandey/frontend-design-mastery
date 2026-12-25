@@ -219,6 +219,8 @@ Every checkable claim in chapters 17 to 21 (README, interview questions, quiz, a
 | 46 | Field comparison invents tiers, counts and long-task rate; lab figure fixed | Model limits | web-vitals.ts:92-110 | matches demo | none |
 | 47 | Internal links resolve: chapters 05 and 18 (Go further, Model limits), solutions branch folder; Builds on 03, 05, 18 exist | Go further; Model limits; Challenges | [GitHub: solutions/20-web-vitals](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-04/20-web-vitals) (200) | correct | none |
 
+**After this check (v3.2.0):** the INP definition now skips one interaction for every 50 ([web.dev: INP](https://web.dev/articles/inp), "we ignore one highest interaction for every 50 interactions"); the CLS definition is now the largest session window, shifts less than 1 s apart and at most 5 s long ([web.dev: CLS](https://web.dev/articles/cls)), and says the model's sum equals it on this trace because its two shifts are 100 ms apart; "textbook formulas" became "simplified formulas".
+
 ## 21 · Accessible Patterns
 
 47 claims checked: 21 correct, 2 fixed, 6 tightened, 0 softened, 18 match the demo.
@@ -272,3 +274,5 @@ Every checkable claim in chapters 17 to 21 (README, interview questions, quiz, a
 | 45 | Challenges are `createNestedFocusTrap` and `createQueuedLiveRegion` | Challenges | challenges.test.ts:9, 23 | matches demo | none |
 | 46 | Reference solutions live on the solutions branch | Challenges | [GitHub: solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-04/21-accessible-patterns) (resolves; exports both challenge functions) | correct | none |
 | 47 | Chapter 14 covers roving tabindex; Design 04 is notifications | Go further; Level line | chapters/part-03/14-selection-and-focus/README.md:5; designs/04-notifications | matches demo | none |
+
+**After this check (v3.2.0):** Trade-offs now starts a modal from `<dialog>` and `showModal()` (Chrome 37, Firefox 98, Safari 15.4: [MDN browser-compat-data: api/HTMLDialogElement.json](https://github.com/mdn/browser-compat-data/blob/main/api/HTMLDialogElement.json)), which makes the page inert, closes on Escape and restores the previously focused element ([HTML standard: dialog](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element)), and names `closedby="any"` for closing on an outside press (Chrome 134, Firefox 141, Safari 27.3, same data file); interview 1 prefers it.

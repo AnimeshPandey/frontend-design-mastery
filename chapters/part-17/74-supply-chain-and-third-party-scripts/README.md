@@ -12,7 +12,7 @@ Most of the code a front end ships was written by someone else. Each of the demo
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: lockfile, then SRI check, then third-party budget](diagram.svg)
 
 `makeEcosystem` builds 3,000 packages where new packages prefer to depend on already-popular ones, so that, as in npm, a few packages reach large parts of the ecosystem; `makeApps` gives 200 apps 25 direct dependencies each and `closure` expands them to everything installed. `exposedApps` publishes a malicious version of the most depended-on package for 6 hours. Apps that resolve ranges on every build install it if any build falls in the window: 178. With a lockfile, only an update bot that refreshes the lockfile inside the window brings it in: 45. With a 3-day minimum release age, nothing newer than three days is installed, and a version removed within hours never is: 0.
 

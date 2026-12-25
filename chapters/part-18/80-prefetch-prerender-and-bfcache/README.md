@@ -12,7 +12,7 @@ Every page on a 40-page site takes 450 ms to load after a click. One proposal pr
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: navigation predictor, then prefetch and prerender, then back/forward cache](diagram.svg)
 
 `makeSite` builds 40 pages with 8 links each and popularity that falls off with rank; `browse` walks 10,000 navigations, 90% of them through a link and 85% of those clicks preceded by a hover. A miss costs 450 ms, a prefetched page 120 ms (the document is cached but must still render), and a prerendered page 15 ms. Prefetching every link in the viewport speeds up 91.8% of navigations to a mean of 147 ms but wastes 850 KB a navigation. Prefetching on hover after a 65 ms dwell gets a head start of 80 to 400 ms on 76.4% of navigations for 120 KB of waste from hovers that do not become clicks: a mean of 273 ms. Prefetching the 2 most likely next pages speeds up 54.7% for 174 KB; prerendering the single most likely page is nearly instant on the 41.3% it guesses right but wastes 235 KB, because a wrong prerender throws away a whole rendered page.
 
@@ -45,7 +45,7 @@ prefetch every link in the viewport    91.8%                850 KB              
 prefetch on hover (65 ms)              76.4%                120 KB                          273 ms
 prefetch the 2 most likely next pages  54.7%                174 KB                          269 ms
 prerender the most likely next page    41.3%                235 KB                          271 ms
-[2/3] 2000 back and forward navigations to a page, by what the page does
+[2/3] 2000 back and forward navigations to a page in desktop Firefox, by what the page does
 page                                   restored from the back/forward cache  mean back navigation
 -------------------------------------  ------------------------------------  --------------------
 no blockers                            100%                                  10 ms
@@ -100,7 +100,7 @@ When a restored page can be out of date, refresh the data rather than give up th
 - Prefetching every link on page load with no budget
 - Prerendering pages that fire analytics or change state on load
 - An `unload` listener anywhere on the page, including in third-party scripts
-- `Cache-Control: no-store` on every HTML response by default
+- `Cache-Control: no-store` on every HTML response by default: Firefox, and Safari over HTTPS, then never restore the page, and Chrome drops it after 3 minutes or on any cookie change
 - Ignoring the user's Save-Data preference
 
 ## Challenges

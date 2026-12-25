@@ -12,7 +12,7 @@ A product page imports one `Button` from the team's design-system package and th
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: import graph, then used exports, then bundle](diagram.svg)
 
 `bundle` walks the import graph from the entry. Every module it reaches is parsed; a module is bundled only when it is the entry, when it may have side effects, or when one of its own exports is used. Re-exports forward the used names (`Button`) to the file that declares them, so a barrel itself contributes nothing when its package declares `sideEffects: false`. `makeLibrary` builds the 40-component package with the `sideEffects` field set to `true` (the default when the field is absent), `false`, or a list of files that do have side effects. With the field absent, importing `Button` through the barrel bundles 41 modules and 480.3 KB; with `sideEffects: false` it bundles 1 module and 12.0 KB, the same as a direct import of `ui/button`. The bundler still reaches all 41 modules through the barrel against 1 for the direct import, which is why barrels slow builds, tests and unbundled dev servers even when the output is small.
 

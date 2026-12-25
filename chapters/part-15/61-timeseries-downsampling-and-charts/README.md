@@ -12,7 +12,7 @@ A monitoring dashboard or trading chart asks for twelve days of per-second data 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: 1,000,000 points, then downsampler, then 2,000 drawn points](diagram.svg)
 
 Every `Downsampler` takes the values (a `Float64Array`, indexed by time) and a target point count and returns the indexes to draw. `stride` takes evenly spaced indexes. `minMax` splits the series into `target / 2` buckets and keeps each bucket's minimum and maximum in the order they occur, so no extreme is ever lost; it is the idea behind M4 aggregation, which the time-series database Apache IoTDB ships as a built-in function. `lttb`, Largest-Triangle-Three-Buckets, keeps the first and last points and, for each bucket in between, the point that forms the largest triangle with the previously kept point and the average of the next bucket: the point that most changes the line's shape. Both keep 20 of 20 spikes and 100.0% of the value range, and the chart draws 2,000 points instead of 1,000,000.
 

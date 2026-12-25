@@ -14,7 +14,7 @@ A custom listbox with `tabIndex={0}` on every row makes Tab an obstacle course. 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: roving, then active, then aria](diagram.svg)
 
 - Exactly one item has `tabIndex=0`; others `-1`.
 - Arrow keys change `activeIndex` (optional wrap).

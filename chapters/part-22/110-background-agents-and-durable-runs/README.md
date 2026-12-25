@@ -19,7 +19,7 @@ Chapter 53 made one request survive a flaky network; this chapter makes a run of
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: journaled steps, then parked waits, then versioned code](diagram.svg)
 
 **Journal every step, and give every effect an idempotency key.** `recover` runs 1,000 runs against crashes every 60 minutes on average:
 

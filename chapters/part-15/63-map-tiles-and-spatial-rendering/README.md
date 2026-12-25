@@ -12,7 +12,7 @@ A web map cannot download the world: at zoom 18 the world is 68,719,476,736 tile
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: viewport, then tile set + ring, then LRU cache](diagram.svg)
 
 Positions here are world pixels at a zoom level: at zoom z the world is 256 × 2^z pixels square, and tile (x, y) covers 256 pixels of it each way (converting longitude and latitude into world pixels is the first challenge). `tilesInView(cx, cy, w, h, z, margin)` lists the tiles covering a viewport centred on a world point, plus `margin` extra rings. It wraps x across the antimeridian, so a view straddling longitude 180 asks for tiles from both edges, stops y at the top and bottom edges of the map (±85.0511° latitude), and never repeats a tile when the view is wider than the world. `createLru(capacity)` holds loaded tiles and evicts the least recently used; `get` counts as a use and `has` does not, so a prefetch check does not keep a tile alive.
 

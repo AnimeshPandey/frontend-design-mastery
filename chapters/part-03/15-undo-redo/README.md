@@ -14,7 +14,7 @@ Storing a full document snapshot per keystroke burns memory and makes Undo painf
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: edit, then undo, then redo](diagram.svg)
 
 - Each `Command` has `apply` / `invert` (and optional `coalesce`).
 - `execute` pushes undo, clears redo.

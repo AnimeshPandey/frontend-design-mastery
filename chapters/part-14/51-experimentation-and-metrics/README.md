@@ -12,7 +12,7 @@ An experiment compares two groups and asks whether the difference is bigger than
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: A/A tests, then peeking, then sample ratio](diagram.svg)
 
 `aaTest(rng, usersPerArm, looks, rate)` simulates two arms with the same conversion rate, one user at a time, and records `twoProportionZ` at each of `looks` evenly spaced checks. The z score is the difference in conversion rates divided by its standard error under the pooled rate; above `Z_95` (1.96) in either direction counts as significant at α = 0.05. `falsePositives(rng, runs, usersPerArm, looks)` repeats that and counts runs that are significant at the final look and runs that are significant at any look, which is what stopping early on the first significant peek does.
 

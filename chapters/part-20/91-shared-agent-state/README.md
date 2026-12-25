@@ -12,7 +12,7 @@ A planning assistant and its user share one document: a list of tasks with budge
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: user edits, then agent deltas, then guarded patch](diagram.svg)
 
 `episode` generates one run: a plan of 6 to 10 tasks, 3 to 6 agent intents (mark a task done, move budget between two tasks, add a follow-up task) and up to 3 user edits (insert a task, delete one, change a budget), interleaved in time. The agent never sees the user's edits during the run: in AG-UI, a run starts from the input's `state`, the client's last agreed value, and the agent's deltas are computed against it. The user's edits reach the agent in the next run's input. `applyPatch` applies RFC 6902 `add`, `remove`, `replace` and `test`, atomically by default.
 

@@ -14,7 +14,7 @@ A page "feels slow" even though the HTML arrived quickly. Often render-blocking 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: HTML, then CSS block, then paint](diagram.svg)
 
 The model follows simplified, deterministic rules:
 

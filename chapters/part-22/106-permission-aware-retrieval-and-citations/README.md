@@ -18,7 +18,7 @@ A company assistant answers questions from 20,000 internal documents. Each docum
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: filter in the index, then check what you cite, then verify the quote](diagram.svg)
 
 **Apply permissions where ranking happens.** `retrieve` answers 2,000 broad questions, each matching 200 documents, in four ways, and `where` scores them:
 

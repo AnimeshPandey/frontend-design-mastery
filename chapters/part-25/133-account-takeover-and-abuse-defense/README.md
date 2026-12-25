@@ -14,7 +14,7 @@ Account takeover and sign-up abuse are fought at the forms the frontend owns: wh
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: combo list, then sign-in, then risk checks](diagram.svg)
 
 **Credential stuffing.** `stuffing` runs one day: 1,000,000 stolen pairs, of which 1% work here and 80% of those passwords already appear in public breach lists, and 300,000 real sign-ins.
 

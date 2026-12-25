@@ -14,7 +14,7 @@ Every product that stores files, renders user HTML, previews documents or shows 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: upload, then checks, then sandbox origin](diagram.svg)
 
 **Where uploads are served from.** `serving` follows 10,000 malicious uploads a month: HTML pages (45%), SVGs with script (35%), and HTML named as an image and uploaded with a `text/html` type (20%). 60% try to act as the user in the app and 40% try to read other people's files. 5% of them are reached through a route that forgot the headers, such as a thumbnail service or an old export. 20,000 legitimate HTML files a month are things people want to preview.
 

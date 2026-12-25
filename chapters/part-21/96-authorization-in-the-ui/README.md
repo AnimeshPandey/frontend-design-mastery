@@ -14,7 +14,7 @@ Then come the quieter failures. A manager removes a contractor from a project, t
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: UI asks, then batched check, then relationship graph](diagram.svg)
 
 **Relationships, not roles.** `workspace` builds a workspace whose access is a set of relationship tuples, as in Google's Zanzibar and its open-source descendants such as SpiceDB and OpenFGA: `doc:d1#parent@folder:f3`, `folder:f3#editor@group:eng#member`, `group:eng#member@user:u7`. `check` answers "can this user view, edit or own this object?" by following three kinds of edge: direct tuples and group usersets (`group:eng#member`), implied relations (an owner is an editor, an editor is a viewer), and parent folders, so sharing a folder shares everything inside it. Role-based access control (RBAC) cannot say "this document is shared with Ana" without inventing a role per document. Attribute-based rules (ABAC) handle conditions such as time or labels, but a sharing graph is relationships. Real systems combine them.
 

@@ -12,7 +12,7 @@ A todo feature shows a header with an open count, a filtered list and a details 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: duplicated copies, then single owner, then derived selectors](diagram.svg)
 
 Start by sorting state into kinds, because each kind has a natural owner. `classifyState(traits)` checks traits in order: anything `derivable` from other state is `derived` and should not be stored at all; data `fromServer` is `server cache`, owned by a query cache (chapter 46); anything `shareableInLink` is `URL` state, owned by the router (chapter 25); `unsavedUserInput` is a `form draft`, owned by the form until submit; state `usedAcrossRoutes` is `global client` state for one app store; everything else is `local UI`, owned by the component that renders it. `OWNER` maps each kind to that owner.
 

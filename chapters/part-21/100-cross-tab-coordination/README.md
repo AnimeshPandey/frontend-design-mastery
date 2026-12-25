@@ -16,7 +16,7 @@ People who live in a product keep it open in many tabs: an inbox, three issues, 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: tabs, then leader lock, then shared channel](diagram.svg)
 
 **Let one tab, or one worker, talk to the server.** `connections`, `sounds` and `signOuts` compare four strategies:
 

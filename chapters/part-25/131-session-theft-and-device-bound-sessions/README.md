@@ -14,7 +14,7 @@ Google's Chromium team named this directly when it announced device-bound sessio
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: infostealer or XSS, then stolen credential, then replay](diagram.svg)
 
 **Where the credential lives.** `storage` follows 10,000 compromised users. XSS victims keep the page open for 30 minutes on average after the script fires; half of infostealer victims are discovered and have their sessions revoked after about a week, and the rest never are.
 

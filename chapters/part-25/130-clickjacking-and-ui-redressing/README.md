@@ -14,7 +14,7 @@ Clickjacking (UI redressing) is any attack that gets a real click on a control t
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: attacker page, then hidden target, then click](diagram.svg)
 
 **Defending the consent page.** `framing` sends 10,000 attempts at a signed-in person: invisible frames over a decoy (half), the same in a sandboxed iframe that blocks the page's scripts (a quarter), and double-click window swaps (a quarter). 60% of attempts get the click.
 

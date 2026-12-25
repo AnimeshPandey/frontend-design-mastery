@@ -18,7 +18,7 @@ A prompt or a model is code that changes behaviour, and it needs what code relea
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: paired evaluation, then calibrated judges, then sliced canaries](diagram.svg)
 
 **Evaluate on enough examples, and compare pairs.** `evaluate` judges 1,000 proposed changes, each of which moves the pass rate by 3 points either way or not at all:
 

@@ -14,7 +14,7 @@ A page needs user, config, and feature flags. The code does `await getUser(); aw
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: a→b→c, then Promise.all, then DAG](diagram.svg)
 
 - **Sequential**: each `await` starts after the previous finishes. Elapsed ≈ sum of latencies.
 - **Parallel**: start every call, then `Promise.all` waits for them all. Elapsed ≈ max latency.

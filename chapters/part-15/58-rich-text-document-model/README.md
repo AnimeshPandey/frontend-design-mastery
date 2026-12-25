@@ -12,7 +12,7 @@ A rich-text editor is a document model plus a view, not a `contenteditable` div 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: steps, then normalize + map, then schema-valid doc](diagram.svg)
 
 A document is a list of blocks (`paragraph` or `heading`), each a list of runs: text plus a sorted set of marks from the schema (`bold`, `code`, `italic`). Positions are flat offsets into the text with one position for each block boundary, so `docText` reads the document with a newline between blocks. Every change is a `Step`: insert text, delete a range, toggle a mark on a range, or split a block. `applyStep(doc, step)` returns the new document and a `StepMap` saying where content was deleted and inserted. It cuts the runs at the step's edges, edits them, and then `normalize` drops empty runs and merges neighbours with equal marks, so `checkInvariants` (no empty runs, no adjacent runs with the same marks, marks known and in schema order, at least one block) holds after every step: 0 of 1000 states break it. A delete across a block boundary joins the blocks and keeps the first block's type.
 

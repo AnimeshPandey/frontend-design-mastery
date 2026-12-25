@@ -19,7 +19,7 @@ On-device models are a capability to detect and use where it exists, the way cha
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: detect the path, then download with care, then route by task](diagram.svg)
 
 **Detect the path per device, and keep the cloud as the floor.** `path` runs 10,000 sessions four ways. Using the built-in model where it exists and the cloud elsewhere, including while the built-in model downloads, reaches 100.0% of people with a 1.5 s first answer and cuts the cloud bill from $27.01 to $22.20. The privacy gain is real but partial: 82.2% of requests still leave the device, because most devices cannot run the model. For text that must not leave, the feature is off where the device cannot run it.
 

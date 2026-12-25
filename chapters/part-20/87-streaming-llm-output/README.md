@@ -12,7 +12,7 @@ A chat panel streams a model's answer as Server-Sent Events, one small event per
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: network chunks, then SSE line parser, then frame batcher](diagram.svg)
 
 `answer` builds a markdown reply with paragraphs, bold and inline code, a list, links and two fenced code blocks, each with a blank line inside. `tokenize` splits it the way a subword tokenizer does, with markup characters such as `**`, backticks and `](` arriving as their own tokens. `schedule` groups the 817 tokens into 232 network chunks 15 to 65 ms apart, and `onTheWire` encodes one SSE event per token and cuts the byte stream at arbitrary offsets, so frames straddle network reads.
 

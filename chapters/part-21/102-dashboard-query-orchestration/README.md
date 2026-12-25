@@ -14,7 +14,7 @@ So opening the dashboard sends 24 queries to a warehouse that runs 4 at a time. 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: widgets, then query planner, then Arrow results](diagram.svg)
 
 **Merge queries before sending them.** Each widget declares what it needs: a dataset, the columns to group by, its measures and its filters. `mergeExact` combines widgets that share the dataset, the grouping and the filters into one query that returns all their measures. The revenue total and the order count become one query, and so do sessions by day and users by day. A top-10 list keeps its own query, because its limit applies to its own ranking. That cut 24 requests to 17 and warehouse time from 14.6 s to 10.7 s. Grafana offers a manual version of this: its Dashboard data source lets one panel reuse another panel's result set.
 

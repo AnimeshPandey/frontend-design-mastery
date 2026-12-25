@@ -14,7 +14,7 @@ This family of attacks is called cross-site leaks, or XS-Leaks. The same-origin 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: attacker page, then probe, then browser checks](diagram.svg)
 
 **Which defense stops which leak.** `defend` sends 100,000 probes from attacker pages, using five techniques: error events on a script or image tag, timing a no-cors `fetch`, counting frames in an iframe, counting frames in a window the attacker opened with `window.open`, and timing a top-level navigation. It also replays 10,000 legitimate cross-site requests: partners embedding the app, mail clients loading avatars, a payment provider's popup that posts back, and people following links.
 

@@ -14,7 +14,7 @@ Plans drift too. The bundle shipped a plan matrix (free, team, business, enterpr
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: tenant in URL, then scoped cache keys, then server entitlements](diagram.svg)
 
 **Put the tenant in the URL and in every key.** `run` replays the sessions under four strategies. Clearing every cache on a switch removes the stale rows but not the cookie problem, and it drops the cache hit rate to 17.8%, because switching back refetches everything. Adding the tenant to cache keys while keeping it in a cookie still showed other tenants' rows in 3238 renders: the server answers for the cookie's tenant, not the tab's. With the tenant in the URL path (`/acme/issues`) and every query key, service-worker cache name and storage key derived from it, no render showed another tenant's rows, no write went astray, and the hit rate rose to 35.1%, because returning to a workspace you just left is served from cache. The cost is memory, 18213 cache entries against 3552, so evict inactive tenants after a few minutes, as TanStack Query does by default: it drops inactive queries after 5 minutes.
 

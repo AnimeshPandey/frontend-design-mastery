@@ -182,6 +182,8 @@ Every checkable claim in chapters 78 to 83 (README, interview questions, quiz, a
 | 52 | Builds on 17 and 25; Go further chapters 17, 25, 20, 79 exist and cover code splitting, client routing, LCP and streaming | Level line; Go further | chapters/part-04/17-code-splitting, part-06/25-client-routing, part-04/20-web-vitals, part-18/79-rsc-and-islands (READMEs) | matches demo | none |
 | 53 | Model limits: fixed latencies, equal page weights, global popularity, random hovers, prefetches finish in time, no cache memory limit or timeout | Model limits | prefetch-prerender-and-bfcache.ts:3-4, 35-82 | matches demo | none |
 
+**After this check (v3.2.0):** the demo's back/forward table now says it describes desktop Firefox, and the `no-store` red flag says Firefox, and Safari over HTTPS, never restore the page while Chrome drops it after 3 minutes or on a cookie change (sources as in rows 19 and 27).
+
 ## 81 · CDN and Edge Architecture
 
 53 claims checked: 26 correct, 2 fixed, 3 tightened, 0 softened, 22 match the demo.

@@ -14,7 +14,7 @@ Live dashboards, chat and notifications need the server to push updates. Connect
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: WS/SSE, then backoff, then replay](diagram.svg)
 
 `createSseClient` and `createWsClient` model a transport with `connect`, `drop`, `push` and `applied`. After a drop the client schedules a reconnect with exponential backoff from `baseMs` up to `maxMs`; with `jitter` the delay is random between 0 and the current backoff so many clients do not retry in lockstep, and `naive` reconnects immediately. Every event has an id, `lastEventId` tracks the newest one, and `replayFrom` returns buffered events after it so gaps are filled without double-applying. `activeSockets` must never exceed 1. In the demo, 20 drops cost a naive client 21 opens (its first connect plus one per drop) and a backoff client 4, and an SSE replay from event 10 delivers the 2 missed events.
 

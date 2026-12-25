@@ -14,7 +14,7 @@ Bearer tokens in `localStorage` are trivial to exfiltrate under XSS. **httpOnly*
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: token, then httpOnly, then XSS fail](diagram.svg)
 
 - Model `localStorage` + cookie jar.
 - `documentCookie()` omits httpOnly cookies.

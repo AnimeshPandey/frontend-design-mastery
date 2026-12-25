@@ -96,7 +96,7 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 38 | [38 · Canvas Virtual Grid](chapters/part-11/38-canvas-virtual-grid/) | DOM 100000 vs canvas draws 324; hit 101:5. |
 | 39 | [39 · WebGPU Hello Compute](chapters/part-11/39-webgpu-hello-compute/) | CPU 200ms vs GPU 10ms; fallback=fallback-cpu. |
 | 40 | [40 · Design Tokens Perf](chapters/part-12/40-design-tokens-perf/) | css-vars layouts 1; inline layouts 500 (500 components). |
-| 41 | [41 · Theming Runtime Cost](chapters/part-12/41-theming-runtime-cost/) | FOUC frames without blocker 2; with blocker 0; contrast fails 1. |
+| 41 | [41 · Theming Runtime Cost](chapters/part-12/41-theming-runtime-cost/) | FOUC frames without blocker 2; with blocker 0; contrast fails 2. |
 | 42 | [42 · State Taxonomy & Ownership](chapters/part-13/42-state-taxonomy-and-ownership/) | copied state 4 desyncs over 40 actions, stale after 39; one owner + selectors 0. |
 | 43 | [43 · Reactivity Models](chapters/part-13/43-reactivity-models/) | one leaf: top-down 1000 renders, dirty checking 2000 evals, signals 1 effect run. |
 | 44 | [44 · State Machines & Statecharts](chapters/part-13/44-state-machines-and-statecharts/) | boolean flags 4 impossible combinations over 10,000 events; machine 0. |

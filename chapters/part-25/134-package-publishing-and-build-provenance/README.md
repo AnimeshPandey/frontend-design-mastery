@@ -14,7 +14,7 @@ This is how the Shai-Hulud worm spread in September 2025. GitHub was notified on
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: maintainer, then publish, then registry](diagram.svg)
 
 **How maintainers publish decides how far a worm spreads.** `ecosystem` builds 5,000 maintainers with one to four packages each, every package a dependency of a few maintainers' projects, and `spread` infects 5 of them. Each day, every compromised maintainer whose credentials can publish republishes all their packages with the worm, and every maintainer who installs one becomes compromised. The registry removes infected versions after 7 days. A compromise lands on a laptop 60% of the time and in CI otherwise.
 

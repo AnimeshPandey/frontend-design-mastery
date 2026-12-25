@@ -12,7 +12,7 @@ When several people edit the same text at once, each copy receives the others' e
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: concurrent edits, then delivery order, then converged text](diagram.svg)
 
 `createRga(replica, initial)` is a small RGA-style sequence. Each inserted character gets an id made of a Lamport counter and the replica number, and records its parent, the character it was typed after. The document is a tree: walking it depth first, with each node's children ordered newest first, gives the text. Because the tree and the ordering rule depend only on the set of operations, not on the order they arrived, every replica that has the same operations shows the same text. A delete marks the character as a tombstone instead of removing it, since other replicas may still send characters typed after it. `insert` and `delete` take a visible index and return the operation to send; `apply` is idempotent.
 

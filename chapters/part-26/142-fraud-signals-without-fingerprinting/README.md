@@ -14,7 +14,7 @@ And the fingerprint is not that good at its job. In the demo, a store blocking d
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: first-party signals, then trust tokens, then step-up](diagram.svg)
 
 `sessions` draws 100,000 honest checkouts and 2,000 fraudulent ones. 60% of fraudsters use an antidetect browser, so their fingerprint looks new; 3% of honest customers share a fingerprint with another account. First-party signals (account age, card and address mismatches, cards per account, velocity) flag 70% of fraud and 5% of honest sessions. Half of honest browsers and 5% of fraudulent ones hold a Private State Token from an issuer that vouched for them earlier.
 

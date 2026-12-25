@@ -12,7 +12,7 @@ Telemetry from browsers is noisy, lossy and expensive, and each of those breaks 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: fingerprint errors, then beacon on pagehide, then weighted sampling](diagram.svg)
 
 `errorStream(rng, count)` produces errors from three causes, each with a message that embeds varying ids, URLs, quoted values or hex numbers, and a stack whose frames name the same functions with a random file, line and column on each event, as if from different builds. `normalizeMessage` replaces URLs, hex values, quoted strings and numbers with placeholders, and `fingerprint` joins the normalized message with the function names of the stack, dropping locations. `groupBy` counts events per key, so the demo compares raw message, top frame with location, and fingerprint.
 

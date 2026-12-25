@@ -14,7 +14,7 @@ Part 25 taught the attacks one at a time. This chapter is about the method that 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: data flows, then trust boundaries, then ranked threats](diagram.svg)
 
 `threats` draws 60 threats for the frontend. Each has a kind (injection, session, logic, supply chain or data exposure), a yearly likelihood, an impact in thousands of dollars from a long-tailed distribution (most are small, a few are very large), a fix cost in engineer-days, and whether it sits on a trust boundary such as browser to backend, page to third-party script, or extension to page.
 

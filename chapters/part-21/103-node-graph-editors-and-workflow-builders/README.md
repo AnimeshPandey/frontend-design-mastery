@@ -14,7 +14,7 @@ The first editor kept the whole graph in one piece of state and rendered every n
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: canvas, then typed ports, then validator](diagram.svg)
 
 **Render less while dragging.** `frame` prices one drag frame under four renderers, at 40 µs per node, 15 µs per edge and 1 µs to skip a memoized component:
 

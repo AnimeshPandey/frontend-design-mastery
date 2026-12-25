@@ -14,7 +14,7 @@ A like button that waits 200 ms RTT no longer feels instant: [web.dev's RAIL mod
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: optimistic, then server, then rollback](diagram.svg)
 
 `OptimisticQueue<S>`:
 

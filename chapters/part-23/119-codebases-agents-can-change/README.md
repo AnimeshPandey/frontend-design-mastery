@@ -16,7 +16,7 @@ A codebase is ready for agents when it can tell an agent, quickly and without a 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: task, then AGENTS.md, then fast checks](diagram.svg)
 
 **Checks the agent can run.** `checks` follows 10,000 agent tasks. First drafts have type errors (30%), logic bugs (20%, 70% of them covered by a related test), style slips (25%) and import boundary breaks (10%).
 

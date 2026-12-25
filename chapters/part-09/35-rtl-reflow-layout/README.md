@@ -14,7 +14,7 @@ Switching a page from left-to-right to right-to-left should mirror its layout. C
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: physical, then logical, then RTL ok](diagram.svg)
 
 `createReflowModel(dir)` returns a model whose `layout(box, width)` places a `Box` inside a container and returns its `inlineStart` and `inlineEnd` positions plus a `bug` flag. A box positioned with a physical `left` keeps the same coordinate in RTL, so it is flagged as a bug, while a box positioned with a logical `start` inset mirrors to 984 in a 1000-wide container. `audit(boxes)` counts physical bugs and logical successes, and `reflowCost` models what flipping `dir` costs for N boxes. The demo finds 2 physical bugs and 3 logical boxes that are correct, with a reflow cost of 10 for 5 boxes.
 

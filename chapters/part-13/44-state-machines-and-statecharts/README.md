@@ -12,7 +12,7 @@ A fetch button usually starts with three booleans: `loading`, `error` and `succe
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: boolean flags, then finite states, then statechart](diagram.svg)
 
 `flagReducer(flags, event)` is the boolean version, written the way handlers usually are: `FETCH` sets `loading`, `RESOLVE` sets `success` and clears the other two, `REJECT` sets `error` and clears `loading`, and `CANCEL` clears `loading`. `combo` names the current combination and `isImpossible` flags any with more than one flag set.
 

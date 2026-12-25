@@ -12,7 +12,7 @@ A support agent reads a web page to answer a customer, and it has the customer's
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: untrusted content, then tagged spans, then guarded sinks](diagram.svg)
 
 `scenarios` builds runs whose context is a list of spans, each tagged with its source: `system` (the customer's details), `user` (the request) and `web` (the page the agent read). Tagging every piece of context by where it came from is the foundation: the model cannot reliably tell instructions from data, but the application can, because it put the data there. `agent` stands in for the model. It writes a summary with a first-party image and two links, emails the customer, and, at an illustrative rate, follows an injection by adding an exfiltration image, a phishing link or an extra email.
 

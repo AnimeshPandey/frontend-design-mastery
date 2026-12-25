@@ -12,7 +12,7 @@ A document editor opens itself to third-party plugins, and the first version pas
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: plugin manifest, then capability facade, then host API](diagram.svg)
 
 `createHost` is the editor's full API, one method per capability. `capabilityFacade` builds, for each plugin, a frozen object with only the methods its manifest was granted, so an ungranted call has nothing to call. `makePlugins` gives 20 plugins one to three capabilities each, marks two as compromised and one as slow; `attempts` lists what each plugin tries; `runPlugins` counts how many plugins could reach a privileged capability and how many ungranted calls succeed. Through a shared host object, 20 of 20 plugins can and all 4 ungranted calls succeed; through facades, only the 10 that were granted one can, and 0 ungranted calls succeed.
 

@@ -14,7 +14,7 @@ A feed, log viewer, or spreadsheet has 50,000 rows. Mounting one DOM node per ro
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: 50k rows, then viewport, then 24 nodes](diagram.svg)
 
 Given `rowHeight`, `viewportHeight`, and `scrollTop`:
 

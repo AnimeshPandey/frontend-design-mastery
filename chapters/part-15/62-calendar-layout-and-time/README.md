@@ -12,7 +12,7 @@ A calendar has two hard problems that look easy. The first is layout: a busy day
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: events + rules, then columns + zones, then day view](diagram.svg)
 
 Layout works on events as minutes since midnight with exclusive ends. Events that overlap directly or through a chain form a cluster, and every event in a cluster shares one column width so the cluster lines up. `layoutGreedy` sorts by start (longest first on ties) and puts each event in the first column whose last event has ended, opening a new column only when none has. For intervals this is optimal: the cluster gets exactly as many columns as its maximum overlap, 33 here, and the mean event width rises from 0.5% to 3.0%. `maxOverlap` sweeps start and end edges to check that; `layoutNaive` is the one-column-per-event baseline.
 

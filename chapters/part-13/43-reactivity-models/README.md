@@ -12,7 +12,7 @@ A dashboard binds 1,000 values to the screen and one of them changes. How much w
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: top-down render, then dirty checking, then signal graph](diagram.svg)
 
 The file models three strategies on the same 1,000 bindings: a 1,000-node tree (`Tree`, branching 3) for the render models and 1,000 watchers for `digest`. `topDownRender` re-renders every component, as a React root update without memoization would (chapter 29). `memoRender` skips subtrees whose props did not change: it renders only the 7 components on `pathTo` the changed leaf and pays 18 prop comparisons, one for each child of a component that rendered. `digest(before, after)` is AngularJS-style dirty checking: it re-evaluates every watcher each pass until a pass finds no change, and throws after `ttl` passes (10 by default) when writes keep cycling.
 

@@ -14,7 +14,7 @@ Module federation lets separately built and deployed applications load each othe
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: host, then remote, then shared](diagram.svg)
 
 `createFederationModel()` registers a host and remotes with their dependencies as `Package`s, each with a name, size and version. `bundleBytes('shared')` counts a dependency once when versions match, while `'isolated'` counts it per remote and lists the duplicates. `loadRemote(name)` reports whether the host stayed up and whether the remote loaded, returning an error such as `remote-unavailable` when a remote is down. In the demo, shared mode gives 290,000 bytes against 390,000 isolated; the admin remote's React 18.3.0 still counts as a second copy, because the model shares only exact version matches. A down checkout remote leaves the host up with the admin remote still loading.
 

@@ -18,7 +18,7 @@ The fix was one service between the product and its providers: a model gateway. 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: token buckets, then fallback routes, then unbuffered streams](diagram.svg)
 
 **Limit each tenant by tokens, not requests.** Providers limit by tokens: Anthropic uses a token bucket for requests, input tokens and output tokens per minute, refilled continuously, and OpenAI warns that an output limit set too high can cause rate-limit errors. `limit` replays 10 minutes of traffic four ways:
 

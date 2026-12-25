@@ -12,7 +12,7 @@ A front-end codebase starts with clean layers: shared utilities at the bottom, t
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: import edges, then rules + metrics, then CI verdict](diagram.svg)
 
 `makeCodebase` builds 104 modules in five layers, with 8 features of 5 modules, and an acyclic set of imports pointing down the layers (inside shared, to earlier modules). `allowed` is the boundary rule: import from a lower layer or within your own layer, but never from another feature. `erode` adds imports week by week, mostly legal and sometimes shortcuts, and `addImport` applies a check: `none`, `layers` (reject what `allowed` forbids, as a lint rule in CI would), or `layers+cycles` (also reject an import that would close a cycle, found with `reaches`). The layer rule alone keeps violations at 0 but still lets 32 modules fall into cycles through legal imports inside a layer; with the cycle check, both stay at 0 and CI rejects 31 of 312 new imports.
 

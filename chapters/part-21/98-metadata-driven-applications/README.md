@@ -14,7 +14,7 @@ First, metadata moves faster than clients. An admin adds a field with a widget t
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: field types, then layouts, then rule graph](diagram.svg)
 
 **Negotiate capabilities, fall back, never overwrite.** `fields` adds 120 custom fields over 180 days, each with a widget type the server had shipped by that day. `clients` opens 2,000 screens from web tabs (mostly current, some up to 10 days old) and mobile apps (up to 60 days behind). `open` applies four policies:
 

@@ -130,6 +130,8 @@ Every checkable claim in chapters 128 to 135 (README, interview questions, quiz,
 | 57 | Builds on 22, 24, 74; Go further links to chapters 22, 24, 74, 90 and 132 with matching topics | Level line; Go further | chapter folders and READMEs exist at the linked paths | correct | none |
 | 58 | Solutions branch and Casebook links resolve | Challenges; casebook block | [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-25/129-dom-xss-gadgets-and-sanitizers) (200); [Casebook page](https://frontendcasebook.com/book/129-dom-xss-gadgets-and-sanitizers/) (200) | correct | none |
 
+**After this check (v3.2.0):** Trade-offs now names `setHTML` support instead of "not yet available in every browser": Chrome 146, Firefox 148, not yet Safari ([MDN browser-compat-data: api/Element.json](https://github.com/mdn/browser-compat-data/blob/main/api/Element.json)).
+
 ## 130 · Clickjacking and UI Redressing
 
 44 claims checked: 24 correct, 3 fixed, 7 tightened, 0 softened, 10 match the demo.

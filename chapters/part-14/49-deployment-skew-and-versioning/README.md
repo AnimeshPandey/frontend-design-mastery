@@ -12,7 +12,7 @@ A deploy replaces the code on the server, not the code in open tabs. A user who 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: old sessions, then retained assets + N-1 API, then version poll](diagram.svg)
 
 `openSessions(rng, count, longestMs)` generates sessions that are open at the deploy, at t = 0. Each has a seeded length up to `longestMs` (skewed short: in the demo half are under an hour and one in five runs past 4 hours), a start somewhere before the deploy, and a `Navigation` every 1 to 10 minutes. A navigation `needsNewChunk` 30% of the time (a route whose code-split chunk this tab has not loaded, chapter 17) and `callsChangedApi` 20% of the time.
 

@@ -14,7 +14,7 @@ Parsing a 5 MB JSON payload, decoding images or sorting a large table on the mai
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: main, then worker, then unblock](diagram.svg)
 
 `createWorkerPool({ size, postMessageMs })` queues `Job`s that carry a simulated CPU cost (`mainBlockedMs`), a `payloadBytes` size and an optional `transfer` flag. `enqueue` runs a job on a pooled worker and charges the main thread only the `postMessage` overhead, with at most `size` jobs running at once. `runOnMain` charges the full cost to the main thread, and `totalMainBlockedMs` sums what the UI thread paid. In the demo the same 5 MB parse blocks the main thread for 220 ms locally and 2 ms through the pool.
 

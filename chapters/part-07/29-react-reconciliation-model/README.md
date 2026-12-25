@@ -14,7 +14,7 @@ A parent re-render calls every child by default, and in a tree of hundreds of co
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: props=, then skip, then work=0](diagram.svg)
 
 `h(type, props, children, key)` builds a `VNode`, and `createReconciler().render(tree)` diffs it against the previous tree and returns `DiffStats` with `childWork`, `bailouts` and `commits`. If a node's type, key and shallow props match the last render it bails out and its subtree does no work; if they changed it commits and walks the children. The demo renders a three-child tree three times: the first render does 3 units of child work, an identical re-render does 0 with one bailout, and a changed prop does 3 again.
 

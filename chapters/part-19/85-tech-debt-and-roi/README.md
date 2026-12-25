@@ -12,7 +12,7 @@ A front-end group has 20 points of capacity for the quarter and eight candidates
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: initiatives and capacity, then selection, then payback](diagram.svg)
 
 Each `Initiative` has a size in points and a value: the cost of delay it removes, in illustrative units. `wsjf` is value per point, the ratio behind weighted shortest job first. `greedy` fills the capacity in that order and skips anything that no longer fits: the checkout redesign (8.00 per point), then search autocomplete, error monitoring and the onboarding tour, worth 129. `optimum` tries every combination, which is cheap for 8 items (256 subsets), and finds the remote build cache plus the flaky-test work, worth 149, 16% more. Ranking by ratio is a good default but fails at the edges of the capacity, exactly where big debt items sit.
 

@@ -14,7 +14,7 @@ An embeddable widget is a frontend that runs inside someone else's frontend. Thr
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: host page, then widget iframe, then versioned messages](diagram.svg)
 
 **Isolation.** `embed` places the widget on 1,000 host pages. 40% style elements by tag or with `*`, 20% set inherited fonts or colors the widget does not expect, the widget's own rules would leak onto 15%, 8% patch built-ins or define colliding globals, and on 35% the widget's content grows past a fixed frame height.
 

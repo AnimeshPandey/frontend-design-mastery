@@ -12,7 +12,7 @@ A query cache keeps server data so twelve screens can read it without twelve req
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: mutation, then tag invalidation, then refetch](diagram.svg)
 
 `seedDb()` creates nine todos in three projects and `applyMutation(db, m)` applies a `rename`, `toggle`, `add`, `move` or `remove` on the server. `SCREENS` are the mounted queries: a list per project, six detail views, per-project open counts (`stats`), a title search and a total `count`. Each `Query` has a `key`, a `run(db)` that computes its server result and a `tags(data)` function that says what the result contains. A project list provides its list tag plus one `todo:<id>` tag per item it returned, so a list depends on the items that are in it right now.
 

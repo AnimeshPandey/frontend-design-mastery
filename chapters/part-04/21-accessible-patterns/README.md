@@ -14,7 +14,7 @@ Custom modals that leave focus on the page behind them trap keyboard users in th
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: trap, then cycle, then restore](diagram.svg)
 
 - `FocusTrap.open(ids, openerId)` focuses the first id.
 - `tab` / Shift+Tab cycle within `ids`.
@@ -81,6 +81,8 @@ RESULT: cycle cancel→confirm→close-x→cancel→close-x; restored=open-modal
 
 A trap alone does not hide the page behind it from assistive tech, so pair it with inert or aria-modal. Nested dialogs need a stack of traps and openers, otherwise closing the inner one drops focus to the page.
 
+For a modal, start from the native `<dialog>` element and [`showModal()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal), in every major browser since Chrome 37, Firefox 98 and Safari 15.4: the browser makes the rest of the page inert, closes the dialog on Escape and returns focus to the element that had it before, so none of this chapter's trap code is needed. Tab can still leave for the browser's own controls, as in the inert column above. The [`closedby="any"`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/closedBy) attribute adds closing on a click or tap outside the dialog, in Chrome 134, Firefox 141 and Safari 27.3; older browsers ignore it, so keep a visible close button.
+
 Teams often rebuild the select from scratch just to style it. Since Chrome 135, CSS `appearance: base-select` lets you style a native `<select>`, its options and its `::picker(select)` popup while the browser keeps the keyboard handling, focus and accessibility semantics. Safari added it in version 27; Firefox has not shipped it yet and shows the ordinary select instead, which is a working fallback, so treat the styling as progressive enhancement. Build an ARIA listbox or combobox by hand only when you need behavior a select cannot have, such as typing to filter.
 
 Batch announcements by time, not by event: a screen reader speaks one thing at a time, so every extra utterance delays the next and talks over the person using the page. Count the batch, and keep the details in the panel, where they can be read at the user's pace.
@@ -97,7 +99,7 @@ Batch announcements by time, not by event: a screen reader speaks one thing at a
 
 ## Interview angle
 
-1. How would you build an accessible modal dialog? *Hint:* Use role dialog with `aria-modal`, move focus in, trap Tab, close on Escape and restore focus to the opener: the demo cycled cancel, confirm, close and back, and restored the open button. *Follow-up:* How do nested dialogs change it (challenge 1)?
+1. How would you build an accessible modal dialog? *Hint:* Prefer `<dialog>` with `showModal()`, which makes the page inert, closes on Escape and restores focus; built by hand, use role dialog with `aria-modal`, move focus in, trap Tab, close on Escape and restore focus to the opener: the demo cycled cancel, confirm, close and back, and restored the open button. *Follow-up:* How do nested dialogs change it (challenge 1)?
 2. When do you use polite and when assertive live regions? *Hint:* Polite waits for a pause in speech or typing and suits status updates; assertive interrupts and is reserved for urgent errors (challenge 2 queues both). *Follow-up:* Which would you use for a form validation error?
 3. Why does focus restoration after close matter? *Hint:* Without it, focus falls back to the document body, so keyboard and screen reader users lose their place. *Follow-up:* Where does focus go if the opener was removed?
 4. How should a notifications panel announce a burst? *Hint:* Announcing every event spoke for 196.2 s over 30 minutes and each message waited 3901 ms on average; a count after 1 s of quiet needed 37.2 s. *Follow-up:* How long should the quiet period be?

@@ -5,4 +5,4 @@ Chapters 40 to 41. Each folder has the chapter README, the model, a deterministi
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
 | 40 | [40 · Design Tokens Perf](40-design-tokens-perf/) | css-vars layouts 1; inline layouts 500 (500 components). |
-| 41 | [41 · Theming Runtime Cost](41-theming-runtime-cost/) | FOUC frames without blocker 2; with blocker 0; contrast fails 1. |
+| 41 | [41 · Theming Runtime Cost](41-theming-runtime-cost/) | FOUC frames without blocker 2; with blocker 0; contrast fails 2. |

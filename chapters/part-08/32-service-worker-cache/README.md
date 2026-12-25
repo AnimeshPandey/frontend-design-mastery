@@ -14,7 +14,7 @@ A site that must open offline or on a flaky network cannot rely on the HTTP cach
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: SW, then cache-first, then hit%](diagram.svg)
 
 `createServiceWorkerModel()` models the lifecycle (`installing`, `waiting`, `activating`, `activated`) and a cache. `install(version, precacheUrls)` fills the precache, `activate({ skipWaiting })` promotes a waiting worker, and `navigate(url, strategy)` answers with `cache-first`, `network-first` or `stale-while-revalidate`, reporting whether the response came from `cache` or `network`. `hitRatio()` compares hits with misses and `controllingClients()` counts the pages the active worker controls. In the demo, seven navigations with a precache give 5 hits and 2 misses (a 0.71 ratio), and installing v2 leaves it waiting until `skipWaiting` activates it for the 4 controlled clients.
 

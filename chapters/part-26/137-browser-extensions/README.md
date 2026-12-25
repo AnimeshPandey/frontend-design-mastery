@@ -14,7 +14,7 @@ In the demo, 1023 of your 100,000 users run an extension that ships a malicious 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: your users' extensions, then the extension you ship, then page to extension messages](diagram.svg)
 
 `users` gives each of 100,000 users some extensions with access to every site, each with a 1% yearly chance of a malicious update. A quarter of the bad ones also hold the `cookies` permission. Each stays live for a few days, and whether it runs in one of your tabs depends on how often that user opens your app.
 

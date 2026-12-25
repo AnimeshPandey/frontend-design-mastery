@@ -14,7 +14,7 @@ A spreadsheet or data grid with 100,000 cells should not mount one DOM node per 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: DOM 100k, then canvas, then draws](diagram.svg)
 
 `windowGrid(input)` takes the grid size, cell size, viewport, scroll offsets and an overscan margin (one cell by default) and returns the visible `rowStart`, `rowEnd`, `colStart` and `colEnd` ranges, the number of `drawCalls` for that window, and `domNodesIfMounted` for comparison. `hitTest(input, x, y)` converts a pixel position back into a `{ row, col, id }`. The demo's 100,000-cell grid needs 100,000 DOM nodes if mounted, but a canvas draws 324 cells, rows 99 to 125 and columns 4 to 15 including the overscan, and a click at (40, 30) resolves to cell `101:5`. The window ends at the cell holding the last visible pixel, so a viewport that starts partway into a cell still draws the partly visible row and column at its far edge.
 

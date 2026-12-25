@@ -18,7 +18,7 @@ The person did approve something: a budget, a category, a deadline. The fix is t
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: user, then open mandate, then agent](diagram.svg)
 
 **Write the approval down as a mandate.** The Agent Payments Protocol (AP2, v0.2, now developed in the FIDO Alliance's Payments Technical Working Group) describes the person's approval as signed, verifiable credentials it calls mandates. A mandate is open while it holds constraints (a budget, allowed instruments, merchants, an expiry) and closed once it is bound to one finalized checkout and amount. A checkout mandate goes to the merchant; a payment mandate goes to the credential provider, the network and the merchant's payment processor, so each can check that the agent is allowed to pay for that checkout. `authorize` replays the 10,000 purchases under four policies:
 

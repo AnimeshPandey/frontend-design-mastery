@@ -14,7 +14,7 @@ Single sign-on decides who may start a session. SCIM (System for Cross-domain Id
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: identity provider, then SCIM and revoke events, then app sessions and tabs](diagram.svg)
 
 **Ending access when someone leaves.** `offboard` follows 1,000 leavers. The IdP disables each one 0 to 40 minutes after HR does; their app session has up to 12 hours left; 40% have a 30 day remember-me token; half leave a tab open for up to 8 hours.
 

@@ -14,7 +14,7 @@ A global search box fires `input` on every keystroke that changes its value. A f
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: events, then debounce, then 1 fetch](diagram.svg)
 
 **Debounce.** Restart a timer on every call. When the timer finally fires after `waitMs` of quiet, invoke with the **last** arguments. Perfect for search-as-you-type.
 

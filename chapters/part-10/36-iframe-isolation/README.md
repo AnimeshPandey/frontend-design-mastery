@@ -14,7 +14,7 @@ Embedding third-party or separately owned UI in an iframe gives it a document of
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: iframe, then sandbox, then postMessage](diagram.svg)
 
 `createIframeModel()` holds the iframe's `sandbox` tokens and answers `runScript()` with whether a script would run and why: with no tokens scripts are blocked, and `allow-scripts` lets them run. `postMessage(msg, { checkOrigin, allowedOrigin })` accepts or rejects a message by comparing its `origin`, and the model counts `accepted`, `rejected` and `spoofAccepted`. In the demo an empty sandbox blocks scripts, ten messages with no origin check accept 5 spoofs, and the same ten with a check accept 5 genuine messages and reject the 5 spoofs.
 

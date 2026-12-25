@@ -14,7 +14,7 @@ In the demo, a web app that waits for its CDN and origin to adopt post-quantum d
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: harvest now decrypt later, then key agreement, then signatures](diagram.svg)
 
 `quantumYears` draws 2,000 arrival dates, at least 8 years away with a long tail; the distribution is an assumption, not a forecast. `exposed` counts records sent over a classical hop that are still secret when the computer arrives. Traffic from browser to CDN is assumed always recordable; traffic from CDN to origin is recorded 20% of the time. Waiting for defaults (the edge in year 3, the origin in year 8) exposed 123460 messages and 35012 health records. Turning on hybrid key agreement at the CDN now cut that by half or more, to 61801 and 14231, because the origin hop stayed classical. Moving the origin hop in year 1 left 3878 and 1706. Encrypting messages and health records in the application with a hybrid scheme left 0 and 0. Session tokens stayed at 0 throughout: they expire long before any arrival date, which is why the long-lived data sets the deadline.
 
