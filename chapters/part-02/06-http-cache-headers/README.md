@@ -14,7 +14,7 @@ APIs return `Cache-Control: no-store` on hashed static assets, or omit validator
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: request, then cache, then HIT/REVAL](diagram.svg)
 
 `evaluate(request, stored, now)`:
 

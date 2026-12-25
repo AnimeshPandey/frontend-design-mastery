@@ -12,7 +12,7 @@ A platform team ships a `<date-picker>` custom element so that apps built with d
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: page CSS, then shadow boundary, then component](diagram.svg)
 
 `matches` is a small selector matcher (tags, classes, compounds such as `td.day` and the descendant combinator). `pageRulesReaching` lists the page rules that match any of the component's internal elements, skipping elements that sit in a shadow tree (`inShadowTree`), because selectors in the document never cross a shadow boundary, except through `::part()`. A light-DOM component receives 14 of 26 rules; a shadow root receives 0. Inheritance is different: `inheritedFromHost` lists inherited properties set on the host or its ancestors, and `color`, `font-family` and `line-height` from the page's `body` rule still reach inside, by design, so a component can match the page's typography without its layout being disturbed. Deliberate styling hooks are custom properties and `::part()`.
 

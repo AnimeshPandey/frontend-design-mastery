@@ -12,7 +12,7 @@ A support agent answers with a card instead of a paragraph: the order, how late 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: agent UI tree, then catalog check, then props schema](diagram.svg)
 
 `CATALOG` is the app's list of components the agent may use (`Card`, `Text`, `Metric`, `Chart`, `List`, `Link`, `Image`, `Button` and a `Stack`), each with a props schema: kind, whether it is required, and a maximum length or size. URLs must be `https:`; a button's `action` is one of a fixed set, never code. `agentReply` builds 400 support cards and injects faults at illustrative rates: an unknown component, a wrong prop type, missing alt text, a `javascript:` link, markup in text, an event-handler prop, and a 5,000-item list. 73 replies have at least one.
 

@@ -12,7 +12,7 @@ Feature flags separate deploying code from releasing it, but only if two things 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: stable hash buckets, then staged ramp, then error gate](diagram.svg)
 
 `fnv1a(text)` is a small, fast string hash, and `bucket(flag, user)` hashes the flag key and user id together into one of 10,000 buckets. The same inputs always give the same bucket, in any process, so the server and the client agree without talking to each other, and including the flag key means one user's buckets are independent across flags. `variant(flag, user, arms)` maps the bucket onto the arms' weights, and `inRollout(flag, user, percent)` admits buckets below `percent × 100`, so raising the percentage only ever adds users.
 

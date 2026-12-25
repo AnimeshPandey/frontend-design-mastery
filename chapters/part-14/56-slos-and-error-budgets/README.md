@@ -12,7 +12,7 @@
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: good events SLI, then error budget, then burn-rate alerts](diagram.svg)
 
 `traffic(rng, perMinute, badRate)` produces 28 days of minute-by-minute page views, each slow with probability `badRate(minute)`, and stores running totals so any window can be summed in constant time. `burnRate(t, minute, window, budget)` is the share of slow views in the window divided by the budget: a burn rate of 1 spends exactly the budget in 28 days, and 14.4 spends about 2.1% of it in an hour (the workbook picked 14.4 as 2% of a 30-day budget).
 

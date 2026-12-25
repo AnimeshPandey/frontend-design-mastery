@@ -14,7 +14,7 @@ End-to-end encryption in a browser is mostly a key management problem. The ciphe
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: device keys, then encrypted payloads, then key backup](diagram.svg)
 
 **Keys on the device.** Each browser generates an X25519 key pair with `extractable: false` and stores the `CryptoKey` object in IndexedDB. Page scripts can use a non-extractable key but cannot export it, so an injected script can decrypt while the page is open but cannot copy the key and leave. Content is encrypted once with a random AES-GCM key, and that key is sealed to each device's public key: an ephemeral X25519 key agreement, HKDF to derive a wrapping key, AES-GCM to wrap. HPKE (RFC 9180) specifies this construction. Sign each change with a device's Ed25519 key, so a device can check who wrote what, not only who can read it.
 

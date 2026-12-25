@@ -20,8 +20,8 @@ export type ThemingModel = {
   bootWithoutBlocker(defaultTheme?: "light" | "dark"): BootResult;
   /** Inline blocker reads pref before first paint. */
   bootWithBlocker(): BootResult;
-  /** Simple contrast audit: fail if fg===bg. */
-  auditContrast(pairs: Array<{ fg: string; bg: string }>): number;
+  /** Pairs whose WCAG contrast ratio is below `min` (4.5:1 for normal text, 3:1 for large text and UI parts). */
+  auditContrast(pairs: Array<{ fg: string; bg: string }>, min?: number): number;
 };
 
 export function createThemingModel(): ThemingModel {
@@ -60,14 +60,26 @@ export function createThemingModel(): ThemingModel {
         contrastFailures: 0,
       };
     },
-    auditContrast(pairs) {
-      let failures = 0;
-      for (const p of pairs) {
-        if (p.fg.toLowerCase() === p.bg.toLowerCase()) failures++;
-      }
-      return failures;
+    auditContrast(pairs, min = 4.5) {
+      return pairs.filter((p) => contrastRatio(p.fg, p.bg) < min).length;
     },
   };
+}
+
+function luminance(hex: string): number {
+  const h = hex.replace("#", "");
+  const full = h.length === 3 ? [...h].map((c) => c + c).join("") : h;
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(full.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
+
+/** WCAG 2.2 contrast ratio of two hex colours, from 1 to 21. */
+function contrastRatio(fg: string, bg: string): number {
+  const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  return (hi! + 0.05) / (lo! + 0.05);
 }
 
 export type View = { elements: number; slow: number };

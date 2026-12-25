@@ -12,7 +12,7 @@ A product search has eight facets: a text query, a category, brands, a minimum a
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: in-memory filters, then URL state, then history policy](diagram.svg)
 
 `Filters` is the state and `DEFAULTS` its starting value. `toSearch(filters)` writes only the values that differ from the defaults, with brands sorted, so the default view has a clean URL and equal filters produce the same string. `fromSearch(search)` is the reverse, and it treats the URL as user input: unknown categories and sort orders fall back to defaults, unknown brands are dropped, numbers are rounded and clamped, `max` cannot go below `min`, and the query is cut to 100 characters. The demo feeds it a hand-edited link with a negative price, a huge maximum, a non-numeric rating, a script tag as the sort and a duplicated brand, and gets back just `brand=acme`.
 

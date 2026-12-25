@@ -14,7 +14,7 @@ AG-UI is an open protocol for exactly this stream: the events an agent backend s
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: agent events, then expand chunks, then protocol reducer](diagram.svg)
 
 `FAMILIES` lists AG-UI 1.0's 31 event types in eight families: runs and steps, text messages, tool calls, reasoning, state, activity, subagents, and passthrough (`RAW` and `CUSTOM`). `agentRun` produces one run of 105 events: `RUN_STARTED`, a step, a `STATE_DELTA` that writes the plan, a message that opens a `search` tool call halfway through and interleaves its arguments with the rest of the sentence, the `TOOL_CALL_RESULT`, a second step with the answer, and `RUN_FINISHED`.
 

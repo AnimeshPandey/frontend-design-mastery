@@ -12,7 +12,7 @@ An order page needs five kinds of data: the order, its customer, its line items,
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: REST fan-out, then GraphQL, then BFF](diagram.svg)
 
 `ORDER_PAGE` lists each `Resource` with its fields and their sizes in bytes, the fields this screen `needed`, the resource it `dependsOn` for its ids, and how many `instances` the page shows. `depthOf` follows `dependsOn` to find how many sequential hops a resource sits from the start; products are 3. Payload sizes are measured by building the JSON and taking its length, plus a fixed `RESPONSE_OVERHEAD` per response for headers.
 

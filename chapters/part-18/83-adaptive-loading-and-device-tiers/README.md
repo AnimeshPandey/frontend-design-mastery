@@ -12,7 +12,7 @@ A product page has an image carousel, a 3D viewer and a chat widget: 2520 KB, 13
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: device and network signals, then variant choice, then progressive upgrade](diagram.svg)
 
 `visitors` draws 10,000 visitors from four device tiers (`TIERS`) and three network types (`NETS`). Client hints such as device memory, effective connection type and Save-Data are only sent by Chromium browsers, so 61% of high-tier visitors (many on iPhones) send none, against 10% of very-low-tier ones. `loadMs` charges three round trips, the transfer time and the JavaScript cost scaled by CPU speed; `killed` marks a tab whose page needs more than half the device's memory.
 

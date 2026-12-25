@@ -12,7 +12,7 @@ A front-end group of four teams is organised by layer: a UI components team, a s
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: commit and PR history, then co-change clustering, then team boundaries](diagram.svg)
 
 `history` generates 2,000 pull requests over 28 modules: 6 product areas (checkout, search, catalog, account, analytics, content) times 4 layers, plus 4 shared modules (design system, HTTP client, router, i18n). Most pull requests touch one to three layers of one product area; each also has a 12% chance of touching one more random module, usually in another area, and a 15% chance of touching a shared module. `crossTeam` counts the pull requests that need more than one team and prices lead time at 1 day plus 1.5 days per extra team (illustrative). With `byLayer` ownership, 78% cross teams, at 2.04 teams per pull request and 2.56 days.
 

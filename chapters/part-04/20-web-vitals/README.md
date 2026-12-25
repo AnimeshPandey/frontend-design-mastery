@@ -10,15 +10,15 @@
 
 ## The problem
 
-Teams optimize FPS while users feel bad **INP**, or celebrate Lighthouse while CrUX is red. This chapter runs textbook formulas on a **synthetic trace**: identify the LCP element, inject a long task, add shifts.
+Teams optimize FPS while users feel bad **INP**, or celebrate Lighthouse while CrUX is red. This chapter runs simplified forms of the metric rules on a **synthetic trace**: identify the LCP element, inject a long task, add shifts.
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: LCP, then INP, then CLS](diagram.svg)
 
 - **LCP**: paint event with largest size.
-- **INP**: worst interaction; long tasks overlapping clicks inflate it.
-- **CLS**: sum of shift scores on the trace; the real metric keeps only the largest burst (session window).
+- **INP**: the slowest interaction, ignoring one for every 50 on the page, so on a short visit like this trace it is the worst one; long tasks overlapping clicks inflate it.
+- **CLS**: the largest burst of shift scores, a session window of shifts less than 1 s apart and at most 5 s long. The model adds every shift on the trace, which gives the same score here because the two shifts are 100 ms apart.
 
 The synthetic trace is a list of paints, interactions, long tasks and shifts with timestamps. Each metric is computed from it with a simplified form of its rule, so changing one event moves exactly the metric it should.
 
@@ -63,7 +63,7 @@ field: p75 of each visit's slowest interaction  422          needs improvement
 field: p75 of INP                               407          needs improvement
 
 RESULT: LCP=hero-img@900ms; INP 40→260 ms; CLS 0.17.
-        Textbook formulas on synthetic traces: hero wins LCP; long task inflates INP; shifts add CLS.
+        Simplified formulas on synthetic traces: hero wins LCP; long task inflates INP; shifts add CLS.
         same page: the lab said 100 ms (good), the field mean 118 ms, the slowest interaction at p75 422 ms, and INP at p75 407 ms (needs improvement).
 ```
 <!-- demo-output:end -->

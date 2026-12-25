@@ -14,7 +14,7 @@ In the demo, a product with 400 routes and 300 changes a year, with headers writ
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: one policy, then compiled per layer, then checked in CI and production](diagram.svg)
 
 `routes` builds 400 routes, mostly HTML and API, with some static files and error or redirect responses, and spreads 300 changes over the year. `coverage` asks where the headers come from. Writing them by hand in each layer left 37417 route-days with a gap and 108 routes open at the audit. One shared server middleware cut that to 10785 and 32; the gaps that remained were mostly static files served by the CDN and error pages raised before the middleware runs. One typed policy compiled into both CDN and server config covered every response type and left 773 and 4, from the occasional bad policy edit. Adding a daily scan that compares live responses with the policy closed each of those the next day: 4 route-days.
 

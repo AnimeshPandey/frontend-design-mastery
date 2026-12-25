@@ -12,7 +12,7 @@ A team must move a 200-route front end from an old framework to a new one over 1
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: old app, then proxy + flags, then new app](diagram.svg)
 
 The strangler fig pattern puts a routing layer (a reverse proxy, an edge rule or the old app's router) in front of both apps and moves routes one at a time, each behind a flag. `makeRoutes` builds 200 routes with Zipf-shaped traffic, where a few routes carry most of the visits, and gives each an 8% chance of a regression once migrated (11 of 200 in the demo). `sprintOf` decides when each route goes live for a `Strategy`: big bang, routes in listed order, or busiest routes first. `simulate` reports when the first route goes live, the traffic share on the new app after each sprint, how many routes are in flight, the largest share of traffic that hits regressions in one release, and how many routes a rollback reverts.
 

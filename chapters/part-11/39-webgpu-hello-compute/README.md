@@ -14,7 +14,7 @@ Some UI work, such as processing large numeric arrays, can run faster on the GPU
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: CPU, then GPU, then fallback](diagram.svg)
 
 `createWebGpuModel()` has an adapter status, `available` or `unavailable`, and three ways to sum a `Float64Array`: `sumCpu` returns `{ path: 'cpu', elapsedMs, sum }`, `sumGpu` models an upload plus a fast kernel, and `sumAuto` picks the GPU when an adapter exists and otherwise returns `fallback-cpu`. The elapsed times are model constants, not benchmarks, which keeps the output deterministic. In the demo, summing ten million floats gives 45,000,000 either way, at 200 ms on the CPU model and 10 ms on the GPU model, and with no adapter the call falls back to the CPU without throwing.
 

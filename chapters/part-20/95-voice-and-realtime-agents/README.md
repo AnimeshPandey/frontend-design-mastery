@@ -12,7 +12,7 @@ The support agent gets a voice. Its answers now arrive as 20 ms packets of audio
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: mic and VAD, then jitter buffer, then barge-in](diagram.svg)
 
 **A jitter buffer trades delay for smoothness.** `stream` sends 400 sentences of packets through a network that is usually fine and sometimes congested for a few sentences at a time. `play` schedules playback four ways. Playing on arrival has the least delay (105 ms from send to speaker) but every late packet is a gap: 64.8 glitches a minute. A fixed 60 ms buffer never moves its schedule, so it conceals every packet that misses it: 95.8 a minute. A fixed 200 ms buffer glitches 0 times but makes every word late, 256 ms on average, which users hear as a slow, unresponsive agent. The adaptive player sizes the buffer at the start of each sentence from the 97th percentile of recent delays (`target`), and grows it when a packet is late anyway: 4.7 glitches a minute at 132 ms. Browsers do this inside WebRTC; a client that receives audio over a WebSocket has to do it itself, in an `AudioWorklet` off the main thread (chapter 27).
 

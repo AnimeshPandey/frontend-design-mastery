@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { diagramAlt, diagramBoxes, diagramSvg } from "./diagram.js";
 import { listChapters } from "./paths.js";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -126,10 +127,11 @@ for (const dir of chapters) {
   if (!md.includes("](diagram.svg)") || !existsSync(join(ROOT, dir, "diagram.svg"))) {
     fail("diagram", dir, "How it works must embed diagram.svg from the chapter folder");
   } else {
-    const heading = md.split("\n")[0]!.replace(/^# /, "").replace(/&/g, "&amp;");
-    if (!readFileSync(join(ROOT, dir, "diagram.svg"), "utf8").includes(`aria-label="${heading}"`)) {
-      fail("diagram", dir, "diagram.svg aria-label must match the README heading");
-    }
+    const heading = md.split("\n")[0]!.replace(/^# /, "");
+    const svg = readFileSync(join(ROOT, dir, "diagram.svg"), "utf8");
+    const boxes = diagramBoxes(svg);
+    if (svg !== diagramSvg(heading, boxes)) fail("diagram", dir, "diagram.svg must be what scripts/diagram.ts draws for the README heading and its boxes");
+    if (!md.includes(`![${diagramAlt(boxes)}](diagram.svg)`)) fail("diagram", dir, `embed the diagram as ![${diagramAlt(boxes)}](diagram.svg)`);
   }
   const levelPart = Number(LEVEL_LINE.exec(md)?.[1]);
   if (levelPart && `part-${String(levelPart).padStart(2, "0")}` !== dir.split("/")[1]) {

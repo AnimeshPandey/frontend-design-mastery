@@ -14,7 +14,7 @@ A feed sentinel's `IntersectionObserver` callback runs each time the sentinel en
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: sentinel, then page, then no dups](diagram.svg)
 
 - **Cursor**: each page returns `nextCursor` (or `null` when done).
 - **Loading lock**: while a fetch is in flight, extra `loadMore` calls return immediately.

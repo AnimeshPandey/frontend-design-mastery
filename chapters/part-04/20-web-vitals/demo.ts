@@ -69,6 +69,6 @@ table(
 );
 result([
   `LCP=${lcp.elementId}@${lcp.lcpMs}ms; INP ${inpBase}→${inpBad} ms; CLS ${clsRounded}.`,
-  "Textbook formulas on synthetic traces: hero wins LCP; long task inflates INP; shifts add CLS.",
+  "Simplified formulas on synthetic traces: hero wins LCP; long task inflates INP; shifts add CLS.",
   `same page: the lab said ${views[0]!.ms} ms (${inpVerdict(views[0]!.ms)}), the field mean ${views[1]!.ms} ms, the slowest interaction at p75 ${views[2]!.ms} ms, and INP at p75 ${views[3]!.ms} ms (${inpVerdict(views[3]!.ms)}).`,
 ]);

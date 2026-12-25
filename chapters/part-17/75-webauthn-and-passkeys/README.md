@@ -12,7 +12,7 @@ A phishing email sends 10,000 users to `https://example-login.com`, a copy of th
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: relying party, then browser rpId check, then authenticator](diagram.svg)
 
 A passkey is a key pair scoped to a relying party ID (`RP_ID`, here `example.com`). `rpIdAllowed` is the browser's default rule: a page may only ask for credentials whose RP ID is its own host or a parent domain of it (real browsers also refuse a public suffix such as `com`). `createAuthenticator` signs a `clientData` record that contains the challenge and the page's real origin, plus a signature counter; the model signs with an HMAC where a real authenticator uses a private key. `createServer` checks the origin, the RP ID hash and the signature, and then applies one of three challenge policies; an optional origin check sets the RP ID and the origins it accepts (by default exactly `https://example.com`).
 

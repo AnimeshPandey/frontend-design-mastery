@@ -12,7 +12,7 @@ A product page is server-rendered, so the HTML arrives quickly, and then the bro
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: server-rendered HTML, then client boundaries, then streamed chunks](diagram.svg)
 
 `PAGE` describes the page as components with node counts, code size, the size of the data they render from, and whether they are interactive. `cost` prices three strategies. Full hydration ships the framework runtime, every component's code and all their data, and hydrates every node: 327 KB, 1,220 nodes, 445 ms. Islands render everything on the server and ship a tiny loader plus only the interactive components and their props: 106 KB, 160 nodes, 109 ms. Server components also keep non-interactive components on the server and hydrate only client components, but they ship the framework runtime and a serialized description of the server-rendered tree so the client can update it without a full reload: 211 KB, 160 nodes, 192 ms. Server components cost more than islands here because the page is mostly static; they pay off when navigation and updates happen on the client.
 

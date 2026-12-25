@@ -12,7 +12,7 @@ A single-page app signs users in with OAuth's authorization code flow. It is a p
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: SPA, then authorization server, then BFF token store](diagram.svg)
 
 `createAuthServer` issues single-use codes, each optionally bound to a PKCE challenge, the `s256` hash of a random `code_verifier` the app keeps. `signIns` runs 10,000 sign-ins in which 1% of codes are intercepted and 1% of users receive a forged callback, for four clients. An intercepted code needs the verifier, which never left the app, so with PKCE 0 are redeemed. A forged callback fails if the app checks that the returned `state` matches the one it sent, and also fails with PKCE alone, because the app redeems the attacker's code with its own verifier, which does not match. That is why current guidance lets PKCE stand in for `state` when the server is known to enforce it; checking both costs nothing.
 

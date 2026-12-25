@@ -12,7 +12,7 @@ A shop puts a CDN in front of its server-rendered pages, and the origin still se
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: edge POPs, then origin shield, then origin](diagram.svg)
 
 `traffic` generates 200,000 requests over 600 s to 20 edge locations (points of presence, POPs): 80% for 5,000 product pages and 20% for 50 category pages, both with Zipf popularity, and 30% with tracking parameters. `simulate` caches each response for 60 s at the edge and, if enabled, at an origin shield: one regional cache that every edge asks before the origin. An edge hit costs 20 ms, a shield hit 60 ms, and an origin fetch 170 to 180 ms.
 

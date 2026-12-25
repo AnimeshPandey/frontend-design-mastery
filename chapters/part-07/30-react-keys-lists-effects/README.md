@@ -14,7 +14,7 @@ A list of rows with local state, such as a draft input in each row, breaks when 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: keys, then effects, then cleanup](diagram.svg)
 
 `reconcileList(prev, next, prevSlotState, mode)` carries each slot's local state forward either by index (`index`) or by row id (`stable`) and counts `swaps`, the rows whose state landed on a different row after the reorder. `createEffectModel` runs an effect whose cleanup removes its listener, while `createLeakyEffectModel` omits the cleanup, so listeners accumulate across runs and survive unmount. In the demo, index keys give 2 swaps and stable ids give 0, and five effect runs leave 5 listeners that never clear in the leaky model, while the cleanup model holds 1 and drops to 0 after unmount.
 

@@ -14,7 +14,7 @@ A server-rendered page ships HTML that the browser can paint before any JavaScri
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: SSR, then hydrate, then match](diagram.svg)
 
 `createHydrationModel().hydrate(serverHtml, clientRender, props)` runs the client render function and compares its output with the server HTML: an exact string match, then a coarse text-node diff (`checksum` hashes either string). It returns `mismatches`, whether it threw, and both HTML strings. `renderWithNow` embeds a clock value in the markup, so a drifting clock produces a mismatch, while `renderStable` embeds a fixed value and always matches. In the demo a drifting clock yields 1 mismatch, stable inputs yield 0, and ten renders that read a random value yield 10.
 

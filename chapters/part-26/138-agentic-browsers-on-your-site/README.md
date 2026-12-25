@@ -14,7 +14,7 @@ Two things go wrong. Your pages become an attack channel: an attacker plants ins
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: your content feeds agents, then hijacked agents act, then step-up](diagram.svg)
 
 `payloads` plants instructions in 100 of the marketplace's 200,000 posts; each has a 70% chance of being hidden from people with CSS tricks or HTML comments (64 are). `hygiene` counts how often agents read them in a month, then applies two published attack success rates: 11.2% for Claude in Chrome with its August 2025 mitigations, and 1.4% for Claude Opus 4.5 with Anthropic's improved safeguards against an adaptive attacker in November 2025. The two come from different test sets; the model applies each per read. Rendering posts as written gave 51901 reads and 5813 hijacks at the higher rate. Stripping hidden text and HTML comments when rendering user content cut reads to 20174. Removing posts readers report cut them to 912, since readers can report only what they can see, which is why stripping hidden text comes first. A scanner at post time cut them to 590: 66 hijacks at 11.2% and 8 at 1.4%, with 400 honest posts held for review. Site hygiene and agent robustness multiply; neither brings the count to zero alone.
 

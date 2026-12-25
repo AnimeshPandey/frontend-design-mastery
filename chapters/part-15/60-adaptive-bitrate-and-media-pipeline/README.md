@@ -12,7 +12,7 @@ A video player streams a video as short segments, each encoded at several bitrat
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: throughput trace, then ABR rule, then buffer + QoE](diagram.svg)
 
 `makeTrace(rng, seconds)` produces per-second throughput that switches between regimes of about 5, 2 and 0.6 Mbps with ±40% noise. `simulate(trace, rule, segments, maxBufferS)` plays a 5-minute video in 4 s segments on a 400 to 6000 kbps ladder, in 0.1 s ticks. It downloads one segment at a time while the buffer is below its maximum, asks the `rule` for a ladder rung before each download, measures the segment's throughput when it lands, and plays from the buffer once it holds a segment. When the buffer empties before the end, that is a stall, and playback resumes once a segment is buffered again. Each session reports bitrates, stalls, stalled seconds, startup time, switches and `qoe`, the linear quality-of-experience score from the MPC paper: mean bitrate in Mbps minus switch magnitude, minus stall and startup seconds weighted by the top bitrate.
 

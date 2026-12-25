@@ -14,7 +14,7 @@ A main-thread task longer than 50 ms is a **long task**. During it, clicks and k
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: long task, then yield, then frames](diagram.svg)
 
 - **`processAll`**: visit every item synchronously; `yields = 0`; one huge task span.
 - **`processChunked`**: process until `budgetMs` is spent, then `await yieldFn()` (a macrotask via the injectable clock). Each item still runs exactly once.
@@ -72,14 +72,14 @@ RESULT: processAll max span 10000 ms (0 yields); chunked max span 8 ms (1249 yie
 | Input during work | Blocked | Can run between chunks | Main thread free |
 | Fit | Tiny sync work | Medium CPU on UI thread | Heavy CPU / large parse |
 
-A budget of half to one 60 Hz frame (8 to 16 ms) keeps input responsive for a few percent of extra time; shorter budgets mostly pay yield overhead, longer ones spend the INP budget before the handler starts. Prefer `scheduler.yield()` where available, which resumes ahead of other tasks of the same priority (challenge 1).
+A budget of half to one 60 Hz frame (8 to 16 ms) keeps input responsive for a few percent of extra time; shorter budgets mostly pay yield overhead, longer ones spend the INP budget before the handler starts. Prefer `scheduler.yield()`, which resumes ahead of other tasks of the same priority (challenge 1). Chrome 129 and Firefox 142 have it and Safari does not yet, so check `globalThis.scheduler?.yield` and fall back to `setTimeout(0)`.
 
 **Model limits:** simulated work on a fake clock in fixed units; it omits the browser's own tasks between chunks, when input actually arrives, scheduler priorities; the budget comparison charges a flat 0.5 ms per yield and spreads clicks evenly over the run.
 
 ## How it's done in production
 
 - [Long Tasks API](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming) / INP on web.dev
-- `scheduler.yield` (where available) and cooperative scheduling
+- `scheduler.yield` (Chrome 129, Firefox 142, not yet Safari) and cooperative scheduling
 - Framework concurrent features, such as React transitions, answer the same need to yield
 - web.dev [Interaction to Next Paint](https://web.dev/articles/inp): the field metric long tasks degrade
 - web.dev [Optimize long tasks](https://web.dev/articles/optimize-long-tasks): break up, yield, prioritise

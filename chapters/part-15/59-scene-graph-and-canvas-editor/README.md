@@ -12,7 +12,7 @@ A design tool, whiteboard or diagram editor draws to a canvas, and a canvas is a
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: scene graph, then spatial index, then hit + dirty rect](diagram.svg)
 
 `createScene()` holds a tree of nodes. Each node has a local transform, a 2D affine matrix in canvas order (`Mat`, the same six numbers as `setTransform` and `DOMMatrix`'s `a` to `f`), and shapes are rectangles of a given width and height in their own local space. A node's world transform is its parent's world transform multiplied by its local one; the scene caches world matrices and their inverses, and `setLocal` refreshes a node and its descendants. `contains(id, x, y)` maps the point into the shape's local space with the inverse matrix, so a rotated rectangle is tested exactly, and `bounds(id)` gives its axis-aligned bounding box in world space.
 

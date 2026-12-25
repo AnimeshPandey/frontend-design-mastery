@@ -12,7 +12,7 @@ A test suite is only useful if a red run means something is broken. Flaky tests,
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: flaky tests, then quarantine and retry, then shard by duration](diagram.svg)
 
 `makeSuite(rng)` builds 500 tests where 50 are flaky at 2% and the rest never flake, an average of 0.2%. `runIsRed(rng, suite, gate, brokenTest)` runs every test with up to `gate.retries` retries; a test fails if every attempt fails, and the run is red if any failed test is not in `gate.quarantined`. `brokenTest` is a test with a real bug that fails every time. `detectFlaky` looks at 100 historical runs and returns the tests that failed at least once, which is the quarantine list. `evaluateGate` runs 10,000 clean runs and 10,000 runs with a real bug in a random test, and reports how often clean runs go red and how often the bug is caught.
 

@@ -14,7 +14,7 @@ Enterprise customers buy audit logs to answer who did what, when, and on whose b
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: support engineer, then scoped grant, then audit chain](diagram.svg)
 
 **Where audit events come from.** `record` follows 100,000 user actions: 70% reads, 20% writes and 10% exports, 60% of the exports built in the browser.
 

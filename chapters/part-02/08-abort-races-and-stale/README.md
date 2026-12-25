@@ -14,7 +14,7 @@ Typeahead fires `/search?q=a` then `/search?q=ab`. The slow "a" response returns
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: q1, then abort, then latest](diagram.svg)
 
 `LatestOnlyFetcher`:
 

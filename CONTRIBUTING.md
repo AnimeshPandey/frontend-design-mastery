@@ -26,7 +26,7 @@ chapters/part-PP/NN-kebab-name/
 
 `PP` is the part number from the README's Level line; `npm run check:contract` fails if the folder and the Level line disagree. `npm run new:chapter -- NN slug --part PP` creates the folder with its diagram.
 
-Diagrams: an opaque `diagram.svg` in the chapter folder using the curriculum palette (see `scripts/make-banner.ts`), embedded in "How it works" as `![Diagram](diagram.svg)`.
+Diagrams: `npm run new:chapter -- … --boxes "a,b,c"` draws `diagram.svg` from `scripts/diagram.ts`, embedded in "How it works" as `![Diagram: a, then b, then c](diagram.svg)`. To change a diagram's boxes, redraw it with `diagramSvg` and update the alt text; `npm run check:contract` fails if either differs.
 
 Browser labs (`npm run labs`) are optional and must not become the only proof of a claim. They run on Chromium, Firefox and WebKit; where engines differ by design, assert per engine with the `browserName` fixture.
 

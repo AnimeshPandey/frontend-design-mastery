@@ -14,7 +14,7 @@ XSS mitigations stack: escaping, sanitization, **CSP**, and **Trusted Types**. A
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: CSP, then sink, then TrustedHTML](diagram.svg)
 
 - `parseCsp` + `evaluateScript` for inline/external/eval attempts.
 - Nonce allowlist for inline.

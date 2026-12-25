@@ -12,7 +12,7 @@ A team must choose a rendering strategy for a new product area. Someone builds a
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: weighted options, then sensitivity, then one-way and two-way doors](diagram.svg)
 
 `totals` scores four rendering options on five criteria (1 to 5, illustrative) with weights that sum to 1: islands 3.80, SSR with hydration 3.70, a client-side SPA 3.65, server components 3.50. `flipPoint` finds, for each criterion, the smallest change in its weight (with the other weights scaled to keep the sum at 1) that changes the winner. Because every total is linear in that weight, the crossing point is exact: team familiarity +0.036 or performance -0.037 brings islands, SSR and the SPA level, then hands the decision to the SPA, as do SEO -0.045 and interactivity +0.059; operating cost -0.094 hands it to SSR. A matrix whose top two options are this close has not made the decision; it has shown which weight the decision rests on, and that weight is what the team should argue about and record.
 

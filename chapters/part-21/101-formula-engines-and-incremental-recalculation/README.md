@@ -14,7 +14,7 @@ The first version recalculated every formula after every edit: 80,000 evaluation
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: parse refs, then dependency graph, then dirty cells](diagram.svg)
 
 **Dirty cells in topological order.** `sheet` builds the grid, and `dependents` turns the formulas' references around into a graph from each cell to the formulas that read it. An edit marks everything reachable from the edited cell as dirty (`reach`), then evaluates the dirty cells so that each comes after all of its inputs. Excel calls that order the calculation chain. In this sheet every reference points to an earlier row or column, so sorting dirty cells by position is a valid order.
 

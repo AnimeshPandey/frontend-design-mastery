@@ -16,7 +16,7 @@ Disclosure has to travel with the content through every system that copies, resi
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: generated asset, then C2PA manifest, then watermark](diagram.svg)
 
 **Content credentials.** A C2PA manifest is a set of signed statements about an asset: who signed it, with what tool, and what was done to it. It is bound to the exact bytes by a hash (a hard binding), so any change to the file breaks it unless the tool that made the change adds a new signed manifest that lists the old one as an ingredient. For generated media the manifest records a digital source type from the IPTC vocabulary: `trainedAlgorithmicMedia` ("Created using Generative AI") or `compositeWithTrainedAlgorithmicMedia` ("Edited using Generative AI"). A manifest can also carry a soft binding, an invisible watermark or a fingerprint, so a copy that lost its metadata can be matched back to the manifest in a store.
 

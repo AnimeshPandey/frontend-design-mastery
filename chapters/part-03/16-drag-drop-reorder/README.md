@@ -14,7 +14,7 @@ Reorderable lists can ship mouse-only HTML5 DnD, drop focus on release, and occa
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: drag, then drop, then order](diagram.svg)
 
 - `beginDrag` → `hoverAt` → `drop` or `cancel`.
 - `cancel` restores the pre-drag order.

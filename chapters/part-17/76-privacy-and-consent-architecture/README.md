@@ -12,7 +12,7 @@ A shop page loads ten scripts: three it needs to work and seven optional ones fo
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: consent store, then gated loader, then frames and embeds](diagram.svg)
 
 `SCRIPTS` lists each script with its category and the cookies it sets. `choose` draws a visitor's answer: 45% accept everything, 35% reject, 10% accept analytics only, and 10% ignore the banner, which counts as no consent. `visit` applies a loading policy. Loading everything runs 7 of 7 optional scripts before the choice. Holding back only marketing tags, a half-measure some tag manager setups use, still runs 4 and sets 5 cookies before the choice. A consent-gated loader with a default of deny runs only the necessary scripts until a category is granted: 0 before the choice and 0 refused scripts on any visit.
 

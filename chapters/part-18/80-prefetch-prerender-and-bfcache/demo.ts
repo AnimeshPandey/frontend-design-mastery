@@ -16,7 +16,7 @@ table(
   runs.map((r) => [r.p, `${(r.hitRate * 100).toFixed(1)}%`, `${r.wastedKB.toFixed(0)} KB`, `${r.meanMs.toFixed(0)} ms`]),
 );
 
-section("[2/3] 2000 back and forward navigations to a page, by what the page does");
+section("[2/3] 2000 back and forward navigations to a page in desktop Firefox, by what the page does");
 const pages: { name: string; p: PageTraits }[] = [
   { name: "no blockers", p: { unloadListener: false, noStore: false, openWebSocket: false } },
   { name: "an unload listener (analytics beacon)", p: { unloadListener: true, noStore: false, openWebSocket: false } },

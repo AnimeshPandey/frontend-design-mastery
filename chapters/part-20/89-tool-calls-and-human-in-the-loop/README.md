@@ -12,7 +12,7 @@ A support agent can search orders, show a chart, fill in a form, change a delive
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: streamed arguments, then close the call, then approval policy](diagram.svg)
 
 `TOOLS` describes each tool: where it runs (`frontend` or `agent`), its risk (`read`, `reversible` or `irreversible`), and its required arguments. `session` generates a working day of 200 runs and 376 calls, 43 of them with wrong arguments (the agent picked the wrong order or amount). `runEvents` turns each run into AG-UI events (chapter 88), with each call's arguments split into small `TOOL_CALL_ARGS` deltas by `deltas`.
 

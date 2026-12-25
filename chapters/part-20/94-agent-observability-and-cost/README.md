@@ -12,7 +12,7 @@ The support agent from the last few chapters is in production, and three questio
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: event log, then span tree, then token accounting](diagram.svg)
 
 **Count tokens one way.** Providers disagree about what their numbers mean. In `raw`, provider alpha folds cached prompt tokens into its input count and reasoning into its output count; beta reports cache reads and writes beside a smaller input count; gamma reports reasoning beside a smaller completion count. AG-UI fixes one accounting for the `usage` on `RUN_FINISHED` and `RUN_ERROR`: `inputTokens` and `outputTokens` are totals, and `cachedInputTokens`, `cacheWriteInputTokens` and `reasoningTokens` are parts of them, never additions. `toUsage` translates each provider into it, and `cost` prices each part at its own rate, since a cache read costs a tenth of a fresh input token here and a cache write more than one. Over 3,000 calls, `counted` compares three consumers. Adding input and output as reported misses 59.4% of beta's tokens and 4.5% of gamma's, and still overstates cost by 15.7%, because pricing alpha's and gamma's cache reads as fresh input outweighs the tokens it misses. Adding every count to the totals overstates alpha by 64.9% and cost by 50.8%. Translating first is exact.
 

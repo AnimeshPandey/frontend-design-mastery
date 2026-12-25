@@ -12,7 +12,7 @@ A design-system Button starts with a `primary` prop. A year later it has ten boo
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: props before, then diff, then semver bump](diagram.svg)
 
 `booleanStates` counts every combination of a set of boolean props and how many respect the groups that must be exclusive; `unionStates` counts what the type accepts once each exclusive group becomes one union prop (`variant: "primary" | "secondary" | …`, `size: "sm" | "md" | "lg"`). For the Button that is 1,024 accepted states, 784 of them nonsense, against exactly 240 with unions. Compound components apply the same idea to structure: `<Card.Header>`, `<Card.Media>` and `<Card.Footer>` render themselves and the consumer composes them, so the Card handles k parts instead of 2^k layouts.
 

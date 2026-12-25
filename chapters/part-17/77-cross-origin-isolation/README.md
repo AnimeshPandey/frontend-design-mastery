@@ -12,7 +12,7 @@ A photo editor wants its WebAssembly image filter to use 8 threads, which needs 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: COOP + COEP headers, then subresource checks, then SharedArrayBuffer](diagram.svg)
 
 A page in a secure context (HTTPS or localhost) is cross-origin isolated when it sends `Cross-Origin-Opener-Policy: same-origin`, which puts it in its own browsing context group away from cross-origin windows, and `Cross-Origin-Embedder-Policy` with `require-corp` or `credentialless`, which controls what it may embed. `isolated` encodes that rule. `load` applies COEP to one resource: same-origin resources load (same-origin iframes and workers must still send COEP themselves, which the model assumes); a resource fetched in CORS mode needs CORS headers; a no-cors image or script from another origin needs a `Cross-Origin-Resource-Policy` header that allows it under `require-corp`, while `credentialless` loads it anyway but without cookies; a cross-origin iframe needs its own COEP and CORP headers or the `credentialless` iframe attribute.
 

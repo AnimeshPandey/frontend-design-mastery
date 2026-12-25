@@ -12,7 +12,7 @@ A front-end monorepo with 60 packages builds everything on every pull request. A
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: changed files, then task hashes, then cache or rebuild](diagram.svg)
 
 `makeWorkspace` builds a layered dependency graph: 10 utility packages, 20 libraries, 20 features and 10 apps, each taking 5 to 60 seconds to build and, above the utilities, depending on one to three packages in lower layers. `affected` walks the reverse edges from the changed packages, which is what Turborepo's `--affected` does from a git diff (`nx affected` did the same until Nx 24, which selects tasks by their declared inputs): a change to `utils-0` builds 8 of 60 packages instead of 60. A content-hash cache does better. Each task gets a key made from its own sources and the outputs it consumes, and a task whose key has been built before is skipped. If those inputs are the dependencies' public APIs (their declaration files) rather than their full outputs, an internal change rebuilds only the package itself, 1 of 60, and an API change rebuilds it and its direct dependents, 6 of 60; `apiAffected` models that. Over 300 commits, affected-only averages 6.5 builds a commit and the API-keyed cache 2.8, skipping 95.3% of package builds and cutting mean wall time from 308 seconds to 55.
 

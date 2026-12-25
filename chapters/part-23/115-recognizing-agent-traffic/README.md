@@ -16,7 +16,7 @@ A header anyone can type proves nothing about who sent it. An agent needs a way 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: request, then Signature-Agent, then key directory](diagram.svg)
 
 **Let agents sign their requests.** The IETF Web Bot Auth working group's draft (`draft-ietf-webbotauth-httpsig-protocol-01`, 29 October 2026, still an Internet-Draft) uses HTTP Message Signatures (RFC 9421). A signed request carries three headers:
 

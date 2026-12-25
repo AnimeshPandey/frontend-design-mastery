@@ -14,9 +14,9 @@ Dark mode needs the right theme applied before the first paint. If the page pain
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: theme, then blocker, then contrast](diagram.svg)
 
-`createThemingModel()` resolves a `ThemeMode` of `light`, `dark` or `system` from the user's setting and the system's `prefers-color-scheme`. `bootWithoutBlocker` models applying the theme after the app loads and counts the `foucFrames` painted in the wrong theme, while `bootWithBlocker` models a small inline script in the head that reads the stored preference and sets the theme before first paint. `auditContrast(pairs)` counts foreground and background pairs whose colours are identical, a stand-in for a real contrast check. In the demo, the default boot paints 2 wrong-theme frames and the blocker boot paints 0, and the audit finds 1 failing pair.
+`createThemingModel()` resolves a `ThemeMode` of `light`, `dark` or `system` from the user's setting and the system's `prefers-color-scheme`. `bootWithoutBlocker` models applying the theme after the app loads and counts the `foucFrames` painted in the wrong theme, while `bootWithBlocker` models a small inline script in the head that reads the stored preference and sets the theme before first paint. `auditContrast(pairs, min)` computes each pair's WCAG contrast ratio from the colours' relative luminance and counts the pairs below `min`, 4.5:1 by default (normal text; pass 3 for large text and UI parts). In the demo, the default boot paints 2 wrong-theme frames and the blocker boot paints 0, and the audit finds 1 failing pair.
 
 The third comparison prices the switch itself, after first paint. `themeViews` draws 10,000 page views with 1,000 to 6,000 elements on devices 1x to 4x slower than a fast laptop, and `switchCost` charges 0.005 ms per element to restyle and repaint, scaled by the device (model constants). Flipping the theme class on `html` cost 43 ms of main-thread work on average in one frame, and the longest frame at p75 was 59 ms: an abrupt change, but one frame. A fade through `* { transition: color 250ms, background-color 250ms }` cost 693 ms, because text color is not a property the compositor can animate, so all 15 frames restyle and repaint every element; the fade ran at 60 fps on only 11% of views. Running the flip inside a View Transition cost 48 ms: the browser snapshots the old page, applies the new theme once, and crossfades the two snapshots with an opacity animation on the compositor, so the fade was smooth on every view.
 
@@ -39,8 +39,8 @@ strategy        foucFrames  applied
 --------------  ----------  -------
 no-blocker      2           dark
 inline-blocker  0           dark
-[2/3] Contrast audit
-  contrast failures: 1
+[2/3] Contrast audit against WCAG's 4.5:1 for normal text
+  contrast failures: 2 of 4 pairs
 [3/3] Switching theme on 10,000 page views (1,000 to 6,000 elements, devices 1x to 4x slower): main-thread cost
 theme switch                             main-thread ms (mean)  longest frame p75 ms  frames over 16.7 ms (mean)  fade smooth on
 ---------------------------------------  ---------------------  --------------------  --------------------------  --------------
@@ -48,7 +48,7 @@ flip the class on html                   43                     59              
 flip with 250 ms color transitions on *  693                    59                    14.2                        11% of views
 flip inside a View Transition crossfade  48                     65                    0.9                         100% of views
 
-RESULT: FOUC frames without blocker 2; with blocker 0; contrast fails 1.
+RESULT: FOUC frames without blocker 2; with blocker 0; contrast fails 2.
         Pre-hydration theme script → 0 FOUC frames.
         theme switch: flip 43 ms; color transitions 693 ms, smooth on 11% of views; View Transition 48 ms, smooth on 100%.
 ```
@@ -78,7 +78,7 @@ If the switch should animate, animate snapshots, not colors: wrap the flip in `d
 4. How does a View Transition change the cost of a theme switch? *Hint:* It applies the theme once and crossfades two snapshots on the compositor: 48 ms of main-thread work and smooth on every view. *Follow-up:* What is your fallback where it is missing?
 5. Where should the theme class live, and why? *Hint:* On `html`, so one class scopes every variable and the early script or the server can set it before any render. *Follow-up:* What if two tabs disagree?
 6. How can paint containment limit the cost of a theme change? *Hint:* `contain: paint` on regions that keep their own theme bounds what repaints (challenge 1 builds theme islands). *Follow-up:* What does containment stop children from doing?
-7. How do you check contrast across themes? *Hint:* Check every text and UI pair in each theme against the WCAG ratios (4.5:1 for normal text, 3:1 for large text and UI parts) in CI; the demo's identical-colour audit found 1 failing pair. *Follow-up:* Which pairs fail most often in dark themes?
+7. How do you check contrast across themes? *Hint:* Check every text and UI pair in each theme against the WCAG ratios (4.5:1 for normal text, 3:1 for large text and UI parts) in CI; the demo's audit failed 2 of 4 pairs: black on black at 1:1 and #aaa on white at 2.32:1. *Follow-up:* Which pairs fail most often in dark themes?
 8. Where should the theme preference be stored? *Hint:* `localStorage` for client-only apps, or a cookie so the server renders the right theme into the first HTML. *Follow-up:* What does a cookie cost your CDN cache?
 
 ## Red flags

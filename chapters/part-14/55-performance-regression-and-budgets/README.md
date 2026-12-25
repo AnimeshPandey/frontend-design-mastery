@@ -12,7 +12,7 @@ Performance often gets worse a few percent at a time, and each step can be small
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: noisy runs, then median and MAD, then budget gate](diagram.svg)
 
 `measure(rng, trueMs)` returns one benchmark run: the true time with 4% Gaussian noise from `gaussian`, and on 5% of runs a slow outlier 20% to 50% longer, standing in for garbage collection or a busy CI machine. `median` and `mad` are the robust versions of the mean and the standard deviation: one outlier barely moves them. A `Detector` takes the candidate's runs and 30 runs of history and decides whether to alarm. `robust(n)` alarms when the median of n candidate runs exceeds the history median by three times `1.4826 × MAD / √n`, a robust estimate of the standard error of a mean of n runs, where 1.4826 converts a MAD into a standard deviation for normal noise.
 

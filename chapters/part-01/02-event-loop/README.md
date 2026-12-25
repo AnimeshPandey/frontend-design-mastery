@@ -14,7 +14,7 @@ Interviewers ask in what order sync code, `Promise.then` and `setTimeout(fn, 0)`
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: stack, then microtasks, then macrotask](diagram.svg)
 
 One **task** (macrotask) runs to completion. Then the engine drains the **microtask** queue completely (Promise reactions, `queueMicrotask`). Only then may the next macrotask run (timers, I/O, message ports). Rendering opportunities sit between tasks, so a tight microtask chain can starve paint.
 

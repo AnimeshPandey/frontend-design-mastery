@@ -20,7 +20,7 @@ Applying and reviewing an AI edit is the collaborative-editing problem from chap
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: merge from the base, then anchored hunks, then accept hunk by hunk](diagram.svg)
 
 **Apply from the version the model read.** `applying` runs `apply` on 1,000 edits from `aiEdits` while the person types, four ways:
 

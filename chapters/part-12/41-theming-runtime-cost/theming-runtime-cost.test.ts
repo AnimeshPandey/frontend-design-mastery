@@ -21,6 +21,14 @@ describe("theming runtime cost", () => {
     const m = createThemingModel();
     expect(m.auditContrast([{ fg: "#000", bg: "#000" }])).toBe(1);
   });
+
+  it("contrast audit applies the WCAG ratio, 4.5:1 unless told otherwise", () => {
+    const m = createThemingModel();
+    expect(m.auditContrast([{ fg: "#aaa", bg: "#fff" }])).toBe(1);
+    expect(m.auditContrast([{ fg: "#767676", bg: "#ffffff" }])).toBe(0);
+    expect(m.auditContrast([{ fg: "#949494", bg: "#fff" }])).toBe(1);
+    expect(m.auditContrast([{ fg: "#949494", bg: "#fff" }], 3)).toBe(0);
+  });
 });
 
 describe("property: a blocking theme script never paints the wrong theme", () => {

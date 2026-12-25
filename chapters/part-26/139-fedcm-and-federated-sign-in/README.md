@@ -14,7 +14,7 @@ In the demo, 100,000 page views carry the button and 5% start a sign-in. With an
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: sign-in method, then token checks, then account linking](diagram.svg)
 
 `visits` draws a browser mix in which 65% of page views support FedCM and 52% still send third-party cookies to the IdP; both shares are assumptions. `signIn` scores five methods. The iframe button completed 2584 sign-ins and left 2376 unable to work. A popup or a full-page redirect worked everywhere, completing 4960, but the redirect cost 9920 full-page navigations, each one leaving your single-page app and rebuilding it on return. FedCM alone broke 1743 sign-ins in browsers without it. FedCM with a redirect fallback completed all 4960 with 3486 navigations, and the IdP saw 0 page views without a sign-in. In FedCM the browser fetches the IdP's account list with the IdP's cookies but without your client ID, Origin or Referer, so the IdP can tie the user to your site only after the user has picked an account there, when the browser requests a token.
 

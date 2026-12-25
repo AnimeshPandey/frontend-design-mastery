@@ -16,7 +16,7 @@ Late banners, ads and web fonts shift layout in the same way, so image dimension
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: img, then reserve, then CLS=0](diagram.svg)
 
 - `layoutShiftScore` ≈ impact × distance (simplified).
 - `ImageSlot` with reserved size keeps the box stable on `load`.

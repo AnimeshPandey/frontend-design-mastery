@@ -14,7 +14,7 @@ API responses are often nested trees. The UI clones the same user into a feed, a
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: lists, then entities, then 1 write](diagram.svg)
 
 `EntityStore`:
 

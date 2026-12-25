@@ -8,11 +8,13 @@ model.setUserPref("system");
 
 const fouc = model.bootWithoutBlocker("light");
 const blocked = model.bootWithBlocker();
-const contrast = model.auditContrast([
+const pairs = [
   { fg: "#111", bg: "#fff" },
   { fg: "#000", bg: "#000" },
   { fg: "#eee", bg: "#111" },
-]);
+  { fg: "#aaa", bg: "#fff" },
+];
+const contrast = model.auditContrast(pairs);
 
 section("SIMULATION: FOUC without pre-hydration theme vs inline blocker");
 section("[1/3] Boot strategies");
@@ -23,8 +25,8 @@ table(
     [blocked.strategy, blocked.foucFrames, blocked.appliedTheme],
   ],
 );
-section("[2/3] Contrast audit");
-section(`  contrast failures: ${contrast}`);
+section("[2/3] Contrast audit against WCAG's 4.5:1 for normal text");
+section(`  contrast failures: ${contrast} of ${pairs.length} pairs`);
 const views = themeViews(mulberry32(41), 10_000);
 section(`[3/3] Switching theme on ${views.length.toLocaleString("en-US")} page views (1,000 to 6,000 elements, devices 1x to 4x slower): main-thread cost`);
 const switches = THEME_SWITCHES.map((x) => ({ how: x.how, ...switchRun(views, x) }));

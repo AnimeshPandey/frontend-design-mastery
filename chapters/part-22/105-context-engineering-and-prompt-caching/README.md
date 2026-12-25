@@ -20,7 +20,7 @@ Context engineering is deciding which tokens go into each request and in what or
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: stable prefix, then token budget, then cache-aware clearing](diagram.svg)
 
 **Keep the prefix byte-stable.** `prefixCache` models how providers cache: a request is a sequence of blocks (tools, then system, then messages), and a cache entry exists only where a **cache breakpoint** wrote one. Each breakpoint looks back up to 20 blocks for a live entry; the longest match is read at 0.1x, the rest up to the breakpoint is written at 1.25x, and an entry lives 5 minutes, renewed on every hit. `layout` runs 2,000 conversations through five prompt layouts:
 

@@ -16,7 +16,7 @@ Frameworks escape by default, but escape hatches such as dangerouslySetInnerHTML
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: HTML, then textContent, then safe](diagram.svg)
 
 - `renderText` → `textContentCalls`, never HTML sink.
 - `renderUnsafeHtml` → increments `executedScripts` for script/on*/javascript: payloads.

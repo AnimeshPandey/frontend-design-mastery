@@ -12,7 +12,7 @@ A single-page app on `https://app.example.com` calls its API on `https://api.exa
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: SPA origin, then preflight cache, then API origin allowlist](diagram.svg)
 
 `isSimple` applies the core of the fetch standard's rule: a `GET`, `HEAD` or `POST` with only safelisted headers and a form or plain-text content type goes straight out; anything else (an `Authorization` header, a JSON body, `PATCH`) is preflighted. `makeSession` generates 1,000 authenticated calls over 30 minutes, most of them to `/api/items/{id}`. `countRequests` keeps the browser's preflight cache, which is keyed by URL and lasts `Access-Control-Max-Age` seconds (5 s when the header is missing, 7,200 s at most in Chromium). With no max-age, 839 calls need a preflight; with 7,200 s, one preflight per distinct URL is left, 150; through a same-origin proxy, 0.
 

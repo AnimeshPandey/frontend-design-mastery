@@ -18,7 +18,7 @@ An agent acts for one user on one task, and its tokens should say exactly that. 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: exchanged tokens, then per-action grants, then checked chains](diagram.svg)
 
 **Exchange for a token that fits the task.** `token` runs 10,000 tasks that each need 1-2 of 6 scopes. OAuth 2.0 Token Exchange (RFC 8693) lets the assistant trade the user's token for a new one at the authorization server, with `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`, the user's token as `subject_token`, and a token of its own as `actor_token`. The new token carries:
 

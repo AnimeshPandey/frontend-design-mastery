@@ -14,7 +14,7 @@ Residency promises are often made by backend teams and broken by frontends, beca
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: regional hosts, then first-party collector, then regional edge](diagram.svg)
 
 **Browser telemetry.** `telemetry` follows page views from EU tenants, each sending events to six tools: product analytics, error tracking, session replay, performance monitoring, feature flags and support chat. Each event may carry personal data, such as an email in an error message, an id in a URL, typed text or a user id for flag targeting. Session replay and support chat have no EU region in this model.
 

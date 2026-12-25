@@ -12,7 +12,7 @@ Large forms fail in two ways that small ones hide. The first is render cost: kee
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: form-level state, then field subscriptions, then async validation](diagram.svg)
 
 `createFormStore(names, mode)` holds one value per field and counts renders. In `form-level` mode every field listens to the whole form, as a component that reads `values[name]` from one `useState` object does, so `setValue` renders all fields. In `field-subscriptions` mode each field subscribes to its own name, so `setValue` renders one. That is the model behind subscription-based form libraries; uncontrolled inputs go further, since typing into them re-renders nothing.
 

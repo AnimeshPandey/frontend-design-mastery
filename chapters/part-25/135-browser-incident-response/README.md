@@ -14,7 +14,7 @@ Server incidents end when the bad code stops running on the server. A browser in
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: detect, then fix, then evict stale code](diagram.svg)
 
 **Getting the bad build out of browsers.** `evict` follows 100,000 browsers running the bad build when the fix deploys. Half close the tab after an hour on average, 30% after a working day and 20% after days; 70% have the app's service worker, which serves a cached shell first; 3% have unsaved work in the tab.
 

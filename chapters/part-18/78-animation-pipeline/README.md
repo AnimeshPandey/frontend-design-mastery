@@ -12,7 +12,7 @@ A board view slides 500 cards into place when the user changes the grouping. The
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: main thread: style layout paint, then compositor thread, then FLIP and springs](diagram.svg)
 
 `frameCost` charges each technique per element with `COST`: script, style, layout, paint and composite. Animating `left`/`top` pays for all five on the main thread; animating `transform` from `requestAnimationFrame` skips layout and paint but still runs script and style; a CSS or Web Animations `transform` animation runs on the compositor thread, so the main thread does nothing per frame. `animate` steps 120 vsyncs: a frame's work starts at a vsync when the main thread is free and appears at the first vsync after it finishes, and a long task blocks every frame it covers. Left/top drops 50 frames and spends 1,202 ms on the main thread; transform from script drops 10, all during the long tasks; the compositor animation drops 0 and spends 0 ms.
 

@@ -14,7 +14,7 @@ Web skimming of this kind is why PCI DSS 4.0, the card industry's security stand
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: payment page, then script inventory, then hosted fields](diagram.svg)
 
 **Protecting the page.** `protect` follows 1,000 checkout pages for a year, each with 100 checkouts a day. Each of 20 third-party scripts is compromised with a 0.4% chance a year and updated in most months; the merchant's own files are altered with a 2% chance. Half the attacks load code from, or send data to, a host the page has never used, and a fifth draw a fake card form over the real one.
 

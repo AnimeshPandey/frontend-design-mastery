@@ -12,7 +12,7 @@ One support product now speaks five protocols. The chat app talks to its agent o
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: AG-UI to the app, then MCP to tools, then A2A to agents](diagram.svg)
 
 **Which protocol sits on which edge.** `PROTOCOLS` lays out the edges. AG-UI connects an agent to the user-facing app: runs, messages, tool calls, state and interrupts as a stream of events (chapter 88). MCP connects an agent to its tools and data: JSON-RPC 2.0 over stdio or streamable HTTP. MCP Apps, an MCP extension, lets a tool declare an HTML view that the host renders in a sandboxed iframe and talks to with JSON-RPC over `postMessage`. A2A connects one agent to another, with an Agent Card at `/.well-known/agent-card.json` describing what it can do. A2UI sends UI as declarative data that the host renders with its own registered components (chapter 90). They are complementary: AG-UI's own documentation describes one agent using several at once.
 

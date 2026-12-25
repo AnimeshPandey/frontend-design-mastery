@@ -19,7 +19,7 @@ Making an app usable by agents is chapter 21 (accessible patterns) for a new kin
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: named controls, then declared tools, then signed agents](diagram.svg)
 
 **Name every control.** `drive` runs 1,000 tasks of 4-25 UI steps, four ways. An agent that reads the accessibility tree, for example through Playwright MCP, sees roles and names, not pixels. A button with only an icon is `button` with no name, and the agent guesses. Naming every control took completion from 70.1% to 99.6%. A screenshot agent, for example one using the computer use tool, does not need names but pays for vision: 97.1% at 66.9 s a task. The lab shows the tree an agent gets in all three engines: `button "Delete issue"` for the labelled button and a bare `button` for the other.
 

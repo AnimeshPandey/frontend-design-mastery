@@ -14,7 +14,7 @@ Some updates must feel instant, such as a click or a keystroke, while others, su
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: urgent, then transition, then fallback](diagram.svg)
 
 `createScheduler(clock)` accepts `Update`s marked `urgent` or `transition`, each with a fake `workMs`, and `flush()` returns the commit order: an urgent update commits before a transition that was scheduled earlier. `createSuspense(clock)` models a resource with `read(key, delayMs)` that stays `pending` until it resolves, while `showingFallback` and `fallbackVisibleMs` report whether the fallback is on screen and for how long. In the demo an urgent click commits before the earlier transition list, and a 100 ms resource shows its fallback for 100 ms.
 

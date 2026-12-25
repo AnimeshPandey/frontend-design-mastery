@@ -14,7 +14,7 @@ None of these is a missing escape. They are gadgets: code the app already runs, 
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: user HTML, then sanitizer, then sink](diagram.svg)
 
 **Rendering user HTML.** `sanitize` sends 10,000 malicious comments through six pipelines. The payloads are script tags, event handlers, `javascript:` URLs, parser mutations, markup that clobbers a DOM property, markup that clobbers an app global, and `data-` attributes that a framework turns into code.
 
@@ -87,7 +87,7 @@ RESULT: a regex allowlist on the server let 5869 of 10,000 malicious comments ru
 
 ## Trade-offs
 
-A sanitizer library ships fixes on its own schedule and in your bundle; the browser's Sanitizer API is not directly affected by mutation XSS but is not yet available in every browser, so plan a fallback to DOMPurify. Removing `id` and `name` stops clobbering but breaks in-content anchors, while prefixing keeps anchors if links are rewritten. Turning off `data-` attributes stops framework gadgets but breaks content that relies on them, and the HTML standard says the Sanitizer API cannot prevent script gadgets and asks authors to check their own libraries. Trusted Types enforcement is the only control that covers new code and libraries, but it needs an owner for policies, a review for each new one, and a plan for libraries that cannot comply. Freezing `Object.prototype` is a blunt fix that some polyfills and older libraries do not survive; null-prototype objects and `Map` for parsed data are the code-level fix.
+A sanitizer library ships fixes on its own schedule and in your bundle; the browser's Sanitizer API is not directly affected by mutation XSS but ships only in Chrome 146 and Firefox 148, not yet Safari, so plan a fallback to DOMPurify. Removing `id` and `name` stops clobbering but breaks in-content anchors, while prefixing keeps anchors if links are rewritten. Turning off `data-` attributes stops framework gadgets but breaks content that relies on them, and the HTML standard says the Sanitizer API cannot prevent script gadgets and asks authors to check their own libraries. Trusted Types enforcement is the only control that covers new code and libraries, but it needs an owner for policies, a review for each new one, and a plan for libraries that cannot comply. Freezing `Object.prototype` is a blunt fix that some polyfills and older libraries do not survive; null-prototype objects and `Map` for parsed data are the code-level fix.
 
 **Model limits:** payload kinds come in fixed shares; each pipeline stops a fixed share of each kind; 4% of legitimate comments link to their own headings; 3% of sinks are tainted, 15% are in libraries and 85% are reached during report-only; lint finds 70% of first-party sinks; 80% of pollution attempts aim at a gadget property and 30% go through a second merge function; 2 of 40 libraries patch prototypes late.
 

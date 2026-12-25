@@ -16,7 +16,7 @@ Generated code is untrusted code, however friendly the request that produced it.
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: generated code, then separate site, then sandboxed frame](diagram.svg)
 
 `apps` makes 10,000 generated apps. 2% were steered by an injected document, 4% loop forever and 30% of the honest ones want to save something.
 

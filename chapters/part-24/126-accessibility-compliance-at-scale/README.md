@@ -14,7 +14,7 @@ Rules now make this a release requirement. The European Accessibility Act applie
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: components and CI, then manual checks, then conformance report](diagram.svg)
 
 **Catching issues.** `detect` follows 1,000 issues introduced over a year. Each has a 57% chance of being the kind automated rules find, matching axe-core's own figure for the average share of WCAG issues it detects. Half come from hand-built widgets, and 20% block a task entirely.
 

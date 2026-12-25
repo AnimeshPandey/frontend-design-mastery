@@ -14,7 +14,7 @@ Users edit data on trains, in lifts and on weak connections. Writes made offline
 
 ## How it works
 
-![Diagram](diagram.svg)
+![Diagram: outbox, then replay, then conflict](diagram.svg)
 
 `createOfflineSync()` keeps an outbox of `Mutation`s, each with an `idempotencyKey`, an `entityId`, the `baseVersion` the client edited and the new `value`. `setServer(entityId, version, value)` sets the server state, and `replay()` sends the outbox: a mutation whose `baseVersion` matches the server applies and bumps the version, one that does not is recorded as a `Conflict` holding both values, and one whose key the server already applied is counted in `duplicatesSkipped`; `enqueue()` drops a key already waiting in the outbox. In the demo, ten offline writes replay to 9 applied and 1 conflict, a second replay skips the retried key and applies nothing, and the outbox ends empty.
 
