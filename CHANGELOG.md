@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.2.0
+
+Eight findings from a review of the book against current browsers and accessibility rules. Counts are unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.
+
+- Diagrams: the arrows in all 143 diagrams were #262B33 on the #0B0D10 background, 1.37:1; they now use #8B919B, the colour of each diagram's title, at 6.13:1 (WCAG 1.4.11 asks 3:1 for graphics that carry meaning). Each diagram's `aria-label` and its image alt text in the README name the three boxes in order, such as "Diagram: LCP, then INP, then CLS", instead of only the chapter title. Chapter 61's boxes, which read "1", "000" and "000 points", now read "1,000,000 points", "downsampler" and "2,000 drawn points". `scripts/diagram.ts` draws every diagram, `npm run new:chapter` uses it, and `check:contract` fails when a diagram or its alt text differs from what it draws.
+- Chapter 41's `auditContrast` computes the WCAG 2.2 contrast ratio and counts pairs below 4.5:1, or below a ratio you pass, such as 3 for large text. It used to flag only a pair whose two colours were identical, so pale grey on white passed. The demo adds #aaa on white (2.32:1) and now fails 2 of 4 pairs.
+- Chapter 20 defines INP as the slowest interaction, ignoring one for every 50 on the page, and CLS as the largest session window of shifts less than 1 s apart and at most 5 s long; the model still adds every shift, which gives the same score on its trace. "Textbook formulas" is now "simplified formulas".
+- Chapter 80's back/forward cache table says it describes desktop Firefox, and the `Cache-Control: no-store` red flag says what each browser does: Firefox, and Safari over HTTPS, never restore the page, while Chrome drops it after 3 minutes or on any cookie change.
+- Chapter 21 starts a modal from `<dialog>` and `showModal()`, which makes the page inert, closes on Escape and returns focus, and names `closedby="any"` for closing on an outside press (Chrome 134, Firefox 141, Safari 27.3). Interview answer 1 prefers it to a hand-built trap.
+- Chapters 05 and 129 name browser support instead of "where available": `scheduler.yield()` is in Chrome 129 and Firefox 142, `setHTML` in Chrome 146 and Firefox 148, and neither is in Safari yet.
+- Each changed chapter's record in `docs/checks/` ends with an "After this check (v3.2.0)" note naming the change and its source.
+
 ## v3.1.2
 
 Source links. Counts are unchanged.
