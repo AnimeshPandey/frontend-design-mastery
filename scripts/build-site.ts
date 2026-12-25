@@ -17,14 +17,19 @@ function markdownFiles(dir: string): string[] {
 }
 
 const BOOK = "https://frontendcasebook.com/book/";
+const HOME = "https://anmshpndy.com/frontend-design-mastery/";
 const BOOK_PAGES: Record<string, string> = { "interviews/index.html": "rounds/", "quiz.html": "quiz/", "flashcards.html": "cards/" };
 
-// frontendcasebook.com/book/ is the main copy; only pages that exist there get a canonical link.
+const DOC_PAGES: Record<string, string> = { "STUDY_PLAN.html": "plan/", "CHEATSHEET.html": "cheatsheet/", "labs/index.html": "labs/", "architecture-kit/index.html": "kit/", "designs/index.html": "designs/", "chapters/index.html": "", "checks/index.html": "checks/" };
+
+// frontendcasebook.com/book/ is the main copy; a page with no copy there is its own canonical.
 function canonical(at: string): string {
   const m = /^(interviews\/)?(\d{2,3}-[^/]+?)(?:\/index)?\.html$/.exec(at);
   const part = /^(part-\d{2})\/index\.html$/.exec(at)?.[1];
-  const path = BOOK_PAGES[at] ?? (part ? `${part}/` : m && `${m[1] ? "rounds/" : ""}${m[2]}/`);
-  return path == null ? "" : `<link rel="canonical" href="${BOOK}${path}">`;
+  const kit = /^architecture-kit\/(?:worked-adrs\/)?([a-z0-9-]+)\.html$/.exec(at)?.[1];
+  const design = /^designs\/(\d{2}-[a-z0-9-]+)\/index\.html$/.exec(at)?.[1];
+  const path = BOOK_PAGES[at] ?? DOC_PAGES[at] ?? (part ? `${part}/` : kit ? `kit/${kit}/` : design ? `designs/${design}/` : m && `${m[1] ? "rounds/" : ""}${m[2]}/`);
+  return `<link rel="canonical" href="${path == null ? HOME + at.replace(/(^|\/)index\.html$/, "$1") : BOOK + path}">`;
 }
 
 const siteOf = (p: string) => p.replace(/^chapters\/part-\d{2}\/(?=\d{2,3}-)/, "").replace(/^chapters\/(?=part-\d{2}\/)/, "").replace(/^docs\//, "");
@@ -63,7 +68,6 @@ button{font:inherit;padding:.4rem .8rem;margin:.2rem .4rem .2rem 0}.card{border:
 footer{border-top:1px solid #ddd;margin-top:2rem;padding:1rem 0;font-size:.9em}.parts li{margin:.35rem 0}.nw{white-space:nowrap}
 @media (prefers-color-scheme:dark){body{background:#111;color:#e6e6e6}a{color:#8ab4f8}pre{background:#1e1e1e}th,td,nav,.card,footer{border-color:#333}}`;
 
-const HOME = "https://anmshpndy.com/frontend-design-mastery/";
 const FOOTER = `<footer><a href="https://anmshpndy.com/">Animesh Pandey</a> · <a href="https://frontendcasebook.com/">The Frontend Casebook</a> · <a href="${HOME}">The design book</a> · <a href="https://github.com/AnimeshPandey/frontend-design-mastery">Code (GitHub)</a></footer>`;
 
 function page(title: string, at: string, body: string, head = canonical(at)): string {
@@ -159,18 +163,21 @@ const landing = `<h1>Frontend Design Mastery</h1>
 <ul class="parts">
 ${parts.map(([, n, name, range]) => `<li><strong>${n}. ${esc(name!)}</strong> (<span class="nw">chapters ${range}</span>): <a href="${BOOK}part-${nn(n!)}/">with charts</a> · <a href="part-${nn(n!)}/index.html">plain version</a></li>`).join("\n")}
 </ul>`;
-writeFileSync(join(OUT, "index.html"), page("Frontend Design Mastery: runnable frontend system design in TypeScript", "index.html", landing, `<link rel="canonical" href="${HOME}"><meta name="description" content="${esc(blurb)}"><script type="application/ld+json">${JSON.stringify(ld)}</script>`));
+const short = `${chapters} runnable chapters on frontend system design in TypeScript: demos that print the numbers behind each trade-off, with tests and interview mocks.`;
+const og = `<meta property="og:type" content="book"><meta property="og:title" content="Frontend Design Mastery"><meta property="og:description" content="${esc(short)}"><meta property="og:url" content="${HOME}"><meta property="og:image" content="https://frontendcasebook.com/brand/pages/book-og.png"><meta name="twitter:card" content="summary_large_image">`;
+writeFileSync(join(OUT, "index.html"), page("Frontend Design Mastery: runnable frontend system design in TypeScript", "index.html", landing, `<link rel="canonical" href="${HOME}"><meta name="description" content="${esc(short)}">${og}<script type="application/ld+json">${JSON.stringify(ld)}</script>`));
 
 const broken: string[] = [];
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f.endsWith(".html") ? [join(d, f)] : []));
 for (const f of walk(OUT)) {
+  if ((readFileSync(f, "utf8").match(/<link rel="canonical"/g) ?? []).length !== 1) broken.push(`${relative(OUT, f)} → needs exactly one canonical`);
   for (const m of readFileSync(f, "utf8").matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
     if (/^[a-z]+:/i.test(m[1]!)) continue;
     if (!existsSync(join(dirname(f), m[1]!))) broken.push(`${relative(OUT, f)} → ${m[1]}`);
   }
 }
 if (broken.length) {
-  console.error(`${broken.length} broken internal links:\n${broken.slice(0, 20).join("\n")}`);
+  console.error(`${broken.length} broken links or canonicals:\n${broken.slice(0, 20).join("\n")}`);
   process.exit(1);
 }
 console.log(`Built _site: ${files.length} pages, quiz (${quiz.length}), flashcards (${cards.length}); every internal link resolves.`);
