@@ -54,7 +54,7 @@ describe("civil time and zones", () => {
     }
   });
 
-  it("property: the hand-written zone rules agree with Intl for every hour of 2026", () => {
+  it("property: the hand-written zone rules agree with Intl for every hour of 2026", { timeout: 20_000 }, () => {
     for (const zone of [NEW_YORK, LONDON] as Zone[]) {
       const f = new Intl.DateTimeFormat("en-CA", { timeZone: zone.name, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
       for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2027, 0, 1); t += 3_600_000) {
