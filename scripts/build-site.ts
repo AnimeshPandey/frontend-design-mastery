@@ -23,18 +23,27 @@ const BOOK_PAGES: Record<string, string> = { "interviews/index.html": "rounds/",
 const DOC_PAGES: Record<string, string> = { "STUDY_PLAN.html": "plan/", "CHEATSHEET.html": "cheatsheet/", "labs/index.html": "labs/", "architecture-kit/index.html": "kit/", "designs/index.html": "designs/", "chapters/index.html": "", "checks/index.html": "checks/" };
 
 // frontendcasebook.com/book/ is the main copy; a page with no copy there is its own canonical.
-function canonical(at: string): string {
+function canonicalHref(at: string): string {
   const m = /^(interviews\/)?(\d{2,3}-[^/]+?)(?:\/index)?\.html$/.exec(at);
   const part = /^(part-\d{2})\/index\.html$/.exec(at)?.[1];
   const kit = /^architecture-kit\/(?:worked-adrs\/)?([a-z0-9-]+)\.html$/.exec(at)?.[1];
   const design = /^designs\/(\d{2}-[a-z0-9-]+)\/index\.html$/.exec(at)?.[1];
   const path = BOOK_PAGES[at] ?? DOC_PAGES[at] ?? (part ? `${part}/` : kit ? `kit/${kit}/` : design ? `designs/${design}/` : m && `${m[1] ? "rounds/" : ""}${m[2]}/`);
-  return `<link rel="canonical" href="${path == null ? HOME + at.replace(/(^|\/)index\.html$/, "$1") : BOOK + path}">`;
+  return path == null ? HOME + at.replace(/(^|\/)index\.html$/, "$1") : BOOK + path;
 }
+const canonical = (at: string) => `<link rel="canonical" href="${canonicalHref(at)}">`;
 
 const siteOf = (p: string) => p.replace(/^chapters\/part-\d{2}\/(?=\d{2,3}-)/, "").replace(/^chapters\/(?=part-\d{2}\/)/, "").replace(/^docs\//, "");
 const pageOf = (md: string) => siteOf(md).replace(/(^|\/)README\.md$/, "$1index.md").replace(/\.md$/, ".html");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const repoOnly = (md: string) => (!md.includes("/") && md !== "README.md") || md.startsWith("assets/");
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" };
+
+function describe(src: string): string {
+  const p = marked.lexer(src).find((t) => t.type === "paragraph") as Tokens.Paragraph | undefined;
+  const text = (p ? (marked.parseInline(p.text, { async: false }) as string) : "").replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ENTITIES[e]!).replace(/\s+/g, " ").trim();
+  return text.length <= 160 ? text : `${text.slice(0, text.lastIndexOf(" ", 158)).replace(/[\s,;:(]+$/, "")}…`;
+}
 
 function rewrite(href: string, from: string): string {
   if (/^([a-z]+:|#|\/\/)/i.test(href)) return href;
@@ -97,6 +106,7 @@ marked.use({
 });
 
 const files = markdownFiles(ROOT);
+const indexable: string[] = [];
 for (const md of files) {
   const src = readFileSync(join(ROOT, md), "utf8");
   seen.clear();
@@ -109,8 +119,16 @@ for (const md of files) {
   });
   const out = join(OUT, pageOf(md));
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, page(/^# (.+)$/m.exec(src)?.[1] ?? md, pageOf(md), html));
+  const href = canonicalHref(pageOf(md));
+  let head = canonical(pageOf(md));
+  if (href.startsWith(HOME) && pageOf(md) !== "index.html") {
+    head += `<meta name="description" content="${esc(describe(src))}">`;
+    if (repoOnly(md)) head += `<meta name="robots" content="noindex">`;
+    else indexable.push(href);
+  }
+  writeFileSync(out, page(/^# (.+)$/m.exec(src)?.[1] ?? md, pageOf(md), html, head));
 }
+writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[HOME, ...indexable.sort()].map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`);
 
 const levels = Object.fromEntries(
   listChapters().map((c) => [c.num, /^> Level: (L[3-6])/m.exec(readFileSync(join(c.dir, "README.md"), "utf8"))?.[1] ?? "L3"]),
@@ -170,8 +188,11 @@ writeFileSync(join(OUT, "index.html"), page("Frontend Design Mastery: runnable f
 const broken: string[] = [];
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f.endsWith(".html") ? [join(d, f)] : []));
 for (const f of walk(OUT)) {
-  if ((readFileSync(f, "utf8").match(/<link rel="canonical"/g) ?? []).length !== 1) broken.push(`${relative(OUT, f)} → needs exactly one canonical`);
-  for (const m of readFileSync(f, "utf8").matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
+  const html = readFileSync(f, "utf8");
+  if ((html.match(/<link rel="canonical"/g) ?? []).length !== 1) broken.push(`${relative(OUT, f)} → needs exactly one canonical`);
+  const desc = /<meta name="description" content="([^"]*)">/.exec(html)?.[1];
+  if (html.includes(`<link rel="canonical" href="${HOME}`) && !(desc && desc.replace(/&[a-z0-9#]+;/g, "x").length <= 160)) broken.push(`${relative(OUT, f)} → its own canonical needs a description of 160 characters or fewer`);
+  for (const m of html.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
     if (/^[a-z]+:/i.test(m[1]!)) continue;
     if (!existsSync(join(dirname(f), m[1]!))) broken.push(`${relative(OUT, f)} → ${m[1]}`);
   }
