@@ -54,7 +54,9 @@
     "mutate": "tsx scripts/mutate.ts",
     "site": "tsx scripts/build-site.ts",
     "progress": "tsx scripts/progress.ts",
-    "labs:results": "PLAYWRIGHT_JSON_OUTPUT_NAME=labs/raw-results.json playwright test --reporter=json; tsx scripts/labs-results.ts"
+    "labs:results": "PLAYWRIGHT_JSON_OUTPUT_NAME=labs/raw-results.json playwright test --reporter=json; tsx scripts/labs-results.ts",
+    "ebook": "tsx scripts/build-epub.ts",
+    "make:cover": "tsx scripts/make-cover.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.0",
