@@ -77,7 +77,7 @@ export function runLoop(run: Run, limits: Limits): Trace {
 
     if (failed) {
       if (!limits.errorsToModel) return end("failed", "tool error ended the run");
-      // the model sees the error: it retries a flaky tool and works around a dead one
+      // the model sees the error: it retries a flaky tool and goes on without a slow one
       if (run.kind === "slow tool") done += 1;
       continue;
     }

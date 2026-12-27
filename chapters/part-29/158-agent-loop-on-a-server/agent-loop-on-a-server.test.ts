@@ -24,6 +24,10 @@ describe("one run", () => {
     expect(runLoop({ kind: "slow tool", needed: 2 }, guarded!).ms).toBeLessThan(20_000);
   });
 
+  it("stops at the token budget when history grows past it", () => {
+    expect(runLoop({ kind: "loops", needed: 1 }, { maxInputTokens: 10_000 })).toMatchObject({ outcome: "stopped", reason: "token budget", steps: 2, inputTokens: 6_800 });
+  });
+
   it("keeps spending after the user has gone unless it is cancelled", () => {
     const run = { kind: "user leaves" as const, needed: 6, leavesAt: 4_000 };
     expect(runLoop(run, capped!).tokensAfterLeaving).toBeGreaterThan(0);

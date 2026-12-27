@@ -24,5 +24,5 @@ table(
 const [bare, , guarded] = rows;
 result([
   `A bare loop answered ${bare!.answered} of ${bare!.present} and left ${bare!.runaway} runs that never end.`,
-  `With all the guards it answered ${guarded!.answered}, used ${(100 - (guarded!.inputTokens / bare!.inputTokens) * 100).toFixed(0)}% fewer input tokens and spent nothing after a user left.`,
+  `With all the guards it answered ${guarded!.answered}, used ${(100 - (guarded!.inputTokens / bare!.inputTokens) * 100).toFixed(0)}% fewer input tokens and started no model call after a user left.`,
 ]);

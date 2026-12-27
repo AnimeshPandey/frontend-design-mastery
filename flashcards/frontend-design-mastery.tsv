@@ -1143,11 +1143,11 @@ What does a short lease cost?	Honest people offline longer than the lease are lo
 Why can't the server check a write against the time the client says it wrote?	A client can claim any time: all 400 forged writes were applied.	What can the client's timestamp still be used for?	ch143 level::L6 difficulty::expert
 A write made offline is rejected when it syncs. What should the person see?	Rolling back lost 826 honest edits; keeping them as drafts lost none and left 826 to resolve.	Who can approve a draft?	ch143 level::L6 difficulty::expert
 Why does a sync proxy need a `Vary` header?	So a browser or CDN cache never serves one user's synced data to another after logout or a change of account.	What else must be cleared on logout?	ch143 level::L6 difficulty::expert
-What ends an agent loop?	the model is only one answer.	which of these does the user hear about?	ch158 level::L5 difficulty::hard
-Why does the tenth model call cost more than the first?	what is sent with each call?	what changes with prompt caching?	ch158 level::L5 difficulty::hard
-A tool throws. What should the loop do?	who can act on the message?	which errors should never go to the model?	ch158 level::L5 difficulty::hard
-The user closes the tab in the middle of a run. What happens?	does anything tell the model call to stop?	what about a tool that has already sent an email?	ch158 level::L5 difficulty::hard
-How would you choose the step limit?	look at runs that succeeded.	what do you alert on?	ch158 level::L5 difficulty::hard
-One customer's runs use most of the budget. What do you do?	limits per request do not limit a customer.	what happens to their request when they hit it?	ch158 level::L5 difficulty::hard
-The model can ask for several tools at once. What changes?	order, partial failure and load.	which tools must not run in parallel?	ch158 level::L5 difficulty::hard
-How do you test the loop without a model?	script the worst behaviour you can think of.	what still needs a real model?	ch158 level::L5 difficulty::hard
+What ends an agent loop?	the model finishing, a step limit, a budget, a repeated call, an error or the user leaving.	which of these does the user hear about?	ch158 level::L5 difficulty::hard
+Why does the tenth model call cost more than the first?	each call sends the whole history again, so input grows with every step.	what changes with prompt caching?	ch158 level::L5 difficulty::hard
+A tool throws. What should the loop do?	hand the error to the model when it can act on it, and fail the run when it cannot.	which errors should never go to the model?	ch158 level::L5 difficulty::hard
+The user closes the tab in the middle of a run. What happens?	nothing stops by itself: pass an AbortSignal and check between steps.	what about a tool that has already sent an email?	ch158 level::L5 difficulty::hard
+How would you choose the step limit?	look at the step counts of runs that succeeded and set it above almost all of them.	what do you alert on?	ch158 level::L5 difficulty::hard
+One customer's runs use most of the budget. What do you do?	limits per request do not limit a customer, so add one per customer or tenant.	what happens to their request when they hit it?	ch158 level::L5 difficulty::hard
+The model can ask for several tools at once. What changes?	run only independent calls together, cap how many and report each result or failure.	which tools must not run in parallel?	ch158 level::L5 difficulty::hard
+How do you test the loop without a model?	script the worst behaviour you can think of: looping, failing tools, a tool that hangs.	what still needs a real model?	ch158 level::L5 difficulty::hard
