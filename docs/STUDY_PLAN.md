@@ -1,4 +1,4 @@
-# Study plan (23 weeks, eleven tracks)
+# Study plan (24 weeks, eleven tracks)
 
 | Track | Level | Weeks | Chapters | Mocks | Finish when you can |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@
 | **Regulated enterprise** | L5-L6 | 20 | 120-127 (Part 24) plus [ADR 0012](../architecture-kit/worked-adrs/0012-identity-lifecycle-for-enterprise-tenants.md) | 33, 34 | run mock 33 at the Staff bar and defend ADR 0012's revocation design with demo numbers |
 | **Frontend security** | L6 | 21 | 128-135 (Part 25) plus [ADR 0013](../architecture-kit/worked-adrs/0013-session-architecture-against-theft.md) | 35, 36 | run mock 36 at the Staff bar and defend ADR 0013's session design with demo numbers |
 | **Security architecture** | L6 | 22 | 136-143 (Part 26) plus [ADR 0014](../architecture-kit/worked-adrs/0014-devices-hold-only-what-their-user-may-read.md) | 37, 38 | run mock 37 at the Staff bar and defend ADR 0014's rules for data on devices with demo numbers |
-| **TypeScript** | L4-L5 | 23 | 144-147 (Part 27) | none yet | pass all eight Part 27 challenges and say which of the chapter 146 bugs still compile, and why |
+| **TypeScript** | L4-L6 | 23-24 | 144-151 (Part 27) | none yet | pass all sixteen Part 27 challenges, say which of the chapter 146 bugs still compile, and plan an upgrade to TypeScript 7 |
 
 Each track assumes the one before it; the Agentic track needs only Foundations and can run alongside the others, the Enterprise track needs Foundations and Architect, the AI product track needs Foundations and Agentic, the Agents in the enterprise track needs AI product, the Regulated enterprise track needs Enterprise, the Frontend security track needs Regulated enterprise, and the Security architecture track needs Frontend security; the TypeScript track needs only Foundations and Architect. Already senior? Skim weeks 1-8 with the cheat sheet and start at week 9.
 
@@ -266,7 +266,7 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 163 | [143 authorization-in-sync-engines](../chapters/part-26/143-authorization-in-sync-engines/) |
 | 164 | [Mock 37](../interviews/37-secure-messaging-for-a-regulated-enterprise.md) or [mock 38](../interviews/38-ticketing-marketplace-on-sale-day.md), then read [ADR 0014](../architecture-kit/worked-adrs/0014-devices-hold-only-what-their-user-may-read.md) |
 
-## Week 23: TypeScript (Part 27)
+## Weeks 23-24: TypeScript (Part 27)
 
 | Day | Unit |
 |-----|------|
@@ -274,6 +274,10 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 | 166 | [145 narrowing-and-discriminated-unions](../chapters/part-27/145-narrowing-and-discriminated-unions/) |
 | 167 | [146 variance-and-assignability](../chapters/part-27/146-variance-and-assignability/) |
 | 168 | [147 types-at-the-runtime-boundary](../chapters/part-27/147-types-at-the-runtime-boundary/) |
+| 169 | [148 conditional-and-mapped-types](../chapters/part-27/148-conditional-and-mapped-types/) |
+| 170 | [149 type-check-performance](../chapters/part-27/149-type-check-performance/) |
+| 171 | [150 migrating-to-typescript-6-and-7](../chapters/part-27/150-migrating-to-typescript-6-and-7/) |
+| 172 | [151 types-for-published-packages](../chapters/part-27/151-types-for-published-packages/) |
 
 ## Short tracks
 
@@ -295,6 +299,6 @@ Daily loop: predict → `npm run demo -- NN` → tests → challenges → interv
 - **Regulated enterprise:** 120-127, then 23, 24, 36, 52, 74, 96, 97, and mocks 33-34
 - **Frontend security:** 128-135, then 23, 24, 36, 72, 73, 74, 75, 77, and mocks 35-36
 - **Security architecture:** 136-143, then 96, 99, 120, 125, 131, 133, and mocks 37-38
-- **TypeScript:** 144-147, then 43, 44, 47, 68
+- **TypeScript:** 144-151, then 43, 44, 47, 68
 
 See also [COMPANY_MAPPING.md](COMPANY_MAPPING.md) and [GLOSSARY.md](GLOSSARY.md).

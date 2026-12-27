@@ -8989,5 +8989,134 @@
     "terms": [
       "infer<typeof order>"
     ]
+  },
+  {
+    "concept": "Conditional types",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "conditional",
+      "infer"
+    ]
+  },
+  {
+    "concept": "Distributive conditional types",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "distribut"
+    ]
+  },
+  {
+    "concept": "Mapped types and key remapping",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "mapped"
+    ]
+  },
+  {
+    "concept": "Template literal types",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "template literal"
+    ]
+  },
+  {
+    "concept": "Compiler diagnostics",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "extendeddiagnostics"
+    ]
+  },
+  {
+    "concept": "Library check skipping",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "skiplibcheck"
+    ]
+  },
+  {
+    "concept": "Type recursion limits",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "recursi"
+    ]
+  },
+  {
+    "concept": "Union size limits",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "union"
+    ]
+  },
+  {
+    "concept": "Removed compiler options",
+    "chapter": "150",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "baseurl",
+      "moduleresolution"
+    ]
+  },
+  {
+    "concept": "Changed compiler defaults",
+    "chapter": "150",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "default"
+    ]
+  },
+  {
+    "concept": "Output layout and rootDir",
+    "chapter": "150",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "rootdir"
+    ]
+  },
+  {
+    "concept": "Conditional exports for types",
+    "chapter": "151",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "condition"
+    ]
+  },
+  {
+    "concept": "Declaration file formats",
+    "chapter": "151",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      ".d.cts"
+    ]
+  },
+  {
+    "concept": "Type breaking changes",
+    "chapter": "151",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "breaking",
+      "break"
+    ]
   }
 ]
