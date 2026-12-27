@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.3.0
+
+TypeScript: 147 chapters in 27 parts, 38 mocks, 588 quiz questions and 1176 flashcards.
+
+- Part 27, TypeScript: 144 inference and generics, 145 narrowing and discriminated unions, 146 variance and assignability, 147 types at the runtime boundary.
+- `lib/typecheck.ts` runs the TypeScript 7 compiler over code and returns its diagnostics and inferred declarations, so a demo can show what compiles and a challenge can require that a wrong call does not. The repository's own type check stays on TypeScript 5.
+- `concepts.json` gains a "TypeScript" category. Five glossary entries: discriminated union, excess property check, type assertion, type predicate and variance.
+- Study plan week 23, a TypeScript track and short track, and one goal row in the README.
+
 ## v3.2.0
 
 Eight findings from a review of the book against current browsers and accessibility rules. Counts are unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.
