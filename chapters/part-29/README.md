@@ -1,0 +1,7 @@
+# Part 29: AI agents on the server
+
+From chapter 158. Each folder has the chapter README, the model, a deterministic `demo.ts`, its tests and `challenges.test.ts`. The models are scripts, so every run is repeatable and no API is called. The full list of parts is in the [main README](../../README.md).
+
+| # | Chapter | What the demo proves |
+|---|---------|----------------------|
+| 158 | [158 · The Agent Loop On A Server](158-agent-loop-on-a-server/) | a plain loop answers 870 of 963 people and leaves 31 runs that never end; with guards it answers 932 for 88% fewer input tokens. |

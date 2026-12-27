@@ -9264,5 +9264,33 @@
     "terms": [
       "object.is"
     ]
+  },
+  {
+    "concept": "Agent loop stop conditions",
+    "chapter": "158",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "step limit"
+    ]
+  },
+  {
+    "concept": "Repeated tool call detection",
+    "chapter": "158",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "repeat"
+    ]
+  },
+  {
+    "concept": "Cancel on disconnect",
+    "chapter": "158",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "cancel on disconnect",
+      "cancelling on disconnect"
+    ]
   }
 ]

@@ -32,3 +32,4 @@
 | [26](part-26/) | [Security architecture and trust](part-26/) | 136-143 | 8 |
 | [27](part-27/) | [TypeScript](part-27/) | 144-151 | 8 |
 | [28](part-28/) | [JavaScript you are asked to build](part-28/) | 152-157 | 6 |
+| [29](part-29/) | [AI agents on the server](part-29/) | 158 | 1 |
