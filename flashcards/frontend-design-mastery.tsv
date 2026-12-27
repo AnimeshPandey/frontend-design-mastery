@@ -1263,3 +1263,11 @@ How would you choose the step limit?	look at the step counts of runs that succee
 One customer's runs use most of the budget. What do you do?	limits per request do not limit a customer, so add one per customer or tenant.	what happens to their request when they hit it?	ch158 level::L5 difficulty::hard
 The model can ask for several tools at once. What changes?	run only independent calls together, cap how many and report each result or failure.	which tools must not run in parallel?	ch158 level::L5 difficulty::hard
 How do you test the loop without a model?	script the worst behaviour you can think of: looping, failing tools, a tool that hangs.	what still needs a real model?	ch158 level::L5 difficulty::hard
+An assistant gives a wrong answer from your documents. Where do you look first?	whether the right chunk was retrieved at all, before blaming the model.	what do you log so that you can tell?	ch159 level::L5 difficulty::hard
+How do you choose a chunk size?	by measuring on real questions, starting from the structure the documents already have.	what about tables and code?	ch159 level::L5 difficulty::hard
+When does keyword search beat embeddings?	exact codes, names, versions and rare terms.	how do you keep a code from being split into two words?	ch159 level::L5 difficulty::hard
+Why fuse by rank and not by adding scores?	the two scores are on different scales and shift with the corpus.	what information does that lose?	ch159 level::L5 difficulty::hard
+What is the difference between recall at k and MRR?	one asks whether it is in the top k, the other how high it is.	which matters more when you pass five chunks to a model?	ch159 level::L5 difficulty::hard
+How do you build the set of test questions?	from what people really ask, with the hard kinds included, and labelled by someone who knows the answers.	how do you stop it going stale?	ch159 level::L5 difficulty::hard
+A customer's documents change every hour. What changes in your design?	index on change, remove deleted text quickly and record which version answered.	what if the embedding model changes?	ch159 level::L5 difficulty::hard
+Some users may not see some documents. Where do you filter?	in the search itself, before ranking returns anything, never in the prompt.	what happens to recall when most of the corpus is hidden?	ch159 level::L5 difficulty::hard
