@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.5.0
+
+Part 28, JavaScript you are asked to build: 157 chapters in 28 parts, 38 mocks, 628 quiz questions and 1256 flashcards.
+
+- 152 promise combinators, 153 concurrency limits and retries, 154 event emitters, 155 LRU cache and memoize, 156 deep clone, 157 deep equality. Each shows the short answer failing and has two challenges.
+- Five glossary entries: backoff with jitter, concurrency limit, least recently used cache, memoisation and promise combinator.
+- Study plan week 25 and a Build it yourself track.
+
 ## v3.4.1
 
 The quiz file had four comments inside its array, which stopped the Casebook from reading it. They are removed, and the contract check now requires the array to parse as JSON.

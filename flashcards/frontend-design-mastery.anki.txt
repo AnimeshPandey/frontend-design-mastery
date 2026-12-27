@@ -1213,3 +1213,51 @@ You added a property to a returned object. Who can break?	Anyone who builds that
 Why would `interface` to `type` break a user?	An interface can be reopened by declaring it again, and a type alias cannot.<br><br><i>Follow-up:</i> When do you want to stop augmentation on purpose?	fdm ch151 level::L6 difficulty::expert	fdm-151-6
 How would you test that a release does not break types?	Compile sample consumers against the packed package, old and new.<br><br><i>Follow-up:</i> What goes into the sample consumer?	fdm ch151 level::L6 difficulty::expert	fdm-151-7
 Would you publish only ES modules today?	It depends on which runtimes and tools your users have.<br><br><i>Follow-up:</i> What do you check before dropping CommonJS?	fdm ch151 level::L6 difficulty::expert	fdm-151-8
+Write `Promise.all` without using it.	A slot per index, a counter of what is left, and one line for no inputs.<br><br><i>Follow-up:</i> What changes to accept any iterable?	fdm ch152 level::L4 difficulty::medium	fdm-152-1
+Why not resolve when `results.length` reaches the input length?	Assigning a high index raises the length early.<br><br><i>Follow-up:</i> Which test would have caught it?	fdm ch152 level::L4 difficulty::medium	fdm-152-2
+One request fails. What happens to the others?	The combinator ignores them and they keep running.<br><br><i>Follow-up:</i> How would you cancel them?	fdm ch152 level::L4 difficulty::medium	fdm-152-3
+When is `allSettled` the better choice?	When each result is useful on its own.<br><br><i>Follow-up:</i> How do you show the failed ones to the user?	fdm ch152 level::L4 difficulty::medium	fdm-152-4
+What happens to `Promise.race([])` over time?	No input exists to ever settle it.<br><br><i>Follow-up:</i> Where could an empty list come from by accident?	fdm ch152 level::L4 difficulty::medium	fdm-152-5
+How does `any` differ from `race`?	One waits for a success, the other for the first outcome of either kind.<br><br><i>Follow-up:</i> What does `any` reject with?	fdm ch152 level::L4 difficulty::medium	fdm-152-6
+Why wrap each input in `Promise.resolve`?	The list may hold plain values or thenables.<br><br><i>Follow-up:</i> Are callbacks run synchronously for a plain value?	fdm ch152 level::L4 difficulty::medium	fdm-152-7
+A page runs `all` over 500 image requests. What is wrong?	The requests have already all started.<br><br><i>Follow-up:</i> Where does a limit have to sit?	fdm ch152 level::L4 difficulty::medium	fdm-152-8
+Run 100 tasks with at most 4 at once.	Workers that share a cursor.<br><br><i>Follow-up:</i> How do results keep input order?	fdm ch153 level::L5 difficulty::hard	fdm-153-1
+Why are fixed batches slower?	A free slot stays empty until the slowest task ends.<br><br><i>Follow-up:</i> When would batches still be right?	fdm ch153 level::L5 difficulty::hard	fdm-153-2
+One task fails. What should the pool do?	Decide between stopping and collecting every outcome.<br><br><i>Follow-up:</i> How do you stop the ones already running?	fdm ch153 level::L5 difficulty::hard	fdm-153-3
+Why add randomness to a retry delay?	Clients that failed together retry together.<br><br><i>Follow-up:</i> What does the cap protect?	fdm ch153 level::L5 difficulty::hard	fdm-153-4
+Which errors do you retry?	The ones that might succeed next time.<br><br><i>Follow-up:</i> What about a request that changes data?	fdm ch153 level::L5 difficulty::hard	fdm-153-5
+How do you keep retries from making an outage worse?	Limit attempts and the total share of retried requests.<br><br><i>Follow-up:</i> What happens when three layers each try three times?	fdm ch153 level::L5 difficulty::hard	fdm-153-6
+The user leaves the page mid retry. What should happen?	Pass an abort signal through.<br><br><i>Follow-up:</i> Does it end a wait already in progress?	fdm ch153 level::L5 difficulty::hard	fdm-153-7
+How do you test timing code without slow tests?	Make the clock an argument.<br><br><i>Follow-up:</i> What would such a test miss?	fdm ch153 level::L5 difficulty::hard	fdm-153-8
+Write `on`, `off`, `once` and `emit`.	Decide what happens when the list changes during an emit.<br><br><i>Follow-up:</i> Why does `once` make `off` harder?	fdm ch154 level::L4 difficulty::medium	fdm-154-1
+Why did one listener not run?	The array shrank while it was being looped over.<br><br><i>Follow-up:</i> What are two fixes?	fdm ch154 level::L4 difficulty::medium	fdm-154-2
+A listener throws. What should the rest do?	Independent subscribers should not break each other.<br><br><i>Follow-up:</i> Where should the error go?	fdm ch154 level::L4 difficulty::medium	fdm-154-3
+Should adding the same function twice call it twice?	The DOM and Node answer differently.<br><br><i>Follow-up:</i> Which behaviour would hide an accidental second subscription?	fdm ch154 level::L4 difficulty::medium	fdm-154-4
+How do you avoid leaks with subscriptions?	Return an unsubscribe function or take a signal.<br><br><i>Follow-up:</i> How would you find a leak in a running page?	fdm ch154 level::L4 difficulty::medium	fdm-154-5
+Does `emit` call listeners synchronously?	In both real emitters, yes.<br><br><i>Follow-up:</i> What changes if you defer them?	fdm ch154 level::L4 difficulty::medium	fdm-154-6
+How do you type event names and payloads?	One type maps each name to its value.<br><br><i>Follow-up:</i> What stops a wrong payload at compile time?	fdm ch154 level::L4 difficulty::medium	fdm-154-7
+When would you not use an emitter?	When the flow has one known consumer.<br><br><i>Follow-up:</i> What makes event chains hard to debug?	fdm ch154 level::L4 difficulty::medium	fdm-154-8
+Build an LRU cache with constant time operations.	A map for lookup and a doubly linked list for order.<br><br><i>Follow-up:</i> When is a `Map` alone good enough?	fdm ch155 level::L5 difficulty::hard	fdm-155-1
+Why must `get` change the cache?	A read also counts as a use.<br><br><i>Follow-up:</i> What policy results if it does not?	fdm ch155 level::L5 difficulty::hard	fdm-155-2
+What is wrong with `JSON.stringify` as a key?	Several values share one text.<br><br><i>Follow-up:</i> How do you key a function argument?	fdm ch155 level::L5 difficulty::hard	fdm-155-3
+A memoised function returns `undefined`. Does it run again?	Ask whether the key exists, not whether the value is truthy.<br><br><i>Follow-up:</i> Which other values hit this bug?	fdm ch155 level::L5 difficulty::hard	fdm-155-4
+How would you memoise a function that returns a promise?	Cache the promise, and remove it if it rejects.<br><br><i>Follow-up:</i> What happens to two calls made together?	fdm ch155 level::L5 difficulty::hard	fdm-155-5
+When does memoisation slow things down?	When the key costs more than the work, or nothing repeats.<br><br><i>Follow-up:</i> How would you measure it?	fdm ch155 level::L5 difficulty::hard	fdm-155-6
+How do you add expiry?	Store the deadline with the value and take the clock as an argument.<br><br><i>Follow-up:</i> Who removes entries nobody reads?	fdm ch155 level::L5 difficulty::hard	fdm-155-7
+How does `useMemo` differ from this?	It keeps one result and compares dependencies by identity.<br><br><i>Follow-up:</i> May you rely on it for correctness?	fdm ch155 level::L5 difficulty::hard	fdm-155-8
+What is wrong with cloning through JSON?	Types change and values vanish without an error.<br><br><i>Follow-up:</i> When is it still fine?	fdm ch156 level::L5 difficulty::hard	fdm-156-1
+How do you handle a cycle?	Record the copy before you walk its children.<br><br><i>Follow-up:</i> What else does that map give you?	fdm ch156 level::L5 difficulty::hard	fdm-156-2
+Why does a `Map` need its own branch?	Its entries are not properties.<br><br><i>Follow-up:</i> Should map keys be cloned too?	fdm ch156 level::L5 difficulty::hard	fdm-156-3
+What does `structuredClone` not do?	Think of functions, prototypes and getters.<br><br><i>Follow-up:</i> What happens to a class instance?	fdm ch156 level::L5 difficulty::hard	fdm-156-4
+A key is named `__proto__`. Why does it matter?	Assignment runs a setter on the prototype.<br><br><i>Follow-up:</i> Which other operations are exposed?	fdm ch156 level::L5 difficulty::hard	fdm-156-5
+When would you not deep clone at all?	When only one path changes.<br><br><i>Follow-up:</i> How does structural sharing work?	fdm ch156 level::L5 difficulty::hard	fdm-156-6
+How would you test a clone function?	Equal to the source and sharing no object with it.<br><br><i>Follow-up:</i> How do you generate inputs?	fdm ch156 level::L5 difficulty::hard	fdm-156-7
+What breaks on a very deep tree?	The call stack has a fixed limit.<br><br><i>Follow-up:</i> How would you rewrite it?	fdm ch156 level::L5 difficulty::hard	fdm-156-8
+Write a deep equality function.	Say which differences count before you code.<br><br><i>Follow-up:</i> Which of your choices would a test framework make differently?	fdm ch157 level::L5 difficulty::hard	fdm-157-1
+Why not compare `JSON.stringify` output?	Order matters to text and some values change.<br><br><i>Follow-up:</i> When is it acceptable?	fdm ch157 level::L5 difficulty::hard	fdm-157-2
+How do `===` and `Object.is` differ?	`NaN` and the two zeros.<br><br><i>Follow-up:</i> What does a `Set` use?	fdm ch157 level::L5 difficulty::hard	fdm-157-3
+Your loop says two different objects are equal. Why?	It only visited one side's keys.<br><br><i>Follow-up:</i> What two checks fix it?	fdm ch157 level::L5 difficulty::hard	fdm-157-4
+How do you compare sets of objects?	Membership is by identity, so you must search.<br><br><i>Follow-up:</i> What does that cost?	fdm ch157 level::L5 difficulty::hard	fdm-157-5
+How do you handle cycles?	Remember the pairs already being compared.<br><br><i>Follow-up:</i> Why is it safe to assume a repeated pair is equal?	fdm ch157 level::L5 difficulty::hard	fdm-157-6
+Why does React not compare props deeply by default?	The check can cost more than the render.<br><br><i>Follow-up:</i> What has to be true of updates instead?	fdm ch157 level::L5 difficulty::hard	fdm-157-7
+A form reports changes that are not there. How do you debug it?	Find the first path that differs.<br><br><i>Follow-up:</i> How would you report that path from your function?	fdm ch157 level::L5 difficulty::hard	fdm-157-8
