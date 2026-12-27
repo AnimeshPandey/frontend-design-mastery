@@ -9118,5 +9118,151 @@
       "breaking",
       "break"
     ]
+  },
+  {
+    "concept": "Promise combinators",
+    "chapter": "152",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "combinator"
+    ]
+  },
+  {
+    "concept": "Fail fast and settled results",
+    "chapter": "152",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "allsettled"
+    ]
+  },
+  {
+    "concept": "Completion counting",
+    "chapter": "152",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "counter"
+    ]
+  },
+  {
+    "concept": "Worker pools for async tasks",
+    "chapter": "153",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "pool"
+    ]
+  },
+  {
+    "concept": "Exponential backoff and jitter",
+    "chapter": "153",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "jitter",
+      "random"
+    ]
+  },
+  {
+    "concept": "Retry budgets",
+    "chapter": "153",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "budget"
+    ]
+  },
+  {
+    "concept": "Event emitter semantics",
+    "chapter": "154",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "emitter"
+    ]
+  },
+  {
+    "concept": "Mutation during dispatch",
+    "chapter": "154",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "during dispatch",
+      "during an emit"
+    ]
+  },
+  {
+    "concept": "Least recently used eviction",
+    "chapter": "155",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "least recently used"
+    ]
+  },
+  {
+    "concept": "Memoisation keys",
+    "chapter": "155",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "memoi"
+    ]
+  },
+  {
+    "concept": "In flight request sharing",
+    "chapter": "155",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "rejects"
+    ]
+  },
+  {
+    "concept": "Structured cloning",
+    "chapter": "156",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "structuredclone"
+    ]
+  },
+  {
+    "concept": "Cycle safe traversal",
+    "chapter": "156",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "cycle"
+    ]
+  },
+  {
+    "concept": "Prototype pollution through copies",
+    "chapter": "156",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "__proto__"
+    ]
+  },
+  {
+    "concept": "Deep equality rules",
+    "chapter": "157",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "deep equality"
+    ]
+  },
+  {
+    "concept": "Same value comparison",
+    "chapter": "157",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "object.is"
+    ]
   }
 ]
