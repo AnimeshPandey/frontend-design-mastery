@@ -182,6 +182,14 @@ if (existsSync(tsvPath)) {
 const { QUESTIONS } = (await import(pathToFileURL(join(ROOT, "quiz/questions.ts")).href)) as {
   QUESTIONS: [string, string, string[], number, string][];
 };
+// The Casebook parses the array as JSON (its sync script), so comments break it.
+const quizSource = readFileSync(join(ROOT, "quiz/questions.ts"), "utf8");
+const quizBody = quizSource.slice(quizSource.indexOf("= [", quizSource.indexOf("QUESTIONS")) + 2, quizSource.lastIndexOf("];") + 1);
+try {
+  JSON.parse(quizBody.replace(/,\s*\]$/, "]"));
+} catch (error) {
+  fail("quiz", "quiz/questions.ts", `the array must be plain JSON: ${(error as Error).message}`);
+}
 const perChapter = new Map<string, number>();
 const slots = [0, 0, 0, 0];
 const stems = new Map<string, Set<string>>();

@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.4.1
+
+The quiz file had four comments inside its array, which stopped the Casebook from reading it. They are removed, and the contract check now requires the array to parse as JSON.
+
 ## v3.4.0
 
 Four more TypeScript chapters: 151 chapters in 27 parts, 38 mocks, 604 quiz questions and 1208 flashcards.
