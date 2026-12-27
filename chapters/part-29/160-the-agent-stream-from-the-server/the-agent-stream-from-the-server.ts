@@ -189,3 +189,44 @@ export function problems(events: AgentEvent[]): string[] {
   if (started && !ended) found.push("the run never ended");
   return found;
 }
+
+export function coalesce(events: AgentEvent[]): AgentEvent[] {
+  const out: AgentEvent[] = [];
+  for (const event of events) {
+    const last = out.at(-1);
+    if (event.type === "TEXT_MESSAGE_CONTENT" && last?.type === "TEXT_MESSAGE_CONTENT" && last.messageId === event.messageId) {
+      out[out.length - 1] = { ...last, delta: last.delta + event.delta };
+    } else out.push(event);
+  }
+  return out;
+}
+
+export type Snapshot = {
+  messages: Array<{ id: string; text: string }>;
+  toolCalls: Array<{ id: string; name: string; args: string; result?: string }>;
+  status: "running" | "done" | "waiting" | "failed";
+};
+
+export function snapshot(events: AgentEvent[]): Snapshot {
+  const view: Snapshot = { messages: [], toolCalls: [], status: "running" };
+  const call = (id: string) => view.toolCalls.find((c) => c.id === id);
+  for (const event of events) {
+    if (event.type === "TEXT_MESSAGE_START") view.messages.push({ id: event.messageId, text: "" });
+    if (event.type === "TEXT_MESSAGE_CONTENT") {
+      const message = view.messages.find((m) => m.id === event.messageId);
+      if (message) message.text += event.delta;
+    }
+    if (event.type === "TOOL_CALL_START") view.toolCalls.push({ id: event.toolCallId, name: event.toolCallName, args: "" });
+    if (event.type === "TOOL_CALL_ARGS") {
+      const open = call(event.toolCallId);
+      if (open) open.args += event.delta;
+    }
+    if (event.type === "TOOL_CALL_RESULT") {
+      const done = call(event.toolCallId);
+      if (done) done.result = event.content;
+    }
+    if (event.type === "RUN_FINISHED") view.status = event.outcome.type === "interrupt" ? "waiting" : "done";
+    if (event.type === "RUN_ERROR") view.status = "failed";
+  }
+  return view;
+}
