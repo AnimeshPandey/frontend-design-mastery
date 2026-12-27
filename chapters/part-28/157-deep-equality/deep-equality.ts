@@ -36,3 +36,30 @@ export function deepEqual(a: unknown, b: unknown): boolean {
     keys.every((key) => Object.hasOwn(b, key) && deepEqual((a as any)[key], (b as any)[key]))
   );
 }
+
+
+export function equalCyclic(a: unknown, b: unknown, seen = new Map<object, Set<object>>()): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+  // A pair already on the way down is assumed equal; any difference shows elsewhere.
+  if (seen.get(a)?.has(b)) return true;
+  if (!seen.has(a)) seen.set(a, new Set());
+  seen.get(a)!.add(b);
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) => Object.hasOwn(b, key) && equalCyclic((a as any)[key], (b as any)[key], seen))
+  );
+}
+
+export function equalSets(a: Set<unknown>, b: Set<unknown>): boolean {
+  if (a.size !== b.size) return false;
+  const left = [...b];
+  return [...a].every((item) => {
+    const i = left.findIndex((other) => deepEqual(item, other));
+    if (i < 0) return false;
+    left.splice(i, 1);
+    return true;
+  });
+}

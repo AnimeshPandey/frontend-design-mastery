@@ -78,3 +78,34 @@ export function createEmitter<E>(): Emitter<E> {
     count: (name) => map(name).size,
   };
 }
+
+
+export function waitFor<E, K extends keyof E>(emitter: Emitter<E>, name: K, signal?: AbortSignal): Promise<E[K]> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
+    const stop = () => {
+      off();
+      reject(signal!.reason);
+    };
+    const off = emitter.once(name, (value) => {
+      signal?.removeEventListener("abort", stop);
+      resolve(value);
+    });
+    signal?.addEventListener("abort", stop, { once: true });
+  });
+}
+
+export function withAny<E>(emitter: Emitter<E>) {
+  const anys = new Set<(name: keyof E, value: unknown) => void>();
+  return {
+    ...emitter,
+    emit<K extends keyof E>(name: K, value: E[K]) {
+      for (const any of [...anys]) any(name, value);
+      emitter.emit(name, value);
+    },
+    onAny(handler: (name: keyof E, value: unknown) => void) {
+      anys.add(handler);
+      return () => void anys.delete(handler);
+    },
+  };
+}

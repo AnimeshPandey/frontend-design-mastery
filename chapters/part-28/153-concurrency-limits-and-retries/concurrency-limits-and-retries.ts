@@ -88,3 +88,30 @@ export async function retry<R>(task: (attempt: number) => Promise<R>, options: R
     }
   }
 }
+
+
+export function mapLimitSettled<T, R>(items: readonly T[], limit: number, task: Task<T, R>): Promise<PromiseSettledResult<R>[]> {
+  return mapLimit(items, limit, async (item, i): Promise<PromiseSettledResult<R>> => {
+    try {
+      return { status: "fulfilled", value: await task(item, i) };
+    } catch (reason) {
+      return { status: "rejected", reason };
+    }
+  });
+}
+
+export async function retryWithin<R>(
+  task: (attempt: number) => Promise<R>,
+  options: Backoff & { budget: number; now: () => number; sleep: (ms: number) => Promise<void> },
+): Promise<R> {
+  const deadline = options.now() + options.budget;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await task(attempt);
+    } catch (error) {
+      const wait = backoffDelay(attempt, options);
+      if (options.now() + wait > deadline) throw error;
+      await options.sleep(wait);
+    }
+  }
+}

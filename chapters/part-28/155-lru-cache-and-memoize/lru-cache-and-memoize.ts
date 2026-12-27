@@ -70,3 +70,36 @@ export function memoize<A extends unknown[], R>(
     return value;
   };
 }
+
+
+export function createTtlLru<K, V>(capacity: number, ttl: number, now: () => number): Cache<K, V> {
+  const inner = createLru<K, { value: V; until: number }>(capacity);
+  const live = (key: K) => {
+    const entry = inner.get(key);
+    if (entry && now() >= entry.until) {
+      inner.delete(key);
+      return undefined;
+    }
+    return entry;
+  };
+  return {
+    get: (key) => live(key)?.value,
+    set: (key, value) => inner.set(key, { value, until: now() + ttl }),
+    has: (key) => live(key) !== undefined,
+    delete: inner.delete,
+    keys: inner.keys,
+  };
+}
+
+export function memoizeAsync<A extends unknown[], R>(fn: (...args: A) => Promise<R>, capacity = 100): (...args: A) => Promise<R> {
+  const cache = createLru<string, Promise<R>>(capacity);
+  return (...args) => {
+    const id = stableKey(args);
+    const known = cache.get(id);
+    if (known) return known;
+    const pending = fn(...args);
+    cache.set(id, pending);
+    pending.catch(() => cache.delete(id));
+    return pending;
+  };
+}

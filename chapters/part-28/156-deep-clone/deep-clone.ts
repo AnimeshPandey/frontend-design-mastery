@@ -53,3 +53,28 @@ export function deepClone<T>(value: T): T {
   };
   return walk(value) as T;
 }
+
+
+export function cloneInstances<T>(value: T, copies = new Map<object, any>()): T {
+  if (typeof value !== "object" || value === null) return value;
+  const done = copies.get(value);
+  if (done !== undefined) return done;
+  const copy: any = Array.isArray(value) ? new Array(value.length) : Object.create(Object.getPrototypeOf(value));
+  copies.set(value, copy);
+  for (const key of Reflect.ownKeys(value)) {
+    if (Array.isArray(value) && key === "length") continue;
+    const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
+    if ("value" in descriptor) descriptor.value = cloneInstances(descriptor.value, copies);
+    Object.defineProperty(copy, key, descriptor);
+  }
+  return copy;
+}
+
+export function cloneViews<T extends Uint8Array>(views: T[]): Uint8Array[] {
+  const buffers = new Map<ArrayBufferLike, ArrayBuffer>();
+  return views.map((view) => {
+    let buffer = buffers.get(view.buffer);
+    if (!buffer) buffers.set(view.buffer, (buffer = (view.buffer as ArrayBuffer).slice(0)));
+    return new Uint8Array(buffer, view.byteOffset, view.length);
+  });
+}

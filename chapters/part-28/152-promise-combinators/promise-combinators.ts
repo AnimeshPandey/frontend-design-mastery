@@ -50,3 +50,32 @@ export function race<T>(inputs: Iterable<Settled<T>>): Promise<T> {
     for (const input of inputs) Promise.resolve(input).then(resolve, reject);
   });
 }
+
+
+export function allSettled<T>(inputs: Iterable<Settled<T>>): Promise<PromiseSettledResult<T>[]> {
+  return all(
+    [...inputs].map((input) =>
+      Promise.resolve(input).then(
+        (value): PromiseSettledResult<T> => ({ status: "fulfilled", value }),
+        (reason: unknown): PromiseSettledResult<T> => ({ status: "rejected", reason }),
+      ),
+    ),
+  );
+}
+
+export function any<T>(inputs: Iterable<Settled<T>>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const items = [...inputs];
+    const errors = new Array<unknown>(items.length);
+    let left = items.length;
+    const fail = () => reject(new AggregateError(errors, "All promises were rejected"));
+    if (left === 0) fail();
+    items.forEach((input, i) => {
+      Promise.resolve(input).then(resolve, (reason: unknown) => {
+        errors[i] = reason;
+        left -= 1;
+        if (left === 0) fail();
+      });
+    });
+  });
+}
