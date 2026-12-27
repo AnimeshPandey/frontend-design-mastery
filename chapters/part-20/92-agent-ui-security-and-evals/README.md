@@ -72,7 +72,7 @@ An image allowlist breaks legitimate external images. Proxying images through yo
 
 ## How it's done in production
 
-- [OWASP Top 10 for LLM applications: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and [improper output handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/): indirect injection, and treating model output as untrusted input to the browser
+- [OWASP Top 10 for LLM applications 2026: prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) and [improper output handling](https://genai.owasp.org/llm2026/llm102026-improper-output-handling/): indirect injection, and treating model output as untrusted input to the browser
 - [Simon Willison: the lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): private data, untrusted content and external communication together
 - [Defending against indirect prompt injection attacks with spotlighting](https://arxiv.org/abs/2403.14720): marking untrusted content so the model can tell it from instructions
 - [MDN: CSP img-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src): restricting where images load from
