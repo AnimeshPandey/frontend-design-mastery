@@ -6,7 +6,8 @@ import { listChapters } from "./paths.js";
 const ROOT = resolve(import.meta.dirname, "..");
 const BANNED: [RegExp, string][] = [
   [/\bDate\.now\s*\(/, "Date.now()"],
-  [/\bnew\s+Date\s*\(/, "new Date()"],
+  // Only the form that reads the clock; `new Date(0)` is fixed, and demos also run under two time zones.
+  [/\bnew\s+Date\s*\(\s*\)/, "new Date()"],
   [/\bperformance\.now\s*\(/, "performance.now()"],
   [/\bMath\.random\s*\(/, "Math.random()"],
   [/\bcrypto\.(getRandomValues|randomUUID)\s*\(/, "crypto randomness"],

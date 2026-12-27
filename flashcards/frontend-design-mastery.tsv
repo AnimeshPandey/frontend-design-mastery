@@ -1207,3 +1207,51 @@ You added a property to a returned object. Who can break?	Anyone who builds that
 Why would `interface` to `type` break a user?	An interface can be reopened by declaring it again, and a type alias cannot.	When do you want to stop augmentation on purpose?	ch151 level::L6 difficulty::expert
 How would you test that a release does not break types?	Compile sample consumers against the packed package, old and new.	What goes into the sample consumer?	ch151 level::L6 difficulty::expert
 Would you publish only ES modules today?	It depends on which runtimes and tools your users have.	What do you check before dropping CommonJS?	ch151 level::L6 difficulty::expert
+Write `Promise.all` without using it.	A slot per index, a counter of what is left, and one line for no inputs.	What changes to accept any iterable?	ch152 level::L4 difficulty::medium
+Why not resolve when `results.length` reaches the input length?	Assigning a high index raises the length early.	Which test would have caught it?	ch152 level::L4 difficulty::medium
+One request fails. What happens to the others?	The combinator ignores them and they keep running.	How would you cancel them?	ch152 level::L4 difficulty::medium
+When is `allSettled` the better choice?	When each result is useful on its own.	How do you show the failed ones to the user?	ch152 level::L4 difficulty::medium
+What happens to `Promise.race([])` over time?	No input exists to ever settle it.	Where could an empty list come from by accident?	ch152 level::L4 difficulty::medium
+How does `any` differ from `race`?	One waits for a success, the other for the first outcome of either kind.	What does `any` reject with?	ch152 level::L4 difficulty::medium
+Why wrap each input in `Promise.resolve`?	The list may hold plain values or thenables.	Are callbacks run synchronously for a plain value?	ch152 level::L4 difficulty::medium
+A page runs `all` over 500 image requests. What is wrong?	The requests have already all started.	Where does a limit have to sit?	ch152 level::L4 difficulty::medium
+Run 100 tasks with at most 4 at once.	Workers that share a cursor.	How do results keep input order?	ch153 level::L5 difficulty::hard
+Why are fixed batches slower?	A free slot stays empty until the slowest task ends.	When would batches still be right?	ch153 level::L5 difficulty::hard
+One task fails. What should the pool do?	Decide between stopping and collecting every outcome.	How do you stop the ones already running?	ch153 level::L5 difficulty::hard
+Why add randomness to a retry delay?	Clients that failed together retry together.	What does the cap protect?	ch153 level::L5 difficulty::hard
+Which errors do you retry?	The ones that might succeed next time.	What about a request that changes data?	ch153 level::L5 difficulty::hard
+How do you keep retries from making an outage worse?	Limit attempts and the total share of retried requests.	What happens when three layers each try three times?	ch153 level::L5 difficulty::hard
+The user leaves the page mid retry. What should happen?	Pass an abort signal through.	Does it end a wait already in progress?	ch153 level::L5 difficulty::hard
+How do you test timing code without slow tests?	Make the clock an argument.	What would such a test miss?	ch153 level::L5 difficulty::hard
+Write `on`, `off`, `once` and `emit`.	Decide what happens when the list changes during an emit.	Why does `once` make `off` harder?	ch154 level::L4 difficulty::medium
+Why did one listener not run?	The array shrank while it was being looped over.	What are two fixes?	ch154 level::L4 difficulty::medium
+A listener throws. What should the rest do?	Independent subscribers should not break each other.	Where should the error go?	ch154 level::L4 difficulty::medium
+Should adding the same function twice call it twice?	The DOM and Node answer differently.	Which behaviour would hide an accidental second subscription?	ch154 level::L4 difficulty::medium
+How do you avoid leaks with subscriptions?	Return an unsubscribe function or take a signal.	How would you find a leak in a running page?	ch154 level::L4 difficulty::medium
+Does `emit` call listeners synchronously?	In both real emitters, yes.	What changes if you defer them?	ch154 level::L4 difficulty::medium
+How do you type event names and payloads?	One type maps each name to its value.	What stops a wrong payload at compile time?	ch154 level::L4 difficulty::medium
+When would you not use an emitter?	When the flow has one known consumer.	What makes event chains hard to debug?	ch154 level::L4 difficulty::medium
+Build an LRU cache with constant time operations.	A `Map` remembers insertion order.	How would you do it in a language without that?	ch155 level::L5 difficulty::hard
+Why must `get` change the cache?	A read also counts as a use.	What policy results if it does not?	ch155 level::L5 difficulty::hard
+What is wrong with `JSON.stringify` as a key?	Several values share one text.	How do you key a function argument?	ch155 level::L5 difficulty::hard
+A memoised function returns `undefined`. Does it run again?	Ask whether the key exists, not whether the value is truthy.	Which other values hit this bug?	ch155 level::L5 difficulty::hard
+How would you memoise a function that returns a promise?	Cache the promise, and remove it if it rejects.	What happens to two calls made together?	ch155 level::L5 difficulty::hard
+When does memoisation slow things down?	When the key costs more than the work, or nothing repeats.	How would you measure it?	ch155 level::L5 difficulty::hard
+How do you add expiry?	Store the deadline with the value and take the clock as an argument.	Who removes entries nobody reads?	ch155 level::L5 difficulty::hard
+How does `useMemo` differ from this?	It keeps one result and compares dependencies by identity.	May you rely on it for correctness?	ch155 level::L5 difficulty::hard
+What is wrong with cloning through JSON?	Types change and values vanish without an error.	When is it still fine?	ch156 level::L5 difficulty::hard
+How do you handle a cycle?	Record the copy before you walk its children.	What else does that map give you?	ch156 level::L5 difficulty::hard
+Why does a `Map` need its own branch?	Its entries are not properties.	Should map keys be cloned too?	ch156 level::L5 difficulty::hard
+What does `structuredClone` not do?	Think of functions, prototypes and getters.	What happens to a class instance?	ch156 level::L5 difficulty::hard
+A key is named `__proto__`. Why does it matter?	Assignment runs a setter on the prototype.	Which other operations are exposed?	ch156 level::L5 difficulty::hard
+When would you not deep clone at all?	When only one path changes.	How does structural sharing work?	ch156 level::L5 difficulty::hard
+How would you test a clone function?	Equal to the source and sharing no object with it.	How do you generate inputs?	ch156 level::L5 difficulty::hard
+What breaks on a very deep tree?	The call stack has a fixed limit.	How would you rewrite it?	ch156 level::L5 difficulty::hard
+Write a deep equality function.	Say which differences count before you code.	Which of your choices would a test framework make differently?	ch157 level::L5 difficulty::hard
+Why not compare `JSON.stringify` output?	Order matters to text and some values change.	When is it acceptable?	ch157 level::L5 difficulty::hard
+How do `===` and `Object.is` differ?	`NaN` and the two zeros.	What does a `Set` use?	ch157 level::L5 difficulty::hard
+Your loop says two different objects are equal. Why?	It only visited one side's keys.	What two checks fix it?	ch157 level::L5 difficulty::hard
+How do you compare sets of objects?	Membership is by identity, so you must search.	What does that cost?	ch157 level::L5 difficulty::hard
+How do you handle cycles?	Remember the pairs already being compared.	Why is it safe to assume a repeated pair is equal?	ch157 level::L5 difficulty::hard
+Why does React not compare props deeply by default?	The check can cost more than the render.	What has to be true of updates instead?	ch157 level::L5 difficulty::hard
+A form reports changes that are not there. How do you debug it?	Find the first path that differs.	How would you report that path from your function?	ch157 level::L5 difficulty::hard
