@@ -9292,5 +9292,43 @@
       "cancel on disconnect",
       "cancelling on disconnect"
     ]
+  },
+  {
+    "concept": "Chunking for retrieval",
+    "chapter": "159",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "chunking",
+      "chunk size"
+    ]
+  },
+  {
+    "concept": "BM25 keyword ranking",
+    "chapter": "159",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "bm25"
+    ]
+  },
+  {
+    "concept": "Reciprocal rank fusion",
+    "chapter": "159",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "reciprocal rank fusion"
+    ]
+  },
+  {
+    "concept": "Retrieval metrics",
+    "chapter": "159",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "mean reciprocal rank",
+      "recall at k"
+    ]
   }
 ]
