@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.6.0
+
+Part 29 begins, AI agents on the server: 158 chapters in 29 parts, 38 mocks, 632 quiz questions and 1264 flashcards.
+
+- 158 the agent loop on a server: step limits, repeated call checks, tool timeouts, token budgets and cancellation, with two challenges.
+- LLM risk links point to the OWASP 2026 edition.
+- Fact-check records for chapters 148 to 157.
+
 ## v3.5.0
 
 Part 28, JavaScript you are asked to build: 157 chapters in 28 parts, 38 mocks, 628 quiz questions and 1256 flashcards.

@@ -80,7 +80,7 @@ Waiting for `TOOL_CALL_END` delays execution by the time the arguments take to s
 
 - [AG-UI 1.0: tool calls](https://docs.ag-ui.com/spec/1.0/events/tool-calls): streamed arguments, not acting before `TOOL_CALL_END`, result content, and the frontend tool round trip with `pendingToolCallIds`
 - [AG-UI 1.0: interrupts and resume](https://docs.ag-ui.com/spec/1.0/basic/patterns/interrupt-resume) and [AG-UI: tools](https://docs.ag-ui.com/concepts/tools): approval as an interrupt, resume coverage, expiry, and advertising frontend tools in the run input
-- [OWASP Top 10 for LLM applications: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): limit what tools can do, and require a person to approve high-impact actions
+- [OWASP Top 10 for LLM applications 2026: excessive agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/): limit what tools can do, and require a person to approve high-impact actions
 - [Nielsen Norman Group: confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/): why overused confirmations become automatic, and why they must say exactly what will happen
 - [RFC 8259: JSON](https://www.rfc-editor.org/rfc/rfc8259.html): the grammar a partial parser must accept a prefix of
 

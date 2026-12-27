@@ -105,7 +105,7 @@ Exchanging tokens adds a call to the authorization server for every task and eve
 - [MCP: authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices): resource indicators, audience checks and the ban on token passthrough
 - [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700.html): restricted audiences and sender-constrained tokens
 - [RFC 10092: OAuth Identity and Authorization Chaining Across Domains](https://www.rfc-editor.org/rfc/rfc10092.html): delegation across trust domains
-- [OWASP: excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): the risk this chapter limits
+- [OWASP LLM03:2026: excessive agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/): the risk this chapter limits
 
 ## Interview angle
 

@@ -185,3 +185,158 @@ The Change column records what was recommended. Every change was applied before 
 | 29 | `as`: 6 of 6 get in, 2 silently; schema 0 | docs/CHEATSHEET.md; part-27 README | demo output | matches demo | none |
 | 30 | "What does JSON.parse(body) as Order check": "Nothing" | quiz 147 Q1 question | [MDN: JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) (`JSON.parse` throws `SyntaxError` on invalid text) | tightened | "What does the `as Order` in JSON.parse(body) as Order check while the program runs?" |
 | 31 | Quiz 2, 3, 4: correct options true, others false | quiz 147 | demo output; code | correct | none |
+
+## 148 to 151
+
+This record lists only the problems a second reviewer found, not every claim checked, so it has no row in the table in [the index](README.md). The table's Part 27 row covers chapters 144 to 147. The reviewer read the text and code, ran the demos and wrote throwaway probes. Line wording in the findings is the reviewer's.
+
+All findings were addressed before these chapters reached frontendcasebook.com. Some replacements were worded differently in the final text.
+
+**Fact check of chapters 148 to 151, most serious first.** Items 1 to 10 are wrong statements and should be fixed before publishing.
+
+**1.** `docs/GLOSSARY.md`
+- **Sentence:** "The compiler loops over it and allows far deeper recursion than when the call is wrapped in something else."
+- **Why:** False. A call wrapped in an object or a plain tuple is deferred and goes much deeper than a tail call. Only eager wrappers, such as a spread or a template string, stop at 47.
+- **Evidence:** on 7.1.2, `{ next: R<...> }` and `[R<...>]` compile at 5000; the tail form fails at 1000.
+- **Replace with:** "The compiler loops over it and allows far deeper recursion than when the result is spread or joined into a new string."
+
+**2.** `chapters/part-27/151-types-for-published-packages/README.md`, question 6 hint
+- **Sentence:** "Only interfaces can be extended by declaring them again."
+- **Why:** False. Namespaces and enums can be augmented too, and a class can be extended through an interface of the same name.
+- **Evidence:** a probe augmenting all three compiled on 5.9.3 and 7.1.2.
+- **Replace with:** "An interface can be reopened by declaring it again, and a type alias cannot."
+
+**3.** Same file
+- **Sentence:** "Once `exports` exists, the old top level `types` field is not used, so declarations in a separate folder need a `types` condition."
+- **Why:** Only true for resolvers that read `exports`. TypeScript 5 with `module: "commonjs"` and no `moduleResolution` still reads `types`.
+- **Evidence:** same package: TS 5 `node10` typed it; TS 5 and 7 `bundler` gave TS7016.
+- **Replace with:** "Under `node16`, `nodenext` and `bundler`, once `exports` exists the old top level `types` field is not used, so declarations in a separate folder need a `types` condition. The older `node10` resolution still reads it."
+
+**4.** Same file
+- **Sentence:** "Under `node16` and `node18` that is error 1471."
+- **Why:** 1471 appears only for `import x = require(...)`. An ordinary `import` in a CommonJS file, which is far more common, gives 1479.
+- **Evidence:** "TS1479: The current file is a CommonJS module whose imports will produce..."
+- **Replace with:** "Under `node16` and `node18` that is error 1479 for an `import` statement in a CommonJS file, and error 1471 for `import x = require(...)`, the form the demo uses."
+
+**5.** `chapters/part-27/150-migrating-to-typescript-6-and-7/README.md`, question 8 hint
+- **Sentence:** "Six warns, and accepts settings five rejects and seven requires."
+- **Why:** 6.0 reports deprecated options as errors, not warnings. Nothing shows that 7 requires a setting that 5 rejects.
+- **Evidence:** 6.0.3 prints "error TS5107: Option 'moduleResolution=node10' is deprecated". The 6.0 post says "deprecation error".
+- **Replace with:** "TypeScript 6 lets you silence the old options for a while and already accepts their replacements."
+
+**6.** Same file
+- **Sentence:** "An import of a file that is not there, such as a stylesheet with no declaration, is now checked."
+- **Why:** Imports of missing files were always checked. Only side effect imports changed, and the error also appears when the stylesheet does exist.
+- **Evidence:** 5.9.3 already gives TS2307 for `import x from "./nope"`; 7.1.2 gives TS2882 with `theme.css` present.
+- **Replace with:** "A side effect import such as `import \"./theme.css\"` is now an error when no declaration covers the file, even if the file exists."
+
+**7.** Same file, Go further
+- **Sentence:** "[Chapter 144](../144-inference-and-generics/) (inference): what the stricter defaults check"
+- **Why:** Chapter 144 says the opposite about itself.
+- **Evidence:** 144 README: "they say nothing about what `strict` itself catches."
+- **Replace with:** "[Chapter 146](../146-variance-and-assignability/) (variance): what `strictFunctionTypes`, one part of `strict`, rejects"
+
+**8.** `chapters/part-27/149-type-check-performance/README.md`
+- **Sentence:** "The times change between machines and runs. The counts do not, so compare those when you try a change, and time the result once on the machine that matters."
+- **Why:** Counts change with `--checkers`, which this chapter mentions. They also differ between compiler versions.
+- **Evidence:** same 40 files: 29,758 types at 1 checker, 35,594 at 4, 42,637 at 8.
+- **Replace with:** "The times change between machines and runs. The counts stay the same for the same files, compiler version and `--checkers` setting, so keep those fixed, compare counts, and time the result once on the machine that matters."
+
+**9.** Same file
+- **Sentence:** "A faster transpiler in the build does not type check at all, so it changes how quickly code runs and not how quickly mistakes are found."
+- **Why:** A transpiler does not make code run faster.
+- **Evidence:** the chapter's own hint says these tools "remove types without checking them at all."
+- **Replace with:** "A faster transpiler in the build does not type check at all, so it changes how soon your code runs and not how soon a type mistake is found."
+
+**10.** Same file
+- **Sentence:** "The first is declarations you did not write: the DOM library and every `.d.ts` in `node_modules` are checked unless `skipLibCheck` is on."
+- **Why:** Only declaration files that are part of the program are checked.
+- **Evidence:** a broken, unimported `.d.ts` in `node_modules` compiled clean on 5.9.3 and 7.1.2.
+- **Replace with:** "The first is declarations you did not write: the DOM library and every `.d.ts` your program pulls in from `node_modules` are checked unless `skipLibCheck` is on."
+
+**11.** `chapters/part-27/150-migrating-to-typescript-6-and-7/README.md`
+- **Sentence:** "TypeScript 7 refuses five of those settings, and that is the easy part, because it says so."
+- **Why:** The list before it has only three removed settings, plus the missing `strict`.
+- **Evidence:** the other two, `downlevelIteration` and `esModuleInterop: false`, appear only in the demo.
+- **Replace the first sentence of that paragraph with:** "A library has not touched its `tsconfig.json` in years: `target: \"es5\"`, `moduleResolution: \"node\"`, `baseUrl`, `downlevelIteration`, `esModuleInterop: false` and no `strict`."
+
+**12.** `chapters/part-27/151-types-for-published-packages/README.md`
+- **Sentence:** "A written policy that says new union members may appear in minor releases is cheaper, if consumers are told to keep a `default` branch."
+- **Why:** Keeping a `default` branch is not enough. The demo's broken switch has one, and it asserts `never`.
+- **Evidence:** `default: { const rest: never = s; return rest; }`
+- **Replace with:** "A written policy that says new union members may appear in minor releases is cheaper, if consumers are told to handle unknown values in a `default` branch and not to assert `never` there."
+
+**13.** `chapters/part-27/148-conditional-and-mapped-types/README.md`
+- **Sentence:** "Inside a generic function the compiler cannot narrow to the computed type, so the body casts once."
+- **Why:** The narrowing limit is real for conditional return types, but `buildPath` returns `string` and its cast is not needed.
+- **Evidence:** removing `as Values` compiles on 5.9.3 and 7.1.2, including with `noUncheckedIndexedAccess`.
+- **Replace with:** "Inside a generic function the compiler cannot narrow to a conditional return type, so such a function usually needs a cast. Keep the cast next to a test."
+- **Also:** remove the cast in `conditional-and-mapped-types.ts`, or say it is only there for readability.
+
+**14.** `chapters/part-27/148-conditional-and-mapped-types/conditional-and-mapped-types.ts`, `Getters`
+- **Claim:** "`name` becomes `getName`, with that property's own type."
+- **Why:** This is a real hole in the code. `keyof T & string` drops `?`, so the type promises a getter that may not exist.
+- **Evidence:** `getters<{ name?: string }>({}).getName()` type checks, then throws "getName is not a function".
+- **Add to Model limits:** "`getters` assumes every key is present: a missing optional property still gets a getter in the type and none in the object."
+
+**15.** `quiz/questions.ts`, third question for 150
+- **Why:** The marked answer is only right with `outDir` set. Without it, "Files are written next to their sources" is correct.
+- **Evidence:** 7.1.2 with no `outDir`: no error, `src/index.js` beside the source.
+- **Replace the prompt with:** "A project with sources in src, an `outDir` and no `rootDir` moves to TypeScript 7. What changes in the output?"
+
+**16.** `chapters/part-27/148-conditional-and-mapped-types/README.md`
+- **Sentence:** "Here both say a name runs to the next slash."
+- **Why:** That is true, but the two parsers still disagree on empty names. The type reads the colon in `https:` as a name and the run-time regex does not.
+- **Evidence:** `buildPath("https://api.test/users/:id", { id: 1 })` fails: property `""` is missing.
+- **Replace with:** "Here both say a name runs to the next slash. They still differ on an empty name, so pass a path and not a full URL: the type reads the colon in `https:` as a name."
+
+**17.** `conditional-and-mapped-types.ts` in the same folder as item 14
+- **Sentence:** "What follows the path in a call: nothing, or exactly the named values."
+- **Why:** Extra keys are rejected only in an object written at the call.
+- **Evidence:** `const extra = { userId, postId, tab }` passed to `buildPath` compiles.
+- **Replace with:** "What follows the path in a call: nothing, or an object with the named values."
+
+**18.** `chapters/part-27/151-types-for-published-packages/README.md`, Model limits
+- **Sentence:** "It does not know which files exist, and it ignores `typesVersions` and wildcard patterns."
+- **Why:** It does lint wildcard entries. It misses one shared file written under both branches.
+- **Evidence:** `./*` produced a finding; `import` and `require` both using `a.d.ts` returned `[]`.
+- **Replace with:** "It does not know which files exist or expand wildcard patterns, it ignores `typesVersions`, and it misses one declaration file repeated under both `import` and `require`."
+- **Code bug:** `lintExports` also throws `TypeError` on a `null` target such as `"./internal/*": null`.
+
+**19.** All four chapter READMEs, "reference solutions on the solutions branch"
+- **Why:** All four links are dead now, and the branch has no folders for 148 to 151.
+- **Evidence:** HTTP 404 for all four; the 147 link gives 200.
+- **Action:** push the solutions to the `solutions` branch before publishing. No wording change.
+
+**Doubts and smaller wording problems**
+
+**20.** 150 README: "One clean setting for a CommonJS library, `moduleResolution: \"bundler\"` with `module: \"commonjs\"`, is accepted only from TypeScript 6."
+- **Why:** TypeScript's guide advises against this for published libraries.
+- **Evidence:** its words: "`\"moduleResolution\": \"bundler\"` is infectious".
+- **Replace with:** "One setting for a CommonJS project, `moduleResolution: \"bundler\"` with `module: \"commonjs\"`, is accepted only from TypeScript 6. For a package you publish, the TypeScript guide recommends `module: \"node18\"`."
+
+**21.** 151 README: "Newer modes allow `require` of ES modules and accept it, which is why the author never saw it."
+- **Why:** The cause is unproven. The chapter earlier says the library never reads its own published layout.
+- **Replace with:** "Newer modes allow `require` of ES modules and accept it."
+
+**22.** `docs/CHEATSHEET.md` row 150 (`docs/CHEATSHEET.md`): "a stylesheet import, a global type and `strict` each become errors by default."
+- **Why:** `strict` cannot become an error.
+- **Replace with:** "by default `strict` is on, and an undeclared stylesheet import or an unlisted global type is an error."
+
+**23.** 149 README red flag: "Raising recursion workarounds instead of bounding what the type has to compute"
+- **Why:** The phrase does not make sense.
+- **Replace with:** "Working around recursion limits instead of limiting what the type has to compute"
+
+**24.** 149 README question 6 hint: "The editor checks on every edit, inside one large program."
+- **Why:** A reader may think the whole program is rechecked on each edit. I did not test this.
+- **Replace with:** "The editor keeps one large program loaded and rechecks the open file as you type."
+
+**25.** Two quiz prompts leave out a needed fact.
+- **148, two dots:** no path is given, so "removes `users`" cannot be worked out. Add "in `/users/:userId/posts/:postId`".
+- **151, first question:** a `.d.ts` beside the JavaScript would be found. Add "and no declaration files beside them".
+
+**26.** 151 README: "Adding a required option breaks callers." and "Adding a field to a result breaks hand-built test doubles."
+- **Why:** Calls that pass no options still compile, and an optional field breaks no test double.
+- **Replace with:** "Adding a required option breaks callers who pass options." and "Adding a required field to a result breaks hand-built test doubles."
+
+**Count:** I checked about 230 claims (an approximate tally) and about 200 were fine; demo outputs match, chapter tests and repo checks pass, challenges fail as intended, the other source links load, and the 6.0 claims were tested with 6.0.3 installed in the scratchpad (nothing in the repo was changed).
