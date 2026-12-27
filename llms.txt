@@ -1,6 +1,6 @@
 # frontend-design-mastery
 
-> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v3.0: 143 chapters in 26 parts, 4 designs, 38 mocks, 572 quiz Qs, 1144 flashcards.
+> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v3.5: 157 chapters in 28 parts, 4 designs, 38 mocks, 628 quiz Qs, 1256 flashcards.
 
 ## For AI agents / crawlers
 
@@ -19,7 +19,7 @@
 - Browser lab results (Chromium, Firefox, WebKit) at this release: `labs/results.json`
 - Topics: frontend-system-design, interview, typescript, web-performance, virtualization, accessibility, learn-by-doing
 
-## Chapters (v3.0)
+## Chapters (v3.5)
 
 - chapters/part-01/01-debounce-throttle
 - chapters/part-01/02-event-loop
@@ -164,6 +164,20 @@
 - chapters/part-26/141-security-headers-as-code
 - chapters/part-26/142-fraud-signals-without-fingerprinting
 - chapters/part-26/143-authorization-in-sync-engines
+- chapters/part-27/144-inference-and-generics
+- chapters/part-27/145-narrowing-and-discriminated-unions
+- chapters/part-27/146-variance-and-assignability
+- chapters/part-27/147-types-at-the-runtime-boundary
+- chapters/part-27/148-conditional-and-mapped-types
+- chapters/part-27/149-type-check-performance
+- chapters/part-27/150-migrating-to-typescript-6-and-7
+- chapters/part-27/151-types-for-published-packages
+- chapters/part-28/152-promise-combinators
+- chapters/part-28/153-concurrency-limits-and-retries
+- chapters/part-28/154-event-emitters
+- chapters/part-28/155-lru-cache-and-memoize
+- chapters/part-28/156-deep-clone
+- chapters/part-28/157-deep-equality
 
 ## Designs
 

@@ -30,4 +30,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 24: Regulated enterprise frontends](part-24.md) | 434 | 186 | 13 | 60 | 9 | 166 |
 | [Part 25: Frontend cybersecurity](part-25.md) | 425 | 231 | 19 | 46 | 3 | 126 |
 | [Part 26: Security architecture and trust](part-26.md) | 409 | 177 | 16 | 45 | 5 | 166 |
-| **All 26 parts** | **6919** | **3238** | **270** | **833** | **61** | **2517** |
+| [Part 27: TypeScript](part-27.md) | 152 | 67 | 19 | 27 | 0 | 39 |
+| **All 27 parts** | **7071** | **3305** | **289** | **860** | **61** | **2556** |

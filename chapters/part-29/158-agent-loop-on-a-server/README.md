@@ -59,7 +59,7 @@ errors go back to the model, 12 steps       step limit              12          
 plus repeat check, timeout, budget, cancel  same call repeated      4            16800       
 
 RESULT: A bare loop answered 870 of 963 and left 31 runs that never end.
-        With all the guards it answered 932, used 88% fewer input tokens and spent nothing after a user left.
+        With all the guards it answered 932, used 88% fewer input tokens and started no model call after a user left.
 ```
 <!-- demo-output:end -->
 

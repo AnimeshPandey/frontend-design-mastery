@@ -8843,6 +8843,429 @@
     ]
   },
   {
+    "concept": "Type argument inference",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "inferred",
+      "type parameters"
+    ]
+  },
+  {
+    "concept": "keyof constraints",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "keyof"
+    ]
+  },
+  {
+    "concept": "NoInfer",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "noinfer"
+    ]
+  },
+  {
+    "concept": "const type parameters",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "const type parameter"
+    ]
+  },
+  {
+    "concept": "satisfies operator",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "satisfies"
+    ]
+  },
+  {
+    "concept": "Discriminated unions",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "discriminated union"
+    ]
+  },
+  {
+    "concept": "Exhaustiveness checking",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "assertnever",
+      "never"
+    ]
+  },
+  {
+    "concept": "Type predicates",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "type predicate"
+    ]
+  },
+  {
+    "concept": "Narrowing",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "narrows"
+    ]
+  },
+  {
+    "concept": "Covariance and contravariance",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "covariance",
+      "contravariance"
+    ]
+  },
+  {
+    "concept": "strictFunctionTypes",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "strictfunctiontypes"
+    ]
+  },
+  {
+    "concept": "Excess property checks",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "excess property"
+    ]
+  },
+  {
+    "concept": "Variance annotations",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "producer<out t>"
+    ]
+  },
+  {
+    "concept": "Type erasure",
+    "chapter": "147",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "erased"
+    ]
+  },
+  {
+    "concept": "Runtime schema validation",
+    "chapter": "147",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "schema",
+      "parse"
+    ]
+  },
+  {
+    "concept": "Types derived from schemas",
+    "chapter": "147",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "infer<typeof order>"
+    ]
+  },
+  {
+    "concept": "Conditional types",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "conditional",
+      "infer"
+    ]
+  },
+  {
+    "concept": "Distributive conditional types",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "distribut"
+    ]
+  },
+  {
+    "concept": "Mapped types and key remapping",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "mapped"
+    ]
+  },
+  {
+    "concept": "Template literal types",
+    "chapter": "148",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "template literal"
+    ]
+  },
+  {
+    "concept": "Compiler diagnostics",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "extendeddiagnostics"
+    ]
+  },
+  {
+    "concept": "Library check skipping",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "skiplibcheck"
+    ]
+  },
+  {
+    "concept": "Type recursion limits",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "recursi"
+    ]
+  },
+  {
+    "concept": "Union size limits",
+    "chapter": "149",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "union"
+    ]
+  },
+  {
+    "concept": "Removed compiler options",
+    "chapter": "150",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "baseurl",
+      "moduleresolution"
+    ]
+  },
+  {
+    "concept": "Changed compiler defaults",
+    "chapter": "150",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "default"
+    ]
+  },
+  {
+    "concept": "Output layout and rootDir",
+    "chapter": "150",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "rootdir"
+    ]
+  },
+  {
+    "concept": "Conditional exports for types",
+    "chapter": "151",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "condition"
+    ]
+  },
+  {
+    "concept": "Declaration file formats",
+    "chapter": "151",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      ".d.cts"
+    ]
+  },
+  {
+    "concept": "Type breaking changes",
+    "chapter": "151",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "breaking",
+      "break"
+    ]
+  },
+  {
+    "concept": "Promise combinators",
+    "chapter": "152",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "combinator"
+    ]
+  },
+  {
+    "concept": "Fail fast and settled results",
+    "chapter": "152",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "allsettled"
+    ]
+  },
+  {
+    "concept": "Completion counting",
+    "chapter": "152",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "counter"
+    ]
+  },
+  {
+    "concept": "Worker pools for async tasks",
+    "chapter": "153",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "pool"
+    ]
+  },
+  {
+    "concept": "Exponential backoff and jitter",
+    "chapter": "153",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "jitter",
+      "random"
+    ]
+  },
+  {
+    "concept": "Retry budgets",
+    "chapter": "153",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "budget"
+    ]
+  },
+  {
+    "concept": "Event emitter semantics",
+    "chapter": "154",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "emitter"
+    ]
+  },
+  {
+    "concept": "Mutation during dispatch",
+    "chapter": "154",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "during dispatch",
+      "during an emit"
+    ]
+  },
+  {
+    "concept": "Least recently used eviction",
+    "chapter": "155",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "least recently used"
+    ]
+  },
+  {
+    "concept": "Memoisation keys",
+    "chapter": "155",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "memoi"
+    ]
+  },
+  {
+    "concept": "In flight request sharing",
+    "chapter": "155",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "rejects"
+    ]
+  },
+  {
+    "concept": "Structured cloning",
+    "chapter": "156",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "structuredclone"
+    ]
+  },
+  {
+    "concept": "Cycle safe traversal",
+    "chapter": "156",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "cycle"
+    ]
+  },
+  {
+    "concept": "Prototype pollution through copies",
+    "chapter": "156",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "__proto__"
+    ]
+  },
+  {
+    "concept": "Deep equality rules",
+    "chapter": "157",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "deep equality"
+    ]
+  },
+  {
+    "concept": "Same value comparison",
+    "chapter": "157",
+    "also": [],
+    "category": "JavaScript",
+    "terms": [
+      "object.is"
+    ]
+  },
+  {
     "concept": "Agent loop stop conditions",
     "chapter": "158",
     "also": [],

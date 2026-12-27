@@ -1143,6 +1143,118 @@ What does a short lease cost?	Honest people offline longer than the lease are lo
 Why can't the server check a write against the time the client says it wrote?	A client can claim any time: all 400 forged writes were applied.	What can the client's timestamp still be used for?	ch143 level::L6 difficulty::expert
 A write made offline is rejected when it syncs. What should the person see?	Rolling back lost 826 honest edits; keeping them as drafts lost none and left 826 to resolve.	Who can approve a draft?	ch143 level::L6 difficulty::expert
 Why does a sync proxy need a `Vary` header?	So a browser or CDN cache never serves one user's synced data to another after logout or a change of account.	What else must be cleared on logout?	ch143 level::L6 difficulty::expert
+You are handed `function get(obj: any, key: string): any`. How would you type it?	`<T, K extends keyof T>(obj: T, key: K): T[K]`, so a wrong key fails and the result has the property's type.	What changes if the key is a dotted path such as `"user.address.city"`?	ch144 level::L4 difficulty::medium
+Why does `looseSelect(["asc", "desc"], "dsc")` compile?	Both arguments are inference sites for `V`, so the typo widens the union; `NoInfer<V>` takes the second site out.	How did people solve this before 5.4?	ch144 level::L4 difficulty::medium
+When is an explicit type argument the right call?	When nothing at the call site carries the information, as with the event map or `new Set<string>()`.	What happens to the other parameters once you pass one explicitly?	ch144 level::L4 difficulty::medium
+What is the difference between annotating a constant and using `satisfies`?	An annotation makes the declared type the variable's type; `satisfies` checks against it and keeps the inferred one.	Which would you use for a config object that other modules index by literal key?	ch144 level::L4 difficulty::medium
+A type parameter bound to a whole array argument infers `string[]` and you need the literals. What are your options?	A `const` type parameter, or `as const` at the call site, which puts the burden on every caller.	Why can a `const` parameter still infer a mutable array type if the constraint is mutable?	ch144 level::L4 difficulty::medium
+How would you test a type?	Compile probes and assert which lines fail, or use `@ts-expect-error` on calls that must not compile.	What can go wrong with `@ts-expect-error` when the error is not the one you meant?	ch144 level::L4 difficulty::medium
+A teammate's generic helper produces a 40-line error on a wrong call. What do you change?	Flatten the constraint so the failing property is named at the argument, split overloads, or drop generality nobody uses.	When would you accept a worse error to get better inference?	ch144 level::L4 difficulty::medium
+Your typed event bus receives messages from a worker. Is it type safe?	No: the types describe what your code sends, and the worker's data is unchecked until you validate it.	Where does the validation go so the rest of the app can trust the event map?	ch144 level::L4 difficulty::medium
+A component has `isLoading`, `isError` and `data`. What goes wrong, and what would you write?	Eight combinations, several meaningless; a union tagged by `status` leaves only the real ones.	How do you model "showing old data while refreshing"?	ch145 level::L4 difficulty::medium
+How does exhaustiveness checking work?	After every member is handled, the value in `default` has type `never`, so passing it to a `never` parameter compiles only while the list is complete.	What should the run time do when the value came from a newer server?	ch145 level::L4 difficulty::medium
+What makes a field a discriminant?	Every member has it and at least one gives it a literal type (`null` and `undefined` count), so comparing it rules members in or out.	What happens if two members share a literal?	ch145 level::L4 difficulty::medium
+Why did `filter(Boolean)` not narrow your array?	`Boolean` is declared to return `boolean` and not a predicate, and predicates are only inferred from a function body; `x => !!x` narrows objects but not numbers, since 0 is falsy too.	Write the predicate that keeps zeros.	ch145 level::L4 difficulty::medium
+When is a custom type guard dangerous?	The compiler does not check its body against its claim, so a partial check makes the rest of the program trust a lie.	How would you keep the guard and the type from drifting apart?	ch145 level::L4 difficulty::medium
+`if (state.data)` versus `if (state.status === "success")`: which do you want in review?	The tag says what you mean and survives a `data` of `0`, `""` or `false`.	When does destructuring lose the narrowing?	ch145 level::L4 difficulty::medium
+A reducer has a `default: return state`. What did that trade away?	New events compile without being handled, so the omission shows up as a screen that does not change.	How do you keep the fallback for unknown actions and still be checked on your own?	ch145 level::L4 difficulty::medium
+When would you reach for a state machine library instead?	When illegal transitions matter, not only illegal states: the union says what can exist, a machine says what can follow what.	What does the union already give you without one?	ch145 level::L4 difficulty::medium
+Why does `const animals: Animal[] = dogs` compile, and why is it a problem?	Arrays are treated as covariant although they can be written; a push through `animals` puts a non-dog into `dogs`.	What parameter type would make a read-only function safe to call?	ch146 level::L5 difficulty::hard
+Explain covariance and contravariance without the words.	What you take out of a box may be more specific than promised; what you accept into a function must be at least as general as promised.	Where does a type that does both end up?	ch146 level::L5 difficulty::hard
+Two interfaces differ only in `handle(d: Dog): void` against `handle: (d: Dog) => void`. Does it matter?	Under `strictFunctionTypes` the property is checked contravariantly and the method stays bivariant.	Why was the method form left lenient?	ch146 level::L5 difficulty::hard
+`withOptions({ retrys: 1 })` errors, but a variable holding `{ retrys: 1, timeoutMs: 5 }` passes. Why?	Excess property checking applies to fresh literals; a variable is checked structurally, and extra properties are allowed.	How would you catch the typo where the variable is declared?	ch146 level::L5 difficulty::hard
+What do `in` and `out` annotations do?	They state the variance and the compiler checks it, which documents intent and saves work on deep or recursive types.	What happens if the annotation is wrong?	ch146 level::L5 difficulty::hard
+Is the TypeScript type system sound?	No, on purpose: array covariance, method bivariance, `any` and assertions trade safety for usability.	Which of those would you lint against in a new codebase?	ch146 level::L5 difficulty::hard
+A `Promise<Dog>` where a `Promise<Animal>` is expected: safe?	Yes, a promise only produces its value.	What about a `Map<string, Dog>` passed as `Map<string, Animal>`?	ch146 level::L5 difficulty::hard
+A design system's `onChange` prop accepts a handler typed for a narrower value and crashes in production. How did it compile?	The prop was probably declared with method syntax, or the handler went through `any`.	How would you fix the component without breaking every caller at once?	ch146 level::L5 difficulty::hard
+What does `const user = (await res.json()) as User` guarantee?	Nothing about its shape: `json()` only proves the body was valid JSON, and the assertion is erased.	Where will the failure show up if the field is missing?	ch147 level::L5 difficulty::hard
+`unknown` or `any` for parsed JSON?	`unknown` forces a check before use; `any` turns checking off for everything it touches.	How would you make `JSON.parse` return `unknown` across a codebase?	ch147 level::L5 difficulty::hard
+How do you keep a validator and a type from drifting apart?	Derive one from the other, usually the type from the schema.	What changes if the API team owns an OpenAPI document?	ch147 level::L5 difficulty::hard
+Where in a frontend do you validate?	Once, where data enters: network, storage, messages, URL; not between internal functions.	Which boundary do teams forget?	ch147 level::L5 difficulty::hard
+A response fails validation in production. What should the user see?	Depends on what a wrong value would cost: fail the view for money, drop and report one bad row in a list.	What do you log without leaking personal data?	ch147 level::L5 difficulty::hard
+Should a client reject unknown fields?	Usually not, or every additive server change breaks older clients.	When is strict rejection right, for example for input you will send back?	ch147 level::L5 difficulty::hard
+How does a discriminated union change validation?	Read the tag first, then validate the matching shape, and handle an unknown tag on purpose.	What happens when the server adds a variant before the client deploys?	ch147 level::L5 difficulty::hard
+Your validator is slow on a 5 MB response. Options?	Validate the envelope and what you read, page or stream the data, compile the schema, or move parsing to a worker.	What do you give up with each?	ch147 level::L5 difficulty::hard
+When does a conditional type distribute over a union?	Only when the checked type is a bare type parameter.	How do you stop it, and when would you want to?	ch148 level::L5 difficulty::hard
+Why does `IsNever<T>` need square brackets to work?	`never` is the union with no members at all.	How would you detect `any` instead?	ch148 level::L5 difficulty::hard
+What does `infer` do inside a conditional type?	It declares a type variable that the match fills in.	What does `ReturnType` give for an overloaded function?	ch148 level::L5 difficulty::hard
+How do you turn keys like `name` into `getName`?	Remap the key with `as`, `Capitalize` and a template literal.	How would you drop some keys in the same pass?	ch148 level::L5 difficulty::hard
+A route helper typed from strings accepts any arguments. Why?	The path has widened to `string` somewhere before the call.	How do you keep route strings literal across modules?	ch148 level::L5 difficulty::hard
+What does a mapped type over `keyof T` keep that `Record` does not?	The `readonly` and optional modifiers of each property.	Write `Mutable<T>` and `Required<T>`.	ch148 level::L5 difficulty::hard
+Your function's return type is conditional on its input. What is awkward about writing the body?	The compiler cannot narrow the type parameter, so you assert.	When would overloads be the better choice?	ch148 level::L5 difficulty::hard
+Types pass, and a URL still hits the wrong endpoint. How?	Types check names, never the values put into them.	Which values change a path even after encoding?	ch148 level::L5 difficulty::hard
+The type check got slow. What do you do first?	Measure with `--extendedDiagnostics` and find which count is large.	Which count would a huge union raise?	ch149 level::L6 difficulty::expert
+What does `skipLibCheck` skip, exactly?	Checking of every declaration file, including the ones you wrote.	How would you keep your own declarations checked?	ch149 level::L6 difficulty::expert
+Why can a small template literal type stop the build?	The members are the product of the union sizes, not the sum.	What would you use instead for product codes?	ch149 level::L6 difficulty::expert
+What makes a recursive type tail recursive?	A branch returns the recursive call with nothing done to it.	Rewrite a wrapping type with an accumulator parameter.	ch149 level::L6 difficulty::expert
+Why would adding return types make a build faster?	The compiler writes a name instead of the whole inferred shape.	Where is this worth enforcing with a lint rule?	ch149 level::L6 difficulty::expert
+The editor is slow but CI is fine. What differs?	The editor keeps one large program loaded and rechecks the open file as you type.	How would project references change that?	ch149 level::L6 difficulty::expert
+A library upgrade doubled check time. How do you find the cause?	Compare counts before and after, then read a trace.	What can you do if the types are not yours?	ch149 level::L6 difficulty::expert
+Does moving the build to esbuild or SWC fix slow types?	They remove types without checking them at all.	Where does type checking run after that change?	ch149 level::L6 difficulty::expert
+What breaks when a project upgrades from TypeScript 5 to 7?	Removed options fail loudly and new defaults change behaviour quietly.	Which of the quiet ones would reach production?	ch150 level::L5 difficulty::hard
+The upgrade shows hundreds of errors about `process` and `describe`. Why?	`types` now defaults to an empty list.	Why is listing packages better than loading all?	ch150 level::L5 difficulty::hard
+After upgrading, the published package has `dist/src/index.js`. What happened?	`rootDir` is now the config's folder.	What test would catch this before publishing?	ch150 level::L5 difficulty::hard
+Would you upgrade and turn on `strict` in one change?	No, keep the compiler change and the code change apart.	How would you ratchet a large codebase?	ch150 level::L5 difficulty::hard
+Why was `baseUrl` removed, and what replaces it?	It also resolved bare imports that fail at run time.	Write the new `paths` for a `src` prefix.	ch150 level::L5 difficulty::hard
+Your lint setup fails on TypeScript 7 while `tsc` passes. Why?	It uses the compiler as a library, and that interface changed.	How do you run both versions side by side?	ch150 level::L5 difficulty::hard
+How would you prove the upgrade changed no behaviour?	Build with both and compare the files and their contents.	What can still differ at run time if output matches?	ch150 level::L5 difficulty::hard
+Why go through 6 and not straight to 7?	TypeScript 6 lets you silence the old options for a while and already accepts their replacements.	What would you do on a monorepo where one package cannot move?	ch150 level::L5 difficulty::hard
+A package has types, and a user gets "no declaration file". Why?	Their resolver follows `exports`, which hides the top level `types`.	How would you catch this before publishing?	ch151 level::L6 difficulty::expert
+Why does the order of keys in `exports` matter?	Conditions are tried in order and the first usable match wins.	Where do `types` and `default` go?	ch151 level::L6 difficulty::expert
+What is wrong with one `.d.ts` for a dual package?	A declaration file has one format, and there are two.	Which users see the error and which do not?	ch151 level::L6 difficulty::expert
+Is adding a member to a union a breaking change?	For code that reads it, yes; for code that writes it, no.	What policy would you write down?	ch151 level::L6 difficulty::expert
+You added a property to a returned object. Who can break?	Anyone who builds that object themselves, usually in tests.	How could the library make that easier?	ch151 level::L6 difficulty::expert
+Why would `interface` to `type` break a user?	An interface can be reopened by declaring it again, and a type alias cannot.	When do you want to stop augmentation on purpose?	ch151 level::L6 difficulty::expert
+How would you test that a release does not break types?	Compile sample consumers against the packed package, old and new.	What goes into the sample consumer?	ch151 level::L6 difficulty::expert
+Would you publish only ES modules today?	It depends on which runtimes and tools your users have.	What do you check before dropping CommonJS?	ch151 level::L6 difficulty::expert
+Write `Promise.all` without using it.	A slot per index, a counter of what is left, and one line for no inputs.	What changes to accept any iterable?	ch152 level::L4 difficulty::medium
+Why not resolve when `results.length` reaches the input length?	Assigning a high index raises the length early.	Which test would have caught it?	ch152 level::L4 difficulty::medium
+One request fails. What happens to the others?	The combinator ignores them and they keep running.	How would you cancel them?	ch152 level::L4 difficulty::medium
+When is `allSettled` the better choice?	When each result is useful on its own.	How do you show the failed ones to the user?	ch152 level::L4 difficulty::medium
+What happens to `Promise.race([])` over time?	No input exists to ever settle it.	Where could an empty list come from by accident?	ch152 level::L4 difficulty::medium
+How does `any` differ from `race`?	One waits for a success, the other for the first outcome of either kind.	What does `any` reject with?	ch152 level::L4 difficulty::medium
+Why wrap each input in `Promise.resolve`?	The list may hold plain values or thenables.	Are callbacks run synchronously for a plain value?	ch152 level::L4 difficulty::medium
+A page runs `all` over 500 image requests. What is wrong?	The requests have already all started.	Where does a limit have to sit?	ch152 level::L4 difficulty::medium
+Run 100 tasks with at most 4 at once.	Workers that share a cursor.	How do results keep input order?	ch153 level::L5 difficulty::hard
+Why are fixed batches slower?	A free slot stays empty until the slowest task ends.	When would batches still be right?	ch153 level::L5 difficulty::hard
+One task fails. What should the pool do?	Decide between stopping and collecting every outcome.	How do you stop the ones already running?	ch153 level::L5 difficulty::hard
+Why add randomness to a retry delay?	Clients that failed together retry together.	What does the cap protect?	ch153 level::L5 difficulty::hard
+Which errors do you retry?	The ones that might succeed next time.	What about a request that changes data?	ch153 level::L5 difficulty::hard
+How do you keep retries from making an outage worse?	Limit attempts and the total share of retried requests.	What happens when three layers each try three times?	ch153 level::L5 difficulty::hard
+The user leaves the page mid retry. What should happen?	Pass an abort signal through.	Does it end a wait already in progress?	ch153 level::L5 difficulty::hard
+How do you test timing code without slow tests?	Make the clock an argument.	What would such a test miss?	ch153 level::L5 difficulty::hard
+Write `on`, `off`, `once` and `emit`.	Decide what happens when the list changes during an emit.	Why does `once` make `off` harder?	ch154 level::L4 difficulty::medium
+Why did one listener not run?	The array shrank while it was being looped over.	What are two fixes?	ch154 level::L4 difficulty::medium
+A listener throws. What should the rest do?	Independent subscribers should not break each other.	Where should the error go?	ch154 level::L4 difficulty::medium
+Should adding the same function twice call it twice?	The DOM and Node answer differently.	Which behaviour would hide an accidental second subscription?	ch154 level::L4 difficulty::medium
+How do you avoid leaks with subscriptions?	Return an unsubscribe function or take a signal.	How would you find a leak in a running page?	ch154 level::L4 difficulty::medium
+Does `emit` call listeners synchronously?	In both real emitters, yes.	What changes if you defer them?	ch154 level::L4 difficulty::medium
+How do you type event names and payloads?	One type maps each name to its value.	What stops a wrong payload at compile time?	ch154 level::L4 difficulty::medium
+When would you not use an emitter?	When the flow has one known consumer.	What makes event chains hard to debug?	ch154 level::L4 difficulty::medium
+Build an LRU cache with constant time operations.	A map for lookup and a doubly linked list for order.	When is a `Map` alone good enough?	ch155 level::L5 difficulty::hard
+Why must `get` change the cache?	A read also counts as a use.	What policy results if it does not?	ch155 level::L5 difficulty::hard
+What is wrong with `JSON.stringify` as a key?	Several values share one text.	How do you key a function argument?	ch155 level::L5 difficulty::hard
+A memoised function returns `undefined`. Does it run again?	Ask whether the key exists, not whether the value is truthy.	Which other values hit this bug?	ch155 level::L5 difficulty::hard
+How would you memoise a function that returns a promise?	Cache the promise, and remove it if it rejects.	What happens to two calls made together?	ch155 level::L5 difficulty::hard
+When does memoisation slow things down?	When the key costs more than the work, or nothing repeats.	How would you measure it?	ch155 level::L5 difficulty::hard
+How do you add expiry?	Store the deadline with the value and take the clock as an argument.	Who removes entries nobody reads?	ch155 level::L5 difficulty::hard
+How does `useMemo` differ from this?	It keeps one result and compares dependencies by identity.	May you rely on it for correctness?	ch155 level::L5 difficulty::hard
+What is wrong with cloning through JSON?	Types change and values vanish without an error.	When is it still fine?	ch156 level::L5 difficulty::hard
+How do you handle a cycle?	Record the copy before you walk its children.	What else does that map give you?	ch156 level::L5 difficulty::hard
+Why does a `Map` need its own branch?	Its entries are not properties.	Should map keys be cloned too?	ch156 level::L5 difficulty::hard
+What does `structuredClone` not do?	Think of functions, prototypes and getters.	What happens to a class instance?	ch156 level::L5 difficulty::hard
+A key is named `__proto__`. Why does it matter?	Assignment runs a setter on the prototype.	Which other operations are exposed?	ch156 level::L5 difficulty::hard
+When would you not deep clone at all?	When only one path changes.	How does structural sharing work?	ch156 level::L5 difficulty::hard
+How would you test a clone function?	Equal to the source and sharing no object with it.	How do you generate inputs?	ch156 level::L5 difficulty::hard
+What breaks on a very deep tree?	The call stack has a fixed limit.	How would you rewrite it?	ch156 level::L5 difficulty::hard
+Write a deep equality function.	Say which differences count before you code.	Which of your choices would a test framework make differently?	ch157 level::L5 difficulty::hard
+Why not compare `JSON.stringify` output?	Order matters to text and some values change.	When is it acceptable?	ch157 level::L5 difficulty::hard
+How do `===` and `Object.is` differ?	`NaN` and the two zeros.	What does a `Set` use?	ch157 level::L5 difficulty::hard
+Your loop says two different objects are equal. Why?	It only visited one side's keys.	What two checks fix it?	ch157 level::L5 difficulty::hard
+How do you compare sets of objects?	Membership is by identity, so you must search.	What does that cost?	ch157 level::L5 difficulty::hard
+How do you handle cycles?	Remember the pairs already being compared.	Why is it safe to assume a repeated pair is equal?	ch157 level::L5 difficulty::hard
+Why does React not compare props deeply by default?	The check can cost more than the render.	What has to be true of updates instead?	ch157 level::L5 difficulty::hard
+A form reports changes that are not there. How do you debug it?	Find the first path that differs.	How would you report that path from your function?	ch157 level::L5 difficulty::hard
 What ends an agent loop?	the model finishing, a step limit, a budget, a repeated call, an error or the user leaving.	which of these does the user hear about?	ch158 level::L5 difficulty::hard
 Why does the tenth model call cost more than the first?	each call sends the whole history again, so input grows with every step.	what changes with prompt caching?	ch158 level::L5 difficulty::hard
 A tool throws. What should the loop do?	hand the error to the model when it can act on it, and fail the run when it cannot.	which errors should never go to the model?	ch158 level::L5 difficulty::hard

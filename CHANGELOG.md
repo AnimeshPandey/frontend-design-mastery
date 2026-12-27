@@ -1,5 +1,39 @@
 # Changelog
 
+## v3.5.0
+
+Part 28, JavaScript you are asked to build: 157 chapters in 28 parts, 38 mocks, 628 quiz questions and 1256 flashcards.
+
+- 152 promise combinators, 153 concurrency limits and retries, 154 event emitters, 155 LRU cache and memoize, 156 deep clone, 157 deep equality. Each shows the short answer failing and has two challenges.
+- Five glossary entries: backoff with jitter, concurrency limit, least recently used cache, memoisation and promise combinator.
+- Study plan week 25 and a Build it yourself track.
+
+## v3.4.1
+
+The quiz file had four comments inside its array, which stopped the Casebook from reading it. They are removed, and the contract check now requires the array to parse as JSON.
+
+## v3.4.0
+
+Four more TypeScript chapters: 151 chapters in 27 parts, 38 mocks, 604 quiz questions and 1208 flashcards.
+
+- 148 conditional and mapped types, 149 type-check performance, 150 migrating to TypeScript 6 and 7, 151 types for published packages.
+- `lib/tsc.ts` runs the compiler's command line for TypeScript 5 or 7 over a temporary project, so a demo can count types, compare emitted files and resolve a fake package the way a consumer would.
+- Six glossary entries: conditional exports, conditional type, declaration file, distributive conditional type, mapped type and tail-recursive conditional type.
+- The TypeScript study track now covers weeks 23 and 24.
+
+## v3.3.1
+
+Three quiz prompts in Part 27 wrote generics with angle brackets, which the Casebook reads as markup. They are reworded, and the contract check now rejects `<` before a letter in any quiz prompt or option.
+
+## v3.3.0
+
+TypeScript: 147 chapters in 27 parts, 38 mocks, 588 quiz questions and 1176 flashcards.
+
+- Part 27, TypeScript: 144 inference and generics, 145 narrowing and discriminated unions, 146 variance and assignability, 147 types at the runtime boundary.
+- `lib/typecheck.ts` runs the TypeScript 7 compiler over code and returns its diagnostics and inferred declarations, so a demo can show what compiles and a challenge can require that a wrong call does not. The repository's own type check stays on TypeScript 5.
+- `concepts.json` gains a "TypeScript" category. Five glossary entries: discriminated union, excess property check, type assertion, type predicate and variance.
+- Study plan week 23, a TypeScript track and short track, and one goal row in the README.
+
 ## v3.2.0
 
 Eight findings from a review of the book against current browsers and accessibility rules. Counts are unchanged: 143 chapters in 26 parts, 38 mocks, 572 quiz questions and 1144 flashcards.

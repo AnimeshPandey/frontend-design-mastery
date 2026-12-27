@@ -1,0 +1,55 @@
+/** Copy a value so that changing the copy cannot change the original. */
+
+/** The short answer: go through text. */
+export function jsonClone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+/** The second short answer: walk the keys and recurse. */
+export function loopClone<T>(value: T): T {
+  if (typeof value !== "object" || value === null) return value;
+  const out: any = Array.isArray(value) ? [] : {};
+  for (const key in value) out[key] = loopClone(value[key]);
+  return out;
+}
+
+export function deepClone<T>(value: T): T {
+  // Remembering each original keeps shared objects shared and lets cycles end.
+  const copies = new Map<object, any>();
+  const walk = (source: any): any => {
+    if (typeof source === "function") throw new TypeError("cannot clone a function");
+    if (typeof source !== "object" || source === null) return source;
+    const done = copies.get(source);
+    if (done !== undefined) return done;
+    // Checked first, so a subclass of Date, Map, Set or Array is refused too.
+    const proto = Object.getPrototypeOf(source);
+    const known = [Object.prototype, Array.prototype, Date.prototype, RegExp.prototype, Map.prototype, Set.prototype, null];
+    if (!known.includes(proto)) throw new TypeError(`cannot clone ${proto.constructor?.name ?? "this object"}`);
+    const save = <C>(copy: C): C => {
+      copies.set(source, copy);
+      return copy;
+    };
+
+    if (source instanceof Date) return save(new Date(source.getTime()));
+    if (source instanceof RegExp) return save(new RegExp(source));
+    if (source instanceof Map) {
+      const copy = save(new Map());
+      for (const [k, v] of source) copy.set(walk(k), walk(v));
+      return copy;
+    }
+    if (source instanceof Set) {
+      const copy = save(new Set());
+      for (const item of source) copy.add(walk(item));
+      return copy;
+    }
+
+    const isArray = Array.isArray(source);
+    const copy = save(isArray ? new Array(source.length) : Object.create(proto));
+    for (const key of Object.keys(source)) {
+      // defineProperty, so that a key named "__proto__" stays a key.
+      Object.defineProperty(copy, key, { value: walk(source[key]), writable: true, enumerable: true, configurable: true });
+    }
+    return copy;
+  };
+  return walk(value) as T;
+}

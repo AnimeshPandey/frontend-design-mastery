@@ -182,11 +182,22 @@ if (existsSync(tsvPath)) {
 const { QUESTIONS } = (await import(pathToFileURL(join(ROOT, "quiz/questions.ts")).href)) as {
   QUESTIONS: [string, string, string[], number, string][];
 };
+// The Casebook parses the array as JSON (its sync script), so comments break it.
+const quizSource = readFileSync(join(ROOT, "quiz/questions.ts"), "utf8");
+const quizBody = quizSource.slice(quizSource.indexOf("= [", quizSource.indexOf("QUESTIONS")) + 2, quizSource.lastIndexOf("];") + 1);
+try {
+  JSON.parse(quizBody.replace(/,\s*\]$/, "]"));
+} catch (error) {
+  fail("quiz", "quiz/questions.ts", `the array must be plain JSON: ${(error as Error).message}`);
+}
 const perChapter = new Map<string, number>();
 const slots = [0, 0, 0, 0];
 const stems = new Map<string, Set<string>>();
 const wrongUse = new Map<string, number>();
 for (const [ch, prompt, options, answer] of QUESTIONS) {
+  // The Casebook reads "<a" in a prompt or option as markup, so write generics in words.
+  const markup = [prompt, ...options].find((s) => /<[a-z]/i.test(s));
+  if (markup) fail("quiz", ch, `angle bracket before a letter: "${markup.slice(0, 60)}"`);
   perChapter.set(ch, (perChapter.get(ch) ?? 0) + 1);
   slots[answer] = (slots[answer] ?? 0) + 1;
   const stem = prompt.replace(/\b\d{2,3}\b/g, "NN");
