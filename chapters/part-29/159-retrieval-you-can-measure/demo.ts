@@ -26,7 +26,7 @@ table(
 
 section("[3/3] One answer cut in two by fixed size chunks");
 const fact = "Cancel at least 14 days before the renewal date";
-const cut = fixedSize(30)(DOCS).filter((c) => c.text.includes("Cancel at") || c.text.includes("renewal date"));
+const cut = fixedSize(30)(DOCS).filter((c) => c.id === "studio-0" || c.id === "studio-1");
 for (const chunk of cut) console.log(`${chunk.id}: ${chunk.text}`);
 console.log(`by section: ${bySection(DOCS).find((c) => c.text.includes(fact))!.text}`);
 
