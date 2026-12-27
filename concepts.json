@@ -9330,5 +9330,33 @@
       "mean reciprocal rank",
       "recall at k"
     ]
+  },
+  {
+    "concept": "Agent event stream order",
+    "chapter": "160",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "run_finished",
+      "run_error"
+    ]
+  },
+  {
+    "concept": "Replay a run after reconnect",
+    "chapter": "160",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "last-event-id"
+    ]
+  },
+  {
+    "concept": "Partial stream frames",
+    "chapter": "160",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "unfinished tail"
+    ]
   }
 ]

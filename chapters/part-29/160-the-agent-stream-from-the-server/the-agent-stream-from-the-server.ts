@@ -1,0 +1,146 @@
+// An AG-UI style server: a run turns steps into ordered events, a log keeps them and each
+// connection reads the log. Reading again never runs the agent again.
+
+export type Interrupt = { id: string; reason: string; message?: string; toolCallId?: string };
+
+export type AgentEvent =
+  | { type: "RUN_STARTED"; threadId: string; runId: string }
+  | { type: "TEXT_MESSAGE_START"; messageId: string; role: "assistant" }
+  | { type: "TEXT_MESSAGE_CONTENT"; messageId: string; delta: string }
+  | { type: "TEXT_MESSAGE_END"; messageId: string }
+  | { type: "TOOL_CALL_START"; toolCallId: string; toolCallName: string }
+  | { type: "TOOL_CALL_ARGS"; toolCallId: string; delta: string }
+  | { type: "TOOL_CALL_END"; toolCallId: string }
+  | { type: "TOOL_CALL_RESULT"; messageId: string; toolCallId: string; content: string }
+  | { type: "RUN_FINISHED"; threadId: string; runId: string; outcome: { type: "success" } | { type: "interrupt"; interrupts: Interrupt[] } }
+  | { type: "RUN_ERROR"; message: string; code: "cancelled" | "failed" };
+
+export type Step =
+  | { kind: "text"; text: string }
+  | { kind: "tool"; id: string; name: string; args: unknown; call: (signal?: AbortSignal) => Promise<string> }
+  | { kind: "ask"; interrupt: Interrupt };
+
+export const isTerminal = (event: AgentEvent): boolean => event.type === "RUN_FINISHED" || event.type === "RUN_ERROR";
+
+export async function* run(ids: { threadId: string; runId: string }, steps: Iterable<Step> | AsyncIterable<Step>, signal?: AbortSignal): AsyncGenerator<AgentEvent> {
+  let open: string | null = null;
+  let count = 0;
+  const nextId = (): string => `${ids.runId}-m${++count}`;
+  const close = function* (): Generator<AgentEvent> {
+    if (open === null) return;
+    yield { type: "TEXT_MESSAGE_END", messageId: open };
+    open = null;
+  };
+
+  yield { type: "RUN_STARTED", ...ids };
+  try {
+    for await (const step of steps) {
+      signal?.throwIfAborted();
+      if (step.kind === "text") {
+        if (step.text === "") continue; // a content event may not be empty
+        if (open === null) {
+          open = nextId();
+          yield { type: "TEXT_MESSAGE_START", messageId: open, role: "assistant" };
+        }
+        yield { type: "TEXT_MESSAGE_CONTENT", messageId: open, delta: step.text };
+      } else if (step.kind === "tool") {
+        const delta = JSON.stringify(step.args ?? {}); // may throw, so before the call is opened
+        yield* close();
+        yield { type: "TOOL_CALL_START", toolCallId: step.id, toolCallName: step.name };
+        yield { type: "TOOL_CALL_ARGS", toolCallId: step.id, delta };
+        yield { type: "TOOL_CALL_END", toolCallId: step.id };
+        const content = await step.call(signal);
+        yield { type: "TOOL_CALL_RESULT", messageId: nextId(), toolCallId: step.id, content };
+      } else {
+        yield* close();
+        yield { type: "RUN_FINISHED", ...ids, outcome: { type: "interrupt", interrupts: [step.interrupt] } };
+        return;
+      }
+    }
+    signal?.throwIfAborted();
+    yield* close();
+    yield { type: "RUN_FINISHED", ...ids, outcome: { type: "success" } };
+  } catch {
+    // the detail belongs in the server log, not on the user's screen
+    yield* close();
+    const cancelled = signal?.aborted === true;
+    yield { type: "RUN_ERROR", message: cancelled ? "The run was stopped." : "The run failed.", code: cancelled ? "cancelled" : "failed" };
+  }
+}
+
+export type Entry = { id: number; event: AgentEvent };
+
+// Events are numbered from 1. A reader asks for everything after the last number it saw.
+export class RunLog {
+  private readonly events: AgentEvent[] = [];
+  private waiting: Array<() => void> = [];
+  private ended = false;
+
+  add(event: AgentEvent): number {
+    if (this.ended) throw new Error("the run has ended");
+    this.events.push(event);
+    this.ended = isTerminal(event);
+    for (const wake of this.waiting.splice(0)) wake();
+    return this.events.length;
+  }
+
+  async *after(last = 0): AsyncGenerator<Entry> {
+    if (!Number.isInteger(last) || last < 0) throw new Error("the last id must be a whole number, 0 or more");
+    let next = last;
+    for (;;) {
+      while (next < this.events.length) {
+        const event = this.events[next] as AgentEvent;
+        next += 1;
+        yield { id: next, event };
+      }
+      if (this.ended) return;
+      await new Promise<void>((resolve) => this.waiting.push(resolve));
+    }
+  }
+}
+
+// The agent writes to the log at its own speed, whether or not anyone is reading.
+export async function record(events: AsyncIterable<AgentEvent>, log: RunLog): Promise<void> {
+  for await (const event of events) log.add(event);
+}
+
+export const frame = ({ id, event }: Entry): string => `id: ${id}\ndata: ${JSON.stringify(event)}\n\n`;
+
+// Reads whole frames and hands back the unfinished tail, because a network chunk can end anywhere.
+export function readFrames(buffer: string): { entries: Entry[]; rest: string } {
+  const parts = buffer.split("\n\n");
+  const rest = parts.pop() ?? "";
+  const entries = parts.map((part) => {
+    const match = /^id: (\d+)\ndata: (.+)$/.exec(part);
+    if (!match) throw new Error("not a frame this server writes");
+    return { id: Number(match[1]), event: JSON.parse(match[2] as string) as AgentEvent };
+  });
+  return { entries, rest };
+}
+
+// What a screen relies on. Empty means the order is sound.
+export function problems(events: AgentEvent[]): string[] {
+  const found: string[] = [];
+  const messages = new Set<string>();
+  const calls = new Set<string>();
+  let started = false;
+  let ended = false;
+  for (const event of events) {
+    if (ended) found.push(`${event.type} after the run ended`);
+    if (!started && event.type !== "RUN_STARTED") found.push(`${event.type} before the run started`);
+    if (event.type === "RUN_STARTED") started = true;
+    if (event.type === "TEXT_MESSAGE_START") messages.add(event.messageId);
+    if (event.type === "TEXT_MESSAGE_CONTENT") {
+      if (!messages.has(event.messageId)) found.push(`text for ${event.messageId}, which is not open`);
+      if (event.delta === "") found.push("empty text");
+    }
+    if (event.type === "TEXT_MESSAGE_END" && !messages.delete(event.messageId)) found.push(`end of ${event.messageId}, which is not open`);
+    if (event.type === "TOOL_CALL_START") calls.add(event.toolCallId);
+    if (event.type === "TOOL_CALL_ARGS" && !calls.has(event.toolCallId)) found.push(`arguments for ${event.toolCallId}, which is not open`);
+    if (event.type === "TOOL_CALL_END" && !calls.delete(event.toolCallId)) found.push(`end of ${event.toolCallId}, which is not open`);
+    if (event.type === "RUN_FINISHED") for (const id of [...messages, ...calls]) found.push(`${id} was left open`);
+    if (isTerminal(event)) ended = true;
+  }
+  if (started && !ended) found.push("the run never ended");
+  return found;
+}
