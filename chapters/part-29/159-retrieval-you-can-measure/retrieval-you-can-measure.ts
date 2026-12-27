@@ -185,3 +185,25 @@ export const PIPELINES: Array<{ name: string; chunker: Chunker; ranker: Ranker }
   { name: "by section, both fused", chunker: bySection, ranker: hybrid },
   { name: "fixed 30 words, both fused", chunker: fixedSize(30), ranker: hybrid },
 ];
+
+
+// Reference solutions to the challenges.
+
+export function overlapped(size: number, overlap: number): Chunker {
+  if (overlap >= size) throw new Error("overlap must be smaller than the chunk size");
+  return (docs) =>
+    docs.flatMap((doc) => {
+      const words = clean([`${doc.title}.`, ...doc.sections.map((s) => `${s.heading}. ${s.body}`)].join(" ")).split(" ");
+      const chunks: Chunk[] = [];
+      for (let start = 0; ; start += size - overlap) {
+        chunks.push({ id: `${doc.id}-${chunks.length}`, text: words.slice(start, start + size).join(" ") });
+        if (start + size >= words.length) return chunks;
+      }
+    });
+}
+
+export function ndcgAt(k: number, ranked: string[], grades: Record<string, number>): number {
+  const gain = (values: number[]) => values.slice(0, k).reduce((sum, grade, i) => sum + grade / Math.log2(i + 2), 0);
+  const best = gain(Object.values(grades).sort((a, b) => b - a));
+  return best ? gain(ranked.map((id) => grades[id] ?? 0)) / best : 0;
+}
