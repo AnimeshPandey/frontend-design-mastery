@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.3.1
+
+Three quiz prompts in Part 27 wrote generics with angle brackets, which the Casebook reads as markup. They are reworded, and the contract check now rejects `<` before a letter in any quiz prompt or option.
+
 ## v3.3.0
 
 TypeScript: 147 chapters in 27 parts, 38 mocks, 588 quiz questions and 1176 flashcards.
