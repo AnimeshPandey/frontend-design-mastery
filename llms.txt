@@ -1,6 +1,6 @@
 # frontend-design-mastery
 
-> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v3.5: 157 chapters in 28 parts, 4 designs, 38 mocks, 628 quiz Qs, 1256 flashcards.
+> Runnable frontend system design curriculum in TypeScript: predict, run demos with real numbers, solve challenges, practice interview mocks. v3.6: 158 chapters in 29 parts, 4 designs, 38 mocks, 632 quiz Qs, 1264 flashcards.
 
 ## For AI agents / crawlers
 
@@ -19,7 +19,7 @@
 - Browser lab results (Chromium, Firefox, WebKit) at this release: `labs/results.json`
 - Topics: frontend-system-design, interview, typescript, web-performance, virtualization, accessibility, learn-by-doing
 
-## Chapters (v3.5)
+## Chapters (v3.6)
 
 - chapters/part-01/01-debounce-throttle
 - chapters/part-01/02-event-loop
@@ -178,6 +178,7 @@
 - chapters/part-28/155-lru-cache-and-memoize
 - chapters/part-28/156-deep-clone
 - chapters/part-28/157-deep-equality
+- chapters/part-29/158-agent-loop-on-a-server
 
 ## Designs
 
