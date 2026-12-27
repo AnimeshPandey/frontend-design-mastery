@@ -4,7 +4,7 @@
 
 ## The problem
 
-A library has not touched its `tsconfig.json` in years: `target: "es5"`, `moduleResolution: "node"`, `baseUrl`, and no `strict`. TypeScript 5 builds it without a word. TypeScript 7 refuses five of those settings, and that is the easy part, because it says so. The harder part is what changes though you wrote nothing: `strict` is now on, `@types` packages are no longer loaded by themselves, the default module format is ES modules and the output can move to another folder. In the demo the old project fails on 7.1, and the changed one still writes the CommonJS its users expect.
+A library has not touched its `tsconfig.json` in years: `target: "es5"`, `moduleResolution: "node"`, `baseUrl`, `downlevelIteration`, `esModuleInterop: false` and no `strict`. TypeScript 5 builds it without a word. TypeScript 7 refuses five of those settings, and that is the easy part, because it says so. The harder part is what changes though you wrote nothing: `strict` is now on, `@types` packages are no longer loaded by themselves, the default module format is ES modules and the output can move to another folder. In the demo the old project fails on 7.1, and the changed one still writes the CommonJS its users expect.
 
 ## How it works
 
@@ -14,9 +14,9 @@ TypeScript 6.0 deprecated a set of options and changed several defaults. TypeScr
 
 `upgradeNotes` separates the two kinds. A removed option stops the build. The list is `target` below ES2015, `downlevelIteration`, `moduleResolution` set to `node`, `node10` or `classic`, `module` set to `amd`, `umd`, `system` or `none`, `baseUrl`, `outFile`, and turning `esModuleInterop`, `allowSyntheticDefaultImports` or `alwaysStrict` off.
 
-A new default needs a decision instead. `strict` is true, so old code meets null checks and implicit `any` at once. `types` is `[]`, so globals from `@types/node` or a test runner disappear until you name the packages; `["*"]` restores loading all of them on 7, and TypeScript 5 rejects that value. `rootDir` is the folder of the `tsconfig.json`, so a project that compiled `src/index.ts` to `out/index.js` now gets error 5011 and `out/src/index.js`. `module` is `esnext`. An import of a file that is not there, such as a stylesheet with no declaration, is now checked.
+A new default needs a decision instead. `strict` is true, so old code meets null checks and implicit `any` at once. `types` is `[]`, so globals from `@types/node` or a test runner disappear until you name the packages; `["*"]` restores loading all of them on 7, and TypeScript 5 rejects that value. `rootDir` is the folder of the `tsconfig.json`, so a project that compiled `src/index.ts` to `out/index.js` now gets error 5011 and `out/src/index.js`. `module` is `esnext`. A side effect import such as `import "./theme.css"` is now an error when no declaration covers the file, even if the file exists.
 
-Order matters. One clean setting for a CommonJS library, `moduleResolution: "bundler"` with `module: "commonjs"`, is accepted only from TypeScript 6. Upgrade to 6 first, change the config there, then move to 7.
+Order matters. One setting for a CommonJS project, `moduleResolution: "bundler"` with `module: "commonjs"`, is accepted only from TypeScript 6. For a package you publish, the TypeScript guide recommends `module: "node18"`. Upgrade to 6 first, change the config there, then move to 7.
 
 ## The code
 
@@ -93,7 +93,7 @@ Compare the output, not only the errors: build with both versions and diff the f
 5. Why was `baseUrl` removed, and what replaces it? *Hint:* It also resolved bare imports that fail at run time. *Follow-up:* Write the new `paths` for a `src` prefix.
 6. Your lint setup fails on TypeScript 7 while `tsc` passes. Why? *Hint:* It uses the compiler as a library, and that interface changed. *Follow-up:* How do you run both versions side by side?
 7. How would you prove the upgrade changed no behaviour? *Hint:* Build with both and compare the files and their contents. *Follow-up:* What can still differ at run time if output matches?
-8. Why go through 6 and not straight to 7? *Hint:* Six warns, and accepts settings five rejects and seven requires. *Follow-up:* What would you do on a monorepo where one package cannot move?
+8. Why go through 6 and not straight to 7? *Hint:* TypeScript 6 lets you silence the old options for a while and already accepts their replacements. *Follow-up:* What would you do on a monorepo where one package cannot move?
 
 ## Red flags
 
@@ -116,6 +116,6 @@ Stuck? Peek at the reference solutions on the [solutions branch](https://github.
 
 ## Go further
 
-- [Chapter 144](../144-inference-and-generics/) (inference): what the stricter defaults check
+- [Chapter 146](../146-variance-and-assignability/) (variance): what `strictFunctionTypes`, one part of `strict`, rejects
 - [Chapter 149](../149-type-check-performance/) (type-check speed): why teams want the native compiler
 - [Chapter 151](../151-types-for-published-packages/) (published types): what your users see after you upgrade

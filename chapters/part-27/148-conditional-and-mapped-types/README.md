@@ -68,11 +68,11 @@ RESULT: the loose type rejected 0 of 5 wrong calls; the path type rejected 5 of 
 
 A computed type costs something each time someone reads it. Error messages show the computed shape (`Record<"x" | "y", ...>`) and not your intent, and a type nobody on the team can change is a liability. Use one where a string or a key list is already the source of truth and mistakes are likely: routes, event names, translation keys, query builders.
 
-The type is a second parser, and it must agree with the run-time one. Here both say a name runs to the next slash. A regular expression that stopped at a dot, beside a type that did not, would accept calls that fail. The type also cannot see values. `encodeURIComponent` leaves dots alone, and the URL parser treats `.` and `..` as directions, so `..` as a user id would drop `users` from the path. `buildPath` rejects both at run time.
+The type is a second parser, and it must agree with the run-time one. Here both say a name runs to the next slash. They still differ on an empty name, so pass a path and not a full URL: the type reads the colon in `https:` as a name. A regular expression that stopped at a dot, beside a type that did not, would accept calls that fail. The type also cannot see values. `encodeURIComponent` leaves dots alone, and the URL parser treats `.` and `..` as directions, so `..` as a user id would drop `users` from the path. `buildPath` rejects both at run time.
 
-Inside a generic function the compiler cannot narrow to the computed type, so the body casts once. Keep the cast next to a test.
+Inside a generic function the compiler cannot narrow to a conditional return type, so such a function usually needs a cast. Keep the cast next to a test. Keep the cast next to a test.
 
-**Model limits:** no optional segments, wildcards, patterns or query string, and one name per segment. The measurements are of TypeScript 7.1.2 on small files.
+**Model limits:** `getters` assumes every key is present: a missing optional property still gets a getter in the type and none in the object. no optional segments, wildcards, patterns or query string, and one name per segment. The measurements are of TypeScript 7.1.2 on small files.
 
 ## How it's done in production
 

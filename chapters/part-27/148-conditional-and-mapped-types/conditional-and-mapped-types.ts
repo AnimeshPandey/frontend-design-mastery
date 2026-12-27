@@ -12,7 +12,7 @@ export type ParamNames<Path extends string> = Path extends `${string}:${infer Ta
 
 type Values = Record<string, string | number>;
 
-/** What follows the path in a call: nothing, or exactly the named values. */
+/** What follows the path in a call: nothing, or an object with the named values. */
 export type PathArgs<Path extends string> = string extends Path
   ? [params?: Values]
   : [ParamNames<Path>] extends [never]
@@ -34,7 +34,7 @@ export function buildPathLoose(path: string, params: Values = {}): string {
 
 /** The path's own text decides what else the call must pass. */
 export function buildPath<Path extends string>(path: Path, ...args: PathArgs<Path>): string {
-  return fill(path, (args[0] ?? {}) as Values);
+  return fill(path, args[0] ?? {});
 }
 
 /** Distributes: a union goes through one member at a time. */

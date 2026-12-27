@@ -208,7 +208,7 @@ Each term has a short definition and links to the chapters that teach it. Run th
 ## T
 
 - **tag invalidation**: Labelling cached queries with tags, such as `order:42`, and having each mutation name the tags it affects. Only matching queries refetch. ([46](../chapters/part-13/46-query-cache-and-invalidation/))
-- **tail-recursive conditional type**: A recursive conditional type whose recursive call is the whole branch. The compiler loops over it and allows far deeper recursion than when the call is wrapped in something else. ([149](../chapters/part-27/149-type-check-performance/))
+- **tail-recursive conditional type**: A recursive conditional type whose recursive call is the whole branch. The compiler loops over it and allows far deeper recursion than when the result is spread or joined into a new string. ([149](../chapters/part-27/149-type-check-performance/))
 - **three-way merge**: Merging two edited versions using the version both started from, so changes on each side are kept and only overlapping changes conflict. AI editors use the version the model read as the base when people keep typing while it writes. ([107](../chapters/part-22/107-reviewing-ai-edits/), [57](../chapters/part-15/57-crdt-and-ot-basics/))
 - **throttle**: Running a function at most once per interval during a burst of calls, optionally on the leading and trailing edges. It suits scroll and resize handlers that need regular updates. ([01](../chapters/part-01/01-debounce-throttle/))
 - **token bucket**: A limiter that refills at a fixed rate up to a size and lets a request through while enough tokens remain. Buckets per tenant, sized in model tokens rather than requests, stop one tenant from using everyone's provider quota. ([111](../chapters/part-22/111-the-model-gateway/))

@@ -10,9 +10,9 @@ The editor takes seconds to underline a mistake, and the type check in CI has cr
 
 ![Diagram: measure, then find the big number, then change one thing](diagram.svg)
 
-`tsc --extendedDiagnostics` prints how many files were in the program, how many types were created, how many generic instantiations ran, and how long each phase took. The times change between machines and runs. The counts do not, so compare those when you try a change, and time the result once on the machine that matters.
+`tsc --extendedDiagnostics` prints how many files were in the program, how many types were created, how many generic instantiations ran, and how long each phase took. The times change between machines and runs. The counts stay the same for the same files, compiler version and `--checkers` setting, so keep those fixed, compare counts, and time the result once on the machine that matters.
 
-Three things usually make the counts large. The first is declarations you did not write: the DOM library and every `.d.ts` in `node_modules` are checked unless `skipLibCheck` is on. It saves the work, and it also stops checking your own `.d.ts` files, which the demo shows with a missing type name that goes unreported.
+Three things usually make the counts large. The first is declarations you did not write: the DOM library and every `.d.ts` your program pulls in from `node_modules` are checked unless `skipLibCheck` is on. It saves the work, and it also stops checking your own `.d.ts` files, which the demo shows with a missing type name that goes unreported.
 
 The second is multiplication. A template type over three unions has one member for each combination, and ten, twenty and forty literals per part give a thousand, eight thousand and sixty-four thousand. At 125,000 the compiler gives up with error 2590.
 
@@ -78,7 +78,7 @@ RESULT: skipping library checks took an empty browser program from 28,192 types 
 
 Work in this order: measure, find which count is large, change one thing, measure again. `--extendedDiagnostics` says how much work there is. `--generateTrace` writes a trace that shows which files and types it was spent on. `--explainFiles` says why a file is in the program at all, which often finds a test folder or a build output that `include` swept up.
 
-`skipLibCheck` is the cheapest change and the one with a real loss: keep your hand-written declarations in `.ts` files, or check them in a separate run. Project references and `--incremental` avoid repeating work and add build configuration that someone has to own. TypeScript 7 checks in parallel and has a `--checkers` setting; it shortens the wait and does not make a program smaller. A faster transpiler in the build does not type check at all, so it changes how quickly code runs and not how quickly mistakes are found.
+`skipLibCheck` is the cheapest change and the one with a real loss: keep your hand-written declarations in `.ts` files, or check them in a separate run. Project references and `--incremental` avoid repeating work and add build configuration that someone has to own. TypeScript 7 checks in parallel and has a `--checkers` setting; it shortens the wait and does not make a program smaller. A faster transpiler in the build does not type check at all, so it changes how soon your code runs and not how soon a type mistake is found.
 
 **Model limits:** tiny programs, one thread, TypeScript 7.1.2. The counts in the demo are for these files and flags. They show direction and limits, not what your project will save, and a count is not a time.
 
@@ -96,7 +96,7 @@ Work in this order: measure, find which count is large, change one thing, measur
 3. Why can a small template literal type stop the build? *Hint:* The members are the product of the union sizes, not the sum. *Follow-up:* What would you use instead for product codes?
 4. What makes a recursive type tail recursive? *Hint:* A branch returns the recursive call with nothing done to it. *Follow-up:* Rewrite a wrapping type with an accumulator parameter.
 5. Why would adding return types make a build faster? *Hint:* The compiler writes a name instead of the whole inferred shape. *Follow-up:* Where is this worth enforcing with a lint rule?
-6. The editor is slow but CI is fine. What differs? *Hint:* The editor checks on every edit, inside one large program. *Follow-up:* How would project references change that?
+6. The editor is slow but CI is fine. What differs? *Hint:* The editor keeps one large program loaded and rechecks the open file as you type. *Follow-up:* How would project references change that?
 7. A library upgrade doubled check time. How do you find the cause? *Hint:* Compare counts before and after, then read a trace. *Follow-up:* What can you do if the types are not yours?
 8. Does moving the build to esbuild or SWC fix slow types? *Hint:* They remove types without checking them at all. *Follow-up:* Where does type checking run after that change?
 
@@ -106,7 +106,7 @@ Work in this order: measure, find which count is large, change one thing, measur
 - `skipLibCheck` turned on while hand-written `.d.ts` files carry real types
 - A union built by multiplying other unions, in a type every component imports
 - Treating a fast transpiler as a type check
-- Raising recursion workarounds instead of bounding what the type has to compute
+- Working around recursion limits instead of limiting what the type has to compute
 
 ## Challenges
 
