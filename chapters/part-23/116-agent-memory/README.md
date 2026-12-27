@@ -100,7 +100,7 @@ Every scope boundary costs some recall: a project memory is safer and forgets mo
 - [Claude: memory](https://claude.com/resources/articles/memory) and [using chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context): memory per project, incognito chats, admin controls
 - [Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt): saved memories, chat history, and what deleting a chat does
 - [Microsoft Copilot: manage personalization and memory](https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory): where memories are stored, retention and admin controls
-- [OWASP LLM01: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): injected instructions from documents
+- [OWASP LLM01:2026: prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/): injected instructions from documents
 - [GDPR Article 17: right to erasure](https://gdpr-info.eu/art-17-gdpr/): what deletion has to cover
 
 ## Interview angle
