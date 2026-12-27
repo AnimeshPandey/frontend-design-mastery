@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.7.0
+
+One more chapter in Part 29, AI agents on the server: 159 chapters in 29 parts, 38 mocks, 636 quiz questions and 1272 flashcards.
+
+- 159 retrieval you can measure: two ways to cut pages, keyword, meaning and fused ranking, recall at 3 and mean reciprocal rank on a marked question set, with challenges.
+
 ## v3.6.1
 
 The two challenges in chapter 158 have titles in the same shape as every other chapter, so the Casebook can read them. The contract check now requires that shape.
