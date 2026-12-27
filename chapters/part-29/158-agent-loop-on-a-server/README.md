@@ -102,8 +102,8 @@ RESULT: A bare loop answered 870 of 963 and left 31 runs that never end.
 
 ## Challenges
 
-1. `isRepeating`: it takes a list of calls, each `{ name, args }`, and a number `n`. Return true when the last `n` calls have the same name and arguments, whatever the order of the keys. With fewer than `n` calls, return false.
-2. `fitHistory`: it takes messages, each `{ id, kind, tokens }`, and a maximum. While the total is over the maximum, set the oldest `tool_result` to 10 tokens, standing for a short note that it was removed. Keep every message in place, never change the newest `tool_result` and return a new array. If it still does not fit, throw an error that says `cannot fit`. On a real API, changing earlier messages also breaks the cached prefix.
+1. **`isRepeating`**: it takes a list of calls, each `{ name, args }`, and a number `n`. Return true when the last `n` calls have the same name and arguments, whatever the order of the keys. With fewer than `n` calls, return false.
+2. **`fitHistory`**: it takes messages, each `{ id, kind, tokens }`, and a maximum. While the total is over the maximum, set the oldest `tool_result` to 10 tokens, standing for a short note that it was removed. Keep every message in place, never change the newest `tool_result` and return a new array. If it still does not fit, throw an error that says `cannot fit`. On a real API, changing earlier messages also breaks the cached prefix.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-29/158-agent-loop-on-a-server).
 
