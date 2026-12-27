@@ -1,6 +1,6 @@
 # Chapters
 
-143 chapters in 26 parts. Each part folder has a README listing its chapters and what each demo proves; the full table is in the [main README](../README.md).
+147 chapters in 27 parts. Each part folder has a README listing its chapters and what each demo proves; the full table is in the [main README](../README.md).
 
 | Part | Name | Chapters | Count |
 |---|---|---|---|
@@ -30,3 +30,4 @@
 | [24](part-24/) | [Regulated enterprise frontends](part-24/) | 120-127 | 8 |
 | [25](part-25/) | [Frontend cybersecurity](part-25/) | 128-135 | 8 |
 | [26](part-26/) | [Security architecture and trust](part-26/) | 136-143 | 8 |
+| [27](part-27/) | [TypeScript](part-27/) | 144-147 | 4 |

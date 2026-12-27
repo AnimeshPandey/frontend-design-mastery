@@ -8841,5 +8841,153 @@
       "vary",
       "cache"
     ]
+  },
+  {
+    "concept": "Type argument inference",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "inferred",
+      "type parameters"
+    ]
+  },
+  {
+    "concept": "keyof constraints",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "keyof"
+    ]
+  },
+  {
+    "concept": "NoInfer",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "noinfer"
+    ]
+  },
+  {
+    "concept": "const type parameters",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "const type parameter"
+    ]
+  },
+  {
+    "concept": "satisfies operator",
+    "chapter": "144",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "satisfies"
+    ]
+  },
+  {
+    "concept": "Discriminated unions",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "discriminated union"
+    ]
+  },
+  {
+    "concept": "Exhaustiveness checking",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "assertnever",
+      "never"
+    ]
+  },
+  {
+    "concept": "Type predicates",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "type predicate"
+    ]
+  },
+  {
+    "concept": "Narrowing",
+    "chapter": "145",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "narrows"
+    ]
+  },
+  {
+    "concept": "Covariance and contravariance",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "covariance",
+      "contravariance"
+    ]
+  },
+  {
+    "concept": "strictFunctionTypes",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "strictfunctiontypes"
+    ]
+  },
+  {
+    "concept": "Excess property checks",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "excess property"
+    ]
+  },
+  {
+    "concept": "Variance annotations",
+    "chapter": "146",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "producer<out t>"
+    ]
+  },
+  {
+    "concept": "Type erasure",
+    "chapter": "147",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "erased"
+    ]
+  },
+  {
+    "concept": "Runtime schema validation",
+    "chapter": "147",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "schema",
+      "parse"
+    ]
+  },
+  {
+    "concept": "Types derived from schemas",
+    "chapter": "147",
+    "also": [],
+    "category": "TypeScript",
+    "terms": [
+      "infer<typeof order>"
+    ]
   }
 ]
