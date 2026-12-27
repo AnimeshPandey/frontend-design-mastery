@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.4.0
+
+Four more TypeScript chapters: 151 chapters in 27 parts, 38 mocks, 604 quiz questions and 1208 flashcards.
+
+- 148 conditional and mapped types, 149 type-check performance, 150 migrating to TypeScript 6 and 7, 151 types for published packages.
+- `lib/tsc.ts` runs the compiler's command line for TypeScript 5 or 7 over a temporary project, so a demo can count types, compare emitted files and resolve a fake package the way a consumer would.
+- Six glossary entries: conditional exports, conditional type, declaration file, distributive conditional type, mapped type and tail-recursive conditional type.
+- The TypeScript study track now covers weeks 23 and 24.
+
+## v3.3.1
+
+Three quiz prompts in Part 27 wrote generics with angle brackets, which the Casebook reads as markup. They are reworded, and the contract check now rejects `<` before a letter in any quiz prompt or option.
+
 ## v3.3.0
 
 TypeScript: 147 chapters in 27 parts, 38 mocks, 588 quiz questions and 1176 flashcards.

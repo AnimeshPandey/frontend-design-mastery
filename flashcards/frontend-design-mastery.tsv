@@ -1175,3 +1175,35 @@ A response fails validation in production. What should the user see?	Depends on 
 Should a client reject unknown fields?	Usually not, or every additive server change breaks older clients.	When is strict rejection right, for example for input you will send back?	ch147 level::L5 difficulty::hard
 How does a discriminated union change validation?	Read the tag first, then validate the matching shape, and handle an unknown tag on purpose.	What happens when the server adds a variant before the client deploys?	ch147 level::L5 difficulty::hard
 Your validator is slow on a 5 MB response. Options?	Validate the envelope and what you read, page or stream the data, compile the schema, or move parsing to a worker.	What do you give up with each?	ch147 level::L5 difficulty::hard
+When does a conditional type distribute over a union?	Only when the checked type is a bare type parameter.	How do you stop it, and when would you want to?	ch148 level::L5 difficulty::hard
+Why does `IsNever<T>` need square brackets to work?	`never` is the union with no members at all.	How would you detect `any` instead?	ch148 level::L5 difficulty::hard
+What does `infer` do inside a conditional type?	It declares a type variable that the match fills in.	What does `ReturnType` give for an overloaded function?	ch148 level::L5 difficulty::hard
+How do you turn keys like `name` into `getName`?	Remap the key with `as`, `Capitalize` and a template literal.	How would you drop some keys in the same pass?	ch148 level::L5 difficulty::hard
+A route helper typed from strings accepts any arguments. Why?	The path has widened to `string` somewhere before the call.	How do you keep route strings literal across modules?	ch148 level::L5 difficulty::hard
+What does a mapped type over `keyof T` keep that `Record` does not?	The `readonly` and optional modifiers of each property.	Write `Mutable<T>` and `Required<T>`.	ch148 level::L5 difficulty::hard
+Your function's return type is conditional on its input. What is awkward about writing the body?	The compiler cannot narrow the type parameter, so you assert.	When would overloads be the better choice?	ch148 level::L5 difficulty::hard
+Types pass, and a URL still hits the wrong endpoint. How?	Types check names, never the values put into them.	Which values change a path even after encoding?	ch148 level::L5 difficulty::hard
+The type check got slow. What do you do first?	Measure with `--extendedDiagnostics` and find which count is large.	Which count would a huge union raise?	ch149 level::L6 difficulty::expert
+What does `skipLibCheck` skip, exactly?	Checking of every declaration file, including the ones you wrote.	How would you keep your own declarations checked?	ch149 level::L6 difficulty::expert
+Why can a small template literal type stop the build?	The members are the product of the union sizes, not the sum.	What would you use instead for product codes?	ch149 level::L6 difficulty::expert
+What makes a recursive type tail recursive?	A branch returns the recursive call with nothing done to it.	Rewrite a wrapping type with an accumulator parameter.	ch149 level::L6 difficulty::expert
+Why would adding return types make a build faster?	The compiler writes a name instead of the whole inferred shape.	Where is this worth enforcing with a lint rule?	ch149 level::L6 difficulty::expert
+The editor is slow but CI is fine. What differs?	The editor keeps one large program loaded and rechecks the open file as you type.	How would project references change that?	ch149 level::L6 difficulty::expert
+A library upgrade doubled check time. How do you find the cause?	Compare counts before and after, then read a trace.	What can you do if the types are not yours?	ch149 level::L6 difficulty::expert
+Does moving the build to esbuild or SWC fix slow types?	They remove types without checking them at all.	Where does type checking run after that change?	ch149 level::L6 difficulty::expert
+What breaks when a project upgrades from TypeScript 5 to 7?	Removed options fail loudly and new defaults change behaviour quietly.	Which of the quiet ones would reach production?	ch150 level::L5 difficulty::hard
+The upgrade shows hundreds of errors about `process` and `describe`. Why?	`types` now defaults to an empty list.	Why is listing packages better than loading all?	ch150 level::L5 difficulty::hard
+After upgrading, the published package has `dist/src/index.js`. What happened?	`rootDir` is now the config's folder.	What test would catch this before publishing?	ch150 level::L5 difficulty::hard
+Would you upgrade and turn on `strict` in one change?	No, keep the compiler change and the code change apart.	How would you ratchet a large codebase?	ch150 level::L5 difficulty::hard
+Why was `baseUrl` removed, and what replaces it?	It also resolved bare imports that fail at run time.	Write the new `paths` for a `src` prefix.	ch150 level::L5 difficulty::hard
+Your lint setup fails on TypeScript 7 while `tsc` passes. Why?	It uses the compiler as a library, and that interface changed.	How do you run both versions side by side?	ch150 level::L5 difficulty::hard
+How would you prove the upgrade changed no behaviour?	Build with both and compare the files and their contents.	What can still differ at run time if output matches?	ch150 level::L5 difficulty::hard
+Why go through 6 and not straight to 7?	TypeScript 6 lets you silence the old options for a while and already accepts their replacements.	What would you do on a monorepo where one package cannot move?	ch150 level::L5 difficulty::hard
+A package has types, and a user gets "no declaration file". Why?	Their resolver follows `exports`, which hides the top level `types`.	How would you catch this before publishing?	ch151 level::L6 difficulty::expert
+Why does the order of keys in `exports` matter?	Conditions are tried in order and the first usable match wins.	Where do `types` and `default` go?	ch151 level::L6 difficulty::expert
+What is wrong with one `.d.ts` for a dual package?	A declaration file has one format, and there are two.	Which users see the error and which do not?	ch151 level::L6 difficulty::expert
+Is adding a member to a union a breaking change?	For code that reads it, yes; for code that writes it, no.	What policy would you write down?	ch151 level::L6 difficulty::expert
+You added a property to a returned object. Who can break?	Anyone who builds that object themselves, usually in tests.	How could the library make that easier?	ch151 level::L6 difficulty::expert
+Why would `interface` to `type` break a user?	An interface can be reopened by declaring it again, and a type alias cannot.	When do you want to stop augmentation on purpose?	ch151 level::L6 difficulty::expert
+How would you test that a release does not break types?	Compile sample consumers against the packed package, old and new.	What goes into the sample consumer?	ch151 level::L6 difficulty::expert
+Would you publish only ES modules today?	It depends on which runtimes and tools your users have.	What do you check before dropping CommonJS?	ch151 level::L6 difficulty::expert
