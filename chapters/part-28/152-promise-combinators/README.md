@@ -20,7 +20,7 @@ Failure is easy here because a promise settles only once. `all` passes `reject` 
 
 `race` shows the same rule with less code. It passes `resolve` and `reject` to every input, so whatever settles first decides the result. With no inputs nothing decides it, and it stays pending, which is also what `Promise.race([])` does.
 
-The other two built in combinators change only the failure rule. `allSettled` records each outcome and never rejects. `any` fulfils with the first success and rejects with an `AggregateError` when every input fails.
+The other two built in combinators use the same parts with different rules. `allSettled` records each outcome and never rejects. `any` fulfils with the first success and rejects with an `AggregateError` when every input fails.
 
 ## The code
 

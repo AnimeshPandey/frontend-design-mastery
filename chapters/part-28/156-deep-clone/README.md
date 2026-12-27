@@ -12,7 +12,7 @@ A settings form copies the saved object so that Cancel can throw the edits away.
 
 A deep clone has to answer three questions for each value: what type is it, have I copied it already, and can I copy it honestly.
 
-Primitives are returned as they are. `Date`, `RegExp`, `Map`, `Set` and arrays each need their own constructor, because their content is not in enumerable string keys. A map from original to copy answers the second question. The copy is recorded before its children are walked, which lets a cycle end, and a second reference to the same object gets the same copy.
+Primitives are returned as they are. `Date`, `RegExp`, `Map`, `Set` and arrays each need their own constructor. A plain object built from their keys would lose the type, and for the first four it would lose the content too. A map from original to copy answers the second question. The copy is recorded before its children are walked, which lets a cycle end, and a second reference to the same object gets the same copy.
 
 The third question is where `deepClone` throws. A function cannot be copied, and an instance of a class may hold private state that no outside code can read, so returning a plain object would be a quiet lie. Plain objects are copied with `Object.defineProperty`, which creates an ordinary key even when its name is `__proto__`.
 
@@ -55,7 +55,7 @@ RESULT: values changed with no error: key loop 5, JSON 7, structuredClone 1, dee
 
 Every deep copy costs time and memory in proportion to the whole graph, including the parts nobody will change. State libraries avoid that by copying only the path to the value that changed and sharing the rest. A copy through JSON is still right when the data came from JSON and goes back to it. Throwing on unknown types makes failures visible and means the function needs a new branch for each type the app adds.
 
-**Model limits:** `deepClone` copies enumerable string keys only, so symbol keys, getters and property flags are not preserved. It does not handle typed arrays, `Error`, `Blob` or other platform objects, and it recurses, so a very deep structure can overflow the stack.
+**Model limits:** `deepClone` copies enumerable string keys only, so symbol keys, getters and property flags are not preserved. Extra properties set on a `Date`, `Map` or `Set` are not copied. It does not handle typed arrays, `Error`, `Blob` or other platform objects, and it recurses, so a very deep structure can overflow the stack.
 
 ## How it's done in production
 

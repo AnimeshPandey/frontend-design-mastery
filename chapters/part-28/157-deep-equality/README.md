@@ -53,7 +53,7 @@ RESULT: wrong answers out of 9: JSON text 7, key loop 6, node:util 0, deepEqual 
 
 A deep comparison walks everything when the values are equal, which is the common case for an unsaved changes check, so running it on each keystroke over a large form costs real time. Comparing by reference is instant and works when updates always create new objects along the changed path. Often the better design tracks which fields were edited instead of comparing at all.
 
-**Model limits:** `Map` keys and `Set` members are matched by identity, so two sets of equal objects count as different, which is not what `isDeepStrictEqual` does. Cycles overflow the stack, and symbol keys, getters, typed arrays and errors are not handled.
+**Model limits:** `Map` keys and `Set` members are matched by identity, so two sets of equal objects count as different, which is not what `isDeepStrictEqual` does. Cycles overflow the stack, and symbol keys are ignored. A value that keeps its content outside its own keys, such as an error, a URL, an `ArrayBuffer`, a wrapped number or a class with private fields, can compare as equal when the content differs.
 
 ## How it's done in production
 

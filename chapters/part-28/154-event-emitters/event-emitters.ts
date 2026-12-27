@@ -52,10 +52,15 @@ export function createEmitter<E>(): Emitter<E> {
   return {
     on: (name, listener) => add(name, listener, listener),
     once(name, listener) {
-      return add(name, listener, (value: any) => {
-        off(name, listener);
+      // An outer emit still holds `run` in its copy after it has fired.
+      let done = false;
+      const run = (value: any) => {
+        if (done) return;
+        done = true;
+        if (map(name).get(listener) === run) off(name, listener);
         listener(value);
-      });
+      };
+      return add(name, listener, run);
     },
     off,
     emit(name, value) {

@@ -1237,7 +1237,7 @@ How do you avoid leaks with subscriptions?	Return an unsubscribe function or tak
 Does `emit` call listeners synchronously?	In both real emitters, yes.<br><br><i>Follow-up:</i> What changes if you defer them?	fdm ch154 level::L4 difficulty::medium	fdm-154-6
 How do you type event names and payloads?	One type maps each name to its value.<br><br><i>Follow-up:</i> What stops a wrong payload at compile time?	fdm ch154 level::L4 difficulty::medium	fdm-154-7
 When would you not use an emitter?	When the flow has one known consumer.<br><br><i>Follow-up:</i> What makes event chains hard to debug?	fdm ch154 level::L4 difficulty::medium	fdm-154-8
-Build an LRU cache with constant time operations.	A `Map` remembers insertion order.<br><br><i>Follow-up:</i> How would you do it in a language without that?	fdm ch155 level::L5 difficulty::hard	fdm-155-1
+Build an LRU cache with constant time operations.	A map for lookup and a doubly linked list for order.<br><br><i>Follow-up:</i> When is a `Map` alone good enough?	fdm ch155 level::L5 difficulty::hard	fdm-155-1
 Why must `get` change the cache?	A read also counts as a use.<br><br><i>Follow-up:</i> What policy results if it does not?	fdm ch155 level::L5 difficulty::hard	fdm-155-2
 What is wrong with `JSON.stringify` as a key?	Several values share one text.<br><br><i>Follow-up:</i> How do you key a function argument?	fdm ch155 level::L5 difficulty::hard	fdm-155-3
 A memoised function returns `undefined`. Does it run again?	Ask whether the key exists, not whether the value is truthy.<br><br><i>Follow-up:</i> Which other values hit this bug?	fdm ch155 level::L5 difficulty::hard	fdm-155-4

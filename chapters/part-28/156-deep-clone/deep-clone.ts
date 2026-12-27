@@ -21,6 +21,10 @@ export function deepClone<T>(value: T): T {
     if (typeof source !== "object" || source === null) return source;
     const done = copies.get(source);
     if (done !== undefined) return done;
+    // Checked first, so a subclass of Date, Map, Set or Array is refused too.
+    const proto = Object.getPrototypeOf(source);
+    const known = [Object.prototype, Array.prototype, Date.prototype, RegExp.prototype, Map.prototype, Set.prototype, null];
+    if (!known.includes(proto)) throw new TypeError(`cannot clone ${proto.constructor?.name ?? "this object"}`);
     const save = <C>(copy: C): C => {
       copies.set(source, copy);
       return copy;
@@ -39,11 +43,7 @@ export function deepClone<T>(value: T): T {
       return copy;
     }
 
-    const proto = Object.getPrototypeOf(source);
     const isArray = Array.isArray(source);
-    if (!isArray && proto !== Object.prototype && proto !== null) {
-      throw new TypeError(`cannot clone ${proto.constructor?.name ?? "this object"}`);
-    }
     const copy = save(isArray ? new Array(source.length) : Object.create(proto));
     for (const key of Object.keys(source)) {
       // defineProperty, so that a key named "__proto__" stays a key.

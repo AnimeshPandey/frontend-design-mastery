@@ -4,7 +4,7 @@
 
 ## The problem
 
-A `once` listener works in the first test. Then a save button stops updating the status bar, and only on the first save. The emitter removed the `once` listener from the array it was looping over, every later entry moved down one place, and the loop skipped the next one. A second bug sits beside it: `off` with a `once` listener cannot find the wrapper, `indexOf` answers -1, and `splice(-1, 1)` removes an unrelated listener. The demo shows the skipped listener in two of five cases.
+A `once` listener works in the first test. Then a save button stops updating the status bar, and only on the first save. The emitter removed the `once` listener from the array it was looping over, every later entry moved down one place, and the loop skipped the next one. A second bug sits beside it: `off` with a `once` listener cannot find the wrapper, `indexOf` answers -1, and `splice(-1, 1)` removes an unrelated listener. The demo shows the skipped listener in its first case.
 
 ## How it works
 
@@ -81,7 +81,7 @@ Copying on every emit costs an array per call. It is worth it for user interface
 ## Challenges
 
 1. **`waitFor`**: a promise for the next value of an event, which rejects and unsubscribes when an `AbortSignal` aborts.
-2. **`withAny`**: wrap an emitter so that one handler hears every event and can stop listening.
+2. **`withAny`**: wrap an emitter so that one handler hears every event, before the named listeners do, and can stop listening.
 
 ```bash
 npx vitest run --config vitest.challenges.config.ts 154-event

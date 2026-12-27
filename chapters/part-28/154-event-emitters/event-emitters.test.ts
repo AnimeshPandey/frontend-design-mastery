@@ -49,6 +49,27 @@ describe("createEmitter", () => {
     expect(emitter.count("save")).toBe(1);
   });
 
+  it("runs a once listener once when the event is emitted again from inside", () => {
+    const emitter = createEmitter<Events>();
+    const seen: number[] = [];
+    emitter.on("save", (n) => void (n === 1 && emitter.emit("save", 2)));
+    emitter.once("save", (n) => seen.push(n));
+    emitter.emit("save", 1);
+    expect(seen).toEqual([2]);
+  });
+
+  it("does not let a fired once remove the listener that was added again", () => {
+    const emitter = createEmitter<Events>();
+    const listener = () => {};
+    emitter.on("save", () => {
+      emitter.off("save", listener);
+      emitter.on("save", listener);
+    });
+    emitter.once("save", listener);
+    emitter.emit("save", 1);
+    expect(emitter.count("save")).toBe(2);
+  });
+
   it("runs the rest when one throws, then reports", () => {
     const emitter = createEmitter<Events>();
     const seen: number[] = [];

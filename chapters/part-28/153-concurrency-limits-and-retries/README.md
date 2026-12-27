@@ -14,7 +14,7 @@ A combinator cannot limit anything, because the promises it receives are already
 
 A pool is a few workers sharing one cursor. Each worker takes the next index, awaits the task, writes the result into that index and takes another. JavaScript runs one callback at a time, so `next++` needs no lock. There are never more tasks in flight than there are workers. When a task fails, a flag stops the workers from taking more. The ones already running finish, because nothing here can stop them.
 
-Retrying has its own two rules. Wait longer after each failure, doubling up to a cap, so a struggling service gets room. Then pick a random point under that ceiling, which spreads clients that failed at the same moment. With 100 clients and a 1,000 ms base, the busiest 100 ms window holds 100 retries without randomness and 12 with it.
+Retrying has its own two rules. Wait longer after each failure, doubling up to a cap, so a struggling service gets room. Then pick a random point under that ceiling, which spreads clients that failed at the same moment. With 100 clients and a 1,000 ms base, and time cut into slices of 100 ms, the busiest slice holds 100 retries without randomness and 12 with it.
 
 Not every failure should be retried. A request the server calls invalid will be invalid again, so `shouldRetry` decides. Writes need more care: repeating one is safe only if the server can recognise the repeat.
 
@@ -43,10 +43,10 @@ all at once   8          40
 batches of 4  4          80     
 pool of 4     4          50     
 [2/2] First retry of 100 clients, base wait 1,000 ms
-wait before retrying       most retries in one 100 ms window
--------------------------  ---------------------------------
-exactly the backoff        100                              
-random, up to the backoff  12                               
+wait before retrying       most retries in one 100 ms slice
+-------------------------  --------------------------------
+exactly the backoff        100                             
+random, up to the backoff  12                              
 
 RESULT: at a limit of 4 the pool finished at 50 ms and fixed batches at 80 ms.
         jitter cut the busiest retry window from 100 requests to 12.

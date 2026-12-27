@@ -47,6 +47,8 @@ describe("deepClone", () => {
     class Money {}
     expect(() => deepClone({ f: () => 1 })).toThrow(TypeError);
     expect(() => deepClone(new Money())).toThrow(/Money/);
+    class Tags extends Set<string> {}
+    expect(() => deepClone({ tags: new Tags() })).toThrow(/Tags/);
   });
 });
 

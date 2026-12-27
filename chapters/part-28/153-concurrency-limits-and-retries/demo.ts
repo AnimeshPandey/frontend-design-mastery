@@ -34,7 +34,7 @@ table(
   ],
 );
 
-/** The most retries that land in any 100 ms window. */
+/** Cut time into 100 ms slices and count the retries in the busiest one. */
 function busiest(delays: number[]): number {
   const buckets = new Map<number, number>();
   for (const delay of delays) {
@@ -49,7 +49,7 @@ const rng = mulberry32(42);
 const fixed = busiest(Array.from({ length: 100 }, () => 1000));
 const jitter = busiest(Array.from({ length: 100 }, () => backoffDelay(0, { base: 1000, cap: 30_000, random: () => rng.next() })));
 table(
-  ["wait before retrying", "most retries in one 100 ms window"],
+  ["wait before retrying", "most retries in one 100 ms slice"],
   [
     ["exactly the backoff", fixed],
     ["random, up to the backoff", jitter],

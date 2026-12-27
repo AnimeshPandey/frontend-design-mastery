@@ -1231,7 +1231,7 @@ How do you avoid leaks with subscriptions?	Return an unsubscribe function or tak
 Does `emit` call listeners synchronously?	In both real emitters, yes.	What changes if you defer them?	ch154 level::L4 difficulty::medium
 How do you type event names and payloads?	One type maps each name to its value.	What stops a wrong payload at compile time?	ch154 level::L4 difficulty::medium
 When would you not use an emitter?	When the flow has one known consumer.	What makes event chains hard to debug?	ch154 level::L4 difficulty::medium
-Build an LRU cache with constant time operations.	A `Map` remembers insertion order.	How would you do it in a language without that?	ch155 level::L5 difficulty::hard
+Build an LRU cache with constant time operations.	A map for lookup and a doubly linked list for order.	When is a `Map` alone good enough?	ch155 level::L5 difficulty::hard
 Why must `get` change the cache?	A read also counts as a use.	What policy results if it does not?	ch155 level::L5 difficulty::hard
 What is wrong with `JSON.stringify` as a key?	Several values share one text.	How do you key a function argument?	ch155 level::L5 difficulty::hard
 A memoised function returns `undefined`. Does it run again?	Ask whether the key exists, not whether the value is truthy.	Which other values hit this bug?	ch155 level::L5 difficulty::hard
