@@ -39,3 +39,20 @@ export function consumerBreaks(before: string, after: string, consumer: readonly
   const now = failing(after);
   return consumer.filter((_, i) => now.has(i) && !already.has(i));
 }
+
+/** An `exports` map that gives each module format its own code and declarations. */
+export function dualExports(name: string): Exports {
+  return {
+    ".": {
+      import: { types: `./dist/${name}.d.ts`, default: `./dist/${name}.js` },
+      require: { types: `./dist/${name}.d.cts`, default: `./dist/${name}.cjs` },
+    },
+  };
+}
+
+/** `major` if a consumer line breaks, `patch` if the declarations say the same, `minor` otherwise. */
+export function releaseType(before: string, after: string, consumer: readonly string[]): "major" | "minor" | "patch" {
+  if (consumerBreaks(before, after, consumer).length) return "major";
+  const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "").replace(/\s+/g, " ").trim();
+  return code(before) === code(after) ? "patch" : "minor";
+}

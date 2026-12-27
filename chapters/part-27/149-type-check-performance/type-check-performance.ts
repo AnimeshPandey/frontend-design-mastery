@@ -67,3 +67,29 @@ export function formProgram(style: "inferred" | "named"): string {
         ];
   return [...FORM, ...make, ""].join("\n");
 }
+
+export type Repeat<
+  S extends string,
+  N extends number,
+  Done extends string = "",
+  Count extends unknown[] = [],
+> = number extends N
+  ? string
+  : Count["length"] extends N
+    ? Done
+    : Repeat<S, N, `${Done}${S}`, [...Count, unknown]>;
+
+export function repeat<S extends string, N extends number>(text: S, count: N): Repeat<S, N> {
+  return text.repeat(count) as Repeat<S, N>;
+}
+
+export type Sku = string & { readonly __brand: "Sku" };
+
+export function parseSku(text: string): Sku | undefined {
+  const [colour = "", size = "", ...rest] = text.split("-");
+  const known =
+    rest.length === 0 &&
+    (COLOURS as readonly string[]).includes(colour) &&
+    (SIZES as readonly string[]).includes(size);
+  return known ? (text as Sku) : undefined;
+}

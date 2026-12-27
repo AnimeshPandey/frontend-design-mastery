@@ -60,3 +60,34 @@ export function getters<T extends object>(source: T): Getters<T> {
   ]);
   return Object.fromEntries(entries) as Getters<T>;
 }
+
+export type Handlers<Events> = {
+  [K in keyof Events & string as `on${Capitalize<K>}`]?: (payload: Events[K]) => void;
+};
+
+export function createDispatcher<Events>(handlers: Handlers<Events>) {
+  return <Name extends keyof Events & string>(name: Name, payload: Events[Name]): void => {
+    const handler = (handlers as Record<string, ((payload: unknown) => void) | undefined>)[
+      `on${name.charAt(0).toUpperCase()}${name.slice(1)}`
+    ];
+    handler?.(payload);
+  };
+}
+
+export type Paths<T> = T extends object
+  ? { [K in keyof T & string]: K | `${K}.${Paths<T[K]>}` }[keyof T & string]
+  : never;
+
+export type PathValue<T, Path extends string> = Path extends `${infer Key}.${infer Rest}`
+  ? Key extends keyof T
+    ? PathValue<T[Key], Rest>
+    : never
+  : Path extends keyof T
+    ? T[Path]
+    : never;
+
+export function getPath<T extends object, Path extends Paths<T>>(source: T, path: Path): PathValue<T, Path> {
+  let value: unknown = source;
+  for (const key of (path as string).split(".")) value = (value as Record<string, unknown>)[key];
+  return value as PathValue<T, Path>;
+}

@@ -44,3 +44,33 @@ export function upgradeNotes(options: Options): Note[] {
   );
   return [...removed, ...changed];
 }
+
+/** Options for TypeScript 7 that keep what TypeScript 5 did for this project. */
+export function keepBehaviour(options: Options, sourceDir: string): Record<string, unknown> {
+  const gone = new Set(upgradeNotes(options).filter((note) => note.kind === "removed").map((note) => note.option));
+  const kept = Object.fromEntries(Object.entries(options).filter(([name]) => !gone.has(name)));
+  return {
+    strict: false,
+    types: ["*"],
+    rootDir: sourceDir,
+    module: "commonjs",
+    moduleResolution: "bundler",
+    noUncheckedSideEffectImports: false,
+    ...kept,
+    ...(gone.has("target") ? { target: "es2015" } : {}),
+  };
+}
+
+/** Rewrite `paths` so each entry starts from the config's folder. */
+export function withoutBaseUrl(baseUrl: string, paths: Record<string, string[]>): Record<string, string[]> {
+  const join = (target: string): string => {
+    const parts: string[] = [];
+    for (const part of `${baseUrl}/${target}`.split("/")) {
+      if (part === "" || part === ".") continue;
+      if (part === ".." && parts.length) parts.pop();
+      else parts.push(part);
+    }
+    return `./${parts.join("/")}`;
+  };
+  return Object.fromEntries(Object.entries(paths).map(([key, targets]) => [key, targets.map(join)]));
+}
