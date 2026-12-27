@@ -73,3 +73,18 @@ export function summary(order: Order): string {
   const units = order.items.reduce((sum, item) => sum + item.qty, 0);
   return `${units} units, ${order.total.toFixed(2)}`;
 }
+
+/* Challenge 1: undefined passes; anything else goes to the inner schema. */
+export function optional<T>(schema: Schema<T>): Schema<T | undefined> {
+  return { parse: (value, path = "$") => (value === undefined ? undefined : schema.parse(value, path)) };
+}
+
+/* Challenge 2: only validation failures become a result; bugs still throw. */
+export function safeParse<T>(schema: Schema<T>, value: unknown): { ok: true; data: T } | { ok: false; path: string } {
+  try {
+    return { ok: true, data: schema.parse(value) };
+  } catch (error) {
+    if (error instanceof ParseError) return { ok: false, path: error.path };
+    throw error;
+  }
+}

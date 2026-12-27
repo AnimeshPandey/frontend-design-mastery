@@ -73,3 +73,23 @@ export function createRoutes<const P extends readonly string[]>(paths: P) {
 export const annotatedTheme: Record<string, string> = { primary: "#1f4fcc", danger: "#b8390e" };
 
 export const theme = { primary: "#1f4fcc", danger: "#b8390e" } satisfies Record<string, string>;
+
+/* Challenge 1: group rows by a key. `Partial` says a group may be absent. */
+export function groupBy<T, K extends PropertyKey>(rows: readonly T[], keyOf: (row: T) => K): Partial<Record<K, T[]>> {
+  const groups: Partial<Record<K, T[]>> = {};
+  for (const row of rows) (groups[keyOf(row)] ??= []).push(row);
+  return groups;
+}
+
+/* Challenge 2: a store whose keys and values are checked. */
+export function createStore<S extends object>(initial: S) {
+  let state = { ...initial };
+  return {
+    get<K extends keyof S>(key: K): S[K] {
+      return state[key];
+    },
+    set<K extends keyof S>(key: K, value: S[K]): void {
+      state = { ...state, [key]: value };
+    },
+  };
+}

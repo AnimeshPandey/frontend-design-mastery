@@ -40,3 +40,23 @@ export type Options = { retries?: number; timeoutMs?: number };
 export function withOptions(options: Options): number {
   return options.retries ?? 3;
 }
+
+/* Challenge 1: a function property member is checked contravariantly. */
+export function createChannel<E>(): {
+  subscribe: (listener: (event: E) => void) => () => void;
+  publish: (event: E) => void;
+} {
+  const listeners = new Set<(event: E) => void>();
+  return {
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+    publish: (event) => listeners.forEach((listener) => listener(event)),
+  };
+}
+
+/* Challenge 2: readonly in, a fresh array of the same element type out. */
+export function sortedByName<T extends Animal>(animals: readonly T[]): T[] {
+  return [...animals].sort((a, b) => a.name.localeCompare(b.name));
+}

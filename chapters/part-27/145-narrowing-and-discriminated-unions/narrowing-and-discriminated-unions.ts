@@ -81,3 +81,43 @@ export function isUserByShape(value: unknown): value is { name: string } {
 export function isUser(value: unknown): value is { name: string } {
   return typeof value === "object" && value !== null && "name" in value && typeof value.name === "string";
 }
+
+/* Challenge 1: an upload that cannot be in two states at once. */
+export type Upload =
+  | { status: "idle" }
+  | { status: "uploading"; progress: number }
+  | { status: "done"; url: string }
+  | { status: "failed"; reason: string };
+
+export type UploadEvent =
+  | { type: "start" }
+  | { type: "progress"; progress: number }
+  | { type: "finish"; url: string }
+  | { type: "error"; reason: string };
+
+export function reduceUpload(state: Upload, event: UploadEvent): Upload {
+  switch (event.type) {
+    case "start":
+      return state.status === "uploading" ? state : { status: "uploading", progress: 0 };
+    case "progress":
+      return state.status === "uploading" ? { status: "uploading", progress: event.progress } : state;
+    case "finish":
+      return state.status === "uploading" ? { status: "done", url: event.url } : state;
+    case "error":
+      return state.status === "uploading" ? { status: "failed", reason: event.reason } : state;
+    default:
+      return assertNever(event);
+  }
+}
+
+/* Challenge 2: a guard that checks everything it promises. */
+export function isAccount(value: unknown): value is { id: number; owner: { name: string } } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "number" &&
+    "owner" in value &&
+    isUser(value.owner)
+  );
+}
