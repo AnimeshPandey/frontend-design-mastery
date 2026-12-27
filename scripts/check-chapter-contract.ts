@@ -148,6 +148,8 @@ for (const dir of chapters) {
     const id = c.match(/`([A-Za-z_$][\w$]*)`/)?.[1];
     if (!id) fail("challenges", dir, `item ${i + 1} names no backticked function`);
     else if (!known.has(id)) fail("challenges", dir, `item ${i + 1} names \`${id}\`, not imported by challenges.test.ts`);
+    // The Casebook's book sync reads each item as a bold title, then its text.
+    if (!/^\*\*.+?\*\*:? \S/.test(c)) fail("challenges", dir, `item ${i + 1} must start with a bold title, as in **\`name\`**: what to build`);
   });
   if (!(sec.get("Challenges") ?? "").includes(`${SOLUTIONS_URL}${dir}`)) fail("solutions link", dir, `Challenges does not link ${SOLUTIONS_URL}${dir}`);
   if (!LEVEL_LINE.test(md)) fail("v2 level line", dir, "missing `> Level: L5 · Part 14 · Builds on: 17, 49` line");

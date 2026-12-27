@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.6.1
+
+The two challenges in chapter 158 have titles in the same shape as every other chapter, so the Casebook can read them. The contract check now requires that shape.
+
 ## v3.6.0
 
 Part 29 begins, AI agents on the server: 158 chapters in 29 parts, 38 mocks, 632 quiz questions and 1264 flashcards.
