@@ -32,3 +32,5 @@ One record per part: every checkable claim in each chapter, the primary source i
 | [Part 26: Security architecture and trust](part-26.md) | 409 | 177 | 16 | 45 | 5 | 166 |
 | [Part 27: TypeScript](part-27.md) | 152 | 67 | 19 | 27 | 0 | 39 |
 | **All 27 parts** | **7071** | **3305** | **289** | **860** | **61** | **2556** |
+
+Chapters 148 to 151 ([in the Part 27 record](part-27.md)) and [Part 28](part-28.md) list only the problems a second reviewer found, so their claims are not in the counts above.
