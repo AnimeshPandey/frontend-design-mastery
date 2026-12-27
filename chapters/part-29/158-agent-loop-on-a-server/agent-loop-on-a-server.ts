@@ -121,3 +121,31 @@ export function summarise(runs: Run[], limits: Limits) {
     longestSeconds: Math.max(...traces.map((t) => t.ms)) / 1_000,
   };
 }
+
+// Reference solutions for the challenges.
+
+export interface Call {
+  name: string;
+  args: Record<string, unknown>;
+}
+
+const key = (call: Call) => `${call.name}:${JSON.stringify(Object.keys(call.args).sort().map((k) => [k, call.args[k]]))}`;
+
+export function isRepeating(calls: Call[], limit: number): boolean {
+  const last = calls.slice(-limit);
+  return last.length === limit && last.every((call) => key(call) === key(last[0]!));
+}
+
+export function fitHistory<T extends { kind: string; tokens: number }>(messages: T[], budget: number): T[] {
+  const out = messages.map((m) => ({ ...m }));
+  let total = out.reduce((sum, m) => sum + m.tokens, 0);
+  const newest = out.map((m) => m.kind).lastIndexOf("tool_result");
+  for (let i = 0; i < out.length && total > budget; i++) {
+    const message = out[i]!;
+    if (message.kind !== "tool_result" || i === newest) continue;
+    total -= message.tokens - 10;
+    message.tokens = 10; // a short note that the result was removed
+  }
+  if (total > budget) throw new Error("cannot fit the history into the budget");
+  return out;
+}
