@@ -16,15 +16,15 @@ The second problem appears when something fails. A tool throws while a message i
 
 **Log.** `record` writes each event to a `RunLog`, which numbers them from 1. The run writes at its own speed. It does not know who is reading.
 
-**Connection.** `log.after(last)` yields what came after that number and then waits for more. `frame` writes each entry as a server-sent event with its number as the `id`, and `readFrames` reads them back even when a network chunk ends in the middle of one.
+**Connection.** `log.after(last)` yields what came after that number and then waits for more. `frame` writes each entry as a server-sent event with its number as the `id`, and `readFrames` reads them back even when a network chunk ends in the middle of one. It reads only what this server writes, plus comment heartbeats. Decode bytes with a `TextDecoder` in stream mode first, so a character split across chunks survives.
 
 So a reconnect is a read, not a run. In the demo the first connection drops after event 4, the second gets events 5 to 13 and the tool has been called once.
 
-With `EventSource` the browser sends the last id back in a `Last-Event-ID` header. AG-UI clients usually post a request and read the body, so there your code keeps the number and sends it.
+With `EventSource` the browser sends the last id back in a `Last-Event-ID` header. It also reconnects after a stream closes, so answer with status 204 once the client has the final event. `EventSource` can only send a GET. A client that posts a request and reads the body keeps the number and sends it itself.
 
-**Order.** `problems` checks what a screen relies on: nothing before the start or after the end, no text for a message that is not open and nothing left open at the finish.
+**Order.** `problems` checks what a screen relies on: one start and one end, nothing outside them, no text for a message that is not open, no result for a call that was never made and nothing left open. It does not check every field.
 
-**Stopping and asking.** A stop ends the run with `RUN_ERROR` and the code `cancelled`, and no later step starts. The protocol has no event of its own for a stop, so that code is this chapter's choice. When a person must decide, the run finishes with an `interrupt` outcome, and the answer arrives later as a new run.
+**Stopping and asking.** A stop is a request of its own. A dropped connection must not stop the run. On a stop the run no longer waits for the current step, starts no later one and ends with `RUN_ERROR` and the code `cancelled`. A tool that does not take the signal carries on by itself. The events page lists no event for a stop, so that code is this chapter's choice. When a person must decide, the run finishes with an `interrupt` outcome, and the answer arrives later as a new run.
 
 ## The code
 
@@ -46,7 +46,7 @@ MODEL: one invented support question answered by a run of 4 steps
 [1/3] The screen reads, loses its connection and reads again
 connection  event ids  tool calls made so far
 ----------  ---------  ----------------------
-first       1 to 4     1                     
+first       1 to 4     0                     
 second      5 to 13    1                     
 [2/3] What arrived
 id  type                
@@ -100,7 +100,7 @@ RESULT: The screen received 13 events over 2 connections and the tool ran 1 time
 2. Why must a run end with exactly one final event? *Hint:* the screen needs to know whether to keep waiting. *Follow-up:* what does the client do when neither arrives?
 3. Where do you number events? *Hint:* where they are stored, so two readers agree. *Follow-up:* what changes with two servers?
 4. A tool throws. What does the user receive? *Hint:* closed messages, a plain sentence and a code. *Follow-up:* where does the detail go, and how do you join the two later?
-5. The user presses stop. What actually stops? *Hint:* later steps at once, the running tool only if it takes the signal. *Follow-up:* what if it had already charged a card?
+5. The user presses stop. What actually stops? *Hint:* the run stops waiting and starts nothing new, while the running tool ends only if it takes the signal. *Follow-up:* what if it had already charged a card?
 6. The browser reads chunks that split a frame in two. How do you parse? *Hint:* keep the unfinished tail and join it to the next chunk. *Follow-up:* what if the split is inside a multi byte character?
 7. A screen joins an hour long run late. What do you send? *Hint:* a snapshot of the state and then the events after it. *Follow-up:* how do you keep the snapshot and the events from overlapping?
 8. Who may read a run's events? *Hint:* the check is on every read, against the owner of the thread, not on knowing the run id. *Follow-up:* what about a shared conversation?

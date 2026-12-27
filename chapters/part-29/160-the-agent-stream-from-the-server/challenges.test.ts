@@ -24,7 +24,29 @@ describe("Challenge 1: fewer events, same words", () => {
   });
 });
 
+describe("Challenge 1: messages that interleave", () => {
+  it("joins only neighbours of the same message and keeps every position", async () => {
+    // @ts-expect-error challenge
+    const { coalesce } = await import("./the-agent-stream-from-the-server.js");
+    const say = (messageId: string, delta: string): AgentEvent => ({ type: "TEXT_MESSAGE_CONTENT", messageId, delta });
+    const end: AgentEvent = { type: "TEXT_MESSAGE_END", messageId: "m1" };
+    expect(coalesce([say("m1", "a"), say("m2", "b"), say("m2", "c"), end, say("m2", "d")])).toEqual([say("m1", "a"), say("m2", "bc"), end, say("m2", "d")]);
+  });
+});
+
 describe("Challenge 2: a snapshot for a screen that joins late", () => {
+  it("joins arguments that arrive in pieces", async () => {
+    // @ts-expect-error challenge
+    const { snapshot } = await import("./the-agent-stream-from-the-server.js");
+    const source: AgentEvent[] = [
+      { type: "RUN_STARTED", ...ids },
+      { type: "TOOL_CALL_START", toolCallId: "c", toolCallName: "look" },
+      { type: "TOOL_CALL_ARGS", toolCallId: "c", delta: '{"q":' },
+      { type: "TOOL_CALL_ARGS", toolCallId: "c", delta: "1}" },
+    ];
+    expect(snapshot(source).toolCalls).toEqual([{ id: "c", name: "look", args: '{"q":1}' }]);
+  });
+
   it("gives the messages, the tool calls and how the run stands", async () => {
     // @ts-expect-error challenge
     const { snapshot } = await import("./the-agent-stream-from-the-server.js");

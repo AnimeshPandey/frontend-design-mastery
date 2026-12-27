@@ -1,5 +1,5 @@
 import { result, section, table } from "../../../lib/demo-format.js";
-import { RunLog, problems, record, run, type AgentEvent, type Entry, type Step } from "./the-agent-stream-from-the-server.js";
+import { RunLog, frame, problems, readFrames, record, run, type AgentEvent, type Entry, type Step } from "./the-agent-stream-from-the-server.js";
 
 let lookups = 0;
 const steps: Step[] = [
@@ -12,8 +12,11 @@ const ids = { threadId: "t1", runId: "r1" };
 
 const collect = async (entries: AsyncIterable<Entry>, stopAt = Infinity): Promise<Entry[]> => {
   const got: Entry[] = [];
+  let buffer = "";
   for await (const entry of entries) {
-    got.push(entry);
+    const read = readFrames(buffer + frame(entry)); // server writes a frame, client reads it
+    buffer = read.rest;
+    got.push(...read.entries);
     if (entry.id >= stopAt) break; // the connection drops here
   }
   return got;
@@ -24,6 +27,7 @@ section("MODEL: one invented support question answered by a run of 4 steps");
 const log = new RunLog();
 const running = record(run(ids, steps), log);
 const first = await collect(log.after(0), 4);
+const byThen = lookups;
 await running;
 const second = await collect(log.after(first.at(-1)?.id ?? 0));
 const all = [...first, ...second];
@@ -32,7 +36,7 @@ section("[1/3] The screen reads, loses its connection and reads again");
 table(
   ["connection", "event ids", "tool calls made so far"],
   [
-    ["first", `1 to ${first.length}`, 1],
+    ["first", `1 to ${first.length}`, byThen],
     ["second", `${first.length + 1} to ${all.length}`, lookups],
   ],
 );

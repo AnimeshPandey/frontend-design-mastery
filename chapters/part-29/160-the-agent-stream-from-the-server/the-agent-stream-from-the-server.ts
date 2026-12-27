@@ -22,7 +22,27 @@ export type Step =
 
 export const isTerminal = (event: AgentEvent): boolean => event.type === "RUN_FINISHED" || event.type === "RUN_ERROR";
 
-export async function* run(ids: { threadId: string; runId: string }, steps: Iterable<Step> | AsyncIterable<Step>, signal?: AbortSignal): AsyncGenerator<AgentEvent> {
+// Waits for the work or for the stop, whichever comes first. The work itself only ends if it watches the signal.
+function untilStopped<T>(work: T | Promise<T>, signal?: AbortSignal): Promise<T> {
+  const pending = Promise.resolve(work);
+  if (!signal) return pending;
+  return new Promise<T>((resolve, reject) => {
+    const stop = (): void => reject(signal.reason);
+    if (signal.aborted) {
+      pending.catch(() => {});
+      return stop();
+    }
+    signal.addEventListener("abort", stop, { once: true });
+    pending.then(resolve, reject).finally(() => signal.removeEventListener("abort", stop));
+  });
+}
+
+export async function* run(
+  ids: { threadId: string; runId: string },
+  steps: Iterable<Step> | AsyncIterable<Step>,
+  signal?: AbortSignal,
+  onError: (error: unknown, runId: string) => void = () => {},
+): AsyncGenerator<AgentEvent> {
   let open: string | null = null;
   let count = 0;
   const nextId = (): string => `${ids.runId}-m${++count}`;
@@ -32,10 +52,15 @@ export async function* run(ids: { threadId: string; runId: string }, steps: Iter
     open = null;
   };
 
+  const source = Symbol.asyncIterator in steps ? steps[Symbol.asyncIterator]() : steps[Symbol.iterator]();
+
   yield { type: "RUN_STARTED", ...ids };
   try {
-    for await (const step of steps) {
-      signal?.throwIfAborted();
+    for (;;) {
+      signal?.throwIfAborted(); // before asking for more, so a stopped model is not asked again
+      const next = await untilStopped<IteratorResult<Step>>(source.next(), signal);
+      if (next.done) break;
+      const step = next.value;
       if (step.kind === "text") {
         if (step.text === "") continue; // a content event may not be empty
         if (open === null) {
@@ -49,7 +74,8 @@ export async function* run(ids: { threadId: string; runId: string }, steps: Iter
         yield { type: "TOOL_CALL_START", toolCallId: step.id, toolCallName: step.name };
         yield { type: "TOOL_CALL_ARGS", toolCallId: step.id, delta };
         yield { type: "TOOL_CALL_END", toolCallId: step.id };
-        const content = await step.call(signal);
+        signal?.throwIfAborted(); // the stop may have come while those events were being sent
+        const content = await untilStopped(step.call(signal), signal);
         yield { type: "TOOL_CALL_RESULT", messageId: nextId(), toolCallId: step.id, content };
       } else {
         yield* close();
@@ -60,11 +86,14 @@ export async function* run(ids: { threadId: string; runId: string }, steps: Iter
     signal?.throwIfAborted();
     yield* close();
     yield { type: "RUN_FINISHED", ...ids, outcome: { type: "success" } };
-  } catch {
-    // the detail belongs in the server log, not on the user's screen
+  } catch (error) {
+    onError(error, ids.runId); // the detail belongs in the server log, not on the user's screen
     yield* close();
     const cancelled = signal?.aborted === true;
     yield { type: "RUN_ERROR", message: cancelled ? "The run was stopped." : "The run failed.", code: cancelled ? "cancelled" : "failed" };
+  } finally {
+    // not awaited: a source that is stuck must not keep the run open
+    Promise.resolve(source.return?.()).catch(() => {});
   }
 }
 
@@ -86,6 +115,7 @@ export class RunLog {
 
   async *after(last = 0): AsyncGenerator<Entry> {
     if (!Number.isInteger(last) || last < 0) throw new Error("the last id must be a whole number, 0 or more");
+    if (last > this.events.length) throw new Error("that id has not been written");
     let next = last;
     for (;;) {
       while (next < this.events.length) {
@@ -106,12 +136,13 @@ export async function record(events: AsyncIterable<AgentEvent>, log: RunLog): Pr
 
 export const frame = ({ id, event }: Entry): string => `id: ${id}\ndata: ${JSON.stringify(event)}\n\n`;
 
-// Reads whole frames and hands back the unfinished tail, because a network chunk can end anywhere.
+// Reads the frames this server writes, and skips comment lines such as a heartbeat. It hands back the
+// unfinished tail, because a network chunk can end anywhere.
 export function readFrames(buffer: string): { entries: Entry[]; rest: string } {
   const parts = buffer.split("\n\n");
   const rest = parts.pop() ?? "";
-  const entries = parts.map((part) => {
-    const match = /^id: (\d+)\ndata: (.+)$/.exec(part);
+  const entries = parts.filter((part) => !part.startsWith(":")).map((part) => {
+    const match = /^id: (\d+)\ndata: ([^\n]+)$/.exec(part);
     if (!match) throw new Error("not a frame this server writes");
     return { id: Number(match[1]), event: JSON.parse(match[2] as string) as AgentEvent };
   });
@@ -123,22 +154,36 @@ export function problems(events: AgentEvent[]): string[] {
   const found: string[] = [];
   const messages = new Set<string>();
   const calls = new Set<string>();
+  const called = new Set<string>();
+  const spoken = new Set<string>();
   let started = false;
   let ended = false;
+  if (events.length === 0) return ["the run never started"];
   for (const event of events) {
     if (ended) found.push(`${event.type} after the run ended`);
     if (!started && event.type !== "RUN_STARTED") found.push(`${event.type} before the run started`);
-    if (event.type === "RUN_STARTED") started = true;
-    if (event.type === "TEXT_MESSAGE_START") messages.add(event.messageId);
+    if (event.type === "RUN_STARTED") {
+      if (started) found.push("the run started twice");
+      started = true;
+    }
+    if (event.type === "TEXT_MESSAGE_START") {
+      if (spoken.has(event.messageId)) found.push(`message ${event.messageId} started twice`);
+      spoken.add(event.messageId);
+      messages.add(event.messageId);
+    }
     if (event.type === "TEXT_MESSAGE_CONTENT") {
       if (!messages.has(event.messageId)) found.push(`text for ${event.messageId}, which is not open`);
       if (event.delta === "") found.push("empty text");
     }
     if (event.type === "TEXT_MESSAGE_END" && !messages.delete(event.messageId)) found.push(`end of ${event.messageId}, which is not open`);
-    if (event.type === "TOOL_CALL_START") calls.add(event.toolCallId);
+    if (event.type === "TOOL_CALL_START") {
+      calls.add(event.toolCallId);
+      called.add(event.toolCallId);
+    }
+    if (event.type === "TOOL_CALL_RESULT" && !called.has(event.toolCallId)) found.push(`result for ${event.toolCallId}, which was never called`);
     if (event.type === "TOOL_CALL_ARGS" && !calls.has(event.toolCallId)) found.push(`arguments for ${event.toolCallId}, which is not open`);
     if (event.type === "TOOL_CALL_END" && !calls.delete(event.toolCallId)) found.push(`end of ${event.toolCallId}, which is not open`);
-    if (event.type === "RUN_FINISHED") for (const id of [...messages, ...calls]) found.push(`${id} was left open`);
+    if (isTerminal(event)) for (const id of [...messages, ...calls]) found.push(`${id} was left open`);
     if (isTerminal(event)) ended = true;
   }
   if (started && !ended) found.push("the run never ended");

@@ -24,6 +24,53 @@ describe("the-agent-stream-from-the-server", () => {
     expect(problems(events)).toEqual([]);
   });
 
+  it("closes a message when the source of steps throws right after text", async () => {
+    const source = async function* (): AsyncGenerator<Step> {
+      yield { kind: "text", text: "a" };
+      throw new Error("model gone");
+    };
+    const seen: unknown[] = [];
+    const events = await all(run(ids, source(), undefined, (error, runId) => seen.push([runId, (error as Error).message])));
+    expect(types(events)).toEqual(["RUN_STARTED", "TEXT_MESSAGE_START", "TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_END", "RUN_ERROR"]);
+    expect(seen).toEqual([["r", "model gone"]]);
+  });
+
+  it("ends a stopped run even when a tool or the source never answers", async () => {
+    const never = new Promise<string>(() => {});
+    const stop = new AbortController();
+    const running = all(run(ids, [tool("a", () => never)], stop.signal));
+    setImmediate(() => stop.abort());
+    expect((await running).at(-1)).toMatchObject({ code: "cancelled" });
+    let asked = 0;
+    const source = async function* (): AsyncGenerator<Step> {
+      asked++;
+      yield { kind: "text", text: "a" };
+      asked++;
+    };
+    const early = new AbortController();
+    early.abort();
+    expect(types(await all(run(ids, source(), early.signal)))).toEqual(["RUN_STARTED", "RUN_ERROR"]);
+    expect(asked).toBe(0);
+  });
+
+  it("does not call a tool when the stop comes while its opening events are sent", async () => {
+    const stop = new AbortController();
+    let called = 0;
+    const events: AgentEvent[] = [];
+    for await (const event of run(ids, [tool("a", async () => (called++, "x"))], stop.signal)) {
+      events.push(event);
+      if (event.type === "TOOL_CALL_END") stop.abort();
+    }
+    expect(called).toBe(0);
+    expect(events.at(-1)).toMatchObject({ code: "cancelled" });
+  });
+
+  it("reads a line separator inside text and skips a heartbeat", () => {
+    const delta = `a${String.fromCharCode(0x2028)}b${String.fromCharCode(0x2029)}c`;
+    const entry: Entry = { id: 3, event: { type: "TEXT_MESSAGE_CONTENT", messageId: "m", delta } };
+    expect(readFrames(`: ping\n\n${frame(entry)}`).entries).toEqual([entry]);
+  });
+
   it("does not open a tool call whose arguments cannot be written", async () => {
     const circle: Record<string, unknown> = {};
     circle["self"] = circle;
@@ -58,6 +105,7 @@ describe("the-agent-stream-from-the-server", () => {
     expect(() => log.add({ type: "RUN_STARTED", ...ids })).toThrow(/ended/);
     await expect(all(log.after(-1))).rejects.toThrow(/whole number/);
     await expect(all(log.after(1.5))).rejects.toThrow(/whole number/);
+    await expect(all(log.after(6))).rejects.toThrow(/not been written/);
   });
 
   it("keeps an unfinished frame for the next chunk", () => {
@@ -73,6 +121,16 @@ describe("the-agent-stream-from-the-server", () => {
   it("reports broken orders", () => {
     expect(problems([{ type: "TEXT_MESSAGE_END", messageId: "m" }])).toEqual(["TEXT_MESSAGE_END before the run started", "end of m, which is not open"]);
     expect(problems([{ type: "RUN_STARTED", ...ids }])).toEqual(["the run never ended"]);
+    expect(problems([])).toEqual(["the run never started"]);
+    const start: AgentEvent = { type: "RUN_STARTED", ...ids };
+    const open: AgentEvent = { type: "TEXT_MESSAGE_START", messageId: "m", role: "assistant" };
+    const failed: AgentEvent = { type: "RUN_ERROR", message: "x", code: "failed" };
+    expect(problems([start, start, open, open, { type: "TOOL_CALL_RESULT", messageId: "n", toolCallId: "z", content: "" }, failed])).toEqual([
+      "the run started twice",
+      "message m started twice",
+      "result for z, which was never called",
+      "m was left open",
+    ]);
     expect(problems([{ type: "RUN_STARTED", ...ids }, { type: "TOOL_CALL_START", toolCallId: "c", toolCallName: "x" }, { type: "RUN_FINISHED", ...ids, outcome: { type: "success" } }])).toEqual(["c was left open"]);
   });
 
