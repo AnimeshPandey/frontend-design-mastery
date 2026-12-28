@@ -58,3 +58,17 @@ export function readAll(start: Row[], pager: Pager, size: number, change: (rows:
   }
   return seen.map((row) => row.id);
 }
+
+// The closest newer rows: walk the other way, take the first few, then restore the order.
+export const previousPage = (rows: Row[], before: Row, size: number) =>
+  [...rows]
+    .sort(newestFirst)
+    .filter((row) => newestFirst(row, before) < 0)
+    .slice(-size);
+
+// Ask for one row more than the page needs. It is the proof that another page exists.
+export function pageWithNext(rows: Row[], after: Row | null, size: number) {
+  const found = keysetPage(rows, after, size + 1);
+  const page = found.slice(0, size);
+  return { rows: page, next: found.length > size ? page.at(-1)! : null };
+}
