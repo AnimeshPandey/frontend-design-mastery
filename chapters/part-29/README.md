@@ -17,3 +17,4 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 | 174 | [174 · Retrieval That Respects Permissions](174-retrieval-that-respects-permissions/) | filtering after the search returns nothing, a shared cache and a stale copy leak; filter first, key by scope, confirm |
 | 175 | [175 · Cursor Pagination That Holds](175-cursor-pagination-that-holds/) | offset paging repeats and skips when data changes, a time cursor drops ties; a cursor on time and id holds |
 | 177 | [177 · An Approval That Still Means Yes](177-approval-that-still-means-yes/) | a design round: a yes flag pays the wrong amount, pays twice and never expires; an approval bound to one exact action holds |
+| 178 | [178 · A Migration You Can Prove](178-migration-you-can-prove/) | a quick import loses money, moves dates and doubles on rerun; strict parsing, keyed writes and reconciliation account for every row |
