@@ -124,6 +124,9 @@ for (const dir of chapters) {
   );
   if (links.size < 3) fail("production links", dir, `${links.size} distinct https links (need ≥3)`);
   const challenges = numbered(sec.get("Challenges") ?? "");
+  const testFile = join(ROOT, dir, "challenges.test.ts");
+  const blocks = existsSync(testFile) ? (readFileSync(testFile, "utf8").match(/^describe\(/gm)?.length ?? 0) : 0;
+  if (challenges.length !== blocks) fail("challenge blocks", dir, `${challenges.length} challenges in README, ${blocks} describe blocks (the Casebook needs one each)`);
   if (!md.includes("](diagram.svg)") || !existsSync(join(ROOT, dir, "diagram.svg"))) {
     fail("diagram", dir, "How it works must embed diagram.svg from the chapter folder");
   } else {
