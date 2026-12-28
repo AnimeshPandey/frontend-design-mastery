@@ -1,0 +1,105 @@
+export type Call = { tool: string; args: Record<string, unknown> };
+export type Reply = { text: string } | Call;
+
+export type Event =
+  | { type: "asked"; text: string }
+  | { type: "model"; reply: Reply }
+  | { type: "approval"; call: number; ok: boolean }
+  | { type: "started"; call: number }
+  | { type: "finished"; call: number; output: string };
+
+export interface Log {
+  read(): Event[];
+  /** Adds the event only if the log still holds `seen` events. False means someone else wrote first. */
+  append(event: Event, seen: number): boolean;
+}
+
+export function memoryLog(events: Event[] = []): Log {
+  return {
+    read: () => structuredClone(events),
+    append: (event, seen) => {
+      if (events.length !== seen) return false;
+      events.push(structuredClone(event));
+      return true;
+    },
+  };
+}
+
+export type Tool = {
+  needsApproval?: boolean;
+  /** `key` is the same every time this call is tried, so the far side can ignore a repeat. */
+  run: (args: Record<string, unknown>, key: string) => string;
+};
+
+export type Status =
+  | { state: "done"; text: string }
+  | { state: "waiting"; call: number; tool: string; args: Record<string, unknown> }
+  | { state: "overtaken" }
+  | { state: "too_long" };
+
+export type Options = {
+  id: string;
+  log: Log;
+  model: (history: Event[]) => Reply;
+  tools: Record<string, Tool>;
+  maxCalls?: number;
+};
+
+export function createDurableAgentRuns({ id, log, model, tools, maxCalls = 8 }: Options) {
+  // Where the run stands, worked out from the log and nothing else.
+  const position = (events: Event[]) => {
+    const replies = events.flatMap((event) => (event.type === "model" ? [event.reply] : []));
+    const call = replies.length;
+    const has = (type: "started" | "finished") => events.some((event) => event.type === type && event.call === call);
+    const approval = events.find((event) => event.type === "approval" && event.call === call);
+    return { call, reply: replies.at(-1), started: has("started"), finished: has("finished"), approval };
+  };
+
+  function resume(): Status {
+    for (;;) {
+      const events = log.read();
+      const { call, reply, started, finished, approval } = position(events);
+      const write = (event: Event) => log.append(event, events.length);
+
+      if (reply && "text" in reply) return { state: "done", text: reply.text };
+
+      if (!reply || finished) {
+        if (call >= maxCalls) return { state: "too_long" };
+        // The only place the model is asked. Its answer is recorded before anything acts on it.
+        if (!write({ type: "model", reply: model(events) })) return { state: "overtaken" };
+        continue;
+      }
+
+      const tool = Object.hasOwn(tools, reply.tool) ? tools[reply.tool] : undefined;
+      if (!tool) {
+        if (!write({ type: "finished", call, output: `no tool named ${reply.tool}` })) return { state: "overtaken" };
+        continue;
+      }
+      if (tool.needsApproval && approval?.type !== "approval") {
+        return { state: "waiting", call, tool: reply.tool, args: reply.args };
+      }
+      if (approval?.type === "approval" && !approval.ok) {
+        if (!write({ type: "finished", call, output: "a person said no" })) return { state: "overtaken" };
+        continue;
+      }
+      if (!started) {
+        if (!write({ type: "started", call })) return { state: "overtaken" };
+        continue;
+      }
+      // Started and not finished: either this is the first try, or a try died. The key makes both safe.
+      const output = tool.run(reply.args, `${id}:${call}`);
+      if (!write({ type: "finished", call, output })) return { state: "overtaken" };
+    }
+  }
+
+  return {
+    resume,
+    /** Records a decision, only for the call that is waiting for one. */
+    decide(call: number, ok: boolean): boolean {
+      const events = log.read();
+      const now = position(events);
+      if (now.call !== call || now.finished || now.approval || !now.reply || "text" in now.reply) return false;
+      return log.append({ type: "approval", call, ok }, events.length);
+    },
+  };
+}

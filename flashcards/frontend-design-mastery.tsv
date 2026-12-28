@@ -1287,3 +1287,11 @@ A tool is hidden from the list for users without the scope. Is that enough?	a cl
 How does a client that has never seen your server find the login server?	the first response is an error with a header.	what if the header has no address?	ch161 level::L5 difficulty::hard
 Why compare the issuer as a plain string?	who benefits from two addresses being treated as equal?	what else must be recorded before the redirect?	ch161 level::L5 difficulty::hard
 A token leaks from a log. What limits the damage?	three properties of the token.	which of them does your server enforce?	ch161 level::L5 difficulty::hard
+An agent's server restarts in the middle of a run. What should happen?	separate what is known from what is not.	what does the user see meanwhile?	ch162 level::L5 difficulty::hard
+Why not simply call the model again on restart?	would it say the same thing?	what has a person already approved?	ch162 level::L5 difficulty::hard
+A tool call started and the process died. Did it happen?	you cannot know from your side.	what do you need from the other side?	ch162 level::L5 difficulty::hard
+Where does the idempotency key come from, and what must be true of it?	the second try has to build the same one.	why not a random id made at call time?	ch162 level::L5 difficulty::hard
+Two workers pick up the same run. What protects the log, and what protects the payment?	two different things need protecting.	is a lock with a timeout enough?	ch162 level::L5 difficulty::hard
+The tool cannot recognise repeats. Now what?	at most once or at least once.	which would you choose for an email, and which for a charge?	ch162 level::L5 difficulty::hard
+You change the agent's prompt while runs are waiting for approval. What happens to them?	what is replayed and what is asked fresh.	and if a tool is renamed?	ch162 level::L5 difficulty::hard
+How do you stop a run that never ends?	count something in the log.	what should the user be told?	ch162 level::L5 difficulty::hard
