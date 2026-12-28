@@ -34,12 +34,17 @@ test("lab 163 the model matches the browser on 1,000 random rows", async ({ page
     document.body.replaceChildren(row);
     return [...row.children].map((c) => c.getBoundingClientRect().width);
   }), rows);
-  const wrong = rows.filter((row, n) => {
+  const wrong = rows.flatMap((row, n) => {
     const items: Item[] = row.items.map((it, i) => ({
       name: `i${i}`, basis: it.basis, grow: it.grow, shrink: it.shrink, max: it.max ?? undefined,
       min: it.minWidth ?? autoMinimum(it.content, undefined, it.max ?? undefined),
     }));
-    return resolveLine(items, row.container, row.gap).sizes.some((size, i) => Math.abs(size - measured[n]![i]!) > 0.1);
+    const model = resolveLine(items, row.container, row.gap).sizes;
+    const browser = measured[n]!;
+    return model.some((size, i) => Math.abs(size - browser[i]!) > 0.1) ? [{ n, row, model, browser }] : [];
   });
+  // One line per row, so a failing run in CI shows what that engine did.
+  for (const w of wrong.slice(0, 12)) console.log("MISMATCH", JSON.stringify(w));
+  console.log("mismatched rows:", wrong.length);
   expect(wrong).toEqual([]);
 });
