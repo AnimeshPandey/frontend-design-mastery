@@ -93,3 +93,38 @@ export function createReceiver(secrets: string[]) {
     },
   };
 }
+
+/** Challenge 1: try each job up to the limit, then set it aside, so one bad job does not stop the rest. */
+export function drain<T>(jobs: T[], handle: (job: T) => void, limit: number): { done: T[]; dead: T[] } {
+  const done: T[] = [];
+  const dead: T[] = [];
+  for (const job of jobs) {
+    let worked = false;
+    for (let attempt = 1; attempt <= limit && !worked; attempt++) {
+      try {
+        handle(job);
+        worked = true;
+      } catch {
+        // Try again. A real queue waits longer before each attempt.
+      }
+    }
+    (worked ? done : dead).push(job);
+  }
+  return { done, dead };
+}
+
+/** Challenge 2: hold a change until those before it have arrived, and drop repeats. */
+export function createSequencer<T extends { seq: number }>() {
+  const waiting = new Map<number, T>();
+  let next = 1;
+  return (change: T): T[] => {
+    if (change.seq >= next) waiting.set(change.seq, change);
+    const ready: T[] = [];
+    for (let item = waiting.get(next); item; item = waiting.get(next)) {
+      waiting.delete(next);
+      ready.push(item);
+      next++;
+    }
+    return ready;
+  };
+}
