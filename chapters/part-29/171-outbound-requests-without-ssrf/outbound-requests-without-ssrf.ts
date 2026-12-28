@@ -107,3 +107,41 @@ export function createFakeNetwork(names: Record<string, string[][]>, pages: Reco
     },
   };
 }
+
+/** Challenge 1: only https, only an exact host from the list, only public addresses, on every hop. */
+export function createAllowlistFetcher(net: Network, hosts: string[], maxHops = 3): Fetcher {
+  const allowed = new Set(hosts);
+  return (input) => {
+    let url = new URL(input);
+    for (let hop = 0; hop <= maxHops; hop++) {
+      if (url.protocol !== "https:") throw new Refused("scheme");
+      if (url.username !== "" || url.password !== "" || url.port !== "") throw new Refused("address");
+      if (!allowed.has(url.hostname)) throw new Refused("host not on the list");
+      const addresses = lookup(net, url);
+      if (addresses.length === 0 || !addresses.every(isPublic)) throw new Refused("private address");
+      const address = addresses[0]!;
+      const answer = net.request(address, url);
+      if (!redirects(answer)) return { ...answer, address };
+      url = new URL(answer.location!, url);
+    }
+    throw new Refused("too many redirects");
+  };
+}
+
+/** Challenge 2: collect a body, and stop as soon as it is too big. */
+export async function readAtMost(chunks: AsyncIterable<Uint8Array>, maxBytes: number): Promise<Uint8Array> {
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of chunks) {
+    size += chunk.length;
+    if (size > maxBytes) throw new Refused("body too large"); // leaving the loop closes the source
+    parts.push(chunk);
+  }
+  const body = new Uint8Array(size);
+  let at = 0;
+  for (const part of parts) {
+    body.set(part, at);
+    at += part.length;
+  }
+  return body;
+}
