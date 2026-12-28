@@ -1429,3 +1429,27 @@ Two percent of rows fail to parse. Do you ship?	separate which rows from how man
 The source keeps changing while you copy. How do you cut over?	copy once, then follow the changes.<br><br><i>Follow-up:</i> how do you go back?	fdm ch178 level::L5 difficulty::hard	fdm-178-6
 How do you prove to the customer that the migration is correct?	use figures the customer produces themselves.<br><br><i>Follow-up:</i> which totals would you ask for besides money?	fdm ch178 level::L5 difficulty::hard	fdm-178-7
 The data contains personal details and you only have a laptop. What do you change?	think about where copies end up.<br><br><i>Follow-up:</i> how do you rehearse without real data?	fdm ch178 level::L5 difficulty::hard	fdm-178-8
+Why does a distributed lock need an expiry?	ask what happens when the holder dies.<br><br><i>Follow-up:</i> what new problem does the expiry create?	fdm ch179 level::L6 difficulty::expert	fdm-179-1
+The holder checks the lock just before writing. Is it safe now?	look at the gap after the check.<br><br><i>Follow-up:</i> does a shorter gap change the answer?	fdm ch179 level::L6 difficulty::expert	fdm-179-2
+What is a fencing token and who checks it?	follow the number to where the write lands.<br><br><i>Follow-up:</i> what if the store cannot compare numbers?	fdm ch179 level::L6 difficulty::expert	fdm-179-3
+Where does the number come from?	it may never repeat or go backwards.<br><br><i>Follow-up:</i> what happens after the lock service fails over?	fdm ch179 level::L6 difficulty::expert	fdm-179-4
+An old holder writes before the new one has written anything. What happens?	ask what the store knows at that moment.<br><br><i>Follow-up:</i> how would a read close that gap?	fdm ch179 level::L6 difficulty::expert	fdm-179-5
+Could you drop the lock entirely?	look at what the job reads and writes.<br><br><i>Follow-up:</i> what does the lock still save you?	fdm ch179 level::L6 difficulty::expert	fdm-179-6
+The work takes longer than the lease. What do you do?	compare renewing with splitting the work.<br><br><i>Follow-up:</i> what if renewal succeeds but the work is stuck?	fdm ch179 level::L6 difficulty::expert	fdm-179-7
+How would you test this?	control time and order in the test.<br><br><i>Follow-up:</i> what would you watch in production?	fdm ch179 level::L6 difficulty::expert	fdm-179-8
+Where do you put the cache and what goes into it?	start from the read that hurts.<br><br><i>Follow-up:</i> what must never be cached?	fdm ch180 level::L5 difficulty::hard	fdm-180-1
+A hot key expires. What does the database see?	count the requests during one query.<br><br><i>Follow-up:</i> what changes with twenty servers?	fdm ch180 level::L5 difficulty::hard	fdm-180-2
+After a write, do you delete the entry or set it?	think of two writers finishing out of order.<br><br><i>Follow-up:</i> what if the delete fails?	fdm ch180 level::L5 difficulty::hard	fdm-180-3
+How can the cache hold an old value just after a delete?	draw a slow read on a timeline.<br><br><i>Follow-up:</i> does a short expiry solve it?	fdm ch180 level::L5 difficulty::hard	fdm-180-4
+Single flight is in place. What new risk did you add?	ask who joins a load that is already running.<br><br><i>Follow-up:</i> and if that load never returns?	fdm ch180 level::L5 difficulty::hard	fdm-180-5
+The cache is down. What happens?	every read still has to go somewhere.<br><br><i>Follow-up:</i> how do you protect the database while it refills?	fdm ch180 level::L5 difficulty::hard	fdm-180-6
+How do you know the cache is worth having?	measure more than the hit rate.<br><br><i>Follow-up:</i> what would make you remove it?	fdm ch180 level::L5 difficulty::hard	fdm-180-7
+A price shown from cache differs from the one at checkout. What do you do?	decide which read must be exact.<br><br><i>Follow-up:</i> what do you tell the buyer?	fdm ch180 level::L5 difficulty::hard	fdm-180-8
+What is the limit for?	name what breaks without it.<br><br><i>Follow-up:</i> does that change what you count?	fdm ch181 level::L6 difficulty::expert	fdm-181-1
+Why is a counter in each server not enough?	multiply the limit by the server count.<br><br><i>Follow-up:</i> when would you accept it anyway?	fdm ch181 level::L6 difficulty::expert	fdm-181-2
+Two requests arrive together with one slot left. What happens?	look for a gap between the check and the count.<br><br><i>Follow-up:</i> how does your store close it?	fdm ch181 level::L6 difficulty::expert	fdm-181-3
+Which counting algorithm do you pick, and why?	start with whether bursts are allowed.<br><br><i>Follow-up:</i> what does each one store per customer?	fdm ch181 level::L6 difficulty::expert	fdm-181-4
+What happens at the edge of a fixed window?	send the limit twice, a second apart.<br><br><i>Follow-up:</i> does anyone care?	fdm ch181 level::L6 difficulty::expert	fdm-181-5
+The shared store is down. Allow or refuse?	ask what the limit protects.<br><br><i>Follow-up:</i> would login differ from search?	fdm ch181 level::L6 difficulty::expert	fdm-181-6
+One customer sends most of the traffic. What gets hot?	find where their key lives.<br><br><i>Follow-up:</i> how would you split that key?	fdm ch181 level::L6 difficulty::expert	fdm-181-7
+What does a refused client see and do?	tell it when to come back.<br><br><i>Follow-up:</i> what stops them all returning at once?	fdm ch181 level::L6 difficulty::expert	fdm-181-8

@@ -1423,3 +1423,27 @@ Two percent of rows fail to parse. Do you ship?	separate which rows from how man
 The source keeps changing while you copy. How do you cut over?	copy once, then follow the changes.	how do you go back?	ch178 level::L5 difficulty::hard
 How do you prove to the customer that the migration is correct?	use figures the customer produces themselves.	which totals would you ask for besides money?	ch178 level::L5 difficulty::hard
 The data contains personal details and you only have a laptop. What do you change?	think about where copies end up.	how do you rehearse without real data?	ch178 level::L5 difficulty::hard
+Why does a distributed lock need an expiry?	ask what happens when the holder dies.	what new problem does the expiry create?	ch179 level::L6 difficulty::expert
+The holder checks the lock just before writing. Is it safe now?	look at the gap after the check.	does a shorter gap change the answer?	ch179 level::L6 difficulty::expert
+What is a fencing token and who checks it?	follow the number to where the write lands.	what if the store cannot compare numbers?	ch179 level::L6 difficulty::expert
+Where does the number come from?	it may never repeat or go backwards.	what happens after the lock service fails over?	ch179 level::L6 difficulty::expert
+An old holder writes before the new one has written anything. What happens?	ask what the store knows at that moment.	how would a read close that gap?	ch179 level::L6 difficulty::expert
+Could you drop the lock entirely?	look at what the job reads and writes.	what does the lock still save you?	ch179 level::L6 difficulty::expert
+The work takes longer than the lease. What do you do?	compare renewing with splitting the work.	what if renewal succeeds but the work is stuck?	ch179 level::L6 difficulty::expert
+How would you test this?	control time and order in the test.	what would you watch in production?	ch179 level::L6 difficulty::expert
+Where do you put the cache and what goes into it?	start from the read that hurts.	what must never be cached?	ch180 level::L5 difficulty::hard
+A hot key expires. What does the database see?	count the requests during one query.	what changes with twenty servers?	ch180 level::L5 difficulty::hard
+After a write, do you delete the entry or set it?	think of two writers finishing out of order.	what if the delete fails?	ch180 level::L5 difficulty::hard
+How can the cache hold an old value just after a delete?	draw a slow read on a timeline.	does a short expiry solve it?	ch180 level::L5 difficulty::hard
+Single flight is in place. What new risk did you add?	ask who joins a load that is already running.	and if that load never returns?	ch180 level::L5 difficulty::hard
+The cache is down. What happens?	every read still has to go somewhere.	how do you protect the database while it refills?	ch180 level::L5 difficulty::hard
+How do you know the cache is worth having?	measure more than the hit rate.	what would make you remove it?	ch180 level::L5 difficulty::hard
+A price shown from cache differs from the one at checkout. What do you do?	decide which read must be exact.	what do you tell the buyer?	ch180 level::L5 difficulty::hard
+What is the limit for?	name what breaks without it.	does that change what you count?	ch181 level::L6 difficulty::expert
+Why is a counter in each server not enough?	multiply the limit by the server count.	when would you accept it anyway?	ch181 level::L6 difficulty::expert
+Two requests arrive together with one slot left. What happens?	look for a gap between the check and the count.	how does your store close it?	ch181 level::L6 difficulty::expert
+Which counting algorithm do you pick, and why?	start with whether bursts are allowed.	what does each one store per customer?	ch181 level::L6 difficulty::expert
+What happens at the edge of a fixed window?	send the limit twice, a second apart.	does anyone care?	ch181 level::L6 difficulty::expert
+The shared store is down. Allow or refuse?	ask what the limit protects.	would login differ from search?	ch181 level::L6 difficulty::expert
+One customer sends most of the traffic. What gets hot?	find where their key lives.	how would you split that key?	ch181 level::L6 difficulty::expert
+What does a refused client see and do?	tell it when to come back.	what stops them all returning at once?	ch181 level::L6 difficulty::expert
