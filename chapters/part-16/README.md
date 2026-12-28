@@ -1,6 +1,6 @@
 # Part 16: Platform architecture
 
-Chapters 64 to 71. Each folder has the chapter README, the model, a deterministic `demo.ts`, its tests and `challenges.test.ts`. The full list of parts is in the [main README](../../README.md).
+Chapters 64 to 71, and 163. Each folder has the chapter README, the model, a deterministic `demo.ts`, its tests and `challenges.test.ts`. The full list of parts is in the [main README](../../README.md).
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -12,3 +12,4 @@ Chapters 64 to 71. Each folder has the chapter README, the model, a deterministi
 | 69 | [69 · Web Components & Shadow DOM](69-web-components-and-shadow-dom/) | 14 of 26 page rules leak into light DOM, 0 into a shadow root; 500 instances: 500 sheets vs 1 adopted. |
 | 70 | [70 · CSS Architecture at Scale](70-css-architecture-at-scale/) | 155 of 200 overrides need !important without layers, 0 with @layer; runtime CSS-in-JS holds 1842 rules after 10 renders. |
 | 71 | [71 · Plugin & Extension Architecture](71-plugin-and-extension-architecture/) | shared host object: 20 of 20 plugins reach privileged APIs, facades 10 and 0 ungranted calls; per-plugin timing blames plugin 13. |
+| 163 | [163 · Flex Item Sizing](163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |

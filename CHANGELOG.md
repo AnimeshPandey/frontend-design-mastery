@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.9.0
+
+One more chapter in Part 16, platform architecture: 161 chapters in 29 parts, 38 mocks, 644 quiz questions and 1288 flashcards.
+
+- 163 flex item sizing: how one line of flex items shares space, why an item will not shrink below its content, and a browser lab that checks the model on 1,000 random rows. Numbers 161 and 162 are reserved for chapters still being written.
+
 ## v3.8.1
 
 The tests for the two challenges in chapter 160 are now one block each, so the Casebook can read them. The contract check now requires that shape.

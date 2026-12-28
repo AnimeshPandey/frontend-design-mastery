@@ -9358,5 +9358,37 @@
     "terms": [
       "unfinished tail"
     ]
+  },
+  {
+    "concept": "flex shorthand and basis",
+    "chapter": "163",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "flex: auto",
+      "flex base size"
+    ]
+  },
+  {
+    "concept": "shrinking weighted by size",
+    "chapter": "163",
+    "also": [],
+    "category": "Platform architecture",
+    "terms": [
+      "flex-shrink",
+      "times the base size"
+    ]
+  },
+  {
+    "concept": "automatic minimum size of flex items",
+    "chapter": "163",
+    "also": [
+      "70"
+    ],
+    "category": "Platform architecture",
+    "terms": [
+      "min-width: 0",
+      "automatic minimum"
+    ]
   }
 ]
