@@ -87,3 +87,11 @@ export const LIMITERS = {
 export function burst(at: number, count: number, servers = 4): Request[] {
   return Array.from({ length: count }, (_, i) => ({ at, server: i % servers }));
 }
+
+export function allowsSliding(c: { previous: number; current: number; elapsed: number; max: number; windowSeconds: number }): boolean {
+  return c.previous * (1 - c.elapsed / c.windowSeconds) + c.current < c.max;
+}
+
+export function retryAfter(b: { tokens: number; max: number; windowSeconds: number }): number {
+  return b.tokens >= 1 ? 0 : Math.ceil(((1 - b.tokens) * b.windowSeconds) / b.max);
+}
