@@ -1389,3 +1389,11 @@ Should tax be rounded per line or on the total?	The two can differ by a unit.<br
 How does an amount travel in an API?	Currency, unit and type, all explicit.<br><br><i>Follow-up:</i> What breaks above `2**53`?	fdm ch173 level::L5 difficulty::hard	fdm-173-6
 The client and the server disagree by one cent. How do you find why?	Who rounds, when, and with which rule.<br><br><i>Follow-up:</i> Which side should decide the price?	fdm ch173 level::L5 difficulty::hard	fdm-173-7
 How would you test money code?	Properties such as round trips and sums.<br><br><i>Follow-up:</i> Which locales and currencies are in the set, and why?	fdm ch173 level::L5 difficulty::hard	fdm-173-8
+Why is filtering after the search a problem?	count what survives a top 3.<br><br><i>Follow-up:</i> does asking for 30 fix it?	fdm ch174 level::L5 difficulty::hard	fdm-174-1
+Where do the user's permissions come from?	list who could forge them.<br><br><i>Follow-up:</i> what about a tool the model calls?	fdm ch174 level::L5 difficulty::hard	fdm-174-2
+How do you cache answers safely?	ask who may share an answer.<br><br><i>Follow-up:</i> what does it do to the hit rate?	fdm ch174 level::L5 difficulty::hard	fdm-174-3
+Access is revoked. When does the assistant stop using the file?	follow every copy of the permission.<br><br><i>Follow-up:</i> who decides how stale is acceptable?	fdm ch174 level::L5 difficulty::hard	fdm-174-4
+One tenant has a thousand times more documents than another. What changes?	think about the candidates an index examines.<br><br><i>Follow-up:</i> when would you split the index?	fdm ch174 level::L5 difficulty::hard	fdm-174-5
+How do you test that nothing crosses a boundary?	seed two tenants with near identical documents.<br><br><i>Follow-up:</i> which test runs in production?	fdm ch174 level::L5 difficulty::hard	fdm-174-6
+The answer shows no forbidden text but cites a forbidden title. Is that a leak?	what does a title say?<br><br><i>Follow-up:</i> what else reveals that a file exists?	fdm ch174 level::L5 difficulty::hard	fdm-174-7
+An auditor asks what this user's answer was built from. Can you say?	check what you recorded for that request.<br><br><i>Follow-up:</i> what must the record not contain?	fdm ch174 level::L5 difficulty::hard	fdm-174-8

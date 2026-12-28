@@ -1383,3 +1383,11 @@ Should tax be rounded per line or on the total?	The two can differ by a unit.	Wh
 How does an amount travel in an API?	Currency, unit and type, all explicit.	What breaks above `2**53`?	ch173 level::L5 difficulty::hard
 The client and the server disagree by one cent. How do you find why?	Who rounds, when, and with which rule.	Which side should decide the price?	ch173 level::L5 difficulty::hard
 How would you test money code?	Properties such as round trips and sums.	Which locales and currencies are in the set, and why?	ch173 level::L5 difficulty::hard
+Why is filtering after the search a problem?	count what survives a top 3.	does asking for 30 fix it?	ch174 level::L5 difficulty::hard
+Where do the user's permissions come from?	list who could forge them.	what about a tool the model calls?	ch174 level::L5 difficulty::hard
+How do you cache answers safely?	ask who may share an answer.	what does it do to the hit rate?	ch174 level::L5 difficulty::hard
+Access is revoked. When does the assistant stop using the file?	follow every copy of the permission.	who decides how stale is acceptable?	ch174 level::L5 difficulty::hard
+One tenant has a thousand times more documents than another. What changes?	think about the candidates an index examines.	when would you split the index?	ch174 level::L5 difficulty::hard
+How do you test that nothing crosses a boundary?	seed two tenants with near identical documents.	which test runs in production?	ch174 level::L5 difficulty::hard
+The answer shows no forbidden text but cites a forbidden title. Is that a leak?	what does a title say?	what else reveals that a file exists?	ch174 level::L5 difficulty::hard
+An auditor asks what this user's answer was built from. Can you say?	check what you recorded for that request.	what must the record not contain?	ch174 level::L5 difficulty::hard
