@@ -9568,5 +9568,8 @@
   {"concept": "Server side request forgery", "chapter": "171", "also": [], "category": "AI product engineering", "terms": ["ssrf", "private address"]},
   {"concept": "DNS rebinding", "chapter": "171", "also": [], "category": "AI product engineering", "terms": ["rebinding", "lookup"]},
   {"concept": "Transactional outbox", "chapter": "172", "also": ["165"], "category": "AI product engineering", "terms": ["outbox", "dual write"]},
-  {"concept": "Relay process", "chapter": "172", "also": [], "category": "AI product engineering", "terms": ["relay", "unsent"]}
+  {"concept": "Relay process", "chapter": "172", "also": [], "category": "AI product engineering", "terms": ["relay", "unsent"]},
+  {"concept": "money as minor units", "chapter": "173", "also": ["34"], "category": "Client state & data modeling", "terms": ["minor unit", "bigint"]},
+  {"concept": "splitting an amount so the shares add up", "chapter": "173", "also": [], "category": "Client state & data modeling", "terms": ["allocate", "largest remainders"]},
+  {"concept": "reading a typed amount in a locale", "chapter": "173", "also": ["34"], "category": "Client state & data modeling", "terms": ["parsetyped", "formattoparts"]}
 ]
