@@ -6,7 +6,7 @@
 
 A documents product serves several customers from one API. Every route checks that the caller is signed in, and the list shows each customer only their own documents. In testing it all looks right.
 
-The demo then calls every route as every user with every id. The API that stops at "signed in" hands out another organisation's document 72 times, changes or deletes one in 96 calls, and lets a request body move a document to another organisation 48 times.
+The demo then calls every route that takes an id, as every user, with every id. The API that stops at "signed in" hands out another organisation's document 72 times, changes or deletes one in 96 calls, and lets a request body move a document to another organisation 48 times.
 
 ## How it works
 
@@ -14,13 +14,13 @@ The demo then calls every route as every user with every id. The API that stops 
 
 Signing in answers who is calling. It says nothing about which objects they may touch. That second question has to be asked for every object, on every route, on the server.
 
-1. **Write the policy once.** `can` takes a person, an action and a document, and refuses whatever it does not allow by name.
+1. **Write the policy once.** `can` takes a person, an action and a document, and refuses whatever it does not allow by name, an unknown role or action included.
 2. **Load through the check.** In `createApi` every route that takes an id uses the same function, so a new route cannot forget it.
 3. **Hide what may not be seen.** A hidden document gets 404, the same as a missing one, so ids cannot be probed. A document the caller may read and may not change gets 403.
-4. **Choose the writable fields.** The owner and the organisation are never copied from a request body.
+4. **Choose the writable fields.** The owner and the organisation are never copied from a request body. Every field that is accepted has its type and value checked, and one bad value saves nothing.
 5. **Check the whole batch first.** One refused id and nothing is deleted.
 
-With these, the same 432 calls read nothing from another organisation, change nothing there, and do nothing the policy forbids inside the caller's own. A viewer who asks for another organisation's document gets 404 where the first API answered 200.
+With these, the same 432 calls read nothing from another organisation, change nothing there, and change nothing the policy forbids inside the caller's own. A viewer who asks for another organisation's document gets 404 where the first API answered 200.
 
 ## The code
 
@@ -37,7 +37,7 @@ npx vitest run chapters/part-29/167-authorization-on-every-object
 
 <!-- demo-output:start -->
 ```text
-Every route, every actor, every id
+Every route that takes an id, every actor, every id
 what happened                                   signed in is enough  checked per object
 ----------------------------------------------  -------------------  ------------------
 calls made                                      432                  432               
@@ -67,10 +67,11 @@ RESULT: A north viewer asks for a south document: signed in is enough answers 20
 
 - The policy is checked on every request on the server. Buttons hidden in the page are a courtesy to the user.
 - Access is refused unless a rule grants it, including for new routes and new actions.
-- Queries are scoped to the caller's organisation where they are written, so a forgotten check returns nothing.
+- Queries are scoped to the caller's organisation where they are written. A forgotten check then cannot reach another organisation, although it can still expose a colleague's draft.
 - PostgreSQL row level security can enforce this in the database. Superusers and roles with `BYPASSRLS` always skip it, and table owners normally do, so the application should not connect as any of them.
 - Tests call each route as the wrong user and expect a refusal. OWASP asks for tests like these.
 - Bulk and export routes get the same check for every item.
+- The fields that are returned are chosen too. A caller who may read an object may not need every field of it.
 - Administrative routes are checked for the role on their own, whatever their address looks like.
 
 Sources, checked 28 December 2026: [OWASP API1: broken object level authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), [OWASP API3: broken object property level authorization](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/), [OWASP API5: broken function level authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/), [OWASP authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
@@ -97,8 +98,8 @@ Sources, checked 28 December 2026: [OWASP API1: broken object level authorizatio
 
 ## Challenges
 
-1. **`canWithShares`**: it takes a person, an action, a document, a list of shares and the time. A share names a document, a person and when it expires. Allow what `can` allows, and also reading while an unexpired share names this person and document. A share never allows a change.
-2. **`findProbers`**: it takes log entries with a user, an id, a status and a time in seconds, and two limits, `windowSeconds` and `atLeast`. Return, sorted, the users who got 404 for at least that many different ids within one window.
+1. **`canWithShares`**: it takes a person, an action, a document, a list of shares and the time. A share has `docId`, `userId` and `expiresAt`, and has expired once the time reaches `expiresAt`. Allow what `can` allows, and also reading while an unexpired share names this person and document. A share never allows a change.
+2. **`findProbers`**: it takes log entries with `userId`, `id`, `status` and `at` in seconds, and then `{ windowSeconds, atLeast }`. Return, sorted, the users who got 404 for at least that many different ids within one window.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-29/167-authorization-on-every-object).
 

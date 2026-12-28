@@ -23,6 +23,12 @@ describe("the policy", () => {
     expect(can(editor, "update", seed().get("a2")!)).toBe(false);
   });
 
+  it("refuses an action or a role it has no rule for", () => {
+    const doc = seed().get("a2")!;
+    expect(can(actor("north", "admin"), "export" as never, doc)).toBe(false);
+    expect(can(actor("north", "suspended" as never), "read", doc)).toBe(false);
+  });
+
   it("hides another person's draft from a viewer", () => {
     expect(can(actor("north", "viewer"), "read", seed().get("a1")!)).toBe(false);
   });
@@ -61,6 +67,23 @@ describe("the checked API", () => {
     const docs = seed();
     createApi(docs).update(actor("north", "editor"), "a1", { title: "new", orgId: "south", ownerId: "south-editor" });
     expect(docs.get("a1")).toMatchObject({ title: "new", orgId: "north", ownerId: "north-editor" });
+  });
+
+  it("saves nothing when a value is the wrong kind", () => {
+    const docs = seed();
+    const api = createApi(docs);
+    const editor = actor("north", "editor");
+    for (const patch of [{ status: "banana" }, { title: { x: 1 } }, { title: "fine", status: null }, null]) {
+      expect(api.update(editor, "a1", patch as never)).toEqual({ status: 400 });
+    }
+    expect(docs.get("a1")).toMatchObject({ title: "plan", status: "draft" });
+  });
+
+  it("does not let a caller change a stored document through the list", () => {
+    const docs = seed();
+    const listed = createApi(docs).list(actor("north", "viewer"));
+    if (listed.status === 200) listed.body[0]!.orgId = "south";
+    expect(docs.get("a2")!.orgId).toBe("north");
   });
 
   it("deletes nothing when one id in the batch is refused", () => {

@@ -60,7 +60,7 @@ function attack(make: (docs: Map<string, Doc>) => Api) {
   return seen;
 }
 
-section("Every route, every actor, every id");
+section("Every route that takes an id, every actor, every id");
 const naive = attack(createNaiveApi);
 const checked = attack(createApi);
 table(

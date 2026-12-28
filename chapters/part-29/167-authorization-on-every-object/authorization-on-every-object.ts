@@ -3,15 +3,22 @@ export type Actor = { userId: string; orgId: string; role: Role };
 export type Doc = { id: string; orgId: string; ownerId: string; title: string; status: "draft" | "published" };
 export type Action = "read" | "update" | "delete";
 
-export type Result<T> = { status: 200; body: T } | { status: 403 | 404 };
+export type Result<T> = { status: 200; body: T } | { status: 400 | 403 | 404 };
 
 /** The whole policy. Anything not allowed here is refused. */
 export function can(actor: Actor, action: Action, doc: Doc): boolean {
   if (doc.orgId !== actor.orgId) return false;
-  if (actor.role === "admin") return true;
-  if (action === "read") return doc.status === "published" || doc.ownerId === actor.userId;
-  if (action === "update") return actor.role === "editor" && doc.ownerId === actor.userId;
-  return false;
+  const mayRead = doc.status === "published" || doc.ownerId === actor.userId;
+  switch (actor.role) {
+    case "admin":
+      return action === "read" || action === "update" || action === "delete";
+    case "editor":
+      return action === "read" ? mayRead : action === "update" && doc.ownerId === actor.userId;
+    case "viewer":
+      return action === "read" && mayRead;
+    default:
+      return false;
+  }
 }
 
 export interface Api {
@@ -47,8 +54,11 @@ export function createNaiveApi(docs: Map<string, Doc>): Api {
   };
 }
 
-/** The fields a caller may send. Owner and organisation are never taken from a request body. */
-const writable = ["title", "status"] as const;
+/** The fields a caller may send, each with what it accepts. Owner and organisation are not among them. */
+const writable: Record<string, (value: unknown) => boolean> = {
+  title: (value) => typeof value === "string" && value.length > 0 && value.length <= 200,
+  status: (value) => value === "draft" || value === "published",
+};
 
 export function createApi(docs: Map<string, Doc>): Api {
   // Every route that takes an id comes through here.
@@ -60,7 +70,7 @@ export function createApi(docs: Map<string, Doc>): Api {
   }
 
   return {
-    list: (actor) => ({ status: 200, body: [...docs.values()].filter((doc) => can(actor, "read", doc)) }),
+    list: (actor) => ({ status: 200, body: [...docs.values()].filter((doc) => can(actor, "read", doc)).map((doc) => ({ ...doc })) }),
     get(actor, id) {
       const found = load(actor, "read", id);
       return found.status === 200 ? { status: 200, body: { ...found.body } } : found;
@@ -68,9 +78,11 @@ export function createApi(docs: Map<string, Doc>): Api {
     update(actor, id, patch) {
       const found = load(actor, "update", id);
       if (found.status !== 200) return found;
-      for (const field of writable) {
-        if (patch[field] !== undefined) Object.assign(found.body, { [field]: patch[field] });
-      }
+      if (typeof patch !== "object" || patch === null) return { status: 400 };
+      const changes = Object.entries(patch).filter(([field]) => Object.hasOwn(writable, field));
+      // One bad value and nothing is saved.
+      if (changes.some(([field, value]) => !writable[field]!(value))) return { status: 400 };
+      Object.assign(found.body, Object.fromEntries(changes));
       return { status: 200, body: { ...found.body } };
     },
     remove(actor, ids) {
