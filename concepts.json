@@ -9531,5 +9531,7 @@
       "request body",
       "writable fields"
     ]
-  }
+  },
+  {"concept": "Reserve and settle", "chapter": "169", "also": ["165"], "category": "AI product engineering", "terms": ["on hold", "settle"]},
+  {"concept": "Check then act race", "chapter": "169", "also": [], "category": "AI product engineering", "terms": ["in flight", "check"]}
 ]
