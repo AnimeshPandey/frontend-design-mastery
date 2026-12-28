@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.9.0
+
+Three more chapters: 163 chapters in 29 parts, 38 mocks, 652 quiz questions and 1304 flashcards.
+
+- 161 an MCP server that checks authorization: whose token it is, who it is for and what it allows, before a tool runs.
+- 162 an agent run that survives a crash: an event log replayed after a redeploy, and a keyed tool call so the refund is paid once.
+- 163 flex item sizing: how one line of flex items shares space, why an item will not shrink below its content, and a browser lab that checks the model on 1,000 random rows.
+
 ## v3.8.1
 
 The tests for the two challenges in chapter 160 are now one block each, so the Casebook can read them. The contract check now requires that shape.

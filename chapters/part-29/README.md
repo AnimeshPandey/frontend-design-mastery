@@ -7,3 +7,5 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 | 158 | [158 · The Agent Loop On A Server](158-agent-loop-on-a-server/) | a plain loop answers 870 of 963 people and leaves 31 runs that never end; with guards it answers 932 for 88% fewer input tokens. |
 | 159 | [159 · Retrieval You Can Measure](159-retrieval-you-can-measure/) | 30 word chunks with keyword ranking find 9 of 14 answers; sections ranked two ways and fused find 14. |
 | 160 | [160 · The Agent Stream From The Server](160-the-agent-stream-from-the-server/) | the screen reads 13 events over 2 connections and the tool runs once. |
+| 161 | [161 · An MCP Server That Checks Authorization](161-mcp-server-authorization/) | of 7 requests to an MCP server, 2 run a tool and 5 are refused. |
+| 162 | [162 · Durable Agent Runs](162-durable-agent-runs/) | a run restarted after a redeploy sends 2 refund requests and 1 refund of 40 is paid. |
