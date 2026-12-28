@@ -1439,3 +1439,11 @@ Single flight is in place. What new risk did you add?	ask who joins a load that 
 The cache is down. What happens?	every read still has to go somewhere.	how do you protect the database while it refills?	ch180 level::L5 difficulty::hard
 How do you know the cache is worth having?	measure more than the hit rate.	what would make you remove it?	ch180 level::L5 difficulty::hard
 A price shown from cache differs from the one at checkout. What do you do?	decide which read must be exact.	what do you tell the buyer?	ch180 level::L5 difficulty::hard
+What is the limit for?	name what breaks without it.	does that change what you count?	ch181 level::L6 difficulty::expert
+Why is a counter in each server not enough?	multiply the limit by the server count.	when would you accept it anyway?	ch181 level::L6 difficulty::expert
+Two requests arrive together with one slot left. What happens?	look for a gap between the check and the count.	how does your store close it?	ch181 level::L6 difficulty::expert
+Which counting algorithm do you pick, and why?	start with whether bursts are allowed.	what does each one store per customer?	ch181 level::L6 difficulty::expert
+What happens at the edge of a fixed window?	send the limit twice, a second apart.	does anyone care?	ch181 level::L6 difficulty::expert
+The shared store is down. Allow or refuse?	ask what the limit protects.	would login differ from search?	ch181 level::L6 difficulty::expert
+One customer sends most of the traffic. What gets hot?	find where their key lives.	how would you split that key?	ch181 level::L6 difficulty::expert
+What does a refused client see and do?	tell it when to come back.	what stops them all returning at once?	ch181 level::L6 difficulty::expert

@@ -1445,3 +1445,11 @@ Single flight is in place. What new risk did you add?	ask who joins a load that 
 The cache is down. What happens?	every read still has to go somewhere.<br><br><i>Follow-up:</i> how do you protect the database while it refills?	fdm ch180 level::L5 difficulty::hard	fdm-180-6
 How do you know the cache is worth having?	measure more than the hit rate.<br><br><i>Follow-up:</i> what would make you remove it?	fdm ch180 level::L5 difficulty::hard	fdm-180-7
 A price shown from cache differs from the one at checkout. What do you do?	decide which read must be exact.<br><br><i>Follow-up:</i> what do you tell the buyer?	fdm ch180 level::L5 difficulty::hard	fdm-180-8
+What is the limit for?	name what breaks without it.<br><br><i>Follow-up:</i> does that change what you count?	fdm ch181 level::L6 difficulty::expert	fdm-181-1
+Why is a counter in each server not enough?	multiply the limit by the server count.<br><br><i>Follow-up:</i> when would you accept it anyway?	fdm ch181 level::L6 difficulty::expert	fdm-181-2
+Two requests arrive together with one slot left. What happens?	look for a gap between the check and the count.<br><br><i>Follow-up:</i> how does your store close it?	fdm ch181 level::L6 difficulty::expert	fdm-181-3
+Which counting algorithm do you pick, and why?	start with whether bursts are allowed.<br><br><i>Follow-up:</i> what does each one store per customer?	fdm ch181 level::L6 difficulty::expert	fdm-181-4
+What happens at the edge of a fixed window?	send the limit twice, a second apart.<br><br><i>Follow-up:</i> does anyone care?	fdm ch181 level::L6 difficulty::expert	fdm-181-5
+The shared store is down. Allow or refuse?	ask what the limit protects.<br><br><i>Follow-up:</i> would login differ from search?	fdm ch181 level::L6 difficulty::expert	fdm-181-6
+One customer sends most of the traffic. What gets hot?	find where their key lives.<br><br><i>Follow-up:</i> how would you split that key?	fdm ch181 level::L6 difficulty::expert	fdm-181-7
+What does a refused client see and do?	tell it when to come back.<br><br><i>Follow-up:</i> what stops them all returning at once?	fdm ch181 level::L6 difficulty::expert	fdm-181-8
