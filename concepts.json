@@ -9575,5 +9575,7 @@
   {"concept": "Permission filtering in retrieval", "chapter": "174", "also": ["159", "167"], "category": "AI product engineering", "terms": ["permission", "filter"]},
   {"concept": "Scoped cache key", "chapter": "174", "also": ["167"], "category": "AI product engineering", "terms": ["cache key", "scope"]},
   {"concept": "Keyset pagination", "chapter": "175", "also": ["10"], "category": "AI product engineering", "terms": ["cursor", "offset"]},
-  {"concept": "Complete sort order", "chapter": "175", "also": [], "category": "AI product engineering", "terms": ["tie", "unique"]}
+  {"concept": "Complete sort order", "chapter": "175", "also": [], "category": "AI product engineering", "terms": ["tie", "unique"]},
+  {"concept": "Bound approval", "chapter": "177", "also": ["109"], "category": "AI product engineering", "terms": ["digest", "approval"]},
+  {"concept": "Canonical JSON", "chapter": "177", "also": [], "category": "AI product engineering", "terms": ["canonical", "key order"]}
 ]
