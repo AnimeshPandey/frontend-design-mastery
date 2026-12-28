@@ -1327,3 +1327,11 @@ What does your progress bar measure?	Sent and confirmed are different numbers.	H
 Would you send parts in parallel?	A small pool, not all at once.	What limits the useful number?	ch166 level::L5 difficulty::hard
 A part fails five times. What happens?	Stop, keep the session and say what the user can do.	Which errors should not be retried?	ch166 level::L5 difficulty::hard
 Should the browser upload to your server or straight to object storage?	Bandwidth and short lived permission.	Who checks the file then?	ch166 level::L5 difficulty::hard
+A release adds an IndexedDB store and some users see an endless spinner. Why?	Another tab holds the old version.	How would you have found this before release?	ch168 level::L5 difficulty::hard
+What do `versionchange` and `blocked` each tell you?	One goes to the holder, one to the asker.	What should each one show the reader?	ch168 level::L5 difficulty::hard
+A tab calls `close` during a write. What happens?	The write finishes and new transactions throw.	What does the waiting tab see?	ch168 level::L5 difficulty::hard
+How do you write upgrades for users on every old version?	Start from `oldVersion` and run each step.	Can you ever delete a step?	ch168 level::L5 difficulty::hard
+You must roll back a release that upgraded the database. What breaks?	The old code asks for a lower version.	What do you ship instead?	ch168 level::L5 difficulty::hard
+An upgrade must rewrite many records. Where does the time go?	Everything waits for the upgrade transaction.	What would you move out of the upgrade?	ch168 level::L5 difficulty::hard
+Where else does old code meet new data?	A service worker, a cache, another tab's messages.	How do you version a message between tabs?	ch168 level::L5 difficulty::hard
+How do you test this?	Two pages on one origin in one browser context.	Which events would you assert did not fire?	ch168 level::L5 difficulty::hard

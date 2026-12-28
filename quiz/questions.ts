@@ -670,5 +670,9 @@ export const QUESTIONS: Q[] = [
   ["166", "A plain upload request with no resume protocol drops at 95%. What can the client do?", ["Send only the last 5%", "Send the whole file again", "The last megabyte", "The file name"], 1, "A single request has no point to continue from."],
   ["166", "The page resumes by part number after the file changed. What can happen?", ["The server rejects it", "The upload is faster", "Old and new parts are joined into one file", "The browser warns the reader"], 2, "A number does not say what the bytes are."],
   ["166", "What should a progress bar count to never go backwards?", ["Bytes read from disk", "Bytes queued", "Bytes confirmed by the server", "Requests started"], 2, "Confirmed bytes are not taken back."],
-  ["166", "What does a smaller part size cost?", ["More requests", "More wasted bytes per drop", "A larger file", "Weaker hashes"], 0, "Each part has its own request overhead."]
+  ["166", "What does a smaller part size cost?", ["More requests", "More wasted bytes per drop", "A larger file", "Weaker hashes"], 0, "Each part has its own request overhead."],
+  ["168", "A tab asks for a newer version while an old tab ignores versionchange. What happens?", ["It gets blocked and waits", "It throws at once", "The old tab is closed", "Both versions run"], 0, "The upgrade needs every other connection to be closed."],
+  ["168", "An upgrade is waiting. Another tab opens the old version. What does it get?", ["The old database", "Nothing until the upgrade ends", "VersionError at once", "A second copy"], 1, "Opens are handled one at a time, in order."],
+  ["168", "A tab calls close during a write. What can it still do?", ["Start new reads", "Start new writes", "Cancel the close", "Let the write finish"], 3, "Running transactions complete. New ones throw."],
+  ["168", "A visitor has version 1 and the code is at 3. Which steps run?", ["Only step 3", "Steps 1, 2 and 3", "Steps 2 and 3", "None"], 2, "Run every step after the old version."]
 ];

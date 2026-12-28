@@ -9509,5 +9509,33 @@
     "terms": [
       "progress"
     ]
+  },
+  {
+    "concept": "indexeddb version upgrade",
+    "chapter": "168",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "versionchange",
+      "upgradeneeded"
+    ]
+  },
+  {
+    "concept": "blocked database open",
+    "chapter": "168",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "blocked"
+    ]
+  },
+  {
+    "concept": "stepwise schema migration",
+    "chapter": "168",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "oldversion"
+    ]
   }
 ]

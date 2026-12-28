@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.13.0
+
+- Chapter 168: IndexedDB upgrades with several tabs open, with a lab that records what browsers do.
+
 ## v3.12.0
 
 Two more chapters: 166 in 29 parts.

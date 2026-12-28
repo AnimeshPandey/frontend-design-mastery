@@ -1333,3 +1333,11 @@ What does your progress bar measure?	Sent and confirmed are different numbers.<b
 Would you send parts in parallel?	A small pool, not all at once.<br><br><i>Follow-up:</i> What limits the useful number?	fdm ch166 level::L5 difficulty::hard	fdm-166-6
 A part fails five times. What happens?	Stop, keep the session and say what the user can do.<br><br><i>Follow-up:</i> Which errors should not be retried?	fdm ch166 level::L5 difficulty::hard	fdm-166-7
 Should the browser upload to your server or straight to object storage?	Bandwidth and short lived permission.<br><br><i>Follow-up:</i> Who checks the file then?	fdm ch166 level::L5 difficulty::hard	fdm-166-8
+A release adds an IndexedDB store and some users see an endless spinner. Why?	Another tab holds the old version.<br><br><i>Follow-up:</i> How would you have found this before release?	fdm ch168 level::L5 difficulty::hard	fdm-168-1
+What do `versionchange` and `blocked` each tell you?	One goes to the holder, one to the asker.<br><br><i>Follow-up:</i> What should each one show the reader?	fdm ch168 level::L5 difficulty::hard	fdm-168-2
+A tab calls `close` during a write. What happens?	The write finishes and new transactions throw.<br><br><i>Follow-up:</i> What does the waiting tab see?	fdm ch168 level::L5 difficulty::hard	fdm-168-3
+How do you write upgrades for users on every old version?	Start from `oldVersion` and run each step.<br><br><i>Follow-up:</i> Can you ever delete a step?	fdm ch168 level::L5 difficulty::hard	fdm-168-4
+You must roll back a release that upgraded the database. What breaks?	The old code asks for a lower version.<br><br><i>Follow-up:</i> What do you ship instead?	fdm ch168 level::L5 difficulty::hard	fdm-168-5
+An upgrade must rewrite many records. Where does the time go?	Everything waits for the upgrade transaction.<br><br><i>Follow-up:</i> What would you move out of the upgrade?	fdm ch168 level::L5 difficulty::hard	fdm-168-6
+Where else does old code meet new data?	A service worker, a cache, another tab's messages.<br><br><i>Follow-up:</i> How do you version a message between tabs?	fdm ch168 level::L5 difficulty::hard	fdm-168-7
+How do you test this?	Two pages on one origin in one browser context.<br><br><i>Follow-up:</i> Which events would you assert did not fire?	fdm ch168 level::L5 difficulty::hard	fdm-168-8
