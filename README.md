@@ -226,6 +226,7 @@ Parts 1-12 (01-41, 164, 166, 168 and 170) cover the browser, data, interaction, 
 | 167 | [167 · Authorization on Every Object](chapters/part-29/167-authorization-on-every-object/) | an API that stops at signed in lets 96 calls change another organisation; loading every object through one policy lets none. |
 | 169 | [169 · Token Budget That Holds](chapters/part-29/169-token-budget-that-holds/) | check then record bills 175333 tokens against a limit of 100000; holding the worst case bills 98731 |
 | 171 | [171 · Outbound Requests Without SSRF](chapters/part-29/171-outbound-requests-without-ssrf/) | the word list lets 4 of five attacks through, resolving first lets 2, checking every hop lets 0 |
+| 172 | [172 · Outbox That Survives A Crash](chapters/part-29/172-outbox-that-survives-a-crash/) | two writes to two systems disagree after a crash; with an outbox the event is sent twice and applied once |
 | 163 | [163 · Flex Item Sizing](chapters/part-16/163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |
 
 Tracks: [STUDY_PLAN.md](docs/STUDY_PLAN.md) · [CHEATSHEET.md](docs/CHEATSHEET.md) · [GLOSSARY.md](docs/GLOSSARY.md).
