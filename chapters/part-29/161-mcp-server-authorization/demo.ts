@@ -68,7 +68,7 @@ result([
 
 section("The client steps up after the 403");
 const denied = readChallenge(server.handle(call("good", "refund_order")).headers["www-authenticate"]!);
-result([`ask for: ${scopesToRequest(tokens.good!.scope, denied.scope!)}`, `start at: ${denied.resource_metadata}`]);
+result([`ask for: ${scopesToRequest(tokens.good!.scope!, denied.scope!)}`, `start at: ${denied.resource_metadata}`]);
 
 section("The client checks who answered its sign in");
 result([

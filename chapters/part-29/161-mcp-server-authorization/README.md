@@ -68,7 +68,7 @@ RESULT: same issuer: true
 | Signed tokens checked by the server itself | No call to the login server on each request | A revoked token works until it expires |
 | Asking the login server about each token (introspection) | Revocation is seen at once | One more network call, and a dependency, on every request |
 
-**Model limits:** `verify` is a lookup, so signatures, key rotation and clock skew are absent. There is no PKCE, redirect or token endpoint, which belong to the login server and the client. The counts come from seven invented requests, chosen so that each check refuses at least one.
+**Model limits:** `verify` is a lookup, so signatures, key rotation and clock skew are absent. The transport is left out, including the rule that an HTTP server must check the `Origin` header. Scopes are compared as whole words, with no hierarchy, and tools answer at once. There is no PKCE, redirect or token endpoint, which belong to the login server and the client. The counts come from seven invented requests, chosen so that the checks on audience, expiry, issuer and scope each refuse one.
 
 ## How it's done in production
 
@@ -98,7 +98,7 @@ Checked 2026-12-28.
 - A tool is protected only by leaving it out of the tool list.
 - Tokens are read from the query string, where logs keep them.
 - The first sign in asks for every scope the server has.
-- The `401` carries no `WWW-Authenticate` header, so clients cannot tell where to sign in.
+- The `401` carries no `WWW-Authenticate` header, so clients have to guess the metadata address and get no hint about scopes.
 
 ## Challenges
 

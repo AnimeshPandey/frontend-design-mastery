@@ -45,6 +45,8 @@ describe("the server", () => {
     ["another server's token", { aud: "https://other.example.com/mcp" }, "token is for another server"],
     ["an expired token", { exp: 50 }, "token expired"],
     ["an unknown issuer", { iss: "https://evil.example.net" }, "untrusted issuer"],
+    ["a token with no expiry", { exp: undefined }, "token expired"],
+    ["an expiry that is not a number", { exp: Number.NaN }, "token expired"],
   ])("refuses %s with 401 and runs nothing", (_label, claims, why) => {
     const { server, run } = setup(claims);
     const response = server.handle(request("Bearer t"));
@@ -86,6 +88,17 @@ describe("the server", () => {
     expect(code("look", "tools/delete")).toBe(-32601);
   });
 
+  it("answers bad input instead of throwing, and only after checking the token", () => {
+    const { server, run } = setup();
+    const headers = { authorization: "Bearer t" };
+    expect(server.handle({ headers: {}, body: null }).status).toBe(401);
+    expect(server.handle({ headers, body: null }).status).toBe(400);
+    expect(server.handle({ headers, body: { id: 1, method: "tools/call", params: { name: ["look"] } } }).status).toBe(200);
+    expect(run).not.toHaveBeenCalled();
+    expect(setup({ scope: undefined }).server.handle(request("Bearer t")).status).toBe(403);
+    expect(server.handle(request("Bearer t", "look", "tools/delete")).status).toBe(404);
+  });
+
   it("publishes which authorization servers it trusts", () => {
     expect(setup().server.metadata()).toEqual({
       resource,
@@ -98,6 +111,9 @@ describe("the server", () => {
 describe("the client", () => {
   it("builds the metadata address at the root too", () => {
     expect(metadataUrl("https://api.example.com")).toBe("https://api.example.com/.well-known/oauth-protected-resource");
+    expect(metadataUrl("https://api.example.com/mcp?tenant=a")).toBe(
+      "https://api.example.com/.well-known/oauth-protected-resource/mcp?tenant=a",
+    );
   });
 
   it("keeps earlier scopes when it steps up", () => {
