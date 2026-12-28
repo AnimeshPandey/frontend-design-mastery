@@ -129,3 +129,22 @@ export async function uploadInParts(file: Blob, link: Link, server: Server, opti
   }
   return { id, file: server.complete(id, parts.length), skipped };
 }
+
+/** Challenge 1: the smallest part size that keeps the file within the part count. */
+export function choosePartSize(fileSize: number, limits: { min: number; max: number; maxParts: number }): number {
+  const size = Math.max(limits.min, Math.ceil(fileSize / limits.maxParts));
+  if (size > limits.max) throw new RangeError("the file is too large for these limits");
+  return size;
+}
+
+/** Challenge 2: the gaps left by the ranges received, each `[start, end)`. */
+export function missingRanges(size: number, received: [number, number][]): [number, number][] {
+  const gaps: [number, number][] = [];
+  let covered = 0;
+  for (const [start, end] of [...received].sort((a, b) => a[0] - b[0])) {
+    if (start > covered) gaps.push([covered, start]);
+    covered = Math.max(covered, end);
+  }
+  if (covered < size) gaps.push([covered, size]);
+  return gaps;
+}
