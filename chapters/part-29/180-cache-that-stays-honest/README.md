@@ -24,7 +24,7 @@ A generation number per key handles both. A write raises it. A load remembers th
 
 ## The code
 
-[`cache-that-stays-honest.ts`](cache-that-stays-honest.ts) has a database that holds its replies until told, so the slow read happens on every run, and a cache with the three policies.
+[`cache-that-stays-honest.ts`](cache-that-stays-honest.ts) has a database that holds its replies until told and then answers the newest first, so the oldest read is the slow one on every run, and a cache with the three policies.
 
 ## Run it
 
@@ -58,7 +58,7 @@ RESULT: sharing one load stops the stampede
 | Serve stale while refreshing | No waiting on expiry | Readers see old values by design |
 | Spread expiry times with a random part | Keys do not all expire together | Does nothing for one very hot key |
 
-**Model limits:** one process and one cache. With several servers the load in flight is shared only inside each server, so a hot key costs one query per server. The generation must then live in the shared cache and be checked by the same operation that stores the value. A write can also succeed and the delete fail, which is why entries still need an expiry.
+**Model limits:** one process and one cache. With several servers the load in flight is shared only inside each server, so a hot key costs one query per server. The generation must then live in the shared cache. Read it on every miss and share a load only between callers who read the same number, and check it again in the operation that stores the value. A write can also succeed and the delete fail, which is why entries still need an expiry.
 
 ## How it's done in production
 

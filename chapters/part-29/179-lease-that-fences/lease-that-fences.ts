@@ -1,9 +1,9 @@
 export type Guard = "lock only" | "check first" | "fence writes" | "fence reads" | "compare and set";
 
-export type Schedule = "A pauses before its check" | "A pauses after its check" | "A wakes while B works";
+export type Schedule = "A pauses before its check" | "A pauses after its check" | "A wakes after its check, while B works";
 
 export const GUARDS: Guard[] = ["lock only", "check first", "fence writes", "fence reads", "compare and set"];
-export const SCHEDULES: Schedule[] = ["A pauses before its check", "A pauses after its check", "A wakes while B works"];
+export const SCHEDULES: Schedule[] = ["A pauses before its check", "A pauses after its check", "A wakes after its check, while B works"];
 
 /** A lock that expires. Every successful acquire gets a higher number, the fencing token. */
 export class LeaseService {

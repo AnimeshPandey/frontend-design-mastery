@@ -25,7 +25,7 @@ There is often a simpler route. If the whole job is to read one record and write
 
 ## The code
 
-[`lease-that-fences.ts`](lease-that-fences.ts) has a lease service, a store that can guard itself in four ways, and three schedules where worker A stops at a bad moment.
+[`lease-that-fences.ts`](lease-that-fences.ts) has a lease service, a store that can guard itself in three ways or not at all, and three schedules where worker A stops at a bad moment.
 
 ## Run it
 
@@ -37,13 +37,13 @@ npx vitest run chapters/part-29/179-lease-that-fences
 <!-- demo-output:start -->
 ```text
 A adds 100, B adds 200, A sleeps past its lease. Right total: 300
-guard            before check  after check  while B works
----------------  ------------  -----------  -------------
-lock only        100 lost      100 lost     200 lost     
-check first      300           100 lost     200 lost     
-fence writes     300           300          200 lost     
-fence reads      300           300          300          
-compare and set  300           300          300          
+guard            before check  after check  after, B mid job
+---------------  ------------  -----------  ----------------
+lock only        100 lost      100 lost     200 lost        
+check first      300           100 lost     200 lost        
+fence writes     300           300          200 lost        
+fence reads      300           300          300             
+compare and set  300           300          300             
 
 RESULT: checking that you still hold the lock helps only if you sleep before the check
         fencing works once the store has seen the newer token, so fence the read too
@@ -91,7 +91,7 @@ RESULT: checking that you still hold the lock helps only if you sleep before the
 ## Challenges
 
 1. **`admit`**: takes a list of `{ key, token }` writes. Return for each whether a store with a separate floor for every key accepts it. A token equal to the floor is accepted, and the first write to a key always is.
-2. **`replayLeases`**: takes a log of `{ op, owner, at }` for one lock and a lease length. `acquire` returns the new token or `null` while another lease is live. `renew` and `release` return `true` only for the live holder. A lease is over at the moment it ends.
+2. **`replayLeases`**: takes a log of `{ op, owner, at }` for one lock and a lease length. `acquire` returns the new token or `null` while another lease is live. `renew` and `release` return `true` only for the live holder, and a renewal makes the lease end at `at` plus the length. Tokens count 1, 2, 3. A lease is over at the moment it ends.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-29/179-lease-that-fences).
 
