@@ -6,3 +6,4 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 |---|---------|----------------------|
 | 158 | [158 · The Agent Loop On A Server](158-agent-loop-on-a-server/) | a plain loop answers 870 of 963 people and leaves 31 runs that never end; with guards it answers 932 for 88% fewer input tokens. |
 | 159 | [159 · Retrieval You Can Measure](159-retrieval-you-can-measure/) | 30 word chunks with keyword ranking find 9 of 14 answers; sections ranked two ways and fused find 14. |
+| 160 | [160 · The Agent Stream From The Server](160-the-agent-stream-from-the-server/) | the screen reads 13 events over 2 connections and the tool runs once. |

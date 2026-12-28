@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.8.0
+
+One more chapter in Part 29, AI agents on the server: 160 chapters in 29 parts, 38 mocks, 640 quiz questions and 1280 flashcards.
+
+- 160 the agent stream from the server: AG-UI events in order, a numbered log that a reconnecting screen reads from, one tool call however often the connection drops, and errors that say nothing private.
+
 ## v3.7.0
 
 One more chapter in Part 29, AI agents on the server: 159 chapters in 29 parts, 38 mocks, 636 quiz questions and 1272 flashcards.
