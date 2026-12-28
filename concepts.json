@@ -9429,5 +9429,27 @@
       "min-width: 0",
       "automatic minimum"
     ]
+  },
+  {
+    "concept": "Webhook signature verification",
+    "chapter": "165",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "signature",
+      "raw body"
+    ]
+  },
+  {
+    "concept": "Webhook replay and ordering",
+    "chapter": "165",
+    "also": [
+      "162"
+    ],
+    "category": "Delivery, release & reliability",
+    "terms": [
+      "replayed",
+      "out of order"
+    ]
   }
 ]

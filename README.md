@@ -218,6 +218,7 @@ Parts 1-12 (01-41) cover the browser, data, interaction, performance, accessibil
 | 160 | [160 · The Agent Stream From The Server](chapters/part-29/160-the-agent-stream-from-the-server/) | the screen reads 13 events over 2 connections and the tool runs once. |
 | 161 | [161 · An MCP Server That Checks Authorization](chapters/part-29/161-mcp-server-authorization/) | of 7 requests to an MCP server, 2 run a tool and 5 are refused. |
 | 162 | [162 · Durable Agent Runs](chapters/part-29/162-durable-agent-runs/) | a run restarted after a redeploy sends 2 refund requests and 1 refund of 40 is paid. |
+| 165 | [165 · Webhooks That Arrive Twice](chapters/part-29/165-webhooks-that-arrive-twice/) | a handler that trusts every call sends 217 parcels for 190 paid orders; checking, recording and ordering sends none twice. |
 | 163 | [163 · Flex Item Sizing](chapters/part-16/163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |
 
 Tracks: [STUDY_PLAN.md](docs/STUDY_PLAN.md) · [CHEATSHEET.md](docs/CHEATSHEET.md) · [GLOSSARY.md](docs/GLOSSARY.md).

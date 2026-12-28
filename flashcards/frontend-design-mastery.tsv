@@ -1303,3 +1303,11 @@ Items have `flex-grow: 0.25` each and there are two of them. How much spare spac
 Why can the algorithm need more than one round?	Clamping one item to a limit changes the space left for the others: 176 of 1,000 random rows did.	Why does it always finish?	ch163 level::L5 difficulty::hard
 A column layout with `flex: 1` will not scroll inside a fixed height page. What is happening?	The same automatic minimum works on height in a column, so the child grows to its content; `min-height: 0` lets it shrink and scroll.	Which element gets `overflow: auto`?	ch163 level::L5 difficulty::hard
 When would you use grid instead of flex for a row?	When columns must align across rows, or the sizes belong to the container and not to each item.	Why can `1fr` overflow too, and what does `minmax(0, 1fr)` change?	ch163 level::L5 difficulty::hard
+Your handler charged a customer twice. How?	who decides to send a message again?	where do you remember what you have done?	ch165 level::L5 difficulty::hard
+Why answer before doing the work?	what does the sender do when you are slow?	what can go wrong between the answer and the work?	ch165 level::L5 difficulty::hard
+How do you know a request really came from the sender?	something only you two hold.	why does the raw body matter?	ch165 level::L5 difficulty::hard
+A valid request is sent again a day later. What stops it?	there are two separate defences.	how long do you keep ids?	ch165 level::L5 difficulty::hard
+"Refunded" arrives before "paid". What do you do?	which of the two is newer?	what if messages carry only the change?	ch165 level::L5 difficulty::hard
+How do you change the signing secret without losing messages?	for a while there are two.	when is it safe to drop the old one?	ch165 level::L5 difficulty::hard
+One message makes your worker throw every time. What happens to the rest?	think about what the queue does.	who reads what you set aside?	ch165 level::L5 difficulty::hard
+Your service was down for six hours. How do you catch up?	the sender stops retrying one day.	how would you notice a message that never came?	ch165 level::L5 difficulty::hard
