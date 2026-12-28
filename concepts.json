@@ -9511,6 +9511,30 @@
     ]
   },
   {
+    "concept": "Object level authorization",
+    "chapter": "167",
+    "also": [
+      "96"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "another organisation",
+      "policy"
+    ]
+  },
+  {
+    "concept": "Mass assignment",
+    "chapter": "167",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "request body",
+      "writable fields"
+    ]
+  },
+  {"concept": "Reserve and settle", "chapter": "169", "also": ["165"], "category": "AI product engineering", "terms": ["on hold", "settle"]},
+  {"concept": "Check then act race", "chapter": "169", "also": [], "category": "AI product engineering", "terms": ["in flight", "check"]},
+  {
     "concept": "indexeddb version upgrade",
     "chapter": "168",
     "also": [],

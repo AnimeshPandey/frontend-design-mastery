@@ -222,6 +222,8 @@ Parts 1-12 (01-41, 164, 166 and 168) cover the browser, data, interaction, perfo
 | 161 | [161 · An MCP Server That Checks Authorization](chapters/part-29/161-mcp-server-authorization/) | of 7 requests to an MCP server, 2 run a tool and 5 are refused. |
 | 162 | [162 · Durable Agent Runs](chapters/part-29/162-durable-agent-runs/) | a run restarted after a redeploy sends 2 refund requests and 1 refund of 40 is paid. |
 | 165 | [165 · Webhooks That Arrive Twice](chapters/part-29/165-webhooks-that-arrive-twice/) | a handler that trusts every call sends 217 parcels for 190 paid orders; checking, recording and ordering sends none twice. |
+| 167 | [167 · Authorization on Every Object](chapters/part-29/167-authorization-on-every-object/) | an API that stops at signed in lets 96 calls change another organisation; loading every object through one policy lets none. |
+| 169 | [169 · Token Budget That Holds](chapters/part-29/169-token-budget-that-holds/) | check then record bills 175333 tokens against a limit of 100000; holding the worst case bills 98731 |
 | 163 | [163 · Flex Item Sizing](chapters/part-16/163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |
 
 Tracks: [STUDY_PLAN.md](docs/STUDY_PLAN.md) · [CHEATSHEET.md](docs/CHEATSHEET.md) · [GLOSSARY.md](docs/GLOSSARY.md).
