@@ -1351,3 +1351,11 @@ The completion callback is delivered twice. What must be true?	what tells one re
 Three servers share the budget. Where does the check happen?	two reads can both say yes.	what is the cost of one row per customer under heavy load?	ch169 level::L5 difficulty::hard
 Customers complain they are refused while budget remains. Why, and what can you change?	add up what is on hold.	what risk does your change add?	ch169 level::L5 difficulty::hard
 A stream is cut half way. What do you charge?	did the model do the work?	where do you get the figure if the last event never arrived?	ch169 level::L5 difficulty::hard
+A dropdown with `z-index: 9999` is under the next section. Why?	Find the context it is inside.	Name two properties that could have made it by accident.	ch170 level::L4 difficulty::medium
+What creates a stacking context?	Position with a number, opacity, transform, isolation and more.	Does `z-index` work on a static box?	ch170 level::L4 difficulty::medium
+In what order are things painted inside one context?	Background, negative, flow, zero, positive.	Where does a positioned box with `z-index: auto` go?	ch170 level::L4 difficulty::medium
+How do you find which of two elements wins?	Climb to the shared context.	What do the browser tools show you?	ch170 level::L4 difficulty::medium
+Portal, popover or a higher number?	What each does to the DOM and to focus.	What breaks when a menu is moved to `body`?	ch170 level::L4 difficulty::medium
+What is the top layer?	Above the document, filled by certain calls.	Can a toast appear above an open modal dialog?	ch170 level::L4 difficulty::medium
+A hover animation makes a badge slip behind the next card. What happened?	The context starts when the property applies.	How do you keep it stable?	ch170 level::L4 difficulty::medium
+How would you stop `z-index` fights in a design system?	Few page layers, isolate components.	Who owns the numbers?	ch170 level::L4 difficulty::medium

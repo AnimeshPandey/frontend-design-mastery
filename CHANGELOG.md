@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.14.0
+
+- 170 stacking contexts and the top layer: a paint order model checked against real browsers on random trees.
+
 ## v3.13.0
 
 Three more chapters: 169 in 29 parts.
