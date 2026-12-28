@@ -25,13 +25,15 @@ Each item starts at its **flex base size**: `flex-basis`, or if that is `auto` i
 
 `min-width` on a flex item is `auto` by default, not zero. For an item that does not scroll, that means the content's smallest size, capped by a specified `width` and by `max-width` (`autoMinimum`). `min-width: 0` removes the floor, and so does an `overflow` that makes the item a scroll container: `hidden`, `auto` or `scroll`, but not `clip`.
 
+**Engines differ on small factors.** When the factors add up to less than 1, Chromium and Firefox follow the specification. WebKit does not always: in the Playwright build of WebKit 27.2, 18 of 1,000 random rows with factors such as 0.2 and 0.5 came out different. Keep factors at 1 or more if a layout must match everywhere.
+
 ## The code
 
 - [`resolveLine`](flex-item-sizing.ts): the share out, with a record of each round
 - [`autoMinimum`](flex-item-sizing.ts): the floor that `min-width: auto` gives
 - [`naiveLine`](flex-item-sizing.ts): the equal split most people picture, for comparison
 
-The browser lab builds 1,000 random rows and compares every width with the model, to a tenth of a pixel:
+The browser lab builds random rows and compares every width with the model, to a tenth of a pixel. With whole number factors the 1,000 rows must all match:
 
 ```bash
 npx playwright test chapters/part-16/163-flex-item-sizing
