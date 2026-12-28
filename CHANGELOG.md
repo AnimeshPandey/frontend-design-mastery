@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.16.0
+
+- 173 money in the browser: minor units in a bigint, reading a typed amount in a locale, and splits that add up.
+
+## v3.15.0
+
+- 171 outbound requests without SSRF.
+- 172 an outbox that survives a crash.
+
 ## v3.14.0
 
 - 170 stacking contexts and the top layer: a paint order model checked against real browsers on random trees.
