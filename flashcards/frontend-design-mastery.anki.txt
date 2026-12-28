@@ -1397,3 +1397,11 @@ One tenant has a thousand times more documents than another. What changes?	think
 How do you test that nothing crosses a boundary?	seed two tenants with near identical documents.<br><br><i>Follow-up:</i> which test runs in production?	fdm ch174 level::L5 difficulty::hard	fdm-174-6
 The answer shows no forbidden text but cites a forbidden title. Is that a leak?	what does a title say?<br><br><i>Follow-up:</i> what else reveals that a file exists?	fdm ch174 level::L5 difficulty::hard	fdm-174-7
 An auditor asks what this user's answer was built from. Can you say?	check what you recorded for that request.<br><br><i>Follow-up:</i> what must the record not contain?	fdm ch174 level::L5 difficulty::hard	fdm-174-8
+Why does page 2 repeat a row?	count what moved after the first request.<br><br><i>Follow-up:</i> when would it skip one instead?	fdm ch175 level::L5 difficulty::hard	fdm-175-1
+You switched to a timestamp cursor and rows are missing. Why?	think about two rows created together.<br><br><i>Follow-up:</i> how do you fix it without a new column?	fdm ch175 level::L5 difficulty::hard	fdm-175-2
+Write the query for the next page.	compare the pair, not each column alone.<br><br><i>Follow-up:</i> which index serves it?	fdm ch175 level::L5 difficulty::hard	fdm-175-3
+What goes in the cursor, and why is it opaque?	list what the server needs to continue.<br><br><i>Follow-up:</i> what happens when you change the sort?	fdm ch175 level::L5 difficulty::hard	fdm-175-4
+A user edits the cursor. What is the worst case?	keep position and permission apart here.<br><br><i>Follow-up:</i> when would you sign it?	fdm ch175 level::L5 difficulty::hard	fdm-175-5
+The product wants page numbers. What do you say?	ask what people do with page 50.<br><br><i>Follow-up:</i> where is offset still fine?	fdm ch175 level::L5 difficulty::hard	fdm-175-6
+The list is sorted by last activity. What breaks?	move a row while someone is reading.<br><br><i>Follow-up:</i> what does the client do about repeats?	fdm ch175 level::L5 difficulty::hard	fdm-175-7
+The reader wants to go back one page. How?	reverse the comparison and the order.<br><br><i>Follow-up:</i> what do you return first?	fdm ch175 level::L5 difficulty::hard	fdm-175-8
