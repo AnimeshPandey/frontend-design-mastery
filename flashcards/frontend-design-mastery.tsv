@@ -1319,6 +1319,14 @@ A valid request is sent again a day later. What stops it?	there are two separate
 How do you change the signing secret without losing messages?	for a while there are two.	when is it safe to drop the old one?	ch165 level::L5 difficulty::hard
 One message makes your worker throw every time. What happens to the rest?	think about what the queue does.	who reads what you set aside?	ch165 level::L5 difficulty::hard
 Your service was down for six hours. How do you catch up?	will the sender try again by itself?	how would you notice a message that never came?	ch165 level::L5 difficulty::hard
+Design an upload for a 2 GB file on a poor connection.	Parts, a session id and a way to ask what arrived.	What does the server do with uploads that are never finished?	ch166 level::L5 difficulty::hard
+How do you choose the part size?	Waste per drop against overhead per request and the storage limits.	Should it change during an upload?	ch166 level::L5 difficulty::hard
+The page reloads halfway. How does it resume?	Something saved on the device, something asked of the server.	A plain file input is empty after a reload. Do you ask the user to pick again, or keep a file handle where the browser supports it?	ch166 level::L5 difficulty::hard
+How do you know the saved upload belongs to this file?	Name, size and date can all match a different file.	What does checking cost?	ch166 level::L5 difficulty::hard
+What does your progress bar measure?	Sent and confirmed are different numbers.	How do you show movement inside one large part?	ch166 level::L5 difficulty::hard
+Would you send parts in parallel?	A small pool, not all at once.	What limits the useful number?	ch166 level::L5 difficulty::hard
+A part fails five times. What happens?	Stop, keep the session and say what the user can do.	Which errors should not be retried?	ch166 level::L5 difficulty::hard
+Should the browser upload to your server or straight to object storage?	Bandwidth and short lived permission.	Who checks the file then?	ch166 level::L5 difficulty::hard
 A user changes the number in the address and sees someone else's invoice. What is missing?	remember that they were signed in.	how would you find every other route like it?	ch167 level::L5 difficulty::hard
 Why is hiding the button not enough?	who else can send that request?	what is the button for, then?	ch167 level::L5 difficulty::hard
 When do you answer 404 and when 403?	what does each tell an attacker?	what does support see?	ch167 level::L5 difficulty::hard
