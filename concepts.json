@@ -9577,5 +9577,7 @@
   {"concept": "Keyset pagination", "chapter": "175", "also": ["10"], "category": "AI product engineering", "terms": ["cursor", "offset"]},
   {"concept": "Complete sort order", "chapter": "175", "also": [], "category": "AI product engineering", "terms": ["tie", "unique"]},
   {"concept": "Bound approval", "chapter": "177", "also": ["109"], "category": "AI product engineering", "terms": ["digest", "approval"]},
-  {"concept": "Canonical JSON", "chapter": "177", "also": [], "category": "AI product engineering", "terms": ["canonical", "key order"]}
+  {"concept": "Canonical JSON", "chapter": "177", "also": [], "category": "AI product engineering", "terms": ["canonical", "key order"]},
+  {"concept": "Reconciliation", "chapter": "178", "also": [], "category": "Enterprise application architecture", "terms": ["reconcil", "total"]},
+  {"concept": "Rerunnable import", "chapter": "178", "also": ["165"], "category": "Enterprise application architecture", "terms": ["twice", "source id"]}
 ]

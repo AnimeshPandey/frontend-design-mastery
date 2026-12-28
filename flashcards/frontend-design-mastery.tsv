@@ -1402,8 +1402,16 @@ The reader wants to go back one page. How?	reverse the comparison and the order.
 What exactly does the person approve?	say what is stored beside the yes.	what do you show them on a phone?	ch177 level::L6 difficulty::expert
 The agent edits the amount after approval. What happens?	compare at the moment of running.	what if only the order of the keys changed?	ch177 level::L6 difficulty::expert
 The payment call times out. Do you retry?	ask who can know whether it happened.	what if the provider has no idempotency key?	ch177 level::L6 difficulty::expert
-Why expire an approval?	list what can change while it waits.	how long, and who decides?	ch177 level::L6 difficulty::expert
-Can the requester approve?	think about what the second person is for.	what if the requester is an agent acting for a manager?	ch177 level::L6 difficulty::expert
+Why should an approval expire at all?	list what can change while it waits.	how long, and who decides?	ch177 level::L6 difficulty::expert
+Should the requester be able to approve it?	think about what the second person is for.	what if the requester is an agent acting for a manager?	ch177 level::L6 difficulty::expert
 Approvers click yes to everything. What do you change?	count the requests each person sees in a day.	what would you approve automatically?	ch177 level::L6 difficulty::expert
 How do you split 4000 into approvals that need no person?	limits on one action are not enough.	what total do you cap, and over what period?	ch177 level::L6 difficulty::expert
-What do you log?	someone must rebuild the decision later.	who can read those records?	ch177 level::L6 difficulty::expert
+What do you record for a later audit?	someone must rebuild the decision later.	who can read those records?	ch177 level::L6 difficulty::expert
+How would you move a customer's data into our product?	start before the code, with what counts as done.	what do you ask for on the first call?	ch178 level::L5 difficulty::hard
+The counts match and the customer says totals are wrong. Where do you look?	think about fields that default quietly.	how do you find every affected row?	ch178 level::L5 difficulty::hard
+How do you make the job safe to run again?	decide what identifies a record.	what if the source has no stable id?	ch178 level::L5 difficulty::hard
+A date column holds `03/04/2026`. What do you do?	ask who knows the answer.	what if different offices used different orders?	ch178 level::L5 difficulty::hard
+Two percent of rows fail to parse. Do you ship?	separate which rows from how many.	who decides, and what do they see?	ch178 level::L5 difficulty::hard
+The source keeps changing while you copy. How do you cut over?	copy once, then follow the changes.	how do you go back?	ch178 level::L5 difficulty::hard
+How do you prove to the customer that the migration is correct?	use figures the customer produces themselves.	which totals would you ask for besides money?	ch178 level::L5 difficulty::hard
+The data contains personal details and you only have a laptop. What do you change?	think about where copies end up.	how do you rehearse without real data?	ch178 level::L5 difficulty::hard
