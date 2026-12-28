@@ -1357,3 +1357,11 @@ The completion callback is delivered twice. What must be true?	what tells one re
 Three servers share the budget. Where does the check happen?	two reads can both say yes.<br><br><i>Follow-up:</i> what is the cost of one row per customer under heavy load?	fdm ch169 level::L5 difficulty::hard	fdm-169-6
 Customers complain they are refused while budget remains. Why, and what can you change?	add up what is on hold.<br><br><i>Follow-up:</i> what risk does your change add?	fdm ch169 level::L5 difficulty::hard	fdm-169-7
 A stream is cut half way. What do you charge?	did the model do the work?<br><br><i>Follow-up:</i> where do you get the figure if the last event never arrived?	fdm ch169 level::L5 difficulty::hard	fdm-169-8
+A dropdown with `z-index: 9999` is under the next section. Why?	Find the context it is inside.<br><br><i>Follow-up:</i> Name two properties that could have made it by accident.	fdm ch170 level::L4 difficulty::medium	fdm-170-1
+What creates a stacking context?	Position with a number, opacity, transform, isolation and more.<br><br><i>Follow-up:</i> Does `z-index` work on a static box?	fdm ch170 level::L4 difficulty::medium	fdm-170-2
+In what order are things painted inside one context?	Background, negative, flow, zero, positive.<br><br><i>Follow-up:</i> Where does a positioned box with `z-index: auto` go?	fdm ch170 level::L4 difficulty::medium	fdm-170-3
+How do you find which of two elements wins?	Climb to the shared context.<br><br><i>Follow-up:</i> What do the browser tools show you?	fdm ch170 level::L4 difficulty::medium	fdm-170-4
+Portal, popover or a higher number?	What each does to the DOM and to focus.<br><br><i>Follow-up:</i> What breaks when a menu is moved to `body`?	fdm ch170 level::L4 difficulty::medium	fdm-170-5
+What is the top layer?	Above the document, filled by certain calls.<br><br><i>Follow-up:</i> Can a toast appear above an open modal dialog?	fdm ch170 level::L4 difficulty::medium	fdm-170-6
+A hover animation makes a badge slip behind the next card. What happened?	The context starts when the property applies.<br><br><i>Follow-up:</i> How do you keep it stable?	fdm ch170 level::L4 difficulty::medium	fdm-170-7
+How would you stop `z-index` fights in a design system?	Few page layers, isolate components.<br><br><i>Follow-up:</i> Who owns the numbers?	fdm ch170 level::L4 difficulty::medium	fdm-170-8

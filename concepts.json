@@ -9561,5 +9561,8 @@
     "terms": [
       "oldversion"
     ]
-  }
+  },
+  {"concept": "stacking context", "chapter": "170", "also": [], "category": "Scheduling & main thread", "terms": ["z-index", "isolation"]},
+  {"concept": "top layer", "chapter": "170", "also": [], "category": "Scheduling & main thread", "terms": ["showmodal", "popover"]},
+  {"concept": "painting order", "chapter": "170", "also": [], "category": "Scheduling & main thread", "terms": ["painted"]}
 ]
