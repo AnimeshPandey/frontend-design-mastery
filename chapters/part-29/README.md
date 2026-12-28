@@ -12,3 +12,4 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 | 165 | [165 · Webhooks That Arrive Twice](165-webhooks-that-arrive-twice/) | a handler that trusts every call sends 217 parcels for 190 paid orders; checking, recording and ordering sends none twice. |
 | 167 | [167 · Authorization on Every Object](167-authorization-on-every-object/) | an API that stops at signed in lets 96 calls change another organisation; loading every object through one policy lets none. |
 | 169 | [169 · Token Budget That Holds](169-token-budget-that-holds/) | check then record bills 175333 tokens against a limit of 100000; holding the worst case bills 98731 |
+| 171 | [171 · Outbound Requests Without SSRF](171-outbound-requests-without-ssrf/) | the word list lets 4 of five attacks through, resolving first lets 2, checking every hop lets 0 |
