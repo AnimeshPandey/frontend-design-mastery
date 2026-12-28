@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.16.0
+
+- 173 money in the browser: minor units in a bigint, reading a typed amount in a locale, and splits that add up.
+
 ## v3.15.0
 
 Two more chapters in Part 29.
