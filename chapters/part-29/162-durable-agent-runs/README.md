@@ -10,7 +10,7 @@ In the demo the model is built to do exactly that: asked a second time for the r
 
 ## How it works
 
-![Diagram: event log, then replay, then tool once](diagram.svg)
+![Diagram: event log, then replay, then keyed tool](diagram.svg)
 
 The run is a list of events: what was asked, what the model replied, what a person decided, which call started and which finished. `createDurableAgentRuns` holds nothing else. `resume` reads the log, works out where the run stands, does the next thing, records it and repeats.
 
@@ -18,7 +18,7 @@ Three rules carry it.
 
 1. **The model's reply is recorded before anything acts on it.** A model does not answer the same way twice, so a restart reads the answer and never asks again. What a person approved is what runs.
 2. **A call is marked started before the tool runs, and finished after.** A call that started and never finished may or may not have happened. The run tries it again with the same key, `runId:callNumber`, and the far side answers a key it has seen without doing the work twice.
-3. **A write succeeds only if nobody else wrote in between.** `append` takes the number of events the writer has seen. A second worker gets `overtaken` and stops.
+3. **A write succeeds only if nobody else wrote in between.** `append` takes the number of events the writer has seen. A second worker cannot write over the first, gets `overtaken` and stops. It may already have run the tool by then: only the key protects the payment.
 
 Waiting for a person is then ordinary. The run returns `waiting`, the process can exit, and `decide` adds the answer to the log hours later.
 
@@ -64,7 +64,7 @@ RESULT: model calls: 3
 | A workflow engine | Retries, timers and versioning are solved | A service to run and its programming rules to learn |
 | Ask a person for every action | Few surprises | Slow, and people approve without reading |
 
-**Model limits:** the model and the tools are synchronous functions, the log is an array in one process and a crash is an exception. Leases, timeouts, streaming, parallel tool calls and changes to the log format are left out.
+**Model limits:** the model and the tools are synchronous functions, the log is an array in one process and a crash is an exception. Leases, timeouts, streaming, parallel tool calls and changes to the log format are left out. `maxCalls` counts model replies, not retries, so a tool that always throws is tried again on every resume. Every unfinished call is retried, which assumes that every tool honours the key, and a tool renamed during a call is reported as missing even if it ran.
 
 The key only helps if the far side honours it. When a tool has no way to recognise a repeat, the honest choice after a crash is to stop and ask a person whether it happened.
 
@@ -73,7 +73,7 @@ The key only helps if the far side honours it. When a tool has no way to recogni
 - The log is a database table with a unique index on run and position, which makes `append` a single insert.
 - Workers take a lease on a run so that two rarely collide. The position check is still there for when they do.
 - Workflow engines work this way. Temporal, for example, requires workflow code to be deterministic for replay and puts model calls and API calls in activities, whose results are recorded.
-- Payment APIs accept an idempotency key. Stripe returns the saved response for a repeated key, and may remove keys that are at least 24 hours old, so a run that sleeps for days needs another check.
+- Payment APIs accept an idempotency key. Stripe's v1 API returns the saved result for a repeated key, even a 500 error, and may remove keys that are at least 24 hours old. A started call that is retried later than that needs another check.
 - The log holds prompts, arguments and tool output. Treat it as personal data.
 
 Sources, checked 28 December 2026: [Temporal workflow definition](https://docs.temporal.io/workflow-definition), [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests), [AWS Builders' Library: making retries safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
@@ -100,7 +100,7 @@ Sources, checked 28 December 2026: [Temporal workflow definition](https://docs.t
 
 ## Challenges
 
-1. **`parseLog`**: it takes a log as text, one JSON event per line. A crash can leave the last line cut off with no newline: ignore that one. A broken line anywhere else must throw, because silently skipping it would replay a call.
+1. **`parseLog`**: it takes a log as text, one JSON event per line. A crash can leave the last line cut off: ignore any last line that has no newline. A broken line anywhere else must throw, because silently skipping it would replay a call.
 2. **`isLooping`**: it takes the events and a number. Return true when that many of the latest model replies are the same tool with the same arguments, so that a run going in circles can be stopped early.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-29/162-durable-agent-runs).

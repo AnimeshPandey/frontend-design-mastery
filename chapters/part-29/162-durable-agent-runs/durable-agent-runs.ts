@@ -94,11 +94,12 @@ export function createDurableAgentRuns({ id, log, model, tools, maxCalls = 8 }: 
 
   return {
     resume,
-    /** Records a decision, only for the call that is waiting for one. */
+    /** Records a decision, only for a call that is waiting for one. A call that has started is past refusing. */
     decide(call: number, ok: boolean): boolean {
       const events = log.read();
       const now = position(events);
-      if (now.call !== call || now.finished || now.approval || !now.reply || "text" in now.reply) return false;
+      if (now.call !== call || now.started || now.finished || now.approval || !now.reply || "text" in now.reply) return false;
+      if (!Object.hasOwn(tools, now.reply.tool) || !tools[now.reply.tool]!.needsApproval) return false;
       return log.append({ type: "approval", call, ok }, events.length);
     },
   };

@@ -20,9 +20,10 @@ describe("Challenge 2: notice a model going in circles", () => {
   it("is true only when the last calls are all the same", async () => {
     // @ts-expect-error challenge
     const { isLooping } = await import("./durable-agent-runs.js");
-    const same = [call("find", "A"), call("find", "A"), call("find", "A")];
+    const round = [call("find", "A"), { type: "started" as const, call: 1 }, { type: "finished" as const, call: 1, output: "none" }];
+    const same = [...round, ...round, ...round];
     expect(isLooping(same, 3)).toBe(true);
-    expect(isLooping(same.slice(1), 3)).toBe(false);
+    expect(isLooping(same.slice(round.length), 3)).toBe(false);
     expect(isLooping([...same, call("find", "B")], 3)).toBe(false);
     expect(isLooping([call("find", "B"), ...same], 3)).toBe(true);
     expect(isLooping([...same, { type: "model", reply: { text: "done" } }], 3)).toBe(false);

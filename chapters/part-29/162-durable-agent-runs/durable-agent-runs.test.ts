@@ -47,6 +47,13 @@ describe("durable agent runs", () => {
     expect(money.paid.size).toBe(1);
   });
 
+  it("takes no decision for a call that needs none, or that has already started", () => {
+    const asked: Event[] = [{ type: "model", reply: script[0]! }];
+    expect(start({ run: bank().run }, memoryLog([...asked])).runner.decide(1, false)).toBe(false);
+    const started = memoryLog([...asked, { type: "started", call: 1 }]);
+    expect(start({ needsApproval: true, run: bank().run }, started).runner.decide(1, false)).toBe(false);
+  });
+
   it("does not run a refused call, and tells the model", () => {
     const money = bank();
     const { runner, log } = start({ needsApproval: true, run: money.run });
