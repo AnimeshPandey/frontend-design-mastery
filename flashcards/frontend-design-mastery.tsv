@@ -1399,6 +1399,14 @@ A user edits the cursor. What is the worst case?	keep position and permission ap
 The product wants page numbers. What do you say?	ask what people do with page 50.	where is offset still fine?	ch175 level::L5 difficulty::hard
 The list is sorted by last activity. What breaks?	move a row while someone is reading.	what does the client do about repeats?	ch175 level::L5 difficulty::hard
 The reader wants to go back one page. How?	reverse the comparison and the order.	what do you return first?	ch175 level::L5 difficulty::hard
+In what order does the cascade decide?	Importance first, order last, specificity near the end.	Where do animations sit?	ch176 level::L4 difficulty::medium
+A utility class loses to `.card .btn`. How do you fix it without `!important`?	Lower one side or move to layers.	What does `:where()` change?	ch176 level::L4 difficulty::medium
+What happens to `!important` across layers?	The order of the layers turns around.	Why would a reset want that?	ch176 level::L4 difficulty::medium
+What is the specificity of `:is(#app, main) .btn`?	The strongest item in the list.	And with `:where()`?	ch176 level::L4 difficulty::medium
+Why can you not override an animated property with a normal rule?	Animations are an origin of their own.	What would override it?	ch176 level::L4 difficulty::medium
+How do you adopt layers in an old codebase?	Normal unlayered styles beat every layer.	What moves first?	ch176 level::L4 difficulty::medium
+Two `@scope` rules have equal specificity. Which wins?	The nearer root, before order.	What if one rule is not scoped?	ch176 level::L4 difficulty::medium
+A style in a `style` attribute cannot be overridden from your style sheet. Is that always true?	Importance is asked before anything else.	When is that a fair use of `!important`?	ch176 level::L4 difficulty::medium
 What exactly does the person approve?	say what is stored beside the yes.	what do you show them on a phone?	ch177 level::L6 difficulty::expert
 The agent edits the amount after approval. What happens?	compare at the moment of running.	what if only the order of the keys changed?	ch177 level::L6 difficulty::expert
 The payment call times out. Do you retry?	ask who can know whether it happened.	what if the provider has no idempotency key?	ch177 level::L6 difficulty::expert
