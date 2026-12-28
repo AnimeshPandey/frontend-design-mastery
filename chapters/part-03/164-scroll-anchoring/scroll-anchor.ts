@@ -126,3 +126,18 @@ export function prepend(keys: string[], older: string[], scrollTop: number, esti
   const next = strategy === "keep the row" ? scrollTopFor(all, after, anchor) : scrollTop;
   return anchorAt(all, after, next).key;
 }
+
+/** Challenge 1: follow a new message only if the reader was at the bottom. */
+export function afterAppend(view: { scrollTop: number; viewport: number; total: number }, added: number, tolerance: number): number {
+  const { scrollTop, viewport, total } = view;
+  if (total - viewport - scrollTop > tolerance) return scrollTop;
+  return Math.max(0, total + added - viewport);
+}
+
+/** Challenge 2: the anchor if it survived, else the next row that did, else the one before. */
+export function survivingAnchor(before: string[], after: string[], key: string): string | null {
+  const alive = new Set(after);
+  const at = before.indexOf(key);
+  const later = before.slice(at).find((k) => alive.has(k));
+  return later ?? before.slice(0, at).reverse().find((k) => alive.has(k)) ?? null;
+}
