@@ -14,8 +14,8 @@ const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every(
 
 section("MODEL: a 100,000 byte file stands in for a large video, sent in parts of 10,000 bytes");
 
-section("[1/3] The connection drops after 95,000 bytes have gone out, and again after 185,000");
-const drops = [95_000, 185_000];
+section("[1/3] The connection drops after 45,000 bytes have gone out, and again after 100,000");
+const drops = [45_000, 100_000];
 const wholeLink = createLink(drops);
 await uploadWhole(file, wholeLink, createServer());
 const partLink = createLink(drops);

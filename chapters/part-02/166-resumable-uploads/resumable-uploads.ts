@@ -97,7 +97,7 @@ export type Options = {
   /** Compare hashes, so a part is skipped only when the server's copy matches this file. */
   verify?: boolean;
   attempts?: number;
-  /** Bytes the server has confirmed. It never goes down. */
+  /** Bytes the server has confirmed. It never goes down within one run. */
   onProgress?: (confirmed: number) => void;
 };
 

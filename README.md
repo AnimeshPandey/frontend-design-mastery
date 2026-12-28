@@ -73,7 +73,7 @@ Parts 1-12 (01-41, 164 and 166) cover the browser, data, interaction, performanc
 | 15 | [15 · Undo / Redo](chapters/part-03/15-undo-redo/) | coalesced "hello" → undoDepth 1; 100 edits undo/redo match (len 100). |
 | 16 | [16 · Drag & Drop Reorder](chapters/part-03/16-drag-drop-reorder/) | drag 3→7: abcdefgh → abcefghd; cancel noop; keyboard still a permutation. |
 | 164 | [164 · Measured Rows and Scroll Anchoring](chapters/part-03/164-scroll-anchoring/) | keeping the pixel moves the text 39 times in 40 scroll steps; keeping the row moves it 0 px. |
-| 166 | [166 · Resumable Uploads](chapters/part-02/166-resumable-uploads/) | the drops cost one request 2.85 times the file and parts 1.05 times. |
+| 166 | [166 · Resumable Uploads](chapters/part-02/166-resumable-uploads/) | the drops cost one request 2.00 times the file and parts 1.10 times. |
 | 17 | [17 · Code Splitting](chapters/part-04/17-code-splitting/) | initial 60 B (no lazy); cold wait 8 ms; preload wait 0 ms. |
 | 18 | [18 · Images & CLS](chapters/part-04/18-images-and-cls/) | unsized CLS 1.0000; reserved CLS 0.0000. |
 | 19 | [19 · Memory Leaks](chapters/part-04/19-memory-leaks/) | no cleanup listeners=100; with cleanup listeners=2. |
