@@ -10,3 +10,4 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 | 161 | [161 · An MCP Server That Checks Authorization](161-mcp-server-authorization/) | of 7 requests to an MCP server, 2 run a tool and 5 are refused. |
 | 162 | [162 · Durable Agent Runs](162-durable-agent-runs/) | a run restarted after a redeploy sends 2 refund requests and 1 refund of 40 is paid. |
 | 165 | [165 · Webhooks That Arrive Twice](165-webhooks-that-arrive-twice/) | a handler that trusts every call sends 217 parcels for 190 paid orders; checking, recording and ordering sends none twice. |
+| 167 | [167 · Authorization on Every Object](167-authorization-on-every-object/) | an API that stops at signed in lets 96 calls change another organisation; loading every object through one policy lets none. |
