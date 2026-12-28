@@ -22,9 +22,7 @@ describe("Challenge 1: fewer events, same words", () => {
     expect(problems(small)).toEqual([]);
     expect(JSON.stringify(source)).toBe(before); // the input is left alone
   });
-});
 
-describe("Challenge 1: messages that interleave", () => {
   it("joins only neighbours of the same message and keeps every position", async () => {
     // @ts-expect-error challenge
     const { coalesce } = await import("./the-agent-stream-from-the-server.js");

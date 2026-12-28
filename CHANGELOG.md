@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.8.1
+
+The tests for the two challenges in chapter 160 are now one block each, so the Casebook can read them. The contract check now requires that shape.
+
 ## v3.8.0
 
 One more chapter in Part 29, AI agents on the server: 160 chapters in 29 parts, 38 mocks, 640 quiz questions and 1280 flashcards.
