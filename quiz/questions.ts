@@ -682,5 +682,9 @@ export const QUESTIONS: Q[] = [
   ["168", "A tab asks for a newer version while an old tab ignores versionchange. What happens?", ["It gets blocked and waits", "It throws at once", "The old tab is closed", "Both versions run"], 0, "The upgrade needs every other connection to be closed."],
   ["168", "An upgrade is waiting. Another tab opens the old version. What does it get?", ["The old database", "Nothing until the upgrade ends", "VersionError at once", "A second copy"], 1, "Opens are handled one at a time, in order."],
   ["168", "A tab calls close during a write. What can it still do?", ["Start new reads", "Start new writes", "Cancel the close", "Let the write finish"], 3, "Running transactions complete. New ones throw."],
-  ["168", "A visitor has version 1 and the code is at 3. Which steps run?", ["Only step 3", "Steps 1, 2 and 3", "Steps 2 and 3", "None"], 2, "Run every step after the old version."]
+  ["168", "A visitor has version 1 and the code is at 3. Which steps run?", ["Only step 3", "Steps 1, 2 and 3", "Steps 2 and 3", "None"], 2, "Run every step after the old version."],
+  ["170", "A menu with z-index 9999 is under the next card. What is the likely cause?", ["The number is too small", "An ancestor made a stacking context", "The card loaded later", "z-index needs !important"], 1, "Inside a context the number only competes there."],
+  ["170", "Which of these makes a stacking context?", ["A static block in normal flow with z-index: 1", "display: block", "isolation: isolate", "margin: 0"], 2, "isolation: isolate makes a context and changes nothing else."],
+  ["170", "What can paint above an open modal dialog with z-index alone?", ["A toast with z-index 2147483647", "A sticky header", "A transformed parent", "Nothing in the document"], 3, "The top layer is above every z-index."],
+  ["170", "Where is a z-index: -1 child painted when its parent makes a context?", ["Above the parent background", "Behind the parent", "On top of everything", "It is not painted"], 0, "Negative levels come after the context's own background."]
 ];
