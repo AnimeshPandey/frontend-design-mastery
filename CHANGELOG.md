@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.18.0
+
+- 175 cursor pagination that holds: a sort that ends in a unique column, and an opaque cursor that keeps its filter, so rows are not skipped or repeated while the list changes.
+- 176 the cascade as a function: importance, style attribute, layer, specificity, scope proximity and order, as code.
+- 177 an approval that still means yes: a design round on binding a yes to the exact action, and checking again when it runs.
+- 178 a migration you can prove: strict parsing, writes by the source id so a rerun is safe, and reconciliation against the source totals.
+
 ## v3.17.0
 
 - 174 retrieval that respects permissions: filter before ranking, key cached answers by what the reader may see, and check at the source before the prompt.
