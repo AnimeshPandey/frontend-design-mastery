@@ -1335,3 +1335,11 @@ A client sends an extra field with an update and it is saved. Why, and what is t
 How do you check a request that names a hundred ids?	checking the first is a known mistake.	what if one of them is refused?	ch167 level::L5 difficulty::hard
 An agent calls your API for a user. What may it do?	start from the user's own rights.	how would you narrow them further?	ch167 level::L5 difficulty::hard
 How do you prove that a new route is covered?	make the list of routes part of a test.	what should happen to a route with no rule?	ch167 level::L5 difficulty::hard
+Each customer has a token budget and you see it overspent. The check is in the code. How?	think about what is running at the moment of the check.	how large can the overspend get?	ch169 level::L5 difficulty::hard
+You only know the cost after the call. What do you do before it?	what is the most it can cost?	where does the input figure come from?	ch169 level::L5 difficulty::hard
+A server dies between the call and the record. What happens to the budget?	look at both answers, free the room or count it.	how do you find the true figure later?	ch169 level::L5 difficulty::hard
+How long should a hold last?	compare it with the longest call.	what enforces that longest call?	ch169 level::L5 difficulty::hard
+The completion callback is delivered twice. What must be true?	what tells one report from another?	how long do you remember it?	ch169 level::L5 difficulty::hard
+Three servers share the budget. Where does the check happen?	two reads can both say yes.	what is the cost of one row per customer under heavy load?	ch169 level::L5 difficulty::hard
+Customers complain they are refused while budget remains. Why, and what can you change?	add up what is on hold.	what risk does your change add?	ch169 level::L5 difficulty::hard
+A stream is cut half way. What do you charge?	did the model do the work?	where do you get the figure if the last event never arrived?	ch169 level::L5 difficulty::hard
