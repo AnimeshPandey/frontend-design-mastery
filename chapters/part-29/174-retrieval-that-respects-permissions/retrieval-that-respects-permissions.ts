@@ -36,3 +36,39 @@ export const confirm = (hits: Doc[], user: User, source: Map<string, Doc>) =>
     const current = source.get(hit.id);
     return current !== undefined && canRead(user, current);
   });
+
+export function searchInBatches(
+  docs: Doc[],
+  user: User,
+  query: number[],
+  { k, batch, budget }: { k: number; batch: number; budget: number },
+) {
+  const ranked = rank(docs, query);
+  const hits: Doc[] = [];
+  let scanned = 0;
+  while (hits.length < k && scanned < ranked.length && scanned < budget) {
+    const next = ranked.slice(scanned, Math.min(scanned + batch, budget));
+    scanned += next.length;
+    hits.push(...next.filter((d) => canRead(user, d)));
+  }
+  return { hits: hits.slice(0, k), scanned, complete: hits.length >= k || scanned >= ranked.length };
+}
+
+export function createSourceCache() {
+  const entries = new Map<string, { answer: string; docIds: string[] }>();
+  return {
+    set(key: string, answer: string, docIds: string[]) {
+      entries.set(key, { answer, docIds });
+    },
+    get: (key: string) => entries.get(key)?.answer,
+    forget(docId: string) {
+      let removed = 0;
+      for (const [key, entry] of entries) {
+        if (!entry.docIds.includes(docId)) continue;
+        entries.delete(key);
+        removed++;
+      }
+      return removed;
+    },
+  };
+}
