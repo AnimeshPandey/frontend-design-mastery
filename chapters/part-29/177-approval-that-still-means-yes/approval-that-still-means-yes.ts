@@ -139,3 +139,22 @@ export function createShop(options: { loseFirstReply?: boolean; dropFirstCall?: 
   };
   return { world, state };
 }
+
+// Reference solutions for the challenges.
+export function changedFields(before: Json, after: Json, path = ""): string[] {
+  const isGroup = (value: Json): value is Json[] | { [key: string]: Json } => typeof value === "object" && value !== null;
+  if (isGroup(before) && isGroup(after) && Array.isArray(before) === Array.isArray(after)) {
+    const old = before as Record<string, Json>;
+    const now = after as Record<string, Json>;
+    return [...new Set([...Object.keys(old), ...Object.keys(now)])].sort().flatMap((key) => {
+      const next = path ? `${path}.${key}` : key;
+      return Object.hasOwn(old, key) && Object.hasOwn(now, key) ? changedFields(old[key]!, now[key]!, next) : [next];
+    });
+  }
+  return canonical(before) === canonical(after) ? [] : [path];
+}
+
+export function enoughApprovals(requester: string, digest: string, approvals: { approver: string; digest: string }[], needed: number) {
+  const people = approvals.filter((a) => a.digest === digest && a.approver !== requester).map((a) => a.approver);
+  return new Set(people).size >= needed;
+}
