@@ -1381,3 +1381,11 @@ Events for one order must arrive in order. What do you do?	think about one faili
 You run three relays for speed. What changes?	two of them read the same row.<br><br><i>Follow-up:</i> what happens to ordering?	fdm ch172 level::L5 difficulty::hard	fdm-172-6
 The outbox table has grown very large. What now?	what are sent rows still for?<br><br><i>Follow-up:</i> how do you delete without hurting writes?	fdm ch172 level::L5 difficulty::hard	fdm-172-7
 The broker was down for an hour. Walk through recovery.	where did the events wait?<br><br><i>Follow-up:</i> what do you alert on?	fdm ch172 level::L5 difficulty::hard	fdm-172-8
+Why not store prices as `Number`?	What binary fractions can hold.<br><br><i>Follow-up:</i> What is exact, and up to what size?	fdm ch173 level::L5 difficulty::hard	fdm-173-1
+How many decimal places does a currency have, and who says?	The standard, the provider and the formatter may differ.<br><br><i>Follow-up:</i> Where does your table live, and who updates it?	fdm ch173 level::L5 difficulty::hard	fdm-173-2
+Split a bill of 100.00 three ways.	The shares must add up.<br><br><i>Follow-up:</i> Who gets the extra unit, and is that fair over many bills?	fdm ch173 level::L5 difficulty::hard	fdm-173-3
+A user in Germany types `1.50`. What do you store?	The point groups thousands there.<br><br><i>Follow-up:</i> What do you show them?	fdm ch173 level::L5 difficulty::hard	fdm-173-4
+Should tax be rounded per line or on the total?	The two can differ by a unit.<br><br><i>Follow-up:</i> What happens on a partial refund?	fdm ch173 level::L5 difficulty::hard	fdm-173-5
+How does an amount travel in an API?	Currency, unit and type, all explicit.<br><br><i>Follow-up:</i> What breaks above `2**53`?	fdm ch173 level::L5 difficulty::hard	fdm-173-6
+The client and the server disagree by one cent. How do you find why?	Who rounds, when, and with which rule.<br><br><i>Follow-up:</i> Which side should decide the price?	fdm ch173 level::L5 difficulty::hard	fdm-173-7
+How would you test money code?	Properties such as round trips and sums.<br><br><i>Follow-up:</i> Which locales and currencies are in the set, and why?	fdm ch173 level::L5 difficulty::hard	fdm-173-8

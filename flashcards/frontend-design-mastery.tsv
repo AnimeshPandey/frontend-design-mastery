@@ -1375,3 +1375,11 @@ Events for one order must arrive in order. What do you do?	think about one faili
 You run three relays for speed. What changes?	two of them read the same row.	what happens to ordering?	ch172 level::L5 difficulty::hard
 The outbox table has grown very large. What now?	what are sent rows still for?	how do you delete without hurting writes?	ch172 level::L5 difficulty::hard
 The broker was down for an hour. Walk through recovery.	where did the events wait?	what do you alert on?	ch172 level::L5 difficulty::hard
+Why not store prices as `Number`?	What binary fractions can hold.	What is exact, and up to what size?	ch173 level::L5 difficulty::hard
+How many decimal places does a currency have, and who says?	The standard, the provider and the formatter may differ.	Where does your table live, and who updates it?	ch173 level::L5 difficulty::hard
+Split a bill of 100.00 three ways.	The shares must add up.	Who gets the extra unit, and is that fair over many bills?	ch173 level::L5 difficulty::hard
+A user in Germany types `1.50`. What do you store?	The point groups thousands there.	What do you show them?	ch173 level::L5 difficulty::hard
+Should tax be rounded per line or on the total?	The two can differ by a unit.	What happens on a partial refund?	ch173 level::L5 difficulty::hard
+How does an amount travel in an API?	Currency, unit and type, all explicit.	What breaks above `2**53`?	ch173 level::L5 difficulty::hard
+The client and the server disagree by one cent. How do you find why?	Who rounds, when, and with which rule.	Which side should decide the price?	ch173 level::L5 difficulty::hard
+How would you test money code?	Properties such as round trips and sums.	Which locales and currencies are in the set, and why?	ch173 level::L5 difficulty::hard
