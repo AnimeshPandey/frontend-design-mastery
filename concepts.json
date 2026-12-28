@@ -9573,5 +9573,7 @@
   {"concept": "splitting an amount so the shares add up", "chapter": "173", "also": [], "category": "Client state & data modeling", "terms": ["allocate", "largest remainders"]},
   {"concept": "reading a typed amount in a locale", "chapter": "173", "also": ["34"], "category": "Client state & data modeling", "terms": ["parsetyped", "formattoparts"]},
   {"concept": "Permission filtering in retrieval", "chapter": "174", "also": ["159", "167"], "category": "AI product engineering", "terms": ["permission", "filter"]},
-  {"concept": "Scoped cache key", "chapter": "174", "also": ["167"], "category": "AI product engineering", "terms": ["cache key", "scope"]}
+  {"concept": "Scoped cache key", "chapter": "174", "also": ["167"], "category": "AI product engineering", "terms": ["cache key", "scope"]},
+  {"concept": "Keyset pagination", "chapter": "175", "also": ["10"], "category": "AI product engineering", "terms": ["cursor", "offset"]},
+  {"concept": "Complete sort order", "chapter": "175", "also": [], "category": "AI product engineering", "terms": ["tie", "unique"]}
 ]
