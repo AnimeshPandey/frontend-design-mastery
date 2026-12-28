@@ -9481,5 +9481,33 @@
       "replayed",
       "out of order"
     ]
+  },
+  {
+    "concept": "resumable uploads",
+    "chapter": "166",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "multipart",
+      "offset"
+    ]
+  },
+  {
+    "concept": "per part hashing",
+    "chapter": "166",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "digest"
+    ]
+  },
+  {
+    "concept": "upload progress from confirmed bytes",
+    "chapter": "166",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "progress"
+    ]
   }
 ]
