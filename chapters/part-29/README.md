@@ -18,3 +18,6 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 | 175 | [175 · Cursor Pagination That Holds](175-cursor-pagination-that-holds/) | offset paging repeats and skips when data changes, a time cursor drops ties; a cursor on time and id holds |
 | 177 | [177 · An Approval That Still Means Yes](177-approval-that-still-means-yes/) | a design round: a yes flag pays the wrong amount, pays twice and never expires; an approval bound to one exact action holds |
 | 178 | [178 · A Migration You Can Prove](178-migration-you-can-prove/) | a quick import loses money, moves dates and doubles on rerun; strict parsing, keyed writes and reconciliation account for every row |
+| 179 | [179 · A Lease That Fences](179-lease-that-fences/) | a design round: a paused worker overwrites newer work, even when it asks whether it still holds the lock; fencing and compare and set hold |
+| 180 | [180 · A Cache That Stays Honest](180-cache-that-stays-honest/) | a design round: a hot key sends a hundred reads to the database, and sharing one load can then serve the old price; generations fix both |
+| 181 | [181 · One Limit Across Many Servers](181-one-limit-many-servers/) | a design round: counting in each server or reading before writing lets eight times the limit through; five limiters compared at a window edge |
