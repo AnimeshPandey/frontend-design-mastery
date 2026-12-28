@@ -77,3 +77,38 @@ export function naiveLine(items: Item[], container: number, gap = 0): number[] {
   const factors = items.reduce((sum, item) => sum + (free > 0 ? item.grow : item.shrink), 0);
   return items.map((item) => item.basis + (factors === 0 ? 0 : (free * (free > 0 ? item.grow : item.shrink)) / factors));
 }
+
+export type Flex = { grow: number; shrink: number; basis: string };
+
+/** The `flex` shorthand with what was left out filled in. */
+export function parseFlex(value: string): Flex {
+  const text = value.trim();
+  if (text === "initial") return { grow: 0, shrink: 1, basis: "auto" };
+  if (text === "auto") return { grow: 1, shrink: 1, basis: "auto" };
+  if (text === "none") return { grow: 0, shrink: 0, basis: "auto" };
+  const numbers: number[] = [];
+  let basis: string | undefined;
+  for (const part of text.split(/\s+/)) {
+    if (numbers.length < 2 && /^\d*\.?\d+$/.test(part)) numbers.push(Number(part));
+    else basis = part;
+  }
+  return { grow: numbers[0] ?? 1, shrink: numbers[1] ?? 1, basis: basis ?? "0%" };
+}
+
+/** Which item indexes share each line under `flex-wrap: wrap`. */
+export function flexLines(items: Array<{ basis: number; min?: number; max?: number }>, container: number, gap = 0): number[][] {
+  const lines: number[][] = [];
+  let used = 0;
+  items.forEach((item, i) => {
+    const size = Math.max(item.min ?? 0, Math.min(item.basis, item.max ?? Infinity));
+    const line = lines[lines.length - 1];
+    if (line && used + gap + size <= container) {
+      line.push(i);
+      used += gap + size;
+    } else {
+      lines.push([i]);
+      used = size;
+    }
+  });
+  return lines;
+}
