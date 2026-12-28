@@ -1408,8 +1408,16 @@ The reader wants to go back one page. How?	reverse the comparison and the order.
 What exactly does the person approve?	say what is stored beside the yes.<br><br><i>Follow-up:</i> what do you show them on a phone?	fdm ch177 level::L6 difficulty::expert	fdm-177-1
 The agent edits the amount after approval. What happens?	compare at the moment of running.<br><br><i>Follow-up:</i> what if only the order of the keys changed?	fdm ch177 level::L6 difficulty::expert	fdm-177-2
 The payment call times out. Do you retry?	ask who can know whether it happened.<br><br><i>Follow-up:</i> what if the provider has no idempotency key?	fdm ch177 level::L6 difficulty::expert	fdm-177-3
-Why expire an approval?	list what can change while it waits.<br><br><i>Follow-up:</i> how long, and who decides?	fdm ch177 level::L6 difficulty::expert	fdm-177-4
-Can the requester approve?	think about what the second person is for.<br><br><i>Follow-up:</i> what if the requester is an agent acting for a manager?	fdm ch177 level::L6 difficulty::expert	fdm-177-5
+Why should an approval expire at all?	list what can change while it waits.<br><br><i>Follow-up:</i> how long, and who decides?	fdm ch177 level::L6 difficulty::expert	fdm-177-4
+Should the requester be able to approve it?	think about what the second person is for.<br><br><i>Follow-up:</i> what if the requester is an agent acting for a manager?	fdm ch177 level::L6 difficulty::expert	fdm-177-5
 Approvers click yes to everything. What do you change?	count the requests each person sees in a day.<br><br><i>Follow-up:</i> what would you approve automatically?	fdm ch177 level::L6 difficulty::expert	fdm-177-6
 How do you split 4000 into approvals that need no person?	limits on one action are not enough.<br><br><i>Follow-up:</i> what total do you cap, and over what period?	fdm ch177 level::L6 difficulty::expert	fdm-177-7
-What do you log?	someone must rebuild the decision later.<br><br><i>Follow-up:</i> who can read those records?	fdm ch177 level::L6 difficulty::expert	fdm-177-8
+What do you record for a later audit?	someone must rebuild the decision later.<br><br><i>Follow-up:</i> who can read those records?	fdm ch177 level::L6 difficulty::expert	fdm-177-8
+How would you move a customer's data into our product?	start before the code, with what counts as done.<br><br><i>Follow-up:</i> what do you ask for on the first call?	fdm ch178 level::L5 difficulty::hard	fdm-178-1
+The counts match and the customer says totals are wrong. Where do you look?	think about fields that default quietly.<br><br><i>Follow-up:</i> how do you find every affected row?	fdm ch178 level::L5 difficulty::hard	fdm-178-2
+How do you make the job safe to run again?	decide what identifies a record.<br><br><i>Follow-up:</i> what if the source has no stable id?	fdm ch178 level::L5 difficulty::hard	fdm-178-3
+A date column holds `03/04/2026`. What do you do?	ask who knows the answer.<br><br><i>Follow-up:</i> what if different offices used different orders?	fdm ch178 level::L5 difficulty::hard	fdm-178-4
+Two percent of rows fail to parse. Do you ship?	separate which rows from how many.<br><br><i>Follow-up:</i> who decides, and what do they see?	fdm ch178 level::L5 difficulty::hard	fdm-178-5
+The source keeps changing while you copy. How do you cut over?	copy once, then follow the changes.<br><br><i>Follow-up:</i> how do you go back?	fdm ch178 level::L5 difficulty::hard	fdm-178-6
+How do you prove to the customer that the migration is correct?	use figures the customer produces themselves.<br><br><i>Follow-up:</i> which totals would you ask for besides money?	fdm ch178 level::L5 difficulty::hard	fdm-178-7
+The data contains personal details and you only have a laptop. What do you change?	think about where copies end up.<br><br><i>Follow-up:</i> how do you rehearse without real data?	fdm ch178 level::L5 difficulty::hard	fdm-178-8
