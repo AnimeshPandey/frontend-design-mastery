@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createNaiveReceiver, createReceiver, sign, verify, type Delivery, type Order } from "./webhooks-that-arrive-twice.js";
 
-const secret = `whsec_${Buffer.from("test secret").toString("base64")}`;
-const next = `whsec_${Buffer.from("next secret").toString("base64")}`;
+const secret = `whsec_${Buffer.from("a test secret that is long enough").toString("base64")}`;
+const next = `whsec_${Buffer.from("the next secret, also long enough").toString("base64")}`;
 const delivery = (order: Order, at = 1000, key = secret): Delivery => {
   const id = `msg_${order.id}_${order.version}`;
   const body = JSON.stringify(order);
@@ -34,6 +34,18 @@ describe("verify", () => {
     expect(verify([next], delivery(paid), 1000)).toBe("bad signature");
   });
 
+  it("refuses to work with an empty or short secret", () => {
+    for (const bad of ["", "whsec_", "!!!!", `whsec_${Buffer.from("short").toString("base64")}`]) {
+      expect(() => verify([bad], delivery(paid), 1000)).toThrow("missing or too short");
+      expect(() => createReceiver([bad])).toThrow();
+    }
+    expect(() => createReceiver([])).toThrow("no webhook secret");
+  });
+
+  it("treats a time that is not a number as stale", () => {
+    expect(verify([secret], delivery(paid, Number.NaN), 1000)).toBe("stale");
+  });
+
   it("does not throw on a signature of the wrong length", () => {
     expect(verify([secret], { ...delivery(paid), signature: "v1,short" }, 1000)).toBe("bad signature");
   });
@@ -61,6 +73,17 @@ describe("createReceiver", () => {
     receiver.work();
     expect(receiver.shop.orders.get("o1")?.status).toBe("refunded");
     expect(receiver.shop.parcels).toEqual([]);
+  });
+
+  it("does not mark a delivery as seen when it cannot read it", () => {
+    const receiver = createReceiver([secret]);
+    for (const body of ["not json", "null", '{"id":"o1"}']) {
+      const bad = { id: "msg_bad", timestamp: 1000, body, signature: sign(secret, "msg_bad", 1000, body) };
+      expect(receiver.receive(bad, 1000)).toBe(400);
+      expect(receiver.receive(bad, 1000)).toBe(400);
+    }
+    receiver.work();
+    expect(receiver.shop.orders.size).toBe(0);
   });
 
   it("stores nothing from a forged delivery", () => {

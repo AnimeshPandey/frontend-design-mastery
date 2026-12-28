@@ -1310,4 +1310,4 @@ A valid request is sent again a day later. What stops it?	there are two separate
 "Refunded" arrives before "paid". What do you do?	which of the two is newer?	what if messages carry only the change?	ch165 level::L5 difficulty::hard
 How do you change the signing secret without losing messages?	for a while there are two.	when is it safe to drop the old one?	ch165 level::L5 difficulty::hard
 One message makes your worker throw every time. What happens to the rest?	think about what the queue does.	who reads what you set aside?	ch165 level::L5 difficulty::hard
-Your service was down for six hours. How do you catch up?	the sender stops retrying one day.	how would you notice a message that never came?	ch165 level::L5 difficulty::hard
+Your service was down for six hours. How do you catch up?	will the sender try again by itself?	how would you notice a message that never came?	ch165 level::L5 difficulty::hard

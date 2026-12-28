@@ -16,10 +16,12 @@ The network between two services promises very little. A message can come more t
 
 1. **Check the signature over the raw body.** `verify` follows the Standard Webhooks scheme: an HMAC of the message id, the time and the exact bytes. Compare in constant time. Parsing the JSON and writing it out again changes the bytes.
 2. **Refuse old messages.** The time is part of what is signed, so it cannot be edited. `verify` allows 300 seconds. A retry is signed again with a new time.
-3. **Record the id, then answer.** A repeat gets a 200 and no second action. Answering quickly matters: a slow handler looks like a failed one, and the sender tries again.
+3. **Record the id, then answer.** A repeat gets a 200 and no second action. A message that cannot be read is refused before its id is recorded. Answering quickly matters: a slow handler looks like a failed one. Some senders then send the message again. GitHub does not, so you have to ask for it.
 4. **Work from a queue, and let only newer news win.** Each order carries a version. A message with an older version changes nothing.
 
-The second receiver in `createReceiver` does all four. It sends 185 parcels, none twice, and every order ends in the right status. The 5 paid orders it did not ship had already been refunded when the payment message arrived.
+In this demo the version check alone would catch a repeat. The id is what protects an action with no version to compare, such as adding points to an account.
+
+The second receiver, `createReceiver`, does all four. It sends 185 parcels, none twice, and every order ends in the right status. The 5 paid orders it did not ship had already been refunded when the payment message arrived.
 
 ## The code
 
@@ -54,7 +56,7 @@ RESULT: deliveries: 452 for 409 events
 
 | Choice | Gain | Cost |
 |---|---|---|
-| Do the work before answering | Simple, and a failure is retried for you | A slow job times out and runs again |
+| Do the work before answering | Simple, and some senders retry a failure for you | A slow job times out and runs again |
 | Record, answer, work later | Fast answers, no repeated work | A queue to run and watch, and failures are now yours |
 | Apply the state in the message | No call back to the sender | Needs a version, and a full state in every message |
 | Treat the message as a hint and fetch the object | Always current | An extra call per message, and rate limits |
@@ -68,10 +70,11 @@ RESULT: deliveries: 452 for 409 events
 - Ids are kept at least as long as the sender retries. Stripe retries for up to three days in live mode.
 - The handler answers fast. GitHub expects a 2xx response within 10 seconds, and Stripe's guide says to return one before any slow logic.
 - Order is not promised. Stripe says so plainly, and suggests fetching the current object when you need it.
-- A job that keeps failing moves to a dead letter list that someone reads, and missed messages can be asked for again.
+- Common practice is to move a job that keeps failing to a dead letter list that someone reads.
+- GitHub does not redeliver a failed delivery by itself. Plan how you will ask for missed ones.
 - A secret is changed by accepting two for a while. The Standard Webhooks header holds a list of signatures for this.
 
-Sources, checked 28 December 2026: [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md), [Stripe webhooks](https://docs.stripe.com/webhooks), [GitHub webhook best practices](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks).
+Sources, checked 28 December 2026: [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md), [Stripe webhooks](https://docs.stripe.com/webhooks), [GitHub webhook best practices](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks), [GitHub failed deliveries](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries).
 
 ## Interview angle
 
@@ -82,7 +85,7 @@ Sources, checked 28 December 2026: [Standard Webhooks specification](https://git
 5. "Refunded" arrives before "paid". What do you do? *Hint:* which of the two is newer? *Follow-up:* what if messages carry only the change?
 6. How do you change the signing secret without losing messages? *Hint:* for a while there are two. *Follow-up:* when is it safe to drop the old one?
 7. One message makes your worker throw every time. What happens to the rest? *Hint:* think about what the queue does. *Follow-up:* who reads what you set aside?
-8. Your service was down for six hours. How do you catch up? *Hint:* the sender stops retrying one day. *Follow-up:* how would you notice a message that never came?
+8. Your service was down for six hours. How do you catch up? *Hint:* will the sender try again by itself? *Follow-up:* how would you notice a message that never came?
 
 ## Red flags
 
@@ -95,8 +98,8 @@ Sources, checked 28 December 2026: [Standard Webhooks specification](https://git
 
 ## Challenges
 
-1. **`drain`**: given a list of jobs, a handler and a limit, try each job up to that many times. Return `{ done, dead }`, each in the order the jobs were given, so that one bad job does not stop the rest.
-2. **`createSequencer`**: return a `push` function for changes numbered from 1. It returns the changes that are now ready, in order. It holds a change until those before it have arrived, and drops repeats.
+1. **`drain`**: it takes a list of jobs, a handler and a limit. The handler runs at once and fails by throwing. Try each job up to that many times. Return the jobs that worked as done and the rest as dead, each in the order they were given.
+2. **`createSequencer`**: return a `push` function for changes numbered from 1. Each change has a seq number and an add amount. It returns the changes that are now ready, in order. It holds a change until those before it have arrived, and drops repeats.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-29/165-webhooks-that-arrive-twice).
 

@@ -10,7 +10,7 @@ describe("Challenge 1: one bad message must not stop the rest", () => {
       if (job === "broken") throw new Error("cannot parse");
       if (job === "slow" && tries.get(job) === 1) throw new Error("timeout");
     };
-    expect(drain(["a", "broken", "slow", "b"], handle, 3)).toEqual({ done: ["a", "b", "slow"], dead: ["broken"] });
+    expect(drain(["a", "broken", "slow", "b"], handle, 3)).toEqual({ done: ["a", "slow", "b"], dead: ["broken"] });
     expect(tries.get("broken")).toBe(3);
     expect(tries.get("a")).toBe(1);
   });

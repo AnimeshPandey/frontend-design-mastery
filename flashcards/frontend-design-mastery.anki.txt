@@ -1316,4 +1316,4 @@ A valid request is sent again a day later. What stops it?	there are two separate
 "Refunded" arrives before "paid". What do you do?	which of the two is newer?<br><br><i>Follow-up:</i> what if messages carry only the change?	fdm ch165 level::L5 difficulty::hard	fdm-165-5
 How do you change the signing secret without losing messages?	for a while there are two.<br><br><i>Follow-up:</i> when is it safe to drop the old one?	fdm ch165 level::L5 difficulty::hard	fdm-165-6
 One message makes your worker throw every time. What happens to the rest?	think about what the queue does.<br><br><i>Follow-up:</i> who reads what you set aside?	fdm ch165 level::L5 difficulty::hard	fdm-165-7
-Your service was down for six hours. How do you catch up?	the sender stops retrying one day.<br><br><i>Follow-up:</i> how would you notice a message that never came?	fdm ch165 level::L5 difficulty::hard	fdm-165-8
+Your service was down for six hours. How do you catch up?	will the sender try again by itself?<br><br><i>Follow-up:</i> how would you notice a message that never came?	fdm ch165 level::L5 difficulty::hard	fdm-165-8

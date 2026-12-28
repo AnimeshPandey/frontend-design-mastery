@@ -5,9 +5,16 @@ export type Status = "created" | "paid" | "refunded";
 export type Order = { id: string; version: number; status: Status };
 export type Delivery = { id: string; timestamp: number; body: string; signature: string };
 
+/** An unset variable must not become a key: an empty one lets anybody sign. The specification asks for 24 bytes. */
+function keyOf(secret: string): Buffer {
+  const key = Buffer.from(secret.replace(/^whsec_/, ""), "base64");
+  if (key.length < 24) throw new Error("the webhook secret is missing or too short");
+  return key;
+}
+
 /** The Standard Webhooks scheme: HMAC SHA-256 over "id.timestamp.body", with the raw body. */
 export function sign(secret: string, id: string, timestamp: number, body: string): string {
-  const key = Buffer.from(secret.replace(/^whsec_/, ""), "base64");
+  const key = keyOf(secret);
   return `v1,${createHmac("sha256", key).update(`${id}.${timestamp}.${body}`).digest("base64")}`;
 }
 
@@ -19,7 +26,8 @@ function same(a: string, b: string): boolean {
 
 /** Several signatures and several secrets, so that a secret can be changed without losing events. */
 export function verify(secrets: string[], d: Delivery, now: number, tolerance = 300): "ok" | "stale" | "bad signature" {
-  if (Math.abs(now - d.timestamp) > tolerance) return "stale";
+  // NaN compares false with everything, so test for a real number first.
+  if (!Number.isFinite(d.timestamp) || Math.abs(now - d.timestamp) > tolerance) return "stale";
   const given = d.signature.split(" ");
   const matches = secrets.some((secret) => {
     const expected = sign(secret, d.id, d.timestamp, d.body);
@@ -45,7 +53,20 @@ export function createNaiveReceiver() {
   };
 }
 
+/** Anything the worker cannot use is refused at the door, before it is marked as seen. */
+function parseOrder(body: string): Order | undefined {
+  try {
+    const order = JSON.parse(body) as Partial<Order> | null;
+    if (typeof order?.id !== "string" || !Number.isInteger(order.version)) return undefined;
+    return ["created", "paid", "refunded"].includes(order.status as string) ? (order as Order) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function createReceiver(secrets: string[]) {
+  if (secrets.length === 0) throw new Error("no webhook secret");
+  secrets.forEach(keyOf); // fail at startup, not at the first delivery
   const shop: Shop = { orders: new Map(), parcels: [] };
   const seen = new Set<string>();
   const queue: Order[] = [];
@@ -55,9 +76,11 @@ export function createReceiver(secrets: string[]) {
     receive(d: Delivery, now: number): number {
       if (verify(secrets, d, now) !== "ok") return 400;
       if (seen.has(d.id)) return 200;
+      const order = parseOrder(d.body);
+      if (!order) return 400;
       // In a database, these two writes are one transaction.
       seen.add(d.id);
-      queue.push(JSON.parse(d.body) as Order);
+      queue.push(order);
       return 200;
     },
     work() {
