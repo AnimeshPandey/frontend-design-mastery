@@ -9358,5 +9358,25 @@
     "terms": [
       "unfinished tail"
     ]
+  },
+  {
+    "concept": "MCP server authorization",
+    "chapter": "161",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "mcp authorization",
+      "protected resource metadata"
+    ]
+  },
+  {
+    "concept": "Token audience check and step up",
+    "chapter": "161",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "insufficient_scope",
+      "token passthrough"
+    ]
   }
 ]
