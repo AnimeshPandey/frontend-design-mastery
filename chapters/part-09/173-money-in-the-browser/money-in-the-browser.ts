@@ -114,3 +114,23 @@ export function applyRate(minor: bigint, numerator: bigint, denominator: bigint,
   const result = quotient + (up ? 1n : 0n);
   return product < 0n ? -result : result;
 }
+
+
+/** Challenge 1: tax rounded on each line and added, and rounded once on the total. */
+export function taxByLineAndByTotal(
+  lines: readonly bigint[],
+  numerator: bigint,
+  denominator: bigint,
+): { byLine: bigint; byTotal: bigint } {
+  const add = (a: bigint, b: bigint) => a + b;
+  const byLine = lines.map((line) => applyRate(line, numerator, denominator, "halfUp")).reduce(add, 0n);
+  const byTotal = applyRate(lines.reduce(add, 0n), numerator, denominator, "halfUp");
+  return { byLine, byTotal };
+}
+
+/** Challenge 2: a refund split in the proportion each person paid. */
+export function splitRefund(paid: readonly bigint[], refund: bigint): bigint[] {
+  const total = paid.reduce((a, b) => a + b, 0n);
+  if (refund < 0n || refund > total) throw new RangeError("refund must be between zero and what was paid");
+  return refund === 0n ? paid.map(() => 0n) : allocate(refund, paid);
+}
