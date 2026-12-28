@@ -133,3 +133,32 @@ export function play(guard: Guard, schedule: Schedule): number {
   if (!bWrote) b.run();
   return store.total;
 }
+
+export function admit(writes: Array<{ key: string; token: number }>): boolean[] {
+  const floor = new Map<string, number>();
+  return writes.map(({ key, token }) => {
+    if (token < (floor.get(key) ?? -Infinity)) return false;
+    floor.set(key, token);
+    return true;
+  });
+}
+
+export function replayLeases(log: Array<{ op: string; owner: string; at: number }>, ttl: number): Array<number | boolean | null> {
+  let owner = "";
+  let until = 0;
+  let token = 0;
+  return log.map((e) => {
+    const live = owner !== "" && e.at < until;
+    if (e.op === "acquire") {
+      if (live) return null;
+      owner = e.owner;
+      until = e.at + ttl;
+      token += 1;
+      return token;
+    }
+    if (!live || owner !== e.owner) return false;
+    if (e.op === "renew") until = e.at + ttl;
+    else owner = "";
+    return true;
+  });
+}
