@@ -1317,3 +1317,11 @@ You have 100,000 rows of different heights. How do you find the row at a given `
 A new message arrives. Should the list scroll?	Only if the reader was at the bottom, within a few pixels.<br><br><i>Follow-up:</i> How do you tell everyone else that something arrived?	fdm ch164 level::L5 difficulty::hard	fdm-164-6
 Why anchor on a key and not an index?	Adding rows above shifts every index; the key still names the same message.<br><br><i>Follow-up:</i> What makes a bad key?	fdm ch164 level::L5 difficulty::hard	fdm-164-7
 What does a test without layout miss here?	Heights are all zero, so nothing can move; the engines also differ.<br><br><i>Follow-up:</i> What would you assert in a real browser?	fdm ch164 level::L5 difficulty::hard	fdm-164-8
+Your handler charged a customer twice. How?	who decides to send a message again?<br><br><i>Follow-up:</i> where do you remember what you have done?	fdm ch165 level::L5 difficulty::hard	fdm-165-1
+Why answer before doing the work?	what does the sender do when you are slow?<br><br><i>Follow-up:</i> what can go wrong between the answer and the work?	fdm ch165 level::L5 difficulty::hard	fdm-165-2
+How do you know a request really came from the sender?	something only you two hold.<br><br><i>Follow-up:</i> why does the raw body matter?	fdm ch165 level::L5 difficulty::hard	fdm-165-3
+A valid request is sent again a day later. What stops it?	there are two separate defences.<br><br><i>Follow-up:</i> how long do you keep ids?	fdm ch165 level::L5 difficulty::hard	fdm-165-4
+"Refunded" arrives before "paid". What do you do?	which of the two is newer?<br><br><i>Follow-up:</i> what if messages carry only the change?	fdm ch165 level::L5 difficulty::hard	fdm-165-5
+How do you change the signing secret without losing messages?	for a while there are two.<br><br><i>Follow-up:</i> when is it safe to drop the old one?	fdm ch165 level::L5 difficulty::hard	fdm-165-6
+One message makes your worker throw every time. What happens to the rest?	think about what the queue does.<br><br><i>Follow-up:</i> who reads what you set aside?	fdm ch165 level::L5 difficulty::hard	fdm-165-7
+Your service was down for six hours. How do you catch up?	will the sender try again by itself?<br><br><i>Follow-up:</i> how would you notice a message that never came?	fdm ch165 level::L5 difficulty::hard	fdm-165-8

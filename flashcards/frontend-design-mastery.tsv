@@ -1311,3 +1311,11 @@ You have 100,000 rows of different heights. How do you find the row at a given `
 A new message arrives. Should the list scroll?	Only if the reader was at the bottom, within a few pixels.	How do you tell everyone else that something arrived?	ch164 level::L5 difficulty::hard
 Why anchor on a key and not an index?	Adding rows above shifts every index; the key still names the same message.	What makes a bad key?	ch164 level::L5 difficulty::hard
 What does a test without layout miss here?	Heights are all zero, so nothing can move; the engines also differ.	What would you assert in a real browser?	ch164 level::L5 difficulty::hard
+Your handler charged a customer twice. How?	who decides to send a message again?	where do you remember what you have done?	ch165 level::L5 difficulty::hard
+Why answer before doing the work?	what does the sender do when you are slow?	what can go wrong between the answer and the work?	ch165 level::L5 difficulty::hard
+How do you know a request really came from the sender?	something only you two hold.	why does the raw body matter?	ch165 level::L5 difficulty::hard
+A valid request is sent again a day later. What stops it?	there are two separate defences.	how long do you keep ids?	ch165 level::L5 difficulty::hard
+"Refunded" arrives before "paid". What do you do?	which of the two is newer?	what if messages carry only the change?	ch165 level::L5 difficulty::hard
+How do you change the signing secret without losing messages?	for a while there are two.	when is it safe to drop the old one?	ch165 level::L5 difficulty::hard
+One message makes your worker throw every time. What happens to the rest?	think about what the queue does.	who reads what you set aside?	ch165 level::L5 difficulty::hard
+Your service was down for six hours. How do you catch up?	will the sender try again by itself?	how would you notice a message that never came?	ch165 level::L5 difficulty::hard

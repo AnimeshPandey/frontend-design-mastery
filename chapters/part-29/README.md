@@ -9,3 +9,4 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 | 160 | [160 · The Agent Stream From The Server](160-the-agent-stream-from-the-server/) | the screen reads 13 events over 2 connections and the tool runs once. |
 | 161 | [161 · An MCP Server That Checks Authorization](161-mcp-server-authorization/) | of 7 requests to an MCP server, 2 run a tool and 5 are refused. |
 | 162 | [162 · Durable Agent Runs](162-durable-agent-runs/) | a run restarted after a redeploy sends 2 refund requests and 1 refund of 40 is paid. |
+| 165 | [165 · Webhooks That Arrive Twice](165-webhooks-that-arrive-twice/) | a handler that trusts every call sends 217 parcels for 190 paid orders; checking, recording and ordering sends none twice. |
