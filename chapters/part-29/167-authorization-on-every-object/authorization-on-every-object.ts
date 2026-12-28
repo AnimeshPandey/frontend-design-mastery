@@ -96,3 +96,32 @@ export function createApi(docs: Map<string, Doc>): Api {
     },
   };
 }
+
+export type Share = { docId: string; userId: string; expiresAt: number };
+
+/** Challenge 1: a share adds reading, for one person and one document, until it expires. */
+export function canWithShares(actor: Actor, action: Action, doc: Doc, shares: Share[], now: number): boolean {
+  if (can(actor, action, doc)) return true;
+  return action === "read" && shares.some((s) => s.userId === actor.userId && s.docId === doc.id && now < s.expiresAt);
+}
+
+export type Entry = { userId: string; id: string; status: number; at: number };
+
+/** Challenge 2: users refused as not found for many different ids within one window. */
+export function findProbers(entries: Entry[], limits: { windowSeconds: number; atLeast: number }): string[] {
+  const byUser = new Map<string, Entry[]>();
+  for (const entry of entries) {
+    if (entry.status !== 404) continue;
+    byUser.set(entry.userId, [...(byUser.get(entry.userId) ?? []), entry]);
+  }
+  const found: string[] = [];
+  for (const [userId, list] of byUser) {
+    const hit = list.some(
+      (start) =>
+        new Set(list.filter((e) => e.at >= start.at && e.at - start.at <= limits.windowSeconds).map((e) => e.id)).size >=
+        limits.atLeast,
+    );
+    if (hit) found.push(userId);
+  }
+  return found.sort();
+}
