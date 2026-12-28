@@ -1365,3 +1365,11 @@ Portal, popover or a higher number?	What each does to the DOM and to focus.<br><
 What is the top layer?	Above the document, filled by certain calls.<br><br><i>Follow-up:</i> Can a toast appear above an open modal dialog?	fdm ch170 level::L4 difficulty::medium	fdm-170-6
 A hover animation makes a badge slip behind the next card. What happened?	The context starts when the property applies.<br><br><i>Follow-up:</i> How do you keep it stable?	fdm ch170 level::L4 difficulty::medium	fdm-170-7
 How would you stop `z-index` fights in a design system?	Few page layers, isolate components.<br><br><i>Follow-up:</i> Who owns the numbers?	fdm ch170 level::L4 difficulty::medium	fdm-170-8
+Users give a URL and the server fetches a preview. What can go wrong?	what can the server reach that the user cannot?<br><br><i>Follow-up:</i> what is at 169.254.169.254?	fdm ch171 level::L5 difficulty::hard	fdm-171-1
+You block the word localhost. Is that enough?	how many ways can one address be written?<br><br><i>Follow-up:</i> what about a name you do not control?	fdm ch171 level::L5 difficulty::hard	fdm-171-2
+You resolve the name and check the address. What is left?	how many times is the name resolved?<br><br><i>Follow-up:</i> how do you pin the address and keep TLS working?	fdm ch171 level::L5 difficulty::hard	fdm-171-3
+The first address is public and answers with a redirect. What do you do?	a redirect is a new request.<br><br><i>Follow-up:</i> where do you stop?	fdm ch171 level::L5 difficulty::hard	fdm-171-4
+Which ranges do you refuse?	loopback is only the start.<br><br><i>Follow-up:</i> what about IPv6?	fdm ch171 level::L5 difficulty::hard	fdm-171-5
+The set of partners is known. What changes?	list what is allowed, not what is bad.<br><br><i>Follow-up:</i> does a suffix match count?	fdm ch171 level::L5 difficulty::hard	fdm-171-6
+The code is correct and you still want a second layer. Which?	think about the network below the application.<br><br><i>Follow-up:</i> who notices a blocked attempt?	fdm ch171 level::L5 difficulty::hard	fdm-171-7
+A preview request never finishes, or returns ten gigabytes. What protects you?	one limit for time, one for size.<br><br><i>Follow-up:</i> when do you stop reading?	fdm ch171 level::L5 difficulty::hard	fdm-171-8

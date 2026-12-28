@@ -9564,5 +9564,7 @@
   },
   {"concept": "stacking context", "chapter": "170", "also": [], "category": "Scheduling & main thread", "terms": ["z-index", "isolation"]},
   {"concept": "top layer", "chapter": "170", "also": [], "category": "Scheduling & main thread", "terms": ["showmodal", "popover"]},
-  {"concept": "painting order", "chapter": "170", "also": [], "category": "Scheduling & main thread", "terms": ["painted"]}
+  {"concept": "painting order", "chapter": "170", "also": [], "category": "Scheduling & main thread", "terms": ["painted"]},
+  {"concept": "Server side request forgery", "chapter": "171", "also": [], "category": "AI product engineering", "terms": ["ssrf", "private address"]},
+  {"concept": "DNS rebinding", "chapter": "171", "also": [], "category": "AI product engineering", "terms": ["rebinding", "lookup"]}
 ]

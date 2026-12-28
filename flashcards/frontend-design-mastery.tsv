@@ -1359,3 +1359,11 @@ Portal, popover or a higher number?	What each does to the DOM and to focus.	What
 What is the top layer?	Above the document, filled by certain calls.	Can a toast appear above an open modal dialog?	ch170 level::L4 difficulty::medium
 A hover animation makes a badge slip behind the next card. What happened?	The context starts when the property applies.	How do you keep it stable?	ch170 level::L4 difficulty::medium
 How would you stop `z-index` fights in a design system?	Few page layers, isolate components.	Who owns the numbers?	ch170 level::L4 difficulty::medium
+Users give a URL and the server fetches a preview. What can go wrong?	what can the server reach that the user cannot?	what is at 169.254.169.254?	ch171 level::L5 difficulty::hard
+You block the word localhost. Is that enough?	how many ways can one address be written?	what about a name you do not control?	ch171 level::L5 difficulty::hard
+You resolve the name and check the address. What is left?	how many times is the name resolved?	how do you pin the address and keep TLS working?	ch171 level::L5 difficulty::hard
+The first address is public and answers with a redirect. What do you do?	a redirect is a new request.	where do you stop?	ch171 level::L5 difficulty::hard
+Which ranges do you refuse?	loopback is only the start.	what about IPv6?	ch171 level::L5 difficulty::hard
+The set of partners is known. What changes?	list what is allowed, not what is bad.	does a suffix match count?	ch171 level::L5 difficulty::hard
+The code is correct and you still want a second layer. Which?	think about the network below the application.	who notices a blocked attempt?	ch171 level::L5 difficulty::hard
+A preview request never finishes, or returns ten gigabytes. What protects you?	one limit for time, one for size.	when do you stop reading?	ch171 level::L5 difficulty::hard
