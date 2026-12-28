@@ -1437,3 +1437,11 @@ An old holder writes before the new one has written anything. What happens?	ask 
 Could you drop the lock entirely?	look at what the job reads and writes.<br><br><i>Follow-up:</i> what does the lock still save you?	fdm ch179 level::L6 difficulty::expert	fdm-179-6
 The work takes longer than the lease. What do you do?	compare renewing with splitting the work.<br><br><i>Follow-up:</i> what if renewal succeeds but the work is stuck?	fdm ch179 level::L6 difficulty::expert	fdm-179-7
 How would you test this?	control time and order in the test.<br><br><i>Follow-up:</i> what would you watch in production?	fdm ch179 level::L6 difficulty::expert	fdm-179-8
+Where do you put the cache and what goes into it?	start from the read that hurts.<br><br><i>Follow-up:</i> what must never be cached?	fdm ch180 level::L5 difficulty::hard	fdm-180-1
+A hot key expires. What does the database see?	count the requests during one query.<br><br><i>Follow-up:</i> what changes with twenty servers?	fdm ch180 level::L5 difficulty::hard	fdm-180-2
+After a write, do you delete the entry or set it?	think of two writers finishing out of order.<br><br><i>Follow-up:</i> what if the delete fails?	fdm ch180 level::L5 difficulty::hard	fdm-180-3
+How can the cache hold an old value just after a delete?	draw a slow read on a timeline.<br><br><i>Follow-up:</i> does a short expiry solve it?	fdm ch180 level::L5 difficulty::hard	fdm-180-4
+Single flight is in place. What new risk did you add?	ask who joins a load that is already running.<br><br><i>Follow-up:</i> and if that load never returns?	fdm ch180 level::L5 difficulty::hard	fdm-180-5
+The cache is down. What happens?	every read still has to go somewhere.<br><br><i>Follow-up:</i> how do you protect the database while it refills?	fdm ch180 level::L5 difficulty::hard	fdm-180-6
+How do you know the cache is worth having?	measure more than the hit rate.<br><br><i>Follow-up:</i> what would make you remove it?	fdm ch180 level::L5 difficulty::hard	fdm-180-7
+A price shown from cache differs from the one at checkout. What do you do?	decide which read must be exact.<br><br><i>Follow-up:</i> what do you tell the buyer?	fdm ch180 level::L5 difficulty::hard	fdm-180-8

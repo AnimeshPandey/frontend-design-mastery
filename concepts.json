@@ -9584,5 +9584,7 @@
   {"concept": "Reconciliation", "chapter": "178", "also": [], "category": "Enterprise application architecture", "terms": ["reconcil", "total"]},
   {"concept": "Rerunnable import", "chapter": "178", "also": ["165"], "category": "Enterprise application architecture", "terms": ["twice", "source id"]},
   {"concept": "Fencing token", "chapter": "179", "also": ["162"], "category": "Enterprise application architecture", "terms": ["fencing token", "lease"]},
-  {"concept": "Compare and set", "chapter": "179", "also": ["172"], "category": "Enterprise application architecture", "terms": ["compare and set", "version"]}
+  {"concept": "Compare and set", "chapter": "179", "also": ["172"], "category": "Enterprise application architecture", "terms": ["compare and set", "version"]},
+  {"concept": "Cache aside", "chapter": "180", "also": [], "category": "Enterprise application architecture", "terms": ["cache aside", "invalidation"]},
+  {"concept": "Request coalescing", "chapter": "180", "also": [], "category": "Enterprise application architecture", "terms": ["single flight", "stampede"]}
 ]

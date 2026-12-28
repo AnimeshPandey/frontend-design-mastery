@@ -1431,3 +1431,11 @@ An old holder writes before the new one has written anything. What happens?	ask 
 Could you drop the lock entirely?	look at what the job reads and writes.	what does the lock still save you?	ch179 level::L6 difficulty::expert
 The work takes longer than the lease. What do you do?	compare renewing with splitting the work.	what if renewal succeeds but the work is stuck?	ch179 level::L6 difficulty::expert
 How would you test this?	control time and order in the test.	what would you watch in production?	ch179 level::L6 difficulty::expert
+Where do you put the cache and what goes into it?	start from the read that hurts.	what must never be cached?	ch180 level::L5 difficulty::hard
+A hot key expires. What does the database see?	count the requests during one query.	what changes with twenty servers?	ch180 level::L5 difficulty::hard
+After a write, do you delete the entry or set it?	think of two writers finishing out of order.	what if the delete fails?	ch180 level::L5 difficulty::hard
+How can the cache hold an old value just after a delete?	draw a slow read on a timeline.	does a short expiry solve it?	ch180 level::L5 difficulty::hard
+Single flight is in place. What new risk did you add?	ask who joins a load that is already running.	and if that load never returns?	ch180 level::L5 difficulty::hard
+The cache is down. What happens?	every read still has to go somewhere.	how do you protect the database while it refills?	ch180 level::L5 difficulty::hard
+How do you know the cache is worth having?	measure more than the hit rate.	what would make you remove it?	ch180 level::L5 difficulty::hard
+A price shown from cache differs from the one at checkout. What do you do?	decide which read must be exact.	what do you tell the buyer?	ch180 level::L5 difficulty::hard
