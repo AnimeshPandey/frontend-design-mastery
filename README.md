@@ -232,6 +232,7 @@ Parts 1-12 (01-41, 164, 166, 168 and 170) cover the browser, data, interaction, 
 | 175 | [175 · Cursor Pagination That Holds](chapters/part-29/175-cursor-pagination-that-holds/) | offset paging repeats and skips when data changes, a time cursor drops ties; a cursor on time and id holds |
 | 177 | [177 · An Approval That Still Means Yes](chapters/part-29/177-approval-that-still-means-yes/) | a design round: a yes flag pays the wrong amount, pays twice and never expires; an approval bound to one exact action holds |
 | 178 | [178 · A Migration You Can Prove](chapters/part-29/178-migration-you-can-prove/) | a quick import loses money, moves dates and doubles on rerun; strict parsing, keyed writes and reconciliation account for every row |
+| 179 | [179 · A Lease That Fences](chapters/part-29/179-lease-that-fences/) | a design round: a paused worker overwrites newer work, even when it asks whether it still holds the lock; fencing and compare and set hold |
 | 163 | [163 · Flex Item Sizing](chapters/part-16/163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |
 
 Tracks: [STUDY_PLAN.md](docs/STUDY_PLAN.md) · [CHEATSHEET.md](docs/CHEATSHEET.md) · [GLOSSARY.md](docs/GLOSSARY.md).

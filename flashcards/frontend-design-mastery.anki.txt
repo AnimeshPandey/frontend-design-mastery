@@ -1429,3 +1429,11 @@ Two percent of rows fail to parse. Do you ship?	separate which rows from how man
 The source keeps changing while you copy. How do you cut over?	copy once, then follow the changes.<br><br><i>Follow-up:</i> how do you go back?	fdm ch178 level::L5 difficulty::hard	fdm-178-6
 How do you prove to the customer that the migration is correct?	use figures the customer produces themselves.<br><br><i>Follow-up:</i> which totals would you ask for besides money?	fdm ch178 level::L5 difficulty::hard	fdm-178-7
 The data contains personal details and you only have a laptop. What do you change?	think about where copies end up.<br><br><i>Follow-up:</i> how do you rehearse without real data?	fdm ch178 level::L5 difficulty::hard	fdm-178-8
+Why does a distributed lock need an expiry?	ask what happens when the holder dies.<br><br><i>Follow-up:</i> what new problem does the expiry create?	fdm ch179 level::L6 difficulty::expert	fdm-179-1
+The holder checks the lock just before writing. Is it safe now?	look at the gap after the check.<br><br><i>Follow-up:</i> does a shorter gap change the answer?	fdm ch179 level::L6 difficulty::expert	fdm-179-2
+What is a fencing token and who checks it?	follow the number to where the write lands.<br><br><i>Follow-up:</i> what if the store cannot compare numbers?	fdm ch179 level::L6 difficulty::expert	fdm-179-3
+Where does the number come from?	it may never repeat or go backwards.<br><br><i>Follow-up:</i> what happens after the lock service fails over?	fdm ch179 level::L6 difficulty::expert	fdm-179-4
+An old holder writes before the new one has written anything. What happens?	ask what the store knows at that moment.<br><br><i>Follow-up:</i> how would a read close that gap?	fdm ch179 level::L6 difficulty::expert	fdm-179-5
+Could you drop the lock entirely?	look at what the job reads and writes.<br><br><i>Follow-up:</i> what does the lock still save you?	fdm ch179 level::L6 difficulty::expert	fdm-179-6
+The work takes longer than the lease. What do you do?	compare renewing with splitting the work.<br><br><i>Follow-up:</i> what if renewal succeeds but the work is stuck?	fdm ch179 level::L6 difficulty::expert	fdm-179-7
+How would you test this?	control time and order in the test.<br><br><i>Follow-up:</i> what would you watch in production?	fdm ch179 level::L6 difficulty::expert	fdm-179-8

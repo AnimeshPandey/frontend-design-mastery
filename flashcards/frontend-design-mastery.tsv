@@ -1423,3 +1423,11 @@ Two percent of rows fail to parse. Do you ship?	separate which rows from how man
 The source keeps changing while you copy. How do you cut over?	copy once, then follow the changes.	how do you go back?	ch178 level::L5 difficulty::hard
 How do you prove to the customer that the migration is correct?	use figures the customer produces themselves.	which totals would you ask for besides money?	ch178 level::L5 difficulty::hard
 The data contains personal details and you only have a laptop. What do you change?	think about where copies end up.	how do you rehearse without real data?	ch178 level::L5 difficulty::hard
+Why does a distributed lock need an expiry?	ask what happens when the holder dies.	what new problem does the expiry create?	ch179 level::L6 difficulty::expert
+The holder checks the lock just before writing. Is it safe now?	look at the gap after the check.	does a shorter gap change the answer?	ch179 level::L6 difficulty::expert
+What is a fencing token and who checks it?	follow the number to where the write lands.	what if the store cannot compare numbers?	ch179 level::L6 difficulty::expert
+Where does the number come from?	it may never repeat or go backwards.	what happens after the lock service fails over?	ch179 level::L6 difficulty::expert
+An old holder writes before the new one has written anything. What happens?	ask what the store knows at that moment.	how would a read close that gap?	ch179 level::L6 difficulty::expert
+Could you drop the lock entirely?	look at what the job reads and writes.	what does the lock still save you?	ch179 level::L6 difficulty::expert
+The work takes longer than the lease. What do you do?	compare renewing with splitting the work.	what if renewal succeeds but the work is stuck?	ch179 level::L6 difficulty::expert
+How would you test this?	control time and order in the test.	what would you watch in production?	ch179 level::L6 difficulty::expert
