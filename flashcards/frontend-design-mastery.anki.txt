@@ -1397,3 +1397,11 @@ One tenant has a thousand times more documents than another. What changes?	think
 How do you test that nothing crosses a boundary?	seed two tenants with near identical documents.<br><br><i>Follow-up:</i> which test runs in production?	fdm ch174 level::L5 difficulty::hard	fdm-174-6
 The answer shows no forbidden text but cites a forbidden title. Is that a leak?	what does a title say?<br><br><i>Follow-up:</i> what else reveals that a file exists?	fdm ch174 level::L5 difficulty::hard	fdm-174-7
 An auditor asks what this user's answer was built from. Can you say?	check what you recorded for that request.<br><br><i>Follow-up:</i> what must the record not contain?	fdm ch174 level::L5 difficulty::hard	fdm-174-8
+In what order does the cascade decide?	Importance first, order last, specificity near the end.<br><br><i>Follow-up:</i> Where do animations sit?	fdm ch176 level::L4 difficulty::medium	fdm-176-1
+A utility class loses to `.card .btn`. How do you fix it without `!important`?	Lower one side or move to layers.<br><br><i>Follow-up:</i> What does `:where()` change?	fdm ch176 level::L4 difficulty::medium	fdm-176-2
+What happens to `!important` across layers?	The order of the layers turns around.<br><br><i>Follow-up:</i> Why would a reset want that?	fdm ch176 level::L4 difficulty::medium	fdm-176-3
+What is the specificity of `:is(#app, main) .btn`?	The strongest item in the list.<br><br><i>Follow-up:</i> And with `:where()`?	fdm ch176 level::L4 difficulty::medium	fdm-176-4
+Why can you not override an animated property with a normal rule?	Animations are an origin of their own.<br><br><i>Follow-up:</i> What would override it?	fdm ch176 level::L4 difficulty::medium	fdm-176-5
+How do you adopt layers in an old codebase?	Normal unlayered styles beat every layer.<br><br><i>Follow-up:</i> What moves first?	fdm ch176 level::L4 difficulty::medium	fdm-176-6
+Two `@scope` rules have equal specificity. Which wins?	The nearer root, before order.<br><br><i>Follow-up:</i> What if one rule is not scoped?	fdm ch176 level::L4 difficulty::medium	fdm-176-7
+A style in a `style` attribute cannot be overridden from your style sheet. Is that always true?	Importance is asked before anything else.<br><br><i>Follow-up:</i> When is that a fair use of `!important`?	fdm ch176 level::L4 difficulty::medium	fdm-176-8
