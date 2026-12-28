@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32, type Rng } from "../../../lib/rng.js";
-import { deepClone, jsonClone, loopClone } from "./deep-clone.js";
+import { deepClone, jsonClone, loopClone, cloneDeepTree } from "./deep-clone.js";
 
 describe("the short answers", () => {
   it("JSON changes types and drops values", () => {
@@ -80,4 +80,36 @@ it("property: a clone equals its source and shares no object with it", () => {
     const originals = objects(source);
     for (const made of objects(copy)) expect(originals.has(made)).toBe(false);
   }
+});
+
+describe("cloneDeepTree", () => {
+  it("copies a chain far deeper than recursion can", () => {
+    type Link = { next?: Link };
+    const top: Link = {};
+    let tail = top;
+    for (let i = 0; i < 100_000; i++) tail = tail.next = {};
+
+    expect(() => deepClone(top)).toThrow(RangeError);
+    expect(() => structuredClone(top)).toThrow(RangeError);
+
+    let depth = 0;
+    for (let link = cloneDeepTree(top); link.next; link = link.next) depth += 1;
+    expect(depth).toBe(100_000);
+  });
+
+  it("keeps cycles and shared objects", () => {
+    const shared = { n: 1 };
+    const source: any = { a: shared, b: [shared] };
+    source.self = source;
+    const out = cloneDeepTree(source);
+    expect(out.self).toBe(out);
+    expect(out.b[0]).toBe(out.a);
+    expect(out.a).not.toBe(shared);
+  });
+
+  it("refuses what it cannot copy honestly", () => {
+    class List extends Array {}
+    expect(() => cloneDeepTree({ run: () => 1 })).toThrow(TypeError);
+    expect(() => cloneDeepTree(new List())).toThrow(TypeError);
+  });
 });

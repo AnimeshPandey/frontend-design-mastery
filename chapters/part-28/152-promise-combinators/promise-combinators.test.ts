@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { all, allByLength, allByPush, race } from "./promise-combinators.js";
+import { all, allByLength, allByPush, race, allOrAbort } from "./promise-combinators.js";
 
 /** A promise that settles only when told to, so a test chooses the order. */
 function deferred<T>() {
@@ -90,4 +90,26 @@ it("property: all matches Promise.all for any settle order", async () => {
     }
     expect(await mine()).toBe(await theirs());
   }
+});
+
+describe("allOrAbort", () => {
+  it("tells the other tasks to stop, with the failure as the reason", async () => {
+    let reason: unknown;
+    const slow = (signal: AbortSignal) =>
+      new Promise<number>(() => signal.addEventListener("abort", () => (reason = signal.reason)));
+    const failing = () => Promise.reject<number>(new Error("no"));
+    await expect(allOrAbort([slow, failing])).rejects.toThrow("no");
+    expect((reason as Error).message).toBe("no");
+  });
+
+  it("handles a task that throws before it returns a promise", async () => {
+    let stopped = false;
+    const slow = (signal: AbortSignal) =>
+      new Promise<number>((_, reject) => signal.addEventListener("abort", () => ((stopped = true), reject(signal.reason))));
+    const broken = (): Promise<number> => {
+      throw new Error("at once");
+    };
+    await expect(allOrAbort([slow, broken])).rejects.toThrow("at once");
+    expect(stopped).toBe(true);
+  });
 });

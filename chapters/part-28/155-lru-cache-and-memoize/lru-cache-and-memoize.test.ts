@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { createLru, jsonKey, memoize, stableKey } from "./lru-cache-and-memoize.js";
+import { createLru, jsonKey, memoize, stableKey, createLinkedLru } from "./lru-cache-and-memoize.js";
 
 describe("createLru", () => {
   it("drops the entry used longest ago, and a read counts as use", () => {
@@ -71,5 +71,24 @@ describe("memoize", () => {
     none(1);
     none(1);
     expect(calls).toBe(1);
+  });
+});
+
+describe("createLinkedLru", () => {
+  it("property: answers like the Map version after any run of operations", () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const rng = mulberry32(seed);
+      const size = rng.int(1, 5);
+      const byMap = createLru<number, number>(size);
+      const byList = createLinkedLru<number, number>(size);
+      for (let step = 0; step < 100; step++) {
+        const key = rng.int(0, 7);
+        const op = rng.int(0, 2);
+        if (op === 0) expect(byList.get(key)).toBe(byMap.get(key));
+        else if (op === 1) for (const cache of [byMap, byList]) cache.set(key, step);
+        else for (const cache of [byMap, byList]) cache.delete(key);
+        expect(byList.keys()).toEqual(byMap.keys());
+      }
+    }
   });
 });
