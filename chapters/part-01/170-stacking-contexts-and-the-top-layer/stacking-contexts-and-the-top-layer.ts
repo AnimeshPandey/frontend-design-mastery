@@ -104,3 +104,18 @@ export function contextsAround(root: Box, name: string): { name: string; reason:
   };
   return walk(root, [{ name: root.name, reason: "root" }]) ?? [];
 }
+
+export function deciders(root: Box, a: string, b: string): [string, string] {
+  const chain = (name: string) => [...contextsAround(root, name).map((context) => context.name), name];
+  const [left, right] = [chain(a), chain(b)];
+  let i = 0;
+  while (i < left.length - 1 && i < right.length - 1 && left[i] === right[i]) i++;
+  // A context and a box inside it: the box is compared with the context's own background.
+  if (left[i] === right[i]) return [a, b];
+  return [left[i]!, right[i]!];
+}
+
+export function deadZIndexes(root: Box): string[] {
+  const own = root.zIndex !== undefined && (root.position === undefined || root.position === "static") ? [root.name] : [];
+  return [...own, ...(root.children ?? []).flatMap(deadZIndexes)];
+}
