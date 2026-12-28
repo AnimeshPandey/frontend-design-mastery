@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.12.0
+
+Two more chapters: 166 in 29 parts.
+
+- 165 webhooks that arrive twice: signature checks, a store of handled events, and retries that do not repeat work.
+- 166 resumable uploads: a large file sent in parts, so a dropped connection costs one part and not the whole file, and a hash per part so a changed file is never mixed with the old one.
+
 ## v3.11.0
 
 Part 28 answers its hardest follow-up questions in code, each with a test:
