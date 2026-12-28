@@ -18,6 +18,10 @@ Memoisation is a cache keyed by arguments, and the key is where it goes wrong. `
 
 For arguments that are objects with their own identity, key by the object with a `WeakMap`, which lets the entry go when the object does.
 
+### The follow-up: your own linked list
+
+[`createLinkedLru`](lru-cache-and-memoize.ts) is the answer interviewers usually mean. A `Map` finds the entry, and a doubly linked list keeps the order, so moving or dropping an entry changes a few pointers and never walks the cache. A spare head entry closes the ring, which removes the special cases for an empty list and for the two ends. A test runs both versions through the same random operations and expects the same keys after every step.
+
 ## The code
 
 - [`createLru`](lru-cache-and-memoize.ts): recency from `Map` order

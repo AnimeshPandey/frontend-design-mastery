@@ -53,3 +53,30 @@ export function deepClone<T>(value: T): T {
   };
   return walk(value) as T;
 }
+
+/** Plain objects and arrays with a stack of your own, so depth is limited by memory and not by the call stack. */
+export function cloneDeepTree<T>(value: T): T {
+  const copies = new Map<object, any>();
+  const todo: [any, any][] = [];
+  const copy = (source: any) => {
+    if (typeof source === "function") throw new TypeError("cannot copy a function");
+    if (typeof source !== "object" || source === null) return source;
+    let target = copies.get(source);
+    if (target === undefined) {
+      if (Object.getPrototypeOf(source) === Array.prototype) target = new Array(source.length);
+      else if (Object.getPrototypeOf(source) === Object.prototype) target = {};
+      else throw new TypeError("only plain objects and arrays");
+      copies.set(source, target);
+      todo.push([source, target]); // filled later, from the loop below
+    }
+    return target;
+  };
+  const root = copy(value);
+  while (todo.length) {
+    const [source, target] = todo.pop()!;
+    for (const key of Object.keys(source)) {
+      Object.defineProperty(target, key, { value: copy(source[key]), writable: true, enumerable: true, configurable: true });
+    }
+  }
+  return root;
+}

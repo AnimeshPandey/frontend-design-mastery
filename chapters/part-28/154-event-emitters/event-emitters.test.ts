@@ -106,3 +106,18 @@ it("property: listeners that unsubscribe in any mix never silence each other", (
     expect(emitter.count("save")).toBe(once.filter((single) => !single).length);
   }
 });
+
+describe("event types", () => {
+  it("refuses a wrong name or payload when the code is compiled", () => {
+    type AppEvents = { saved: { id: string }; failed: Error };
+    const emitter = createEmitter<AppEvents>();
+    const seen: unknown[] = [];
+    emitter.on("saved", ({ id }) => seen.push(id));
+    emitter.emit("saved", { id: "a1" });
+    // @ts-expect-error: a saved event needs an id
+    emitter.emit("saved", {});
+    // @ts-expect-error: there is no event called "save"
+    emitter.emit("save", { id: "a2" });
+    expect(seen).toEqual(["a1", undefined]);
+  });
+});

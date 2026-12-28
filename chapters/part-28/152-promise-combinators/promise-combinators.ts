@@ -50,3 +50,15 @@ export function race<T>(inputs: Iterable<Settled<T>>): Promise<T> {
     for (const input of inputs) Promise.resolve(input).then(resolve, reject);
   });
 }
+
+/** Run tasks together and tell the rest to stop when one fails. Each task has to watch the signal. */
+export async function allOrAbort<T>(tasks: readonly ((signal: AbortSignal) => Promise<T>)[]): Promise<T[]> {
+  const controller = new AbortController();
+  try {
+    // `async` turns a task that throws at once into a rejection, so no earlier task is left unwatched.
+    return await all(tasks.map(async (task) => task(controller.signal)));
+  } catch (error) {
+    controller.abort(error);
+    throw error;
+  }
+}

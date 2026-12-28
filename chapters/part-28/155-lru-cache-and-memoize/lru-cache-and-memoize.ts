@@ -70,3 +70,61 @@ export function memoize<A extends unknown[], R>(
     return value;
   };
 }
+
+type Entry<K, V> = { key: K; value: V; prev: Entry<K, V>; next: Entry<K, V> };
+
+/** The same cache with its own list, so finding the oldest entry does not depend on how `Map` iterates. */
+export function createLinkedLru<K, V>(capacity: number): Cache<K, V> {
+  if (!Number.isInteger(capacity) || capacity < 1) throw new RangeError("capacity must be a whole number of at least 1");
+  const map = new Map<K, Entry<K, V>>();
+  // A spare entry closes the ring: head.next is the oldest and head.prev the newest.
+  const head = {} as Entry<K, V>;
+  head.prev = head.next = head;
+  const unlink = (entry: Entry<K, V>) => {
+    entry.prev.next = entry.next;
+    entry.next.prev = entry.prev;
+  };
+  const append = (entry: Entry<K, V>) => {
+    entry.prev = head.prev;
+    entry.next = head;
+    head.prev.next = entry;
+    head.prev = entry;
+  };
+  return {
+    get(key) {
+      const entry = map.get(key);
+      if (!entry) return undefined;
+      unlink(entry);
+      append(entry);
+      return entry.value;
+    },
+    set(key, value) {
+      let entry = map.get(key);
+      if (entry) {
+        unlink(entry);
+        entry.value = value;
+      } else {
+        entry = { key, value, prev: head, next: head };
+        map.set(key, entry);
+      }
+      append(entry);
+      if (map.size > capacity) {
+        const oldest = head.next;
+        unlink(oldest);
+        map.delete(oldest.key);
+      }
+    },
+    has: (key) => map.has(key),
+    delete(key) {
+      const entry = map.get(key);
+      if (!entry) return;
+      unlink(entry);
+      map.delete(key);
+    },
+    keys() {
+      const out: K[] = [];
+      for (let entry = head.next; entry !== head; entry = entry.next) out.push(entry.key);
+      return out;
+    },
+  };
+}

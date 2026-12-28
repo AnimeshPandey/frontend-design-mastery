@@ -88,3 +88,18 @@ export async function retry<R>(task: (attempt: number) => Promise<R>, options: R
     }
   }
 }
+
+/** Stop waiting as soon as the signal aborts. The timer behind `wait` still fires, unheard. */
+export function abortable(wait: Promise<void>, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const stop = () => reject(signal.reason);
+    const done = () => signal.removeEventListener("abort", stop);
+    // Watch `wait` first, so its own failure is never left unhandled.
+    wait.then(
+      () => (done(), resolve()),
+      (error) => (done(), reject(error)),
+    );
+    if (signal.aborted) return stop();
+    signal.addEventListener("abort", stop, { once: true });
+  });
+}
