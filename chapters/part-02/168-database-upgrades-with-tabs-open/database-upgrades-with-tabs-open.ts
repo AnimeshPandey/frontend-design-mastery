@@ -157,3 +157,24 @@ export function openCarefully(database: Database, options: CarefulOpen) {
     error: options.failed,
   });
 }
+
+export function stepsToRun(oldVersion: number, newVersion: number, available: number[]): number[] {
+  if (newVersion < oldVersion) throw new RangeError("the database is newer than this code");
+  const steps: number[] = [];
+  for (let step = oldVersion + 1; step <= newVersion; step++) {
+    if (!available.includes(step)) throw new Error(`no upgrade step for version ${step}`);
+    steps.push(step);
+  }
+  return steps;
+}
+
+export function openOutcome(
+  requested: number,
+  current: number,
+  connections: { closesWhenAsked: boolean; busy: boolean }[],
+): "VersionError" | "open" | "upgrade" | "waiting" | "blocked" {
+  if (requested < current) return "VersionError";
+  if (requested === current) return "open";
+  if (connections.some((c) => !c.closesWhenAsked)) return "blocked";
+  return connections.some((c) => c.busy) ? "waiting" : "upgrade";
+}
