@@ -1367,3 +1367,11 @@ Which ranges do you refuse?	loopback is only the start.	what about IPv6?	ch171 l
 The set of partners is known. What changes?	list what is allowed, not what is bad.	does a suffix match count?	ch171 level::L5 difficulty::hard
 The code is correct and you still want a second layer. Which?	think about the network below the application.	who notices a blocked attempt?	ch171 level::L5 difficulty::hard
 A preview request never finishes, or returns ten gigabytes. What protects you?	one limit for time, one for size.	when do you stop reading?	ch171 level::L5 difficulty::hard
+You save an order and publish an event. What can go wrong?	stop the process after each line.	does publishing first help?	ch172 level::L5 difficulty::hard
+Why not wrap both in one transaction?	who would commit the message?	what do two phase commits cost?	ch172 level::L5 difficulty::hard
+What does the outbox guarantee, and what does it not?	count the deliveries after a crash.	who deals with the repeats?	ch172 level::L5 difficulty::hard
+How does the consumer know it has seen an event?	what stays the same across sends?	where is that record committed?	ch172 level::L5 difficulty::hard
+Events for one order must arrive in order. What do you do?	think about one failing row.	what happens to other orders meanwhile?	ch172 level::L5 difficulty::hard
+You run three relays for speed. What changes?	two of them read the same row.	what happens to ordering?	ch172 level::L5 difficulty::hard
+The outbox table has grown very large. What now?	what are sent rows still for?	how do you delete without hurting writes?	ch172 level::L5 difficulty::hard
+The broker was down for an hour. Walk through recovery.	where did the events wait?	what do you alert on?	ch172 level::L5 difficulty::hard

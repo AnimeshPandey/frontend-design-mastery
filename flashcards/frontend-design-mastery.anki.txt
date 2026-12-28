@@ -1373,3 +1373,11 @@ Which ranges do you refuse?	loopback is only the start.<br><br><i>Follow-up:</i>
 The set of partners is known. What changes?	list what is allowed, not what is bad.<br><br><i>Follow-up:</i> does a suffix match count?	fdm ch171 level::L5 difficulty::hard	fdm-171-6
 The code is correct and you still want a second layer. Which?	think about the network below the application.<br><br><i>Follow-up:</i> who notices a blocked attempt?	fdm ch171 level::L5 difficulty::hard	fdm-171-7
 A preview request never finishes, or returns ten gigabytes. What protects you?	one limit for time, one for size.<br><br><i>Follow-up:</i> when do you stop reading?	fdm ch171 level::L5 difficulty::hard	fdm-171-8
+You save an order and publish an event. What can go wrong?	stop the process after each line.<br><br><i>Follow-up:</i> does publishing first help?	fdm ch172 level::L5 difficulty::hard	fdm-172-1
+Why not wrap both in one transaction?	who would commit the message?<br><br><i>Follow-up:</i> what do two phase commits cost?	fdm ch172 level::L5 difficulty::hard	fdm-172-2
+What does the outbox guarantee, and what does it not?	count the deliveries after a crash.<br><br><i>Follow-up:</i> who deals with the repeats?	fdm ch172 level::L5 difficulty::hard	fdm-172-3
+How does the consumer know it has seen an event?	what stays the same across sends?<br><br><i>Follow-up:</i> where is that record committed?	fdm ch172 level::L5 difficulty::hard	fdm-172-4
+Events for one order must arrive in order. What do you do?	think about one failing row.<br><br><i>Follow-up:</i> what happens to other orders meanwhile?	fdm ch172 level::L5 difficulty::hard	fdm-172-5
+You run three relays for speed. What changes?	two of them read the same row.<br><br><i>Follow-up:</i> what happens to ordering?	fdm ch172 level::L5 difficulty::hard	fdm-172-6
+The outbox table has grown very large. What now?	what are sent rows still for?<br><br><i>Follow-up:</i> how do you delete without hurting writes?	fdm ch172 level::L5 difficulty::hard	fdm-172-7
+The broker was down for an hour. Walk through recovery.	where did the events wait?<br><br><i>Follow-up:</i> what do you alert on?	fdm ch172 level::L5 difficulty::hard	fdm-172-8
