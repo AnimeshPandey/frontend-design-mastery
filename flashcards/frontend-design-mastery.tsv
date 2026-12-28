@@ -1399,3 +1399,11 @@ A user edits the cursor. What is the worst case?	keep position and permission ap
 The product wants page numbers. What do you say?	ask what people do with page 50.	where is offset still fine?	ch175 level::L5 difficulty::hard
 The list is sorted by last activity. What breaks?	move a row while someone is reading.	what does the client do about repeats?	ch175 level::L5 difficulty::hard
 The reader wants to go back one page. How?	reverse the comparison and the order.	what do you return first?	ch175 level::L5 difficulty::hard
+What exactly does the person approve?	say what is stored beside the yes.	what do you show them on a phone?	ch177 level::L6 difficulty::expert
+The agent edits the amount after approval. What happens?	compare at the moment of running.	what if only the order of the keys changed?	ch177 level::L6 difficulty::expert
+The payment call times out. Do you retry?	ask who can know whether it happened.	what if the provider has no idempotency key?	ch177 level::L6 difficulty::expert
+Why expire an approval?	list what can change while it waits.	how long, and who decides?	ch177 level::L6 difficulty::expert
+Can the requester approve?	think about what the second person is for.	what if the requester is an agent acting for a manager?	ch177 level::L6 difficulty::expert
+Approvers click yes to everything. What do you change?	count the requests each person sees in a day.	what would you approve automatically?	ch177 level::L6 difficulty::expert
+How do you split 4000 into approvals that need no person?	limits on one action are not enough.	what total do you cap, and over what period?	ch177 level::L6 difficulty::expert
+What do you log?	someone must rebuild the decision later.	who can read those records?	ch177 level::L6 difficulty::expert

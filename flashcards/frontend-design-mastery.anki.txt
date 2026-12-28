@@ -1405,3 +1405,11 @@ A user edits the cursor. What is the worst case?	keep position and permission ap
 The product wants page numbers. What do you say?	ask what people do with page 50.<br><br><i>Follow-up:</i> where is offset still fine?	fdm ch175 level::L5 difficulty::hard	fdm-175-6
 The list is sorted by last activity. What breaks?	move a row while someone is reading.<br><br><i>Follow-up:</i> what does the client do about repeats?	fdm ch175 level::L5 difficulty::hard	fdm-175-7
 The reader wants to go back one page. How?	reverse the comparison and the order.<br><br><i>Follow-up:</i> what do you return first?	fdm ch175 level::L5 difficulty::hard	fdm-175-8
+What exactly does the person approve?	say what is stored beside the yes.<br><br><i>Follow-up:</i> what do you show them on a phone?	fdm ch177 level::L6 difficulty::expert	fdm-177-1
+The agent edits the amount after approval. What happens?	compare at the moment of running.<br><br><i>Follow-up:</i> what if only the order of the keys changed?	fdm ch177 level::L6 difficulty::expert	fdm-177-2
+The payment call times out. Do you retry?	ask who can know whether it happened.<br><br><i>Follow-up:</i> what if the provider has no idempotency key?	fdm ch177 level::L6 difficulty::expert	fdm-177-3
+Why expire an approval?	list what can change while it waits.<br><br><i>Follow-up:</i> how long, and who decides?	fdm ch177 level::L6 difficulty::expert	fdm-177-4
+Can the requester approve?	think about what the second person is for.<br><br><i>Follow-up:</i> what if the requester is an agent acting for a manager?	fdm ch177 level::L6 difficulty::expert	fdm-177-5
+Approvers click yes to everything. What do you change?	count the requests each person sees in a day.<br><br><i>Follow-up:</i> what would you approve automatically?	fdm ch177 level::L6 difficulty::expert	fdm-177-6
+How do you split 4000 into approvals that need no person?	limits on one action are not enough.<br><br><i>Follow-up:</i> what total do you cap, and over what period?	fdm ch177 level::L6 difficulty::expert	fdm-177-7
+What do you log?	someone must rebuild the decision later.<br><br><i>Follow-up:</i> who can read those records?	fdm ch177 level::L6 difficulty::expert	fdm-177-8
