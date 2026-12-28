@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.12.0
+
+One more chapter.
+
+- 166 resumable uploads: a large file sent in parts, so a dropped connection costs one part and not the whole file, and a hash per part so a changed file is never mixed with the old one.
+
 ## v3.11.0
 
 Part 28 answers its hardest follow-up questions in code, each with a test:
