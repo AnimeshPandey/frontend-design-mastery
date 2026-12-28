@@ -6,8 +6,10 @@
 
 ## v3.15.0
 
-- 171 outbound requests without SSRF.
-- 172 an outbox that survives a crash.
+Two more chapters in Part 29.
+
+- 171 outbound requests without SSRF: check where a URL really goes, on every redirect.
+- 172 an outbox that survives a crash: the change and the message are saved together, and delivery may repeat.
 
 ## v3.14.0
 
