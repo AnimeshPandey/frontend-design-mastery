@@ -104,3 +104,22 @@ export function createDurableAgentRuns({ id, log, model, tools, maxCalls = 8 }: 
     },
   };
 }
+
+/** Challenge 1. A last line with no newline was cut off by a crash. Damage anywhere else throws. */
+export function parseLog(text: string): Event[] {
+  const lines = text.split("\n");
+  lines.pop(); // empty after a final newline, torn otherwise
+  return lines.map((line) => JSON.parse(line) as Event);
+}
+
+/** Challenge 2. The same tool with the same arguments, `limit` replies in a row. */
+export function isLooping(events: Event[], limit: number): boolean {
+  const stable = (value: unknown): string =>
+    JSON.stringify(value, (_, item: unknown) =>
+      item && typeof item === "object" && !Array.isArray(item)
+        ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b)))
+        : item,
+    );
+  const latest = events.flatMap((event) => (event.type === "model" ? [event.reply] : [])).slice(-limit);
+  return latest.length === limit && latest.every((reply) => "tool" in reply && stable(reply) === stable(latest[0]));
+}
