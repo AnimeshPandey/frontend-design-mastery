@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.17.0
+
+- 174 retrieval that respects permissions: filter before ranking, key cached answers by what the reader may see, and check at the source before the prompt.
+
 ## v3.16.0
 
 - 173 money in the browser: minor units in a bigint, reading a typed amount in a locale, and splits that add up.

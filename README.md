@@ -229,6 +229,9 @@ Parts 1-12 (01-41, 164, 166, 168 and 170) cover the browser, data, interaction, 
 | 172 | [172 · Outbox That Survives A Crash](chapters/part-29/172-outbox-that-survives-a-crash/) | two writes to two systems disagree after a crash; with an outbox the event is sent twice and applied once |
 | 173 | [173 · Money In The Browser](chapters/part-09/173-money-in-the-browser/) | three rounded shares of 100.00 add up to 99.99; two sources of digits for HUF differ by a factor of 100 |
 | 174 | [174 · Retrieval That Respects Permissions](chapters/part-29/174-retrieval-that-respects-permissions/) | filtering after the search returns nothing, a shared cache and a stale copy leak; filter first, key by scope, confirm |
+| 175 | [175 · Cursor Pagination That Holds](chapters/part-29/175-cursor-pagination-that-holds/) | offset paging repeats and skips when data changes, a time cursor drops ties; a cursor on time and id holds |
+| 177 | [177 · An Approval That Still Means Yes](chapters/part-29/177-approval-that-still-means-yes/) | a design round: a yes flag pays the wrong amount, pays twice and never expires; an approval bound to one exact action holds |
+| 178 | [178 · A Migration You Can Prove](chapters/part-29/178-migration-you-can-prove/) | a quick import loses money, moves dates and doubles on rerun; strict parsing, keyed writes and reconciliation account for every row |
 | 163 | [163 · Flex Item Sizing](chapters/part-16/163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |
 
 Tracks: [STUDY_PLAN.md](docs/STUDY_PLAN.md) · [CHEATSHEET.md](docs/CHEATSHEET.md) · [GLOSSARY.md](docs/GLOSSARY.md).

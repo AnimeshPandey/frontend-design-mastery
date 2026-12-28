@@ -1391,6 +1391,14 @@ One tenant has a thousand times more documents than another. What changes?	think
 How do you test that nothing crosses a boundary?	seed two tenants with near identical documents.	which test runs in production?	ch174 level::L5 difficulty::hard
 The answer shows no forbidden text but cites a forbidden title. Is that a leak?	what does a title say?	what else reveals that a file exists?	ch174 level::L5 difficulty::hard
 An auditor asks what this user's answer was built from. Can you say?	check what you recorded for that request.	what must the record not contain?	ch174 level::L5 difficulty::hard
+Why does page 2 repeat a row?	count what moved after the first request.	when would it skip one instead?	ch175 level::L5 difficulty::hard
+You switched to a timestamp cursor and rows are missing. Why?	think about two rows created together.	how do you fix it without a new column?	ch175 level::L5 difficulty::hard
+Write the query for the next page.	compare the pair, not each column alone.	which index serves it?	ch175 level::L5 difficulty::hard
+What goes in the cursor, and why is it opaque?	list what the server needs to continue.	what happens when you change the sort?	ch175 level::L5 difficulty::hard
+A user edits the cursor. What is the worst case?	keep position and permission apart here.	when would you sign it?	ch175 level::L5 difficulty::hard
+The product wants page numbers. What do you say?	ask what people do with page 50.	where is offset still fine?	ch175 level::L5 difficulty::hard
+The list is sorted by last activity. What breaks?	move a row while someone is reading.	what does the client do about repeats?	ch175 level::L5 difficulty::hard
+The reader wants to go back one page. How?	reverse the comparison and the order.	what do you return first?	ch175 level::L5 difficulty::hard
 In what order does the cascade decide?	Importance first, order last, specificity near the end.	Where do animations sit?	ch176 level::L4 difficulty::medium
 A utility class loses to `.card .btn`. How do you fix it without `!important`?	Lower one side or move to layers.	What does `:where()` change?	ch176 level::L4 difficulty::medium
 What happens to `!important` across layers?	The order of the layers turns around.	Why would a reset want that?	ch176 level::L4 difficulty::medium
@@ -1399,3 +1407,19 @@ Why can you not override an animated property with a normal rule?	Animations are
 How do you adopt layers in an old codebase?	Normal unlayered styles beat every layer.	What moves first?	ch176 level::L4 difficulty::medium
 Two `@scope` rules have equal specificity. Which wins?	The nearer root, before order.	What if one rule is not scoped?	ch176 level::L4 difficulty::medium
 A style in a `style` attribute cannot be overridden from your style sheet. Is that always true?	Importance is asked before anything else.	When is that a fair use of `!important`?	ch176 level::L4 difficulty::medium
+What exactly does the person approve?	say what is stored beside the yes.	what do you show them on a phone?	ch177 level::L6 difficulty::expert
+The agent edits the amount after approval. What happens?	compare at the moment of running.	what if only the order of the keys changed?	ch177 level::L6 difficulty::expert
+The payment call times out. Do you retry?	ask who can know whether it happened.	what if the provider has no idempotency key?	ch177 level::L6 difficulty::expert
+Why should an approval expire at all?	list what can change while it waits.	how long, and who decides?	ch177 level::L6 difficulty::expert
+Should the requester be able to approve it?	think about what the second person is for.	what if the requester is an agent acting for a manager?	ch177 level::L6 difficulty::expert
+Approvers click yes to everything. What do you change?	count the requests each person sees in a day.	what would you approve automatically?	ch177 level::L6 difficulty::expert
+How do you split 4000 into approvals that need no person?	limits on one action are not enough.	what total do you cap, and over what period?	ch177 level::L6 difficulty::expert
+What do you record for a later audit?	someone must rebuild the decision later.	who can read those records?	ch177 level::L6 difficulty::expert
+How would you move a customer's data into our product?	start before the code, with what counts as done.	what do you ask for on the first call?	ch178 level::L5 difficulty::hard
+The counts match and the customer says totals are wrong. Where do you look?	think about fields that default quietly.	how do you find every affected row?	ch178 level::L5 difficulty::hard
+How do you make the job safe to run again?	decide what identifies a record.	what if the source has no stable id?	ch178 level::L5 difficulty::hard
+A date column holds `03/04/2026`. What do you do?	ask who knows the answer.	what if different offices used different orders?	ch178 level::L5 difficulty::hard
+Two percent of rows fail to parse. Do you ship?	separate which rows from how many.	who decides, and what do they see?	ch178 level::L5 difficulty::hard
+The source keeps changing while you copy. How do you cut over?	copy once, then follow the changes.	how do you go back?	ch178 level::L5 difficulty::hard
+How do you prove to the customer that the migration is correct?	use figures the customer produces themselves.	which totals would you ask for besides money?	ch178 level::L5 difficulty::hard
+The data contains personal details and you only have a laptop. What do you change?	think about where copies end up.	how do you rehearse without real data?	ch178 level::L5 difficulty::hard
