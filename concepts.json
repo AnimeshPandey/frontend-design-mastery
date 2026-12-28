@@ -9571,5 +9571,7 @@
   {"concept": "Relay process", "chapter": "172", "also": [], "category": "AI product engineering", "terms": ["relay", "unsent"]},
   {"concept": "money as minor units", "chapter": "173", "also": ["34"], "category": "Client state & data modeling", "terms": ["minor unit", "bigint"]},
   {"concept": "splitting an amount so the shares add up", "chapter": "173", "also": [], "category": "Client state & data modeling", "terms": ["allocate", "largest remainders"]},
-  {"concept": "reading a typed amount in a locale", "chapter": "173", "also": ["34"], "category": "Client state & data modeling", "terms": ["parsetyped", "formattoparts"]}
+  {"concept": "reading a typed amount in a locale", "chapter": "173", "also": ["34"], "category": "Client state & data modeling", "terms": ["parsetyped", "formattoparts"]},
+  {"concept": "Permission filtering in retrieval", "chapter": "174", "also": ["159", "167"], "category": "AI product engineering", "terms": ["permission", "filter"]},
+  {"concept": "Scoped cache key", "chapter": "174", "also": ["167"], "category": "AI product engineering", "terms": ["cache key", "scope"]}
 ]
