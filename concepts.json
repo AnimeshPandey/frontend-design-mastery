@@ -9533,5 +9533,33 @@
     ]
   },
   {"concept": "Reserve and settle", "chapter": "169", "also": ["165"], "category": "AI product engineering", "terms": ["on hold", "settle"]},
-  {"concept": "Check then act race", "chapter": "169", "also": [], "category": "AI product engineering", "terms": ["in flight", "check"]}
+  {"concept": "Check then act race", "chapter": "169", "also": [], "category": "AI product engineering", "terms": ["in flight", "check"]},
+  {
+    "concept": "indexeddb version upgrade",
+    "chapter": "168",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "versionchange",
+      "upgradeneeded"
+    ]
+  },
+  {
+    "concept": "blocked database open",
+    "chapter": "168",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "blocked"
+    ]
+  },
+  {
+    "concept": "stepwise schema migration",
+    "chapter": "168",
+    "also": [],
+    "category": "Network & caching",
+    "terms": [
+      "oldversion"
+    ]
+  }
 ]

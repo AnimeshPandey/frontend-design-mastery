@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.13.0
+
+Three more chapters: 169 in 29 parts.
+
+- 167 authorization on every object: each route that takes an id is called as every user with every id.
+- 168 IndexedDB upgrades with several tabs open, with a lab that records what browsers do.
+- 169 a token budget that holds when calls overlap: the worst case is set aside before each call.
+
 ## v3.12.0
 
 Two more chapters: 166 in 29 parts.

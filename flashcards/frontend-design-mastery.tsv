@@ -1335,6 +1335,14 @@ A client sends an extra field with an update and it is saved. Why, and what is t
 How do you check a request that names a hundred ids?	checking the first is a known mistake.	what if one of them is refused?	ch167 level::L5 difficulty::hard
 An agent calls your API for a user. What may it do?	start from the user's own rights.	how would you narrow them further?	ch167 level::L5 difficulty::hard
 How do you prove that a new route is covered?	make the list of routes part of a test.	what should happen to a route with no rule?	ch167 level::L5 difficulty::hard
+A release adds an IndexedDB store and some users see an endless spinner. Why?	Another tab holds the old version.	How would you have found this before release?	ch168 level::L5 difficulty::hard
+What do `versionchange` and `blocked` each tell you?	One goes to the holder, one to the asker.	What should each one show the reader?	ch168 level::L5 difficulty::hard
+A tab calls `close` during a write. What happens?	The write finishes and new transactions throw.	What does the waiting tab see?	ch168 level::L5 difficulty::hard
+How do you write upgrades for users on every old version?	Start from `oldVersion` and run each step.	Can you ever delete a step?	ch168 level::L5 difficulty::hard
+You must roll back a release that upgraded the database. What breaks?	The old code asks for a lower version.	What do you ship instead?	ch168 level::L5 difficulty::hard
+An upgrade must rewrite many records. Where does the time go?	Everything waits for the upgrade transaction.	What would you move out of the upgrade?	ch168 level::L5 difficulty::hard
+Where else does old code meet new data?	A service worker, a cache, another tab's messages.	How do you version a message between tabs?	ch168 level::L5 difficulty::hard
+How do you test this?	Two pages on one origin in one browser context.	Which events would you assert did not fire?	ch168 level::L5 difficulty::hard
 Each customer has a token budget and you see it overspent. The check is in the code. How?	think about what is running at the moment of the check.	how large can the overspend get?	ch169 level::L5 difficulty::hard
 You only know the cost after the call. What do you do before it?	what is the most it can cost?	where does the input figure come from?	ch169 level::L5 difficulty::hard
 A server dies between the call and the record. What happens to the budget?	look at both answers, free the room or count it.	how do you find the true figure later?	ch169 level::L5 difficulty::hard
