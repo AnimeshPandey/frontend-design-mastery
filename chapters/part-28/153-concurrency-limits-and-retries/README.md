@@ -20,6 +20,16 @@ Not every failure should be retried. A request the server calls invalid will be 
 
 Time is an argument here. The demo and tests pass a virtual clock, so the numbers are the same on every machine, and production code passes a real `sleep`.
 
+### The follow-up: cancel during a wait
+
+`retry` checks the signal before each attempt, which does not end a wait that has started. Pass a `sleep` that also listens for the abort, with [`abortable`](concurrency-limits-and-retries.ts):
+
+```ts
+retry(task, { ...options, signal, sleep: (ms) => abortable(sleep(ms), signal) });
+```
+
+The promise rejects at once. The timer underneath still fires later with nobody listening. To stop the timer too, write a `sleep` that takes the signal and clears it.
+
 ## The code
 
 - [`mapInBatches` and `mapLimit`](concurrency-limits-and-retries.ts): groups against a pool

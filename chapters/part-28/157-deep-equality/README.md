@@ -12,9 +12,13 @@ A settings page shows "You have unsaved changes" when nothing changed, because t
 
 Deep equality starts with a decision, not with code: which differences matter. `deepEqual` makes these. Primitives are compared with `Object.is`, so `NaN` equals `NaN` and `-0` differs from `0`. A missing key differs from a key holding `undefined`, and so does a hole in an array. Two objects need the same prototype, so a class instance is not a plain object with the same fields.
 
-Then each type is compared by its own content. A `Date` is its time. A `RegExp` is its source and flags. A `Map` needs the same size and, for each key, an equal value. A `Set` needs the same members. For objects and arrays, the number of keys must match and each key of the first must be a key of the second. Checking the count is what the one sided loop forgets, and `Object.hasOwn` is what stops an inherited or missing key from passing as `undefined`.
+Then each type is compared by its own content. A `Date` is its time. A `RegExp` is its source and flags. A `Map` needs the same size and, for each key, an equal value. A `Set` needs the same members. For objects and arrays, the number of keys must match and each key of the first must be a key of the second. Checking the count is what the one sided loop forgets, and `propertyIsEnumerable` is what stops an inherited, hidden or missing key from standing in for a listed one.
 
 Node ships a strict comparison, `isDeepStrictEqual`, and the tests use it as a reference over thousands of random pairs. In the browser there is no built in equivalent, which is why teams write one or add a library.
+
+### The follow-up: say where they differ
+
+A form that reports changes nobody made is easier to fix when the comparison names the field. [`firstDifference`](deep-equality.ts) returns a path such as `value.user.tags[1]`, or `null` when `deepEqual` would say the two match. It walks arrays and plain objects and compares other types whole. One common cause it finds is a key that is missing on one side and `undefined` on the other.
 
 ## The code
 
@@ -60,7 +64,7 @@ A deep comparison walks everything when the values are equal, which is the commo
 - Node.js, [`util.isDeepStrictEqual`](https://nodejs.org/api/util.html#utilisdeepstrictequalval1-val2-options): the rules of the strict comparison
 - MDN, [Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness): `===`, `Object.is` and same value zero
 - React, [`memo`](https://react.dev/reference/react/memo): why React compares each prop with `Object.is` and warns against deep checks
-- MDN, [`Object.hasOwn()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn): own keys against inherited ones
+- MDN, [`propertyIsEnumerable()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/propertyIsEnumerable): own keys that show up in a listing
 
 ## Interview angle
 

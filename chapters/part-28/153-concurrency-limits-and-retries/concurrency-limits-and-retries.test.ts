@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../../../lib/rng.js";
-import { backoffDelay, createClock, mapInBatches, mapLimit, retry } from "./concurrency-limits-and-retries.js";
+import { backoffDelay, createClock, mapInBatches, mapLimit, retry, abortable } from "./concurrency-limits-and-retries.js";
 
 async function timed(run: typeof mapLimit, durations: number[], limit: number) {
   const clock = createClock();
@@ -97,5 +97,23 @@ describe("retry", () => {
     );
     await expect(run).rejects.toThrow("left the page");
     expect(calls).toEqual([0]);
+  });
+});
+
+describe("abortable", () => {
+  it("ends a retry in the middle of its wait", async () => {
+    const controller = new AbortController();
+    let calls = 0;
+    const done = retry(
+      async () => {
+        calls += 1;
+        throw new Error("down");
+      },
+      { attempts: 5, base: 1000, cap: 1000, random: () => 1, sleep: (ms) => abortable(new Promise<void>(() => ms), controller.signal) },
+    );
+    await null;
+    controller.abort(new Error("left the page"));
+    await expect(done).rejects.toThrow("left the page");
+    expect(calls).toBe(1);
   });
 });

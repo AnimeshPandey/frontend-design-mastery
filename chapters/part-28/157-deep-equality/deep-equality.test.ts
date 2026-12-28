@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { describe, expect, it } from "vitest";
 import { mulberry32, type Rng } from "../../../lib/rng.js";
-import { deepEqual, jsonEqual, loopEqual } from "./deep-equality.js";
+import { deepEqual, jsonEqual, loopEqual, firstDifference } from "./deep-equality.js";
 
 describe("the short answers", () => {
   it("text compare depends on key order", () => {
@@ -53,4 +53,19 @@ it("property: agrees with Node's isDeepStrictEqual on small random pairs", () =>
     if (mine) equalPairs++;
   }
   expect(equalPairs).toBeGreaterThan(1000);
+});
+
+describe("firstDifference", () => {
+  it("names the path, and agrees with deepEqual about whether there is one", () => {
+    const saved = { user: { tags: ["a", "b"], age: 30 } };
+    expect(firstDifference(saved, { user: { tags: ["a", "c"], age: 30 } })).toBe("value.user.tags[1]");
+    expect(firstDifference(saved, { user: { tags: ["a", "b"] } })).toBe("value.user.age");
+    expect(firstDifference([1], [1, , ])).toBe("value.length");
+    // A hidden key does not stand in for a listed one.
+    const hidden = Object.defineProperty({ y: 2 }, "x", { value: 1 });
+    expect(deepEqual({ x: 1 }, hidden)).toBe(false);
+    expect(firstDifference({ x: 1 }, hidden)).toBe("value.x");
+    const values: unknown[] = [0, -0, NaN, "a", null, undefined, {}, { a: 1 }, { a: undefined }, [], [1], [, ], new Date(0), new Set([1])];
+    for (const a of values) for (const b of values) expect(firstDifference(a, b) === null).toBe(deepEqual(a, b));
+  });
 });

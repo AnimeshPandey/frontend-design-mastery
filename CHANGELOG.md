@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.11.0
+
+Part 28 answers its hardest follow-up questions in code, each with a test:
+
+- 152: stop the other work when one promise fails (`allOrAbort`).
+- 153: cancel a retry in the middle of its wait (`abortable`).
+- 154: event names and payloads checked at compile time.
+- 155: an LRU cache with its own doubly linked list (`createLinkedLru`).
+- 156: a clone for trees too deep for recursion (`cloneDeepTree`).
+- 157: the path to the first difference (`firstDifference`).
+
+Fixed: `deepEqual` in 157 accepted a non-enumerable property in place of a listed one.
+
 ## v3.10.0
 
 One more chapter: 164 chapters in 29 parts, 38 mocks, 656 quiz questions and 1312 flashcards.

@@ -33,9 +33,28 @@ export function deepEqual(a: unknown, b: unknown): boolean {
   // The same number of keys, and each of ours is really one of theirs.
   return (
     keys.length === Object.keys(b).length &&
-    keys.every((key) => Object.hasOwn(b, key) && deepEqual((a as any)[key], (b as any)[key]))
+    keys.every((key) => Object.prototype.propertyIsEnumerable.call(b, key) && deepEqual((a as any)[key], (b as any)[key]))
   );
 }
+
+/** The path to the first difference between two values, or null when `deepEqual` would say they match. */
+export function firstDifference(a: unknown, b: unknown, path = "value"): string | null {
+  if (Object.is(a, b)) return null;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return path;
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return path;
+  // Walk into arrays and plain objects. Other types are compared whole.
+  if (!Array.isArray(a) && Object.getPrototypeOf(a) !== Object.prototype) return deepEqual(a, b) ? null : path;
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const at = Array.isArray(a) ? `${path}[${key}]` : `${path}.${key}`;
+    const listed = Object.prototype.propertyIsEnumerable;
+    if (!listed.call(a, key) || !listed.call(b, key)) return at;
+    const found = firstDifference((a as any)[key], (b as any)[key], at);
+    if (found) return found;
+  }
+  if (Array.isArray(a) && a.length !== (b as unknown[]).length) return `${path}.length`;
+  return null;
+}
+
 
 
 export function equalCyclic(a: unknown, b: unknown, seen = new Map<object, Set<object>>()): boolean {

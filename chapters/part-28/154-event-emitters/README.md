@@ -18,6 +18,21 @@ Those are choices, and the two real emitters choose differently. Node's `EventEm
 
 The demo runs in Node, and Node's `EventTarget` does run that added listener (`a b c`). Chromium 159 and Firefox 159 give `a b`, as the standard says. Code that runs in both places should not depend on it.
 
+### Typing names and payloads
+
+One type maps each event name to the value it carries, and `Emitter<E>` uses it for both `on` and `emit`:
+
+```ts
+type AppEvents = { saved: { id: string }; failed: Error };
+const emitter = createEmitter<AppEvents>();
+
+emitter.on("saved", ({ id }) => show(id)); // id is a string
+emitter.emit("saved", {});                 // does not compile
+emitter.emit("save", { id: "a2" });        // does not compile
+```
+
+The types are gone at run time. A payload from a socket or `postMessage` still needs checking before it is emitted.
+
 ## The code
 
 - [`createLiveEmitter`](event-emitters.ts): the short answer

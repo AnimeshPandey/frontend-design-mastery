@@ -18,6 +18,10 @@ The third question is where `deepClone` throws. A function cannot be copied, and
 
 The platform already has `structuredClone`, and it should be the first choice. It handles the types above, cycles and shared references. It throws on functions, and it returns a class instance as a plain object without its methods. In the demo it changes 1 of 9 values silently, against 7 for the JSON round trip.
 
+### The follow-up: a very deep tree
+
+Each level of a recursive clone uses a stack frame, so a long enough chain throws `RangeError`. The test builds one 100,000 links deep, which neither `deepClone` nor, in Node 24, `structuredClone` can copy. [`cloneDeepTree`](deep-clone.ts) keeps its own list of objects still to fill: it makes each empty copy when it first sees the source, and fills it on a later turn of the loop. It handles only plain objects and arrays, to keep the idea visible.
+
 ## The code
 
 - [`jsonClone` and `loopClone`](deep-clone.ts): the two short answers

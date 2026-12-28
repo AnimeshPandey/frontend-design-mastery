@@ -22,6 +22,19 @@ Failure is easy here because a promise settles only once. `all` passes `reject` 
 
 The other two built in combinators use the same parts with different rules. `allSettled` records each outcome and never rejects. `any` fulfils with the first success and rejects with an `AggregateError` when every input fails.
 
+### The follow-up: stop the other work
+
+A combinator cannot stop anything, so the work has to accept a signal. [`allOrAbort`](promise-combinators.ts) takes functions instead of promises, hands each one the same `AbortSignal`, and aborts it on the first failure:
+
+```ts
+const [user, orders] = await allOrAbort([
+  (signal) => fetch("/user", { signal }),
+  (signal) => fetch("/orders", { signal }),
+]);
+```
+
+A task that ignores the signal still runs to the end. `fetch` also fulfils on a 404 or a 500, so throw when `response.ok` is false, or nothing aborts.
+
 ## The code
 
 - [`allByPush` and `allByLength`](promise-combinators.ts): the two short answers
