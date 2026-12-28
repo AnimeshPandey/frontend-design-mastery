@@ -62,3 +62,34 @@ export function createConsumer() {
     },
   };
 }
+
+/** Solution 1: like relay, but a failing event holds back only the later events of its own order. */
+export function relayByOrder(store: Store, broker: Broker): number {
+  const stuck = new Set<string>();
+  let sent = 0;
+  for (const row of store.outbox) {
+    if (row.sent || stuck.has(row.order)) continue;
+    try {
+      broker.publish({ id: row.id, order: row.order, version: row.version });
+    } catch {
+      stuck.add(row.order);
+      continue;
+    }
+    row.sent = true;
+    sent++;
+  }
+  return sent;
+}
+
+/** Solution 2: apply an event only if it is newer than what is held for its order. */
+export function createVersionedConsumer() {
+  const versions = new Map<string, number>();
+  return {
+    handle(event: Event): boolean {
+      if (event.version <= (versions.get(event.order) ?? 0)) return false;
+      versions.set(event.order, event.version);
+      return true;
+    },
+    version: (order: string): number => versions.get(order) ?? 0,
+  };
+}
