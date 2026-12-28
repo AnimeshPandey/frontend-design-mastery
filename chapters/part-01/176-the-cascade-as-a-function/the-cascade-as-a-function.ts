@@ -165,3 +165,25 @@ function highest(list: string): Specificity {
   }
   return parts.map(specificityOf).sort((a, b) => compareLists(b, a))[0] ?? [0, 0, 0];
 }
+
+/** Every declaration name, from the winner down. */
+export function ranking(sheet: Sheet): string[] {
+  const layers = sheet.layers ?? [];
+  return sheet.declarations
+    .map((d, at) => ({ d, at }))
+    .sort((a, b) => compare(b.d, a.d, layers, b.at > a.at)[0])
+    .map(({ d }) => d.name);
+}
+
+/** Important declarations that can lose the !important and leave the same winner. */
+export function pointlessImportant(sheet: Sheet): string[] {
+  const top = winner(sheet)?.name;
+  return sheet.declarations
+    .map((d, at) => ({ d, at }))
+    .filter(({ d, at }) => {
+      if (!d.important) return false;
+      const without = sheet.declarations.map((other, i) => (i === at ? { ...other, important: false } : other));
+      return winner({ ...sheet, declarations: without })?.name === top;
+    })
+    .map(({ d }) => d.name);
+}
