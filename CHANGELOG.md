@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.10.0
+
+One more chapter: 164 chapters in 29 parts, 38 mocks, 656 quiz questions and 1312 flashcards.
+
+- 164 measured rows and scroll anchoring: a virtual list that keeps the reader's place when rows turn out taller than guessed, and a browser lab showing where native scroll anchoring holds and where it corrects twice.
+
 ## v3.9.0
 
 Three more chapters: 163 chapters in 29 parts, 38 mocks, 652 quiz questions and 1304 flashcards.
