@@ -9481,5 +9481,27 @@
       "replayed",
       "out of order"
     ]
+  },
+  {
+    "concept": "Object level authorization",
+    "chapter": "167",
+    "also": [
+      "96"
+    ],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "another organisation",
+      "policy"
+    ]
+  },
+  {
+    "concept": "Mass assignment",
+    "chapter": "167",
+    "also": [],
+    "category": "Security, identity & privacy",
+    "terms": [
+      "request body",
+      "writable fields"
+    ]
   }
 ]

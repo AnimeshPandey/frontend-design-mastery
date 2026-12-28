@@ -1319,3 +1319,11 @@ A valid request is sent again a day later. What stops it?	there are two separate
 How do you change the signing secret without losing messages?	for a while there are two.	when is it safe to drop the old one?	ch165 level::L5 difficulty::hard
 One message makes your worker throw every time. What happens to the rest?	think about what the queue does.	who reads what you set aside?	ch165 level::L5 difficulty::hard
 Your service was down for six hours. How do you catch up?	will the sender try again by itself?	how would you notice a message that never came?	ch165 level::L5 difficulty::hard
+A user changes the number in the address and sees someone else's invoice. What is missing?	remember that they were signed in.	how would you find every other route like it?	ch167 level::L5 difficulty::hard
+Why is hiding the button not enough?	who else can send that request?	what is the button for, then?	ch167 level::L5 difficulty::hard
+When do you answer 404 and when 403?	what does each tell an attacker?	what does support see?	ch167 level::L5 difficulty::hard
+Where should the organisation filter live?	think about the next route someone writes.	what does the database offer?	ch167 level::L5 difficulty::hard
+A client sends an extra field with an update and it is saved. Why, and what is the fix?	look at how the body reaches the record.	which fields are dangerous?	ch167 level::L5 difficulty::hard
+How do you check a request that names a hundred ids?	checking the first is a known mistake.	what if one of them is refused?	ch167 level::L5 difficulty::hard
+An agent calls your API for a user. What may it do?	start from the user's own rights.	how would you narrow them further?	ch167 level::L5 difficulty::hard
+How do you prove that a new route is covered?	make the list of routes part of a test.	what should happen to a route with no rule?	ch167 level::L5 difficulty::hard
