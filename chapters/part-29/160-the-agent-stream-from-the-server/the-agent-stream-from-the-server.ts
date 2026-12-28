@@ -62,7 +62,7 @@ export async function* run(
       if (next.done) break;
       const step = next.value;
       if (step.kind === "text") {
-        if (step.text === "") continue; // a content event may not be empty
+        if (step.text === "") continue; // nothing to add, so nothing to send
         if (open === null) {
           open = nextId();
           yield { type: "TEXT_MESSAGE_START", messageId: open, role: "assistant" };
@@ -161,7 +161,8 @@ export function problems(events: AgentEvent[]): string[] {
   if (events.length === 0) return ["the run never started"];
   for (const event of events) {
     if (ended) found.push(`${event.type} after the run ended`);
-    if (!started && event.type !== "RUN_STARTED") found.push(`${event.type} before the run started`);
+    // A run that fails before it starts may send RUN_ERROR alone.
+    if (!started && event.type !== "RUN_STARTED" && event.type !== "RUN_ERROR") found.push(`${event.type} before the run started`);
     if (event.type === "RUN_STARTED") {
       if (started) found.push("the run started twice");
       started = true;
@@ -173,7 +174,6 @@ export function problems(events: AgentEvent[]): string[] {
     }
     if (event.type === "TEXT_MESSAGE_CONTENT") {
       if (!messages.has(event.messageId)) found.push(`text for ${event.messageId}, which is not open`);
-      if (event.delta === "") found.push("empty text");
     }
     if (event.type === "TEXT_MESSAGE_END" && !messages.delete(event.messageId)) found.push(`end of ${event.messageId}, which is not open`);
     if (event.type === "TOOL_CALL_START") {

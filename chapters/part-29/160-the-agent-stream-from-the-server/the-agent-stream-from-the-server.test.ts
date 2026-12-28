@@ -118,6 +118,19 @@ describe("the-agent-stream-from-the-server", () => {
     }
   });
 
+  it("accepts what AG-UI 1.0 allows: an empty delta, and a run that only fails", () => {
+    expect(problems([{ type: "RUN_ERROR", message: "no model", code: "failed" }])).toEqual([]);
+    expect(
+      problems([
+        { type: "RUN_STARTED", threadId: "t", runId: "r" },
+        { type: "TEXT_MESSAGE_START", messageId: "m", role: "assistant" },
+        { type: "TEXT_MESSAGE_CONTENT", messageId: "m", delta: "" },
+        { type: "TEXT_MESSAGE_END", messageId: "m" },
+        { type: "RUN_FINISHED", threadId: "t", runId: "r", outcome: { type: "success" } },
+      ]),
+    ).toEqual([]);
+  });
+
   it("reports broken orders", () => {
     expect(problems([{ type: "TEXT_MESSAGE_END", messageId: "m" }])).toEqual(["TEXT_MESSAGE_END before the run started", "end of m, which is not open"]);
     expect(problems([{ type: "RUN_STARTED", ...ids }])).toEqual(["the run never ended"]);
