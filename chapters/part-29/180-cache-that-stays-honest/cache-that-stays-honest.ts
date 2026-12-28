@@ -97,3 +97,21 @@ export async function writeDuringRead(policy: Policy): Promise<{ lateReader: str
   db.answer();
   return { lateReader, cached: await after };
 }
+
+export function coalesce(load: (key: string) => Promise<string>): (key: string) => Promise<string> {
+  const running = new Map<string, Promise<string>>();
+  return (key) => {
+    let call = running.get(key);
+    if (!call) {
+      call = load(key).finally(() => running.delete(key));
+      running.set(key, call);
+    }
+    return call;
+  };
+}
+
+export function freshness(e: { storedAt: number; now: number; maxAge: number; staleWhileRevalidate: number }): "fresh" | "stale" | "gone" {
+  const age = e.now - e.storedAt;
+  if (age < e.maxAge) return "fresh";
+  return age < e.maxAge + e.staleWhileRevalidate ? "stale" : "gone";
+}
