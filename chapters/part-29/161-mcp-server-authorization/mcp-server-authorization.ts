@@ -131,3 +131,19 @@ export function issuerAllowed(recorded: string, received: string | undefined, ad
   if (received === undefined) return !advertised;
   return received === recorded;
 }
+
+export function metadataCandidates(resource: string): string[] {
+  const url = new URL(resource);
+  const root = `${url.origin}/.well-known/oauth-protected-resource`;
+  return [...new Set([metadataUrl(resource), root])];
+}
+
+export function createTokenStore() {
+  const tokens = new Map<string, string>();
+  // JSON keeps the two parts apart whatever characters they hold.
+  const key = (issuer: string, resource: string): string => JSON.stringify([issuer, resource]);
+  return {
+    put: (issuer: string, resource: string, token: string): void => void tokens.set(key(issuer, resource), token),
+    get: (issuer: string, resource: string): string | undefined => tokens.get(key(issuer, resource)),
+  };
+}
