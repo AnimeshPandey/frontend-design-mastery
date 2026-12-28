@@ -89,3 +89,41 @@ export function createTokenBudgetThatHolds(limit: number, options: Options): Bud
     },
   };
 }
+
+/** The same budget with a share per user: nobody's spend plus holds passes `perUser`. */
+export function createSharedBudget(limit: number, perUser: number, options: Options) {
+  const whole = createTokenBudgetThatHolds(limit, options);
+  const shares = new Map<string, Budget>();
+  const owner = new Map<string, Budget>();
+  return {
+    start(id: string, user: string, worst: number, now: number): boolean {
+      const share = shares.get(user) ?? createTokenBudgetThatHolds(perUser, options);
+      shares.set(user, share);
+      if (!share.start(id, worst, now)) return false;
+      if (!whole.start(id, worst, now)) {
+        share.cancel(id);
+        return false;
+      }
+      owner.set(id, share);
+      return true;
+    },
+    finish(id: string, used: number) {
+      owner.get(id)?.finish(id, used);
+      whole.finish(id, used);
+    },
+    cancel(id: string) {
+      owner.get(id)?.cancel(id);
+      whole.cancel(id);
+    },
+    spent: () => whole.spent(),
+    held: (now: number) => whole.held(now),
+  };
+}
+
+/** Input plus the 95th percentile of past output, never above the output cap. */
+export function estimateHold(input: number, pastOutput: number[], maxOutput: number): number {
+  if (pastOutput.length < 20) return input + maxOutput;
+  const sorted = [...pastOutput].sort((a, b) => a - b);
+  const rank = Math.ceil((sorted.length * 95) / 100); // nearest rank, in whole numbers
+  return input + Math.min(sorted[rank - 1]!, maxOutput);
+}
