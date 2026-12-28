@@ -9380,6 +9380,25 @@
     ]
   },
   {
+    "concept": "Durable agent runs",
+    "chapter": "162",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "event log",
+      "replay"
+    ]
+  },
+  {
+    "concept": "Idempotency keys for tool calls",
+    "chapter": "162",
+    "also": [],
+    "category": "Agentic AI & AG-UI",
+    "terms": [
+      "idempotency key"
+    ]
+  },
+  {
     "concept": "flex shorthand and basis",
     "chapter": "163",
     "also": [],
