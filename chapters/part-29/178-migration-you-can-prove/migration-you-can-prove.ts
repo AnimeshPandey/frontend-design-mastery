@@ -70,3 +70,29 @@ export function reconcile(control: Control, loaded: Customer[], rejected: Reject
 }
 
 export const money = (cents: number) => (cents / 100).toFixed(2);
+
+// Reference solutions for the challenges.
+export function parseEuroAmount(text: string): number | null {
+  const match = /^(-?)([1-9]\d{0,2}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?$/.exec(text.trim());
+  if (!match) return null;
+  const [, sign, whole, fraction = ""] = match;
+  const cents = Number(whole!.replaceAll(".", "")) * 100 + Number(fraction.padEnd(2, "0"));
+  if (!Number.isSafeInteger(cents)) return null;
+  return sign && cents !== 0 ? -cents : cents;
+}
+
+export function compare(source: Customer[], target: Customer[]) {
+  const loaded = new Map(target.map((c) => [c.sourceId, c]));
+  const wanted = new Set(source.map((c) => c.sourceId));
+  return {
+    missing: source.filter((c) => !loaded.has(c.sourceId)).map((c) => c.sourceId).sort(),
+    extra: target.filter((c) => !wanted.has(c.sourceId)).map((c) => c.sourceId).sort(),
+    changed: source
+      .filter((c) => {
+        const other = loaded.get(c.sourceId);
+        return other && (other.email !== c.email || other.cents !== c.cents || other.joined !== c.joined);
+      })
+      .map((c) => c.sourceId)
+      .sort(),
+  };
+}
