@@ -14,3 +14,4 @@ From chapter 158. Each folder has the chapter README, the model, a deterministic
 | 169 | [169 · Token Budget That Holds](169-token-budget-that-holds/) | check then record bills 175333 tokens against a limit of 100000; holding the worst case bills 98731 |
 | 171 | [171 · Outbound Requests Without SSRF](171-outbound-requests-without-ssrf/) | the word list lets 4 of five attacks through, resolving first lets 2, checking every hop lets 0 |
 | 172 | [172 · Outbox That Survives A Crash](172-outbox-that-survives-a-crash/) | two writes to two systems disagree after a crash; with an outbox the event is sent twice and applied once |
+| 174 | [174 · Retrieval That Respects Permissions](174-retrieval-that-respects-permissions/) | filtering after the search returns nothing, a shared cache and a stale copy leak; filter first, key by scope, confirm |

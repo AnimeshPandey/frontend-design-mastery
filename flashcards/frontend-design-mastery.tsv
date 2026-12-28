@@ -1375,3 +1375,11 @@ Events for one order must arrive in order. What do you do?	think about one faili
 You run three relays for speed. What changes?	two of them read the same row.	what happens to ordering?	ch172 level::L5 difficulty::hard
 The outbox table has grown very large. What now?	what are sent rows still for?	how do you delete without hurting writes?	ch172 level::L5 difficulty::hard
 The broker was down for an hour. Walk through recovery.	where did the events wait?	what do you alert on?	ch172 level::L5 difficulty::hard
+Why is filtering after the search a problem?	count what survives a top 3.	does asking for 30 fix it?	ch174 level::L5 difficulty::hard
+Where do the user's permissions come from?	list who could forge them.	what about a tool the model calls?	ch174 level::L5 difficulty::hard
+How do you cache answers safely?	ask who may share an answer.	what does it do to the hit rate?	ch174 level::L5 difficulty::hard
+Access is revoked. When does the assistant stop using the file?	follow every copy of the permission.	who decides how stale is acceptable?	ch174 level::L5 difficulty::hard
+One tenant has a thousand times more documents than another. What changes?	think about the candidates an index examines.	when would you split the index?	ch174 level::L5 difficulty::hard
+How do you test that nothing crosses a boundary?	seed two tenants with near identical documents.	which test runs in production?	ch174 level::L5 difficulty::hard
+The answer shows no forbidden text but cites a forbidden title. Is that a leak?	what does a title say?	what else reveals that a file exists?	ch174 level::L5 difficulty::hard
+An auditor asks what this user's answer was built from. Can you say?	check what you recorded for that request.	what must the record not contain?	ch174 level::L5 difficulty::hard

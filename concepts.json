@@ -9568,5 +9568,7 @@
   {"concept": "Server side request forgery", "chapter": "171", "also": [], "category": "AI product engineering", "terms": ["ssrf", "private address"]},
   {"concept": "DNS rebinding", "chapter": "171", "also": [], "category": "AI product engineering", "terms": ["rebinding", "lookup"]},
   {"concept": "Transactional outbox", "chapter": "172", "also": ["165"], "category": "AI product engineering", "terms": ["outbox", "dual write"]},
-  {"concept": "Relay process", "chapter": "172", "also": [], "category": "AI product engineering", "terms": ["relay", "unsent"]}
+  {"concept": "Relay process", "chapter": "172", "also": [], "category": "AI product engineering", "terms": ["relay", "unsent"]},
+  {"concept": "Permission filtering in retrieval", "chapter": "174", "also": ["159", "167"], "category": "AI product engineering", "terms": ["permission", "filter"]},
+  {"concept": "Scoped cache key", "chapter": "174", "also": ["167"], "category": "AI product engineering", "terms": ["cache key", "scope"]}
 ]
