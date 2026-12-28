@@ -9431,6 +9431,36 @@
     ]
   },
   {
+    "concept": "scroll anchoring by row key",
+    "chapter": "164",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "anchor",
+      "overflow-anchor"
+    ]
+  },
+  {
+    "concept": "measured row heights",
+    "chapter": "164",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "estimate",
+      "resizeobserver"
+    ]
+  },
+  {
+    "concept": "binary indexed tree for row offsets",
+    "chapter": "164",
+    "also": [],
+    "category": "Lists, virtualization, interaction",
+    "terms": [
+      "binary indexed",
+      "prefix sum"
+    ]
+  },
+  {
     "concept": "Webhook signature verification",
     "chapter": "165",
     "also": [],
