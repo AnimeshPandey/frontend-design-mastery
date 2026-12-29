@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.24.0
+
+- 188 reading a response as it arrives: records and characters cut across chunks, backpressure, cancel that reaches the source, and when a progress percentage is possible.
+
 ## v3.23.0
 
 - 186 an extraction that knows when to ask: a design round on reading invoices with a model, choosing which rows a person checks, and saying how good the unchecked rows are.
