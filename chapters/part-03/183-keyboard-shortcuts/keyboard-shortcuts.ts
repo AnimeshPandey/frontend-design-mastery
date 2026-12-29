@@ -273,3 +273,49 @@ export function createShortcuts(options: { platform: Platform; now?: () => numbe
     },
   };
 }
+
+// Reference solutions.
+
+/** Change one command's keys, unless another command would no longer be reachable. */
+export function remap(
+  current: Record<string, string>,
+  command: string,
+  keys: string,
+  platform: Platform,
+): { ok: true; keys: Record<string, string> } | { ok: false; clashesWith: string } {
+  if (keys.trim() === "") {
+    const rest = { ...current };
+    delete rest[command];
+    return { ok: true, keys: rest };
+  }
+  const wanted = parse(keys, platform);
+  const clash = Object.entries(current).find(([other, taken]) => {
+    if (other === command) return false;
+    const steps = parse(taken, platform);
+    const shorter = Math.min(steps.length, wanted.length);
+    return steps.slice(0, shorter).every((step, i) => step === wanted[i]);
+  });
+  return clash ? { ok: false, clashesWith: clash[0] } : { ok: true, keys: { ...current, [command]: keys } };
+}
+
+/** A key held to do something. It ends by physical key, because Shift can change the character. */
+export function createHold(code: string, on: { start: () => void; stop: () => void }) {
+  let held = false;
+  const release = () => {
+    if (!held) return;
+    held = false;
+    on.stop();
+  };
+  return {
+    down(press: Press): void {
+      if (press.code !== code || press.repeat || press.inTextField || held) return;
+      held = true;
+      on.start();
+    },
+    up(press: Press): void {
+      if (press.code === code) release();
+    },
+    /** No keyup arrives once the window has lost focus. */
+    cancel: release,
+  };
+}
