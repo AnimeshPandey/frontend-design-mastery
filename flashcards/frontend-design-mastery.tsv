@@ -1447,3 +1447,11 @@ What happens at the edge of a fixed window?	send the limit twice, a second apart
 The shared store is down. Allow or refuse?	ask what the limit protects.	would login differ from search?	ch181 level::L6 difficulty::expert
 One customer sends most of the traffic. What gets hot?	find where their key lives.	how would you split that key?	ch181 level::L6 difficulty::expert
 What does a refused client see and do?	tell it when to come back.	what stops them all returning at once?	ch181 level::L6 difficulty::expert
+You tick a folder whose files are not loaded yet. What do you store?	The choice on the folder; children inherit it when they arrive.	The person then unticks one file. What do you store now?	ch182 level::L5 difficulty::hard
+How do you decide that a parent box is mixed without walking the whole tree?	Only folders with a choice somewhere below can be mixed; collect the ancestors of the choices.	What does it cost when the person makes thousands of choices?	ch182 level::L5 difficulty::hard
+The person ticks every file in a folder one by one. Is the folder selected?	It can look ticked while the stored choice still names files.	A new file appears. What should happen for "share" and for "delete"?	ch182 level::L5 difficulty::hard
+Which keys does a tree need, and what does Left do on a file?	Up, Down, Left, Right, Home, End, and Space to tick; Left on a file goes to its parent.	Why is Tab not used between rows?	ch182 level::L5 difficulty::hard
+A folder closes while the focus is inside it. Where does focus go?	To the nearest ancestor still on screen, found by id.	What if the focused item was deleted by someone else?	ch182 level::L5 difficulty::hard
+The tree has 100,000 nodes. What changes?	Flatten the open rows, virtualize them, and set level, position and set size yourself.	What breaks in find in page?	ch182 level::L5 difficulty::hard
+Open, close, open quickly on a slow network. What can go wrong?	Duplicate requests and an older reply landing last.	How do you show and retry a failed folder?	ch182 level::L5 difficulty::hard
+How would you test this?	The selection and key rules as plain functions, then a browser test for focus and roles, then a screen reader by hand.	Which of those would have caught a lost focus?	ch182 level::L5 difficulty::hard
