@@ -241,6 +241,7 @@ Parts 1-12 (01-41, 164, 166, 168, 170 and 182-184) cover the browser, data, inte
 | 184 | [184 · Popover Placement](chapters/part-03/184-popover-placement/) | 578 button positions: always below leaves the menu off screen in 416, flipping alone in 272, flip, size and shift in 0 |
 | 185 | [185 · A Deploy That Drains](chapters/part-29/185-a-deploy-that-drains/) | a design round: a release cuts and refuses requests, and closing the server alone is not enough; listening past the routing lag, ending each connection and handing over streams loses none |
 | 186 | [186 · An Extraction That Knows When to Ask](chapters/part-29/186-extraction-that-knows-when-to-ask/) | a design round: every reply is valid JSON and many rows are wrong; arithmetic and the customer's records catch most for free, a second read covers the rest, and a sample gives the bound to quote |
+| 187 | [187 · A Read That Sees Your Write](chapters/part-29/187-a-read-that-sees-your-write/) | a design round: a saved setting comes back old and the next save loses it; pinning, a commit position in the request, waiting on the replica, and why the position needs a timeline after a failover |
 | 163 | [163 · Flex Item Sizing](chapters/part-16/163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |
 
 Tracks: [STUDY_PLAN.md](docs/STUDY_PLAN.md) · [CHEATSHEET.md](docs/CHEATSHEET.md) · [GLOSSARY.md](docs/GLOSSARY.md).
