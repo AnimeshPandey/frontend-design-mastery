@@ -197,3 +197,25 @@ export function createLoader(tree: Tree, fetchChildren: (id: string) => Promise<
     pending: (id: string): boolean => waiting.has(id),
   };
 }
+
+/** Challenge 1: the row that type-ahead moves to. */
+export function typeAhead(rows: Row[], labelOf: (id: string) => string, focus: string, typed: string): string {
+  const repeated = [...typed].every((c) => c === typed[0]);
+  const wanted = (repeated ? typed.slice(0, 1) : typed).toLowerCase();
+  const at = rows.findIndex((r) => r.id === focus);
+  // One letter moves on from the focused row; a longer word may still be that row.
+  const start = repeated ? at + 1 : at;
+  for (let step = 0; step < rows.length; step++) {
+    const row = rows[(start + step + rows.length) % rows.length]!;
+    if (wanted && labelOf(row.id).toLowerCase().startsWith(wanted)) return row.id;
+  }
+  return focus;
+}
+
+/** Challenge 2: the ids a shift click covers. */
+export function rangeBetween(rows: Row[], from: string, to: string): string[] | null {
+  const a = rows.findIndex((r) => r.id === from);
+  const b = rows.findIndex((r) => r.id === to);
+  if (a < 0 || b < 0) return null;
+  return rows.slice(Math.min(a, b), Math.max(a, b) + 1).map((r) => r.id);
+}
