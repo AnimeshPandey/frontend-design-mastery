@@ -235,6 +235,7 @@ Parts 1-12 (01-41, 164, 166, 168 and 170) cover the browser, data, interaction, 
 | 179 | [179 · A Lease That Fences](chapters/part-29/179-lease-that-fences/) | a design round: a paused worker overwrites newer work, even when it asks whether it still holds the lock; fencing and compare and set hold |
 | 180 | [180 · A Cache That Stays Honest](chapters/part-29/180-cache-that-stays-honest/) | a design round: a hot key sends a hundred reads to the database, and sharing one load can then serve the old price; generations fix both |
 | 181 | [181 · One Limit Across Many Servers](chapters/part-29/181-one-limit-many-servers/) | a design round: counting in each server or reading before writing lets eight times the limit through; five limiters compared at a window edge |
+| 185 | [185 · A Deploy That Drains](chapters/part-29/185-a-deploy-that-drains/) | a design round: a release cuts and refuses requests, and closing the server alone is not enough; listening past the routing lag, ending each connection and handing over streams loses none |
 | 163 | [163 · Flex Item Sizing](chapters/part-16/163-flex-item-sizing/) | flex: 1 gives 170, 170 and 260 px where flex: auto gives 100, 180 and 320; min-width: auto overflows a row by 160 px. |
 
 Tracks: [STUDY_PLAN.md](docs/STUDY_PLAN.md) · [CHEATSHEET.md](docs/CHEATSHEET.md) · [GLOSSARY.md](docs/GLOSSARY.md).

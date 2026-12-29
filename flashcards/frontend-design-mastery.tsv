@@ -1463,3 +1463,11 @@ How do you support `g i` next to `g`?	You cannot without delaying `g` until the 
 What does accessibility require of single letter shortcuts?	A way to turn them off or remap them, unless they only work on focus.	Who triggers them by accident?	ch183 level::L5 difficulty::hard
 A user reports that the app ate their browser's shortcut. What do you change?	Call `preventDefault` only when a command runs, and avoid reserved combinations.	When is taking over Ctrl+S reasonable?	ch183 level::L5 difficulty::hard
 How would you test this?	Plain press objects for the rules, then real browsers on two layouts and one input method by hand.	Which of those would a synthetic event in a test miss?	ch183 level::L5 difficulty::hard
+What happens to a request in progress when you deploy?	follow the signal into the process.	how would you find out from the outside?	ch185 level::L6 difficulty::expert
+Why keep accepting after you have been told to stop?	who else needs to hear about it?	how long is long enough?	ch185 level::L6 difficulty::expert
+You call close and the process does not exit. Why?	think about callers who never pause.	what do you send them?	ch185 level::L6 difficulty::expert
+How do you drain an answer that streams for ten minutes?	it will not end by itself.	what must the client remember?	ch185 level::L6 difficulty::expert
+What limit do you set, and against what?	the platform has its own clock.	what if the slowest request is longer?	ch185 level::L6 difficulty::expert
+Workers that take jobs from a queue are replaced too. What changes?	nothing is routed to them.	what happens to a job that is half done?	ch185 level::L6 difficulty::expert
+A release is clean and callers still see resets now and then. What is left?	one side closes as the other sends.	which requests are safe to send twice?	ch185 level::L6 difficulty::expert
+How do you prove a release is clean?	count errors by instance and by time since its signal.	what would you test before production?	ch185 level::L6 difficulty::expert
