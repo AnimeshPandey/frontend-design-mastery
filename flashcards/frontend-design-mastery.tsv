@@ -1469,5 +1469,5 @@ You call close and the process does not exit. Why?	think about callers who never
 How do you drain an answer that streams for ten minutes?	it will not end by itself.	what must the client remember?	ch185 level::L6 difficulty::expert
 What limit do you set, and against what?	the platform has its own clock.	what if the slowest request is longer?	ch185 level::L6 difficulty::expert
 Workers that take jobs from a queue are replaced too. What changes?	nothing is routed to them.	what happens to a job that is half done?	ch185 level::L6 difficulty::expert
-Where do retries fit?	some failures cannot be prevented.	which requests are safe to send twice?	ch185 level::L6 difficulty::expert
+A release is clean and callers still see resets now and then. What is left?	one side closes as the other sends.	which requests are safe to send twice?	ch185 level::L6 difficulty::expert
 How do you prove a release is clean?	count errors by instance and by time since its signal.	what would you test before production?	ch185 level::L6 difficulty::expert

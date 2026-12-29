@@ -17,7 +17,7 @@ The first version has no signal handler. In the demo's model that cuts 8 request
 A replacement has two clocks that do not wait for each other. The instance is told to stop. At about the same time, and finishing later, the balancer stops sending it new work. `replace` plays one instance through that window.
 
 - **Keep accepting for longer than the routing lag.** Stopping at once refuses whoever is still being sent here. Listening for 2 seconds against a lag of 5 still refuses 16.
-- **End each connection with its next answer.** A kept alive connection is never idle if its client keeps sending. Closing a server stops new connections and drops idle ones, so the busy ones stay. `Connection: close` on an answer makes the client open a new connection, which the balancer can place elsewhere.
+- **End each connection with its next answer.** A connection that is busy when the server closes can stay open for as long as its client keeps sending. Closing a server stops new connections and drops idle ones, so the busy ones stay. `Connection: close` on an answer makes the client open a new connection, which the balancer can place elsewhere.
 - **Hand over long streams.** A stream does not finish by itself. End it with the position reached and let the client resume on another instance (chapter 160).
 - **Set a limit.** Something will hang. Exit before the platform's grace period ends, on your own terms.
 
@@ -95,7 +95,7 @@ RESULT: with no handler 8 requests are cut and 26 are refused
 ## Challenges
 
 1. **`drainPlan`**: takes `{ routingLag, slowestRequest, grace }`. Return `{ listenFor, limit }`, listening for the routing lag and then allowing the slowest request, or `null` if that does not finish before the grace period ends.
-2. **`resumeAfter`**: takes the events a server still holds, oldest first with consecutive ids, and the last id a client saw. Return the later events, or `null` when some that the client missed are no longer held.
+2. **`resumeAfter`**: takes the events a server still holds, oldest first with consecutive ids, and the last id a client saw. Return the later events, or `null` when some that the client missed are no longer held. An empty buffer returns an empty list.
 
 Stuck? Peek at the reference solutions on the [solutions branch](https://github.com/AnimeshPandey/frontend-design-mastery/tree/solutions/chapters/part-29/185-a-deploy-that-drains).
 
