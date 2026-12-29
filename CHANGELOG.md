@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.22.0
+
+- 184 popover placement: flip, size and shift, an arrow that stays on its anchor, the boundary a clipping panel gives, the side kept between scroll updates, and the containing block a transform creates.
+- 185 a deploy that drains: a design round on replacing instances without losing requests or streams.
+
 ## v3.21.0
 
 - 183 keyboard shortcuts: naming a key across layouts, input methods and AltGr, keys that belong to typing, layered scopes with modal ones, sequences and conflicts, and the off switch for single letter shortcuts
