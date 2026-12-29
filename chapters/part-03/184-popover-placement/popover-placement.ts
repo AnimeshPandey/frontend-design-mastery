@@ -151,3 +151,26 @@ export function place(anchor: Rect, natural: Size, boundary: Rect, options: Opti
 export function toContainingBlock(point: Point, containingBlock: Point | null): Point {
   return containingBlock ? { x: point.x - containingBlock.x, y: point.y - containingBlock.y } : point;
 }
+
+// Reference solutions.
+
+/** With no preference, take the side that shows the most of the popover. */
+export function autoSide(anchor: Rect, natural: Size, boundary: Rect, options: { gap?: number; padding?: number } = {}): Side {
+  const { gap = 0, padding = 0 } = options;
+  const inner = { width: Math.max(0, boundary.width - 2 * padding), height: Math.max(0, boundary.height - 2 * padding) };
+  const shown = (side: Side) => {
+    const free = room(anchor, boundary, side, gap, padding);
+    return side === "top" || side === "bottom"
+      ? Math.min(natural.width, inner.width) * Math.min(natural.height, free)
+      : Math.min(natural.width, free) * Math.min(natural.height, inner.height);
+  };
+  // Earlier sides win a tie, so only a strictly larger area replaces the best.
+  return (["bottom", "top", "right", "left"] as const).reduce<Side>((best, side) => (shown(side) > shown(best) ? side : best), "bottom");
+}
+
+/** The point an opening animation should grow from: the arrow, on the edge facing the anchor. */
+export function transformOrigin(placed: Pick<Placed, "side" | "width" | "height" | "arrow">): string {
+  const { side, width, height, arrow } = placed;
+  const [x, y] = side === "bottom" ? [arrow, 0] : side === "top" ? [arrow, height] : side === "right" ? [0, arrow] : [width, arrow];
+  return `${x}px ${y}px`;
+}
