@@ -132,3 +132,20 @@ export const STRATEGIES: [string, Strategy][] = [
 export type Profile = { name: string; email: string };
 /** A settings form sends every field back, including the ones the user did not touch. */
 export const saveForm = (shown: Profile, change: Partial<Profile>): Profile => ({ ...shown, ...change });
+
+/** The least busy replica that has the write. "lost" when the write is past the point where a later timeline branched. */
+export function pickServer(token: Token, copies: (Replica & { busy: number })[], forks: Forks = new Map()): string {
+  const ready = copies.filter((copy) => standing(token, copy, forks) === "has it").sort((a, b) => a.busy - b.busy);
+  if (ready[0]) return ready[0].name;
+  return copies.some((copy) => standing(token, copy, forks) === "lost") ? "lost" : "primary";
+}
+
+/**
+ * A read is old when the lag is longer than the time since the write and the pin did not cover it.
+ * Keep as many of the latest such reads as the share allows, and pin just past the next one.
+ */
+export function pinFor(reads: { sinceWriteMs: number; lagMs: number }[], allowedShare: number): number {
+  const old = reads.filter((read) => read.lagMs > read.sinceWriteMs).map((read) => read.sinceWriteMs).sort((a, b) => b - a);
+  const allowed = Math.floor(allowedShare * reads.length);
+  return old.length <= allowed ? 0 : old[allowed]! + 1;
+}
