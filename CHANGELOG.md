@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.24.0
+
+- 188 reading a response as it arrives: records and characters cut across chunks, backpressure, cancel that reaches the source, and when a progress percentage is possible.
+
+## v3.23.0
+
+- 186 an extraction that knows when to ask: a design round on reading invoices with a model, choosing which rows a person checks, and saying how good the unchecked rows are.
+- 187 a read that sees your write: why a page read from a replica can show the old value after a save, and how to route reads so it does not.
+
 ## v3.22.0
 
 - 184 popover placement: flip, size and shift, an arrow that stays on its anchor, the boundary a clipping panel gives, the side kept between scroll updates, and the containing block a transform creates.
