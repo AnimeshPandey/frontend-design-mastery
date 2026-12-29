@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.21.0
+
+- 183 keyboard shortcuts: naming a key across layouts, input methods and AltGr, keys that belong to typing, layered scopes with modal ones, sequences and conflicts, and the off switch for single letter shortcuts
+
 ## v3.20.0
 
 - 182 a tree you can tick, open and walk with the keyboard: choices stored once and inherited, mixed states, the rows on screen, the keys of the tree view pattern, and lazy folders where the newest reply wins.

@@ -9591,5 +9591,9 @@
   {"concept": "Sliding window", "chapter": "181", "also": [], "category": "Enterprise application architecture", "terms": ["sliding window", "fixed window"]},
   {"concept": "Inherited selection", "chapter": "182", "also": [], "category": "Client state & data modeling", "terms": ["inherit", "mixed"]},
   {"concept": "Tree view keyboard pattern", "chapter": "182", "also": ["14"], "category": "Client state & data modeling", "terms": ["tree view", "tabindex"]},
-  {"concept": "Lazy loading children", "chapter": "182", "also": [], "category": "Client state & data modeling", "terms": ["lazy loading", "version number"]}
+  {"concept": "Lazy loading children", "chapter": "182", "also": [], "category": "Client state & data modeling", "terms": ["lazy loading", "version number"]},
+  {"concept": "Keyboard layout and key identity", "chapter": "183", "also": [], "category": "Lists, virtualization, interaction", "terms": ["layout", "physical key"]},
+  {"concept": "Input method composition", "chapter": "183", "also": [], "category": "Lists, virtualization, interaction", "terms": ["input method", "composing"]},
+  {"concept": "Shortcut scopes and conflicts", "chapter": "183", "also": ["14"], "category": "Lists, virtualization, interaction", "terms": ["scope", "modal"]},
+  {"concept": "Character key shortcuts", "chapter": "183", "also": ["21"], "category": "Accessibility", "terms": ["wcag 2.1.4", "turn off"]}
 ]
