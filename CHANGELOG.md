@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.20.0
+
+- 182 a tree you can tick, open and walk with the keyboard: choices stored once and inherited, mixed states, the rows on screen, the keys of the tree view pattern, and lazy folders where the newest reply wins.
+
 ## v3.19.0
 
 - 179 a lease that fences: a number that rises with each lease and is compared by the store, so a worker that paused cannot write over newer work.

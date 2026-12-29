@@ -9588,5 +9588,8 @@
   {"concept": "Cache aside", "chapter": "180", "also": [], "category": "Enterprise application architecture", "terms": ["cache aside", "invalidation"]},
   {"concept": "Request coalescing", "chapter": "180", "also": [], "category": "Enterprise application architecture", "terms": ["single flight", "stampede"]},
   {"concept": "Token bucket", "chapter": "181", "also": ["169"], "category": "Enterprise application architecture", "terms": ["token bucket", "rate limit"]},
-  {"concept": "Sliding window", "chapter": "181", "also": [], "category": "Enterprise application architecture", "terms": ["sliding window", "fixed window"]}
+  {"concept": "Sliding window", "chapter": "181", "also": [], "category": "Enterprise application architecture", "terms": ["sliding window", "fixed window"]},
+  {"concept": "Inherited selection", "chapter": "182", "also": [], "category": "Client state & data modeling", "terms": ["inherit", "mixed"]},
+  {"concept": "Tree view keyboard pattern", "chapter": "182", "also": ["14"], "category": "Client state & data modeling", "terms": ["tree view", "tabindex"]},
+  {"concept": "Lazy loading children", "chapter": "182", "also": [], "category": "Client state & data modeling", "terms": ["lazy loading", "version number"]}
 ]
