@@ -12,16 +12,16 @@ The write went to the primary database. The page was read from a replica that ha
 
 ![Diagram: write, then replica, then read](diagram.svg)
 
-A replica is usually a few tens of milliseconds behind. It can also stop replaying for seconds. PostgreSQL does this on purpose: when replaying a change would cancel a query running on the standby, it can hold the replay back up to `max_standby_streaming_delay`. `lagging` builds replicas that are mostly close and now and then stop. `copiedUpTo` says how far one has got.
+A replica is usually a little behind. It can also stop replaying for seconds. PostgreSQL does this on purpose: when replaying a change would cancel a query running on the standby, it can hold the replay back up to `max_standby_streaming_delay`. `lagging` builds replicas that are mostly close and now and then stop. `copiedUpTo` says how far one has got.
 
 `simulate` sends each read somewhere. What the last two give a user is called session consistency: their own reads never miss what they wrote or saw.
 
 - **Any replica.** 397 old pages. 29 of them lack a change the same user had already been shown, because the next read landed on the other replica.
 - **The primary for a while after a write.** This is called pinning. Pinned for 1 second, old pages fall to 59, and all 59 are changes that had appeared and then vanished. Pinned for 5 seconds they fall to none, with 66.7% of reads on the primary.
-- **A replica that has my position.** The write returns how far the primary's log had got. The browser or the server sends it back, and a read uses a replica that has reached it, otherwise the primary. No old pages, and 1.3% of reads on the primary.
+- **A replica that has my position.** The write returns how far the primary's log had got. The browser or the server sends it back, and a read uses a replica that has reached it, otherwise the primary. Each read returns its position too, and the token keeps the newer one. No old pages, and 1.3% of reads on the primary.
 - **The same, waiting a little.** If the chosen replica will have the commit within 200 ms, wait for it. The primary takes 1.0%.
 
-PostgreSQL 19 can do the waiting inside the database. After the write, read the position with `pg_current_wal_insert_lsn()`. On the replica, run `WAIT FOR LSN '...' WITH (TIMEOUT '200ms', NO_THROW)` before the query, outside any transaction that already holds a lock or a snapshot. It returns `success`, `timeout` or `not in recovery`, and the application decides what to do with the last two.
+PostgreSQL 19 can do the waiting inside the database. After the commit, read the position with `pg_current_wal_insert_lsn()`. On the replica, run `WAIT FOR LSN '...' WITH (TIMEOUT '200ms', NO_THROW)` before the query, outside any transaction that already holds a lock or a snapshot. It returns `success`, `timeout` or `not in recovery`, and the application decides what to do with the last two.
 
 **The position is not enough after a failover.** A promoted replica starts a new timeline at the last commit it had. It then counts on past the numbers the old primary used, so a plain comparison says your commit is there when it never arrived. The reference page warns that `WAIT` compares only the number. `standing` keeps the timeline in the token and answers `lost`, which is the honest answer: ask the user to save again.
 
@@ -69,7 +69,7 @@ RESULT: a user who saw commit 95 on timeline 1: the number says yes, the timelin
 | Any replica | Nothing | Every read soon after a write can be old |
 | Primary after a write | The primary takes the reads it was spared | A pause longer than the pin |
 | Always the primary | The replicas serve no reads | Commits lost in a failover |
-| Replica with my position | A token to carry, and a lag figure per replica | A request that loses the token, such as another device |
+| Replica with my position | A token to carry, and each replica's replay position | A request that loses the token, such as another device |
 | Wait for the replica | Latency, up to the timeout | A long pause, so keep the fallback |
 | Commit waits for the replicas (`synchronous_commit = remote_apply`) | Every write waits for them | A slow or missing standby stalls writes |
 
@@ -86,11 +86,11 @@ RESULT: a user who saw commit 95 on timeline 1: the number says yes, the timelin
 ## Interview angle
 
 1. A user saves a setting and the next page shows the old value. Where do you look? *Hint:* Where did the write go, where did the read go, and what came between: a replica, a cache, a CDN, the client's own state. *Follow-up:* How do you prove which one from logs?
-2. Is sending that user to the primary for one second enough? *Hint:* It hides the problem on the redirect and not on the next visit; here all 59 old pages had already shown the change. *Follow-up:* How would you choose the window from lag measurements?
+2. Is sending that user to the primary for one second enough? *Hint:* It hides the problem on the redirect and not on the next visit; here all 59 old pages came after a page that had shown the change. *Follow-up:* How would you choose the window from lag measurements?
 3. What is in the token, and who carries it? *Hint:* The log position and the timeline, in a cookie or a response header the client sends back. *Follow-up:* The user saves on a phone and reads on a laptop. What now?
 4. Why can a replica go quiet for seconds when the network is fine? *Hint:* Replay waits for a running query, or a large change takes long to apply. *Follow-up:* What do you lose by cancelling the query instead?
 5. After a failover the new primary's position is past the token. Is the write there? *Hint:* Not if it was past the fork; the numbers are reused. *Follow-up:* What do you tell the user?
-6. Would synchronous replication solve this? *Hint:* `remote_apply` does for the standbys named as synchronous, at the price of every write waiting. *Follow-up:* What happens when one of them is down?
+6. Would synchronous replication solve this? *Hint:* `remote_apply` does, on the standbys each commit waited for, at the price of every write waiting. A standby that was not one of them can still be behind. *Follow-up:* What happens when one of them is down?
 7. What else gives a user old data after their own write? *Hint:* An HTTP cache, a server cache filled from a replica, an optimistic UI that was overwritten. *Follow-up:* Which of them would your token fix?
 8. Which reads in your product may be old, and which may not? *Hint:* Sort by what the user does next: a balance before a payment is not a follower count. *Follow-up:* How do you stop a new endpoint from choosing wrongly?
 
