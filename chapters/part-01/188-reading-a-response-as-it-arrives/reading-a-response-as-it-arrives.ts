@@ -4,6 +4,8 @@
  * reaches the source.
  */
 
+import type { Clock } from "../../../lib/clock.js";
+
 export type LineOptions = {
   /** The longest line accepted, so a missing newline cannot fill memory. */
   maxLength?: number;
@@ -134,4 +136,57 @@ export function pushedBody(chunks: Uint8Array[]): { stream: ReadableStream<Uint8
     },
   });
   return { stream, stats };
+}
+
+/** The pieces between delimiters, even when a delimiter is cut across chunks. */
+export function createDelimiterStream(delimiter: string): TransformStream<string, string> {
+  if (!delimiter) throw new RangeError("the delimiter cannot be empty");
+  let rest = "";
+  return new TransformStream({
+    transform(chunk, controller) {
+      rest += chunk;
+      const pieces = rest.split(delimiter);
+      rest = pieces.pop()!;
+      for (const piece of pieces) controller.enqueue(piece);
+    },
+    flush(controller) {
+      if (rest) controller.enqueue(rest);
+    },
+  });
+}
+
+/** Errors, and cancels the source, when one read waits longer than `ms`. */
+export function stallAfter(
+  body: ReadableStream<Uint8Array>,
+  ms: number,
+  clock: Clock,
+): ReadableStream<Uint8Array> {
+  const reader = body.getReader();
+  return new ReadableStream<Uint8Array>(
+    {
+      async pull(controller) {
+        let timer = 0;
+        const stalled = new Promise<never>((_, reject) => {
+          timer = clock.setTimeout(() => {
+            const error = new Error(`no data for ${ms} ms`);
+            error.name = "TimeoutError";
+            reject(error);
+          }, ms);
+        });
+        try {
+          const { done, value } = await Promise.race([reader.read(), stalled]);
+          if (done) controller.close();
+          else controller.enqueue(value);
+        } catch (error) {
+          reader.cancel(error).catch(() => {});
+          throw error;
+        } finally {
+          clock.clearTimeout(timer);
+        }
+      },
+      cancel: (reason) => reader.cancel(reason),
+    },
+    // Nothing is read until someone asks, so only the source's time is counted.
+    { highWaterMark: 0 },
+  );
 }
