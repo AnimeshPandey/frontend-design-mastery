@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.19.0
+
+- 179 a lease that fences: a number that rises with each lease and is compared by the store, so a worker that paused cannot write over newer work.
+- 180 a cache that stays honest: one load shared by everyone who misses, and a generation per key so a slow reply cannot put back an old value.
+- 181 one limit across many servers: one shared count checked and raised in a single step, fixed and sliding windows and a token bucket, and when to ask the caller to come back.
+
 ## v3.18.0
 
 - 175 cursor pagination that holds: a sort that ends in a unique column, and an opaque cursor that keeps its filter, so rows are not skipped or repeated while the list changes.
