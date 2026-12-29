@@ -14,11 +14,11 @@ The demo cuts 56 bytes of three records in two, at each of 55 places. Parsing ea
 
 **Decode as one stream.** [`readLines`](reading-a-response-as-it-arrives.ts) uses one `TextDecoder` with `{ stream: true }`, which holds the first bytes of a character until the rest arrives. It splits the text on `\n`, keeps the last piece until a newline or the end arrives, and drops a `\r`. A line longer than `maxLength` throws, so a body with no newline cannot grow without limit. `readRecords` parses each line and names the number of a line that is not JSON.
 
-**Let the reader set the pace.** A `ReadableStream` with a `pull` method is asked for more only when its queue has room. `pushedBody` enqueues 100 chunks at once; `pulledBody` waits to be asked. After three records the first has sent all 100 and the second 4. This is backpressure. It holds only while every link waits: one source or `TransformStream` that enqueues without looking turns it back into buffering. For `fetch`, the standard has the browser ask for the download to pause when its buffer passes a limit it chooses, and lets it ignore that, so do not count on a slow reader to slow a server.
+**Let the reader set the pace.** A `ReadableStream` with a `pull` method is asked for more only when its queue has room. `pushedBody` enqueues 100 chunks at once; `pulledBody` waits to be asked. After three records the first has sent all 100 and the second 4. This is backpressure. It holds only while every link waits: a source that enqueues without waiting to be asked, or a `tee()` with one branch left unread, turns it back into buffering. A `TransformStream` that passes chunks on one for one is paced for you; one that turns a single chunk into thousands holds them all. For `fetch`, the standard has the browser ask for the download to pause when its buffer passes a limit it chooses, and lets it ignore that, so do not count on a slow reader to slow a server.
 
-**Stop means cancel.** Leaving a loop over `readLines` early runs the generator's `finally`, which calls `reader.cancel()`, and the source is told to stop. `releaseLock()` only gives up the reader: the demo's source never hears about it. An `AbortController` passed to `fetch` also stops the body, and is the way to stop from outside the loop (chapter 08).
+**Stop means cancel.** Leaving a loop over `readLines` early runs the generator's `finally`, which calls `reader.cancel()`, and the source is told to stop. `releaseLock()` only gives up the reader: the demo's source never hears about it. An `AbortController` passed to `fetch` also stops the body, and is the way to stop from outside the loop (chapter 08). It stops the bytes, not the lines already split from the last chunk: if your loop awaits between rows, check `signal.aborted` inside it.
 
-**Show only what you know.** `Content-Length` counts the bytes of the message as it was sent. `fetch` hands you the body after content decoding, so for a gzipped response the two measure different things, and the demo's naive figure reads 400%. `fractionDone` returns `null` when `Content-Encoding` is set or the length is missing. Show the bytes or the rows received instead.
+**Show only what you know.** `Content-Length` counts the bytes of the message as it was sent. `fetch` hands you the body after content decoding, so for a gzipped response the two measure different things, and the demo's naive figure reads 400%. `fractionDone` returns `null` when `Content-Encoding` is set or the length is missing. Across origins, `Content-Length` is readable but `Content-Encoding` is hidden unless the server lists it in `Access-Control-Expose-Headers`, so it also returns `null` for a cross-origin response. Show the bytes or the rows received instead.
 
 ## The code
 
@@ -66,7 +66,7 @@ how the reader stopped            source told to stop  still locked
 break out of for await            yes                  no          
 read three chunks, releaseLock()  no                   no          
 
-RESULT: releasing the lock is not cancelling: a real download would carry on
+RESULT: releasing the lock is not cancelling: the source is never told to stop
 [4/4] A percentage you can defend
 response             bytes read  bytes / Content-Length  fractionDone       
 -------------------  ----------  ----------------------  -------------------
@@ -74,7 +74,7 @@ plain, half way      600         50%                     50%
 gzip, all of it      4800        400%                    unknown: show bytes
 no length (chunked)  4800        no number               unknown: show bytes
 
-RESULT: a compressed response reads as 400% when divided by its length on the wire
+RESULT: with 4800 bytes decoded from 1200 sent, dividing reads 400%
 ```
 <!-- demo-output:end -->
 
@@ -115,7 +115,7 @@ Lines are the simplest framing that can be cut anywhere and put back: each recor
 
 ## Challenges
 
-1. **`createDelimiterStream`**: given a delimiter of one or more characters, return a `TransformStream` from text chunks to the pieces between delimiters, even when a delimiter is cut across chunks. Keep empty pieces, drop an empty last one, and throw a `RangeError` for an empty delimiter.
+1. **`createDelimiterStream`**: given a delimiter of one or more characters, return a `TransformStream` from text chunks to the pieces between delimiters, even when a delimiter is cut across chunks. Emit each piece as soon as its delimiter has arrived. Keep empty pieces, drop an empty last one, and throw a `RangeError` for an empty delimiter.
 2. **`stallAfter`**: `stallAfter(body, ms, clock)` returns a byte stream that errors with a `TimeoutError` and cancels `body` when one read waits longer than `ms`. Time counts only while someone is waiting: a slow consumer is not a stalled server.
 
 ```bash

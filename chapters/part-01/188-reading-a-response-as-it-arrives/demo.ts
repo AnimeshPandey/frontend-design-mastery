@@ -87,7 +87,7 @@ for (const [label, stop] of [
   stops.push([label, stats.cancelled ? "yes" : "no", stream.locked ? "yes" : "no"]);
 }
 table(["how the reader stopped", "source told to stop", "still locked"], stops);
-result(["releasing the lock is not cancelling: a real download would carry on"]);
+result(["releasing the lock is not cancelling: the source is never told to stop"]);
 
 section("[4/4] A percentage you can defend");
 const cases: Array<[string, number, Record<string, string>]> = [
@@ -99,7 +99,7 @@ table(
   ["response", "bytes read", "bytes / Content-Length", "fractionDone"],
   cases.map(([label, received, raw]) => {
     const length = Number(raw["content-length"]);
-    const fraction = fractionDone(received, new Headers(raw));
+    const fraction = fractionDone(received, { headers: new Headers(raw), type: "basic" });
     return [
       label,
       String(received),
@@ -108,4 +108,4 @@ table(
     ];
   }),
 );
-result(["a compressed response reads as 400% when divided by its length on the wire"]);
+result(["with 4800 bytes decoded from 1200 sent, dividing reads 400%"]);

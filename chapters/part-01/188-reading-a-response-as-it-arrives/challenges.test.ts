@@ -34,6 +34,14 @@ describe("challenge 1: createDelimiterStream", () => {
     }
   });
 
+  it("hands over a piece as soon as its delimiter arrives", async () => {
+    const through = createDelimiterStream(",");
+    const writer = through.writable.getWriter();
+    const first = through.readable.getReader().read();
+    void writer.write("a,b");
+    expect((await first).value).toBe("a");
+  }, 500);
+
   it("keeps empty pieces between delimiters and drops only an empty last one", async () => {
     expect(await split(["a||||b||"], "||")).toEqual(["a", "", "b"]);
     expect(await split(["aaa"], "aa")).toEqual(["", "a"]);

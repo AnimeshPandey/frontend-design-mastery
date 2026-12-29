@@ -21,8 +21,9 @@ export async function* readLines(
   let rest = "";
   let finished = false;
   const checked = (line: string) => {
-    if (line.length > maxLength) throw new RangeError(`a line is longer than ${maxLength} characters`);
-    return line.endsWith("\r") ? line.slice(0, -1) : line;
+    const text = line.endsWith("\r") ? line.slice(0, -1) : line;
+    if (text.length > maxLength) throw new RangeError(`a line is longer than ${maxLength} characters`);
+    return text;
   };
   try {
     while (true) {
@@ -39,7 +40,9 @@ export async function* readLines(
     finished = true;
   } finally {
     // Reached early by a `break`, a `return` or a throw in the caller's loop.
-    if (!finished) await reader.cancel().catch(() => {});
+    // Started and not awaited: on a cloned response the promise waits for the
+    // other copy too, and the caller's `break` would wait with it.
+    if (!finished) void reader.cancel().catch(() => {});
     reader.releaseLock();
   }
 }
@@ -80,7 +83,11 @@ export function countBytes(onBytes: (total: number) => void): TransformStream<Ui
  * `Content-Length` counts bytes on the wire and the body you read is decoded, so
  * a compressed response has no honest percentage.
  */
-export function fractionDone(received: number, headers: Headers): number | null {
+export function fractionDone(received: number, response: Pick<Response, "headers" | "type">): number | null {
+  // Across origins `Content-Length` can be read and `Content-Encoding` is hidden
+  // unless the server exposes it, so a missing value proves nothing.
+  if (response.type === "cors") return null;
+  const { headers } = response;
   const encoding = headers.get("content-encoding");
   if (encoding && encoding !== "identity") return null;
   const length = Number(headers.get("content-length"));

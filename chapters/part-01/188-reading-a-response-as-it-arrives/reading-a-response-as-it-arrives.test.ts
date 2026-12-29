@@ -50,6 +50,16 @@ describe("readLines", () => {
     await expect(collect(readLines(bytes("abcdefgh\n"), { maxLength: 5 }))).rejects.toThrow(RangeError);
   });
 
+  it("allows the same length with or without a carriage return", async () => {
+    expect(await collect(readLines(bytes("abcde\r\n"), { maxLength: 5 }))).toEqual(["abcde"]);
+  });
+
+  it("lets the caller leave although another copy of the body is still unread", async () => {
+    const [mine] = pulledBody([encode("a\n"), encode("b\n")]).stream.tee();
+    for await (const line of readLines(mine)) if (line === "a") break;
+    expect(mine.locked).toBe(false);
+  });
+
   it("cancels the source when the caller breaks out, and frees the stream", async () => {
     const { stream, stats } = pulledBody(Array.from({ length: 50 }, (_, i) => encode(`${i}\n`)));
     for await (const line of readLines(stream)) if (line === "2") break;
@@ -144,12 +154,14 @@ describe("progress", () => {
   });
 
   it("answers only when the length and the bytes measure the same thing", () => {
-    expect(fractionDone(50, new Headers({ "content-length": "200" }))).toBe(0.25);
-    expect(fractionDone(50, new Headers({ "content-length": "200", "content-encoding": "identity" }))).toBe(0.25);
-    expect(fractionDone(300, new Headers({ "content-length": "200" }))).toBe(1);
-    expect(fractionDone(50, new Headers({ "content-length": "200", "content-encoding": "br" }))).toBeNull();
-    expect(fractionDone(50, new Headers())).toBeNull();
-    expect(fractionDone(50, new Headers({ "content-length": "0" }))).toBeNull();
-    expect(fractionDone(50, new Headers({ "content-length": "lots" }))).toBeNull();
+    const of = (headers: Record<string, string>, type: ResponseType = "basic") => fractionDone(50, { headers: new Headers(headers), type });
+    expect(of({ "content-length": "200" })).toBe(0.25);
+    expect(of({ "content-length": "200", "content-encoding": "identity" })).toBe(0.25);
+    expect(of({ "content-length": "20" })).toBe(1);
+    expect(of({ "content-length": "200", "content-encoding": "br" })).toBeNull();
+    expect(of({ "content-length": "200" }, "cors")).toBeNull();
+    expect(of({})).toBeNull();
+    expect(of({ "content-length": "0" })).toBeNull();
+    expect(of({ "content-length": "lots" })).toBeNull();
   });
 });
