@@ -1463,6 +1463,14 @@ How do you support `g i` next to `g`?	You cannot without delaying `g` until the 
 What does accessibility require of single letter shortcuts?	A way to turn them off or remap them, unless they only work on focus.	Who triggers them by accident?	ch183 level::L5 difficulty::hard
 A user reports that the app ate their browser's shortcut. What do you change?	Call `preventDefault` only when a command runs, and avoid reserved combinations.	When is taking over Ctrl+S reasonable?	ch183 level::L5 difficulty::hard
 How would you test this?	Plain press objects for the rules, then real browsers on two layouts and one input method by hand.	Which of those would a synthetic event in a test miss?	ch183 level::L5 difficulty::hard
+A dropdown is cut off inside a card. What are your options?	Find what clips it before reaching for `z-index`.	What do you lose by moving the menu to the end of `body`?	ch184 level::L5 difficulty::hard
+`position: fixed` puts your menu in the wrong place in one page only. Why?	Something above it became its containing block.	Which properties do that?	ch184 level::L5 difficulty::hard
+In what order do you flip, shift and resize, and why?	Try for the full size before making anything smaller.	When would you shift first?	ch184 level::L5 difficulty::hard
+The menu jumps between above and below while the user scrolls. Fix it.	The choice has no memory.	When should it be allowed to change?	ch184 level::L5 difficulty::hard
+The list filters as the user types and gets shorter. Should it flip back?	A menu that moves under the pointer causes wrong clicks.	What would you fix at the moment of opening?	ch184 level::L5 difficulty::hard
+What should happen when the button scrolls out of view?	A menu attached to nothing is confusing.	What happens to focus if you hide it?	ch184 level::L5 difficulty::hard
+Would you use CSS anchor positioning today?	Ask which browsers the users have and what the fallback looks like.	What can it not express?	ch184 level::L5 difficulty::hard
+How do you test placement?	Rules as pure functions, then a few real browsers with scroll containers.	What does a unit test with fake rectangles miss?	ch184 level::L5 difficulty::hard
 What happens to a request in progress when you deploy?	follow the signal into the process.	how would you find out from the outside?	ch185 level::L6 difficulty::expert
 Why keep accepting after you have been told to stop?	who else needs to hear about it?	how long is long enough?	ch185 level::L6 difficulty::expert
 You call close and the process does not exit. Why?	think about callers who never pause.	what do you send them?	ch185 level::L6 difficulty::expert
