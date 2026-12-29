@@ -90,3 +90,15 @@ export function traffic(): Request[] {
   requests.push({ at: 8_000, duration: 60_000, client: "stream-2", stream: true });
   return requests;
 }
+
+/** Listen for as long as the balancer may still choose this instance, then allow the slowest request. */
+export function drainPlan({ routingLag, slowestRequest, grace }: { routingLag: number; slowestRequest: number; grace: number }) {
+  const limit = routingLag + slowestRequest;
+  return limit < grace ? { listenFor: routingLag, limit } : null;
+}
+
+/** The events a client missed, or null when the oldest of them is no longer held. */
+export function resumeAfter<E extends { id: number }>(held: E[], lastId: number): E[] | null {
+  if (held.length > 0 && held[0]!.id > lastId + 1) return null;
+  return held.filter((event) => event.id > lastId);
+}
