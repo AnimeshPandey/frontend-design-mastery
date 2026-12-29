@@ -170,3 +170,20 @@ export function audit(docs: Doc[], checks: Checks, every: number) {
   const errors = sample.filter(({ doc, row }) => differences(row, doc.truth).length > 0).length;
   return { sampled: sample.length, errors, bound: upperBound(errors, sample.length) };
 }
+
+
+/** Challenge 1: with no errors, the Wilson bound is z*z / (n + z*z), solved here for n. */
+export const samplesNeeded = (rate: number, z = 1.96): number => Math.ceil((z * z * (1 - rate)) / rate);
+
+/** Challenge 2: field by field, the value that more than half of the reads give. */
+export function majority(reads: Invoice[]): { row: Invoice | null; disputed: string[] } {
+  const row: Record<string, unknown> = {};
+  const disputed: string[] = [];
+  for (const field of FIELDS) {
+    const texts = reads.map((reply) => JSON.stringify(reply[field]));
+    const winner = texts.find((text) => texts.filter((other) => other === text).length * 2 > reads.length);
+    if (winner === undefined) disputed.push(field);
+    else row[field] = JSON.parse(winner) as unknown;
+  }
+  return { row: disputed.length === 0 ? (row as Invoice) : null, disputed };
+}
