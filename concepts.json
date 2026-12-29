@@ -9599,5 +9599,7 @@
   {"concept": "Shortcut scopes and conflicts", "chapter": "183", "also": ["14"], "category": "Lists, virtualization, interaction", "terms": ["scope", "modal"]},
   {"concept": "Character key shortcuts", "chapter": "183", "also": ["21"], "category": "Accessibility", "terms": ["wcag 2.1.4", "turn off"]},
   {"concept": "Popover placement and collision", "chapter": "184", "also": ["170"], "category": "Lists, virtualization, interaction", "terms": ["flip", "shift"]},
-  {"concept": "Containing block of fixed elements", "chapter": "184", "also": ["170"], "category": "Lists, virtualization, interaction", "terms": ["containing block", "transform"]}
+  {"concept": "Containing block of fixed elements", "chapter": "184", "also": ["170"], "category": "Lists, virtualization, interaction", "terms": ["containing block", "transform"]},
+  {"concept": "Human review routing", "chapter": "186", "also": ["177"], "category": "AI product engineering", "terms": ["review queue", "extraction"]},
+  {"concept": "Error rate bound from a sample", "chapter": "186", "also": [], "category": "AI product engineering", "terms": ["wilson", "review sample"]}
 ]
