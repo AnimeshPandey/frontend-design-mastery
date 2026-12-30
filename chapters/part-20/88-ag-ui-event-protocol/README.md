@@ -26,6 +26,8 @@ AG-UI is an open protocol for exactly this stream: the events an agent backend s
 
 **State.** `STATE_SNAPSHOT` replaces the shared state; `STATE_DELTA` amends it with an RFC 6902 JSON Patch. A patch applies atomically: if it fails, the consumer must warn, may keep its previous state instead of failing the run, and must adopt the next snapshot. `applyPatchLite` handles `add`, `replace` and `remove`; the full standard, with `move`, `copy` and `test`, is challenge 2.
 
+**Versions.** In 1.0 a producer declares `protocolVersion` on `RUN_STARTED`, and a client declares it on its run input. A missing value means a peer from before the field existed. This chapter's model streams leave it out and the reducer does not read it.
+
 **No resumption.** AG-UI's HTTP binding does not use SSE's `Last-Event-ID`. When a client reconnects or reloads, it starts a new run with a new `runId`, and a producer that restates the thread's history must do it with snapshots. `restreamHistory` restates it by streaming the old messages again: each `TEXT_MESSAGE_START` reopens a message the client already has, and its content appends, duplicating 469 characters. `snapshotHistory` sends `MESSAGES_SNAPSHOT` and `STATE_SNAPSHOT` instead: the first reconciles by id (a known message is replaced in place, a new one appended, a missing one dropped), and the second replaces the state. Nothing is duplicated, even when the snapshots arrive twice. The property test checks this, and the misplaced-text count, for 30 seeds.
 
 ## The code
@@ -94,6 +96,7 @@ A protocol costs a little: more event types than a bespoke stream, explicit ids 
 
 - [AG-UI 1.0: events](https://docs.ag-ui.com/spec/1.0/events) and [run lifecycle](https://docs.ag-ui.com/spec/1.0/events/lifecycle): the 31 event types, what may start and end a run, and the three outcomes
 - [AG-UI 1.0: the streaming pattern](https://docs.ag-ui.com/spec/1.0/basic/patterns/streaming): open, content and close, interleaving, and the chunked form with its first-chunk and conflicting-repeat rules
+- [AG-UI 1.0: versioning](https://docs.ag-ui.com/spec/1.0/basic/versioning): who declares `protocolVersion`, and what its absence means (checked 30 December 2026)
 - [AG-UI 1.0: processing model](https://docs.ag-ui.com/spec/1.0/basic/processing): unrecognised material is dropped or stripped; a malformed known value is fatal
 - [AG-UI 1.0: snapshots and deltas](https://docs.ag-ui.com/spec/1.0/basic/patterns/snapshots), [state events](https://docs.ag-ui.com/spec/1.0/events/state) and [the HTTP and SSE binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse): replacing, amending, reconciling messages by id, and that there is no `Last-Event-ID` resumption
 - [RFC 6902: JSON Patch](https://www.rfc-editor.org/rfc/rfc6902.html) and [RFC 6901: JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901.html): the patch operations, atomicity, and `~0` and `~1` escaping
