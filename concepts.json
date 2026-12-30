@@ -9595,7 +9595,7 @@
   {"concept": "Tree view keyboard pattern", "chapter": "182", "also": ["14"], "category": "Client state & data modeling", "terms": ["tree view", "tabindex"]},
   {"concept": "Lazy loading children", "chapter": "182", "also": [], "category": "Client state & data modeling", "terms": ["lazy loading", "version number"]},
   {"concept": "Keyboard layout and key identity", "chapter": "183", "also": [], "category": "Lists, virtualization, interaction", "terms": ["layout", "physical key"]},
-  {"concept": "Input method composition", "chapter": "183", "also": [], "category": "Lists, virtualization, interaction", "terms": ["input method", "composing"]},
+  {"concept": "Input method composition", "chapter": "183", "also": ["189"], "category": "Lists, virtualization, interaction", "terms": ["input method", "composing"]},
   {"concept": "Shortcut scopes and conflicts", "chapter": "183", "also": ["14"], "category": "Lists, virtualization, interaction", "terms": ["scope", "modal"]},
   {"concept": "Character key shortcuts", "chapter": "183", "also": ["21"], "category": "Accessibility", "terms": ["wcag 2.1.4", "turn off"]},
   {"concept": "Popover placement and collision", "chapter": "184", "also": ["170"], "category": "Lists, virtualization, interaction", "terms": ["flip", "shift"]},
@@ -9606,5 +9606,7 @@
   {"concept": "Commit position across a failover", "chapter": "187", "also": ["179"], "category": "Delivery, release & reliability", "terms": ["timeline", "failover"]},
   {"concept": "Stream backpressure", "chapter": "188", "also": ["87"], "category": "Scheduling & main thread", "terms": ["readablestream", "desiredsize", "backpressure"]},
   {"concept": "Chunk boundaries", "chapter": "188", "also": ["87"], "category": "Scheduling & main thread", "terms": ["textdecoder", "ndjson"]},
-  {"concept": "Download progress", "chapter": "188", "also": [], "category": "Scheduling & main thread", "terms": ["content-length", "content-encoding"]}
+  {"concept": "Download progress", "chapter": "188", "also": [], "category": "Scheduling & main thread", "terms": ["content-length", "content-encoding"]},
+  {"concept": "Grapheme clusters", "chapter": "189", "also": [], "category": "Lists, virtualization, interaction", "terms": ["intl.segmenter", "surrogate pair"]},
+  {"concept": "Unicode normalisation", "chapter": "189", "also": [], "category": "Lists, virtualization, interaction", "terms": ["nfc", "nfd", "diacritics"]}
 ]

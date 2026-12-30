@@ -1503,3 +1503,11 @@ Product wants a progress bar for this export. What can you promise?	Compare what
 The stream fails halfway. What does the user see?	Keep what arrived, say it is incomplete, offer to resume or retry.	What must the API give you to resume?	ch188 level::L5 difficulty::hard
 Rows arrive faster than you can draw them. What now?	Batch, yield, and draw only what is visible.	Which part of that does backpressure solve?	ch188 level::L5 difficulty::hard
 When would you not stream?	Small responses, or a consumer that needs everything before it can do anything.	What measurement would change your mind?	ch188 level::L5 difficulty::hard
+Users in Japan say your chat sends half finished messages. What is happening?	Enter has a second meaning while a word is composed.	How would you test it without a Japanese keyboard?	ch189 level::L5 difficulty::hard
+You check `isComposing` and one browser still sends too early. Why?	Think about which of two events arrives first.	What still marks that key press?	ch189 level::L5 difficulty::hard
+A search box sends a request for every letter of a half built word. How do you fix it?	The text field tells you when a word is finished.	What if the last input event comes after that?	ch189 level::L5 difficulty::hard
+The bio field allows 160 characters. What exactly do you count?	Code units, code points, graphemes and bytes all differ.	What happens when the server counts differently?	ch189 level::L5 difficulty::hard
+A phone number field reformats as you type, and the caret jumps. Why, and what do you do?	Setting a value moves the caret to the end.	How do you handle deleting a space you added?	ch189 level::L5 difficulty::hard
+Search for "creme" should find "crème". How, and what can go wrong?	One letter can be stored as two code points.	In which languages is removing marks a mistake?	ch189 level::L5 difficulty::hard
+Two accounts have the same visible name and your unique index allowed both. How?	The same letters can be stored as different bytes.	Where do you normalise, and what about existing rows?	ch189 level::L5 difficulty::hard
+How do you test text handling before users do?	Choose test strings that break each assumption.	Which of those tests can run without a browser?	ch189 level::L5 difficulty::hard

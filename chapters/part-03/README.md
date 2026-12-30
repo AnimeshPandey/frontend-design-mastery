@@ -1,6 +1,6 @@
 # Part 3: Lists and interaction
 
-Chapters 11 to 16, 164 and 182 to 184. Each folder has the chapter README, the model, a deterministic `demo.ts`, its tests and `challenges.test.ts`. The full list of parts is in the [main README](../../README.md).
+Chapters 11 to 16, 164, 182 to 184 and 189. Each folder has the chapter README, the model, a deterministic `demo.ts`, its tests and `challenges.test.ts`. The full list of parts is in the [main README](../../README.md).
 
 | # | Chapter | What the demo proves |
 |---|---------|----------------------|
@@ -14,3 +14,4 @@ Chapters 11 to 16, 164 and 182 to 184. Each folder has the chapter README, the m
 | 182 | [182 · Tree View Selection](182-tree-view-selection/) | 9999 ticked files stored as 117 entries by folder and 11 marks; drawing the top boxes takes 36 lookups against 10110 by walking the tree |
 | 183 | [183 · Keyboard Shortcuts](183-keyboard-shortcuts/) | over five presses, matching key alone or code alone is wrong twice each; the named key is wrong none |
 | 184 | [184 · Popover Placement](184-popover-placement/) | 578 button positions: always below leaves the menu off screen in 416, flipping alone in 272, flip, size and shift in 0 |
+| 189 | [189 · Typing in Any Language](189-typing-in-any-language/) | the plain Enter handler sends 2 messages for 1 meant; stripping every mark makes 2 pairs of different words match |
