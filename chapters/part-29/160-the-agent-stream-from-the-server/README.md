@@ -12,13 +12,15 @@ The second problem appears when something fails. A tool throws while a message i
 
 ![Diagram: steps, then events, then log](diagram.svg)
 
-**Events.** `run` turns the agent's steps into AG-UI events. It starts with `RUN_STARTED` and ends with exactly one of `RUN_FINISHED` or `RUN_ERROR`. A message is opened before its text and closed before anything else happens, including a failure.
+**Events.** `run` turns the agent's steps into AG-UI events. It starts with `RUN_STARTED`, which says `protocolVersion` 1.0, and ends with exactly one of `RUN_FINISHED` or `RUN_ERROR`. A message is opened before its text and closed before anything else happens, including a failure.
 
 **Log.** `record` writes each event to a `RunLog`, which numbers them from 1. The run writes at its own speed. It does not know who is reading.
 
 **Connection.** `log.after(last)` yields what came after that number and then waits for more. `frame` writes each entry as a server-sent event with its number as the `id`, and `readFrames` reads them back even when a network chunk ends in the middle of one. It reads only what this server writes, plus comment heartbeats. Decode bytes with a `TextDecoder` in stream mode first, so a character split across chunks survives.
 
 So a reconnect is a read, not a run. In the demo the first connection drops after event 4, the second gets events 5 to 13 and the tool has been called once.
+
+This replay is ours, on top of AG-UI. The HTTP binding in AG-UI 1.0 has no resumption: a standard client ignores the `id` line, and for it a broken stream is the end of that run. Trying again means a new run. So the client that resumes has to be one you write.
 
 With `EventSource` the browser sends the last id back in a `Last-Event-ID` header. It also reconnects after a stream closes, so answer with status 204 once the client has the final event. `EventSource` can only send a GET. A client that posts a request and reads the body keeps the number and sends it itself.
 
@@ -91,6 +93,8 @@ RESULT: The screen received 13 events over 2 connections and the tool ran 1 time
 
 - [AG-UI events](https://docs.ag-ui.com/concepts/events): the event types, the fields and the rule that a run ends with `RunFinished` or `RunError`.
 - [AG-UI interrupts](https://docs.ag-ui.com/concepts/interrupts): finishing with an interrupt and resuming with a new run.
+- [AG-UI 1.0: the HTTP and SSE binding](https://docs.ag-ui.com/spec/1.0/basic/transports/http-sse): `id` lines are ignored and there is no resumption (checked 30 December 2026).
+- [AG-UI 1.0: versioning](https://docs.ag-ui.com/spec/1.0/basic/versioning): a producer declares its version on `RUN_STARTED`.
 - [HTML: server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html): the frame format, the `id` field and `Last-Event-ID`.
 - [MDN: AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal): the signal that carries a stop into the tools.
 

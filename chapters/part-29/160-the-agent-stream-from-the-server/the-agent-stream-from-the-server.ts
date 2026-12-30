@@ -4,7 +4,7 @@
 export type Interrupt = { id: string; reason: string; message?: string; toolCallId?: string };
 
 export type AgentEvent =
-  | { type: "RUN_STARTED"; threadId: string; runId: string }
+  | { type: "RUN_STARTED"; threadId: string; runId: string; protocolVersion?: string }
   | { type: "TEXT_MESSAGE_START"; messageId: string; role: "assistant" }
   | { type: "TEXT_MESSAGE_CONTENT"; messageId: string; delta: string }
   | { type: "TEXT_MESSAGE_END"; messageId: string }
@@ -54,7 +54,7 @@ export async function* run(
 
   const source = Symbol.asyncIterator in steps ? steps[Symbol.asyncIterator]() : steps[Symbol.iterator]();
 
-  yield { type: "RUN_STARTED", ...ids };
+  yield { type: "RUN_STARTED", ...ids, protocolVersion: "1.0" };
   try {
     for (;;) {
       signal?.throwIfAborted(); // before asking for more, so a stopped model is not asked again
