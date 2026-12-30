@@ -9608,5 +9608,6 @@
   {"concept": "Chunk boundaries", "chapter": "188", "also": ["87"], "category": "Scheduling & main thread", "terms": ["textdecoder", "ndjson"]},
   {"concept": "Download progress", "chapter": "188", "also": [], "category": "Scheduling & main thread", "terms": ["content-length", "content-encoding"]},
   {"concept": "Grapheme clusters", "chapter": "189", "also": [], "category": "Lists, virtualization, interaction", "terms": ["intl.segmenter", "surrogate pair"]},
-  {"concept": "Unicode normalisation", "chapter": "189", "also": [], "category": "Lists, virtualization, interaction", "terms": ["nfc", "nfd", "diacritics"]}
+  {"concept": "Unicode normalisation", "chapter": "189", "also": [], "category": "Lists, virtualization, interaction", "terms": ["nfc", "nfd", "diacritics"]},
+  {"concept": "Swipe recognition", "chapter": "190", "also": [], "category": "Lists, virtualization, interaction", "terms": ["touch-action", "pointercancel", "lock an axis"]}
 ]
