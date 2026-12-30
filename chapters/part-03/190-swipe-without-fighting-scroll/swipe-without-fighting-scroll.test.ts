@@ -53,6 +53,21 @@ describe("swipe recogniser", () => {
     expect(releaseVelocity(trail, 480, 100)).toBe(0);
   });
 
+  it("starts over when an up event was lost, so a later click archives nothing", () => {
+    const lost = [at("down", 0, 0, 0), at("move", 30, 0, 16)];
+    expect(replay([...lost, at("down", 300, 0, 900), at("up", 300, 0, 960)])).toBe(false);
+    const { state } = run([...lost, { ...at("down", 5, 5, 900, 2), primary: true }]);
+    expect(state).toMatchObject({ phase: "pending", id: 2 });
+  });
+
+  it("does not commit when dragged back past where it started", () => {
+    expect(replay(gesture([{ dx: 150, dy: 0, ms: 300 }, { dx: -180, dy: 0, ms: 150 }]))).toBe(false);
+  });
+
+  it("commits a flick that produced a single move event", () => {
+    expect(replay([at("down", 0, 0, 0), at("move", 100, 0, 30), at("up", 100, 0, 38)])).toBe(true);
+  });
+
   it("property: never commits a gesture that starts downwards, however far it then drifts", () => {
     const rng = mulberry32(190);
     for (let n = 0; n < 200; n++) {

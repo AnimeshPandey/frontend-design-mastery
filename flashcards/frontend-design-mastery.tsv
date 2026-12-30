@@ -1512,7 +1512,7 @@ Search for "creme" should find "crème". How, and what can go wrong?	One letter 
 Two accounts have the same visible name and your unique index allowed both. How?	The same letters can be stored as different bytes.	Where do you normalise, and what about existing rows?	ch189 level::L5 difficulty::hard
 How do you test text handling before users do?	Choose test strings that break each assumption.	Which of those tests can run without a browser?	ch189 level::L5 difficulty::hard
 Users say messages vanish while they scroll. What happened?	A thumb scrolls in an arc, and the code only measured sideways distance.	How would you reproduce it in a test?	ch190 level::L5 difficulty::hard
-Your swipe works with a mouse and not on a phone. Why?	The browser claimed the touch for panning and sent `pointercancel`.	Which `touch-action` value do you set, and what does `none` cost?	ch190 level::L5 difficulty::hard
+Your swipe works with a mouse and not on a phone. Why?	The browser claimed the touch for panning and sent `pointercancel`.	Which `touch-action` value do you set, and how do you keep pinch zoom?	ch190 level::L5 difficulty::hard
 What do you do on `pointercancel`?	The gesture did not finish, so put everything back.	What can trigger it?	ch190 level::L5 difficulty::hard
 How do you tell a swipe from a scroll?	Wait for a few pixels of movement, then commit to one axis.	What about a diagonal?	ch190 level::L5 difficulty::hard
 How should a quick flick differ from a slow drag?	One commits on speed at release, the other on distance.	Over which samples do you measure speed?	ch190 level::L5 difficulty::hard

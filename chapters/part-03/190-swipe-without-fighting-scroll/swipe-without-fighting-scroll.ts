@@ -5,6 +5,8 @@ export type PointerSample = {
   y: number;
   /** milliseconds */
   t: number;
+  /** `isPrimary` on a down event: false for a second finger */
+  primary?: boolean;
 };
 
 export type Options = {
@@ -23,8 +25,8 @@ export const DEFAULTS: Options = { slop: 10, distance: 0.4, velocity: 0.5, windo
 
 export type Swipe =
   | { phase: "idle" }
-  | { phase: "pending"; id: number; x0: number; y0: number }
-  | { phase: "swiping"; id: number; x0: number; dx: number; trail: { x: number; t: number }[] }
+  | { phase: "pending"; id: number; x0: number; y0: number; t0: number }
+  | { phase: "swiping"; id: number; x0: number; dx: number; side: number; trail: { x: number; t: number }[] }
   | { phase: "ignored"; id: number };
 
 export type Step = { state: Swipe; outcome: "commit" | "revert" | null };
@@ -50,8 +52,10 @@ export function releaseVelocity(trail: { x: number; t: number }[], now: number, 
 /** One pointer event in, the new state and any decision out. Nothing happens on the down event. */
 export function step(state: Swipe, event: PointerSample, options: Options = DEFAULTS): Step {
   if (event.type === "down") {
-    // A second finger does not take over a gesture that is already running.
-    return state.phase === "idle" ? stay({ phase: "pending", id: event.id, x0: event.x, y0: event.y }) : stay(state);
+    // A second finger does not take over a running gesture. The same pointer, or a new primary one,
+    // does: it means the last up event never arrived, and that gesture must not be finished later.
+    const fresh = state.phase === "idle" || event.id === state.id || event.primary === true;
+    return stay(fresh ? { phase: "pending", id: event.id, x0: event.x, y0: event.y, t0: event.t } : state);
   }
   if (state.phase === "idle" || event.id !== state.id) return stay(state);
 
@@ -64,7 +68,9 @@ export function step(state: Swipe, event: PointerSample, options: Options = DEFA
     const axis = axisOf(dx, event.y - state.y0, options.slop);
     if (axis === null) return stay(state);
     if (axis === "y") return stay({ phase: "ignored", id: state.id });
-    return stay({ phase: "swiping", id: state.id, x0: state.x0, dx, trail: [{ x: event.x, t: event.t }] });
+    // The down sample starts the trail, so a flick with a single move still has a speed.
+    const trail = [{ x: state.x0, t: state.t0 }, { x: event.x, t: event.t }];
+    return stay({ phase: "swiping", id: state.id, x0: state.x0, dx, side: Math.sign(dx), trail });
   }
 
   if (state.phase === "ignored") return stay(event.type === "up" ? idle : state);
@@ -77,7 +83,9 @@ export function step(state: Swipe, event: PointerSample, options: Options = DEFA
   const flicked = Math.abs(speed) >= options.velocity;
   // Far or fast commits, but a finger heading back towards the start is changing its mind.
   const returning = flicked && Math.sign(speed) !== Math.sign(dx);
-  return { state: idle, outcome: (far || flicked) && !returning ? "commit" : "revert" };
+  // Dragged back past the start: that is the other direction, which was never asked for.
+  const crossed = Math.sign(dx) !== state.side;
+  return { state: idle, outcome: (far || flicked) && !returning && !crossed ? "commit" : "revert" };
 }
 
 /** Runs a whole recorded gesture and reports whether it committed. */

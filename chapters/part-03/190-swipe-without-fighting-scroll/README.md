@@ -18,22 +18,26 @@ The recogniser is a function from a state and one pointer event to a new state a
 
 **Wait for the slop, then lock an axis.** A resting finger wobbles. After it has moved 10 px, `axisOf` asks which way. Mostly vertical means the gesture is a scroll, and it stays one however far it drifts sideways later.
 
+**Expect a lost up event.** A mouse released outside the row, before you captured it, may never report `pointerup` there. A new `down` from the same pointer, or from a new primary one, starts over. A second finger is not primary and is ignored.
+
 **Cancel undoes.** The browser sends `pointercancel` when it takes the pointer, usually because it started to pan or zoom. A cancelled swipe springs back. It never commits.
 
-**Far or fast.** A long slow drag commits by distance, 40% of the width here. A short flick commits by speed. Speed is measured over the last 100 ms before release, so a finger that flicked and then rested has none. A fast move back towards the start is a change of mind, even from far out.
+**Far or fast.** A long slow drag commits by distance, 40% of the width here. A short flick commits by speed. Speed is measured over the last 100 ms before release, so a finger that flicked and then rested has none. A fast move back towards the start is a change of mind, even from far out, and so is dragging back past the start.
 
-**Tell the browser which axis is yours.** None of this runs if the browser takes the touch first. With the default `touch-action: auto`, it may pan in any direction, and it decides early. These are results from Chromium 159 on 30 December 2026, with touch input sent through the DevTools protocol, on a page that can scroll down but not sideways:
+**Tell the browser which axis is yours.** None of this runs if the browser takes the touch first. With the default `touch-action: auto`, it may pan in any direction, and it decides early. These are results from Chromium 159 on 30 December 2026. Touch input was sent through the DevTools protocol, ten moves per gesture, on a page that can scroll down but not sideways:
 
-| `touch-action` on the row | Sideways swipe | Downward swipe | Diagonal swipe |
+| `touch-action` on the row | Finger 120 px right, 6 px down | Finger 200 px up | Finger 100 px right, 80 px up |
 |---|---|---|---|
 | `auto` | cancelled after 2 moves | page scrolls, cancelled | page scrolls, cancelled |
 | `pan-y` | all 10 moves, `pointerup` | page scrolls, cancelled | all 10 moves, `pointerup`, no scroll |
 | `manipulation` | cancelled after 2 moves | page scrolls, cancelled | page scrolls, cancelled |
 | `none` | all 10 moves, `pointerup` | no scroll | all 10 moves, `pointerup` |
 
-The first cell is the one that surprises people: nothing could scroll sideways, and the swipe was still cancelled. For a horizontal swipe in a vertical list, use `touch-action: pan-y`. It keeps scrolling and gives the sideways movement to your code. `none` also stops people scrolling from anywhere on the row.
+The first cell is the one that surprises people: nothing could scroll sideways, and the swipe was still cancelled. The number of moves before the cancel depends on how fast the finger goes. The diagonal is kept only because it is shallow: at 45 degrees or steeper, `pan-y` scrolled the page and cancelled.
 
-A touch is captured by the element it started on, so moves keep arriving there after the finger leaves the row. A mouse is not: call `setPointerCapture` once the axis is yours.
+For a horizontal swipe in a vertical list, use `touch-action: pan-y pinch-zoom`. It keeps scrolling, gives the sideways movement to your code and leaves pinch zoom working, which `pan-y` alone turns off on the rows. `none` also stops people scrolling from anywhere on the row.
+
+A touch is captured by the element it started on, so moves keep arriving there after the finger leaves the row. A mouse is not: call `setPointerCapture` once the axis is yours, and treat `lostpointercapture` without an `up` as a cancel.
 
 ## The code
 
@@ -73,7 +77,7 @@ A larger slop rejects more wobbles and makes the row feel late. A lower velocity
 
 A swipe is never the only way. [WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) asks for a way to do the same thing with a single pointer and no dragging, such as a button in the row or in a menu. A keyboard and a screen reader need that button too.
 
-**Model limits:** one pointer at a time and one horizontal action; no momentum, spring animation, pinch, right to left mirroring or browser back gestures from the screen edge. The thresholds are examples to tune on real devices.
+**Model limits:** one pointer at a time and one action, the same to the left and to the right; no momentum, spring animation, pinch, right to left mirroring or browser back gestures from the screen edge. The thresholds are examples to tune on real devices.
 
 ## How it's done in production
 
@@ -85,7 +89,7 @@ A swipe is never the only way. [WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Unders
 ## Interview angle
 
 1. Users say messages vanish while they scroll. What happened? *Hint:* A thumb scrolls in an arc, and the code only measured sideways distance. *Follow-up:* How would you reproduce it in a test?
-2. Your swipe works with a mouse and not on a phone. Why? *Hint:* The browser claimed the touch for panning and sent `pointercancel`. *Follow-up:* Which `touch-action` value do you set, and what does `none` cost?
+2. Your swipe works with a mouse and not on a phone. Why? *Hint:* The browser claimed the touch for panning and sent `pointercancel`. *Follow-up:* Which `touch-action` value do you set, and how do you keep pinch zoom?
 3. What do you do on `pointercancel`? *Hint:* The gesture did not finish, so put everything back. *Follow-up:* What can trigger it?
 4. How do you tell a swipe from a scroll? *Hint:* Wait for a few pixels of movement, then commit to one axis. *Follow-up:* What about a diagonal?
 5. How should a quick flick differ from a slow drag? *Hint:* One commits on speed at release, the other on distance. *Follow-up:* Over which samples do you measure speed?
