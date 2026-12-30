@@ -111,3 +111,46 @@ export function matchKey(text: string): string {
     // Greek writes sigma differently at the end of a word. It is one letter.
     .replace(/\u03c2/g, "\u03c3");
 }
+
+/** The longest run of whole characters whose UTF-8 form fits in `maxBytes`. */
+export function truncateToBytes(text: string, maxBytes: number): string {
+  if (!Number.isInteger(maxBytes) || maxBytes < 0) throw new RangeError("maxBytes must be a whole number, 0 or more");
+  const encoder = new TextEncoder();
+  let used = 0;
+  let out = "";
+  for (const part of graphemesOf(text)) {
+    used += encoder.encode(part).length;
+    if (used > maxBytes) break;
+    out += part;
+  }
+  return out;
+}
+
+/**
+ * Where `query` first matches `text` by `matchKey`, as UTF-16 offsets into the
+ * original text, so the caller can mark it. Matches start and end between
+ * characters.
+ */
+export function highlightRange(text: string, query: string): [number, number] | null {
+  const wanted = matchKey(query);
+  if (!wanted) return null;
+  // Where each character starts, in the original and in the key.
+  const starts: number[] = [];
+  const keyStarts: number[] = [];
+  let key = "";
+  let at = 0;
+  for (const part of graphemesOf(text)) {
+    starts.push(at);
+    keyStarts.push(key.length);
+    key += matchKey(part);
+    at += part.length;
+  }
+  starts.push(at);
+  keyStarts.push(key.length);
+  for (let from = key.indexOf(wanted); from !== -1; from = key.indexOf(wanted, from + 1)) {
+    const first = keyStarts.indexOf(from);
+    const end = keyStarts.indexOf(from + wanted.length);
+    if (first !== -1 && end !== -1) return [starts[first]!, starts[end]!];
+  }
+  return null;
+}
