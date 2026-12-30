@@ -109,3 +109,19 @@ export function naiveReplay(samples: PointerSample[], options: Options = DEFAULT
   }
   return false;
 }
+
+/** Challenge 1: follow the finger up to the limit, then move a third as far. */
+export function resist(dx: number, limit: number): number {
+  const over = Math.abs(dx) - limit;
+  return over <= 0 ? dx : Math.sign(dx) * (limit + over / 3);
+}
+
+export type RowEvent = { type: "open" | "tap" | "remove"; id: string } | { type: "scroll" };
+
+/** Challenge 2: which row is open after the event. */
+export function openRow(open: string | null, event: RowEvent): string | null {
+  if (event.type === "open") return event.id;
+  if (event.type === "scroll") return null;
+  if (event.type === "tap") return open === event.id ? open : null;
+  return open === event.id ? null : open;
+}
