@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.26.1
+
+- 88 and 160: how AG-UI 1.0 declares its version, and that replaying missed events needs your own client.
+
 ## v3.26.0
 
 - 190 a swipe that does not fight the scroll: choosing an axis, speed at release, pointercancel, touch-action, and a button for the same action.
