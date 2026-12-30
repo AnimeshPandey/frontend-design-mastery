@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.26.0
+
+- 190 a swipe that does not fight the scroll: choosing an axis, speed at release, pointercancel, touch-action, and a button for the same action.
+
 ## v3.25.0
 
 - 189 typing in any language: Enter while a word is composed, four ways to count characters, keeping the caret through reformatting, and matching that does not change the word.
