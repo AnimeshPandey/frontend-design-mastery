@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.25.0
+
+- 189 typing in any language: Enter while a word is composed, four ways to count characters, keeping the caret through reformatting, and matching that does not change the word.
+
 ## v3.24.0
 
 - 188 reading a response as it arrives: records and characters cut across chunks, backpressure, cancel that reaches the source, and when a progress percentage is possible.
